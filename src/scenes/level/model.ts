@@ -179,6 +179,13 @@ export interface Camera {
   h: number;
 }
 
+/**
+ * One small health bar of a living body in the last picture (SceneModel.listedBars): the body's id; the
+ * bar's middle on the ground, in L, as its item says it (the body's shown place, its lift taken off y); and
+ * the item's size, the body's radius, in L.
+ */
+export interface ListedBar { id: number; x: number; y: number; size: number }
+
 /** The share of a tick a world that stands is drawn at: the end of its last tick, every body at its place. */
 export const STANDS_AT = 1;
 
@@ -938,6 +945,14 @@ export class SceneModel {
    */
   private readonly hidden: HiddenDanger[] = [];
   private readonly hiddenSpare: HiddenDanger[] = [];
+  /**
+   * The small health bars of the living bodies the last picture listed (listedBars), with the entries let go
+   * to be used again, and the camera of that picture (pictureCamera): `barsCamOn` false for no picture yet.
+   */
+  private readonly bars: ListedBar[] = [];
+  private readonly barsSpare: ListedBar[] = [];
+  private readonly barsCam: Camera = { x: 0, y: 0, w: 0, h: 0 };
+  private barsCamOn = false;
   private readonly hiddenItems: DrawItem[] = [];
   private readonly hiddenWin: GroundRect = { x: 0, y: 0, w: 0, h: 0 };
   private readonly hiddenCover: GroundRect[] = [];
@@ -1025,6 +1040,53 @@ export class SceneModel {
    */
   hiddenDangers(): readonly HiddenDanger[] {
     return this.hidden;
+  }
+
+  /**
+   * A DOOR FOR THE APP (floor reader 6's ask of Dec 10, 2026, 3:37 AM MT for the screens' app builder, on the
+   * keeper's row O1829: the app's edge marker lay across the Ironclad Captain's small bar; the lead's order:
+   * "the edge marker gives way to its own body"). The small health bars of the living bodies the last picture
+   * listed, in the order listed: for each item of the kind `health` over a body, the body's id, the item's x
+   * and y (the bar's middle, in L) and its size (the body's radius, in L). The place is the PICTURE's, not the
+   * tick's: the body between its `prev` and its `pos` by the picture's share of a step, the lift as it stood
+   * at that share (list, the health marks). None before a first picture, after reset() and while the Revive
+   * prompt hides the bars. The picture before a cut (list, `beforeCut`) changes nothing here. The list and
+   * its entries are the model's own and are used again by the next picture: copy what you keep.
+   * PICK (Rule 24: a door of the scene's own, as hiddenDangers and cuedBodies; the ask leaves the name to the
+   * scene): the bar under the mount (mount-bar.ts), a `health` item that is no body's, is not among them:
+   * the app's marker points at a body. To undo: record it in mountBarItem with MOUNT_BAR_ID.
+   * NOT in src/contracts/level-scene.ts: that line is the contract's owner's to write.
+   */
+  listedBars(): readonly ListedBar[] {
+    return this.bars;
+  }
+
+  /**
+   * The camera of the last picture (list, cameraAt): its middle and its size, in L, as State.view says its
+   * own, with no shake in it (the shake is the drawing's own: `shake`). Between two ticks it lies between
+   * the view of the tick before and State.view, so the app, which lays its marker by State.view, reads here
+   * by how much the picture stands off it (floor reader 6's question (b)). Null before a first picture and
+   * after reset(). The picture before a cut changes nothing here. The model's own: copy what you keep.
+   * PICK (Rule 24: the ask names the question and no door): the whole rectangle and not an offset, so that
+   * the app maps a place of listedBars to the window by the picture's own scale. To undo: this door.
+   */
+  pictureCamera(): Readonly<Camera> | null {
+    return this.barsCamOn ? this.barsCam : null;
+  }
+
+  private letBarsGo(): void {
+    for (const b of this.bars) this.barsSpare.push(b);
+    this.bars.length = 0;
+  }
+
+  /** One more small health bar of this picture (listedBars). */
+  private barListed(id: number, x: number, y: number, size: number): void {
+    const b = this.barsSpare.pop() ?? { id: 0, x: 0, y: 0, size: 0 };
+    b.id = id;
+    b.x = x;
+    b.y = y;
+    b.size = size;
+    this.bars.push(b);
   }
 
   /**
@@ -1174,6 +1236,8 @@ export class SceneModel {
   reset(): void {
     this.cued.length = 0;
     this.letHiddenGo();
+    this.letBarsGo();
+    this.barsCamOn = false;
     this.roarGust.reset();
     this.worn.clear();
     this.numbersLetGo = 0;
@@ -3399,6 +3463,8 @@ export class SceneModel {
     this.auras.length = 0;
     this.barBodies.clear();
     this.markTops.clear();
+    // The bars and the camera the doors hand (listedBars, pictureCamera) are this picture's; the picture before a cut leaves them.
+    if (!beforeCut) this.letBarsGo();
     this.fightNow = state.boss;
     this.breaths.length = 0;
     this.listNow = now + a;
@@ -3414,7 +3480,14 @@ export class SceneModel {
       cam.y = this.cutFrom.y;
       cam.w = this.cutFrom.w;
       cam.h = this.cutFrom.h;
-    } else this.cameraAt(state, a, cam);
+    } else {
+      this.cameraAt(state, a, cam);
+      this.barsCam.x = cam.x;
+      this.barsCam.y = cam.y;
+      this.barsCam.w = cam.w;
+      this.barsCam.h = cam.h;
+      this.barsCamOn = true;
+    }
     // The shake: the scene's own, laid over the rules' view and never into it. Reduce motion takes its own
     // share of the slider, the plan's 0 (game-plan/BALANCE-feel.md l.178, "sets `screen_shake_pct = 0`"; the
     // data's reduce_motion_screen_shake_pct). PICK (l.177 gives the roll its ceiling
@@ -4581,6 +4654,7 @@ export class SceneModel {
         lift += this.barRise(painter, own, e, now, now + a, pixelL, rest, edge);
       }
       const it = this.item('health', e.id, x, y - lift, e.radius);
+      if (!beforeCut) this.barListed(e.id, it.x, it.y, it.size);
       it.look = look;
       it.form = e.form;
       it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
