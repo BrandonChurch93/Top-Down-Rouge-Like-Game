@@ -449,4 +449,6 @@ export const KEPT = [
   { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
+  { file: 'tests/world/sheets/title-rider-stands.test.ts', how: 'it.fails', name: 'OWED (the pin of the rider to the painting, the screens app builder, title.101): in EVERY carried file he stands on the one place of the painting the record names', owner: 'sheets_builder', lifts: 'work/reports/screens_app_builder.md title.101, the rider pinned to the painting in src/app/title-art.ts (work/OWED.md O1615)' },
+  { file: 'tests/world/sheets/title-rider-stands.test.ts', how: 'it.fails', name: 'OWED (cured with the pin): in no carried file does the edge of the window cut his paint', owner: 'sheets_builder', lifts: 'work/reports/screens_app_builder.md title.101, the rider pinned to the painting in src/app/title-art.ts (work/OWED.md O1615)' },
 ];
