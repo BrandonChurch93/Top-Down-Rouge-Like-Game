@@ -1,5 +1,22 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 7:39 AM MT: THE KEEPER'S CURE OF THE PARTS' RULE MERGED UNDER MY HEAD ON HIS YES, AND THE MAELSTROM'S TWO PARTS SAID BUILT BY HIS TOOL: red first, then green; my ONE head named anew
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+WHY (my pick, turned from the entry below, where I meant to wait): the owner of both files (the keeper, 7:28 AM) says yes and asks it of me; the lead took the same cure of parts/PARTS.json by its maker's tool at a4438742 (his fx55); and 9d6bd0ab stays on this line untouched under the merge, so the lead can land either head. If he says no to this one, 9d6bd0ab stands as handed in.
+
+WHAT WAS DONE (7:36 to 7:39 AM):
+- Fetched e51b89e8d750ca985b4e392f1fc19e0189dbd6e1 by its full sha (2,828 MB free before and after) and merged it (099e3a54; no rebase, no force). It brings two files: tests/tools/parts-rule.test.ts and work/reports/phase1_mapper.md. Main is not merged anew: his line and mine stand over the same main 57b00891.
+- RED on the merge, MEASURED: tests/tools/parts-rule.test.ts 1 failed, 10 passed ("counts no part a stand-in that the rule holds built": fusion:frostfire_maelstrom and weapon_effect:frostfire_maelstrom).
+- His line run: `npm run parts -- --state fusion:frostfire_maelstrom=built weapon_effect:frostfire_maelstrom=built`. parts/PARTS.json MOVES: those two parts' lines from stand-in to built and the four tally lines the tool makes of them (arsenal built 44 to 46, stand-in 41 to 39; all built 317 to 319, stand-in 1,976 to 1,974); no other line (read in the diff). Commit 46016d70.
+- GREEN, MEASURED on 46016d70: tests/tools: 41 files, 753 passed / 0 failed / 0 skipped; tests/world/effects with the quick list and tests/tools/parts*: 72 files, 1,130 passed / 0 failed / 0 skipped, 5 expected failures; npx tsc --noEmit exit 0; node tools/build.mjs exit 0 (1,013 files, 153.43 MiB); node pipeline/parts.mjs --check PASS. The whole npm test was not run (the lead's rule).
+- src/data/MANIFEST.json NOT MOVED. No stored ride moved by me (STATED, not searched).
+
+PICKS: to merge now on the owner's yes and name the head anew (above). NOT DONE: as the entry below.
+
 ## Dec 10, 2026, 7:35 AM MT: THE WILD HUNT'S MARK ON THE GAME'S OWN PAGE (one leaf, four windows; how long a player sees it, measured); the Stormward Snares' bolt read against the knight (the scene builder's hint): no row named; the keeper's cure of the parts' rule's probe read
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
