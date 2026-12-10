@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:43 AM MT: THE KEEPER'S POOL IS EMPTY (his mail of 8:40 AM); MY FOLDER RIDDEN ON d254202f; FB22
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE KEEPER, 8:40 AM MT (STATED): "THE POOL IS EMPTY: every old row on nothing or UNKNOWN that a test alone could serve is in a hand"; O2696 closes in his rev 247 on its owner's word and my reading; my line on O2690 is laid in his rev 248.
+- MEASURED on d254202fd615658f909ae5d65df0aadd243f12d5, alone, 8:40 to 8:42 AM: `nice -n 15 npx vitest run tests/world/floors tests/scenes/level/gate-leaving-game.test.ts`: 30 files, 408 passed, 4 expected fail, 0 failed, exit 0 (107 s). The four expected fails are the four rows of mine in tests/tools/skips.list.ts (O1082, O2652, O1374, O2690). Not a whole npm test and no build (the lent line: single files).
+- THE ROWS READ FOR THE KEEPER SINCE 7:59 AM, a line each to him and to each owner, 22: O1374, O853, O799, O1547, O590, O1620, O229, O231, O343, O1628, O1735, O1736, O2668, O202, O512, O1222, O2639, O2657, O2659, O2689, O2690, O2696. Tests written of them: three (O1547 green; O1374 and O2690 expected fails with their rows).
+- FB22 to the lead goes at 8:43 AM, 36 minutes after FB21 and so before the hour is out: MY PICK, said in the mail: the pool is empty and the turn ends, and his rule asks the last line of a turn.
+- NOT DONE: the count of blind openings after form A (main still 57b00891); O231's outline measure held by no test (a measure of the painted look, after the look sample); the one row for kit/REQUESTS.md of O2678 (after the look sample).
+
 ## Dec 10, 2026, 8:39 AM MT: O2690, THE EXPECTED FAIL AND ITS ROW IN ONE SHA, ON THE TOOLS BUILDER'S YES OF 8:36 AM; HIS STANDING YES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
