@@ -25,10 +25,14 @@ type Picture = { width: number; height: number; data: Uint8Array };
 const READS_MS = 60_000;
 /** The rows cut smaller by W3, in the order they were cut. */
 const SMALL = ['cap.trigger.wide'];
+/** The whole pictures cut smaller by W3 (no caps, no run: the plan sizes them by their longer side), in the order they were cut. */
+const SMALL_WHOLE = ['pips.square.empty', 'pips.square.filled'];
 /** The hold of the base, whose pictures the trim's plan takes by itself. */
 const BASE = 'run';
 /** How the plan sizes a plate (pipeline/art/ui_kit.trim.mjs `planOf`). */
 const BY_A_PLATE = 'the height of a plate';
+/** How the plan sizes a whole picture (pipeline/art/ui_kit.trim.mjs `planOf`). */
+const BY_A_WHOLE_PICTURE = 'the longer side of a whole picture';
 /** The bytes a decoded pixel takes (pipeline/PICTURE-MEMORY.tsv: width times height times four). */
 const CHANNELS = 4;
 
@@ -64,6 +68,27 @@ describe('the kit\'s pieces outside the base that are drawn small ship at their 
     const img = decodePng(Buffer.from(made.files.get(row.file)!), row.file) as Picture;
     expect([img.width, img.height]).toEqual(row.size);
     // What it is loaded at is less than what the record's cut was loaded at.
+    expect(row.size[0] * row.size[1] * CHANNELS).toBeLessThan(was.size[0] * was.size[1] * CHANNELS);
+  });
+
+  it.each(SMALL_WHOLE)('%s: a whole picture outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window', (name) => {
+    const row = made.register.parts[name]!;
+    const was = cut.register.parts[name]!;
+    expect(row.hold).not.toBe(BASE);
+    expect(BESIDE_THE_BASE).toContain(row.file);
+    const plan = plans[row.file];
+    expect(plan, `${row.file}: no row of ${SRC}/${ASKED}`).toBeDefined();
+    expect(plan!.from).toEqual(was.size);
+    expect(plan!.by).toBe(BY_A_WHOLE_PICTURE);
+    expect(row.trimmed).toBeDefined();
+    expect(row.size).toEqual(plan!.size);
+    // Neither side smaller than its widest draw, and each less than a px above it.
+    for (const side of [0, 1] as const) {
+      expect(row.size[side]).toBeGreaterThanOrEqual(plan!.from[side] * plan!.scale);
+      expect(row.size[side] - plan!.from[side] * plan!.scale).toBeLessThan(1);
+    }
+    const img = decodePng(Buffer.from(made.files.get(row.file)!), row.file) as Picture;
+    expect([img.width, img.height]).toEqual(row.size);
     expect(row.size[0] * row.size[1] * CHANNELS).toBeLessThan(was.size[0] * was.size[1] * CHANNELS);
   });
 });

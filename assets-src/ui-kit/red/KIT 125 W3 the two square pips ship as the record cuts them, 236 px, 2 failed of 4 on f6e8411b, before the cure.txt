@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.small.test.ts (4 tests | 2 failed) 24ms
+   ❯ the kit's pieces outside the base that are drawn small ship at their widest draw (W3) (4)
+     ✓ builds with no fault, with its trims and without 3ms
+     ✓ cap.trigger.wide: outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window, its cuts the plan's 15ms
+     × pips.square.empty: a whole picture outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window 5ms
+     × pips.square.filled: a whole picture outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.small.test.ts > the kit's pieces outside the base that are drawn small ship at their widest draw (W3) > pips.square.empty: a whole picture outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window
+AssertionError: expected [ 'kit/badge.iron.png', …(1) ] to include 'kit/pips.square.empty.webp'
+ ❯ tests/world/kit/ui_kit.small.test.ts:78:29
+     76|     const was = cut.register.parts[name]!;
+     77|     expect(row.hold).not.toBe(BASE);
+     78|     expect(BESIDE_THE_BASE).toContain(row.file);
+       |                             ^
+     79|     const plan = plans[row.file];
+     80|     expect(plan, `${row.file}: no row of ${SRC}/${ASKED}`).toBeDefined…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.small.test.ts > the kit's pieces outside the base that are drawn small ship at their widest draw (W3) > pips.square.filled: a whole picture outside the base, named beside it, reduced once by the plan of its kind to its widest draw of every window
+AssertionError: expected [ 'kit/badge.iron.png', …(1) ] to include 'kit/pips.square.filled.webp'
+ ❯ tests/world/kit/ui_kit.small.test.ts:78:29
+     76|     const was = cut.register.parts[name]!;
+     77|     expect(row.hold).not.toBe(BASE);
+     78|     expect(BESIDE_THE_BASE).toContain(row.file);
+       |                             ^
+     79|     const plan = plans[row.file];
+     80|     expect(plan, `${row.file}: no row of ${SRC}/${ASKED}`).toBeDefined…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  05:02:33
+   Duration  5.20s (import 98%, transform 1%)
+
+
+THE PICTURE MEMORY BEFORE, by node src/app/doorways/picture-memory.mjs --check on f6e8411b:
+picture-ledger: 391 pictures under public/ and 6 left out (the browser's own, 1.5 MB); peak 290.5 MB of 300 MB (the base 76.5 MB, the kept bytes of the let-go files 19.1 MB, the pictures marked over 19.8 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 128.0 MB (whole 187
+picture-ledger: played: ipad held 120.5 MB beside its land at end_run_confirm/end_run_confirm; with the heaviest land (LA1, its heaviest level LA1.10, 128.0 MB) 248.5 MB of the tripwire of 290 MB
