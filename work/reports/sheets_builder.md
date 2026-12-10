@@ -12,6 +12,18 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## BACK TO MY OWN ROWS (the kit's builder's word of 10:57 AM MT: "Nothing more of mine wants you now; back to your own rows"; Rule 24 (6)), Dec 10 (written 11:04 AM MT by the clock read, minute 10,691)
+
+READ: the keeper's list rev 251 (257c5864 on `agent/phase2-map`, by the site's own page, no fetch into my clone), section "Q sheets_builder (24)". Of my 24 open rows, five wait on nothing: O1169, O1717, O1718, O1722, O1723. O1722 and O1723 are held by the lead's word (no file of either before the rule of the hold by screen). O1169's rest (which textures by kind) is the doorways' check and the lead's ruling of sh25 (a row written by the landing builder at a later lay; the figure not moved before the app's builder has looked at the canvases of the words). MY PICK: O1717 and O1718, which the keeper holds open for "its owner's one line", closed by a measure of today.
+
+O1717 (COST FIRST) AND O1718 (the 18 mutation stages' pictures), MEASURED on this tree (9dd9dab5; `public/assets/` byte for byte df803fd7's), from `pipeline/PICTURE-MEMORY.tsv` and the files:
+- 36 single files under `public/assets/mutations/` and their `pack.json`, two a stage for the 18 stages; none rides the items' sheet. First laid by e4bfeb860 (Dec 7), which is in main 57b00891 (MEASURED by ancestry).
+- THE CUES, 18 files, the ledger's hold `asked` (loaded when a card asks, as an item's picture is; so they count in a ride): 1,106,540 B loaded, 176,746 B of files, none larger than 144 x 113 px.
+- THE STALLS, 18 files, the hold `menus` (the Stable; let go when a land loads): 36,450,768 B loaded, 1,622,808 B of files, none larger than 822 x 617 px.
+- The ledger's `--check` of 10:43 AM MT: PASS, peak 295.2 MB of 300 MB with them in it.
+- HELD BY: `tests/data/mutation-pictures.test.ts` and `tests/ui/mutation-art.test.ts`, run alone at 11:03 AM MT: 2 files, 21 passed, 0 failed. `src/ui/item-art.ts` l.67 to l.80 reads them.
+NOT RUN: a browser; the page with a stage on a card (the screens' stills are theirs).
+
 ## A THIRD ROW LENT BY THE KIT'S BUILDER: O1542, THE NINE PIECES OF HIS LIST OF DEC 5 MEASURED AGAINST THE SERVED REGISTER AND THE CARRIED LAYOUTS, Dec 10 (his yes of 10:27 AM MT: "O1542, as a measuring test in tests/world/sheets, no still and no src touched"; the lead's sh26 of 10:26 AM MT: "Go on with your rows") (written 10:53 AM MT by the clock read, minute 10,680)
 
 ONE NEW FILE, `tests/world/sheets/kit-nine-pieces.test.ts` (17 clauses, all hold; no `it.fails`, no row of the skips' list). No file of the kit, of the screens or of src is touched; no still, no pack, no picture. MANIFEST and the stored rides are not moved.
