@@ -142,7 +142,7 @@ export function sayCard(fight: BossFight, key: string, cards: Readonly<Record<st
  * the role's `cardOf`.
  */
 export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>, parts: Readonly<Record<string, string>> = {}): Role<K> {
-  const { begin, move, rest, hit, died } = role;
+  const { begin, move, entry, rest, hit, died } = role;
   const codes = Object.values(cards);
   const key = role.key;
   const codeOf = (word: string): KitCardCode | '' => (Object.hasOwn(cards, word) ? cards[word] : undefined) ?? '';
@@ -154,31 +154,63 @@ export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record
     ...role,
     cardOf: (word) => codeOf(Object.hasOwn(parts, word) ? parts[word]! : word),
     begin(state, ctx, fight, body) {
+      const was = fight.open;
       begin.call(role, state, ctx, fight, body);
       say(state, fight);
+      sayOpen(ctx, fight, was);
     },
     move(state, ctx, fight, body) {
+      const was = fight.open;
       move.call(role, state, ctx, fight, body);
       say(state, fight);
+      sayOpen(ctx, fight, was);
     },
     rest(state, ctx, fight, body, seconds) {
+      const was = fight.open;
       rest.call(role, state, ctx, fight, body, seconds);
       say(state, fight);
+      sayOpen(ctx, fight, was);
     },
   };
+  if (entry) {
+    // The entry's tick is the role's call as the others are: what it opens or closes is told as it ends.
+    out.entry = (state, ctx, fight, body) => {
+      const was = fight.open;
+      entry.call(role, state, ctx, fight, body);
+      sayOpen(ctx, fight, was);
+    };
+  }
   if (hit) {
     out.hit = (state, ctx, fight, body, dealt, blow) => {
+      const was = fight.open;
       hit.call(role, state, ctx, fight, body, dealt, blow);
       say(state, fight);
+      sayOpen(ctx, fight, was);
     };
   }
   if (died) {
     out.died = (state, ctx, fight, body) => {
+      const was = fight.open;
       died.call(role, state, ctx, fight, body);
       say(state, fight);
+      sayOpen(ctx, fight, was);
     };
   }
   return out;
+}
+
+/**
+ * ONE STRETCH OF OPEN, ONE `bossOpen` TRUE AND ONE FALSE (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one
+ * bossOpen true at the start of a stretch of open and one false at its end, none between while
+ * state.boss.open stays true"; the keeper's row O2473): the event of a role's call, sent as the call ends
+ * where the fight's `open` is not what it was as the call began (`was`). A role, its beats (beat.ts) and its
+ * land's signature write the fight's `open` through `setOpen`, which sends nothing: a stand's opening that
+ * closes and the loop's own that opens in the same call are no change, and nothing is sent between them
+ * (found in the Bombardier of Land 6, the Marksman of Land 8 and the Runner of Lands 3 and 6; held by
+ * tests/sim/boss/open-stretch-roles.test.ts). The sound asks the open cue at each true.
+ */
+function sayOpen(ctx: Ctx, fight: BossFight, was: boolean): void {
+  if (fight.open !== was) ctx.emit({ type: 'bossOpen', fight: fight.fight, open: fight.open });
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -264,9 +296,14 @@ export function layOwn<T extends LoopOwn>(fight: BossFight, key: string, own: T)
   return ownOf<T>(fight, key);
 }
 
-/** The opening opens or closes; the event goes out once a change (as the frame's own). */
-export function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
-  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+/**
+ * The opening opens or closes: the fight's `open` and the tick it stands until are written, and nothing is
+ * sent. The event `bossOpen` is the call's, once a change of a call of the role (`stamped`, sayOpen): a close
+ * and an opening inside one call are one stretch of open and send nothing (the lead's en20, O2473). Until
+ * Dec 9, 2026 this sent the event at each change, so a stand's opening that ended where the loop's own began
+ * said false and true on one tick. `ctx` is kept in its place: every caller hands it.
+ */
+export function setOpen(state: State, _ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
   fight.open = open;
   fight.openUntil = open ? until : state.clock.tick;
 }

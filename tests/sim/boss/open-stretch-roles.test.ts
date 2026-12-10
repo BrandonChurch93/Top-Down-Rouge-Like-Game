@@ -32,7 +32,8 @@
 //   3. after every tick the last one sent says what the fight's `open` is;
 // and, that the reading is not an empty one: every role sent a `bossOpen` in some ride, and in some ride of
 // the Bombardier, the Marksman and the Runner the role went from one phase to another with the fight open
-// before and after and nothing sent on that tick.
+// before and after and nothing sent on that tick (a phase of another word, or of the same word begun anew:
+// the Runner's opening after an opening).
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { TAU, hypot } from '../../../src/core/math';
@@ -84,10 +85,10 @@ const STANCES: Record<string, (f: RoleFixture, share: number) => void> = {
   'rounding': (f, share) => rideTo(f, at(f.fight.ring!, TAU * ROUNDS * share, f.fight.ring!.r / 2)),
 };
 
-/** What a tick of the fight left: the loop's phase and attack, and whether the boss stood open. */
-interface Left { tick: number; phase: string; attack: string; open: boolean }
+/** What a tick of the fight left: the loop's phase and attack, whether that phase began on this tick (the bag's `from`), and whether the boss stood open. */
+interface Left { tick: number; phase: string; attack: string; began: boolean; open: boolean }
 
-/** A ride's reading: the `bossOpen` it sent, by tick, and the ticks on which the phase changed with the fight open before and after and nothing sent. */
+/** A ride's reading: how many `bossOpen` it sent, and the ticks on which a phase began with the fight open before and after and nothing sent. */
 interface Read { sent: number; ranOn: Left[] }
 
 /** One ride of a role in a land, a form and a stance, held to the three clauses. */
@@ -102,7 +103,7 @@ function ride(role: RoleName, strong: boolean, land: number, stance: string): Re
     put(f, i / whole);
     tick(f);
     const own = loopOf(f);
-    left.push({ tick: f.state.clock.tick, phase: own.phase, attack: own.attack, open: f.fight.open });
+    left.push({ tick: f.state.clock.tick, phase: own.phase, attack: own.attack, began: own.from === f.state.clock.tick, open: f.fight.open });
   }
   const sent = events(f, 'bossOpen').flatMap((e) => (e.type === 'bossOpen' ? [{ tick: e.tick, open: e.open }] : []));
   const all = (): string => sent.map((s) => `${s.open} ${s.tick}`).join(', ');
@@ -123,7 +124,7 @@ function ride(role: RoleName, strong: boolean, land: number, stance: string): Re
     while (n < sent.length && sent[n]!.tick <= l.tick) said = sent[n++]!.open;
     expect(l.open, `${what}: after tick ${l.tick} (${l.phase} ${l.attack}) the fight's open is ${l.open} and the last bossOpen said ${said}`).toBe(said);
   }
-  const ranOn = left.filter((l, i) => i > 0 && l.open && left[i - 1]!.open && l.phase !== left[i - 1]!.phase && !by.has(l.tick));
+  const ranOn = left.filter((l, i) => i > 0 && l.open && left[i - 1]!.open && (l.began || l.phase !== left[i - 1]!.phase) && !by.has(l.tick));
   return { sent: sent.length, ranOn };
 }
 
