@@ -21,18 +21,18 @@ const WHITE = 0xffffff;
 export const LANDS: readonly string[] = ['LA1', ''];
 
 /**
- * The deck of a ground's item: read from the legal ground the item carries (the contract's word `bounds`, which
- * the scene fills on a wall's item today, kit/REQUESTS.md R80; on the ground's item it is the floors' ask of
- * Dec 4, 2026). The word is named here so that this file reads the same on a tree whose contract or scene
- * does not hold it yet: then no ground has a deck.
+ * The deck of a ground's item: read from the legal ground the item carries (the contract's word `bounds`,
+ * src/contracts/world.ts, WorldItem.bounds: on a wall's item by kit/REQUESTS.md R80, on the ground's item and a
+ * gate's by R106; the scene fills it from the state's own field.bounds, src/scenes/level/model.ts, and
+ * tests/scenes/level/ground-bounds.test.ts holds that). In a state that has no bounds no ground has a deck.
  */
 function deckOfGround(item: WorldItem): Deck | undefined {
-  return deckOf((item as WorldItem & { readonly bounds?: Parameters<typeof deckOf>[0] }).bounds);
+  return deckOf(item.bounds);
 }
 
 /** The feet of a Courtyard's pillars about which the paving keeps off (layout.ts, feetOf), told as the deck is: by the legal ground the ground's item carries. */
 function feetOfGround(item: WorldItem): readonly Foot[] | undefined {
-  return feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
+  return feetOf(item.bounds);
 }
 
 /** The field: one box in the base's mean colour, the base laid plainly side by side in its one layer, then the land's decals. */

@@ -60,15 +60,8 @@ export interface WallHand {
   side(item: WorldItem): WallSide | null;
 }
 
-/**
- * A wall's item as the scene fills it under R80: the legal ground on the item. The word is the contract's
- * (src/contracts/world.ts, WorldItem.bounds, the contract agent's rev); it is named here as well so that
- * this file reads the same on a tree whose contract does not hold the word yet.
- */
-export type WallItem = WorldItem & { readonly bounds?: Bounds | null | undefined };
-
-/** The legal ground a wall's item carries, or null. */
-export const groundOf = (item: WorldItem): Bounds | null => (item as WallItem).bounds ?? null;
+/** The legal ground a wall's item carries as the scene fills it under R80 (the contract's word, src/contracts/world.ts, WorldItem.bounds), or null. */
+export const groundOf = (item: WorldItem): Bounds | null => item.bounds ?? null;
 
 /** The contract's class of a walled map's edge (src/sim/contract/types.ts, SolidClass): the look of the scene's wall items. */
 export const MAP_WALL_CLASS: SolidClass = 'wall';
