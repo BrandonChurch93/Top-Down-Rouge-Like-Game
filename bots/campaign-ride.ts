@@ -17,8 +17,8 @@ import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
 import type { CommandIo, HudStrip, SimApi } from './command';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readCardScore, readModelCampaign, readModelSeeds, readRecipes } from './plan';
-import type { CampaignRule, CardScore, Cited, LevelFacts, ModelCampaign, TargetRow } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readCardScore, readLandArrival, readModelCampaign, readModelSeeds, readRecipes } from './plan';
+import type { CampaignRule, CardScore, Cited, LandArrival, LevelFacts, ModelCampaign, TargetRow } from './plan';
 import { readTargetsMore } from './bands';
 import { playRun } from './play';
 import type { SimLike } from './play';
@@ -135,6 +135,8 @@ export interface CampaignSetup {
   recipes: Record<string, string>;
   order: Cited<string[]>;
   rule: Cited<CampaignRule>;
+  /** The gold the land is come to with (bots/plan.ts, readLandArrival): nothing at the first land. */
+  arrival: LandArrival;
   /** The first seed of the model's cells: the first seed of the first attempt. */
   seedsFrom: number;
   sim: SimApi;
@@ -165,6 +167,7 @@ export function campaignSetup(args: CampaignArgs, sim: SimApi, io: CommandIo, bu
     recipes: readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value,
     order: readBuyOrder(modelText),
     rule: readCampaignRule(modelText),
+    arrival: readLandArrival(io.read(CORRECTED_OUTPUT_FILE), CORRECTED_OUTPUT_FILE, lands.map((l) => l.number), landRow.number),
     seedsFrom: readModelSeeds(modelText).value.from,
     sim,
     io,
@@ -274,14 +277,15 @@ export interface CampaignResult {
 /** The campaign ridden: `rideAttempt` plays an attempt's rides (here in this command, or side by side by the caller). */
 export async function rideCampaign(setup: CampaignSetup, rideAttempt: (ask: AttemptAsk) => AttemptRide[] | Promise<AttemptRide[]> = (ask) => playAttempt(setup, ask)): Promise<CampaignResult> {
   const rides: Record<string, AttemptRide[][]> = {};
-  let rodeBefore = false;
+  // A land past the first is come to by a save that rode the lands before it.
+  let rodeBefore = setup.arrival.after !== null;
   const result = await campaign(setup.levels, setup.rule.value, async (level, attempt, banked) => {
     const played = [...(await rideAttempt({ level, attempt, banked, rodeBefore }))].sort((a, b) => a.seed - b.seed);
     if (played.length !== setup.args.seeds) throw new Error(`${level}, attempt ${attempt + 1}: ${played.length} rides came back of ${setup.args.seeds}`);
     (rides[level] ??= [])[attempt] = played;
     rodeBefore = true;
     return played;
-  });
+  }, setup.arrival.banked);
   return { campaign: result, rides };
 }
 
@@ -311,6 +315,11 @@ const ranksWords = (ranks: Record<string, number>, order: readonly string[]): st
 };
 
 /** The table of a campaign. */
+/** What a head says of the gold a land past the first is come to with (bots/plan.ts, readLandArrival, the PICK there). */
+export function arrivalWords(arrival: LandArrival): string {
+  return `The land is come to with ${show(arrival.banked)} gold banked: the gold the model's campaign has banked by the end of land ${arrival.after} (${arrival.file} l.${arrival.line}), the corrected copy, and not gold the riders banked (${BALANCE_FILE} l.39: the expected rider is the rider of the model's campaign; the riders' own campaign of the lands before is not ridden).`;
+}
+
 export function campaignText(setup: CampaignSetup, result: CampaignResult, rules: string): string {
   const { data, io, order, rule } = setup;
   const balanceText = io.read(BALANCE_FILE);
@@ -325,6 +334,7 @@ export function campaignText(setup: CampaignSetup, result: CampaignResult, rules
     '',
     `Data set ${data.hash}, build ${setup.buildCommit}. ${rules}`,
     '',
+    ...(setup.arrival.after === null ? [] : [`${arrivalWords(setup.arrival)} The gold of the levels after the first is that gold and what the riders banked on the levels of this land before them.`, '']),
     ...harmNotes(setup.levels.map((id) => ({ id, fights: data.level(id).fights }))).flatMap((line) => [line, '']),
     `The model's campaign row of the land, the corrected copy (${model.file} l.${model.line}, ${model.value.seeds} seeds an attempt): ${model.value.ranksOnArrival} ranks on arrival, ${show(model.value.goldByLandEnd)} gold banked by the land's end; the plan's file (${plan.file} l.${plan.line}): ${plan.value.ranksOnArrival} ranks, ${show(plan.value.goldByLandEnd)} gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much ${setup.args.seeds} rides can show. No lever is named here.`,
     '',

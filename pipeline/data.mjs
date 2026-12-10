@@ -94,6 +94,8 @@ console.log(`sound ends: ${c.soundEnds.loops} loops with ${c.soundEnds.lines} li
 }
 console.log(`elite numbers: ${c.eliteNumbers.numbers} on ${c.eliteNumbers.cards} cards in the view of the named elites' attacks, views.eliteAttacks (${c.eliteNumbers.byName} by a named measure, ${c.eliteNumbers.byPlace} by place, ${c.eliteNumbers.byWords} by the plan's words)`);
 console.log(`behaviour numbers: ${c.behaviourNumbers.numbers} on ${c.behaviourNumbers.cards} cards in the view of the behaviours' attacks, views.behaviourAttacks (${c.behaviourNumbers.byName} by a named measure, ${c.behaviourNumbers.byPlace} by place, ${c.behaviourNumbers.byWords + (c.behaviourNumbers.byPattern ?? 0)} by the plan's words, ${c.behaviourNumbers.byCard ?? 0} as another card's)`);
+console.log(`lord numbers: ${c.lordNumbers.numbers} on ${c.lordNumbers.cards} cards of the lords' file in the view of their own, views.lordNumbers (${c.lordNumbers.byName} by a named measure, ${c.lordNumbers.byPlace} by place, ${c.lordNumbers.byWords + (c.lordNumbers.byPattern ?? 0)} by the plan's words)`);
+console.log(`cue numbers: ${c.cueNumbers.numbers} on ${c.cueNumbers.cues} cues of the plan's sound list in the view of their own, views.cueNumbers (each by the plan's words of its row)`);
 console.log(`kit numbers: ${c.kitNumbers.numbers} on ${c.kitNumbers.cards} kit cards in the view of their own, views.kitNumbers (${c.kitNumbers.byPlace} by place, ${c.kitNumbers.byWords + (c.kitNumbers.byPattern ?? 0)} by the plan's words)`);
 console.log(`data set sha256: ${built.manifest.dataSetHash}`);
 for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);

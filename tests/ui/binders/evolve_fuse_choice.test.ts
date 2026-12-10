@@ -16,6 +16,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
+import { plainRuled, ruled } from './g3-rules';
 
 const FIRST = 1;
 const SEED = 1;
@@ -200,12 +201,13 @@ describe('the binder of the choice of a change', () => {
     const closed = createSim(firstRideStart(), SEED, 'computer', buildModules());
     for (const file of FILES) {
       const before = JSON.stringify(file);
-      expect(bound(null, file)).toEqual(file.elements);
+      // No run on hand: the file as carried, but for its rules, which are the kit's whatever is on hand: the pointed rule under the title (line 145), the plain rule over a card's closing line (line 146).
+      expect(bound(null, file)).toEqual(plainRuled(ruled(file.elements)));
       bound(sim.state, file);
       expect(JSON.stringify(file)).toBe(before);
-      // No chest open: the cards are left as the file has them.
+      // No chest open: the cards are left as the file has them, their rules the kit's.
       const cards = (elements: LayoutElement[]) => elements.filter((el) => el.name.startsWith('card '));
-      expect(cards(bound(closed.state, file))).toEqual(cards(file.elements));
+      expect(cards(bound(closed.state, file))).toEqual(cards(plainRuled(file.elements)));
     }
   });
 });

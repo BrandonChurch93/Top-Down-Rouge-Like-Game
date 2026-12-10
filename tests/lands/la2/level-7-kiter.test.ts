@@ -1,0 +1,148 @@
+// The kiter's ride of the seventh level of the second land, Blackwood Weald (level.ts says what is held;
+// ride.ts what is ridden and what the watcher writes down; level-1-kiter.test.ts says why a second rider).
+// One ride, on the real loop.
+//
+// THE PLAN AGAINST THIS RIDE (game-plan/boss-cards/LA2-blackwood-weald.md):
+// - BARE-WING VOLLEY, the Hollowmoon Owl's signature (l.112 to l.117). Sees (l.113): "Only at the second S1
+//   perch ... Six FX6-1 Bolt lines open to the sides, three from each wing at 67, 90 and 113 degrees from the
+//   way it faces (`owl.feather.bank_step_deg` = 23), with a clear approach from the front, a wedge 134 degrees
+//   wide ... `owl.feather.tell_s` = 0.9 s plus the first-loop extension". Happens (l.114):
+//   "`owl.feather.count` = 6, three a side, `owl.feather.width_L` = 0.25 L each to wall,
+//   `owl.feather.travel_s` = 0.3 s. One hit beat, Hit with shared grace".
+//   Held on the marks the watcher saw in its fight, each number read from the data by its name: a volley is
+//   the count of lines laid on one tick, each a Hit, each as wide as the card's, told the card's time or that
+//   and the first loop's extra (none with the extra after one without), live the card's travel; round the
+//   body the six ways lie the card's step apart on each side with the two open wedges between the sides, the
+//   front one and the one behind, each a half turn less two steps; since the volley before it (or the
+//   fight's start) the Owl laid two Swoops at least, and the last mark it laid before a volley is a Swoop.
+//   NOT HELD HERE (the watcher writes down marks, not hits, the ring or the body's facing): "each to wall",
+//   which wedge is the front one, "shared grace", and the whole of Can do (l.115: the stripped wing, the
+//   opening): NOT RIDDEN by this rider as far as the watcher sees.
+// - CROSSED GRAFT, the Hollow Sentinel's signature (l.31 to l.36). Sees (l.32): "A dashed seam
+//   `sentinel.graft.seam_L` = 1.6 L long ... `sentinel.graft.tell_s` = 1.4 s, with the shared first-loop
+//   extension". Happens (l.33): "No damage, solid wall or slow. At the first crossing through the seam ... If
+//   the horse crosses the same seam back before the fill ends ...". The seam is a neutral ground of the fight
+//   (the contract's BossFight.grounds; src/sim/boss/breaker-la2.ts, SEAM_KIND and SEAM_STATES).
+//   Held on the grounds the watcher saw in its fight: each is a seam, a line of the card's length with no
+//   width, that stands the card's tell or that and the first loop's extra (none with the extra after one
+//   without) and is not seen past its end; no seam while another stands; a seam says no state but the two of
+//   the signature, 'returned' never before 'crossed'; no mark of the fight carries the signature's name and
+//   the boss raises no solid in the fight ("No damage, solid wall or slow").
+//   NOT HELD HERE: "within `sentinel.graft.reach_L` = 1.5 L of the rider" (the watcher does not write down
+//   the rider's place); the opening of the crossed roots (l.34) is held only where a seam is seen 'returned',
+//   and the test's line says how many were: with none it is NOT RIDDEN.
+import { describe, expect, it } from 'vitest';
+import { ticksOf } from '../../../src/sim/index';
+import { kitOf, rad } from '../../../src/sim/boss/kit';
+import { SEAM_KIND, SEAM_STATES, crossedGraft } from '../../../src/sim/boss/breaker-la2';
+import { skylordKit } from '../../../src/sim/boss/skylord';
+import { BARE_WING_VOLLEY } from '../../../src/sim/boss/skylord-la2';
+import { data } from '../../sim/integration/bed';
+import { BED_MS, rideLimit } from '../../sim/integration/limits';
+import { landLevel, rideOf } from './level';
+import { land } from './ride';
+import { EPS, NONE, ONE, TWICE, fightOf, isLane, sets, spine, tellsInOrder } from './signs';
+import type { Capsule } from './signs';
+
+rideLimit();
+
+/** The level's place in the second land's list, counted from nought: the seventh. No number of the game. */
+const SEVENTH = 6;
+
+landLevel(SEVENTH, {}, 'kiter');
+
+/** The plan's words for the two roles (the level's rows), the volley's class (l.114), and the ride's rider. */
+const SKYLORD = 'Skylord';
+const BREAKER = 'Breaker';
+const HIT = 'Hit';
+const RIDER = 'kiter';
+/** A half turn and a whole one, in the machine's angle: units, no number of the game. */
+const HALF_TURN = Math.PI;
+const TURN = TWICE * Math.PI;
+/** The signature's name, as its own file gives it to the role. */
+const CROSSED_GRAFT = crossedGraft().name;
+
+describe('the plan against the kiter\'s ride of the seventh level: the Hollowmoon Owl\'s Bare-Wing Volley', () => {
+  it('every volley is the card\'s count of lines on one tick, each a Hit as wide as the card\'s, told and live the card\'s times, three a side the card\'s step apart with the two wedges open, and only after a second Swoop', () => {
+    const { level } = rideOf(SEVENTH, RIDER);
+    const its = fightOf(SEVENTH, RIDER, SKYLORD);
+    const kit = skylordKit(data, land.number);
+    const n = (name: Parameters<typeof data.number>[0]): number => data.number(name);
+    const count = n('owl.feather.count');
+    const step = rad(n('owl.feather.bank_step_deg'));
+    const tell = ticksOf(n('owl.feather.tell_s'));
+    const long = ticksOf(n('owl.feather.tell_s') + kitOf(data, land.number).firstLoopExtraTellS);
+    const travel = Math.max(ONE, ticksOf(n('owl.feather.travel_s')));
+    const lines = its.marks.filter((h) => h.attack === BARE_WING_VOLLEY);
+    expect(lines.length, `it drew its ${BARE_WING_VOLLEY} on this ride`).toBeGreaterThan(NONE);
+    expect(lines.every(isLane), 'every line is told by a capsule').toBe(true);
+    const volleys = sets(lines.filter(isLane), NONE);
+    const others = its.marks.filter((h) => h.attack !== BARE_WING_VOLLEY).sort((a, b) => a.tick - b.tick);
+    let since = its.begun;
+    for (const volley of volleys) {
+      const tick = volley[NONE]!.tick;
+      expect(volley.length, `the volley laid on tick ${tick}: its lines`).toBe(count);
+      for (const line of volley) {
+        expect(line.class, `a line of the volley laid on tick ${tick}: its class`).toBe(HIT);
+        expect(Math.abs(TWICE * line.shape.r - n('owl.feather.width_L')), `a line of the volley laid on tick ${tick}: its width against the card's`).toBeLessThanOrEqual(EPS);
+        expect(line.liveAt - line.tick, `a line of the volley laid on tick ${tick}: told as the first of its volley`).toBe(volley[NONE]!.liveAt - tick);
+        expect(line.endAt - line.liveAt, `a line of the volley laid on tick ${tick}: the ticks it is live`).toBe(travel);
+      }
+      // The six ways round the body, and the turns between neighbours: four of the card's step, and the two wedges.
+      const ways = volley.map((l) => Math.atan2(l.shape.y1 - l.shape.y0, l.shape.x1 - l.shape.x0)).sort((a, b) => a - b);
+      const gaps = ways.map((a, i) => (i + ONE < ways.length ? ways[i + ONE]! - a : ways[NONE]! + TURN - a)).sort((a, b) => a - b);
+      const wedge = HALF_TURN - TWICE * step;
+      const want = [...Array.from({ length: count - TWICE }, () => step), wedge, wedge].sort((a, b) => a - b);
+      expect(gaps.length).toBe(want.length);
+      gaps.forEach((g, i) => expect(Math.abs(g - want[i]!), `the volley laid on tick ${tick}: the turn between two neighbour lines, the ${i}th smallest, against the card's`).toBeLessThanOrEqual(EPS));
+      // "Only at the second S1 perch": two Swoops at least since the volley before, and a Swoop the last mark before it.
+      const before = others.filter((h) => h.tick >= since && h.tick < tick);
+      expect(before.filter((h) => h.attack === kit.swoop.name).length, `the volley laid on tick ${tick}: the ${kit.swoop.name}s it laid since tick ${since}`).toBeGreaterThanOrEqual(TWICE);
+      expect(before[before.length - ONE]?.attack, `the volley laid on tick ${tick}: the last mark it laid before it`).toBe(kit.swoop.name);
+      since = tick;
+    }
+    const extra = tellsInOrder('the volley', volleys.map((v) => ({ tick: v[NONE]!.tick, told: v[NONE]!.liveAt - v[NONE]!.tick })), tell, long);
+    console.log(`  ${level.id}, ${its.card} (${its.body}), ${BARE_WING_VOLLEY}: ${volleys.length} volleys of ${count} lines, ${extra} told with the first loop's extra (${long} ticks), the others ${tell}; live ${travel} ticks`);
+  }, BED_MS);
+});
+
+describe('the plan against the kiter\'s ride of the seventh level: the Hollow Sentinel\'s Crossed Graft', () => {
+  it('every seam is a line of the card\'s length with no width that stands the card\'s tell and no longer, one at a time, with no state but the signature\'s two in their order; no mark and no solid of the fight is the graft\'s', () => {
+    const { level } = rideOf(SEVENTH, RIDER);
+    const its = fightOf(SEVENTH, RIDER, BREAKER);
+    const n = (name: Parameters<typeof data.number>[0]): number => data.number(name);
+    const tell = ticksOf(n('sentinel.graft.tell_s'));
+    const long = ticksOf(n('sentinel.graft.tell_s') + kitOf(data, land.number).firstLoopExtraTellS);
+    const seams = [...its.grounds].sort((a, b) => a.since - b.since);
+    expect(seams.length, `it drew its ${CROSSED_GRAFT} on this ride`).toBeGreaterThan(NONE);
+    const [crossed, returned] = SEAM_STATES;
+    let until = its.begun;
+    let wereCrossed = NONE;
+    let wereReturned = NONE;
+    for (const seam of seams) {
+      expect(seam.kind, `the ground laid on tick ${seam.since}: its kind`).toBe(SEAM_KIND);
+      const shape = seam.shape as Capsule;
+      expect(shape.kind, `the seam laid on tick ${seam.since}: its shape`).toBe('capsule');
+      expect(shape.r, `the seam laid on tick ${seam.since}: its width`).toBe(NONE);
+      expect(Math.abs(spine(shape) - n('sentinel.graft.seam_L')), `the seam laid on tick ${seam.since}: its length against the card's`).toBeLessThanOrEqual(EPS);
+      expect(seam.since, `the seam laid on tick ${seam.since}: no sooner than the end of the seam before it`).toBeGreaterThanOrEqual(until);
+      expect(seam.tick, `the seam laid on tick ${seam.since}: first seen on the tick it says it began`).toBe(seam.since);
+      expect(seam.lastTick, `the seam laid on tick ${seam.since}: last seen before its end`).toBeLessThan(seam.until);
+      until = seam.until;
+      const said = seam.states.map((s) => s.state);
+      for (const s of said) expect([crossed, returned], `the seam laid on tick ${seam.since}: a state it said`).toContain(s);
+      if (said.includes(returned)) {
+        expect(said.indexOf(crossed), `the seam laid on tick ${seam.since}: '${crossed}' said before '${returned}'`).toBe(NONE);
+        wereReturned += ONE;
+      }
+      if (said.includes(crossed)) wereCrossed += ONE;
+    }
+    // A seam that was not crossed back stands its tell; one crossed back may end sooner or later by the opening, and is not held to it.
+    const plainOnes = seams.filter((s) => !s.states.some((x) => x.state === returned));
+    const extra = tellsInOrder('the seam', plainOnes.map((s) => ({ tick: s.since, told: s.until - s.since })), tell, long);
+    // "No damage, solid wall or slow" (l.33).
+    expect(its.inside.filter((h) => h.attack === CROSSED_GRAFT).map((h) => h.tick), `the ticks of marks named ${CROSSED_GRAFT}`).toEqual([]);
+    expect(its.solids.map((b) => b.tick), 'the ticks of solids the boss raised in the fight').toEqual([]);
+    console.log(`  ${level.id}, ${its.card} (${its.body}), ${CROSSED_GRAFT}: ${seams.length} seams, ${extra} with the first loop's extra (${long} ticks), the others ${tell}; ${wereCrossed} crossed, ${wereReturned} crossed back${wereReturned === NONE ? ' (the opening of the crossed roots: NOT RIDDEN)' : ''}`);
+  }, BED_MS);
+});

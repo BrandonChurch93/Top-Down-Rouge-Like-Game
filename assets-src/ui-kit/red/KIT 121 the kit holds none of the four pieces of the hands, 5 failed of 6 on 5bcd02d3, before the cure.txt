@@ -1,0 +1,87 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts (6 tests | 5 failed) 9245ms
+   ❯ the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) (6)
+     × builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved 13ms
+     × each row says what the hand's own record says of the picture: its size, its ends or its slices 1ms
+     × the panel's frame drawn anew has the kept frame's size, slices and scale as it ships, and what lies behind it is the kept row's; the kept row stays as it is 0ms
+     × the plain rule is of the arm's take; the card's ribbon stands in the place of the record's own picture of that name, a fault, and has a measured face 2ms
+     × NO RIDE HOLDS ONE YET: its screens wait for it, no code lays it, it is of the menus, and the table of a ride's base names it as let go alone 1ms
+     ✓ each hand's own script finds his picture what it makes now, where python3 with Pillow answers 9224ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) > builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved
+AssertionError: panel.frame.anew: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.hands.test.ts:61:25
+     59|       const hand = HANDS[name];
+     60|       const row = parts[name]!;
+     61|       expect(row, name).toBeDefined();
+       |                         ^
+     62|       expect(row.kind, name).toBe(hand.kind);
+     63|       expect(row.status, name).toBe('not approved');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) > each row says what the hand's own record says of the picture: its size, its ends or its slices
+AssertionError: well.lined: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.hands.test.ts:76:25
+     74|       if (record === null) continue;
+     75|       const row = parts[name]!;
+     76|       expect(row, name).toBeDefined();
+       |                         ^
+     77|       expect(record.status, name).toBe('not approved');
+     78|       expect(row.kind, name).toBe(record.kind);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) > the panel's frame drawn anew has the kept frame's size, slices and scale as it ships, and what lies behind it is the kept row's; the kept row stays as it is
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.hands.test.ts:90:18
+     88|     const anew = parts['panel.frame.anew']!;
+     89|     const kept = parts[KEPT]!;
+     90|     expect(anew).toBeDefined();
+       |                  ^
+     91|     expect(anew.size).toEqual(kept.size);
+     92|     expect(anew.slice).toEqual(kept.slice);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) > the plain rule is of the arm's take; the card's ribbon stands in the place of the record's own picture of that name, a fault, and has a measured face
+AssertionError: expected undefined to be 'original/takes/divider_t1.png' // Object.is equality
+
+- Expected:
+"original/takes/divider_t1.png"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts:106:42
+    104|
+    105|   it('the plain rule is of the arm\'s take; the card\'s ribbon stands …
+    106|     expect(binds['divider.plain']?.take).toBe(binds[ARM]!.take);
+       |                                          ^
+    107|     const ribbon = kit['ribbon.card']!;
+    108|     expect(ribbon).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a row beside what stands, a working picture not approved (KIT 121) > NO RIDE HOLDS ONE YET: its screens wait for it, no code lays it, it is of the menus, and the table of a ride's base names it as let go alone
+AssertionError: panel.frame.anew: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.hands.test.ts:120:25
+    118|     for (const name of NAMES) {
+    119|       const row = parts[name]!;
+    120|       expect(row, name).toBeDefined();
+       |                         ^
+    121|       const laid = (LAID_BY_CODE as Record<string, { screens: string[]…
+    122|       expect(laid, name).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  23:25:56
+   Duration  12.67s (tests 74%, import 25%)
+

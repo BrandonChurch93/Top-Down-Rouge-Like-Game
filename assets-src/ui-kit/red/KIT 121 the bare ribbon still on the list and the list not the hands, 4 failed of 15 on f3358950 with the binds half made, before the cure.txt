@@ -1,0 +1,108 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 2 failed) 7395ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is three of the lead's four and the four pieces of the hands, and neither the lock's cut, the elite's arrow nor the chest's bare ribbon, each with his ruling, what proves it undrawn and what takes it off the list 12ms
+     × each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 865ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 14ms
+     ✓ no file of code under src names one of them by its whole name 539ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5081ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 1ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 41ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 811ms
+     ✓ on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 26ms
+ ❯ tests/world/kit/ui_kit.bare.test.ts (5 tests | 2 failed) 13203ms
+   ❯ the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) (5)
+     × builds with no fault; the row is a plate of the tall ribbon's size, caps and take, a working picture, not approved 10ms
+     ✓ ships the script's picture byte for byte 2ms
+     × A RIDE HOLDS IT: the chest waits for it, it stands on no list of what is let go, and the table of a ride's base counts it 2ms
+     ✓ its face is measured on its own picture: nearer the rim than the tall ribbon's at both ends, the tall ribbon's up and down 0ms
+     ✓ the kit's own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers 13180ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > builds with no fault; the row is a plate of the tall ribbon's size, caps and take, a working picture, not approved
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/divider.plain.png: let go at a land's load, a PNG, and assets-src/ui-kit/lossless/index.json holds no row of it (run node pipeline/art/ui_kit.lossless.mjs)",
++   "kit/panel.frame.anew.png: let go at a land's load, a PNG, and assets-src/ui-kit/lossless/index.json holds no row of it (run node pipeline/art/ui_kit.lossless.mjs)",
++   "kit/ribbon.card.png: let go at a land's load, a PNG, and assets-src/ui-kit/lossless/index.json holds no row of it (run node pipeline/art/ui_kit.lossless.mjs)",
++   "kit/well.lined.png: let go at a land's load, a PNG, and assets-src/ui-kit/lossless/index.json holds no row of it (run node pipeline/art/ui_kit.lossless.mjs)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.bare.test.ts:42:25
+     40| describe('the chest\'s ribbon with no rivets, the tall ribbon\'s own p…
+     41|   it('builds with no fault; the row is a plate of the tall ribbon\'s s…
+     42|     expect(made.faults).toEqual([]);
+       |                         ^
+     43|     const row = parts[BARE]!;
+     44|     const tall = parts[TALL]!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > A RIDE HOLDS IT: the chest waits for it, it stands on no list of what is let go, and the table of a ride's base counts it
+AssertionError: expected [ 'plate.boss_name.tall', …(7) ] to not include 'section.strip.iron.tall.bare'
+ ❯ tests/world/kit/ui_kit.bare.test.ts:70:71
+     68|     expect(row.awaited_by).toEqual(['chest']);
+     69|     expect(row.asked_by ?? []).toEqual([]);
+     70|     expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.…
+       |                                                                       ^
+     71|     expect(row.hold).toBe(HOLDS[0]);
+     72|     // What is held for a ride ships as a PNG (the lossless WebP is of…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is three of the lead's four and the four pieces of the hands, and neither the lock's cut, the elite's arrow nor the chest's bare ribbon, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: expected [ 'divider.plain', …(7) ] to deeply equal [ 'divider.plain', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,8 @@
+    "icon.chevrons.danger",
+    "light.ray.not_approved",
+    "panel.frame.anew",
+    "plate.boss_name.tall",
+    "ribbon.card",
++   "section.strip.iron.tall.bare",
+    "well.lined",
+  ]
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:94:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too
+AssertionError: well.lined: a screen of a ride waits for it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:111:114
+    109|       const row = parts[name];
+    110|       expect(row, name).toBeDefined();
+    111|       expect((row!.awaited_by ?? []).some((s) => going.includes(s)), `…
+       |                                                                                                                  ^
+    112|       expect(held.askedBy.get(row!.file), `${name}: no carried layout …
+    113|       expect((row!.built_into ?? []).length, name).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 11 passed (15)
+   Start at  23:49:55
+   Duration  16.47s (tests 78%, import 21%, transform 1%)
+

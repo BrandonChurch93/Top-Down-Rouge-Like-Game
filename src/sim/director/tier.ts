@@ -9,9 +9,9 @@
 // govern new arrivals, not removal of prior-wave bodies"; l.645, "Previously living bodies retain their
 // scripts"). What a tougher body does is its cards' (l.717, "Changes are in each card"); nothing of health,
 // damage or experience moves with it (the lead's ruling of Dec 7, 2026, 9:22 AM MT, reading (a)).
-import { roleCaps } from '../../data/index';
+import { roleCaps, tougherTierFromS } from '../../data/index';
 import type { Ctx, DataId, EnemyForm, JsonObject, LevelData, SimData, State } from '../contract/index';
-import { minutePlan, minuteRule, newRoles, profilesByMinute, slotRoles, taughtBodies } from './plan-of-level';
+import { minutePlan, newRoles, profilesByMinute, slotRoles, taughtBodies } from './plan-of-level';
 
 /**
  * The step of the tier a level stands on, by the plan's four sentences:
@@ -50,21 +50,20 @@ export function learnedRoles(data: SimData, level: LevelData): string[] {
 
 /**
  * The first block of a level past its opening pursuit rows, as the number of its minute; -1 where the level
- * holds none. The opening pursuit rows are the leading rows that write no role but a lesson's name and the
- * pursuit pair (the two roles the rule's empty required slot tries, l.645: the Pack Flanker and the Swarmer).
- * PICK (the pick 1; l.717, "From minute 3", a number the data holds nowhere; the lead's word of Dec 7, 2026,
- * 9:44 AM MT: "YOUR PICK YES, a working pick ..., no number typed"): the minute 3 is read as the 180 s of
- * the wave clock, the table's own row "180 s (3:00)" (l.659), and found by the rows: the first row that
- * writes a role other than a lesson's name, the Swarmer or the Pack Flanker. tests/sim/director/
- * tier-plan.test.ts holds that this read gives the plan's own minute on level 6 of the first land. The same
- * read gives l.719's "Start with plain pursuit". To undo: a number of the data in the place of this read.
+ * holds none: the first block whose row starts at or after the second the data names for the tier's start
+ * (ENEMIES-behaviours.md l.717, "From minute 3"; src/data, tougherTierFromS, the start of the minute
+ * pattern's row of that minute; the keeper's row O2421).
+ * The pick 1 is retired with this read: until the data named the second it was found by the rows (the first
+ * row that writes a role other than a lesson's name, the Swarmer or the Pack Flanker), by the lead's word of
+ * Dec 7, 2026, 9:44 AM MT ("a working pick ..., no number typed"). tests/sim/director/tier-start.test.ts holds
+ * that the two reads give one block on every level of every land, so no arrival moved.
+ * The same block gives l.719's "Start with plain pursuit" on the levels after the cap's (the pick 7).
  */
 export function firstPastPursuit(data: SimData, level: LevelData): number {
-  const rule = minuteRule();
-  const opening = (role: string): boolean => rule.lessons.includes(role) || rule.emptyRequiredSlot.includes(role);
+  const from = tougherTierFromS();
   return profilesByMinute(data, level).findIndex((_, minute) => {
     const row = minutePlan(data, level, minute).row;
-    return row !== null && row.slots.some((slot) => slot.alternatives.some((alt) => !opening(alt.role)));
+    return row !== null && row.startS >= from;
   });
 }
 

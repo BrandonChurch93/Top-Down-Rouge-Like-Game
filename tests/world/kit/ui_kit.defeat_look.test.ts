@@ -21,7 +21,7 @@ import { ART_OF, bind as bindResults } from '../../../src/ui/binders/results';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import type { State } from '../../../src/sim/contract/index';
-import { WINDOW_NAMES, composed, layoutFile, makeCore } from '../../app/helpers';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, toDefeat } from '../../app/helpers';
 import { carried, composedOf, type Carried } from '../../ui/binders/g2-kit';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
@@ -38,8 +38,8 @@ const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
 /** Victory's carried file, whose own dim is the black it keeps. */
 const VICTORY = ['victory', 'victory_first_clear'] as const;
-/** The way to a Defeat: a ride of the first level ended by End the run (as tests/app/results.test.ts walks it). */
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/** The way to a Defeat: a ride of the first level ended by a real death (tests/app/helpers `toDefeat`, as
+ * tests/app/results.test.ts walks it); End the run goes to the Main menu and is no way here. */
 /** The two blacks by their names in src/data/ui/styles.json: Defeat's is the black of a prompt over a menu
  * (`"dim": true`), Victory's its own. */
 const BLACK = { defeat: styles.dim_layer.color, victory: styles.dim_layer_victory.color };
@@ -58,7 +58,7 @@ function defeated(window?: string): Core {
   const core = makeCore(window);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   expect(core.screen().id, window).toBe(SCREEN);
   return core;
 }

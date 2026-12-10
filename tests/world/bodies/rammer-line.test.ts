@@ -29,8 +29,14 @@ const HEAVY = 'Heavy';
 /** The lead's own word for a weak tell (Dec 5, 2026, 2:15 AM MT: "a tell that passes in 4 steps is weak whatever is painted"): the test's, no number of the game. */
 const WEAK_STEPS = 4;
 
-interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; frames: { name: string; file: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }
+interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: [number, number]; edge?: string; frames: { name: string; file: string }[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[] }
 const partOf = (): Part => JSON.parse(readFileSync(`assets-src/${B.part}/part.json`, 'utf8')) as Part;
+/**
+ * THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; assets-src/body-common/bake.py; the giants painter's
+ * bake of b35ebd5a): the pack says the part's word of every frame of the part (src/world/sheets/pack.ts), and so does
+ * a book of this file, as tests/world/bodies/sapper.test.ts's does. Read from part.json, never typed here.
+ */
+const said = (): { baked?: true } => (partOf().edge === 'baked' ? { baked: true } : {});
 /** How many keys of each clip stand cut in his folder (`<clip>-<n>.png`). */
 function cut(): Record<string, number> {
   const out: Record<string, number> = {};
@@ -102,7 +108,7 @@ describe('the Battering Rammer\'s body', () => {
       if (!name.startsWith(`${B.part}/`)) return null;
       if (!named.has(name)) { missing.add(name); return null; }
       asked.add(name);
-      return { wL: 1, hL: 1, ax: 1 / 2, ay: 1 };
+      return { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...said() };
     };
     const paint = regularPainter(body, book);
     const laid: string[] = [];
@@ -121,6 +127,8 @@ describe('the Battering Rammer\'s body', () => {
     for (let now = 0; now < c.arrival.ticks; now++) paint(item({ since: 0 }), sinkAt(now));
     for (let now = 0; now <= c.death.ticks; now++) paint(item({ deadAt: 0 }), sinkAt(now));
     expect([...missing]).toEqual([]);
+    // a baked part is ONE picture a draw: no `edge-` frame is laid, and its part.json names none
+    if (part.edge === 'baked') expect([laid.filter((f) => f.includes('/edge-')), [...named].filter((n) => n.includes('/edge-'))]).toEqual([[], []]);
     // every plain and outline frame the part names for the pack is asked at least once: no key lies in the pack unread
     expect([...named].filter((n) => !asked.has(n) && !makeable(n.slice(B.part.length + 1)))).toEqual([]);
     // and a hit's flash is made at the draw from the plain frame (flash.ts): written down under its flash name, never asked of the book
@@ -133,7 +141,7 @@ describe('the Battering Rammer\'s body', () => {
   // l.207: "W3 holds a taut line, no creeping"). MEASURED by the painter itself, a step of the rules at a time.
   it('shows a key of his wind-up at every step of the tell, the first at its first step, the last held from the plan\'s share of it to the charge', () => {
     const named = new Set(partOf().frames.map((f) => `${B.part}/${f.name}`));
-    const book: FrameBook = (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : named.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 } : null);
+    const book: FrameBook = (name) => (name === SHADOW_FRAME ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1 / 2 } : named.has(name) ? { wL: 1, hL: 1, ax: 1 / 2, ay: 1, ...said() } : null);
     const paint = regularPainter(body, book);
     const a = body.clips.attacks.get(B.card)!;
     const m = codeMotionOfRegular();

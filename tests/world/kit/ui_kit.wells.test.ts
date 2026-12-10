@@ -437,7 +437,8 @@ describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 
       if (typeof record.proposal === 'string') {
         expect(record.proposal, name).toContain('PROPOSAL');
         expect(row.proposal, name).toBe(record.proposal);
-        expect(row.status, name).toBe(record.status);
+        // (A row the lead keeps by code, KIT 120b, says his ruling and holds the record's word beside it: `record_status`.)
+        expect(row.ruled !== undefined ? row.record_status : row.status, name).toBe(record.status);
         expect(row.status, name).not.toBe('approved');
       } else expect(row.proposal, name).toBeUndefined();
     }

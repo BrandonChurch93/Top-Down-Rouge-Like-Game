@@ -10,7 +10,7 @@ import { hashState } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { atWindowItself, idByName, rulesOf, walkerOf } from './bed';
+import { atWindowItself, idByName, restsOf, walkerOf } from './bed';
 
 const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -60,10 +60,11 @@ function ride(name: string, freeze: boolean): Ride {
       expect(whole(o.pos.x) && whole(o.pos.y) && whole(o.vel.x) && whole(o.vel.y), `${name}: a body's place at tick ${at}`).toBe(true);
     }
     for (const h of hazardsOf(bed, e) as Hazard[]) {
-      // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest):
-      // no mark of the hand, and it rests for a land's rule one of the cards lays.
+      // The rest of a site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest) or by the
+      // hand itself for its own glyph (./bed.ts restsOf): no mark of the hand, and it rests for a land's rule
+      // or an own patch one of the cards lays.
       if (h.own['rest'] === true) {
-        expect(rulesOf(cards), `${name}: a rest of ${h.attack}`).toContain(h.attack);
+        expect(restsOf(cards), `${name}: a rest of ${h.attack}`).toContain(h.attack);
         continue;
       }
       laid.add(h.attack);

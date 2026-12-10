@@ -125,6 +125,21 @@ export interface BombardierSeams extends BeatSeams {
   /** Told when rings have locked (they passed the check): as they stand, `nth` the number of the first. */
   locked?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack, nth: number, rings: Keg[]): void;
   /**
+   * Asked at each call of helpers (the loop's own, l.362, and a beat's own at its places), before any is
+   * born and only where the cap leaves room: `behaviour` is the helpers' (the kit's, or the beat's), `marks`
+   * the places they would enter on (the kit's points of the ring wall, or the beat's own), `room` how many
+   * the cap leaves room for. The answer's marks stand in the place of them, in their order: one helper a
+   * mark, never more born than the room; null leaves them as they are. The frame still moves a mark the
+   * rider stands too near (l.108, boss_helper_clearance_L; role.ts, Frame.helper).
+   */
+  calls?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, marks: Vec[], room: number): Vec[] | null;
+  /**
+   * Told each helper born of a call, on the tick of its birth, after the frame has put it on its mark:
+   * `nth` is its number among the helpers born of that call, from 0 (a mark the frame gave no body for
+   * takes none). The signature may write in the helper's own bag (what its land's rule reads at birth).
+   */
+  called?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, helper: Enemy, nth: number): void;
+  /**
    * Asked when a blast catches a helper, before it dies: true when the signature takes the helper for its
    * own (it does not die of this blast; what becomes of it is the signature's).
    */
@@ -578,10 +593,20 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   /** "Helpers: up to 3 of the land's Swarmers ..., called at the start of each loop" (l.362): as many as the cap leaves room for. */
   function callHelpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number, at: Vec[] | null = null): void {
     const kit = kitFor(state, ctx);
+    const seams = seamsFor(state);
     let room = Math.min(count, kit.helperCap - liveHelpers(state));
-    for (const mark of at ?? entryMarks(state, fight, body, kit)) {
+    const kitMarks = at ?? entryMarks(state, fight, body, kit);
+    // The signature's seam (BombardierSeams.calls): asked only where a helper can be born, so that a call
+    // the cap leaves no room for is nothing to it; with no seam, or its null, the marks are the kit's.
+    const marks = room > 0 ? (seams?.calls?.(state, ctx, fight, body, behaviour, kitMarks, room) ?? kitMarks) : kitMarks;
+    let nth = 0;
+    for (const mark of marks) {
       if (room <= 0) break;
-      if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;
+      const born = frame.helper(state, ctx, fight, behaviour, mark);
+      if (!born) continue;
+      room -= 1;
+      seams?.called?.(state, ctx, fight, body, born, nth);
+      nth += 1;
     }
   }
 
@@ -947,6 +972,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       marks.push(shape);
       if (soonest === null || liveAt < soonest) soonest = liveAt;
     };
+    // WHY wholeOf (the keeper's row O1979, weighed Dec 9, 2026; the words above, "a hole filled"): the
+    // frame's check takes whole shapes alone (role.ts, Frame.wayOut) and Frame takes no new door, so a hole
+    // cannot be handed to it. Filled, the check finds no way out through the hole and may answer false
+    // where a way stood: wrong toward raising no solid only, never toward a solid that boxes the knight in.
     for (const h of state.hazards) if (h.owner === 'boss' && h.phase === 'tell' && tick < h.liveAt) count(wholeOf(h.shape), h.liveAt);
     const hazards = marks.length;
     for (const t of bombardierOwn(fight).told ?? []) {

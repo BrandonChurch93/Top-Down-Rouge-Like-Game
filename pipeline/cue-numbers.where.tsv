@@ -1,0 +1,16 @@
+card	key	read
+B007	lastSeconds	name/last (\w+) seconds/
+B179	entryKey	plays_when/^(\w+) entry pose/
+B319	entryKey	plays_when/\(Entry key (\d+),/
+B319	lostInTheDustKey	plays_when/Lost in the Dust key (\d+)\)/
+B317	lostInTheDustKey	plays_when/Lost in the Dust window \(key (\d+)\)/
+B064	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B219	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B262	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B294	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B315	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B323	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B340	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B403	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B612	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B696	entryKey	plays_when/[Ee]ntry \w+ (\d+)/

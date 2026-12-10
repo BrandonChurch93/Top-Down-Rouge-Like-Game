@@ -14,8 +14,9 @@
 //                              (a Level Up hand in it is held 2.5 s by the recorder and the clip plays longer
 //                              by the held pictures: tools/views.mjs, HAND_HELD; the line and the record say so)
 //   --no-still                 the clip alone
-//   --scroll end               the still with the list under the window's middle turned to its end, as a
-//                              player's mouse wheel turns it; the list is turned back after the still
+//   --scroll end               the still with the screen's list turned to its end, as a player's mouse
+//                              wheel turns it, where the hand finds it (the window's middle first: tools/lib/
+//                              game-page.mjs, WHEEL_PLACES); the list is turned back after the still
 //   --after-end <calls>        the still that many calls of the loop after the ride's last step, inside the
 //                              death moment and before the end's screen stands (the place must be the ride's
 //                              last step, and the ride must end by a death): the knight's fall, call by call
@@ -164,7 +165,8 @@ export async function list(a) {
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, 'judged-list.md'), text);
   writeJson(`${out}/judged-list.json`, record({ made: mt(), config: CONFIG, views: made.views, set: made.set, units: made.units, unitsWhole: made.unitsWhole, waiting: made.waiting, rows: made.rows, rides }));
-  const faults = made.rows.filter((r) => !r.set && r.seed !== null);
+  // A view of a screen on the save of a ride (`ridden`) names a replay too: one missing or outgrown is a fault.
+  const faults = made.rows.filter((r) => !r.set && (r.seed !== null || typeof r.ridden === 'string'));
   for (const r of faults) console.error(`view: FAIL  ${r.unit} ${r.viewWord}: ${r.state}`);
   console.error(`view: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${countLine(made)} Kept: ${out}/judged-list.md`);
   return faults.length === 0 ? 0 : 1;

@@ -13,16 +13,15 @@ import { COMMITTED } from '../../src/ui/kit-register';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { nameOf, words } from '../../src/ui/words';
 import showcase from '../../config/showcase.json';
-import { WINDOW_NAMES, composed, layoutFile, makeCore } from './helpers';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, toDefeat } from './helpers';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
-/** A ride of the first level ended by End the run: the Defeat. */
+/** A ride of the first level ended by a real death (./helpers `toDefeat`): the Defeat. */
 function defeated(window: string): Core {
   const core = makeCore(window);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   return core;
 }
 const ASKED = STOOD_FOR as Record<string, string>;
