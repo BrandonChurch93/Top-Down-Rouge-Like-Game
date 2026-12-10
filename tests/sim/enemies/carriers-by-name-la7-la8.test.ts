@@ -9,16 +9,19 @@
 // views.landRuleCarriers and as the words fileBody, boltBody and ramBody (views.landRuleWords).
 // Lent by the land rules' builder (his yes of Dec 10, 2026, 9:23 AM MT) for these four names alone; his word to
 // hold: the Formation's carriers and giants are asked by role, never by a place in the table; a giant's role is
-// its body's. NOT LENT, and so not held here: glamour.ts's GLAMOUR_NAMED and GLAMOUR_FIGHT_HOUNDS (an elite's
-// and a fight's names; the data holds no word for them yet).
+// its body's. LENT AFTER (his yes of Dec 10, 2026, 10:08 AM MT), with the data's keys standing: glamour.ts's
+// GLAMOUR_NAMED (the named elite that carries the Glamour: the `elites` of the rule in views.landRuleCarriers,
+// read from his attack card, game-plan/ENEMIES-elites.md l.439) and GLAMOUR_FIGHT_HOUNDS (the fight whose hounds
+// carry it and their body: landRuleFightOf, read from game-plan/boss-cards/LA7-gloaming-glade.md l.199); the two
+// names keep their words and their shapes.
 // Every expected name is read from the made data; none is typed here.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { landRuleAttackWord, landRuleCarriersOf, landRuleGiantOf, rosters, views } from '../../../src/data/index';
+import { landRuleAttackWord, landRuleCarriersOf, landRuleFightOf, landRuleGiantOf, rosters, views } from '../../../src/data/index';
 import type { LandRuleCarrierRule, LandRuleWordCard } from '../../../src/data/index';
 import { FORMATION_CARRIERS, FORMATION_GIANTS, FORMATION_RULE } from '../../../src/sim/enemies/formation';
-import { GLAMOUR_CARRIERS, GLAMOUR_GIANTS, GLAMOUR_RULE } from '../../../src/sim/enemies/glamour';
+import { GLAMOUR_CARRIERS, GLAMOUR_FIGHT_HOUNDS, GLAMOUR_GIANTS, GLAMOUR_NAMED, GLAMOUR_RULE } from '../../../src/sim/enemies/glamour';
 
 /** A file read from the disk is given this long (the rule of the limits: a named number of its own). */
 const READ_LIMIT_MS = 60_000;
@@ -99,5 +102,39 @@ describe('the carriers of the land rules of Lands 7 and 8 are asked of the data'
     // a giant's role is its body's
     expect(FORMATION_GIANTS).toEqual({ file: landRuleGiantOf(rule(FORMATION_RULE), word('fileBody')), ram: landRuleGiantOf(rule(FORMATION_RULE), word('ramBody')) });
     expect(Object.values(FORMATION_GIANTS).sort()).toEqual(formation.giants.map((g) => g.name).sort());
+  });
+});
+
+/** The names of the fights whose helpers carry a rule, as the data holds them (a boss is no body of the rosters). */
+const FIGHTS = [...new Set(views.landRuleCarriers.order.flatMap((r) => landRuleCarriersOf(r).fights.map((f) => f.fight)))];
+/** The two names of the second loan. */
+const LENT_AFTER: readonly string[] = ['GLAMOUR_NAMED', 'GLAMOUR_FIGHT_HOUNDS'];
+
+describe('the named elite and the fight\'s hounds that carry the Glamour are asked of the data', () => {
+  it('neither name is given the name of a body, a giant or a fight by hand', { timeout: READ_LIMIT_MS }, () => {
+    expect(FIGHTS.length).toBeGreaterThan(0);
+    const code = withoutComments(fs.readFileSync(path.join(ROOT, 'src/sim/enemies/glamour.ts'), 'utf8'));
+    const typed: string[] = [];
+    for (const name of LENT_AFTER) {
+      const from = code.indexOf(`export const ${name}`);
+      expect(from, name).toBeGreaterThanOrEqual(0);
+      expect(code.indexOf(`export const ${name}`, from + 1), `${name} stands once`).toBe(-1);
+      const statement = code.slice(from, code.indexOf('\n', from));
+      // RED CONTROL: the statement is whole: it gives a value and ends
+      expect(statement.includes('=') && statement.trimEnd().endsWith(';'), statement).toBe(true);
+      for (const word of [...NAMES, ...FIGHTS]) if (statement.includes(word)) typed.push(`${name}: ${word}`);
+    }
+    expect(typed).toEqual([]);
+  });
+
+  it('the two are the data\'s, with the words and the shapes they had', { timeout: READ_LIMIT_MS }, () => {
+    const glamour = landRuleCarriersOf(rule(GLAMOUR_RULE));
+    expect(GLAMOUR_NAMED).toEqual(glamour.elites);
+    expect(GLAMOUR_NAMED.length).toBeGreaterThan(0);
+    // the fight and its hounds' body, the one fight of the rule; the body is one of the rule's own
+    expect(GLAMOUR_FIGHT_HOUNDS).toEqual(landRuleFightOf(rule(GLAMOUR_RULE)));
+    expect(Object.keys(GLAMOUR_FIGHT_HOUNDS).sort()).toEqual(['body', 'fight']);
+    expect(GLAMOUR_CARRIERS).toContain(GLAMOUR_FIGHT_HOUNDS.body);
+    expect(FIGHTS).toContain(GLAMOUR_FIGHT_HOUNDS.fight);
   });
 });
