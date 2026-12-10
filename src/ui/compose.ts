@@ -936,8 +936,8 @@ const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (e
 
 /** A stretch along one way of a window: where a thing begins and where it ends. */
 interface Span { from: number; to: number }
-/** True of a thing that holds words: it, or a thing laid in it that is not hidden, names a text. */
-const holdsWords = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined || (el.children ?? []).some((kid) => kid.hidden !== true && holdsWords(kid));
+/** True of a thing that holds words: it, or a thing laid in it that is not hidden, names a text, or a name of the data (`name_id`: a land's name on a chip of the Bestiary's row; before it eight of that row's nine chips were no heads and lay in the first one's site). */
+const holdsWords = (el: LayoutElement): boolean => el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined || (el.children ?? []).some((kid) => kid.hidden !== true && holdsWords(kid));
 const spanOf = (el: LayoutElement, way: 'x' | 'y'): Span => (way === 'x' ? { from: el.box![0]!, to: el.box![0]! + el.box![2]! } : { from: el.box![1]!, to: el.box![1]! + el.box![3]! });
 /** Two things of one window lie on each other: their boxes share more than an edge. */
 const liesOn = (a: LayoutElement, b: LayoutElement): boolean => (['x', 'y'] as const).every((way) => spanOf(a, way).from < spanOf(b, way).to && spanOf(b, way).from < spanOf(a, way).to);
@@ -955,7 +955,7 @@ const liesOn = (a: LayoutElement, b: LayoutElement): boolean => (['x', 'y'] as c
  * no part of the land before it): the pole, the flag, the knight where he stands. By where a thing lies, not
  * by where the file lays it: the binder moves the knight's box alone (src/ui/binders/world_map.ts). A control
  * that holds no words (the flag) has the site of the head it stands in. A row of chips has heads alone, so no
- * chip has a site, and the row keeps its own rule. To undo: return null.
+ * chip has a site, and the row keeps its own rule (`clearOfFade`, where it fades at its sides). To undo: return null.
  */
 function siteOf(home: LayoutElement, heads: readonly LayoutElement[], el: LayoutElement, way: 'x' | 'y'): Span | null {
   const things = (home.children ?? []).filter((kid) => kid.hidden !== true && kid.box !== undefined);
@@ -998,6 +998,39 @@ function broughtTo(site: Span, room: number, over: number, at: number, heads: re
   const clean = [middle, first, last, ...heads.flatMap((h) => [h.from - clear, h.to + clear, h.from - clear - room, h.to + clear - room])].filter((p) => p >= first && p <= last && !inHead(p) && !inHead(p + room));
   const off = (p: number): number => Math.abs(p - middle);
   return clean.reduce<number | null>((best, p) => (best === null || off(p) < off(best) || (off(p) === off(best) && p < best) ? p : best), null) ?? middle;
+}
+
+/**
+ * WHERE A ROW THAT FADES AT ITS SIDES IS BROUGHT TO A CHIP, in the window's own pixels (`chip`: the chip's
+ * stretch, from the row's start; `room`: what the window shows; `over`: how far the row can move; `at`: where
+ * it stands; `width`: the fade's), or null where the chip cannot stand so (the control's own rule stands then).
+ * The plan's rule (game-plan/rulings/LR489.md l.453, (107) P2C-120 (a): "Every row of controls that scrolls
+ * sideways (chips, tabs) fades out at each side where more of it lies", "A side whose end is reached has no
+ * fade"; l.454, (b): "The lit chip is brought whole into view and clear of the fade. P2C-116 (b)'s first
+ * condition stands, with the fade's width added"): the place nearest to where the row stands at which the
+ * chip is whole in the window and clear of a fade at each side where more of the row lies there. So a chip
+ * that stands so moves nothing; the row at an end fades at its other side alone; between its ends the chip
+ * stands the fade's width in from the window's edge, flush on the fade, as the plan's own files stand it (the
+ * ten that name `scroll_x`: tests/ui/chip-rows-place.test.ts). Before this the row was moved the least that
+ * showed the chip whole in the window, and the chip stood under the fade by its whole width (rows O2645 and
+ * O2646 of work/OWED.md; the screens app builder's YES of Dec 10, 2026, 5:54 AM MT).
+ * PICK (the plan's line names the lit chip; a chip's `reach` is the one road by which the game brings it, as
+ * its screen opens, the chip picked, and under the focus, whose chip is the next one lit): every chip of such
+ * a row is brought so, not the lit one alone. To undo: ask it of a chip picked alone (`isPicked`).
+ */
+function clearOfFade(chip: Span, room: number, over: number, at: number, width: number): number | null {
+  // Between the row's ends a fade stands at both sides: the chip's far end no further than the far fade, its near end no nearer than the near one.
+  const first = chip.to - room + width;
+  const last = chip.from - width;
+  const places = [
+    // At the row's start no fade stands at the left; at its end none at the right.
+    ...(chip.to <= room - (over > 0 ? width : 0) + HAIR ? [0] : []),
+    ...(chip.from - over >= (over > 0 ? width : 0) - HAIR ? [over] : []),
+    ...(first <= last + HAIR ? [Math.min(Math.max(at, first), last)].filter((p) => p > 0 && p < over) : []),
+  ];
+  if (places.some((p) => Math.abs(p - at) <= HAIR)) return at;
+  const off = (p: number): number => Math.abs(p - at);
+  return places.reduce<number | null>((best, p) => (best === null || off(p) < off(best) ? p : best), null);
 }
 
 /** The row of src/data/ui/styles.json `effects` that is the drop shadow of a plate (a plaque of the World Map). */
@@ -1873,7 +1906,15 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           const site = laidIn.includes(f.el) && (told === 'x' || column) ? siteOf(el, heads, f.el, told) : null;
           /** A stretch of the window's units, from the map's start, in the window's pixels: by the control's own drawn place. */
           const px = (span: Span): Span => ({ from: start - edge + at + (span.from - spanOf(f.el, told).from) * scale, to: start - edge + at + (span.to - spanOf(f.el, told).from) * scale });
-          const to = (site === null ? null : broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null, clear)) ?? least;
+          // A CHIP OF A ROW THAT FADES AT ITS SIDES (a window that pans and names a `fade`: the Armoury's sections,
+          // the Bestiary's lands) is brought clear of the fade (`clearOfFade`), every control that has no site.
+          // PICK (the files name a width at a side where more of the row lies and 0 at a side whose end is reached,
+          // so a file at rest names none at its left; LR489.md l.453: "the library names the width on each shape";
+          // research/round7/compose/look/codex_bestiary/RULES.md l.75: "The widths are 24, 24, 28 and 38,
+          // `S.fade_w`", one a shape): the fade's width at a side where the file names 0 is the width it names at
+          // its other side. To undo: `broad` 0 (the least move that shows the chip whole in the window, as before).
+          const broad = told === 'x' && site === null && Array.isArray(el.fade) ? Math.max(0, ...el.fade) * scale : 0;
+          const to = (site !== null ? broughtTo(px(site), room, over, at, told === 'y' ? heads.map((h) => px(spanOf(h, 'y'))) : null, clear) : broad > 0 ? clearOfFade({ from: start - edge + at, to: start - edge + at + size }, room, over, at, broad) : null) ?? least;
           const reach = Math.min(over, Math.max(0, to));
           if (second) { if (reach !== at) f.across = { list: name, reach: Math.min(leadOver, reach / scale * leadScale) }; continue; }
           f.list = name;
