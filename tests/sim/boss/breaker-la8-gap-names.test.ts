@@ -37,6 +37,8 @@ const DEGREES = 'titan.quake_gap_deg' as ProseValueName;
 const QUAKE_CARD = 'B3';
 /** The land whose card asks the gap set (LA8-dawnreach-terrace.md): its number, read off the plan's file name. */
 const LAND = 8;
+/** Degrees in a quarter of a turn, from one compass point to the next: the unit's own measure, no number of the game. */
+const QUARTER_TURN_DEG = 90;
 /** The signature's file. */
 const FILE = 'src/sim/boss/breaker-la8.ts';
 
@@ -74,8 +76,11 @@ describe('the Gold-Seam Titan\'s gaps by the data\'s names (breaker-la8.ts, quak
 
   it('the width the data names is the width the Quake\'s cast leaves at each gap', () => {
     answered.clear();
-    // Another width than the card's, made of the data's own: the half of it.
-    const degrees = proseNumber(DEGREES) / 2;
+    // Another width than the card's, made of the data's own: midway between it and the quarter turn from one
+    // compass point to the next, so wider than the card's (a narrower gap may be no way out, and then the kit
+    // tells no Quake: LR29) and the gaps still do not meet.
+    const degrees = (proseNumber(DEGREES) + QUARTER_TURN_DEG) / 2;
+    expect(degrees).toBeGreaterThan(proseNumber(DEGREES));
     answered.set(DEGREES, degrees);
     const f = titan();
     untilPhase(f, 'tell', 'quake');
