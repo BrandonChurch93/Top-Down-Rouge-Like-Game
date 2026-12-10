@@ -222,6 +222,9 @@ def main():
     faced = {s['facing'] for n in cases for s in said['cases'][n]['shots']}
     not_faced = '' if len(faced) > 1 else f"a Crossbowman facing {'left' if 1 in faced else 'right'} (every run gave one facing {'right' if 1 in faced else 'left'}); "
     whose_part = "this painter's" if WHO == 'elite' else "the knight's painter's"
+    # the windows this run did not ride, said by name (none: every window was ridden)
+    left = [S.WINDOWS[n] for n in ORDER if n not in cases]
+    not_run = ('the ' + ' and the '.join(left) + '; ') if left else ''
     regular = [
         "WHAT IS SHOWN: the Brigand Crossbowman's wind-up in the real level where a player first meets him (game-plan/ENEMIES-rosters.md l.67, Level 2), on the bodies' dev page with the game's own painted floor, marks, effects, knight and bodies, the real rules riding the seed. "
         "The plan (game-plan/ENEMIES-behaviours.md l.244 and l.246): a regular has no ground mark before release, \"The wind-up is the warning\"; \"W3 holds the straight aiming silhouette, sight glint at the origin\".",
@@ -230,7 +233,7 @@ def main():
         "mirrored by his facing, scaled by the pose's squash and turned by the pose's lean about his feet, with the share of that key's time that is gone. The glint's look is the effects' painter's and is not changed: it opens over the first third of W3 and stands to the release.",
         f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W3's first step are one picture and the page counted no shape of the glint there; {pairs} pairs on the later steps of W3 differ pixel for pixel, the page counted the glint's shapes on each, "
         "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place and the share on the painter itself, a step at a time.",
-        "HIS ELITE lays a glint by a measure of his own part (assets-src/body-la1-brigand-crossbowman-elite/release.json; his own two sheets). NOT DONE: his tougher part has no measure of its own sight on this tree and lays no glint (it is of pictures of its own). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
+        "HIS ELITE lays a glint by a measure of his own part (assets-src/body-la1-brigand-crossbowman-elite/release.json; his own two sheets). NOT DONE: his tougher part has no measure of its own sight on this tree and lays no glint (it is of pictures of its own). NOT RUN, NOT SEEN: " + not_run + "the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
     ]
     elite = [
         "WHAT IS SHOWN: the elite Brigand Crossbowman's wind-up in a real level of Borderland Keep, on the bodies' dev page with the game's own painted floor, marks, effects, knight and bodies, the real rules riding the seed. "
@@ -241,7 +244,7 @@ def main():
         f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W4 are one picture and the page counted no shape of the glint of his there; " + (f"{unseen} pairs on W3's first step are one picture though the page counted the glint's shapes of his (the key begins between two steps of the rules, so under one step of it is gone); " if unseen else '') + f"{pairs} pairs on the steps of W3 differ pixel for pixel, the page counted the glint's shapes of his on each, "
         "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place, the share and the empty W4 on the painter itself, a step at a time.",
         "WHAT THE RIDE GAVE, not staged: the first elite of the seed who plays his card whole inside the view, in each window; the knight is kept alive by the page and rides where the stored ride takes him, before the body or not. "
-        "NOT DONE: his tougher part (its release.json is the knight's painter's, on a head not yet under this tree). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
+        "NOT DONE: his tougher part (its release.json is the knight's painter's, on a head not yet under this tree). NOT RUN, NOT SEEN: " + not_run + "the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
     ]
     common = (elite if WHO == 'elite' else regular) + [
         "__FAULTS__",
