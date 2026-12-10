@@ -9,6 +9,7 @@ import { planTable, settingNumber } from '../../../src/data/index';
 import { GATE_PASSER, clipsMark, gatesNear, levelId, solidsOf, stopsGround } from '../../../src/sim/contract/index';
 import type { Bounds, FieldGate, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
+import * as maps from '../../../src/sim/field/maps';
 import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, wallsOf } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { gateFaults } from '../integration/gates';
@@ -298,5 +299,18 @@ describe('the field\'s own readers leave a gate to the bounds, as a wall', () =>
         expect(freePlace(f.state, f.ctx, past, r)).toEqual({ x: held.x, y: held.y });
       }
     }
+  });
+});
+
+describe('one door (OWED O2268; the contract, src/sim/contract/modules.ts, gatesNear: "a reader asks through gatesNear of ground.ts and never by the module\'s own files")', () => {
+  it('the field hands its gates on by field.gatesNear alone: it carries no call `gates` of its own beside it, and its maps keep no nearest gate that no step of the loop asks', () => {
+    // Before the gate's rev the field carried a stand-in call, `gates`, and its maps a `nearestGate`; no
+    // file under src called either (the sweep of Dec 9, 2026; the lead's mail of 6:02 AM MT: "keep or take
+    // out"). The Plunderer picks its gate itself from what gatesNear hands it (src/sim/enemies/plunderer.ts).
+    expect(typeof field.gatesNear).toBe('function');
+    expect('gates' in field).toBe(false);
+    expect('nearestGate' in maps).toBe(false);
+    // What the one door reads stands: the plan's gates, by the maps' own list.
+    expect(typeof maps.gatesOf).toBe('function');
   });
 });
