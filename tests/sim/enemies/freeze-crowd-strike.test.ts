@@ -357,14 +357,40 @@ const LANE = settingNumber('ev_ring_gap_L') / 2;
  */
 function inLane(bed: Bed): { e: Enemy; need: number; off: () => number } {
   const knight = bed.state.rider;
-  const e = bed.put(SWARMER, 'regular', { x: knight.pos.x + LANE + LANE, y: knight.pos.y + R / 2 });
+  const e = bed.put(SWARMER, 'regular', { x: knight.pos.x + FAR * LANE, y: knight.pos.y + R / 2 });
   // The words a ring's body carries (src/sim/enemies/index.ts, Ai: `gap`, the lane's bearing `gx`, `gy`).
   Object.assign(e.ai, { gap: 1, gx: 1, gy: 0 });
   return { e, need: LANE + e.radius, off: () => e.pos.y - bed.state.rider.pos.y };
 }
 
+/** How far down the lane the body is laid, in half widths of the lane: the test's own, far enough that it is out of the lane before it is at the knight. */
+const FAR = 4;
+
+/**
+ * The body leaves the lane to its nearer side: every step it is carried sideways, and no farther than the
+ * separation's cap of a step (its own travel is toward the knight, and so toward the lane's middle); it is
+ * out no sooner than the cap lets it, and it is out. Returns the steps it took.
+ */
+function leaves(bed: Bed, need: number, off: () => number): number {
+  const owed = need - off();
+  expect(owed).toBeGreaterThan(CAP);
+  let steps = 0;
+  // The patience of the test: the steps the cap alone needs, and as many again for the body's own travel.
+  const most = Math.ceil(owed / CAP) * 2;
+  while (off() < need - ROUND && steps < most) {
+    const was = off();
+    bed.step();
+    steps += 1;
+    expect(off() - was).toBeGreaterThan(0);
+    expect(off() - was).toBeLessThanOrEqual(CAP + ROUND);
+  }
+  expect(off()).toBeGreaterThan(need - ROUND);
+  expect(steps).toBeGreaterThanOrEqual(Math.ceil((owed - ROUND) / CAP));
+  return steps;
+}
+
 describe('the hold of a ring\'s open lane moves no frozen body (BALANCE-build.md l.94, LR80; BALANCE.md l.326; the lead\'s ruling of Dec 10, 2026, 1:57 PM MT)', () => {
-  it('the set-up bites: a ring\'s body in pursuit that stands in the lane is set at its nearer side in the one step', { timeout: RIDE_LIMIT_MS }, () => {
+  it('the set-up bites, and the lane stays open: a ring\'s body in pursuit that was never held and stands in the lane is set at its nearer side in the one step', { timeout: RIDE_LIMIT_MS }, () => {
     const bed = makeBed();
     const { e, need, off } = inLane(bed);
     expect(Math.abs(off())).toBeLessThan(need);
@@ -403,15 +429,22 @@ describe('the hold of a ring\'s open lane moves no frozen body (BALANCE-build.md
     }
   });
 
-  it('at the thaw the lane is held again: on the first step the body is not held it is set at the lane\'s nearer side', { timeout: RIDE_LIMIT_MS }, () => {
+  it('at the thaw a body inside the lane is not set to its side in one step: from the first step it is not held it leaves to the nearer side no farther a step than the cap, and is out of the lane in the steps that takes', { timeout: RIDE_LIMIT_MS }, () => {
     const bed = makeBed();
     const { e, need, off } = inLane(bed);
     hold(bed, e);
     bed.step(HELD);
     expect(heldNow(bed, e)).toBe(true);
     expect(Math.abs(off())).toBeLessThan(need);
+    // The word of a body held in the lane (src/sim/enemies/index.ts, Ai.thaw) stands through the hold.
+    expect(e.ai['thaw']).toBe(1);
+    leaves(bed, need, off);
+    // Out of the lane it is as a body never held: the word is gone, and it is set no more.
     bed.step();
+    expect('thaw' in e.ai).toBe(false);
+    const was = off();
+    bed.step();
+    expect(Math.abs(off() - was)).toBeLessThan(CAP);
     expect(heldNow(bed, e)).toBe(false);
-    expect(off()).toBeGreaterThan(need - ROUND);
   });
 });

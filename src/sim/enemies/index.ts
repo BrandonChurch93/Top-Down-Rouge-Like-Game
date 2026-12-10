@@ -97,6 +97,8 @@ interface Ai {
   gap: number;
   gx: number;
   gy: number;
+  /** 1 on a ring's body that stood held inside the ring's open lane, until it is out of it (holdGap); absent on any other. */
+  thaw?: number;
   /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
   left: number[];
   /** The turn, 1 or -1, a ground body keeps round a solid that stands in its way; 0 while its way is clear. */
@@ -2363,23 +2365,41 @@ function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
  * free of the ring's bodies as the ring closes. A body in pursuit that stands in it is set at its nearer side.
  * RULED (the lead, Dec 10, 2026, 1:57 PM MT, as the enemies' builder gave it, under BALANCE-build.md l.94,
  * LR80, "its body and all its clocks stop"): a held body is left where it stands, so the lane is not open
- * where a body is frozen in it; it is set at the lane's side on the first tick it is not held. A hold as a
- * stun is read as a Freeze, by the PICK of `separate`.
+ * where a body is frozen in it. A hold as a stun is read as a Freeze, by the PICK of `separate`.
+ * RULED (the lead, Dec 10, 2026, as the enemies' builder gave it at 2:17 PM MT): "at the thaw a body inside
+ * the lane is not set to its side in one step: it leaves to the nearer side by its own travel, or by a
+ * shift no farther in a step than the cap of the separation; the manner is your pick".
+ * PICK (BALANCE-build.md l.94, LR80, and BALANCE.md l.326 name no speed a thawed body leaves the lane at):
+ * a body that stood held inside the lane carries the word `thaw` until it is out of it, and while it
+ * carries it its set is no farther in a step than the separation's cap (BALANCE-feel.md l.248,
+ * enemy_sep_push_L_s), toward the nearer side. A body never held in the lane is set whole in the one step,
+ * as before, so the lane stays open as the ring closes (BALANCE.md l.326, "with a 2 L gap always open").
+ * To undo: write no `thaw`, and `shift` is `owed` whole.
  */
 function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   const half = ctx.data.number('ev_ring_gap_L') / 2;
+  const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   const rider = state.rider.pos;
   for (const e of bodies) {
     const ai = aiOf(e);
-    if (ai.gap !== 1 || ai.st !== 'move' || tick < e.stunUntil) continue;
+    if (ai.gap !== 1 || ai.st !== 'move') continue;
     const rx = e.pos.x - rider.x;
     const ry = e.pos.y - rider.y;
-    if (rx * ai.gx + ry * ai.gy <= 0) continue;
     const lat = ry * ai.gx - rx * ai.gy;
     const need = half + e.radius;
-    if (lat >= need || lat <= -need) continue;
+    if (rx * ai.gx + ry * ai.gy <= 0 || lat >= need || lat <= -need) {
+      // Out of the lane: a thawed body is as any other from here.
+      if (ai.thaw !== undefined) delete ai.thaw;
+      continue;
+    }
+    if (tick < e.stunUntil) {
+      ai.thaw = 1;
+      continue;
+    }
     // On the very middle the body's own side decides: the sign of a zero is never read.
-    const shift = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
+    const owed = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
+    const shift = ai.thaw === 1 ? Math.max(-most, Math.min(most, owed)) : owed;
+    if (shift === owed && ai.thaw !== undefined) delete ai.thaw;
     e.pos = { x: e.pos.x - ai.gy * shift, y: e.pos.y + ai.gx * shift };
   }
 }
