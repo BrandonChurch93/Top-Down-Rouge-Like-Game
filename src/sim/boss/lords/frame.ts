@@ -83,7 +83,7 @@ export type LordOwn = {
    * The marks that outlive their card into the named Hit follow-up (l.33): the hazard's id, the code of the
    * card that laid it and the tick it drains.
    */
-  held: { id: number; card: string; until: number }[];
+  held: { id: number; card: string; until: number; cast?: number }[];
   /** The tick a strike of his last landed on the rider; -1 when none has. */
   landedAt: number;
   /** His helpers: the body's id and the tick it stepped out. */
@@ -95,6 +95,13 @@ export type LordOwn = {
   breakFrom: { x: number; y: number };
   /** The card's own memory, emptied when a card ends. */
   mem: JsonObject;
+  /**
+   * The number the marks of the card under way are laid under (the contract's Hazard.group; types.ts, H2: "The
+   * number is its maker's, taken once for the whole cast (a hazard id of the cast serves)"): the id of the
+   * first mark this play of the card laid. Absent until the play lays a mark, and taken away with the card's
+   * memory (`forget`), so that the next play, of this card or another, takes a number of its own.
+   */
+  cast?: number;
   /**
    * The lord's own memory that outlives a card (`mem` is emptied at each tell): the frame never reads it and
    * never empties it; it lasts the fight. Absent until a lord writes it, so a fight that keeps nothing
@@ -315,8 +322,35 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
     raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
     own: { card: card.code },
   });
+  // The marks of one play of a card are one cast (l.34 "One damage event per card, even if more than one
+  // patch overlaps the rider"; types.ts, H2): a landed hit spends its live fellows in the rider's own step,
+  // and the scene hands the boxes of the cast as one board and its discs as one wash (src/contracts/world.ts,
+  // `board`, `cast`).
+  // PICK (the contract builder's ask of Dec 9, 2026, 7:56 PM MT names "the cards whose boxes make one board
+  // (R4 Marble Sentence first)"; l.34 says it of every card): every mark of every card carries the number,
+  // so that no card is told from another here. To undo: write the number in the card that asks it.
+  // No `groupUntil` (types.ts, H2: a later `once` mark of the cast "sets `groupUntil` past the step that mark
+  // goes live: the duty is the maker's"): a later mark of a card whose hit has landed is ended by this frame
+  // on the tick after the hit, before the rider's step reads it (noteLanded, endFellows), and one laid to be
+  // seen to its strike's end keeps the group spent while it stands.
+  c.own.cast ??= h.id;
+  h.group = c.own.cast;
   c.own.hazards.push(h.id);
   return h;
+}
+
+/**
+ * The beats a card's marks strike on, as the contract counts them (types.ts, Hazard.strikeBeat: "1 on the marks
+ * that go live first, 2 on those that go live second"): places of a count, no numbers of the game. A card
+ * whose tell counts the sign of its beats writes them on its marks as it lays them.
+ */
+export const FIRST_BEAT = 1;
+export const SECOND_BEAT = 2;
+
+/** The card's own memory is emptied, and the number of its cast with it (LordOwn.cast). */
+function forget(own: LordOwn): void {
+  own.mem = {};
+  delete own.cast;
 }
 
 /** The contract's word of a hazard laid to be seen to the end of its strike (types.ts, HAZARD_SEENS: its first). */
@@ -459,7 +493,8 @@ export function laid(c: CardCtx): Hazard[] {
 export function hold(c: CardCtx, h: Hazard, until: Tick): void {
   if (!c.own.hazards.includes(h.id)) throw new Error(`${c.own.card} holds a mark that is not its own`);
   c.own.hazards = c.own.hazards.filter((id) => id !== h.id);
-  c.own.held.push({ id: h.id, card: c.own.card, until });
+  // The number of its cast goes with it (beats.ts, one hit a cast): `own.cast` is the next card's by then.
+  c.own.held.push({ id: h.id, card: c.own.card, until, ...(h.group === undefined ? {} : { cast: h.group }) });
   h.endAt = until;
 }
 
@@ -1189,7 +1224,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.face = own.aim;
   own.card = card.code;
   own.fallback = fallback;
-  own.mem = {};
+  forget(own);
   // A card that lays no mark in its tell asks no way out (answerable): the way of the card before is not its.
   own.way = null;
   // A card's shield does not outlive its card.
@@ -1217,7 +1252,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
       // "If no safe layout exists, wait for the old area to expire, then try the plain fallback once" (l.33).
       own.card = plain.code;
       own.fallback = true;
-      own.mem = {};
+      forget(own);
       own.step = 'wait';
       own.from = tick;
       own.until = Math.max(tick, ...own.held.map((m) => m.until));
@@ -1307,7 +1342,7 @@ function nextStep(c: CardCtx): void {
     case 'rest': {
       closeWindow(c);
       own.card = '';
-      own.mem = {};
+      forget(own);
       own.slot += 1;
       if (own.slot >= slotsOf(c).length) {
         own.slot = 0;
@@ -1561,7 +1596,7 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   own.held = [];
   endNeutral(c);
   sinkProps(c, () => true);
-  own.mem = {};
+  forget(own);
   own.card = '';
   own.fallback = false;
   // A card's hold on the knight's mending goes with its card ("at every end of the fight", the lead's mail
@@ -1707,7 +1742,7 @@ function stoodMarks(state: State, ctx: Ctx): StoodMark[] {
   if (!isLordFight(fight)) return [];
   const own = lordOwn(fight);
   const cards = lordOf(ctx, own.land).cards;
-  return marksOf(state, own.hazards, own.card, own.held, (code) => cards[code]?.name ?? code);
+  return marksOf(state, own.hazards, own.card, own.cast, own.held, (code) => cards[code]?.name ?? code);
 }
 
 /** After a step of the module for a lord: the beats of his marks and their ends, by what changed in the step. */
@@ -1929,7 +1964,7 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.held = [];
   endNeutral(c);
   sinkProps(c, () => true);
-  own.mem = {};
+  forget(own);
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
   // And a card's hold on the knight's mending (holdMend): "taken away ... at a Rise again" (the lead's mail
