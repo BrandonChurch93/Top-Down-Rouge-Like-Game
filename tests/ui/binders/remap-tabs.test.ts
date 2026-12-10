@@ -14,17 +14,22 @@
 //      list alone bears the caps of each family of prompts the files hold;
 //  (3) a device that leaves while its list is open leaves the other's list; with nothing told of what is
 //      attached the view is as it was before the field (the keyboard's list as its file lays it).
+//  (4) THE ROW BESIDE THE TABS (found while the lists above were laid, Dec 10, 2026): the read-only row that
+//      names the family of the controller's caps is a part of the view's top, as the tabs are. It laps no
+//      other part of the view that does not hold it whole. The fault, read in the carried files: on the
+//      sideways phone at one Text size, with two of the three families, the row stands higher than the line
+//      it shares with the tabs and laps the list's well under it.
 // No word shown, no key and no number of the game is typed: every name is the binder's or a carried file's.
 import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { ROADS } from '../../../src/app/roads';
 import { each } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { BUILT, CONTROL, DEVICES, bind, deviceOn, keysOn, press, promptsOn, rowsOn, screens, viewOf } from '../../../src/ui/binders/remap_keys';
+import { BUILT, CONTROL, DEVICES, bind, deviceOn, keysOn, press, promptsOn, rowsOn, screens, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
 import type { Device, RemapView } from '../../../src/ui/binders/remap_keys';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { carried, pressable, uncontrolled, FAMILIES, TEXT_SIZES } from './g2-kit';
+import { carried, laps, pressable, uncontrolled, FAMILIES, TEXT_SIZES } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const SCREEN = screens[0];
@@ -51,6 +56,9 @@ const actionsOn = (elements: LayoutElement[]): string[] => rowsOn(elements).map(
 /** The actions of a device's composed list at rest, in a family at a size. */
 const actionsOf = (device: Device, family: string, size: string): string[] => actionsOn(device === KEYBOARD ? opening(family, size).file.elements : PAD_LISTS.find((c) => c.family === family && c.size === size)!.file.elements);
 const WINDOWS = FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ family, size })));
+type Rect = Parameters<typeof laps>[0];
+const rectOf = (el: LayoutElement): Rect => { const [x, y, width, height] = el.box as [number, number, number, number]; return { x, y, width, height }; };
+const holds = (a: Rect, b: Rect): boolean => a.x <= b.x && a.y <= b.y && a.x + a.width >= b.x + b.width && a.y + a.height >= b.y + b.height;
 
 describe('Remap keys by what is attached (GAME-PLAN-settings.md l.309)', () => {
   it('the files are read: the view opens on a file of the keyboard\'s list in every family at every Text size, and the controller\'s lists stand beside it', () => {
@@ -135,5 +143,21 @@ describe('Remap keys by what is attached (GAME-PLAN-settings.md l.309)', () => {
       const of = opening(family, size);
       expect(uncontrolled(shown(of, untold)), of.name).toEqual(of.file.elements);
     }
+  });
+
+  it('(4) the read-only row that names the family of the caps laps no part of the view that does not hold it whole', () => {
+    const faults: string[] = [];
+    let seen = NONE;
+    for (const of of ALL) {
+      if (viewOn(of.file.elements).listening !== null) continue;
+      const tops = of.file.elements.filter((el) => el.box !== undefined && el.hidden !== true);
+      const row = tops.find((el) => promptsOn([el]) !== null);
+      if (row === undefined) continue;
+      seen += [row].length;
+      for (const el of tops) if (el !== row && laps(rectOf(row), rectOf(el)) && !holds(rectOf(el), rectOf(row))) faults.push(`${of.name}: the row [${row.box!.join(', ')}] laps \`${el.name}\` [${el.box!.join(', ')}]`);
+    }
+    console.log(`remap-tabs: ${seen} files hold the read-only row, ${faults.length} faults${faults.slice(NONE, WINDOWS.length).map((f) => `\n  ${f}`).join('')}`);
+    expect(seen).toBeGreaterThan(NONE);
+    expect(faults).toEqual([]);
   });
 });
