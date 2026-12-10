@@ -159,8 +159,8 @@
       ],
       "parts": 73,
       "by_state": {
-        "built": 44,
-        "stand-in": 28,
+        "built": 47,
+        "stand-in": 25,
         "fallback": 1
       }
     },
@@ -259,8 +259,8 @@
       ],
       "parts": 148,
       "by_state": {
-        "stand-in": 61,
-        "built": 87
+        "stand-in": 58,
+        "built": 90
       }
     },
     {
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 302,
-      "stand-in": 1991,
+      "built": 305,
+      "stand-in": 1988,
       "fallback": 11
     }
   },
@@ -928,7 +928,7 @@
     {"id":"campaign_ending.63","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"chest.281","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"codex_armoury.100","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"defeat.98","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"defeat.98","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"delete_save.84","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"evolution.137","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
     {"id":"evolve_fuse_choice.146","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
@@ -939,7 +939,7 @@
     {"id":"remap_keys.104","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"revive_prompt.93","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
     {"id":"save_notices.109","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"victory.103","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"victory.103","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"kit_swatch.64","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"land_view.183","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"evolution.136","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},
@@ -1049,7 +1049,7 @@
     {"id":"pack_page.87","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"packs.69","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"title.99","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"chest.282","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"chest.282","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"codex_armoury.99","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"delete_save.85","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"evolution.138","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null},

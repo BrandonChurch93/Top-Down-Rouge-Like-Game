@@ -2,15 +2,18 @@
 # leave_prompt, end_run_confirm, restart_confirm, victory, defeat, settings): research/round7/compose/STAND-INS.md, Part 2.
 # A line: <screen>.<line> TAB built TAB the test that holds it, or <screen>.<line> TAB gone TAB why the game holds no stand-in of it.
 # STATED, not MEASURED, wherever a line says more than its test: read on stills of a walk of the built page (work/reports/screens_helper_2.md).
-# NOT HERE, and so still a stand-in: chest.282, defeat.98, victory.103, settings.170, settings.172, settings.173.
+# NOT HERE, and so still a stand-in: settings.170, settings.172, settings.173.
+# defeat.98 is two rules: the pointed one under the title is held by tests/ui/binders/g2-pointed-rule.test.ts, the plain one over the gold by the test named in its line.
 chest.280	built	tests/ui/binders/chest-tile.test.ts
 chest.281	built	tests/ui/binders/g2-pointed-rule.test.ts
+chest.282	built	tests/ui/binders/chest-bare-ribbon.test.ts
 chest.283	built	tests/ui/binders/chest-war-pill.test.ts
 chest.284	built	tests/world/kit/ui_kit.treasure.test.ts
 chest.285	built	tests/app/chest-show-paint.test.ts
 chest.286	gone	a line of the composing tool (a small picture in a low field): the game lays the weapon's own shipped picture in the card's picture field, the kit's well.art (chest.280)
 chest.287	gone	a line of the composing tool (it could not read tilted words in a card's own frame): the game turns the cards of an arc itself and lays no flatter arc in their place
 defeat.97	built	tests/app/defeat-art.test.ts
+defeat.98	built	tests/ui/binders/results-plain-rule.test.ts
 defeat.99	gone	a line of the composing tool, no kit piece owed: the stat plates and the damage rows are laid from the kit's own pieces by the screen's binder
 pause.142	built	tests/world/kit/ui_kit.test.ts
 pause.143	built	tests/world/kit/ui_kit.test.ts
@@ -19,5 +22,6 @@ pause.145	built	tests/world/kit/ui_kit.test.ts
 restart_confirm.93	built	tests/world/kit/ui_kit.test.ts
 settings.171	gone	the tiles stand for the stopped run in the composed pictures alone: in the game the stopped run itself lies under the panel
 settings.174	built	tests/world/kit/ui_kit.test.ts
+victory.103	built	tests/ui/binders/results-plain-rule.test.ts
 victory.104	gone	a line of the composing tool, no kit piece owed: the stat plates and the damage rows are laid from the kit's own pieces by the screen's binder
 victory.105	gone	the tiles stand for the field in the composed pictures alone: in the game the run's own field lies under the panel
