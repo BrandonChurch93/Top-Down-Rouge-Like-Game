@@ -117,6 +117,53 @@ function nextLoop(f: BossFixture): void {
   expect(own(f).toWall).toBe(false);
 }
 
+/** The parts a turn and a distance are tried in for a place of the blind side that lies in the ring: a limit of the test. */
+const PARTS = 48;
+
+/**
+ * A place of the blind side that lies inside the fight's ring, the nearest to the blind side's own middle:
+ * where the Ettin stands at the wall that middle may lie beyond it.
+ */
+function flankInRing(f: BossFixture): Vec {
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f);
+  const face = own(f).face;
+  const mid = at(b.pos, blindMid(face), midBand(f));
+  let best: Vec | null = null;
+  for (let i = 0; i < PARTS; i++) {
+    for (let j = 1; j <= PARTS; j++) {
+      const p = at(b.pos, (i / PARTS) * 2 * Math.PI, (j / PARTS) * f.data.number('ettin.blind_to_L'));
+      if (!inBlindSide(f.ctx, b.pos, face, p) || Math.hypot(p.x - ring.x, p.y - ring.y) >= ring.r) continue;
+      if (best === null || Math.hypot(p.x - mid.x, p.y - mid.y) < Math.hypot(best.x - mid.x, best.y - mid.y)) best = p;
+    }
+  }
+  if (best === null) throw new Error('no place of the blind side lies in the ring');
+  return best;
+}
+
+/**
+ * The fight's first Charge locked with the Ettin half way from the ring's middle to its east wall and the
+ * rider between it and that wall: the run ends at the wall. Run to the first tick of the Wall Stun.
+ */
+function wallStunned(f: BossFixture): void {
+  const ring = f.state.boss!.ring!;
+  until(f, () => own(f).phase === 'entry' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the entry');
+  const b = bossBody(f);
+  b.pos = { x: ring.x + ring.r / 2, y: ring.y };
+  b.prev = { ...b.pos };
+  rideTo(f, { x: ring.x + (3 * ring.r) / 4, y: ring.y });
+  tick(f);
+  expect(own(f).phase).toBe('tell');
+  expect(own(f).attack).toBe('charge');
+  expect(own(f).toWall).toBe(true);
+  untilPhase(f, 'wallStun', 'charge');
+}
+
+/** The `bossOpen` events of the fight so far, as the words open and shut. */
+function opens(f: BossFixture): string[] {
+  return events(f, 'bossOpen').map((e) => (e.type === 'bossOpen' && e.open ? 'open' : 'shut'));
+}
+
 /** The chunks' rings on the field: the hazards this signature laid, spent or not. */
 function chunks(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.attack === SIGN.name);
@@ -292,6 +339,136 @@ describe('Two-Head Quarrel: the hold and the quarrel (l.29, l.30)', () => {
       tick(f);
       expect(own(f).phase).toBe('rest');
     }
+  });
+});
+
+// THE LEAD'S RULING bb26 of Dec 10, 2026, 4:10 AM MT, with the card open at l.29 to l.31: "(i) a hold that
+// comes whole inside a tell or a strike waits for the end of that strike, no tell shortened; (ii) a hold that
+// comes whole while the Ettin already stands open (an open recovery, a Wall Stun, an Opening) pays at the
+// step that open state ends, its 1.8 s on top of it, and NOT at a later rest ... (iii) still at most once a
+// loop; the arc and the Quarrel never hurt."
+describe('Two-Head Quarrel: a hold that comes whole while the Ettin stands open pays as that open state ends (the lead\'s bb26)', () => {
+  it('in a Wall Stun: the heads quarrel on the tick the stun ends, the stun whole and ettin.quarrel_open_s on top of it, ONE stretch of open; the next place\'s tell starts as the quarrel ends, no shorter than ever', () => {
+    const f = ettin();
+    wallStunned(f);
+    const stunEnds = own(f).until;
+    expect(holdTicks(f)).toBeLessThan(stunEnds - f.state.clock.tick);
+    rideTo(f, flankInRing(f));
+    until(f, () => q(f).ready, 'the hold is whole');
+    expect(own(f).phase).toBe('wallStun');
+    until(f, () => own(f).phase !== 'wallStun', 'the Wall Stun is over');
+    // The stun is as long as ever, and the quarrel begins on the tick it ends.
+    expect(f.state.clock.tick).toBe(stunEnds);
+    expect(own(f).phase).toBe('earned');
+    expect(own(f).sign).toBe(SIGN.name);
+    expect(f.state.boss!.pose).toBe('quarrel');
+    expect(q(f).quarrelled).toBe(true);
+    expect(q(f).ready).toBe(false);
+    const open = f.ctx.ticks(f.data.number('ettin.quarrel_open_s'));
+    expect(own(f).until - f.state.clock.tick).toBe(open);
+    expect(f.state.boss!.openUntil).toBe(own(f).until);
+    // ONE stretch of open: open since the stun began, and no `bossOpen` on this tick.
+    expect(f.state.boss!.open).toBe(true);
+    expect(opens(f)).toEqual(['open']);
+    // The quarrel never hurts (l.31).
+    expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
+    for (let i = 1; i < open; i++) {
+      tick(f);
+      expect(own(f).phase).toBe('earned');
+      expect(f.state.boss!.open).toBe(true);
+    }
+    tick(f);
+    // The loop goes on as after the Wall Stun: the next place's tell, with no rest between.
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('smash');
+    expect(f.state.boss!.open).toBe(false);
+    expect(opens(f)).toEqual(['open', 'shut']);
+    // No tell is shortened (l.31): the Smash's tell is as long as that of an Ettin whose rider never held.
+    const g = ettin();
+    wallStunned(g);
+    untilPhase(g, 'tell', 'smash');
+    expect(hazard(f).liveAt - f.state.clock.tick).toBe(hazard(g).liveAt - g.state.clock.tick);
+    expect(q(g).quarrelled).toBe(false);
+  });
+
+  it('in the loop\'s Opening: the heads quarrel on the tick the Opening ends, the Opening whole and ettin.quarrel_open_s on top of it, ONE stretch of open; the new loop\'s first tell starts as the quarrel ends', () => {
+    const f = ettin();
+    untilPhase(f, 'opening');
+    expect(q(f).quarrelled).toBe(false);
+    const loop = own(f).loop;
+    const openingEnds = own(f).until;
+    expect(holdTicks(f)).toBeLessThan(openingEnds - f.state.clock.tick);
+    const said = opens(f).length;
+    rideTo(f, flankInRing(f));
+    until(f, () => q(f).ready, 'the hold is whole');
+    expect(own(f).phase).toBe('opening');
+    until(f, () => own(f).phase !== 'opening', 'the Opening is over');
+    expect(f.state.clock.tick).toBe(openingEnds);
+    expect(own(f).phase).toBe('earned');
+    expect(own(f).sign).toBe(SIGN.name);
+    expect(f.state.boss!.pose).toBe('quarrel');
+    // The loop turned on this tick, as on every tick an Opening ends: the quarrel is the new loop's one.
+    expect(own(f).loop).toBe(loop + 1);
+    expect(q(f).quarrelled).toBe(true);
+    const open = f.ctx.ticks(f.data.number('ettin.quarrel_open_s'));
+    expect(own(f).until - f.state.clock.tick).toBe(open);
+    expect(f.state.boss!.open).toBe(true);
+    expect(opens(f)).toHaveLength(said);
+    expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
+    for (let i = 1; i < open; i++) {
+      tick(f);
+      expect(own(f).phase).toBe('earned');
+      expect(f.state.boss!.open).toBe(true);
+    }
+    // The place the new loop's first attack locks from, as nextLoop sets it: no Wall Stun follows.
+    const ring = f.state.boss!.ring!;
+    const b = bossBody(f);
+    b.pos = { x: ring.x - (ring.r - b.radius), y: ring.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: ring.x, y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('charge');
+    expect(own(f).loop).toBe(loop + 1);
+    expect(f.state.boss!.open).toBe(false);
+    expect(opens(f).slice(said)).toEqual(['shut']);
+    // At most once a loop (l.29): a second hold in the new loop earns nothing.
+    flanked(f);
+    until(f, () => own(f).phase === 'rest' && own(f).attack === 'smash', 'the rest after the Smash');
+    expect(q(f).ready).toBe(false);
+    expect(own(f).loop).toBe(loop + 1);
+  });
+
+  it('a hold that comes whole inside the tell or the strike of a Charge that ends at the wall waits out the strike and the Wall Stun, and pays as the stun ends', () => {
+    const f = ettin();
+    const ring = f.state.boss!.ring!;
+    until(f, () => own(f).phase === 'entry' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the entry');
+    const b = bossBody(f);
+    b.pos = { x: ring.x + ring.r / 2, y: ring.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: ring.x + (3 * ring.r) / 4, y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).toWall).toBe(true);
+    const told = hazard(f).liveAt;
+    // He keeps to the flank of the Ettin as it runs: placed there anew on every tick.
+    let whole = '';
+    until(f, () => {
+      if (own(f).phase === 'wallStun') return true;
+      rideTo(f, flankInRing(f));
+      if (q(f).ready && whole === '') whole = own(f).phase;
+      return false;
+    }, 'the Wall Stun');
+    expect(whole === 'tell' || whole === 'strike').toBe(true);
+    // No tell shortened: the Charge struck on the tick its tell was laid to end.
+    expect(told).toBeLessThanOrEqual(f.state.clock.tick);
+    expect(q(f).ready).toBe(true);
+    const stunEnds = own(f).until;
+    until(f, () => own(f).phase !== 'wallStun', 'the Wall Stun is over');
+    expect(f.state.clock.tick).toBe(stunEnds);
+    expect(own(f).phase).toBe('earned');
+    expect(f.state.boss!.pose).toBe('quarrel');
+    expect(opens(f)).toEqual(['open']);
   });
 });
 

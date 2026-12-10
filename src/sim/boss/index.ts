@@ -699,8 +699,9 @@ function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until:
  * end (shutSaid), where it is sent unless the boss opened again on this tick (setOpen). What may open it
  * again on the tick is asked after the phase ended: the loop's opening (afterAttack), an opening the rider
  * earned on the first tick of the rest that follows (earns: land 5's quarrel after the Overhead Smash's open
- * recovery), an opening a signature's beat of no seconds resolves to (nextPhase, 'sign'), a stun on the
- * tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
+ * recovery), an opening a signature owes as a Wall Stun or the loop's opening ends (owes: land 5's quarrel
+ * for a hold that came whole in one), an opening a signature's beat of no seconds resolves to (nextPhase,
+ * 'sign'), a stun on the tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
  * A close outside the loop's turn (the boss's death, its leaving, a Rise again) is said at once, by setOpen.
  */
 function shuts(state: State, fight: BossFight): void {
@@ -3411,6 +3412,23 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
 }
 
 /**
+ * A stand in which the kit alone held a Breaker open is over on this tick, and no opening of the loop
+ * follows on it (nextPhase: a Wall Stun, the loop's opening): its land's signature is asked whether it owes
+ * the rider an opening it could not give while the Breaker stood open (breaker.ts, BreakerSeams.owing; land
+ * 5: Two-Head Quarrel, breaker-la5.ts; the lead's ruling bb26 of Dec 10, 2026). An answer opens it for the
+ * seconds given from this tick, ONE stretch of open with the stand that ended (shuts, setOpen). Its facing
+ * stays as that stand left it. Gives true when it opened on this tick.
+ */
+function owes(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  if (bossOwn(fight).kind !== 'breaker') return false;
+  const sign = signOf(state);
+  const got = sign?.seams.owing?.(state, ctx, fight, boss) ?? null;
+  if (sign === null || got === null) return false;
+  openBy(state, ctx, fight, sign, got.openS);
+  return true;
+}
+
+/**
  * The land's signature is asked whether it stuns the Breaker now (breaker.ts, BreakerSeams.stunned; land 8:
  * Loose Drum, breaker-la8.ts). The signature answers once for each stun: who asks takes it.
  */
@@ -3673,7 +3691,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'wallStun':
       // At the loop's last place (a stronger Breaker's Twin Charge) the stun runs into the loop's opening (opensNext).
-      if (!opensNext(own)) shuts(state, fight);
+      if (!opensNext(own)) {
+        shuts(state, fight);
+        // An opening the signature owes begins as the stun ends (owes); the next place's tell follows it, as
+        // it would have followed the stun (nextPhase, 'earned').
+        if (owes(state, ctx, fight, boss)) return;
+      }
       return afterAttack(state, ctx, fight, boss, true);
     case 'earned': {
       own.sign = '';
@@ -3716,6 +3739,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       shuts(state, fight);
       own.loop += 1;
       if (own.kind === 'breaker') signOf(state)?.seams.looped?.(state, ctx, fight, boss);
+      // An opening the signature owes begins as the loop's own ends (owes), in the new loop. The place
+      // before the loop's first, as after a Rise again: that opening's end begins the place after it.
+      if (owes(state, ctx, fight, boss)) {
+        own.step = FIRST_STEP - 1;
+        return;
+      }
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'approach':
       // The slot closed with no move started: it is passed, and the loop goes on as after a move (addendum

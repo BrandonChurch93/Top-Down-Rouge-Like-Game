@@ -30,9 +30,13 @@
 // and there is no quarrel without one; never two quarrels in a loop; every quarrel is the Ettin open for
 // `ettin.quarrel_open_s`, all through, and nothing hits him in it; the one on the sighted side never has a
 // hold whole and never the quarrel.
+// HELD since the lead's ruling bb26 of Dec 10, 2026, 4:10 AM MT ("a hold that comes whole inside a tell or
+// a strike waits for the end of that strike ... a hold that comes whole while the Ettin already stands open
+// (an open recovery, a Wall Stun, an Opening) pays at the step that open state ends ... and NOT at a later
+// rest"): no attack's tell begins while a hold that is whole waits for its quarrel.
 // PRINTED, read and not held (`READING ...`): every loop: the steps counted inside and the longest hold;
-// the attack and the phase in which a hold came whole and the ticks from there to the quarrel (the heads
-// quarrel on the first tick the Ettin rests or stands in a closed recovery: breaker-la5.ts, `earned`); the
+// the attack and the phase in which a hold came whole, the ticks from there to the quarrel and the tells
+// of a further attack that began in them (breaker-la5.ts, `earned` and `owing`); the
 // quarrel's ticks and those open; his hits in the loop, those taken inside and those in the quarrel.
 //
 // No number of the game is typed: the distances, the hold and the opening are read by name.
@@ -69,6 +73,8 @@ interface Loop {
   /** The attack and the phase a hold came whole in; '': none did. The ticks from there to the quarrel; -1: none came. */
   whole: string;
   waited: number;
+  /** The tells of a further attack that began while the hold, whole, waited for its quarrel. */
+  tells: number;
   /** How many times the quarrel began; its steps, and those of them the Ettin stood open. */
   quarrels: number;
   quarrel: number;
@@ -88,6 +94,8 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
   /** The loop whose hold is whole and waits for its quarrel, and the steps it has waited. */
   let waits: Loop | null = null;
   let waited = 0;
+  /** The frame's phase on the step before. */
+  let phase = '';
   const middle = (data.number('ettin.blind_from_L') + data.number('ettin.blind_to_L')) / 2;
   const arc = (data.number('ettin.blind_arc_deg') * Math.PI) / 180;
   const ridden = rideFight(where, seed, LOOPS_ASKED, (step) => {
@@ -95,7 +103,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
     const own = quarrelOwn(fight);
     let now = loops[loops.length - 1];
     if (now === undefined || now.loop !== frame.loop) {
-      now = { loop: frame.loop, held: 0, inside: 0, whole: '', waited: -1, quarrels: 0, quarrel: 0, open: 0, hits: 0, hitsInside: 0, hitsInQuarrel: 0 };
+      now = { loop: frame.loop, held: 0, inside: 0, whole: '', waited: -1, tells: 0, quarrels: 0, quarrel: 0, open: 0, hits: 0, hitsInside: 0, hitsInQuarrel: 0 };
       loops.push(now);
     }
     const hits = events.filter((e) => e.type === 'riderHit').length;
@@ -107,6 +115,9 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
       now.hitsInside += hits;
     }
     if (waits !== null) waited += 1;
+    // A further attack's tell: one that follows no tell and no strike (a Twin Charge's second run is told as its first ends).
+    if (waits !== null && frame.phase === 'tell' && phase !== 'tell' && phase !== 'strike') waits.tells += 1;
+    phase = frame.phase;
     if (own.ready && !ready) {
       now.whole = `${frame.attack} ${frame.phase}`;
       waits = now;
@@ -144,7 +155,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
 }
 
 function say(r: Reading): string {
-  const loops = r.loops.map((l) => `loop ${l.loop}: inside ${l.inside} steps, longest hold ${l.held}${l.whole === '' ? '' : `, whole in ${l.whole}, ${l.waited < 0 ? 'no quarrel for it' : `the quarrel ${l.waited} ticks on`}`}${l.quarrels === 0 ? ', no quarrel' : `, ${l.quarrels} quarrel of ${l.quarrel} ticks (${l.open} open)`}, hits ${l.hits} (${l.hitsInside} inside, ${l.hitsInQuarrel} in the quarrel)`).join('; ');
+  const loops = r.loops.map((l) => `loop ${l.loop}: inside ${l.inside} steps, longest hold ${l.held}${l.whole === '' ? '' : `, whole in ${l.whole}, ${l.waited < 0 ? 'no quarrel for it' : `the quarrel ${l.waited} ticks on, ${l.tells} tells begun before it`}`}${l.quarrels === 0 ? ', no quarrel' : `, ${l.quarrels} quarrel of ${l.quarrel} ticks (${l.open} open)`}, hits ${l.hits} (${l.hitsInside} inside, ${l.hitsInQuarrel} in the quarrel)`).join('; ');
   return `READING Two-Head Quarrel's "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight ${r.kind}: ${r.steps} steps, ended by ${r.ended}; ${loops}; told ${listOf(r.told)}; hits ${listOf(r.hits)}; ${r.dodged} steps out of a mark`;
 }
 
@@ -168,6 +179,8 @@ describe('Two-Head Quarrel\'s "can do" on the real loop (breaker-la5.ts; LA5-fro
     expect(2 * held.filter((l) => l.loop < LOOPS_ASKED).length).toBeGreaterThan(LOOPS_ASKED);
     // l.29 "When the rider holds inside the blind-side arc for 1.5 s straight, the two heads erupt".
     for (const l of held) expect(l.waited).toBeGreaterThanOrEqual(0);
+    // The lead's bb26: the quarrel comes as the strike or the open stand the hold came whole in ends, and no later.
+    for (const l of held) expect(l.tells).toBe(0);
     expect(r.loops.reduce((n, l) => n + l.quarrels, 0)).toBe(held.length);
     for (const l of r.loops) {
       expect(l.quarrels).toBeLessThanOrEqual(1);
