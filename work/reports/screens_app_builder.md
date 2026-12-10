@@ -1,3 +1,47 @@
+## THE ONE HEAD OVER MAIN 57b00891: THE CODEX CURE, THE HANDS' PIECES, THE SCAFFOLD'S CORE LINES (Dec 10, 2026, 9:30 AM MT, clock read)
+
+Line agent/screens-t64-slot. The head is named by mail (its sha is the commit that carries this block). The CODE head is fa0567d3; the four commits over it move no file of src (ASSETS.md alone; one page check of the elites builder; one test of mine; this report).
+src/data/MANIFEST.json and the stored rides: NOT MOVED. MEASURED by `git diff --stat origin/main HEAD -- src/data judged replays config`: no line.
+Changed against main and named to the sheets' builder (rule 12): assets-src/ui-kit and parts/PARTS.json (the kit builder's merges). No file of src/ui/layouts.
+
+### 1. What rides in it, newest last (over the pushed 87192a57)
+- 87192a57 (pushed before): THE CODEX ACHIEVEMENTS CURE (sa50). Reds 76f77d18, a5f49ddd; the cure `mendTargets` (PICK: TARGETS_MENDED); the kit builder's second witness; four stills LOOKED AT by me (wide, iPad, both phones).
+- a6e71baa: the scaffold builder's 649185a9. 33e4ea5c: O1874, O1929 (floor reader 2's 7131ff75 and my five lines of game.ts).
+- c1c4b0f4: floor reader 9's 019d5ee5 (O2642, O2644) with the page's lines. 9ad32b3b: floor reader 8's a8ce61e3 (O2645, O2646).
+- e7581a4b: floor reader 6's 825ffef4 (O1811). 896696c2: his 4ea73468 (O1829) with my page lines (world.ts `barsSeen`, game.ts `markerBodies` and `smallBarParts`; tests/app/bars-seen.test.ts).
+- e8434820: the scaffold builder's 9c24b662 (O2600; O1365's core lines) with my one line of onPointerDown. 2b09b62b: floor reader 1's fa377876 (O291). 9b5cdd21: floor reader 9's de4347b6 (O69). f1aff1a5: the kit builder's affb4532.
+- fa0567d3: floor reader 7's green files (quick-pick-button-guard, chip-pressed-place, bestiary-chips-sideways, bestiary-chips.ts, ring-defeat-page-rows, caps-middle-table); tests/world/sheets/items.test.ts turned to artSprite and wholeOf.
+- fd829b53: ASSETS.md, the row that stood twice (sa51 (1)); `node pipeline/assets-rows.mjs --check`: 1142 rows, 0 stand more than once.
+- f1f36a17: the elites builder's 074028e9, tests/app/elite-arrow-page-check.mjs (sa51 (3)).
+- 5dc266fd: tests/ui/menu-pictures-fill.test.ts, the lacking land's row made by the test (the kit builder's word of 9:02 AM: KIT 134 would turn l.133 red).
+- Under it already: the contract's 296899ab, O2448, O2425 (09cd9dee), O2657 (red 72d0d2a0, cure dc49fd79), 62385046.
+
+### 2. MEASURED by me
+- On fa0567d3, alone, niced, 7:43 to 9:08 AM MT: the quick list with tests/tools/skips.test.ts: 920 files passed, 1 skipped; 9,043 tests passed, 8 expected fail, 44 skipped, 6 todo; exit 0. `node tools/skips.mjs --check` PASS.
+- On fa0567d3 after it: `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS; page-check only=menus all passed (page faults 0); page-check only=cut all passed (63 PASS, 0 FAIL); tests/app/stick-anew-check.mjs PASS.
+- On f1f36a17 (dist of fa0567d3): elite-arrow-page-check 7 PASS, exit 0. On 5dc266fd: tsc 0; menu-pictures-fill 8 of 8, menu-pictures 7, the patience guard green.
+- NOT RUN by me: the whole npm test; the page check whole; tests/world/sheets/items.test.ts and the kit's lay test (they read assets-src: floor reader 5's machine).
+
+### 3. NOT IN IT
+- The scaffold builder's 2d66d7d8 (O354's tallies), 89f2e458 (O1054), the scene builder's 07e3e3e0 (the bars' doors of O1829 are optional and live when it lands), the pipeline builder's 6867a2e6 (touch.test.ts), floor reader 8's bfae57c5, floor reader 5's 9b33314f.
+- REDS KEPT OUT, each a proof alone: 6123cfcf, 3c6ed3e4, 213f548f, 6addde87, 1bf65932, 682ae88d, acfe9796, e30db02c (O1562), b78c7b89, d1299406, 137f07d3, 96d7fafb, 99c5070e, 8a551dcc (O2662), 88c429e0 (O2679), 876330c2 (O1381), 1882ce9d (O1379), 2eb47381 (O355), 46672ffb (O2423), a915a76f (O1054), 0dea1a76 (O1494 (A)), 56727070 (O1664), 1e34fd63 (the Store's turn keys), e6d46261 (O2652).
+
+### 4. PICKS
+- TARGETS_MENDED (the Codex cure); the `soft` reach of `lists()`; O1829's bars read through optional scene doors; abandon_confirm and resume_panel keep both the walleted lay and their own pointed rules; LR247 (19) governs the Bestiary's chips; the items test reads `wholeOf`; the lacking land's row made by an empty register and no sheet.
+
+### 5. ASKS FOR THE LEAD (none holds work)
+- O609 (air against the Dec 5 centring); O206 pick 2 (the Loadout's and Map's roads); O2665; O1371's pulse number; O1721 (A) or (B); O2642 (whether a button on a quick-pick row chooses at all); O2664 (the clock over the gate's iron: no plan line); O2531 (H6 against H7); settle.ts `fresh` of a mount won; O1494 (C) (what a finger meets when a form's file is not held); the Store's turn keys (the elites builder's red 1e34fd63).
+
+### 6. SLIPS, mine
+- A painted change was merged without a still, and the whole page check is blind to it.
+- c4b4bfb5 broke the sheets' text test, which stands outside my quick list; cured at fa0567d3, not run here.
+- I told the scaffold builder that a1875b79 lay under 649185a9; it did not.
+- The patience guard was not run on floor reader 6's 825ffef4 before I merged it; it went red on marker-aside.test.ts l.147 and was mended with his YES.
+
+### 7. THE HANDS, what each holds after this head
+- floor reader 6: O2423 (hud-top.ts `barKindOf`, red 46672ffb) and O1562 (world.ts `enter`, red e30db02c). floor reader 7: O1381 (new src/ui/revive-patch.ts, red 876330c2). floor reader 8: O65 with O2663 (b), O2662; his `pressedAt` waits on my page lines. floor reader 4: reds for O1494, O1664. The scaffold builder: his next head over this one by ONE merge.
+- MINE NEXT: O354 first (sa51 (7)); then the page lines for `pressedAt` and for `core.paste` (O355); O1054's lines; O1379; O2682; O1494 (A).
+
 ## THE LINE OVER MAIN 57b00891: THE RED OF THE HANDS FOUND AND CURED, THREE REDS OF MY OWN WHOLE RUN CURED, THE HANDS' PIECES LAID (Dec 10, 2026, 6:07 AM MT, clock read)
 
 Line agent/screens-t64-slot. NOT A HAND-IN: the one head is named by mail when the scaffold builder's core lines and the register stand under it and floor reader 5 has run it whole.
