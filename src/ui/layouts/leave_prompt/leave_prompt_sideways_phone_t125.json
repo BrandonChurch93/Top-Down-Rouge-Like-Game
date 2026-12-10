@@ -1,5 +1,5 @@
 {
- "screen": "Leave prompt, leave_prompt",
+ "screen": "Leave prompt, leave_prompt_seal_clear_not_approved",
  "screen_id": "UI26",
  "shape": "sideways_phone",
  "proposals": [
@@ -1654,10 +1654,10 @@
   {
    "name": "Leave prompt",
    "box": [
-    161.0,
-    93.0,
-    530.0,
-    262.0
+    159.0,
+    115.0,
+    534.0,
+    249.5
    ],
    "part": "panel.frame",
    "effect": "panel_shadow",
@@ -1665,7 +1665,7 @@
     {
      "name": "Leave prompt head crest",
      "box": [
-      185.0,
+      187.0,
       -17.0,
       159.5,
       42.0
@@ -1724,7 +1724,7 @@
     {
      "name": "Leave prompt head word",
      "box": [
-      130.5,
+      132.5,
       30.0,
       269.0,
       32.0
@@ -1734,48 +1734,6 @@
      "scales": false,
      "line_height": 1.0,
      "text_key": "run.pause.leave_title"
-    },
-    {
-     "name": "Leave prompt head rule",
-     "box": [
-      185.0,
-      56.5,
-      160.0,
-      8.0
-     ],
-     "children": [
-      {
-       "name": "Leave prompt head rule left",
-       "box": [
-        0.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
-      },
-      {
-       "name": "Leave prompt head rule right",
-       "box": [
-        88.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
-      },
-      {
-       "name": "Leave prompt head rule diamond",
-       "box": [
-        76.0,
-        0.0,
-        8.0,
-        8.0
-       ],
-       "part": "pips",
-       "state": "diamond filled"
-      }
-     ]
     }
    ],
    "note": "PROMPT CUTS 1: RESTART; plates only 2"
@@ -1783,9 +1741,9 @@
   {
    "name": "SAVE AND LEAVE",
    "box": [
-    180.0,
-    166.0,
-    242.0,
+    178.0,
+    177.5,
+    244.0,
     52.0
    ],
    "role": "primary",
@@ -1798,9 +1756,9 @@
   {
    "name": "what Save and leave does",
    "box": [
-    180.0,
-    226.0,
-    242.0,
+    178.0,
+    237.5,
+    244.0,
     48.0
    ],
    "style": "small_bold",
@@ -1814,8 +1772,8 @@
    "name": "END THE RUN",
    "box": [
     430.0,
-    166.0,
-    242.0,
+    177.5,
+    244.0,
     52.0
    ],
    "role": "secondary",
@@ -1829,8 +1787,8 @@
    "name": "what End the run keeps",
    "box": [
     430.0,
-    226.0,
-    242.0,
+    237.5,
+    244.0,
     48.0
    ],
    "style": "small_bold",
@@ -1847,7 +1805,7 @@
    "name": "CANCEL",
    "box": [
     361.0,
-    284.0,
+    293.5,
     130.0,
     52.0
    ],

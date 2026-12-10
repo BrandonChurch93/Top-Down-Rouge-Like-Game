@@ -1,8 +1,9 @@
 {
- "screen": "Buy confirm (shared), single_purchase",
+ "screen": "Buy confirm (shared), single_purchase_seal_clear_not_approved",
  "screen_id": "buy_confirm",
  "shape": "sideways_phone",
  "proposals": [
+  "CURE, laid lower (row O2659): the room under the dimmed head does not hold the prompt by its own give-way order, so the head of the prompt gives up its rule, the library's own next step for a head short of height (w.head_h).",
   "CURE, sideways_phone at Text size 1.5: the panel is 550 wide, not 470 (the prompt's give-way order).",
   "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
   "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
@@ -1626,9 +1627,9 @@
    "name": "buy prompt",
    "box": [
     151.0,
-    63.5,
+    73.0,
     550.0,
-    305.5
+    295.5
    ],
    "part": "panel.frame",
    "effect": "panel_shadow",
@@ -1708,57 +1709,15 @@
      "vars": {
       "item_caps": "CHEST REDRAW"
      }
-    },
-    {
-     "name": "buy prompt head rule",
-     "box": [
-      195.0,
-      52.5,
-      160.0,
-      8.0
-     ],
-     "children": [
-      {
-       "name": "buy prompt head rule left",
-       "box": [
-        0.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
-      },
-      {
-       "name": "buy prompt head rule right",
-       "box": [
-        88.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
-      },
-      {
-       "name": "buy prompt head rule diamond",
-       "box": [
-        76.0,
-        0.0,
-        8.0,
-        8.0
-       ],
-       "part": "pips",
-       "state": "diamond filled"
-      }
-     ]
     }
    ],
-   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel moved down by 17.5 pt | PROMPT CUTS 1: BUY"
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred | PROMPT CUTS 1: BUY"
   },
   {
    "name": "price",
    "box": [
     330.0,
-    132.0,
+    131.5,
     191.5,
     45.0
    ],
@@ -1778,7 +1737,7 @@
        "name": "price coin",
        "box": [
         27.5,
-        11.0,
+        11.5,
         31.5,
         22.5
        ],
@@ -1819,7 +1778,7 @@
    "name": "buy prompt line 1",
    "box": [
     170.0,
-    185.0,
+    184.5,
     512.0,
     29.0
    ],
@@ -1833,7 +1792,7 @@
    "name": "buy prompt line 2",
    "box": [
     170.0,
-    222.0,
+    221.5,
     512.0,
     29.0
    ],
@@ -1847,7 +1806,7 @@
    "name": "buy prompt line 3",
    "box": [
     170.0,
-    259.0,
+    258.5,
     512.0,
     29.0
    ],
@@ -1861,7 +1820,7 @@
    "name": "buy prompt cancel",
    "box": [
     170.0,
-    298.0,
+    297.5,
     252.0,
     52.0
    ],
@@ -1876,7 +1835,7 @@
    "name": "buy prompt buy",
    "box": [
     430.0,
-    298.0,
+    297.5,
     252.0,
     52.0
    ],

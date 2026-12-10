@@ -110,10 +110,11 @@ describe('a prompt and the head dimmed under it stand together in the design box
     expect(lapped.length).toBeLessThan(files.length);
   });
 
-  // OWED (row O2659; marked by the screens' helper, the owner of the cure, Dec 10, 2026): the cure is a lower composed prompt in twelve
-  // files of Buy, Refund and Leave on the sideways phone and the iPad at the wider texts, each a file of the planning's own. A file of
-  // the planning's laid anew by the build is the lead's to rule, and is asked of him; until then the clause stands as an expected fail.
-  it.fails('OWED: in every carried file the lap of the prompt\'s seal on the dimmed head is no longer than the room the design box leaves under the prompt', () => {
+  // The cure (row O2659; the lead's ruling s2ao of Dec 10, 2026, 1:57 PM MT, a working pick): the twelve prompts of Buy, Refund and
+  // Leave that stood so are composed anew by the build with the seal clear of the head (pipeline/compose/lower.py), each a file of
+  // the build's own named not approved, carried in place of the planning's for its window alone (CARRY.json `inPlace`;
+  // tests/ui/carry.test.ts). No file of the planning is changed. The clause stood as an expected fail until those files were carried.
+  it('in every carried file the lap of the prompt\'s seal on the dimmed head is no longer than the room the design box leaves under the prompt', () => {
     const { files } = read();
     const lapped = files.filter((r) => r.lap > HAIR);
     const short = lapped.filter((r) => r.lap > r.room + HAIR);

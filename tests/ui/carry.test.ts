@@ -85,12 +85,14 @@ describe('the carried layouts', () => {
   (source ? it : it.skip)('every copy equals its source: the planning\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', () => {
     for (const name of names) {
       const from = sums[name]!.notApproved === true ? BUILD : SOURCE;
-      expect(existsSync(here(`${from}/${name}`)), `${name} is in the source ${from}`).toBe(true);
-      expect(sha(`${COPIES}/${name}`), name).toBe(from === SOURCE ? laidSha(name) : sha(`${from}/${name}`));
+      // A copy that stands in place of a planning's is the build's file its ledger names, under the planning's name.
+      const read = sums[name]!.inPlaceOf === undefined ? name : `${name.slice(0, name.indexOf('/'))}/${sums[name]!.inPlaceOf}`;
+      expect(existsSync(here(`${from}/${read}`)), `${read} is in the source ${from}`).toBe(true);
+      expect(sha(`${COPIES}/${name}`), name).toBe(from === SOURCE ? laidSha(name) : sha(`${from}/${read}`));
     }
   }, CARRY_MS);
-  it('a copy of the build\'s own source is named not approved by file, its moment\'s name says so, and no other copy is', () => {
-    const notApproved = names.filter((name) => sums[name]!.notApproved === true);
+  it('a copy of the build\'s own source is named not approved by file, its moment\'s name says so, and no other copy is but one that stands in place of a planning\'s (the clause of `inPlace` below)', () => {
+    const notApproved = names.filter((name) => sums[name]!.notApproved === true && sums[name]!.inPlaceOf === undefined);
     expect(notApproved.length).toBeGreaterThan(0);
     // Each is in the build's source to the byte (pipeline/ is in every clone), and the name of its moment holds the words.
     for (const name of notApproved) {

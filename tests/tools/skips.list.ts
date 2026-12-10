@@ -302,6 +302,9 @@
 // his 292d4e79): twelve carried prompts stand with the head dimmed under them higher than the design box; the
 // cure is a lower composed prompt in files of the planning's own, asked of the lead. The owner of the cure takes
 // the mark and the row out in the sha of the cure.
+// TAKEN OUT (Dec 10, 2026, screens helper 2, in the sha of the cure of O2659): that mark and its row. ADDED in the
+// same hand-in: 1 place new, a clause of tests/ui/carry.test.ts skipped where research/ is not checked out (the
+// planning's file under a copy that stands in place).
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -402,7 +405,6 @@ export const KEPT = [
   { file: 'tests/ui/binders/g2-hand-names-made.test.ts', how: 'it.skipIf', name: 'is what the planning\\\'s type scale gives now: the maker\\\'s own --check, where python3 answers with the planning\\\'s composer', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title (python3 with the planning\'s composer checked out and Pillow, uharfbuzz and fontTools)' },
   { file: 'tests/ui/binders/hud-figures.test.ts', how: 'it.fails', name: 'OWED: a level of three digits, gold and kills of six are never wider than their boxes', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/land_view-panel.test.ts', how: 'it.skipIf', name: 'the made table of the rules\\\' figures is what the planning\\\'s module gives now: the maker\\\'s own --check, where python3 answers with the planning\\\'s composer', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title (python3 with the planning\'s composer checked out and Pillow, uharfbuzz and fontTools)' },
-  { file: 'tests/ui/binders/prompt-and-head-in-box.test.ts', how: 'it.fails', name: 'OWED: in every carried file the lap of the prompt\\\'s seal on the dimmed head is no longer than the room the design box leaves under the prompt', owner: 'screens_helper_2', lifts: 'O2659' },
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-short-total.test.ts', how: 'it.fails', name: 'NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\\\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\\\'s model)', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/wallet-room.test.ts', how: 'it.fails', name: 'OWED: the grown pill meets no word and no control at all', owner: 'screens_helper_2', lifts: 'UNKNOWN' },

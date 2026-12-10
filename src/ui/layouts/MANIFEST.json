@@ -3224,12 +3224,16 @@
    "bytes": 32218
   },
   "leave_prompt/leave_prompt_sideways_phone_t125.json": {
-   "sha256": "f87afdbf4748abcd7d11b0d91820e45d0f9328c4e62467947b3e75ba8722975e",
-   "bytes": 32388
+   "sha256": "f33fa91f293381210dbc0acd297044fc96c467d7230333193b08d991f00785ec",
+   "bytes": 31650,
+   "notApproved": true,
+   "inPlaceOf": "leave_prompt_seal_clear_not_approved_sideways_phone_t125.json"
   },
   "leave_prompt/leave_prompt_sideways_phone_t150.json": {
-   "sha256": "84f80ed1ef1f7442006bf51af57fc876694011350d36151afbbdebb6cc3f1cec",
-   "bytes": 32520
+   "sha256": "03de590c3c3e405fe93befc0c5051cb42f557f26d42ab6641be13dcebc6ad15e",
+   "bytes": 31895,
+   "notApproved": true,
+   "inPlaceOf": "leave_prompt_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "end_run_confirm/end_run_confirm_computer.json": {
    "sha256": "5dc945f01b5e9704e94b46f382c83a53b9cc7beadb9e1e4bbca9a27bf3b01874",

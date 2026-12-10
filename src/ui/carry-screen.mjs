@@ -17,6 +17,13 @@
 // file whose moment's name does not hold "not_approved" stops the carry.
 // --to <folder> lays the copies and the lists under that folder (layouts/, carry/) and not under src/ui/.
 // A moment named in src/ui/layouts/CARRY.json's `heldBack` for the screen is not carried (heldBack below).
+// One exception to "the planning's is carried where both hold a name" (the keeper's row O2659; the lead's ruling
+// s2ao of Dec 10, 2026): a moment of the build's that CARRY.json pairs with a planning's under `inPlace` stands
+// IN PLACE of it. In each window (family and text size) for which the build's source holds a file of that
+// moment, the copy under the PLANNING'S name is the build's bytes, and the list names it `notApproved: true`
+// and `inPlaceOf`: the build's file. Every other window is the planning's, byte for byte. The build's moment is
+// carried under no name of its own and is no moment of the list. No file of the planning is read otherwise or
+// written (inPlace, placedOf below; src/ui/carry-layouts.mjs does the same for the screens of CARRY.json).
 // The carry reads its two sources and writes only its own copies and lists.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -129,6 +136,39 @@ export function sourceOf(screen, from = SOURCE) {
   return { names, read: (name) => all().get(name) };
 }
 
+/**
+ * The build's moments that stand in place of a planning's, for a screen: CARRY.json's `inPlace`, as
+ * { the planning's moment: the build's moment }.
+ */
+export const inPlace = (screen) => shared.inPlace?.[screen] ?? {};
+/**
+ * The build's file that stands in place of a planning's name, of the names the build's source holds (`offered`):
+ * the build's moment CARRY.json pairs with the name's moment, with the name's own tail (its family and text
+ * size), where the source holds that file; else null, and the planning's file is the copy.
+ */
+export function placedOf(screen, name, offered) {
+  const parts = partsOf(name);
+  const own = parts === null ? undefined : inPlace(screen)[parts.moment];
+  if (own === undefined) return null;
+  const file = `${own}${name.slice(parts.moment.length)}`;
+  return offered.includes(file) ? file : null;
+}
+/**
+ * What is wrong with a screen's `inPlace`, in words, of the names its two sources hold; none where it stands:
+ * the build's moment is named not approved, and each file of it stands in place of a file the planning holds.
+ */
+export function inPlaceFaults(screen, planned, offered) {
+  const faults = [];
+  for (const [moment, own] of Object.entries(inPlace(screen))) {
+    if (!own.includes(NOT_APPROVED)) faults.push(`${screen}: the moment ${own} that stands in place of ${moment} does not hold "${NOT_APPROVED}" in its name`);
+    for (const file of offered.filter((name) => momentOf(name) === own)) {
+      const name = `${moment}${file.slice(own.length)}`;
+      if (!planned.includes(name)) faults.push(`${screen}: ${file} stands in place of ${name}, and the planning's source holds no such file`);
+    }
+  }
+  return faults;
+}
+
 /** The two a copy may come from. */
 export const PLANNING = 'planning';
 export const BUILT = 'build';
@@ -139,17 +179,23 @@ export const BUILT = 'build';
 export const fromOf = (name, planned, offered) => (planned.includes(name) ? PLANNING : offered.includes(name) ? BUILT : null);
 /**
  * What the two sources give of a screen's layouts: the names carried, in order; the build's own among them
- * (`built`); the names both sources hold (`both`: the planning's is the one carried); how to read a name.
+ * (`built`); the names both sources hold (`both`: the planning's is the one carried); the planning's names
+ * whose copy is a file of the build's that stands in place (`placed`: the name, then that file; inPlace above);
+ * what is wrong with the screen's `inPlace` (`faults`); how to read a name.
  * `keep` says which names of a folder are the screen's layouts.
  */
 export function carriedOf(screen, keep) {
   const planning = sourceOf(screen, SOURCE);
   const build = sourceOf(screen, BUILD);
   const planned = planning.names.filter(keep);
-  const offered = build.names.filter(keep);
+  // A moment that stands in place of a planning's is carried under the planning's name, never under its own.
+  const stood = Object.values(inPlace(screen));
+  const offered = build.names.filter(keep).filter((name) => !stood.includes(momentOf(name)));
   const both = offered.filter((name) => fromOf(name, planned, offered) === PLANNING);
   const built = offered.filter((name) => fromOf(name, planned, offered) === BUILT);
-  return { names: [...planned, ...built].sort(), built, both, read: (name) => (built.includes(name) ? build.read(name) : planning.read(name)) };
+  const placed = Object.fromEntries(planned.map((name) => [name, placedOf(screen, name, build.names)]).filter(([, file]) => file !== null));
+  const read = (name) => (name in placed ? build.read(placed[name]) : built.includes(name) ? build.read(name) : planning.read(name));
+  return { names: [...planned, ...built].sort(), built, both, placed, faults: inPlaceFaults(screen, planned, build.names), read };
 }
 /**
  * The moments of a screen that are not carried yet, by the shared list's `heldBack` (src/ui/layouts/CARRY.json:
@@ -180,6 +226,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (layouts.length === 0) { console.error(`carry-screen: the source holds no layout of "${screen}".`); bad += 1; continue; }
     const unnamed = source.built.filter((name) => !momentOf(name).includes(NOT_APPROVED));
     if (unnamed.length > 0) { console.error(`carry-screen: ${screen}: a file of ${BUILD} whose moment's name does not hold "${NOT_APPROVED}" is not carried: ${unnamed.join(', ')}`); bad += 1; continue; }
+    if (source.faults.length > 0) { console.error(`carry-screen: ${source.faults.join('; ')}`); bad += 1; continue; }
+    const placed = Object.keys(source.placed).length;
     const builtMoments = [...new Set(source.built.map(momentOf))].sort();
     const moments = [...new Set(layouts.filter((name) => !source.built.includes(name)).map(momentOf))].sort();
     const all = [...moments, ...builtMoments];
@@ -193,13 +241,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (check) { if (!existsSync(to) || sum(readFileSync(to)) !== sum(buf)) differ.push(name); }
       else { mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, buf); }
       bytes += buf.length;
-      files[name] = source.built.includes(name) ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : { sha256: sum(buf), bytes: buf.length };
+      files[name] = name in source.placed ? { sha256: sum(buf), bytes: buf.length, notApproved: true, inPlaceOf: source.placed[name] }
+        : source.built.includes(name) ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : { sha256: sum(buf), bytes: buf.length };
     }
     // A screen the build's source gives nothing keeps its list as it was, to the byte.
     const list = builtMoments.length === 0 ? { source: SOURCE, moments, files } : { source: SOURCE, build: { source: BUILD, moments: builtMoments }, moments, files };
     if (!check) { mkdirSync(join(under, 'carry'), { recursive: true }); writeFileSync(join(under, 'carry', `${screen}.json`), `${JSON.stringify(list, null, 1)}\n`); }
     if (source.both.length > 0) console.error(`carry-screen: ${screen}: both sources hold ${source.both.length} names; the planning's are carried: ${source.both.join(', ')}`);
-    console.log(`carry-screen: ${screen}: ${all.length} moments, ${layouts.length} layouts, ${bytes} bytes; ${source.built.length} of them the build's own, not approved; ${missing.length} of a moment's files are not in the source${missing.length ? `: ${missing.join(', ')}` : ''}${check ? `; ${differ.length} copies differ` : ''}`);
+    console.log(`carry-screen: ${screen}: ${all.length} moments, ${layouts.length} layouts, ${bytes} bytes; ${source.built.length} of them the build's own, not approved${placed > 0 ? `, and ${placed} the build's in place of the planning's, not approved` : ''}; ${missing.length} of a moment's files are not in the source${missing.length ? `: ${missing.join(', ')}` : ''}${check ? `; ${differ.length} copies differ` : ''}`);
     if (differ.length > 0) bad += 1;
     if (differ.length > 0) console.error(differ.join('\n'));
   }
