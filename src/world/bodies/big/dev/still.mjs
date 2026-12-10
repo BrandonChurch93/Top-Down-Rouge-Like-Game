@@ -407,7 +407,7 @@ try {
       let asked = 0;
       for (const k of AFTER) {
         const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${from0 + k}`));
-        if (g === null) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
+        if (g === null || g.view === undefined) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
         const run = await page.evaluate(() => window.showcase.run());
         for (const mode of ['item', 'rules']) {
           const shot = await page.evaluate(async ([m]) => { window.bigDev.says(m); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; }, [mode]);
@@ -427,6 +427,9 @@ try {
     }
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
     const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
+    // no fight stands at the moment asked: the share is of the length the phase was to have, and the fight was
+    // over before that tick came (its body killed sooner, or the ride at its last step). Said, and nothing made.
+    if (got.view === undefined) { failed = true; console.error(`big still: ${name}: no fight stands at the moment asked: ${M_PHASE} ${M_ATTACK} at the share ${M_SHARE ?? 0.5} is the tick ${on}, ${on - from0} ticks into the ${span} the phase was to last from the tick ${from0}, and the fight was over before it; ask a smaller share`); await context.close(); continue; }
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
     if (BESIDE.length) console.log(`big still: ${name}: drawn beside the fight's body by the page, not placed by the rules: ${(await page.evaluate(([l]) => window.bigDev.beside(l), [BESIDE])).join(', ')}`);
     // the door loads of a pack only the groups the level's bodies lie in: the bodies beside are asked for by name

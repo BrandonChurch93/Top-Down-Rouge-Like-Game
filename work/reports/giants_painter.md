@@ -1,3 +1,22 @@
+## Dec 10, 2026, MY STILLS TOOL SAYS A CLEAR WORD WHERE NO FIGHT STANDS AT THE MOMENT ASKED, IN PLACE OF A TypeError (branch agent/world-giants; one file of `src/world/bodies/big/dev/`, over 889345a46fc993c8e043dccfc7295b7ab3f34419)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:14 PM MT of Dec 10 (10902 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- src/data/MANIFEST.json DOES NOT MOVE. NO FILE UNDER AN `edge/` OF A BODY is added or changed. No picture, no take, no stored ride. ONE FILE: `src/world/bodies/big/dev/still.mjs`, a tool of mine that no build and no page of the game reads; and this entry.
+- THE ROW (mine, named in the mail of 4:07 PM MT; first said in the entry of the sprays seen at play): asked for a moment late in a phase in which the body was killed sooner, the tool stopped with "TypeError: Cannot read properties of undefined (reading 'w')" and made nothing.
+- THE CAUSE (READ, then MEASURED): the share of `--moment` is of the length the phase was to have; where the fight is over before that tick, the page says no fight, and the tool read the view of none. The same hole stood in `--after`: its check for a fight that is over could never be true, because the tool's own `until` answers a step alone where its test lets no fight by.
+- THE CURE: where no fight stands at the moment asked the tool says so, with the tick asked, how far into the phase it is and the phase's planned length, and "ask a smaller share"; it makes nothing for that window, goes on to the next and ends with exit 1, as its other misses do. `--after` reads the fight's end the same way.
+- MEASURED, three runs of the tool, each alone and niced, on my ride of the fourth level of land 1 under out/ (rider all, seed 20261202, the wide window; the Giant Rammer is killed in his opening), the pack my scratch pack, the effects painter's folder of ed1d71daed450557d4b11e84d351ef093392b49b laid in by path:
+  - BEFORE the cure, the opening at a late share: the TypeError above at l.430, exit 1.
+  - AFTER it, the same call: "big still: wide: no fight stands at the moment asked: opening  at the share 0.95 is the tick 30060, 114 ticks into the 120 the phase was to last from the tick 29946, and the fight was over before it; ask a smaller share", exit 1.
+  - AFTER it, the opening at the half share: the three stills and the strips made as before, exit 0.
+  - `tests/world/bodies/big` whole, 4:12 to 4:14 PM MT: 60 files, 58 passed, 2 failed; 1551 tests, 1522 passed, 27 skipped, 2 failed: `fox.test.ts` and `packed.test.ts`, the Fox's coin-1 and its edge in no pack on disk, as in the entry below (the pack is Q1's). `node --check` of the file: no word.
+  - NOT RUN for this sha: `tests/world/bodies` whole beyond my folder, `tsc`, the build, the marks (the tool is `.mjs` under `dev/`; MEASURED by `rg`: no file under `tests/` or `src/` outside its own folder names its path); the whole `npm test` (the lead's word).
+- NOT TRIED: `--after` on a fight that ends inside the ticks asked (the cure there is READ, not run).
+- TAKES: none. NOT DONE, as in the entry below.
+
 ## Dec 10, 2026, O2633: THE LEAN OF A BIG BODY THAT WALKS OR RIDES GOES THE WAY IT GOES, THE FOX FIRST; A SHEET OF THE FOX RIDING UP AND DOWN, BEFORE ABOVE AFTER, AT TRUE SIZE (branch agent/world-giants; code 72645b6bcabefaa920fa96823ac06fd4d48c56e2)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:03 PM MT of Dec 10 (10891 working minutes by the clock). MEASURED is what a script of mine printed or a file holds; STATED is my eye or another's word; UNKNOWN is said so.
