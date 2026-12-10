@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## Dec 10, 2026, 7:30 AM MT: ROW O2652 MEASURED BY A TEST (THE RUNNER AND THE OPEN GATE UNDER THE BOSS'S BAR, FOUR WINDOWS); THE KEEPER'S ROWS, THE OWNERS' WORDS
+## Dec 10, 2026, 7:28 AM MT: ROW O2652 MEASURED BY A TEST (THE RUNNER AND THE OPEN GATE UNDER THE BOSS'S BAR, FOUR WINDOWS); THE KEEPER'S ROWS, THE OWNERS' WORDS
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -17,7 +17,8 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - WHAT THE FIGURES SAY (my reading, STATED): the fault of FB15 and FB16 stands in ALL FOUR windows, not the wide and the sideways phone alone, and it is the player who rides after the Runner who meets it (the camera follows the knight up to the top gate and the block lies over the gate and the body); the player who keeps away mostly never sees the gate at all (the sideways phone: in none of 9). FB15 and FB16 stood on main 817cc4b7, before R48 (0a2a893ee, c34b23945): today the app draws the pieces thinner over his BODY (src/app/slots-under.ts); nothing thins or moves for the GATE'S POINT.
 - MEASURED: this file 1 passed, 1 expected fail (about 28 s); with plain-wall, gate-way, status-line and tests/sim/cards/outside-rides: 5 files, 70 passed, 1 expected fail; `npx tsc --noEmit` exit 0 (7:27 AM MT). No whole run, no build.
 - PICKS, the test's own and no rule of the game: the three seeds; the two hands; the rider's health filled each tick and, AFTER HIM, the Runner's too, so every fight ends got away (tests/sim/boss/runner-ring.test.ts is the roles' builder's bed of the AWAY hand); the gate read as its POINT, not as a drawn picture; `it.fails` as the hold (the repo's way with a fault whose cure is another's).
-- THE KEEPER'S TWO OTHERS (7:25 AM): O2384 (the enemies' builder's) and O823 (the lords' builder's): no yes asked yet; my word to the keeper in the next line of mail.
+- THE KEEPER'S TWO OTHERS (7:25 AM): O823 (the lords' builder's): no work for tests alone by my reading, said to the keeper (my pick, name another). O2384 (the enemies' builder's): READ on main 57b00891: no level file of tests/lands/la2 carries clause D3 as an expected fail any more; asked of its owner at 7:29 AM by the clock whether I may run alone the four files of levels 6 and 9 for the keeper's close.
+- THE MAILS OF THE TEST (7:29 AM MT): the sha and the four windows' figures to the app's builder, the scene's builder and the keeper, as the app's builder's yes asks. A SLIP, SAID: this block was first stamped 7:30 AM (the clock read 7:28:39) and my line to the enemies' builder says 7:33 AM (the clock read 7:29): both typed without the clock; the block's stamp is corrected here.
 - DISK: 2,647 MB free at 7:27 AM MT. NOT DONE: the count after form A has landed (main still 57b00891 at 7:14 AM).
 
 ## Dec 10, 2026, 7:04 AM MT: AFTER FB18 (fb22, fb23): THE COURTYARD'S GATES' WAYS HELD AGAINST THE RULES' OWN GATES; NO ROW OF MINE WAITS ON NOTHING; THREE ROWS ASKED OF THE KEEPER
