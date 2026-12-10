@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 3:31 PM MT: THE BOSSES' BUILDER'S QUESTION FOR ROW O2683 (form B): THE LOCKS WITH BOTH GATES BLIND, PER LEVEL, HOLD ON agent/boss-2-rows c0dbd217; THE LEAD'S fb37
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAD'S fb37 (3:24 PM): cfa9d764 stands in his list in place of BOTH 066c3f64 and 56612ec5, with the scene's head (now f0f09717) and the rider and field builder's; the lent line is laid no more; the rider and field builder's ac42d558 fails tests/lands/la5 boss-cards-ride-2 by his own measure, so the three heads may wait a round together (STATED by the lead; not run by me). My head is now 9810a824 over cfa9d764 (a sheet alone); the landing builder and the keeper were told in one line at 3:24 PM.
+- THE QUESTION (the bosses' builder, 3:25 PM): does my count hold, per level, how many locks have BOTH gates blind by the roles' builder's final rule (runnerGateBlind). ANSWERED at 3:27 PM from the print of 6:31 AM (tests/world/floors/ring-blind-gates.form-a.measure.txt, 487a99c2's runner.ts), with the limit that his branch had moved: runner.ts by 12 lines in and 13 out (MEASURED by gh api compare; by reading the patch none of them is in runnerGateBlind, runnerGatePoints or toGate).
+- THE RUN, MEASURED (3:27 to 3:31 PM MT, niced, alone): the 13 files of src in which c0dbd21757efdd2c5a604a77b83813241d01aea9 differs from main 57b00891 (12 of src/sim/boss, src/world/effects/dev/dev.ts; each equal to main's in my tree before) read by gh api, laid over my tree on scratch and taken away after by `git checkout --`; `BLIND_GATES=all npx vitest run tests/world/floors/ring-blind-gates.test.ts`: 1 file, 3 passed, 0 failed, 187 s. ALL 275 PRINTED LINES ARE EQUAL to those of 6:31 AM (a diff of the two prints gives my file's own headline and nothing else). Sent to him in a mail headed 3:32 PM. MY FAULT: that stamp was written without a read of the clock, which read 3:31 PM when this block was stamped after it; the stamp ran ahead by about a minute.
+- THE FIGURES, as they stood: both gates blind at 0 of 1,193 locks on each of the eight Walled Courtyards; Bridges LA2.5 1, LA3.5 7, LA4.5 4, LA5.5 0, LA6.5 1, LA7.5 3, LA8.5 0 (16 of 14,612); Open Fields LA1.7 34, LA2.7 35, LA3.7 16, LA4.2 52, LA4.7 19, LA5.7 58, LA6.7 45, LA7.7 15, LA8.7 61 (335 of 88,711); rule and ruler 0 apart at every gate. A grid of the knight's places, not a player's.
+- THIS IS NOT fb21's ONE MAIL: form A has not landed (main is still 57b00891 at 3:24 PM); the count on main is owed when it has.
+- No file of mine moves but this report. DISK: 2,078 MB free at 3:29 PM.
+
 ## Dec 10, 2026, 3:23 PM MT: THE WORN EARTH IN MOTION WITH THE BOUND, ALL FOUR WINDOWS: it moves no more than with the mild step (0.922 to 0.944 times); THE DATA BUILDER: cfa9d764 LAYS CLEAN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
