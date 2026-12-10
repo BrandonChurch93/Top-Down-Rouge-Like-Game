@@ -19,6 +19,8 @@ import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
+import { handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
@@ -666,7 +668,8 @@ export function createCore(options: CoreOptions): Core {
    * What the lessons need beside the state (RunFacts.lesson), read when asked: the device, the palette of the
    * marks (the first boss's lesson names red only on the data's own: l.900) and the files this window holds at
    * this Text size, so a change of any of them shows at once. The first hand's lessons are not answered by a
-   * screen (src/ui/flow.ts, lessonStands), so whether that hand holds the tools' plate is not asked here.
+   * screen (src/ui/flow.ts, lessonStands), so whether that hand holds the tools' plate is not asked here: the
+   * hand's binder lays their plates and `handLessonStep` marks them.
    */
   function lessonFacts(): NonNullable<RunUiFacts['lesson']> {
     return {
@@ -726,6 +729,27 @@ export function createCore(options: CoreOptions): Core {
       ui.lessonsSeen = lessonsSeen();
     }
     chestLessonStood = stands;
+  }
+
+  /** The lessons whose plates were laid on the hand that stood on the step before (`handLessonStep`). */
+  let handLessons: HandLessons | null = null;
+  /**
+   * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
+   * the floor reader's src/ui/binders/first-hand-lesson.ts). The hand's binder lays the plates of the lesson
+   * due where they meet no card and no button of the hand's file (`layFirstHandLesson`); the app reads the same
+   * answer from the same files (`handLessonLaid`: a lesson with no plate laid is not marked as shown, LR497)
+   * and marks them: on the step the hand is gone the lessons laid on it are the account's (keepLessons), not
+   * while it stands. A ride played back gives no lesson facts and marks none.
+   * PICK (as chestLessonStep's): a hand cut short by the ride's end is not marked.
+   */
+  function handLessonStep(state: State): void {
+    if (ui.lesson === undefined) { handLessons = null; return; }
+    const { over, now } = handLessonsAfter(handLessons, state, handLessonLaid(state, ui, runScreen(state, ui), lay.family, store.textSizePct()));
+    if (over.length > 0) {
+      keepLessons(over);
+      ui.lessonsSeen = lessonsSeen();
+    }
+    handLessons = now;
   }
 
   /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
@@ -835,6 +859,7 @@ export function createCore(options: CoreOptions): Core {
     sinceEnd = null;
     riseSteps = null;
     chestLessonStood = false;
+    handLessons = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -2112,6 +2137,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
     if (sim !== null) chestLessonStep(state);
+    if (sim !== null) handLessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
     cues.note(state, report.events);
