@@ -7,7 +7,7 @@
 // said FAIL hours later by the clone alone. The same night the host cut one answer of its listing (O2510), so
 // the call is asked again, for what is still missing alone, the listing's own count of times
 // (tools/lib/host-listing.mjs, HOST_TRIES), and what was asked again is said in the gate's note.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -39,7 +39,6 @@ let dir = '';
 let origin = '';
 const quiet = () => ({ ...process.env, GIT_NO_LAZY_FETCH: '1' });
 const git = (cwd: string, ...words: string[]) => execFileSync('git', words, { cwd, encoding: 'utf8', env: quiet(), stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-const holds = (clone: string, path: string) => spawnSync('git', ['cat-file', '-e', `HEAD:${path}`], { cwd: clone, env: quiet() }).status === 0;
 /** The environment of the test's own preparing steps, which must fetch (tests/tools/git-hold.test.ts, `preparing`). */
 function preparing(): NodeJS.ProcessEnv {
   const env = { ...process.env };
@@ -102,7 +101,7 @@ describe('the fetch by name, asked again where the remote cut the call', () => {
     const r = remote(1);
     const got = fetchByName({ root: c, shas: blobs(c), ask: r.ask });
     expect([got.missing, got.fetched, got.calls, got.fault]).toEqual([[], DOCS.length, 2, null]);
-    for (const path of DOCS) expect(holds(c, path)).toBe(true);
+    expect(missingOf(c, blobs(c)).missing).toEqual([]);
     expect(got.again).toContain('asked 2 times');
     expect(got.again).toContain(`git fetch exit code ${CUT.status}: ${CUT.word}`);
   });

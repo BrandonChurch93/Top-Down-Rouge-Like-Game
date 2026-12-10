@@ -340,7 +340,7 @@ export function textCheckLay(root = at('.'), fetch = true) {
   out.shas = held.entries.map((e) => e.sha);
   out.missing = held.missing;
   out.fetched = held.fetched;
-  const said = () => `the copy of the plan's check of record under ${C.copy}: ${out.files} files, ${out.bytes} bytes of ${C.needs.length} named paths of the commit; ${out.missing} of their ${held.asked} blobs were not in this clone, ${out.fetched} fetched by name${out.fault ? `; NOT LAID: ${out.fault}` : ''}`;
+  const said = () => `the copy of the plan's check of record under ${C.copy}: ${out.files} files, ${out.bytes} bytes of ${C.needs.length} named paths of the commit; ${out.missing} of their ${held.asked} blobs were not in this clone, ${out.fetched} fetched by name${held.again ?? ''}${out.fault ? `; NOT LAID: ${out.fault}` : ''}`;
   if (held.fault !== null) { out.fault = held.fault; out.shown = said(); return out; }
   const laid = layBlobs({ root, entries: held.entries, copy });
   out.files = laid.files;
@@ -612,16 +612,16 @@ export function ofTheCloneWords(reds) {
 /** What holdForRides held, a line a list, as the gate's first minutes say it. @param {Awaited<ReturnType<typeof holdForRides>>} held */
 export function holdForRidesWords(held) {
   const out = [held.m7.shown];
-  out.push(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${held.marks.entries.length} files; ${held.marks.missing} of their ${held.marks.asked} blobs were not in this clone, ${held.marks.fetched} fetched by name${held.marks.fault ? `; NOT HELD: ${held.marks.fault}` : ''}`);
+  out.push(`what ${PHASE2.marks.command} reads from the commit and this clone did not check out: ${held.marks.entries.length} files; ${held.marks.missing} of their ${held.marks.asked} blobs were not in this clone, ${held.marks.fetched} fetched by name${held.marks.again ?? ''}${held.marks.fault ? `; NOT HELD: ${held.marks.fault}` : ''}`);
   if (held.fault) out.push(`what the steps read from git by name: NOT LISTED: ${held.fault}`);
   for (const { row, held: h } of held.reads) {
     const names = h && h.entries.length ? ` (${h.entries.slice(0, NAMED_AT_MOST).map((e) => e.path).join(', ')}${h.entries.length > NAMED_AT_MOST ? ', ...' : ''})` : '';
     const notIn = h?.fault && / not in the commit$/.test(h.fault) ? h.fault : null;
     out.push(row.blobs
       ? `what ${row.step} reads from git by a blob's own name (${row.reader}): ` +
-        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.asked} ${h.asked === 1 ? 'blob' : 'blobs'}; ${h.missing} were not in this clone, ${h.fetched} fetched by name${h.fault ? `; NOT HELD: ${h.fault}` : ''}`)
+        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.asked} ${h.asked === 1 ? 'blob' : 'blobs'}; ${h.missing} were not in this clone, ${h.fetched} fetched by name${h.again ?? ''}${h.fault ? `; NOT HELD: ${h.fault}` : ''}`)
       : `what ${row.step} reads from commit ${row.rev} by name and this clone did not check out (${row.reader}): ` +
-        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.entries.length > row.paths.length ? `${h.entries.length} files under ${row.paths.length} named ${row.paths.length === 1 ? 'path' : 'paths'}` : `${h.entries.length} of ${row.paths.length} files`}${names}; ${h.missing} of their ${h.asked} blobs were not in this clone, ${h.fetched} fetched by name${notIn ? `; ${notIn}` : h.fault ? `; NOT HELD: ${h.fault}` : ''}`));
+        (row.fault || !h ? `NOT LISTED: ${row.fault}` : `${h.entries.length > row.paths.length ? `${h.entries.length} files under ${row.paths.length} named ${row.paths.length === 1 ? 'path' : 'paths'}` : `${h.entries.length} of ${row.paths.length} files`}${names}; ${h.missing} of their ${h.asked} blobs were not in this clone, ${h.fetched} fetched by name${h.again ?? ''}${notIn ? `; ${notIn}` : h.fault ? `; NOT HELD: ${h.fault}` : ''}`));
   }
   out.push(namedWords(held.named));
   return out;
@@ -1226,7 +1226,7 @@ const redNote = (of, code, report, root, out) => {
     const sizes = first.listing && !first.listing.fault ? first.listing.sizes : null;
     firstKeys = tracked.fault ? null : holdUnheld({ root: at('.'), entries: tracked.entries, checkedOut: (path) => existsSync(at(path)), sizes, fetch: !a['no-remote'] && sizes !== null });
     note(`the text files not checked out, for M15's search: ${firstKeys === null ? `NOT LISTED: ${tracked.fault}` : (sizes === null ? `the host's listing was not read, so no size is known: ${firstKeys.unsized.length} of ${firstKeys.absent} are text by name and are not fetched`
-      : `${firstKeys.text.length} of ${firstKeys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing${firstKeys.unsized.length ? ` (${firstKeys.unsized.length} more have no size there and are not fetched)` : ''}`) + `; ${firstKeys.missing} of their ${firstKeys.asked} blobs were not in this clone, ${firstKeys.fetched} fetched by name` +
+      : `${firstKeys.text.length} of ${firstKeys.absent} are text by name and no larger than ${TEXT_LIMIT_BYTES / 1024 / 1024} MiB by the host's listing${firstKeys.unsized.length ? ` (${firstKeys.unsized.length} more have no size there and are not fetched)` : ''}`) + `; ${firstKeys.missing} of their ${firstKeys.asked} blobs were not in this clone, ${firstKeys.fetched} fetched by name${firstKeys.again ?? ''}` +
       `${a['no-remote'] ? ' (--no-remote: nothing is asked of the remote)' : ''}${firstKeys.fault ? `; NOT HELD: ${firstKeys.fault}` : ''}`}`);
   }
 }
