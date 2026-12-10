@@ -15246,6 +15246,17 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 603,
         "names": {
+          "boltBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /\\. ([^.]+?) seeks within Single Bolt/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/\\. ([^.]+?) seeks within Single Bolt/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 4
+            }
+          },
           "fileBody": {
             "field": "When",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -15255,6 +15266,17 @@
             "where": {
               "file": "pipeline/landrule-words.where.tsv",
               "line": 2
+            }
+          },
+          "ramBody": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /\\. ([^.]+?) looks for a legal grid-axis Ram/, the name of a body of the rosters",
+            "line": 605,
+            "read": "When/\\. ([^.]+?) looks for a legal grid-axis Ram/",
+            "where": {
+              "file": "pipeline/landrule-words.where.tsv",
+              "line": 5
             }
           }
         }
@@ -15279,7 +15301,7 @@
     },
     "counts": {
       "cards": 2,
-      "words": 2
+      "words": 4
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read, the plan's words of one field of the card as a pattern, the name of a body of the rosters at its one group",

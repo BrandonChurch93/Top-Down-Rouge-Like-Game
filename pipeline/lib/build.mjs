@@ -871,7 +871,7 @@ export function buildData(root, opt = {}) {
   // The words of the land rules' own cards (views.landRuleWords): a body's name a card writes in its words, by a
   // key of pipeline/landrule-words.where.tsv (the body that comes in files, the Formation's When). Asked by the
   // enemies' owner (Dec 10, 2026, 4:04 AM MT): the director's file read that name by a pattern typed there. A
-  // view of its own beside views.landRuleAttacks, whose cards keep their shape. PICK: the keys (fileBody, ownHandBody): the
+  // view of its own beside views.landRuleAttacks, whose cards keep their shape. PICK: the keys (fileBody, boltBody, ramBody, ownHandBody): the
   // cards give these names no key, so each is the name the code that reads it gives it. To undo: rename the row.
   const landRuleWordsWhere = 'pipeline/landrule-words.where.tsv';
   try {

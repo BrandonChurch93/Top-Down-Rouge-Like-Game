@@ -617,8 +617,10 @@ export type LandRuleWordCard =
   | "Lingering Bile, LA3 Flanker, Skirmisher and Sapper";
 /** The keys of the land rules' words: each the name of a body of the rosters, as the card writes it. */
 export type LandRuleWordName =
+  | "boltBody"
   | "fileBody"
-  | "ownHandBody";
+  | "ownHandBody"
+  | "ramBody";
 export interface LandRuleWords { heading: LandRuleWordCard; file: string; words: Partial<Record<LandRuleWordName, string>> }
 /** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
 export type LordNumberCard =
@@ -1626,6 +1628,12 @@ export function landRuleCarriersOf(rule: LandRuleCarrierRule): LandRuleCarriers 
   const r = (views.landRuleCarriers.rules as Record<string, LandRuleCarriers | undefined>)[rule];
   if (!r) throw new Error('the land rule table names no land rule ' + rule);
   return r;
+}
+/** The giant that carries a land's rule as this body of the rule made large, by the name the plan shows for it (views.landRuleCarriers, the plan's one sentence of the giants); throws where the plan names no giant of that body for the rule. */
+export function landRuleGiantOf(rule: LandRuleCarrierRule, body: string): string {
+  const of = landRuleCarriersOf(rule).giants.filter((g) => g.body === body);
+  if (of.length !== 1) throw new Error('the plan names no giant that carries ' + rule + ' as the body ' + body);
+  return of[0]!.name;
 }
 /** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
 export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {
