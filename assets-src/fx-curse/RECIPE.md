@@ -119,3 +119,17 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 6. `bell_stills.py --cells <cells> --main <sha> --head <the page's sha> --page "<what page>" --out assets-src/fx-curse/proof`: the cells named in its CELLS (found by the eye) side by side at their own size; it breaks where two are equal, where a cell is not as large as its cut, or where a cell is not of the page named, clean.
 
 PICKS: GAP 6, EDGE 16 (bell_stills.py l.28 to 29); the others as before (CELL 320, JUMP 480, rooted_stills.py l.26 to 27; BLAST_OFF 0.3, rooted_moments.py l.40; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py).
+
+## The Thunder Bell's strike under the knight, before and after (O2656), and what else lies over him, Dec 10, 2026 (no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The ride: `node assets-src/fx-curse/rooted_ride.mjs --weapon thunder_bell --level LA1.1 --window ipad --until 6000 --out out/work/rooted/bell`.
+2. The Bell's moments: `python3 assets-src/fx-curse/bell_moments.py out/work/rooted/bell/thunder_bell-la1-1-ipad.scan.json > out/work/rooted/bell/thunder_bell-la1-1-ipad.moments.json` (kept: proof/bell-under.moments.json).
+3. The cells, once on the tree before the cure and once on the tree after it (each checked out and clean; the page is rebuilt from the tree checked out): `python3 assets-src/fx-curse/rooted_stills.py <moments> --replay out/work/rooted/bell/thunder_bell-la1-1-ipad.json --out out/work/rooted/bell/before` (and `.../after`).
+4. `python3 assets-src/fx-curse/bell_under_sheet.py --before <dir> --after <dir> --before-head <sha> --after-head <sha> --main <sha> --page "<the two pages>" --over "<what the list still says>" --out assets-src/fx-curse/proof`.
+5. What the scene lists over him on a step: `node assets-src/fx-curse/over_him.mjs --weapon thunder_bell --window ipad --steps 684,768,2068`.
+6. The storm line: `node assets-src/fx-curse/storm_moments.mjs --weapon thunder_bell --window ipad --until 6000 --out out/work/rooted/bell/mutation_storm-la1-1-ipad.moments.json` (kept: proof/storm-over.moments.json), its cells by rooted_stills.py as in 3 (`--out out/work/rooted/bell/storm-before`), then `python3 assets-src/fx-curse/storm_stills.py --cells <dir> --main <sha> --head <sha> --page "<the page>" --listed "<what the list says>" --out assets-src/fx-curse/proof`.
+
+PICKS: bell_moments.py l.25 to 27; bell_under_sheet.py l.32 to 35; storm_stills.py l.26 to 28; storm_moments.mjs l.52; over_him.mjs l.17.
+
