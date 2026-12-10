@@ -2,6 +2,21 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 65: three old rows of the app's builder read on main for the keeper (Dec 10, 2026, 8:20 AM MT, clock read)
+
+The keeper's next three (his mail stamped 8:22 AM, received 8:18 AM by the machine's clock), old rows of the
+app's builder on nothing or UNKNOWN, each read whole in rev 245 (121eac1e, work/OWED.md) and on main
+57b00891. No file written: none names a fault of the game that the plan does not ask and no test holds.
+MEASURED, the eight files below together alone, niced, 8:19:43 to 8:19:52 AM: 8 files, 97 passed, 0 failed.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O1790 a page crashed once at T52 | NONE: a watch, no fault a test can hold (once of the packs checker's first whole page check, cause UNKNOWN, not come again by the row's own lines; no file named) | none | the app's builder's watch at his next whole page check, as the lead ruled: a LOOK |
+| O1870 the sheets' bitmaps closed | MET for the app's lines (src/app/game.ts l.1919, world.card(..., !driven)) | tests/app/world-back.test.ts l.62 to l.143 (8 passed); the door's closing: tests/world/sheets/unpacked.test.ts l.134, l.148, l.215 (12 passed); tests/world/sheets/staged.test.ts (38 passed); tests/world/sheets/bitmaps-road.test.ts (6 passed) | the count in a browser (tests/world/sheets/bitmaps-check.mjs, by hand, in no list): the sheets' builder's measure, STATED; NOT RUN by me |
+| O2530 the stall guard's Pause | NONE as a fault: the plan's line as built (game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than 0.50 s (or tab/app backgrounding) triggers pause_on_focus_loss = on"; l.536; src/app/core.ts l.2307 to l.2325) | tests/app/self-pause.test.ts l.44 (8 passed); tests/app/stall-under-pause.test.ts l.60 (4 passed); tests/app/stall-under-hand.test.ts l.63 (4 passed); tests/sim/loop/accumulator.test.ts l.121 (17 passed) | whether a slow DEVICE meets it: a measure on a device, a LOOK; whether the plan's half second suits such a device is Brandon's line |
+
+Said to the keeper in three lines and to the app's builder in one at 8:20 AM (clock read at 8:20:03).
+
 ## ELITES 64: row O2333's test taken into the folder; three rows of the keeper's on main (Dec 10, 2026, 8:18 AM MT, clock read)
 
 ROW O2333 (the Houndmaster's Cross-Snap beside a knight on the first lane's own line): floor reader 8 asked
