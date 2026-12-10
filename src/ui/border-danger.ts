@@ -15,6 +15,7 @@ import type { State } from '../sim/contract/index';
 import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import { GATE_MARKER, gateMarks } from './gate-marks';
+import { chevronsBeside } from './lane-entry';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
 
@@ -78,5 +79,6 @@ export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLay
   const gates = gateMarks(form, state, lay, share);
   if (marker === null) return [...entryChevrons(form, state, lay, share), ...gates];
   const safe = bossSafe(state.view, share);
-  return [...entryChevrons(form, state, lay, share), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
+  // O1371: a chevron on the lord's marker, or nearer it than the plan's inset, stands beside it along its own border (src/ui/lane-entry.ts `chevronsBeside`).
+  return [...chevronsBeside(entryChevrons(form, state, lay, share), marker, state, lay, safe), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
 }
