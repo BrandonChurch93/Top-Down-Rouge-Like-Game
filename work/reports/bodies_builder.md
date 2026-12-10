@@ -8,6 +8,18 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 1:48 PM MT, ROW O1448: THE POSES A SECOND OF A REGULAR'S WALK FROM THE DATA'S VIEW. cdfc1571 over ec996001. Working minutes 10325. Takes none.
+
+- PICK (rule 24 (6)): O1448 before O1216, the smaller row; O1216 stays next.
+- 49b5ec14 RED: tests/world/bodies/pose-rate-view.test.ts, 2 tests, 1 failed (src/world/bodies/plan.ts l.127 read the name by a pattern).
+- 2f4ce3eb CURE: plan.ts, regularClipTable asks views.regularMovePoseRate.perS by gait (src/data/views.ts l.234). The same 4 values; a player sees no change.
+- dd2d54fb: assets-src/body-common/boss-flash-proof.py. The record pins plan.ts's sum, so the measure was made anew; the proof STOPPED at step 14938 of judged/la1-5-none-seed-20261202-phone-upright.json: 1.1 percent of the boss's box white with Flashing on, no flag. Cause, SEEN on the stills: the white of a blow is paler under Flashing off than on (not a body's painter). PICK: in a frame with no flag where the whole white and the built way are one picture pixel for pixel, that white is counted to no way and written to the record (whiteNotOfTheFlash.besideTheFlag). Nothing counted out of a flagged frame.
+- cdfc1571: boss-flash.json and its sheet anew (2410x2658, 2,936,429 B, name ends "main 57b00891"); the record before was of tree 7565ac3c. MEASURED: Powder-Badger id 872, 754 hits, steps 13734 to 17381, 22 hits in the thickest second; flag on 231 of 3,648 steps (6.3 percent), most in a second 9; white frames of 60: built 0, whole white 6, reduced 0, off 0; beside the flag 1.
+- MEASURED on cdfc1571 (1:44 to 1:47 PM, alone): tsc 0; tests/world/bodies 113 files, 1,876 passed, 52 skipped. NOT RUN: the quick list, the build, the whole npm test.
+- Stored rides: none written, none moved. MANIFEST: not touched.
+- What a fresh eye would fault on the sheet (kit/FAULTS.md): `flicker or pop`, milder, the pale wash on the boss 3 frames at a time; the knight on his horse hides a part of the boss in every frame. NOT LOOKED AT: the sheet's small 60 frame rows at 100 percent.
+- Disk 7,350 MB free.
+
 ## Dec 10, 2026, 1:18 PM MT, ROW O1242: THE ICE OVER A MARK, THE TURN'S RECORD ANEW AND THE WINDOWS. Over 0ada503b. Working minutes 10294. Takes none (ice: 3 made, 0 kept).
 
 THE ROW, MY PICK (rule 24 (6)): O1242, owed "the iPad and the two phones on the turn's sheet". It waits on no take.
