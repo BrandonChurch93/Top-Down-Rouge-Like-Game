@@ -304,21 +304,50 @@ describe('the rules of the register', () => {
     expect(buildRegister(sources, after).parts.filter((p: Part) => p.gone)).toEqual([]);
   }, FILE_LIMIT_MS);
 
-  it('never moves a state: a new part is a stand-in, a part that is there keeps the state it has', () => {
-    const before = buildRegister(sources);
-    expect(before.parts.every((p: Part) => p.state === 'stand-in')).toBe(true);
-    const moved = { ...before, parts: before.parts.map((p: Part, i: number) => (i === 0 ? { ...p, state: 'built' } : p)) };
-    const after = buildRegister(sources, moved);
-    expect(after.parts[0].state).toBe('built');
-    expect(after.counts.by_state).toEqual({ built: 1, 'stand-in': before.parts.length - 1 });
+  /**
+   * The rule of the states, asked of one set of sources: the tree's own, or the same with an owner's table of
+   * struck lines beside them (parts/struck/<owner>.tsv), as the tree holds them once an owner writes his first.
+   */
+  function neverMovesAState(src: any): void {
+    const before = buildRegister(src);
+    // A new part is a stand-in, but for the one kind whose state the register reads (rule 3): a screens' line
+    // its owner's table says built comes built, and one it says gone is no part of a fresh register.
+    const said = (p: Part): string => (p.kind === 'screen_stand_in' && src.struck?.get(p.id)?.says === 'built' ? 'built' : 'stand-in');
+    expect(before.parts.filter((p: Part) => p.state !== said(p)).map((p: Part) => `${p.kind}:${p.id}`)).toEqual([]);
+    const saidGone: string[] = [...(src.struck ?? new Map()).entries()].filter(([, line]: any) => line.says === 'gone').map(([id]: any) => id);
+    expect(before.parts.filter((p: Part) => p.kind === 'screen_stand_in' && saidGone.includes(p.id))).toEqual([]);
+    const builtBefore = before.parts.filter((p: Part) => p.state === 'built').length;
+    // The part that is moved by hand is the first whose state the register does not read.
+    const at = before.parts.findIndex((p: Part) => p.kind !== 'screen_stand_in');
+    expect(at).toBeGreaterThanOrEqual(0);
+    const moved = { ...before, parts: before.parts.map((p: Part, i: number) => (i === at ? { ...p, state: 'built' } : p)) };
+    const after = buildRegister(src, moved);
+    expect(after.parts[at].state).toBe('built');
+    expect(after.counts.by_state).toEqual({ built: builtBefore + 1, 'stand-in': before.parts.length - builtBefore - 1 });
     // a painted piece is `built` and passes: its row counts it, and the check finds no fault in it
-    const row = rowTable(after.parts, sources.rows).find((r: any) => r.row === after.parts[0].row);
-    expect(row.by_state.built).toBe(1);
-    const record = compare(after, buildRegister(sources, after));
+    const rowOf = (list: Part[]) => rowTable(list, src.rows).find((r: any) => r.row === before.parts[at].row);
+    expect(rowOf(after.parts).by_state.built).toBe((rowOf(before.parts).by_state.built ?? 0) + 1);
+    const record = compare(after, buildRegister(src, after));
     expect([record.missing, record.extra, record.badState, record.emptyRows]).toEqual([[], [], [], []]);
-    expect(record.register.byState.built).toBe(1);
-    const bad = { ...before, parts: before.parts.map((p: Part, i: number) => (i === 0 ? { ...p, state: 'approved' } : p)) };
-    expect(() => buildRegister(sources, bad)).toThrow(/state "approved"/);
+    expect(record.register.byState.built).toBe(builtBefore + 1);
+    const bad = { ...before, parts: before.parts.map((p: Part, i: number) => (i === at ? { ...p, state: 'approved' } : p)) };
+    expect(() => buildRegister(src, bad)).toThrow(/state "approved"/);
+  }
+
+  it('never moves a state: a new part is a stand-in, a part that is there keeps the state it has', () => {
+    neverMovesAState(sources);
+  }, FILE_LIMIT_MS);
+
+  it('holds that rule beside an owner\'s table of struck lines: the first table an owner writes turns it not red', () => {
+    // The case of the second screens' helper (his mail of Dec 9, 2026, 6:36 PM MT): a table in the tree, lines built
+    // and lines gone, and this file red at the rule above. Made here in memory: two lines of the stand-ins, one each.
+    const ids: string[] = standInLines(sources.standIns).map((id: string) => id.replace(' ', '.'));
+    const file = `${STRUCK_DIR}/an_owner.tsv`;
+    const struck = new Map<string, { says: string; by: string; owner: string; file: string }>([
+      [ids[0], { says: 'built', by: 'tests/tools/parts.test.ts', owner: 'an_owner', file }],
+      [ids[1], { says: 'gone', by: 'no stand-in in the game', owner: 'an_owner', file }],
+    ]);
+    neverMovesAState({ ...sources, struck });
   }, FILE_LIMIT_MS);
 
   it('moves a state by --state alone, part by named part, and refuses a part or a state it does not know', () => {
