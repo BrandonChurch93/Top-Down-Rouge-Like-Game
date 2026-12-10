@@ -26,7 +26,8 @@ const ROLE_FIXTURE_MS = 60_000;
 vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<WarlordKit>;
-type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
+/** A lane as it is read here: the kind of the shape it is told by, the two ends of its middle line and its half width. */
+type Told = { kind: string; x0: number; y0: number; x1: number; y1: number; r: number };
 const CUT_IN = 'Cut-in, Pack Flanker';
 const WOLF = 'Pack Flanker';
 /** The Weald. */
@@ -75,7 +76,17 @@ const now = (t: Thane, phase: BeatNow['phase'], name = BROKEN_HUNT_COUNT): BeatN
   const tick = t.f.state.clock.tick;
   return { name, phase, from: tick, until: tick + 1, began: tick };
 };
-const lane = (beat: Beat): Capsule => beat.marks[0]!.shape as Capsule;
+/**
+ * The beat's one lane. It is the contract's box (src/sim/boss/lane.ts, laneTold; held on its five numbers and
+ * its corners by ./warlord-la2-lane-box.test.ts): its ends and half width are worked from the box's middle,
+ * its half vector and its half width, as laneOfMark does. A shape that is no box is given by its own ends.
+ */
+const lane = (beat: Beat): Told => {
+  const s = beat.marks[0]!.shape;
+  if (s.kind === 'box') return { kind: s.kind, x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
+  if (s.kind === 'capsule') return { kind: s.kind, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r };
+  throw new Error(`the count's lane is a ${s.kind}`);
+};
 const far = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
 
 describe('Broken Hunt Count, Sees (LA2 l.140)', () => {
@@ -129,7 +140,7 @@ describe('Broken Hunt Count, Happens (LA2 l.141)', () => {
     const beat = t.beat(t.afterRoar())!;
     const l = lane(beat);
     const long = enemyCardNumber(CUT_IN, 'Strike', 'long_L');
-    expect(l.kind).toBe('capsule');
+    expect(l.kind).toBe('box');
     expect(far(l.x0, l.y0, wolf.pos.x, wolf.pos.y)).toBeCloseTo(0, 9);
     expect(far(l.x0, l.y0, l.x1, l.y1)).toBeCloseTo(long, 9);
     expect(l.r * 2).toBe(enemyCardNumber(CUT_IN, 'Strike', 'wide_L'));

@@ -33,7 +33,8 @@
 //   hold of the guards in her tells (l.143 "No guard bite while her own tell runs") is the role's as it is.
 // - A counted wolf that falls inside its own tell: the role's, by `Beat.by` (the mark of a body that is gone).
 import { enemyCardNumber } from '../../data/index';
-import type { BossFight, Json, Shape, Vec } from '../contract/index';
+import type { BossFight, Json, Vec } from '../contract/index';
+import { laneTold } from './lane';
 import { angleTo, dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -111,7 +112,11 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
           const u = unitOf(angleTo(wolf.pos, rider, angleTo(wolf.pos, body.pos, 0)));
           const end = { x: wolf.pos.x + u.x * long + 0, y: wolf.pos.y + u.y * long + 0 };
           if (dist(end, ring) + half > ring.r) continue;
-          const lane: Shape = { kind: 'capsule', x0: wolf.pos.x + 0, y0: wolf.pos.y + 0, x1: end.x, y1: end.y, r: half };
+          // "regular Cut-in lane 1.50 L by 0.52 L" (l.141; ENEMIES-behaviours.md l.135, "clipping its feet-side
+          // edge at the locked origin"): a lane, so its card's rectangle, the contract's box (./lane.ts,
+          // BUILD-36 "nothing of a lane hurts beyond its card's rectangle"). The ring test above is the one
+          // of the capsule this was (the lane's end and its half width all round): the box lies inside it.
+          const lane = laneTold({ x0: wolf.pos.x + 0, y0: wolf.pos.y + 0, x1: end.x, y1: end.y, r: half });
           own.counted.push(wolf.id);
           return {
             name: BROKEN_HUNT_COUNT,
