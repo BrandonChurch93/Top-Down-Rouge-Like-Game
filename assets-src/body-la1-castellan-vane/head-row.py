@@ -58,7 +58,16 @@ OLD = {
     'p2-v6-strike-1': {'blob': '7212d59eb278e77a71545fe0ac8abee16fd5829d', 'foot': (965, 578),
                        'outline': [(908, 572), (900, 560), (903, 538), (912, 522), (930, 514), (940, 504), (956, 496), (975, 494), (994, 498), (1004, 508), (1009, 522),
                                    (1010, 540), (1013, 558), (1011, 572), (1002, 584), (988, 590), (972, 588), (956, 582), (940, 582), (922, 580)]},
+    # the banner's strike AS IT LIES MIRRORED BY THE CUT (Dec 10): the head with its beard and its tuft, traced a few px outside the dark outline; `axis` is the
+    # column the head is turned about (the collar's middle), `foot` the neck's point it is made larger about, `ear` the same neck's point (a laid head sits on it)
+    'p2-v6-strike-1@mirrored': {'key': 'p2-v6-strike-1', 'blob': '05f9fab2522690f7e60f7cc0753279564c4f38bf', 'axis': 1033, 'foot': (1033, 584), 'ear': (1030, 584),
+                                'outline': [(968, 548), (975, 532), (982, 518), (988, 506), (1000, 496), (1018, 489), (1040, 491), (1056, 500), (1070, 510), (1088, 516),
+                                            (1098, 535), (1097, 560), (1088, 580), (1070, 586), (1052, 582), (1040, 580), (1028, 584), (1010, 584), (990, 584), (976, 578),
+                                            (968, 564)]},
 }
+# the keys a row asks UNCHANGED as they were cut (`was`), by their blobs: the row is made the same after a key is cut anew
+WAS = {'p2-v6-tell-1': '9372ec39c2d4d1eb6210451437e5bb58b10b7733', 'p2-v6-tell-2': 'e0c50d5238bbec28948b44457fbdc54191967994',
+       'p2-v6-strike-1': '05f9fab2522690f7e60f7cc0753279564c4f38bf', 'p2-v6-tell-4': 'bba37801df826adf95c7492d44b9513c02eca04a'}
 # PICKS, read by eye on the same grid: Phase II's walk heads (the helm, its tuft, the face and the beard) and the middle of the helm's ear ring
 HEADS = dict(RR.HEADS, **{
     'p2-move-1': {'ear': (1085, 633), 'outline': [(1063, 652), (1061, 626), (1066, 605), (1073, 597), (1057, 590), (1060, 570), (1078, 559), (1099, 562), (1110, 573),
@@ -67,11 +76,15 @@ HEADS = dict(RR.HEADS, **{
     'p2-move-2': {'ear': (1054, 622), 'outline': [(1033, 644), (1030, 620), (1034, 600), (1041, 589), (1027, 580), (1030, 561), (1046, 551), (1067, 553), (1078, 565),
                                                   (1090, 578), (1098, 592), (1106, 608), (1112, 622), (1116, 630), (1111, 638), (1113, 648), (1109, 662), (1105, 674),
                                                   (1099, 686), (1088, 693), (1074, 686), (1066, 676), (1058, 666), (1046, 658), (1038, 650)]},
+    # the Banner's fourth tell key (Dec 10): the shouting head that looks to our right, with its tuft and its beard; `ear` here is the neck's point under the jaw
+    'p2-v6-tell-4': {'ear': (1000, 598), 'outline': [(952, 500), (958, 484), (972, 474), (990, 474), (1004, 482), (1010, 496), (1026, 504), (1040, 518), (1048, 534),
+                                                     (1054, 548), (1052, 560), (1056, 574), (1056, 590), (1046, 604), (1030, 608), (1012, 602), (1000, 592), (992, 580),
+                                                     (978, 576), (962, 570), (954, 552), (956, 530), (950, 514)]},
 })
-ROW_F = {'p2-heads': 0.68, 'p2-strike-2nd': 0.68, 'p2-banner-side': 0.68}                              # PICK: the keys' factor on a row that rest-row.py's F does not fit
+ROW_F = {'p2-heads': 0.68, 'p2-strike-2nd': 0.68, 'p2-banner-side': 0.68, 'p2-strike-turned': 0.68}                              # PICK: the keys' factor on a row that rest-row.py's F does not fit
 # the old head is taken off WHOLE, also under the laid one: a helm's outline is looser than hair's, and the old helm showed through inside it
-WHOLE_OFF = {'p2-heads', 'p2-tell-2nd'}
-ROW_LIKE = {'p2-heads': 'passed-in/p2-four.json', 'p2-tell-2nd': 'passed-in/p2-four.json', 'p2-strike-2nd': 'passed-in/p2-four.json', 'p2-banner-side': 'passed-in/p2-four.json'}       # Phase II's row of rows.py: the approved picture and his box in it
+WHOLE_OFF = {'p2-heads', 'p2-tell-2nd', 'p2-strike-turned'}
+ROW_LIKE = {'p2-heads': 'passed-in/p2-four.json', 'p2-tell-2nd': 'passed-in/p2-four.json', 'p2-strike-2nd': 'passed-in/p2-four.json', 'p2-banner-side': 'passed-in/p2-four.json', 'p2-strike-turned': 'passed-in/p2-four.json'}       # Phase II's row of rows.py: the approved picture and his box in it
 ROWS = {        # PICK: `at`, the laid head's size over the walk's; of an `own` head, its size over what it was
     'p3-thrust-tell': [('key', 'p3-move-1'), ('laid', 'p3-v2-tell-1', 'p3-move-1', 0.87), ('laid', 'p3-v2-tell-2', 'p3-move-2', 0.87), ('key', 'p3-v2-tell-3')],
     # the thrust's open recovery, asked twice in one take (the head of each walk key laid on), as the rest's third row did: the better of the two is the key
@@ -92,7 +105,12 @@ ROWS = {        # PICK: `at`, the laid head's size over the walk's; of an `own` 
     # 2026, 4:45 AM MT; the cure this recipe named on Dec 5: `tell 2 and the strike asked anew with tell 4 passed in beside them, the halberd on our right`). The
     # two keys go in AS THEY LIE, mirrored by the cut (the halberd on our right, the banner on our left, as the tool is to keep them), between the clip's tell 1
     # and tell 4, which the mirror did not touch: the two yardsticks, and the face and the light the two in the middle are asked to take. No head is laid by code.
-    'p2-banner-side': [('key', 'p2-v6-tell-1'), ('key', 'p2-v6-tell-2'), ('key', 'p2-v6-strike-1'), ('key', 'p2-v6-tell-4')],
+    'p2-banner-side': [('was', 'p2-v6-tell-1'), ('was', 'p2-v6-tell-2'), ('was', 'p2-v6-strike-1'), ('was', 'p2-v6-tell-4')],
+    # the first take turned tell 2's head and left the strike's as it was (thrown back, looking to our left): the strike is asked again alone, twice in one take,
+    # its head TURNED BY CODE. Figure 2: its OWN head cut out, turned left for right about the collar's middle (the head as it was painted before the cut's mirror,
+    # its light its own again) and made larger to the clip's tells (its helm 73 px broad by heads.json against tell 4's 83). Figure 3: tell 4's head laid on, the
+    # head of the key that plays before it. The yardsticks are tell 4 and tell 1.
+    'p2-strike-turned': [('was', 'p2-v6-tell-4'), ('turned', 'p2-v6-strike-1@mirrored', 1.14), ('laid', 'p2-v6-strike-1@mirrored', 'p2-v6-tell-4', 1.0), ('was', 'p2-v6-tell-1')],
 }
 LIKE = RR.LIKE
 
@@ -128,6 +146,22 @@ def grown(body, old, f):
     return out
 
 
+def turned(body, old, f):
+    """The key `body` with its own head (inside `old`'s outline) taken off WHOLE, turned left for right about `old`'s axis, made f times its size about
+    `old`'s foot and laid back."""
+    fx, fy = old['foot']
+    mask = RR.outline_mask(body.size, old['outline'])
+    head = body.copy(); head.putalpha(ImageChops.multiply(body.getchannel('A'), mask))
+    flipped = Image.new('RGBA', body.size, (0, 0, 0, 0))
+    flipped.paste(head.transpose(Image.FLIP_LEFT_RIGHT), (2 * old['axis'] - body.width + 1, 0))
+    big = Image.new('RGBA', body.size, (0, 0, 0, 0))
+    big.paste(flipped.resize((round(body.width * f), round(body.height * f)), Image.LANCZOS), (round(fx - fx * f), round(fy - fy * f)))
+    out = body.copy()
+    out.putalpha(ImageChops.multiply(body.getchannel('A'), ImageChops.invert(mask)))
+    out.alpha_composite(big)
+    return out
+
+
 def main(name):
     spec_k = json.load(open(os.path.join(HERE, 'keys.json')))
     body = spec_k['reference']['approvedBody']
@@ -141,6 +175,14 @@ def main(name):
         if fig[0] == 'key':
             raw = open(os.path.join(HERE, 'keys', fig[1] + '.png'), 'rb').read()
             pics.append(Image.open(io.BytesIO(raw)).convert('RGBA')); src.append({'key': fig[1], 'sha256': sha(raw)})
+        elif fig[0] == 'was':
+            raw = subprocess.run(['git', 'cat-file', 'blob', WAS[fig[1]]], cwd=ROOT, capture_output=True, check=True).stdout
+            pics.append(Image.open(io.BytesIO(raw)).convert('RGBA')); src.append({'key': fig[1], 'blob': WAS[fig[1]], 'sha256': sha(raw)})
+        elif fig[0] == 'turned':
+            _, n, at = fig
+            raw = subprocess.run(['git', 'cat-file', 'blob', OLD[n]['blob']], cwd=ROOT, capture_output=True, check=True).stdout
+            pics.append(turned(Image.open(io.BytesIO(raw)).convert('RGBA'), OLD[n], at))
+            src.append({'key': OLD[n]['key'], 'blob': OLD[n]['blob'], 'sha256': sha(raw), 'ownHeadTurnedAbout': OLD[n]['axis'], 'ownHeadGrownTo': at})
         elif fig[0] == 'own':
             _, n, at = fig
             raw = subprocess.run(['git', 'cat-file', 'blob', OLD[n]['blob']], cwd=ROOT, capture_output=True, check=True).stdout
@@ -150,7 +192,7 @@ def main(name):
             _, n, walk, at = fig
             raw = subprocess.run(['git', 'cat-file', 'blob', OLD[n]['blob']], cwd=ROOT, capture_output=True, check=True).stdout
             pics.append(laid(Image.open(io.BytesIO(raw)).convert('RGBA'), OLD[n], key(walk), HEADS[walk], at, name in WHOLE_OFF))
-            src.append({'key': n, 'blob': OLD[n]['blob'], 'sha256': sha(raw), 'headLaidFrom': walk, 'headLaidAt': at})
+            src.append({'key': OLD[n].get('key', n), 'blob': OLD[n]['blob'], 'sha256': sha(raw), 'headLaidFrom': walk, 'headLaidAt': at})
     figs = []
     for p in pics:
         t = RR.trimmed(p)

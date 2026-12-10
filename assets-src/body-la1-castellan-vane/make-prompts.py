@@ -937,6 +937,47 @@ P2_BANNER_SIDE = (
 TAKES['t1_p2bannerside.png'] = 'passed-in/p2-banner-side.png'
 WHOLE['t1_p2bannerside.png'] = P2_BANNER_SIDE
 
+# the second take, for the banner's strike alone (head-row.py, `p2-strike-turned`): the first take turned tell 2's head and left the strike's looking to our left.
+# The head is turned BY CODE in the row (figure 2: its own head turned left for right and made larger; figure 3: tell 4's head laid on), and the tool is asked,
+# in the words that mended Phase II's three heads, to mend the join alone.
+P2_STRIKE_TURNED = swapped(P2_HEADS_MEND, [
+    ("In FIGURE 1, the leftmost, he marches to the right, stooped, a tall halberd held low in both hands with its "
+     "crescent blade low on the right, and a short pole with a ragged blue banner slung on his back. In FIGURE 2 he leans back in a wide stance with the halberd slanted "
+     "upward in both hands, its blade high on the right, the banner pole still slung on his back. In FIGURE 3 he stands upright facing right, the halberd planted "
+     "upright on the ground in one hand, his other hand reaching up over his shoulder to grip the banner pole behind him. In FIGURE 4, the rightmost, he stands "
+     "upright with the halberd planted upright in one hand and his other arm thrust high, holding the blue banner with its white castle tower aloft, his head thrown "
+     "back and his mouth wide open in a shout.",
+     "In every figure a tall halberd stands planted upright on the ground at the right side of the figure, held in the hand on the right side of the picture, and a "
+     "ragged blue banner with a white castle tower on a short pole is at the left side of the figure. In FIGURE 1, the leftmost, his arm on the left is thrust high "
+     "and holds the banner aloft, his head turned to the right, his mouth wide open in a shout. In FIGURE 2 and in FIGURE 3, which show one and the same pose, he "
+     "stands upright and holds the banner aloft in the same way; in figure 2 his head is thrown back, looking up to the right, the mouth wide open in a shout; in "
+     "figure 3 his head is held up, looking to the right, shouting, like the head of figure 1. In FIGURE 4, the rightmost, he stands with the banner pole slung on "
+     "his back."),
+    ("FIGURES 2, 3 AND 4 ARE ROUGH PASTE-UPS OF THE HEAD ALONE. In figure 2 the helmeted head of figure 1 has been cut out and laid on the body. In figure 3 and in "
+     "figure 4 the figure's own helmeted head has been cut out and laid back at its right size.",
+     "FIGURES 2 AND 3 ARE ROUGH PASTE-UPS OF THE HEAD ALONE. In figure 2 the figure's own helmeted head has been cut out, turned to face the right and laid back at "
+     "its right size. In figure 3 the helmeted head of figure 1 has been cut out and laid on the body."),
+    ("FIGURE 1 STAYS EXACTLY AS IT IS IN IMAGE 1:", "FIGURES 1 AND 4 STAY EXACTLY AS THEY ARE IN IMAGE 1:"),
+    ("FIGURES 2, 3 AND 4: paint each as one clean finished painting", "FIGURES 2 AND 3: paint each as one clean finished painting"),
+    ("in figure 2 it is bowed a little, in side view facing right, the mouth shut and grim; in figure 3 it is held up, looking ahead to the right, the mouth a "
+     "little open; in figure 4 it is thrown back with the mouth wide open in a shout, exactly as in image 1.",
+     "in figure 2 it is thrown back, looking up toward the RIGHT side of the picture, the mouth wide open in a shout; in figure 3 it is held up, looking toward the "
+     "RIGHT side of the picture, the mouth wide open in a shout; in both the nose and the beard point to the right and the black tuft sits at the back of the "
+     "helmet on the LEFT, exactly as in image 1."),
+    ("clean away the cut edges and the leftover bits round the head, so that outside the helmet and "
+     "its tuft there is only empty transparent background, and paint a short neck that sits naturally inside the collar.",
+     "clean away the cut edges and the leftover bits round the head, so that outside the helmet and "
+     "its tuft there is only empty transparent background, paint a short neck that sits naturally inside the collar, and where the paste left a hole in the collar "
+     "or in a shoulder plate beside the head, paint the collar and the shoulder plate whole again."),
+    ("the same halberd at the same place, the same slant and the same length, the same banner and "
+     "banner pole where they are.",
+     "the same halberd planted upright at the right side of the figure, at the same place and the same length, the same banner and banner pole at the left side "
+     "where they are. Do not swap the halberd and the banner. Do not mirror the figure."),
+    ("the same colours, the same soft top-left light.", "the same colours."),
+])
+TAKES['t2_p2bannerside.png'] = 'passed-in/p2-strike-turned.png'
+WHOLE['t2_p2bannerside.png'] = P2_STRIKE_TURNED
+
 
 def main():
     path = os.path.join(HERE, 'original', 'prompts.json')
