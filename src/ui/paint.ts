@@ -476,10 +476,12 @@ export type WindowTeller = () => Family | null;
  * screen lacks and not fetched at a screen's asking (`Kit.take`, `Kit.lacks`, `Kit.ask`).
  * PICKS (the form mailed to the kit builder and the prober, Dec 10, 2026, 3:07 PM MT): a kit given no teller of
  * the land, and one whose teller names none, fetches NO row with the word: not as the window's word, where no
- * teller loads all, for the reason of this word is the memory. At a change of land told at the menus the new
- * land's rows come first and the left land's go when they have come (`hold`, as a window that turned), so the
- * screen that stands is never drawn without its painting and for that moment two lands stand, never three. To
- * undo: give the kit no teller and write no row with the word.
+ * teller loads all, for the reason of this word is the memory. ONE LAND'S ROWS ALONE STAND AT EVERY INSTANT (the
+ * prober's word of Dec 10, 2026, 3:12 PM MT, whose ledger counts the rows of one land alone: "let the left land
+ * go first (the stand-in ground until the new has come)"): at a telling the rows of a land that is not the one
+ * told go BEFORE the told land's are fetched, not after as a window that turned, and the screen that stands is
+ * drawn again on its stand-in until the new painting has come; a row of a left land still on its way at the
+ * change is not held when it comes. To undo: give the kit no teller and write no row with the word.
  * NOT DONE HERE: the telling. The app says which land the standing screen shows and tells the kit again when
  * it changes (src/app, not this file's); until it does a row with the word stays its stand-in.
  */
@@ -501,6 +503,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
+  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
+  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
+  // Worked out once a land: it is asked at every picture that comes and at every asking of a screen.
+  let landedOf: string | null | undefined;
+  let landedNow = new Set<string>();
+  const landed = (): Set<string> => {
+    const here = land();
+    if (here !== landedOf) { landedOf = here; landedNow = new Set(addressesOf(register, null, here)); }
+    return landedNow;
+  };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
   const load = (from: KitIo, address: string): Promise<void> => {
@@ -510,6 +522,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
+      // Nor is a row of a land the screen left while it was on its way (`LandTeller`: one land's rows alone).
+      if (own.has(address) && !landed().has(address)) { void from.unload(address).catch(() => undefined); return; }
       textures.set(address, texture);
       stamp += 1;
       const failed = faults.indexOf(address);
@@ -621,9 +635,6 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       more();
     });
   };
-  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
-  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
-  const landed = (): Set<string> => new Set(addressesOf(register, null, land()));
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
     const open = landed();
@@ -736,6 +747,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
+      // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
+      // told land's is fetched, whatever stays beside it; the screen that stands is drawn again on its stand-in.
+      const open = landed();
+      const leftLand = [...textures.keys()].filter((address) => own.has(address) && !open.has(address));
+      if (leftLand.length > 0) {
+        for (const address of leftLand) textures.delete(address);
+        stamp += 1;
+        for (const redraw of [...watchers]) redraw();
+        await Promise.all(leftLand.map((address) => io.unload(address).catch(() => undefined)));
+      }
       if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
