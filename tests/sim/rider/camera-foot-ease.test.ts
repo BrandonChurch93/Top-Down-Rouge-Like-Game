@@ -249,6 +249,49 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
     });
   }
 
+  // THE LIMIT OF THE EASE (OWED O1393; this builder's record of Dec 5, 2026, 3:09 AM MT, "THE RIDER UNDER THE
+  // STRIP WHILE IT EASES"): the order's two limits cannot both hold where a strip is told deeper by more than
+  // the room the hold leaves over his paint, for a camera that moves no more than his fastest step cannot
+  // clear such a change in the step it is told. The pick stands: left as built; the cure, if one is wanted,
+  // is the app's (to show the deeper bar the ease's time after it is told). What a sum said is held here,
+  // at the data's own start of the field's view and at every row of its list (fieldZoomChoices).
+  it('(5) every pair of kinds, at every start of the field\'s view: his paint is clear of the new foot wherever the strip is told deeper by no more than the room over his paint; where it is deeper he is over the line by no more than what is past that room, for less than the ease\'s time; at the data\'s own start no pair is such a one, and at no start a change the level tells', () => {
+    // At the top wall his pivot stands his body and the overscan under the foot: the room over his paint.
+    const room = OVER + BODY - REACH;
+    expect(room).toBeGreaterThan(0);
+    const past: { at: string; own: boolean; start: number | undefined }[] = [];
+    for (const start of [undefined, ...VALUES]) {
+      for (const p of PAIRS) {
+        const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${start ?? 'the data\'s own'}`;
+        const f = held(p.w.views[p.from], undefined, start);
+        const foot = footOf(p.w.told[p.to]);
+        const deeper = (foot - footOf(p.w.views[p.from])) * f.state.view.zoom;
+        tell(f, p.w.told[p.to]);
+        let least = Infinity;
+        let over = 0;
+        for (let i = 0; i < EASE + EASE; i++) {
+          tick(f);
+          const clear = under(f, REACH, foot);
+          least = Math.min(least, clear);
+          if (clear < -SMALL) over += 1;
+        }
+        if (deeper <= room) {
+          expect(least, at).toBeGreaterThanOrEqual(-SMALL);
+          continue;
+        }
+        past.push({ at, own: OWN.includes(p), start });
+        expect(least, at).toBeLessThan(-SMALL);
+        expect(least, at).toBeGreaterThanOrEqual(-(deeper - room) - SMALL);
+        expect(over, at).toBeGreaterThan(0);
+        expect(over, at).toBeLessThan(EASE);
+      }
+    }
+    // The bed: there is such a change, at some start of the list.
+    expect(past.length).toBeGreaterThan(0);
+    expect(past.filter((x) => x.start === undefined).map((x) => x.at)).toEqual([]);
+    expect(past.filter((x) => x.own).map((x) => x.at)).toEqual([]);
+  });
+
   it('(6) a window that changes its sides is held under its new foot on the same step, from every window to every other', () => {
     for (const a of WINDOWS) {
       for (const b of WINDOWS) {
