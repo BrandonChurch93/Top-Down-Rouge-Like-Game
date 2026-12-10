@@ -3,6 +3,141 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BI: THE RULES' REACH, A SWITCH OF THE MIND, OFF (O1941); WHY THE BED'S KITER IS CAPPED ON LAND 2 (O2420) (Dec 9, 2026, 6:04 PM MT)
+
+The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"; RIDERS-BH e787f88b
+TAKEN for B2 by his ld6g, 5:05 PM MT). Two commits over e787f88bcab29952d55a93a8af633348293d6f9a, which holds
+main 988badfcc1f3260a6bc346f61221a67cef699955: 0abab2ad (the switch, its test, the README's line) and this head
+(this report). bots/, tests/bots/ and this report alone. NO RIDE OF ANY FILE OF bots/ MOVES: the switch is off
+wherever it is not named, and nothing names it (RIDES_WITH stays empty; "Pull no lever").
+
+### 1. The switch (O1941)
+
+- THE ROW (my own pen, RIDERS-BD-ii, numbered O1941 by the keeper): "AT THE RIM OF A BOSS THAT LAYS MARKS ABOUT
+  ITSELF THE TEST RIDER'S CHEAPEST PLACE IS INSIDE ONE MARK." He keeps his own width about a mark (the data's
+  rider_hurt_radius_L plus rider_body_radius_L; bots/policy.ts, placeCost, `margin`); the rules hurt him by the
+  hurt radius alone (game-plan/BALANCE-feel.md l.188). Every mark within his width charges a place and the
+  charges add up, so a pocket no mark reaches by the rules, within his width of TWO marks, costs more than a
+  place inside ONE.
+- RED FIRST (MEASURED 5:01:53 PM, tests/bots/rules-reach.test.ts before the code): 2 failed, 3 passed. "is off
+  when it is not named": expected undefined to be false. "on: he keeps to the pocket": expected -0.356 to be
+  greater than or equal to 0.32, the place his steering takes him to lies 0.356 L INSIDE one of the two marks.
+  The scene: two wide bands, one north and one south of him, the gap between them a little wider than twice
+  his hurt radius (the rules reach its middle line from neither) and narrower than twice his own width.
+- THE CURE, A SWITCH (`MindOptions.rulesReach`, `Mind.rulesReach`, off when absent, as laneClock, laneDread and
+  bossBody are): on, a moment of his way is charged in full by every mark that reaches it by the rules and, of
+  the marks that only lie within his own width of it, by the ONE that charges it most. Off, the sums are the
+  sums of e787f88b, addition for addition (the charge of a mark is added where it was added).
+- PICK 1 (bots/policy.ts, placeCost; game-plan/BALANCE-feel.md l.188 says what the rules hurt him by, and the
+  plan gives the rider no rule of steering): the nearest mark alone, and not a share of each: no share holds
+  for every count of marks, and with the nearest alone a moment no mark reaches by the rules costs less than a
+  moment one does, however many marks he passes between. A place no mark reaches still costs what his width
+  charges it for one mark, so he keeps his width where he can. With laneClock or laneDread on beside it the
+  charges are theirs, and the order holds only between marks they charge alike. To undo: the switch off.
+- NOT CURED, and said: the row's second half, "a mark that does not hurt yet costs as when it hurts", is the
+  ground of the switches laneClock and laneDread (RIDERS-AT, RIDERS-AV), which stand off; nothing of them moves.
+- THE TEST (tests/bots/rules-reach.test.ts, 5 tests): off when not named, and named by no file of bots/ but
+  the policy; the scene is what it says (the rules reach him from neither mark, his width reaches both); off,
+  he leaves the pocket for a place inside one mark; on, he keeps to the pocket; on, a field with one mark or
+  none is steered as with it off.
+
+### 2. What the switch does on the same twenty of LA1.5 and LA1.1 (MEASURED)
+
+`node bots/run.mjs --level LA1.5 --seeds 20` and `--level LA1.1 --seeds 20` (the three riders, seeds 0 to 19;
+60 rides a table), four tables, all four exit 0, "60 of 60 rides reached an end without error". OFF: this
+tree as it stands in 0abab2ad (begun 5:03:49 PM on the working tree, whose bots/ and src/ are 0abab2ad's; the
+tables' heads say build e787f88bc, the commit under it). ON: a scratch copy of the same tree with the one line
+`RIDES_WITH = { rulesReach: true }` (begun 5:13:31 PM, ended 5:58:25 PM; the copy is deleted, no file of the
+repo held the line). The four ran beside each other and beside a scratch probe: no wall time of theirs is
+given. On a new save the rider expected is the rider none (the same rides), so one line holds both.
+
+| Level, rider | Switch | Clear, death | Hits in all, health | Powder Ring (hits, health) | First fight: runs hit, defeats, hits | Boss attacks met, hits landed |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA1.5, none and expected | off | 8, 12 | 364, 3002.2 | 15, 336.0 | 15, 6, 27 | 490, 32 |
+| LA1.5, none and expected | on | 11, 9 | 375, 3104.2 | 14, 313.6 | 15, 5, 26 | 561, 36 |
+| LA1.5, all | off | 20, 0 | 67, 488.0 | 7, 135.8 | 9, 0, 12 | 327, 27 |
+| LA1.5, all | on | 20, 0 | 66, 501.8 | 7, 135.8 | 9, 0, 12 | 324, 27 |
+| LA1.1, none and expected | off | 17, 3 | 373, 2247.5 | no Badger | 11, 0, 23 | 454, 45 |
+| LA1.1, none and expected | on | 17, 3 | 371, 2228.5 | no Badger | 11, 0, 23 | 453, 43 |
+| LA1.1, all | off | 20, 0 | 78, 384.0 | no Badger | 2, 0, 2 | 144, 7 |
+| LA1.1, all | on | 20, 0 | 78, 384.0 | no Badger | 2, 0, 2 | 144, 7 |
+
+The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+
+- WHAT IT SAYS: the switch moves little. On LA1.5 it takes ONE Powder Ring hit of 15 from the rider with no
+  upgrades (14; none of 7 from the rider with all), and one defeat of 6 in the Badger's fight; three more of
+  the twenty clear (8 to 11; 40%, 95% 21.9 to 61.3, against 55%, 95% 34.2 to 74.2: the intervals lie over one
+  another, twenty rides do not tell the two apart). On LA1.1 nothing but two boss hits of 45 moves, and the
+  rider with all upgrades rides the same twenty rides to every figure of this table.
+- SO THE POCKET IS NOT WHERE THE POWDER RING'S HITS COME FROM. The fault of the row is real (the test holds
+  it, and the tick I named in the row was one), and it is one hit of fifteen. Where the other fourteen come
+  from is UNKNOWN: not read here.
+- By the rows of game-plan/BALANCE.md the tables read: LA1.5, the rider none in 30 to 70% (l.47), met off and
+  on; the rider expected at the edge off (40% against 55 to 85%) and met on (55%). LA1.1, off and on alike:
+  none 85% (85% or more, met), expected 85% (90% or more, at the edge), all 100% (met). These are tables of a
+  tree before B2 and judge no level: the table mail of R50 is owed after B2, at the lead's word.
+- MY READING, for the lead's word and no lever pulled: the switch stays OFF. It mends the scene, and by these
+  four tables it is not shown to mend a level; a round that stores the rides anew would pay for it with
+  every stored boss fight moved.
+
+### 3. Why the bed's kiter is capped on four levels of Land 2 (O2420)
+
+The row (the keeper's rev 221, by the lead's ld6f): "the kiter capped on four levels of Land 2, a finding of
+the rider; why, and whether the kiter or the cap is to change, is yours to say." Land 2's record (a55278b9,
+work/reports/land-2.md l.13 to l.20, STATED): ridden to the end LA2.1, 2, 3, 5, 7, 9; to the cap LA2.4, 6, 8,
+10; "the fighter clears all ten".
+
+- WHO HE IS (MEASURED by a read of main 988badfc): not the riders' rider of bots/. He is the bed's kiter,
+  tests/sim/integration/bed.ts, `EveryTickRider` (not a file of mine): he wanders by a draw, turns away from
+  every body within his look, and seeks no gem ("takes what he rides over"). The land rides him kept alive
+  from the bed's start, to a cap of twice the level's length in steps (Land 2's tests/lands/la2/ride.ts,
+  `startOf`, CAP_LENGTHS, read at a55278b9).
+- MEASURED 5:15:34 to 5:29:05 PM by a scratch probe (deleted; the bed's first seed 20261202, the same start
+  and cap, on this tree; it ran beside the four tables of section 2):
+
+| Level, rider | End | Level and kills at the end | Fights begun, won | The fight the cap fell in |
+| --- | --- | --- | --- | --- |
+| LA2.4, kiter | cap | level 1, 0 kills, one weapon, the Greatsword at rank 1 | 1, 0 | the first, from tick 12,780: 59,220 ticks in it, the Giant Barkskin Treant at 2,175 of 2,246 health, he a mean 4.1 L off its rim |
+| LA2.10, kiter | cap | level 2, 425 kills | 1, 0 | the first, from tick 18,180 (level 1 then): 89,820 ticks in it, the Wolfmother Thane at 1,311 of 4,534, a mean 5.3 L off |
+| LA2.8, kiter | cap | level 11, 2,012 kills | 3, 2 | the third, from tick 58,948 of 72,000 steps: 12,811 ticks in it, the Thane at 6,399 of 8,805; the first two fights took 12,908 and 9,520 ticks of fighting |
+| LA2.5, kiter | clear, tick 53,614 | level 23, 2,363 kills | 3, 3 | none (level 5 at the first fight) |
+| LA2.4, fighter | clear, tick 42,195 | level 34, 6,710 kills | 3, 3 | none: level 13 at the first fight, the Treant down in 1,480 ticks, a mean 0.31 L off |
+
+- WHY: he flees what he must fight. He kills only what comes into the reach of his weapons while he turns
+  away, and gathers only what he rides over. Where the pack before the first fight gives him nothing (LA2.4:
+  no kill and no level in the whole ride) he meets the first boss with that one weapon at rank 1 and
+  stays four lengths off it; the boss holds the wave clock (bed.ts l.46 to l.48) and outlasts the cap. Where
+  he does level (LA2.8) each fight takes him two to three and a half minutes of fighting and the cap falls in
+  the third. LA2.6 NOT RIDDEN by me (Land 2: the cap falls after the Thane's death).
+- PICK 2 (the row asks it of me; no line of the plan names the bed's riders or their cap): NEITHER CHANGES.
+  The kiter is the bed's watcher of the rules at every tick, and no measure of a level: a ride of his to the
+  cap watches every tick it rides. A level's end is ridden by the fighter, who clears all ten; how hard a
+  level is, is read from the riders' tables against the bands (the lead's R50 says the same of the bed's
+  gatherer). A cap raised until he ends would be a number set by a rider who does not fight. To undo: the
+  contract's builder gives the bed a kiter who closes on a boss in its ring, in his own file.
+- No fault a player would meet is in this: it is the test rider's way, not the level's.
+
+### 4. Measured on this head
+
+- `npx tsc --noEmit -p .`: exit 0 (MEASURED 5:58:48 to 5:58:59 PM).
+- `NO_COLOR=1 npx vitest run tests/bots`: exit 0, 40 files, 445 of 445 passed (MEASURED 5:59:01 to 6:03:53 PM,
+  291.88 s; no ride and no other run beside it; one text file was written into /tmp while it ran). 439 before:
+  the five tests of rules-reach.test.ts and its one line of limits.test.ts.
+- The four tables and the probe: section 2 and section 3. Their files are scratch and not committed; no
+  stored ride, no MANIFEST and no file under bots/out/ moved (MEASURED: `git status --short` names nothing of
+  the tree but the untracked out/t54/).
+- NOT RUN: the whole `npm test`, `npm run build`, `node bots/run.mjs --check`, `npm run levels`, `npm run
+  replay`; no ride of a level past Land 1 with the switch on; the kiter on LA2.6.
+- Free disk 3,999 MB.
+
+### 5. Owed, in its order
+
+1. AFTER B2, at the lead's word: the levels' ride and the recorder handed the land's gold (O2419); the riders'
+   own campaign of Lands 1 to 5 (O2416); the tables of Land 6 ridden anew; the table mail of R50 with LA1.1
+   against its band.
+2. Nothing else of mine waits on nothing (the keeper's rev 221: O2416 waits on B2 by the lead's ld6g; O2420 is
+   answered in section 3).
+
 ## RIDERS-BH: THE RIDER READS THE HOLE OF A MARK WITH A HOLE (O1847) (Dec 9, 2026, 4:58 PM MT)
 
 The next of my owed list (the lead's ld6f, 4:37 PM MT: "Your owed list stands in its order"). Two commits over
