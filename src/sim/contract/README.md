@@ -859,7 +859,7 @@ The stub holds none of the four, and a caller that finds none goes on as ever. T
 - THE GUARD (`state.ts`, `entryMarksStray`): true also when the marks name a form that is no word of one letter or more. The bed asks it of every fight of every ride, as before.
 - PICK (`types.ts`, at `EntryMarks`; the plan names one land's form and no list of forms): an open word, as `FightGround.kind` is. To undo: a closed list and one clause of `entryMarksStray`.
 - WHAT MOVES: nothing by this cut. No boss module says the word yet, and marks without it hash as before the key. It is hashed with the marks, so a ride with a call of land 7 moves from the commit of the boss module that first says it. `src/data/MANIFEST.json` does not move.
-- Who: the boss module of the land whose card names a form writes it; the scene carries it to the item of the look `entry`, by a word of `src/contracts/world.ts` that is the lead's to lend and is not in this cut; the marks' painter reads it.
+- Who: the boss module of the land whose card names a form writes it; the scene carries it to the item of the look `entry` as `WorldItem.entryForm?: string` (`src/contracts/world.ts`, right behind `boltGround`; the lead's yes and lend in his ct38 of Dec 9, 2026, 7:35 PM MT; a field of its own, since the item's `form` holds the mark's phase; held by `tests/sim/contract/world-entry-form.test.ts`, 5 tests, red first 2 of 5 and tsc 6 lines on `0af75f00`); the marks' painter reads it.
 - Held by `tests/sim/contract/entry-marks.test.ts` (5 tests more, 11). Red first: 3 failed of 11 and tsc red on 2 lines on `de50333c`.
 
 ### The helpers a giant calls, told to the land's rule: `landRuleCalled` (Dec 9, 2026; the boss' builder's ask of 5:55 PM MT by the lead's bb15; the keeper's row O2391)

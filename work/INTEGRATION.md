@@ -2692,3 +2692,13 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - WHAT WAS RIDDEN (MEASURED by a probe on `f3ebe472`, dk-pair, niced, alone, Dec 9, 2026, 7:29:35 to 7:39:47 PM MT; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`), kept alive, at a view of 1, to 40 s past the first fight, seed 20261203, levels 1 and 10 of lands 2 to 8: 14 rides, each to its cap of 20,400 steps, 0 faults of the bed's guards.
 - With the section of the middle levels above: the kiter has ridden levels 1 to 10 of lands 2 to 8 on both seeds, 140 rides, 0 faults; the first seed's and the middle levels' rides stood on `c24d3336`, before the enemies' cures now under the head.
 - NOT HELD: past 40 s after the first fight; the first seed and the middle levels on the present head; the lands' units not yet under this head.
+
+### The form of a call's entry marks, on the picture's seam (`WorldItem.entryForm`; `tests/sim/contract/world-entry-form.test.ts`; Dec 9, 2026, 7:46 PM MT; the marks painter's A5 of row O2238; the lead's yes and lend of `src/contracts/world.ts` in his ct38 of 7:35 PM MT)
+
+- WHY: `EntryMarks.form` (the section above) is the rules' word; the item of the look `entry` had no place for it: its `form` holds the mark's phase (`src/scenes/level/model.ts`, entryMark).
+- WHAT IS WRITTEN: `entryForm?: string`, right behind `boltGround`, with its sentence: on kind warning with the look `entry` alone; the rules' word as the state holds it; the same on every mark of the call through tell and strike; absent on a call that names none and on every other item. One line of the README's section of `EntryMarks.form`. Lines added alone in `world.ts`.
+- My pick: a field of its own, not `what`. Reason: `what` is the rules' word of a barrier and of a weapon's shape, and its sentence ends "and on every other thing"; a third meaning there would move a sentence other owners' tests may hold. To undo: take the field out and say the form in `what`.
+- THE TEST: 5 tests; the word is held to be of the rules' own type (`EntryMarks['form']`) by tsc. RED FIRST on `0af75f00`: 2 failed of 5, tsc red on 6 lines.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 118 files, 896 passed (7:45:01 to 7:45:18 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: "phase" turned to "place" in the sentence: 1 failed of 5; put back.
+- NOT HELD here: that the scene writes it and that a boss module says the form (neither does yet); the painted ring, which is no finished look before the look sample is approved.

@@ -968,6 +968,21 @@ export interface WorldItem {
    */
   readonly boltGround?: number | undefined;
   /**
+   * kind warning, the look `entry` (an entry mark of a boss's call) alone (the marks painter's ask of Dec
+   * 9, 2026, 6:30 PM MT, row O2238 of work/OWED.md; the lead's yes and the file lent by name at 7:35 PM
+   * MT for this word): the form the land's card draws the call's marks in, as the rules say it
+   * (src/sim/contract/types.ts, EntryMarks.form): an open word the boss module gives and lists. The
+   * same word on every mark of the call, on every picture of its tell and of its strike. A field of its
+   * own and not `form`, which holds the mark's phase (tell, live). Written by the scene, as the state
+   * holds it; a reader reads it and never writes it. No rule reads it.
+   * Absent: a call that names no form (the plain mark), an item of a scene that does not write the word
+   * yet, and every other item.
+   * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.159 names one land's form and no word of an item):
+   * a word of its own behind the bolt's numbers, not `what`, which is the rules' word of a barrier and of
+   * a weapon's shape. To undo: take the field out and say the form in `what`.
+   */
+  readonly entryForm?: string | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
