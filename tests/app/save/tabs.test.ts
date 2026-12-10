@@ -1042,6 +1042,66 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(a.saves.exportCode()).toBe(exportCode({ ...b.saves.account(), gold: 2 }, rules));
   });
 
+  it('OWED O1131, H7, "If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile": a page that cannot save and never hears the asking learns that its claim was taken: it reads only, writes nothing, and keeps in memory what the store lacks, for the export; opened again it shows the saved profile', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    const a = await openPage(door, web.tab());
+    await a.saves.changeAccount((draft) => { draft.gold = 1; });
+    door.failWrites = true;
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect(a.saves.status()).toBe('cannotSave');
+    const b = await openPage(store.door(), web.tab());
+    a.tab.sleep();
+    expect(await unanswered(web, b.saves.takeOver())).toMatchObject({ status: 'saved' });
+    expect(b.saves.account().gold).toBe(1);
+    const after = whole(store.kept);
+    await turn();
+    expect(a.events).toEqual(['lost']);
+    expect(a.saves.status()).toBe('elsewhere');
+    // What the banner promised (H7): the temporary progress is still there to export.
+    expect(a.saves.account().gold).toBe(2);
+    expect(a.saves.exportCode()).toBe(exportCode({ ...b.saves.account(), gold: 2 }, rules));
+    // H6: it changes the shared profile no more.
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 3; })).saved).toBe(false);
+    expect(a.saves.account().gold).toBe(2);
+    expect(whole(store.kept)).toEqual(after);
+    // "or return to the existing saved profile": the page opened again shows what the store holds.
+    door.failWrites = false;
+    expect((await a.saves.open()).status).toBe('elsewhere');
+    expect(a.saves.account().gold).toBe(1);
+    expect(whole(store.kept)).toEqual(after);
+  }, LONG);
+
+  it('OWED O1131, H7, the same found at a write: a page that cannot save and hears nothing of the taking, neither the asking nor the browser\'s word; its store answers again and Retry save finds the claim gone: nothing is written, the page reads only, and memory and its export stay', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const old = web.tab();
+    const door = faultyDoor(old.sees(store.kept));
+    const a = await openPage(door, old);
+    await a.saves.changeAccount((draft) => { draft.gold = 1; });
+    door.failWrites = true;
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(false);
+    expect(a.saves.status()).toBe('cannotSave');
+    const b = await openPage(store.door(), web.tab());
+    old.sleep();
+    old.holdNews();
+    expect(await unanswered(web, b.saves.takeOver())).toMatchObject({ status: 'saved' });
+    expect(b.saves.account().gold).toBe(1);
+    const after = whole(store.kept);
+    await turn();
+    // No word came: the page still stands under the banner, as it stood.
+    expect(a.events).toEqual([]);
+    expect(a.saves.status()).toBe('cannotSave');
+    door.failWrites = false;
+    expect(await a.saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(a.events).toEqual(['lost']);
+    expect(a.saves.status()).toBe('elsewhere');
+    expect(a.saves.account().gold).toBe(2);
+    expect(a.saves.exportCode()).toBe(exportCode({ ...b.saves.account(), gold: 2 }, rules));
+    expect(whole(store.kept)).toEqual(after);
+  }, LONG);
+
   it('with no claim handed in (one page a profile) nothing is asked and the save works as it did', async () => {
     const store = lastingStore();
     const saves = createSaves({ door: store.door(), rules });
