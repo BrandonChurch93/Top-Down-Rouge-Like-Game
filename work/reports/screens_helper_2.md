@@ -4,6 +4,154 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE CUT LINE ON THE CHEST'S LIST (a fault of the first ten minutes), AND THE s2j LOOKS: Victory of rides truly won, the chest's summaries (Dec 9, 2026, 10:34 PM MT, clock read)
+
+The lead's s2z of 8:59 PM MT: my ONE head 49f415af "TAKEN for the round after B2 in the place of d7fe042b,
+together with the kit child 5600b358 and the third helpers 440bf727...: all three or none"; "NEXT as you pick:
+O2115, O2215, O2218"; and one more, the Stable's lilac outline over the corner plates (the keeper's row O2495).
+This part holds a NEW head over 49f415af, because a file of mine changed: `src/ui/binders/chest.ts` and one new
+test. MANIFEST not moved; no stored ride moved; no carried file, no made file, no file of another owner touched.
+
+### The order (PICK, rule 24 (1) and (6))
+
+PICK: the looks owed since s2j ("a ride truly won, victory_unopened_chests, victory_weapon_revealed, the
+summaries") before O2115, O2215 and O2218. Reason: they are the oldest thing owed, they need no file of
+anyone, and a look at what a player truly reaches finds faults no fixed look shows. It found one: the cut line
+below, which by the lead's standing word ("a fault a player would meet in the first ten minutes outranks every
+other row") went before every row. One line went to the lead at 9:39 PM MT with the cut.
+
+### THE FAULT: a tag of the first chest's list on two lines, the second cut
+
+SEEN (my still of the built page, code of 2a48c8b9): the sideways phone at Text 150, the summary of the FIRST
+chest of the FIRST ride (seed 1, rules' step 7,601; the chest pays three ranks). The first row brings three
+tags; the middle one stood on two lines in a row of one, and its second line was cut by the row's foot.
+
+THE CAUSE (read, and MEASURED by a scratch probe through vitest, removed):
+- `layLine` of `src/ui/binders/chest.ts` laid a tag as wide as its words measure on one line
+  (`wordWidth`), rounded up to the layout's half unit: the middle tag measured 141.871 and got a box of 142.
+- At a Text size over the first the composer asks the record's breaker for the lines of every word that grows,
+  whatever `lines` its element has (`src/ui/line-break.ts` `told`, l.687: "lines > 1 || (file.text_scale > 1
+  && grows(e))"), and the painter draws the lines it is told (`compose.ts` l.1460, `paint.ts` `layingOf`).
+- The breaker pairs the last two words with a no-break space, and the line so paired measures a hair more:
+  142.172 by the same measure (`lineMeasure('small')` at 21), which is over a box of 142 by the breaker's own
+  rule (`over`). It told two lines. `lineCount` (own-words.ts), by which the binder and every test of the
+  folder counted, said one. Half a unit more room and the breaker tells one line.
+- So the fault is not the sideways phone's alone: it stands wherever a tag's paired measure crosses its box by
+  that hair, at Text 125 and 150. At Text 100 the breaker is not asked of a word of one line.
+
+RED FIRST, e619f71239 (`tests/ui/binders/chest-tag-one-line.test.ts`, new): every rank the data can pay, in
+every summary file of every window at the three Text sizes, bound and asked of the breaker word by word, and
+composed as the painter gets it. MEASURED red: 1 failed of 1; 72,360 words asked, 5,562 pages composed, 742
+told more lines than they may take (tags of the lists on the sideways phone at 125 and 150, and lines of the
+cards, e.g. the overflow's on the iPad at 150).
+
+THE CURE, d4bdb31883 (`src/ui/binders/chest.ts` only): `linesDrawn(el, file, text, width, pitch)` counts the
+lines THE PAGE DRAWS: the breaker's wherever it tells them (asked again with the lines it told, until it
+tells no more than it is given), the measure's own count where the breaker tells nothing. `layLine` widens a
+tag by the layout's half unit until the page draws it on one line; a tag that holds no one line in the whole
+room takes the lines it takes there and its row of tags is as high as it; `layCard` counts a card's line by
+the same.
+
+MEASURED green on d4bdb31883: the new test 1 passed (72,360 asked, 5,328 composed, 0 over); `tests/ui/binders/
+chest*` 19 files, 104 tests passed, 0 failed. On the built page of d4bdb31883 (STATED, my probe): the same
+chest, the same step, the tag on one line; the still at Text 100 is the still before to the byte (786474db32d0);
+the stills of the wide window, the iPad and the upright phone at Text 150 are the stills before to the byte.
+
+PICKS (rule 24 (1); each inside chest.ts):
+- PICK 1 (game-plan/GAME-PLAN-text.md l.34, "a row or card grows in height ... never smaller type"): a tag
+  takes more width, by half units, before it takes a second line; no word is set smaller. Reason: the box was
+  cut to the measure, the room beside it is free, and a row of one line stays a row of one line.
+- PICK 2 (the same line): a tag whose words hold no one line in the row's whole room takes the lines it takes
+  there, alone in its row of tags. Reason: the other road is the painter's (smaller type), which the plan
+  forbids. UNKNOWN whether the data ever asks it: the test shows no such tag told more than it may.
+- PICK 3: the count of a card's lines is the breaker's too. Reason: the same reading stood in `layCard`; the
+  red named lines of cards.
+
+WIDER, by a scratch probe (STATED, removed): the composed pages of eighteen screens of mine (victory, defeat,
+pause, settings, upgrades, store, stable, outfitter, loadout, the four prompts, buy and refund, chest,
+land_view, world_map, main_menu), every carried file, bound once with no state and once with an early ride:
+3,728 pages, none hands the painter more lines than the element has. UNKNOWN for the states the probe did not
+make (a ride won with a full build on Pause and on the results). `src/ui/binders/g2/row-lines.ts` reads
+`given > ONE_LINE ? linesTold(...) : [said]` (l.104, l.199): the same belief, that a word of one line is not
+asked of the breaker. A row of my own, named to the keeper; not cured in this head.
+
+### THE s2j LOOKS (all STATED: my probes, outside the repo, no test holds them; working pictures, none judged)
+
+How made. The built page of 2a48c8b9 served from outside the repo, the capture page (`?mode=capture&window=
+<w>&scene=game`), seed 1 by the page's own door, the ride begun by the Title's control, every choice pressed
+by script (a card first). THE ONE VALUE THE PROBES WRITE: `meta.start.keptAlive = true`, on each ride, so the
+rider lives to the Clear; nothing else of the state is written and no ride is stored.
+- `victory_unopened_chests`: the four windows, land 1 level 1, the route cleared, chests left on the field
+  (kills 6,452 wide, 6,527 iPad, 7,215 upright, 6,456 sideways; totals +1,089, +1,052, +1,072, +1,078).
+- `victory_first_clear`: the wide window, the rider steered to every chest (`core.steer`), none left (+1,112).
+- `victory_weapon_revealed`: the four windows, five rides in one page (Victory, Next level, the Loadout, Ride
+  out; levels 1 to 5 of land 1); level 5 lends Pyre Nova and its Victory tells it (totals wide +1,447, upright
+  +1,357, iPad +1,284, sideways +1,277).
+- The chest's summaries: a steered ride, no press on a chest until Collect stands; the first two summary
+  moments (`chest_summary_no_redraw` with three ranks, `chest_summary_one`) on the four windows at Text 100
+  and 150; seven chests a ride.
+- Each still at Text 100, 125, 150 where taken, at rest and with its lists wheeled to their ends. The sheet
+  (one, 2669x2986, 1,961,261 bytes, 32 stills, made by a script that PROVES each unlike every other or
+  stops) went to the lead by mail; not committed.
+
+LOOKED AT by me, one by one: Victory unopened on wide (100, 125, 150), iPad (100; 150 rest and end), upright
+(100 rest and end, 125 rest, 150 rest and end), sideways (100, 125, 150, each rest and end); first clear wide
+100; revealed on wide (100; 150 rest and end), upright (100, 150), iPad (100, 150), sideways (100; 150 rest
+and end); the chest on wide (three ranks 100, one 150), upright, sideways and iPad (three ranks, 150),
+sideways 100; the sideways 150 again after the cure. NOT looked at: the rest of the 76 stills.
+
+SEEN:
+- Every gold line adds to its total on every still looked at.
+- A list scrolls by the page's wheel wherever a bar shows; a Text size changed while a list is scrolled
+  keeps the offset.
+- The same seed in the same window gives the same still to the byte (the sideways 100 at rest, 702d4ae87b88,
+  twice); another window gives another ride (kills differ). UNKNOWN whether the plan wants that; the sim's.
+- "Survival bonus, 3 quarters" on a Clear: the sim's figure, read as it stands.
+- A Mount's row has no picture and no DPS, as the file has it.
+- THE FAULT above.
+- A ROW OF MY OWN FOUND: Victory on the sideways phone at Text 150 (the sum beside the list, `sumOutside`
+  of results.ts): the list's first view shows the GOLD strip and ONE line, with bare room over and under the
+  strip (the file's own leads). PICK: tighten it in a later head (the strip to the list's top, the lines
+  under it); named to the keeper.
+- Faults of my probes' first pass, cured and re-ridden: the wheel's spots missed the iPad's gold list and the
+  sideways gold list at 100 (a grid of the stage now); `laid()` is the file's name, not its elements.
+
+### O2417 and O2495
+
+- O2417 (the app builder, 8:53 PM MT: the rider not drawn, NOT REPRODUCED on his live page). Answered 8:54 PM:
+  which two windows I did not write down; Defeat reached by presses on the capture page; the still by
+  `stage.toDataURL`; my reading: a late picture on the capture page; I would close it as not reproduced.
+- O2495 (the keeper's row of 9:01 PM, mine). The kit builder's four answers of 9:17 PM: seen in ONE still
+  (stable/earned_mount, sideways phone, Text 100; the others not looked at); the element is "PLACEHOLDER
+  stall backdrop" (a stand-in: fill and a square stroke), whose top-left and bottom-right corners lie over
+  the corner plates of the `panel.frame` "stall" around it; it is the stand-in's own stroke, no focus ring;
+  his note 8d80bba9 holds the before and after. NOT DONE in this head: next, a failing test first.
+
+### A slip of mine, said
+
+My mail of 8:40 PM MT to the parts keeper said "stamp of my last clock read, 8:39 PM, a minute on at most":
+a reckoned stamp, one more slip after those said in the parts below. The rule stands: the clock is read at the moment of every mail.
+
+### MEASURED on d4bdb31883c22903ac3f175cdcbcc48b28e457d0 (my list, not the whole `npm test`)
+
+- The cure's head d4bdb31883 (the record's commit over it changes this file alone): Test Files 2 failed, 444
+  passed, 1 skipped (447); Tests 3 failed, 5,291 passed, 20 expected fail, 6 skipped (5,320); 2,087 s. The
+  three failed are the third helper's, as on 2a48c8b9 (frame-faces 1, codex_bestiary 2), cured on his head
+  440bf727 by his word (STATED); none of mine, none new.
+- tsc 0, plan-values --check 0, build 0, carry --check 0, panel_rules --check 0, skips --check 0, parts
+  --check 0 (PASS). `tests/ui/frame-faces.py --check` 1: the third helper's red, the same.
+- The list is tests/ui, tests/tools/git-reads, tests/tools/parts, tests/world/kit and the tests of tests/app
+  my files reach; NOT the whole `npm test`.
+- A reading of the third helper for me (his mail of 10:02 PM MT, STATED, no answer owed): upright phone,
+  buy_confirm over the Upgrades list at Text 150, the price on the selected row dimmed under the prompt reads
+  5 px low by his page judge; the keeper has the row from him. Not looked at by me yet.
+- The keeper's row for the fault: O2507 (his mail of 10:17 PM MT), marked for the first ten minutes.
+
+### NOT DONE
+
+O2495; the sideways-150 Victory list; row-lines.ts' reading of one line; O2115, O2215, O2218; O2283, O2284;
+O2373; the well (V1's d80a2107 with the app builder's painter sha); Pause's Build rows on `laySlot`.
+
 ## THE PAIR OVER THE KIT'S CHILD (5600b358), and controller_lost read (Dec 9, 2026, 8:39 PM MT, clock read)
 
 The kit builder's mail of 7:50 PM MT: the child of KIT 121, 5600b358b22e1ba84877ed5350c84ef7f05054f0, over main
