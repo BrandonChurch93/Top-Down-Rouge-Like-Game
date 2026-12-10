@@ -4,7 +4,7 @@
 import { each, kids } from '../../../src/ui/bind';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { RULE_ARM, RULE_STAR } from '../../../src/ui/pointed-rule';
+import { RULE_ARM, RULE_STAR, layPointedRules } from '../../../src/ui/pointed-rule';
 
 /** The kit's piece of the diamond a rule by code holds, and the word of its state. */
 const PIPS = 'pips';
@@ -51,4 +51,10 @@ export function pointedFaults(rule: LayoutElement): string[] {
   if (Math.abs(r[X]! - s[X]! - s[W]!) > NEAR || Math.abs(r[X]! + r[W]! - w) > NEAR) out.push('the right arm does not run from the star to the box\'s end');
   if (!(l[W]! > 0)) out.push('an arm has no length');
   return out;
+}
+/** A tree as carried, every rule by code of it laid as the kit's pointed rule: what a binder that changes nothing else leaves of a file. */
+export function ruled(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  layPointedRules(copy);
+  return copy;
 }

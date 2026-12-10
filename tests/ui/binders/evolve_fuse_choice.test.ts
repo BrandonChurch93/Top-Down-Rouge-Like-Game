@@ -16,6 +16,7 @@ import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
+import { ruled } from './g3-rules';
 
 const FIRST = 1;
 const SEED = 1;
@@ -200,7 +201,8 @@ describe('the binder of the choice of a change', () => {
     const closed = createSim(firstRideStart(), SEED, 'computer', buildModules());
     for (const file of FILES) {
       const before = JSON.stringify(file);
-      expect(bound(null, file)).toEqual(file.elements);
+      // No run on hand: the file as carried, but for the rule under the title, which is the kit's pointed rule whatever is on hand (line 145).
+      expect(bound(null, file)).toEqual(ruled(file.elements));
       bound(sim.state, file);
       expect(JSON.stringify(file)).toBe(before);
       // No chest open: the cards are left as the file has them.

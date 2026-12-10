@@ -9,6 +9,7 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
+import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 
@@ -121,6 +122,10 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
 }
 
 export const bind: Binder = (elements, { state }) => {
+  // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
+  // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
+  // Laid before all else, so that a file shown with no run on hand wears it too.
+  layPointedRules(elements);
   if (state === null) return;
   bindHud(elements, state);
   const overlay = chestOf(state);
