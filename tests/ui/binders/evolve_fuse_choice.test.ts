@@ -4,6 +4,7 @@
 // the binder is run on every file of the screen: the four shapes at the three text sizes. No name and no number
 // is typed: the changes are the data's first fusion, its parents and their evolved forms; every expected word
 // is read from the data's text and the catalogue.
+import '../fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fusions, relics, settingNumber, weapons } from '../../../src/data/index';

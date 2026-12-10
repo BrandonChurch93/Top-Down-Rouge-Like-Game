@@ -19,6 +19,7 @@
 //      lays it.
 // No number of the game and no word of it is typed: the changes are the data's, the counts are read from the
 // carried two-changes file and from the settings, the windows from the capture's own table.
+import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
