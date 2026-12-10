@@ -27,6 +27,7 @@ const TREES: Record<string, Entry[]> = {
   small: [{ path: 'b.txt', type: 'blob', sha: 'b2', size: 22 }, { path: 'in', type: 'tree', sha: 'in' }, { path: 'in/c.txt', type: 'blob', sha: 'b3', size: 33 }],
   large: [{ path: 'd.txt', type: 'blob', sha: 'b4', size: 44 }, { path: 'deep', type: 'tree', sha: 'deep' }],
   deep: [{ path: 'e.txt', type: 'blob', sha: 'b5', size: 55 }],
+  in: [{ path: 'c.txt', type: 'blob', sha: 'b3', size: 33 }],
 };
 /** What the host says is too large to list whole in one answer. */
 const TOO_LARGE = new Set(['root', 'large']);
@@ -68,6 +69,35 @@ describe('the host\'s listing of the tree', () => {
     const h = host({ large: HOST_TRIES });
     expect(() => listingOf({ api: h.api, tree: 'root' })).toThrow(`the call large of the host's listing failed ${HOST_TRIES} times of ${HOST_TRIES}: ${CUT}`);
     expect(h.calls.filter((c) => c === 'large').length).toBe(HOST_TRIES);
+  });
+
+  // WHY (Dec 9, 2026, 11:02 PM MT, a phase 0 gate of cd349cf3): the whole answer of the root tree (16 MB, and
+  // `truncated` whenever it does come) failed 3 times of 3, and M15 read FAIL with three tries; by hand at
+  // 11:03 PM it was cut 2 times of 4. A tree whose whole answer does not come is listed by its folders, as a
+  // tree the host calls too large is.
+  it('lists a tree by its folders where its whole answer never comes, and says so', () => {
+    const h = host({ 'root?recursive': HOST_TRIES });
+    const got = listingOf({ api: h.api, tree: 'root' });
+    expect(Object.fromEntries(got.sizes)).toEqual(WHOLE);
+    expect(got.byFolder).toEqual([{ tree: 'root', fault: `the call root?recursive of the host's listing failed ${HOST_TRIES} times of ${HOST_TRIES}: ${CUT}` }]);
+    expect(h.calls.filter((c) => c === 'root?recursive').length).toBe(HOST_TRIES);
+    expect(got.calls).toBe(h.calls.length);
+    expect(againWords(got)).toBe(`; 1 tree gave no whole answer in ${HOST_TRIES} tries and was listed folder by folder (root: "${CUT}")`);
+  });
+
+  it('lists a folder inside by its own folders where its whole answer never comes', () => {
+    const h = host({ 'small?recursive': HOST_TRIES });
+    const got = listingOf({ api: h.api, tree: 'root' });
+    expect(Object.fromEntries(got.sizes)).toEqual(WHOLE);
+    expect(got.byFolder.map((b) => b.tree)).toEqual(['small']);
+    expect(h.calls).toContain('in?recursive');
+  });
+
+  it('says both what was asked again and what was listed by its folders', () => {
+    const got = listingOf({ api: host({ 'root?recursive': HOST_TRIES, 'large?recursive': 1 }).api, tree: 'root' });
+    expect(Object.fromEntries(got.sizes)).toEqual(WHOLE);
+    expect(againWords(got)).toBe(`; 1 of its ${got.calls} calls answered only when asked again (large, whole: at try 2, after "${CUT}")` +
+      `; 1 tree gave no whole answer in ${HOST_TRIES} tries and was listed folder by folder (root: "${CUT}")`);
   });
 
   it('takes an answer with no list of entries as a cut one', () => {
