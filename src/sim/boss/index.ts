@@ -3063,12 +3063,24 @@ function lastStep(own: BossOwn): number {
   return own.kind === 'breaker' && own.strong ? LAST_STEP + 1 : LAST_STEP;
 }
 
+/**
+ * True where what follows the attack under way is the loop's opening (afterAttack): its place is the loop's last.
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a
+ * stretch of open and one false at its end, none between while state.boss.open stays true"): a phase in which
+ * the boss stands open and which hands on to afterAttack (an open recovery, the Wall Stun, a signature's
+ * earned opening) does not close the boss as it ends where the loop's opening begins on that same tick. The
+ * boss stays open, afterAttack moves `openUntil` to the opening's end, and setOpen sends nothing.
+ */
+function opensNext(own: BossOwn): boolean {
+  return own.step >= lastStep(own);
+}
+
 /** What follows an attack: the rest, or after the loop's last attack the opening. */
 function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skipRest: boolean): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  if (own.step >= lastStep(own)) {
+  if (opensNext(own)) {
     own.phase = 'opening';
     own.until = tick + ctx.ticks(kit.openingS);
     setOpen(state, ctx, fight, true, own.until);
@@ -3616,8 +3628,11 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       return;
     }
     case 'recovery':
-      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      // An open recovery is over. At the loop's last place it runs into the loop's opening (opensNext).
+      if (fight.open && !opensNext(own)) setOpen(state, ctx, fight, false, tick);
       if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) {
+        // The signature holds the loop for a beat of its own: no opening begins on this tick.
+        if (fight.open) setOpen(state, ctx, fight, false, tick);
         // A beat of no seconds is over on this tick (breaker.ts, BreakerSeams.after): what it resolves to begins now.
         if (own.until <= tick) return nextPhase(state, ctx, fight, boss);
         return;
@@ -3632,7 +3647,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       return afterAttack(state, ctx, fight, boss, false);
     }
     case 'wallStun':
-      setOpen(state, ctx, fight, false, tick);
+      // At the loop's last place (a stronger Breaker's Twin Charge) the stun runs into the loop's opening (opensNext).
+      if (!opensNext(own)) setOpen(state, ctx, fight, false, tick);
       return afterAttack(state, ctx, fight, boss, true);
     case 'earned': {
       own.sign = '';
@@ -3651,7 +3667,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         if (own.until > tick) return;
         return nextPhase(state, ctx, fight, boss);
       }
-      setOpen(state, ctx, fight, false, tick);
+      // At the loop's last place the earned opening runs into the loop's own (opensNext).
+      if (!opensNext(own)) setOpen(state, ctx, fight, false, tick);
       signOf(state)?.seams.closed?.(state, ctx, fight, boss);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
