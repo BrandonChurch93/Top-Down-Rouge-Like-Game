@@ -1,0 +1,719 @@
+{
+ "head": "9d6bd0ab",
+ "main": "57b00891",
+ "pages": [
+  "9d6bd0aba5362c719fa884d0b6851a7c7e2a6bc6"
+ ],
+ "picks": {
+  "CUT": 240,
+  "BAND": 3,
+  "SEARCH": 8
+ },
+ "painter": {
+  "over": 1.2,
+  "arcs": 4,
+  "halfRad": 0.5
+ },
+ "listedTicks": {
+  "wide": [
+   4,
+   4,
+   6,
+   6,
+   10,
+   10,
+   11,
+   13,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   20,
+   21,
+   21,
+   22,
+   22,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   27,
+   28,
+   28,
+   29,
+   30,
+   30,
+   31,
+   32,
+   33,
+   34,
+   34,
+   35,
+   36,
+   36,
+   36,
+   36,
+   36,
+   38,
+   38,
+   39,
+   39,
+   39,
+   40,
+   41,
+   41,
+   42,
+   42,
+   42,
+   43,
+   44,
+   46,
+   46,
+   46,
+   47,
+   48,
+   48,
+   49,
+   49,
+   51,
+   52
+  ],
+  "ipad": [
+   3,
+   3,
+   6,
+   7,
+   8,
+   9,
+   12,
+   14,
+   14,
+   15,
+   16,
+   17,
+   18,
+   18,
+   18,
+   19,
+   20,
+   21,
+   21,
+   21,
+   21,
+   22,
+   22,
+   22,
+   23,
+   23,
+   23,
+   23,
+   24,
+   24,
+   24,
+   25,
+   25,
+   27,
+   27,
+   28,
+   28,
+   29,
+   29,
+   29,
+   29,
+   30,
+   30,
+   31,
+   31,
+   31,
+   32,
+   32,
+   33,
+   34,
+   35,
+   35,
+   37,
+   39,
+   39,
+   39,
+   40,
+   40,
+   41,
+   41,
+   41,
+   42,
+   42,
+   43,
+   43,
+   44,
+   44,
+   44,
+   44,
+   46,
+   52,
+   240
+  ],
+  "phoneUpright": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   5,
+   7,
+   7,
+   9,
+   9,
+   9,
+   11,
+   12,
+   13,
+   17,
+   17,
+   17,
+   18,
+   18,
+   19,
+   20,
+   20,
+   20,
+   21,
+   21,
+   21,
+   21,
+   23,
+   23,
+   24,
+   24,
+   24,
+   25,
+   25,
+   26,
+   26,
+   26,
+   28,
+   29,
+   30,
+   30,
+   30,
+   32,
+   32,
+   32,
+   33,
+   33,
+   35,
+   35,
+   36,
+   36,
+   36,
+   36,
+   36,
+   37,
+   39,
+   39,
+   40,
+   40,
+   40,
+   41,
+   46,
+   47,
+   47,
+   49,
+   50,
+   54,
+   194
+  ],
+  "phoneSideways": [
+   2,
+   2,
+   3,
+   4,
+   4,
+   6,
+   8,
+   8,
+   8,
+   10,
+   10,
+   11,
+   12,
+   12,
+   13,
+   14,
+   14,
+   14,
+   15,
+   16,
+   17,
+   17,
+   17,
+   20,
+   20,
+   20,
+   21,
+   21,
+   21,
+   21,
+   22,
+   23,
+   23,
+   24,
+   25,
+   26,
+   26,
+   27,
+   27,
+   27,
+   27,
+   27,
+   30,
+   34,
+   34,
+   34,
+   35,
+   35,
+   35,
+   36,
+   36,
+   37,
+   37,
+   37,
+   38,
+   38,
+   40,
+   42,
+   42,
+   42,
+   43,
+   45,
+   46,
+   48,
+   48,
+   48,
+   75
+  ]
+ },
+ "rows": [
+  {
+   "window": "wide",
+   "words": "the computer",
+   "id": 935,
+   "listed": 52,
+   "life": 240,
+   "whole": false,
+   "cells": [
+    {
+     "name": "laid",
+     "file": "the_wild_hunt-la1-5-wide-base-mark-jump-2-laid-s5447.png",
+     "step": 5447,
+     "tick": 5307,
+     "left": 1.0,
+     "radiusPx": 34.62,
+     "foeAt": [
+      239.71,
+      239.87
+     ],
+     "tint": 50.29,
+     "bestShift": [
+      -1,
+      0
+     ],
+     "bestTint": 50.81
+    },
+    {
+     "name": "mid",
+     "file": "the_wild_hunt-la1-5-wide-base-mark-jump-2-mid-s5471.png",
+     "step": 5471,
+     "tick": 5331,
+     "left": 1.0,
+     "radiusPx": 34.61,
+     "foeAt": [
+      239.81,
+      240.29
+     ],
+     "tint": 39.7,
+     "bestShift": [
+      -1,
+      0
+     ],
+     "bestTint": 40.27
+    },
+    {
+     "name": "last",
+     "file": "the_wild_hunt-la1-5-wide-base-mark-jump-2-last-s5496.png",
+     "step": 5496,
+     "tick": 5356,
+     "left": 1.0,
+     "radiusPx": 34.6,
+     "foeAt": [
+      240.4,
+      240.03
+     ],
+     "tint": 49.19,
+     "bestShift": [
+      0,
+      0
+     ],
+     "bestTint": 49.19
+    },
+    {
+     "name": "gone",
+     "file": "the_wild_hunt-la1-5-wide-base-mark-jump-2-gone-s5497.png",
+     "step": 5497,
+     "tick": 5357,
+     "left": 0.0,
+     "radiusPx": 34.6,
+     "foeAt": [
+      240.32,
+      240.04
+     ],
+     "tint": 1.39,
+     "bestShift": null,
+     "bestTint": null
+    }
+   ]
+  },
+  {
+   "window": "ipad",
+   "words": "the iPad",
+   "id": 716,
+   "listed": 240,
+   "life": 240,
+   "whole": true,
+   "cells": [
+    {
+     "name": "laid",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-1-laid-s4300.png",
+     "step": 4300,
+     "tick": 4180,
+     "left": 1.0,
+     "radiusPx": 43.31,
+     "foeAt": [
+      240.22,
+      239.76
+     ],
+     "tint": 37.34,
+     "bestShift": [
+      -2,
+      -2
+     ],
+     "bestTint": 39.57
+    },
+    {
+     "name": "whole",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-1-whole-s4507.png",
+     "step": 4507,
+     "tick": 4387,
+     "left": 1.0,
+     "radiusPx": 43.2,
+     "foeAt": [
+      239.52,
+      240.32
+     ],
+     "tint": 43.06,
+     "bestShift": [
+      -1,
+      0
+     ],
+     "bestTint": 43.32
+    },
+    {
+     "name": "half",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-1-half-s4523.png",
+     "step": 4523,
+     "tick": 4403,
+     "left": 0.5,
+     "radiusPx": 43.19,
+     "foeAt": [
+      239.63,
+      240.17
+     ],
+     "tint": 18.83,
+     "bestShift": null,
+     "bestTint": null
+    },
+    {
+     "name": "last",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-1-last-s4537.png",
+     "step": 4537,
+     "tick": 4417,
+     "left": 0.03333333333333333,
+     "radiusPx": 43.18,
+     "foeAt": [
+      239.55,
+      239.68
+     ],
+     "tint": -0.05,
+     "bestShift": null,
+     "bestTint": null
+    },
+    {
+     "name": "gone",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-1-gone-s4538.png",
+     "step": 4538,
+     "tick": 4418,
+     "left": 0.0,
+     "radiusPx": 43.18,
+     "foeAt": [
+      239.69,
+      239.96
+     ],
+     "tint": -0.12,
+     "bestShift": null,
+     "bestTint": null
+    }
+   ]
+  },
+  {
+   "window": "ipad",
+   "words": "the iPad",
+   "id": 679,
+   "listed": 44,
+   "life": 240,
+   "whole": false,
+   "cells": [
+    {
+     "name": "laid",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-2-laid-s4124.png",
+     "step": 4124,
+     "tick": 4004,
+     "left": 1.0,
+     "radiusPx": 43.4,
+     "foeAt": [
+      240.05,
+      239.76
+     ],
+     "tint": 43.98,
+     "bestShift": [
+      -2,
+      0
+     ],
+     "bestTint": 45.37
+    },
+    {
+     "name": "mid",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-2-mid-s4144.png",
+     "step": 4144,
+     "tick": 4024,
+     "left": 1.0,
+     "radiusPx": 43.39,
+     "foeAt": [
+      240.04,
+      239.59
+     ],
+     "tint": 42.31,
+     "bestShift": [
+      1,
+      1
+     ],
+     "bestTint": 42.33
+    },
+    {
+     "name": "last",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-2-last-s4165.png",
+     "step": 4165,
+     "tick": 4045,
+     "left": 1.0,
+     "radiusPx": 43.38,
+     "foeAt": [
+      239.54,
+      239.72
+     ],
+     "tint": 48.21,
+     "bestShift": [
+      0,
+      1
+     ],
+     "bestTint": 48.42
+    },
+    {
+     "name": "gone",
+     "file": "the_wild_hunt-la1-5-ipad-base-mark-jump-2-gone-s4166.png",
+     "step": 4166,
+     "tick": 4046,
+     "left": 0.0,
+     "radiusPx": 43.38,
+     "foeAt": [
+      239.62,
+      240.29
+     ],
+     "tint": 5.8,
+     "bestShift": null,
+     "bestTint": null
+    }
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "words": "the upright phone",
+   "id": 656,
+   "listed": 47,
+   "life": 240,
+   "whole": false,
+   "cells": [
+    {
+     "name": "laid",
+     "file": "the_wild_hunt-la1-5-phoneUpright-base-mark-jump-2-laid-s3892.png",
+     "step": 3892,
+     "tick": 3772,
+     "left": 1.0,
+     "radiusPx": 42.59,
+     "foeAt": [
+      240.46,
+      239.73
+     ],
+     "tint": 41.69,
+     "bestShift": [
+      -2,
+      1
+     ],
+     "bestTint": 43.45
+    },
+    {
+     "name": "mid",
+     "file": "the_wild_hunt-la1-5-phoneUpright-base-mark-jump-2-mid-s3913.png",
+     "step": 3913,
+     "tick": 3793,
+     "left": 1.0,
+     "radiusPx": 42.58,
+     "foeAt": [
+      239.67,
+      240.37
+     ],
+     "tint": 39.61,
+     "bestShift": [
+      0,
+      1
+     ],
+     "bestTint": 40.92
+    },
+    {
+     "name": "last",
+     "file": "the_wild_hunt-la1-5-phoneUpright-base-mark-jump-2-last-s3936.png",
+     "step": 3936,
+     "tick": 3816,
+     "left": 1.0,
+     "radiusPx": 42.57,
+     "foeAt": [
+      239.9,
+      239.8
+     ],
+     "tint": 38.72,
+     "bestShift": [
+      -2,
+      -2
+     ],
+     "bestTint": 40.79
+    },
+    {
+     "name": "gone",
+     "file": "the_wild_hunt-la1-5-phoneUpright-base-mark-jump-2-gone-s3937.png",
+     "step": 3937,
+     "tick": 3817,
+     "left": 0.0,
+     "radiusPx": 42.57,
+     "foeAt": [
+      240.41,
+      239.8
+     ],
+     "tint": -2.53,
+     "bestShift": null,
+     "bestTint": null
+    }
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "words": "the sideways phone",
+   "id": 1308,
+   "listed": 48,
+   "life": 240,
+   "whole": false,
+   "cells": [
+    {
+     "name": "laid",
+     "file": "the_wild_hunt-la1-5-phoneSideways-base-mark-jump-2-laid-s7383.png",
+     "step": 7383,
+     "tick": 7162,
+     "left": 1.0,
+     "radiusPx": 40.43,
+     "foeAt": [
+      239.78,
+      240.49
+     ],
+     "tint": 43.08,
+     "bestShift": [
+      0,
+      1
+     ],
+     "bestTint": 43.14
+    },
+    {
+     "name": "mid",
+     "file": "the_wild_hunt-la1-5-phoneSideways-base-mark-jump-2-mid-s7405.png",
+     "step": 7405,
+     "tick": 7184,
+     "left": 1.0,
+     "radiusPx": 40.41,
+     "foeAt": [
+      240.25,
+      240.29
+     ],
+     "tint": 36.59,
+     "bestShift": [
+      0,
+      0
+     ],
+     "bestTint": 36.59
+    },
+    {
+     "name": "last",
+     "file": "the_wild_hunt-la1-5-phoneSideways-base-mark-jump-2-last-s7428.png",
+     "step": 7428,
+     "tick": 7207,
+     "left": 1.0,
+     "radiusPx": 40.39,
+     "foeAt": [
+      240.03,
+      240.23
+     ],
+     "tint": 7.24,
+     "bestShift": [
+      2,
+      -6
+     ],
+     "bestTint": 25.32
+    },
+    {
+     "name": "gone",
+     "file": "the_wild_hunt-la1-5-phoneSideways-base-mark-jump-2-gone-s7429.png",
+     "step": 7429,
+     "tick": 7208,
+     "left": 0.0,
+     "radiusPx": 40.39,
+     "foeAt": [
+      240.46,
+      239.96
+     ],
+     "tint": -18.41,
+     "bestShift": null,
+     "bestTint": null
+    }
+   ]
+  }
+ ],
+ "placeShiftPx": [
+  0.0,
+  6.32
+ ],
+ "leaf": "Dusk Knight - The Wild Hunts mark on the games page, laid, fading and gone, four windows, the page of 9d6bd0ab - main 57b00891 - 1476x1868.png",
+ "bytes": 2572184
+}
