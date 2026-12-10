@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:30 AM (clock read) MT: THE BAR ON NARROWING IS LIFTED FOR `npm run build`: the dist of my narrowed tree has the sum of a whole tree's, to the letter
+
+THE CAPTURE BUILDER'S MAIL of 6:28 AM (STATED by him): 1,965 MB free; .git 8,576 MB in 496 packs; assets-src 6,297
+MB laid out in his one work tree /tmp/wt3 (a linked worktree of /home/user/workspace/dusk-knight). He wants the
+narrowing, by his own word: he builds and tests `npm run build`, tests/capture, the stored rides' tests, the judged
+sets and the play proof on the built page, never the whole npm test, the pipeline, the packer or paint; nothing of
+his names assets-src (his rg over his tools, tests/capture, bots/, vite.config.ts). His WHOLE tree's dist on main
+57b00891, by tools/lib/dist-sum.mjs: 1,013 files, 160,878,186 bytes, sha256
+6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c. The rounds he runs after the narrowing and after
+the bodies builder's word; his standing rule "Never type gc or repack" he keeps (the script types neither: read, no
+line of it holds either word; it writes the new pack by pack-objects).
+
+THE MEASURE (MEASURED, 6:29 AM): the same tools/lib/dist-sum.mjs on the dist of MY tree dk-pr7, which is narrowed
+(`!/assets-src/`, `/assets-src/**/*.json`; 11,923 entries of assets-src left out): 1,013 files, 160,878,186 bytes,
+sha256 6b68bbf843a8281d5c25665c67ebd0828a2095c80bc2f5bc23f246560cf5ea7c. THE SAME, every file of the built site by
+its own sha256. That dist was written 6:09:12 to 6:09:18 AM (the files' own times) on the tree of d41ebcc4, which is
+main 57b00891 and my commits over it (work/reports and tests/doorways/proof alone, nothing a build reads).
+
+SO, MY RULING INSIDE THE LEAD'S WORD ("until you lift it with a measure"): a seat with assets-src narrowed to its
+json MAY RIDE `npm run build`, and its dist is the dist of a whole tree. This puts right the entry of 6:25 AM, which
+left a published build out for want of this comparison. What holds it true after today: tools/build.mjs and what it
+runs name no picture of assets-src; the gate takes the sum of a fresh build again (tools/gate.mjs --phase 1), so a
+main that changes this shows as another sum. ONE main and one pair of trees is the measure; the capture builder
+builds again after his narrowing and says his sum (a second seat). NOT LIFTED, as before: the whole test list, the
+pipeline, the packer, a painter.
+
+TOLD: the capture builder (6:29 AM): the narrowing yes by his own word and its terms; the rounds from the top of the
+clone with the .git folder; after narrowing AND rounds the pictures are neither laid out nor packed, laying them
+back fetches them from origin again; the lead's pr31 and pr33 verbatim for his standing rule, which I do not rule
+over.
+
 ## Dec 10, 2026, 6:28 AM (clock read) MT: pr33 carried: the head read back, the one mail to the lead, the seven mails to the low seats; ONE SLIP of the entry under this put right
 
 THE HEAD: agent/packs-t62 = d4cd7523d74d7782d08aa7c4f2f777039fd69cb0 at origin (MEASURED, 6:26 AM: ls-remote the
