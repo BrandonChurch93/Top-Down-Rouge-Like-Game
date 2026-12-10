@@ -92,14 +92,17 @@ describe('the plain rule over a card\'s closing line on the choice of a change',
     expect(paintShare()).toBeLessThan(1);
   }, READS_FILES_MS);
 
-  it('EVERY RULE OF A CARD, in every carried file, is the kit\'s piece and no line by code: it wears the part and has no paint of its own', () => {
-    const state = atChoice();
+  it('EVERY RULE OF A CARD, in every carried file, with a choice open and with no run on hand, is the kit\'s piece and no line by code: it wears the part and has no paint of its own', () => {
     let rules = 0;
-    for (const { moment, family, size, file } of everyFile(SCREEN)) {
-      for (const rule of rulesOf(boundBy(bind, SCREEN, file, state))) {
-        expect(rule.part, `${moment} ${family}${size}: the rule's part`).toBe(PLAIN_RULE);
-        expect(rule.fill, `${moment} ${family}${size}: no paint by code`).toBeUndefined();
-        rules += 1;
+    // With a choice open, and with no run on hand (a file shown by itself): a rule is no content of a ride.
+    for (const state of [atChoice(), null]) {
+      for (const { moment, family, size, file } of everyFile(SCREEN)) {
+        const at = `${moment} ${family}${size}${state === null ? ', no run' : ''}`;
+        for (const rule of rulesOf(boundBy(bind, SCREEN, file, state))) {
+          expect(rule.part, `${at}: the rule's part`).toBe(PLAIN_RULE);
+          expect(rule.fill, `${at}: no paint by code`).toBeUndefined();
+          rules += 1;
+        }
       }
     }
     expect(rules).toBeGreaterThan(0);
