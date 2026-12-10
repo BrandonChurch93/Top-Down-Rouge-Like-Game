@@ -1,5 +1,37 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 5:06 AM MT: sb15, FLOOR READER 9's NINE LINES LAID IN core.ts AND roads.ts (the family of the controller's caps; a controller alone opens its own list; GAME-PLAN-settings.md l.309), HIS TESTS; THE APP BUILDER'S f5df2a4c UNDER; THE HANDS' RED STANDS, SO THIS HEAD IS NOT HANDED TO THE LEAD
+
+MANIFEST not moved. Stored rides not moved; none recorded. Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The code head:** 4b4a267c0e1bb5090ed9de4165e3f3422b518b31 on `agent/signs-b-b319`; this report is one commit over it and moves no code. First parents over a1e43d5a (sb14): 5fdb2145 (merge of floor reader 9's d48c363474c051318c868e5643735cd065c66b5c, clean, seven files: his reader and his four tests, which are the RED on my line), 4522b5ce GREEN (my nine lines), 0f7a97e7 (merge of his e5132c9e26b0d9b4880966d0e89191c586384816: one todo lifted, one row in the kept list of skips), 4b4a267c (merge of the screens app builder's f5df2a4cefd7109f0649e68a5f7a953826ea6cdd, `agent/screens-t63-box`, by his word of 4:47 AM MT: "Merge f5df2a4c under yours"). Main 817cc4b7 under since sb12; no main merged now; no rebase, no force. The lead was told the free disk before each fetch (4:38 AM, 4:51 AM MT).
+
+**THE LEAD'S RULING (sb15, 4:45 AM MT):** a1e43d5a is NOT listed while the red of the hands stands; 28aa4e58 stays in the list; "When he names the cure, lay it under once and name ONE head." So this head goes to the app builder and floor reader 9 (they need the lines), not to the lead as a hand.
+
+**What I laid (4522b5ce; `src/app/core.ts` 12 added, 6 removed; `src/app/roads.ts` 6 added, 1 removed), floor reader 9's words, my hand (both files mine by the app builder's brief of 3:31 AM MT):**
+- core.ts: the import of `GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily`; `setAttached` takes `pad?: string`; `capsFamily()` and `handed()` beside `attached`; `where()` hands `bindings: handed()` and `padAlone: win.touch && attached.controller && !attached.keyboard`; the controller's BIND branch by `boundButton` in the family that stands; the core's `bindings()` hands `handed()`.
+- roads.ts: `padAlone?: boolean` in `Where`; `remap_keys.view` opens the controller's list where the view is new and `where.padAlone === true`.
+- HIS PICK, carried as he wrote it: alone = a touch window, a controller attached, no key heard yet; a key pressed later changes nothing in the view that stands.
+- THE KNOT at 4b4a267c, one, in core.ts: the app builder's line held the old BIND branch (`bound(bindings.controller ?? ownButtons(bindings.prompts), ...)`, his ed70032d) at the same spot; the new one stands and the import of `ownButtons` goes (floor reader 9, 4:42 AM MT: "one of the two stands, the new one").
+
+**RED, on 5fdb2145 (his tests, my core.ts before the lines), tsc 0:** caps-family-played 23 failed of 28; remap-pad-alone 12 failed, 1 todo of 21; remap-pad-played 4 failed, 1 todo of 14; tabs-played 41 passed.
+**GREEN, on 4b4a267c, twelve files in one run:** 262 passed, 1 todo (caps-family-played, remap-pad-alone, remap-pad-played, tabs-played, remap-road, review-door, road, remap-key-played, flow, tests/ui/binders/remap_keys, and my doors-earned and resume-road).
+**TEETH on 4b4a267c, each line out alone and put back (tree clean after):** `padAlone` out of `where()`: 12 red (remap-pad-alone). `bindings: handed()` back to `bindings` in `where()`: 12 red. `bindings: () => handed()` back to `bindings`: 35 red in two files. Not run: a tooth of the BIND branch alone and of `pad?` alone.
+
+**MEASURED on 4b4a267c, niced 15, one at a time, nothing else running beside each, tree clean:**
+- `npx tsc --noEmit -p .` exit 0.
+- tests/app whole: 163 files, 1 failed, 162 passed; 2,390 tests, 4 failed, 2,384 passed, 2 todo; 424 s. THE FOUR ARE THE HANDS' OWN, as in sb14: `tests/app/hand-title-seal.test.ts` l.137, "ipad at 1.5", "phoneUpright at 1.5", "phoneSideways at 1.25", "phoneSideways at 1.5". Not mine, not mended by me.
+- The same red comes and goes with the company of the folder: on 4522b5ce (before the two last merges) tests/app whole was GREEN, 152 files passed, 2,311 passed, 3 todo, 379 s, one run. The app builder names the cause (STATED, 4:47 AM MT): "the file did not wait for the table of widths; with it, a rank's words in a place whose sample is New wrap to two lines and end under the card's foot (a true fault of the page at Text 125 and 150, src/ui/binders/level_up.ts). Red 72d0d2a0, the green follows in my next push". So a green run here proves no cure.
+- The quick list (as in sb12): 73 files passed, 1,065 passed, 3 expected fail, exit 0, 160 s.
+- `node tools/skips.mjs --check` PASS on 4b4a267c. It was RED on 4522b5ce ("2 new without a row": two todos of floor reader 9's tests); he mended both in his e5132c9e at my word. I added and lifted none myself.
+- NOT RUN on this head: the build, the stills, the browser checks, the whole `npm test`, replay.
+
+**settings.172, the lined well (the lead's question of sb15), READ:** d80a2107 (`agent/signs-b-b319-well`) holds under my five files G2's head 2f66ce1e and KIT 121 b5ff7055; by gh compare 46 commits are not in main 817cc4b7 and 20 are not in f5df2a4c. The painter's line it waited on (G2's call of Dec 9, 7:20 PM MT) IS in the tree now: 289d3673 "a picture laid by its slices stands on whole pixels" (`src/ui/whole-px.ts`, `boxDrawn` in `src/ui/paint.ts`), in the hands' b3eaf5ef and so under this head; not in main. UNKNOWN until measured on stills whether it cures the rim I measured lost. Next: G2 is asked whether his next head took the well; if not, I lay d80a2107 over this line on a trial and measure the look.
+
+**NEXT (rule 24):** the app builder's cure laid under once, the whole of tests/app again, ONE head to the lead; the well's look; then O354's tallies.
+
+Free disk 2663 MB.
+
 ## Dec 10, 2026, 4:35 AM MT: sb14, MAIN'S TWO EARNED DOORS ARE WRITTEN (O286 WITH O354's DOORS, red first); THE HANDS' HEAD b3eaf5ef MERGED UNDER, ONCE; ABANDON AND DISCARD TELL THE SOUND (U020, red first); STILLS OF THE BUILT PAGE; ONE RED THAT IS THE HANDS' HEAD'S OWN
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/); none recorded. Every count is MEASURED on this machine unless it says STATED, READ, SEEN or UNKNOWN. SEEN is a still of the built page that I looked at.
