@@ -69,7 +69,12 @@ interface Judge {
 // phone (1.98, one place) and the Boar Raider's elite on the iPad (1.99, two places).
 // BY THE BAR'S READING IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT): MEASURED by the judge, 0 (a body, a window) under the
 // gate on the whole floor; by the old reading of 2 px: body-la1-gargoyle-hound.regular, phoneSideways (1.98, now 2.19), body-la1-boar-raider-elite.elite, ipad (1.99, now 2.45).
+// ON THE CUT OF T64 (MEASURED by the judge on 932aadc73663e2912df2035289db7c95cc6d1c49, Dec 10, 2026, 11:25 to 11:55 AM MT; named to the
+// lead and to the landing builder by the mails of noon, NOT YET RULED): the Carrion Crow-Swarm on the computer holds ONE place of
+// 555 of the whole floor under the gate, 1.97 at (901, 901) of the still, plain grass; on main 57b00891's floor it held the gate
+// there (the lowest of the whole floor was 2.18, another body). Its source did not move in the round; src/world/floors did.
 const NAMED_WHOLE: string[] = [
+  'body-la1-carrion-crow-swarm.regular, wide',
 ];
 /**
  * The same of a body pressed against a solid of the level from every side (the judge's walk round each solid).
@@ -146,7 +151,8 @@ const NAMED_WHOLE: string[] = [
 const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid: string; still: string }[] = [
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.91', px: [1033, 449], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.75', px: [1012, 720], solid: 'long 3', still: 'over-long' },
-  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.99', px: [579, 1233], solid: 'small 5', still: 'over-small' },
+  // on the cut of T64 (932aadc7, Dec 10, 2026): 1.98 beside the long solid 3; it was 1.99 at (579, 1233) beside the small solid 5
+  { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.98', px: [671, 1196], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', px: [1327, 508], solid: 'long 3', still: 'over-long' },
   // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d): named to the lead Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD 12:04 AM
   // Dec 8, in his words of 12:18 AM: "the two new pairs read and named in your row as ruled by the lead, no cure; the closer
@@ -155,7 +161,8 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-siege-sapper.regular, ipad', p10: '1.90', px: [1054, 723], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.86', px: [938, 752], solid: 'small 5', still: 'over-small' },
-  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.97', px: [505, 1260], solid: 'small 5', still: 'over-small' },
+  // on the cut of T64 (932aadc7, Dec 10, 2026): 1.95 beside the long solid 3; it was 1.97 at (505, 1260) beside the small solid 5
+  { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.95', px: [500, 1287], solid: 'long 3', still: 'over-long' },
   // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD
   // 12:04 AM Dec 8.
   { at: 'body-la1-carrion-crow-swarm.regular, phoneSideways', p10: '1.80', px: [1193, 572], solid: 'small 5', still: 'over-small' },
