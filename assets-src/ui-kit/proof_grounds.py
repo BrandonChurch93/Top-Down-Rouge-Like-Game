@@ -25,7 +25,8 @@ IT PROVES BEFORE IT WRITES: the three stills differ two and two inside the boxes
 says in how many px there, and in how many outside every such box; AND that the three show the same scene (reduced
 `COARSE` times they differ by no more than `SAME` levels in the mean), since a still of another scroll of the map
 differs everywhere and would pass the first proof. EACH STILL IS TAKEN ALONE, one moment an asking of stills.mjs:
-asked after other moments of the World Map in one run, a moment was drawn at another scroll (SEEN, Dec 10, 2026). The boxes are read from the carried file by the
+asked after other moments of the World Map in one run, a moment was drawn at another scroll (SEEN, Dec 10, 2026).
+The tool is cured of it since (KIT 141, tests/world/kit/ui_kit.stills_alone.test.ts); the proof stays. The boxes are read from the carried file by the
 name of a realm's ground (not typed); the px of a unit is the rules' own word for the file's shape. Every px of a
 still is the window's own. Reads no clock and no random number. Needs Pillow and numpy.
 """

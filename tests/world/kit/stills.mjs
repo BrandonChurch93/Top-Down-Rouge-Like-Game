@@ -259,6 +259,19 @@ async function serveWhole() {
   return { url: `http://127.0.0.1:${server.httpServer.address().port}/`, close: () => server.close() };
 }
 
+/**
+ * Another screen to open between two moments of one screen: the first folder of the layouts, by name, that is not
+ * that screen, holds a file that ends as the moment's does (the family and the Text size), and is not the Title
+ * (opened from outside at its two moments the Title writes whether a save stands: src/app/core.ts `openScreen`).
+ */
+function between(screen, end) {
+  for (const d of readdirSync(at('src/ui/layouts'), { withFileTypes: true }).filter((x) => x.isDirectory() && x.name !== screen && x.name !== 'title').map((x) => x.name).sort()) {
+    const first = readdirSync(at(`src/ui/layouts/${d}`)).filter((f) => f.endsWith(end)).sort()[0];
+    if (first !== undefined) return [d, first.slice(0, -end.length)];
+  }
+  return null;
+}
+
 if (!FROM_SOURCE) ensureBuilt();
 const site = !FROM_SOURCE ? await serveDist() : await serveWhole();
 const { browser } = await launch();
@@ -304,6 +317,8 @@ try {
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
     // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
     const sizes = ['', ...TEXT];
+    /** The screen of the moment drawn last on this page; none yet. */
+    let before = null;
     for (const size of sizes) {
       if (size !== '') await p.page.evaluate((pct) => window.showcase.setTextSize(pct), Number(size.slice(1)));
       const tail = size === '' ? '' : `_${size}`;
@@ -312,6 +327,19 @@ try {
         const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))].filter((m) => !only.has(screen) || only.get(screen).includes(m));
         if (moments.length === 0 && size === '' && !only.has(screen)) missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
+          // EACH MOMENT AS IF ASKED ALONE (KIT 141; tests/world/kit/ui_kit.stills_alone.test.ts). The page keeps a
+          // place that moves by its file's own word where it stands through the moments of its screen, and brings it
+          // to its picked land once a screen, as the screen comes (src/app/game.ts, `sameScreen` and `openedOn`: the
+          // World Map of the phones): the game's rule. Opened one after another here, a moment of such a screen was
+          // drawn at the place of the moment before it. So where the moment before on this page was of the same
+          // screen, another screen is opened and drawn once between the two, and the moment comes as to a fresh screen.
+          if (before === screen) {
+            const other = between(screen, end);
+            if (other === null) throw new Error(`stills: no other screen of the family ${family} to open between two moments of ${screen}`);
+            await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), other);
+            await p.page.evaluate(() => window.showcase.renderGame());
+          }
+          before = screen;
           await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
           await p.page.evaluate(() => window.showcase.renderGame());
           await kitLoaded();
