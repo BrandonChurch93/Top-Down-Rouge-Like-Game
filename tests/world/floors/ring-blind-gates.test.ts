@@ -22,10 +22,18 @@
 //     that ended got away: the level, the gate, the clear ground behind it.
 //
 // WHAT IS THE TEST'S OWN and no rule of the game: the places (a knight's place is the measure's, not a
-// player's); the seed of the fields; how far an open way is swept; the ruler's step; the copy of today's rule
-// of the unbarring (runner.ts l.1098 to l.1102 at main 57b00891: it is a COPY and goes stale when the roles'
-// builder builds form A; the ridden part reads the rule itself). No size of the game is typed: every one is
-// read from the data by name.
+// player's); the seed of the fields; how far an open way is swept; the ruler's step; the copy of the rule of
+// the unbarring (runner.ts toGate: a COPY, since the rule's own choice is no export; the ridden part reads
+// the rule itself and says how often the copy names the same gate). No size of the game is typed: every one
+// is read from the data by name.
+//
+// FORM A (the roles' builder's, his mail of Dec 10, 2026, 6:06 AM MT; agent/boss-2-rows 9b54f20d): the rule
+// gains its own word of a blind gate, `runnerGateBlind`, and toGate picks by three ranks (a shut gate 2, a
+// blind one 1, neither 0; the other gate unbars only where its rank is less than the farthest's). THE COPY
+// FOLLOWS THE TREE IT RUNS ON: where runner.ts exports runnerGateBlind the copy ranks by it, the rule's own
+// word and not this file's ruler; where it does not, the ranks are the shut gate's alone, which is the rule
+// before form A. The first line printed says which. THE RULER STAYS THE MEASURE on both trees, and the
+// rule's word is read beside it at every gate of every lock: where the two differ is printed, not held.
 //
 // WHAT THE FILE HOLDS AS A TEST: the ruler (a wall and a solid at a known place give that place); on bare
 // ground with no wall no gate is blind; on bare ground every blind gate is blind by the map's wall; and a
@@ -43,6 +51,7 @@ import { levels, proseNumber } from '../../../src/data/index';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
 import type { RingGates, RingGround } from '../../../src/sim/boss/index';
 import { runnerGatePoints, runnerGateShut, runnerOwn } from '../../../src/sim/boss/runner';
+import * as runnerRules from '../../../src/sim/boss/runner';
 import { OPEN_FIELD, mapShape, wallsOf } from '../../../src/sim/field/maps';
 import type { Walls } from '../../../src/sim/field/maps';
 import { AwayRider } from '../../sim/integration/bed';
@@ -82,6 +91,13 @@ const BODY_R = data.number('enemy_boss_body_radius_L');
 const BLIND_L = BAND + 2 * BODY_R;
 /** How far out of a gate the ruler reads: the ring's own radius; a gate with more behind it says so. */
 const RULER_REACH_L = R;
+
+/** The rule's own word of a blind gate (form A), as runner.ts exports it; null on a tree that holds none. */
+type BlindRule = (g: RingGates['footing'], ring: { x: number; y: number; r: number }, r: number, bandL: number, gate: Vec) => boolean;
+const RULE_BLIND: BlindRule | null = ((runnerRules as unknown as Record<string, unknown>)['runnerGateBlind'] as BlindRule | undefined) ?? null;
+const RULE_WORD = RULE_BLIND === null
+  ? 'the rule BEFORE form A (this tree\'s runner.ts exports no runnerGateBlind): the farthest gate, the other where the farthest alone is shut'
+  : 'the rule WITH form A (this tree\'s runner.ts exports runnerGateBlind): a shut gate 2, a blind one by the rule\'s own word 1, neither 0; the other gate where its rank is less than the farthest\'s';
 
 /** Every level that holds a Runner's fight: its id and the fight's place in the level. */
 const RUNNER_LEVELS: { id: LevelId; fight: number }[] = [];
@@ -205,11 +221,21 @@ interface Tally {
   formBWide: number;
   formAB: number;
   neither: number;
+  /** The rule's own word of a blind gate beside the ruler, a gate of a lock at a time (nothing where the tree holds no such word): read, said blind, and where the two differ, each way. */
+  ruleRead: number;
+  ruleBlind: number;
+  ruleOnly: number;
+  rulerOnly: number;
+  differs: string[];
 }
-const noTally = (): Tally => ({ locks: 0, top: 0, bottom: 0, either: 0, both: 0, byWall: 0, bySolid: 0, beyond: 0, clears: [], unbarrings: 0, blindOpen: 0, formA: 0, formB: 0, formBWide: 0, formAB: 0, neither: 0 });
+const noTally = (): Tally => ({ locks: 0, top: 0, bottom: 0, either: 0, both: 0, byWall: 0, bySolid: 0, beyond: 0, clears: [], unbarrings: 0, blindOpen: 0, formA: 0, formB: 0, formBWide: 0, formAB: 0, neither: 0, ruleRead: 0, ruleBlind: 0, ruleOnly: 0, rulerOnly: 0, differs: [] });
+/** How many places of a difference a line names. */
+const DIFFERS_NAMED = 4;
 function add(to: Tally, t: Tally): void {
   for (const k of Object.keys(t) as (keyof Tally)[]) {
-    if (k === 'clears') { for (const c of t.clears) to.clears.push(c); } else to[k] += t[k];
+    if (k === 'clears') { for (const c of t.clears) to.clears.push(c); }
+    else if (k === 'differs') { for (const d of t.differs) if (to.differs.length < DIFFERS_NAMED) to.differs.push(d); }
+    else to[k] += t[k];
   }
 }
 
@@ -225,7 +251,8 @@ function line(what: string, t: Tally): string {
   return `BLIND GATES ${what}: locks ${t.locks}; the top gate blind ${t.top} (${pct(t.top, t.locks)}), the bottom ${t.bottom} (${pct(t.bottom, t.locks)}), either ${t.either} (${pct(t.either, t.locks)}), both ${t.both} (${pct(t.both, t.locks)});`
     + ` of the blind gates ${t.byWall} by the map's wall (${t.beyond} of them with the gate's point on the wall or beyond it), ${t.bySolid} by a solid; the ground behind a gate: least ${f2(least)} L, median ${reachWord(median(t.clears))} L`
     + ` | unbarrings ${t.unbarrings}: the unbarred gate blind ${t.blindOpen} (${pct(t.blindOpen, t.unbarrings)}); of those the other gate not blind (form A) ${t.formA} (${pct(t.formA, t.blindOpen)}),`
-    + ` a spot in the slide's reach with neither blind (form B) ${t.formB} (${pct(t.formB, t.blindOpen)}; ${t.formBWide} within the reach that holds his whole body), both forms ${t.formAB}, neither ${t.neither}`;
+    + ` a spot in the slide's reach with neither blind (form B) ${t.formB} (${pct(t.formB, t.blindOpen)}; ${t.formBWide} within the reach that holds his whole body), both forms ${t.formAB}, neither ${t.neither}`
+    + (t.ruleRead === 0 ? '' : ` | the rule's own word beside the ruler: ${t.ruleRead} gates read, blind by the rule ${t.ruleBlind}; blind by the rule alone ${t.ruleOnly}, by the ruler alone ${t.rulerOnly}${t.differs.length === 0 ? '' : ` (${t.differs.join('; ')})`}`);
 }
 
 /** The lattice of a level's legal ground: the knight's places along each way. */
@@ -245,6 +272,13 @@ function onGround(bounds: Bounds | null, p: Vec): boolean {
   return (bounds.x0 === null || p.x >= bounds.x0 + RIDER_R - EDGE) && (bounds.x1 === null || p.x <= bounds.x1 - RIDER_R + EDGE)
     && (bounds.y0 === null || p.y >= bounds.y0 + RIDER_R - EDGE) && (bounds.y1 === null || p.y <= bounds.y1 - RIDER_R + EDGE);
 }
+
+/**
+ * How bad a gate is to leave by, as the rule ranks it: a shut one the worst, then a blind one by the rule's
+ * own word, then one that is neither. On a tree with no such word no gate is blind to the rule, and the
+ * ranks are the rule before form A: the other gate where the farthest alone is shut.
+ */
+const rank = (shut: boolean, ruleBlind: boolean): number => (shut ? 2 : ruleBlind ? 1 : 0);
 
 const IN_RING = offsets(R - RIDER_R, GRID_L);
 const SPOTS = offsets(R - RIDER_R, SPOT_STEP_L);
@@ -289,6 +323,19 @@ function sweep({ sim, modules }: Sim, props: boolean, faults: string[], where: s
       }
       if (isBlind.top || isBlind.bottom) t.either += 1;
       if (isBlind.top && isBlind.bottom) t.both += 1;
+      // The rule's own word of each gate, where the tree holds one, beside the ruler: printed, not held.
+      const ring = { x: spot.x, y: spot.y, r: R };
+      const points = runnerGatePoints(ring);
+      const ruleSays = RULE_BLIND === null ? null : { top: RULE_BLIND(gates.footing, ring, BODY_R, BAND, points.top), bottom: RULE_BLIND(gates.footing, ring, BODY_R, BAND, points.bottom) };
+      if (ruleSays !== null) {
+        for (const side of SIDES) {
+          t.ruleRead += 1;
+          if (ruleSays[side]) t.ruleBlind += 1;
+          if (ruleSays[side] === isBlind[side]) continue;
+          if (ruleSays[side]) t.ruleOnly += 1; else t.rulerOnly += 1;
+          if (t.differs.length < DIFFERS_NAMED) t.differs.push(`${at}, the ${side} gate: the rule ${ruleSays[side] ? 'blind' : 'not blind'}, the ruler ${f2(read[side].clear)} L to ${read[side].by}`);
+        }
+      }
       // HELD: a ring whole inside its map's walls keeps the band's width behind each gate, and the wall no nearer.
       if (bounds !== null && overWall(bounds, spot) <= EDGE) {
         for (const side of SIDES) if (read[side].by === 'the wall' && read[side].clear < BAND - EDGE) faults.push(`${at}: ${f2(read[side].clear)} L behind the ${side} gate of a ring whole inside the walls`);
@@ -302,8 +349,6 @@ function sweep({ sim, modules }: Sim, props: boolean, faults: string[], where: s
         continue;
       }
       // (2) THE UNBARRING. The gates shut by the roles' own word, once a lock: it asks nothing of the knight.
-      const ring = { x: spot.x, y: spot.y, r: R };
-      const points = runnerGatePoints(ring);
       const shut = { top: runnerGateShut(gates.footing, ring, BODY_R, points.top), bottom: runnerGateShut(gates.footing, ring, BODY_R, points.bottom) };
       // Form B, once a lock: the nearest spot to the knight with neither gate blind, whole inside the walls.
       let nearest = Infinity;
@@ -333,10 +378,10 @@ function sweep({ sim, modules }: Sim, props: boolean, faults: string[], where: s
         const p = { x: spot.x + o.x, y: spot.y + o.y };
         if (!onGround(bounds, p) || wide.some((s) => solidGap(s.shape, p.x, p.y) < RIDER_R)) continue;
         t.unbarrings += 1;
-        // TODAY'S RULE, COPIED (runner.ts toGate, l.1098 to l.1102 at main 57b00891).
+        // THE RULE, COPIED (runner.ts toGate; l.1098 to l.1102 at main 57b00891, by three ranks with form A).
         const farthest: Side = Math.hypot(points.bottom.x - p.x, points.bottom.y - p.y) > Math.hypot(points.top.x - p.x, points.top.y - p.y) ? 'bottom' : 'top';
         const other: Side = farthest === 'bottom' ? 'top' : 'bottom';
-        const open: Side = shut[farthest] && !shut[other] ? other : farthest;
+        const open: Side = rank(shut[other], ruleSays?.[other] ?? false) < rank(shut[farthest], ruleSays?.[farthest] ?? false) ? other : farthest;
         if (!isBlind[open]) continue;
         t.blindOpen += 1;
         const formA = !isBlind[open === 'top' ? 'bottom' : 'top'];
@@ -405,7 +450,7 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
     }
     console.log([
       `BLIND GATES the measure: seed ${SEED}; a gate is blind with less than ${f2(BLIND_L)} L behind it (boss_arena_band_L + twice enemy_boss_body_radius_L); the knight on a grid of ${GRID_L} L, an open way swept ${OPEN_HALF_L} L to each side;`
-      + ` form B's spot sought on a grid of ${SPOT_STEP_L} L within ${f2(R - KEEP)} L of the knight (the slide's reach) and within ${f2(R - RIDER_R)} L (his whole body held); today's rule of the unbarring is a COPY of runner.ts toGate`,
+      + ` form B's spot sought on a grid of ${SPOT_STEP_L} L within ${f2(R - KEEP)} L of the knight (the slide's reach) and within ${f2(R - RIDER_R)} L (his whole body held); the rule of the unbarring is a COPY of runner.ts toGate: ${RULE_WORD}`,
       ...lines,
     ].join('\n'));
     expect(faults.slice(0, 12), `${faults.length} faults`).toEqual([]);
@@ -415,7 +460,7 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
     /** A share of the seed, from 0 to 1 (the roles' builder's own mixing, runner-ring.test.ts). */
     const share = (seed: number, salt: number): number => ((seed * salt) % 1000) / 1000;
     const lines: string[] = [];
-    /** The copy of today's rule of the unbarring (part 2) beside the rule itself, on the tick a gate unbars: printed, not held. */
+    /** The copy of the rule of the unbarring (part 2) beside the rule itself, on the tick a gate unbars: printed, not held. */
     const copy = { read: 0, same: 0, not: [] as string[] };
     const byShape = new Map<string, { rides: number; away: number; blind: number; clears: number[]; top: number; bottom: number }>();
     for (const level of RUNNER_LEVELS) {
@@ -463,7 +508,8 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
             const p = state.rider.pos;
             const farthest: Side = Math.hypot(points.bottom.x - p.x, points.bottom.y - p.y) > Math.hypot(points.top.x - p.x, points.top.y - p.y) ? 'bottom' : 'top';
             const other: Side = farthest === 'bottom' ? 'top' : 'bottom';
-            const mine: Side = runnerGateShut(footing, circle, BODY_R, points[farthest]) && !runnerGateShut(footing, circle, BODY_R, points[other]) ? other : farthest;
+            const worse = (side: Side): number => rank(runnerGateShut(footing, circle, BODY_R, points[side]), RULE_BLIND?.(footing, circle, BODY_R, BAND, points[side]) ?? false);
+            const mine: Side = worse(other) < worse(farthest) ? other : farthest;
             copy.read += 1;
             if (mine === open) copy.same += 1; else copy.not.push(`${level.id}, seed ${seed}`);
           }
@@ -489,7 +535,7 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
     for (const [shape, k] of byShape) {
       lines.push(`BLIND GATES ridden ${shape}: ${k.rides} fights, ${k.away} got away (${k.top} by the top gate, ${k.bottom} by the bottom); the gate blind in ${k.blind} (${pct(k.blind, k.away)}); the ground behind it: least ${k.clears.length === 0 ? 'none' : f2(leastOf(k.clears))} L, median ${k.clears.length === 0 ? 'none' : reachWord(median(k.clears))} L`);
     }
-    lines.push(`BLIND GATES ridden, the copy of today's rule beside the rule on the tick a gate unbars: the same gate in ${copy.same} of ${copy.read}${copy.not.length === 0 ? '' : `; not in ${copy.not.join('; ')}`}`);
+    lines.push(`BLIND GATES ridden, the copy (${RULE_BLIND === null ? 'before form A' : 'with form A'}) beside the rule on the tick a gate unbars: the same gate in ${copy.same} of ${copy.read}${copy.not.length === 0 ? '' : `; not in ${copy.not.join('; ')}`}`);
     console.log(lines.join('\n'));
     expect([...byShape.values()].reduce((n, k) => n + k.rides, 0)).toBe(RUNNER_LEVELS.length * RIDES);
   }, RIDES_MS);
