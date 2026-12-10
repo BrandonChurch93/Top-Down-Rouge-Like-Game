@@ -1,0 +1,221 @@
+{
+ "made_by": "look-stills-sheet.py open",
+ "stillsBy": "open-stills.mjs",
+ "clipsOf": "open-stills.json",
+ "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "tree": "42254fb4",
+ "cured": [
+  "p3-v2-recopen-1"
+ ],
+ "notStilled": {
+  "wide": [],
+  "phoneUpright": []
+ },
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase III, the thrust's open recovery",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "flash": false,
+       "riderOffL": 9.295,
+       "tick": 74992,
+       "keyFirstTick": 74992,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        891.46,
+        1003.25
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        821,
+        888,
+        950,
+        1032
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 18576,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/open/was-wide/clip-wide-1-1-p3-guard-1.png",
+        "out/work/bodies-q4/open/cut-wide/clip-wide-1-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-recopen-1",
+       "cured": true,
+       "flash": false,
+       "riderOffL": 5.927,
+       "tick": 74918,
+       "keyFirstTick": 74918,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        891.46,
+        1003.25
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        820,
+        861,
+        942,
+        1032
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 6526,
+       "pxOfTheCell": 20862,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 212,
+       "files": [
+        "out/work/bodies-q4/open/was-wide/clip-wide-1-2-p3-v2-recopen-1.png",
+        "out/work/bodies-q4/open/cut-wide/clip-wide-1-2-p3-v2-recopen-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase III, the thrust's open recovery",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "flash": false,
+       "riderOffL": 8.936,
+       "tick": 80416,
+       "keyFirstTick": 80416,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        539.57,
+        2080.3
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        434,
+        1907,
+        627,
+        2124
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 41881,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/open/was-phoneUpright/clip-phoneUpright-1-1-p3-guard-1.png",
+        "out/work/bodies-q4/open/cut-phoneUpright/clip-phoneUpright-1-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-recopen-1",
+       "cured": true,
+       "flash": false,
+       "riderOffL": 5.638,
+       "tick": 80342,
+       "keyFirstTick": 80342,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        829.94,
+        1718.15
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        722,
+        1504,
+        906,
+        1762
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 15076,
+       "pxOfTheCell": 47472,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 222,
+       "files": [
+        "out/work/bodies-q4/open/was-phoneUpright/clip-phoneUpright-1-2-p3-v2-recopen-1.png",
+        "out/work/bodies-q4/open/cut-phoneUpright/clip-phoneUpright-1-2-p3-v2-recopen-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 100 percent - 1500x1724.jpg",
+   "bytes": 531388,
+   "percent": 100,
+   "holds": [
+    [
+     "wide",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, wide window and upright phone at 300 percent - 1500x3440.jpg",
+   "bytes": 1248633,
+   "percent": 300,
+   "holds": [
+    [
+     "wide",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "covered": []
+}

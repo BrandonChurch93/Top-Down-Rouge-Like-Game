@@ -3,7 +3,7 @@
  "stillsBy": "clip-stills.mjs",
  "clipsOf": "look-stills.json",
  "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
- "tree": "504b9edd",
+ "tree": "42254fb4",
  "cured": [
   "p1-v1-tell-1",
   "p1-v1-tell-2",
@@ -36,6 +36,7 @@
       {
        "key": "p1-guard-1",
        "cured": false,
+       "flash": false,
        "tick": 60903,
        "keyFirstTick": 60903,
        "ticksPassedForAFlash": 0,
@@ -66,6 +67,7 @@
       {
        "key": "p1-v1-tell-1",
        "cured": true,
+       "flash": false,
        "tick": 60741,
        "keyFirstTick": 60741,
        "ticksPassedForAFlash": 0,
@@ -96,6 +98,7 @@
       {
        "key": "p1-v1-tell-2",
        "cured": true,
+       "flash": false,
        "tick": 60761,
        "keyFirstTick": 60761,
        "ticksPassedForAFlash": 0,
@@ -126,6 +129,7 @@
       {
        "key": "p1-v1-tell-3",
        "cured": true,
+       "flash": false,
        "tick": 60781,
        "keyFirstTick": 60781,
        "ticksPassedForAFlash": 0,
@@ -156,9 +160,10 @@
       {
        "key": "p1-v1-tell-4",
        "cured": true,
-       "tick": 60801,
+       "flash": false,
+       "tick": 60802,
        "keyFirstTick": 60801,
-       "ticksPassedForAFlash": 0,
+       "ticksPassedForAFlash": 1,
        "feetPx": [
         960,
         319.68
@@ -174,10 +179,10 @@
         348
        ],
        "cellMeetsTheWindowsEdge": false,
-       "pxOfTheCellThatDiffer": 3401,
+       "pxOfTheCellThatDiffer": 3676,
        "pxOfTheCell": 35340,
-       "pxOutsideTheCellThatDiffer": 2,
-       "mostLevelsApart": 193,
+       "pxOutsideTheCellThatDiffer": 1,
+       "mostLevelsApart": 194,
        "files": [
         "out/work/bodies-q4/look/was-wide/clip-wide-1-5-p1-v1-tell-4.png",
         "out/work/bodies-q4/look/cut-wide/clip-wide-1-5-p1-v1-tell-4.png"
@@ -191,6 +196,7 @@
       {
        "key": "p2-guard-1",
        "cured": false,
+       "flash": false,
        "tick": 66209,
        "keyFirstTick": 66209,
        "ticksPassedForAFlash": 0,
@@ -221,6 +227,7 @@
       {
        "key": "p2-v6-tell-2",
        "cured": true,
+       "flash": false,
        "tick": 66088,
        "keyFirstTick": 66088,
        "ticksPassedForAFlash": 0,
@@ -251,6 +258,7 @@
       {
        "key": "p2-v6-strike-1",
        "cured": true,
+       "flash": false,
        "tick": 66136,
        "keyFirstTick": 66136,
        "ticksPassedForAFlash": 0,
@@ -286,6 +294,7 @@
       {
        "key": "p3-guard-1",
        "cured": false,
+       "flash": false,
        "tick": 71587,
        "keyFirstTick": 71587,
        "ticksPassedForAFlash": 0,
@@ -316,6 +325,7 @@
       {
        "key": "p3-v2-tell-1",
        "cured": true,
+       "flash": false,
        "tick": 71455,
        "keyFirstTick": 71455,
        "ticksPassedForAFlash": 0,
@@ -360,6 +370,7 @@
       {
        "key": "p1-guard-1",
        "cured": false,
+       "flash": false,
        "tick": 62638,
        "keyFirstTick": 62638,
        "ticksPassedForAFlash": 0,
@@ -390,6 +401,7 @@
       {
        "key": "p1-v1-tell-1",
        "cured": true,
+       "flash": false,
        "tick": 62652,
        "keyFirstTick": 62652,
        "ticksPassedForAFlash": 0,
@@ -420,6 +432,7 @@
       {
        "key": "p1-v1-tell-2",
        "cured": true,
+       "flash": false,
        "tick": 62672,
        "keyFirstTick": 62672,
        "ticksPassedForAFlash": 0,
@@ -450,6 +463,7 @@
       {
        "key": "p1-v1-tell-3",
        "cured": true,
+       "flash": false,
        "tick": 62692,
        "keyFirstTick": 62692,
        "ticksPassedForAFlash": 0,
@@ -480,6 +494,7 @@
       {
        "key": "p1-v1-tell-4",
        "cured": true,
+       "flash": false,
        "tick": 62712,
        "keyFirstTick": 62712,
        "ticksPassedForAFlash": 0,
@@ -515,9 +530,10 @@
       {
        "key": "p2-guard-1",
        "cured": false,
-       "tick": 70117,
+       "flash": false,
+       "tick": 70118,
        "keyFirstTick": 70117,
-       "ticksPassedForAFlash": 0,
+       "ticksPassedForAFlash": 1,
        "feetPx": [
         589.5,
         1097.16
@@ -545,6 +561,7 @@
       {
        "key": "p2-v6-tell-2",
        "cured": true,
+       "flash": false,
        "tick": 69996,
        "keyFirstTick": 69996,
        "ticksPassedForAFlash": 0,
@@ -575,6 +592,7 @@
       {
        "key": "p2-v6-strike-1",
        "cured": true,
+       "flash": false,
        "tick": 70044,
        "keyFirstTick": 70044,
        "ticksPassedForAFlash": 0,
@@ -610,6 +628,7 @@
       {
        "key": "p3-guard-1",
        "cured": false,
+       "flash": false,
        "tick": 77670,
        "keyFirstTick": 77670,
        "ticksPassedForAFlash": 0,
@@ -640,6 +659,7 @@
       {
        "key": "p3-v2-tell-1",
        "cured": true,
+       "flash": false,
        "tick": 77538,
        "keyFirstTick": 77538,
        "ticksPassedForAFlash": 0,
@@ -674,8 +694,8 @@
  },
  "sheets": [
   {
-   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, every clip, wide window and upright phone at 100 percent - 1500x4472.jpg",
-   "bytes": 1537244,
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, every clip, wide window and upright phone at 100 percent - 1500x4496.jpg",
+   "bytes": 1560239,
    "percent": 100,
    "holds": [
     [
@@ -737,8 +757,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase I, the sweep's tell, wide window at 300 percent - 2786x1792.jpg",
-   "bytes": 1472890,
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase I, the sweep's tell, wide window at 300 percent - 2786x1816.jpg",
+   "bytes": 1507925,
    "percent": 300,
    "holds": [
     [
@@ -756,7 +776,7 @@
   },
   {
    "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase I, the sweep's tell, upright phone at 300 percent - 4166x2396.jpg",
-   "bytes": 2434130,
+   "bytes": 2456382,
    "percent": 300,
    "holds": [
     [
@@ -773,8 +793,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase II, the Banner, wide window and upright phone at 300 percent - 2078x4594.jpg",
-   "bytes": 2337175,
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase II, the Banner, wide window and upright phone at 300 percent - 2078x4618.jpg",
+   "bytes": 2376471,
    "percent": 300,
    "holds": [
     [
@@ -798,8 +818,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase III, the thrust, wide window and upright phone at 300 percent - 1500x3352.jpg",
-   "bytes": 1160363,
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase III, the thrust, wide window and upright phone at 300 percent - 1500x3376.jpg",
+   "bytes": 1176850,
    "percent": 300,
    "holds": [
     [
