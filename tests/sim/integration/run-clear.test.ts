@@ -21,8 +21,9 @@
 // by a Clear, 20261216, and it ends 290 calls short of the bed's cap: too narrow a seat (the lead's ruling
 // R50 of 4:16 PM MT, his ct35: "Seat the Clear with room, by more seeds or by the riders build ..., rules
 // and data untouched, the room named in the test and in the table"). So forty seeds more were read, sixty
-// in all, and the seed below is the one of the sixty whose Clear leaves the most room under the cap
-// (work/INTEGRATION.md holds the table). The rules and the data were not touched to get it.
+// in all. Three of the sixty end by a Clear; the seed below is the one of the three whose rider keeps the
+// most health at his lowest, and it leaves more than twice the room asked here under the cap
+// (work/INTEGRATION.md holds the table and the pick). The rules and the data were not touched to get it.
 // THE ROOM is asked here by name: the ride ends with a tenth of the cap or more unspent (ROOM_PARTS), so
 // a rule that moves the gatherer's ride towards the cap is noticed while the seat still holds. What no
 // seed can give is room against a death: the gatherer is the bed's rider and no measure of balance (R50).
@@ -39,8 +40,8 @@ import { rideLimit } from './limits';
 rideLimit();
 
 const PER_CENT = 100;
-/** The seed of the ride that ends by a Clear: of the sixty read from the bed's first seed on, the one whose Clear leaves the most room under the cap. */
-const CLEAR_SEED = 20261216;
+/** The seed of the ride that ends by a Clear: of the sixty read from the bed's first seed on, the one of the three Clears whose rider keeps the most health at his lowest. */
+const CLEAR_SEED = 20261237;
 /** The room asked of the Clear: the ride ends with one part in this many of the bed's cap, or more, unspent. A count of the bed, no number of the game. */
 const ROOM_PARTS = 10;
 const ROOM = CAP_STEPS / ROOM_PARTS;
@@ -79,7 +80,7 @@ bedSuite({
 
     it('THE CLEAR HAS ROOM: it ends with a tenth of the bed\'s cap or more unspent', () => {
       const unspent = CAP_STEPS - run().steps;
-      console.log(`  the room of the Clear: ${run().steps} calls of the cap's ${CAP_STEPS}, ${unspent} unspent; asked ${ROOM} or more`);
+      console.log(`  the room of the Clear: ${run().steps} calls of the cap's ${CAP_STEPS}, ${unspent} unspent; asked ${ROOM} or more; the rider's lowest health ${run().facts.rider.lowestHp} of ${run().facts.rider.maxHp}`);
       expect(run().capped).toBe(false);
       expect(unspent).toBeGreaterThanOrEqual(ROOM);
     });

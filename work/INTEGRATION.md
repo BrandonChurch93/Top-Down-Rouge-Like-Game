@@ -2574,3 +2574,65 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - RED BY THROWAWAY (the one test green before the cut and not held by tsc): "the lesser" turned to "the greater" in the sentence of `turnFrom`: 1 failed of 5.
 - WHO WRITES IT: the scene (`src/scenes/level/model.ts`, the scene builder's, a failing test of his first). WHO READS IT: the knight's painter. No stored ride moves; `src/data/MANIFEST.json` does not move.
 - NOT HELD: that the scene writes it and counts it so; the wings' look.
+
+### The bed's named Clear, seated with room (Dec 9, 2026, 5:32 PM MT; `tests/sim/integration/run-clear.test.ts`; the lead's ruling R50 in his ct35 of 4:26 PM MT; row O2413 of work/OWED.md)
+
+- THE ORDER (ct35 (c)): "The NARROW ride is not left: 290 calls under the cap ... Seat the Clear with room, by more seeds or by the riders build (my order of Dec 6 names both), rules and data untouched, the room named in the test and in the table of work/INTEGRATION.md".
+- THE WAY TAKEN: more seeds. Forty more were read, 20261222 to 20261261, the same ride as the twenty above (the gatherer on the wide window under the composed block at the data's own start), by a probe that is not committed (two processes side by side, dk-pair, niced, 4:54:09 to 5:25:33 and to 5:27:03 PM MT, on `3bffeddb`; bed faults 0 in every ride). The rules and the data are not touched.
+
+| seed | the end | calls | bosses killed | the fights began at | the kills at | lowest health |
+|---|---|---|---|---|---|---|
+| 20261222 | capped | 72,000 | 0 | 18180 | none | 60 |
+| 20261223 | capped | 72,000 | 0 | 18180 | none | 60.75 |
+| 20261224 | death | 49,717 | 1 | 18180, 46614 | 28434 | 0 |
+| 20261225 | death | 29,516 | 0 | 18180 | none | 0 |
+| 20261226 | death | 61,057 | 0 | 18180 | none | 0 |
+| 20261227 | death | 35,078 | 0 | 18180 | none | 0 |
+| 20261228 | capped | 72,000 | 0 | 18180 | none | 80 |
+| 20261229 | CLEAR | 52,731 | 2 | 18180, 45920 | 27740, 52458 | 15 |
+| 20261230 | death | 58,579 | 1 | 18180, 48834 | 30654 | 0 |
+| 20261231 | death | 48,169 | 1 | 18180, 41833 | 23653 | 0 |
+| 20261232 | death | 61,667 | 0 | 18180 | none | 0 |
+| 20261233 | capped | 72,000 | 0 | 18180 | none | 30 |
+| 20261234 | death | 42,015 | 1 | 18180, 41687 | 23507 | 0 |
+| 20261235 | death | 68,268 | 1 | 18180, 60976 | 42796 | 0 |
+| 20261236 | death | 48,491 | 0 | 18180 | none | 0 |
+| 20261237 | CLEAR | 55,025 | 2 | 18180, 44531 | 26351, 54833 | 42.23 |
+| 20261238 | capped | 72,000 | 0 | 18180 | none | 38 |
+| 20261239 | death | 50,829 | 1 | 18180, 46480 | 28300 | 0 |
+| 20261240 | death | 62,753 | 1 | 18180, 57261 | 39081 | 0 |
+| 20261241 | death | 30,643 | 1 | 18180 | 25476 | 0 |
+| 20261242 | death | 48,359 | 1 | 18180, 46150 | 27970 | 0 |
+| 20261243 | death | 36,801 | 1 | 18180 | 28547 | 0 |
+| 20261244 | death | 47,130 | 1 | 18180 | 29859 | 0 |
+| 20261245 | death | 42,391 | 1 | 18180 | 27529 | 0 |
+| 20261246 | death | 52,072 | 1 | 18180, 43817 | 25637 | 0 |
+| 20261247 | death | 39,411 | 1 | 18180 | 25134 | 0 |
+| 20261248 | death | 51,116 | 1 | 18180, 42501 | 24321 | 0 |
+| 20261249 | capped | 72,000 | 0 | 18180 | none | 30 |
+| 20261250 | death | 57,295 | 0 | 18180 | none | 0 |
+| 20261251 | death | 54,670 | 0 | 18180 | none | 0 |
+| 20261252 | death | 53,197 | 1 | 18180, 47651 | 29471 | 0 |
+| 20261253 | death | 48,029 | 0 | 18180 | none | 0 |
+| 20261254 | death | 39,310 | 1 | 18180 | 37912 | 0 |
+| 20261255 | death | 45,859 | 1 | 18180 | 30271 | 0 |
+| 20261256 | capped | 72,000 | 0 | 18180 | none | 43.25 |
+| 20261257 | death | 60,594 | 1 | 18180, 48443 | 30263 | 0 |
+| 20261258 | death | 47,155 | 1 | 18180, 43683 | 25503 | 0 |
+| 20261259 | death | 47,884 | 1 | 18180, 46325 | 28145 | 0 |
+| 20261260 | death | 50,942 | 1 | 18180, 49815 | 31635 | 0 |
+| 20261261 | capped | 72,000 | 0 | 18180 | none | 8 |
+
+- THE SIXTY IN ALL (MEASURED): Clear 3, death 44, capped 13. The three Clears, with THE ROOM of each under the bed's cap of 72,000 calls:
+
+| seed | calls | unspent under the cap | the fights began at | the kills at | the rider's lowest health of 120 |
+|---|---|---|---|---|---|
+| 20261216 | 71,710 | 290 | 18180, 59601 | 41421, 71478 | 12.75 |
+| 20261229 | 52,731 | 19,269 | 18180, 45920 | 27740, 52458 | 15 |
+| 20261237 | 55,025 | 16,975 | 18180, 44531 | 26351, 54833 | 42.23 |
+
+- My pick (rule 24, inside my piece): the test names seed 20261237. Reason: both it and 20261229 leave more than twice the room asked under the cap; of the two, 20261237 keeps the rider at 42.23 health at his lowest where 20261229 keeps him at 15, so a rule that costs the gatherer a hit or two does not end the named ride by a death. To undo: the seed's line (`CLEAR_SEED`).
+- My pick: THE ROOM asked is a tenth of the bed's cap (`ROOM_PARTS`, `ROOM = CAP_STEPS / ROOM_PARTS`: 7,200 calls as the cap stands), a count of the bed and no number of the game. Reason: the named ride leaves more than twice that, so the test goes red while the seat still holds, not at the cap. The rider's lowest health is printed in the ride's log and not asserted: no order names a floor for it. To undo: the two lines.
+- THE TEST: one test more in the file, `THE CLEAR HAS ROOM: it ends with a tenth of the bed's cap or more unspent`. RED FIRST on `4a5a35a4` with seed 20261216 (MEASURED, dk-pair, niced, 5:14:05 to 5:17:41 PM MT): 1 failed of 20, 15 passed, 4 skipped ("expected 290 to be greater than or equal to 7200").
+- GREEN (MEASURED, dk-pair, niced, 5:27:37 to 5:31:29 PM MT): the file and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 40 passed, 4 skipped, exit 0; the ride of seed 20261237 ended by a Clear at tick 54905, 55,025 calls, 16,975 unspent, the rider's lowest health 42.23 of 120.
+- NOT HELD: room against a death (no seed can give it; the gatherer is the bed's rider and no measure of balance, R50 (b)); why a seed clears or not; any figure of balance; the rider's build as a second way to the seat (not taken: the seeds gave it).
