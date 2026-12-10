@@ -2,6 +2,39 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 4:42 AM (clock read) MT: the first use of the second making on another seat, the keeper's clone: 1,221 to 16,032 MB free, 3,018 packs to 4, the checked-out content held
+
+THE LEAD'S pr30 (3) and pr29 ("the first helper to use it tells you before and after, and you tell me what it
+measured there"). ALL BELOW IS STATED by the keeper's mail of 4:41 AM (his clock read), none of it measured by me.
+- WHERE AND WHEN: /home/user/workspace/dusk-knight on his machine, 4:33 to 4:41 AM; his rev 240 pushed and read
+  back first, no other git, both his trees clean; the script's sha256 checked (29b0e3e1...784a5).
+- THE DISK: free 1,221 MB before; 16,032 MB after the `rm -rf` (exit 0). After: 4 packs, in-pack 114,637,
+  size-pack 254,238 KB by `git count-objects -v`; status clean in both trees.
+- THE SCRIPT'S LAST LINES, as he sent them:
+  "KEPT WHOLE: 1 packs hold 1 blobs that no line of the remote reaches (.../.git/cure-lists/not-on-remote)"
+  "HELD IN THE NEW PACK: 10249 files' content, 229 MB (free 1077 MB)"
+  "THE WIN: 14898 MB (3018 packs of 15143 MB go, the new pack is 244 MB)"
+  "PROVEN. The old packs wait in .../.git/held-packs (15206 MB): rm -rf ..."
+  "The next plain commit will ask the remote for the content of 0 checked-out files (those this clone did not hold
+  before the cure either)."
+- THE GUARD OF STEP 3 MET A REAL CASE: one blob, 52dff7bd87e0c746ac116b7b635e23235e65c204, in pack
+  pack-8ddc7124..., is reached by no line of the remote; its pack stayed whole. What the blob is: NOT READ, by him
+  or by me.
+- TWO THINGS HE NAMES AGAINST MY WORD, both right: (1) the lists were 145 MB there, not "some tens" (1,362,300
+  objects in 3,021 packs): about 107 bytes an object held in the packs. (2) the lists are written BEFORE the room is
+  weighed: his free room fell from 1,221 to 1,077 MB by then and to 828 MB at the lowest, while the new pack lay
+  beside the old.
+- NOT YET: his first plain commit after it (his next rev); he says at once if it is slow or df drops.
+
+THE ROOM THE SECOND MAKING NEEDS, SAID ANEW from this run (ESTIMATE from one seat): the lists, about 110 MB for
+every million objects in the packs (`git count-objects -v`, in-pack), then the new pack (35 MB of history and the
+packed checked-out content with a quarter more) over the 600 MB left free. The keeper's: 145 + 244 MB used at the
+most of 1,221. A seat with less free than its lists need: the script would stop on a failed write before any pack
+is moved (so the order of its lines says; NOT MEASURED on a full disk). PICK (RULE 24): I do NOT change the script
+for a guard of the lists' room now; one sha stands proven on my clone, the scratch and the keeper's, and the lack
+is in my word on the room, not in what it moves. If another seat under 400 MB free is to run it, the guard comes
+first, with its scratch test.
+
 ## Dec 10, 2026, 4:13 AM (clock read) MT: pr30 (4): a MERGE after the cure, measured in a scratch clone: after the second making it fetches what the same merge fetches with no cure, and one old file more
 
 THE LEAD'S pr30 of 4:10 AM, (4): "NOT MEASURED stays said: a merge after the cure; measure one on scratch when you
