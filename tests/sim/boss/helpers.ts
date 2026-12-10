@@ -268,8 +268,9 @@ export function tick(f: BossFixture): void {
  * HELD OF A GIANT AND A BREAKER, whose one writer is the frame's (src/sim/boss/index.ts, setOpen). A role
  * writes its own (src/sim/boss/role.ts, the roles builder's): a fight a role runs is not read here. Found
  * with this guard over every fight, Dec 9, 2026: the Bombardier sends false and true on one tick (LA6.1 the
- * Twin Forge-Wardens, tick 981 of the fixture; LA3.6 the stronger Marsh-Gas Ferryman, tick 1185; a fight of
- * land 3, tick 731), named to the roles builder. To hold the roles too: drop the line of `kind`.
+ * Twin Forge-Wardens, tick 981 of the fixture; LA3.6 the stronger Marsh-Gas Ferryman, tick 1185), and so
+ * does the Runner of land 3, the Toadback Smuggler, with the rider at its side (tick 731 of raw.test.ts):
+ * named to the roles builder. To hold the roles too: drop the line of `kind`.
  */
 function oneBossOpenATick(f: BossFixture, heard: number): void {
   const sent: { fight: number; open: boolean }[] = [];
