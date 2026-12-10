@@ -9,29 +9,20 @@
 // (R6) and his mount are read from his section of the plan (numbers.ts, lordSection); he opens no land (l.660
 // "No ninth land") and calls no helpers (l.658 "Helpers: None").
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
-// data, by its name or by its place in the plan's words (THE SEAM OF THE DATA: the data names few of them).
+// data, asked there by its name (numbers.ts `named`; by-name.ts, the data's view of the lords' numbers: O375).
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import { byName } from './by-name';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
-import { PLACE, countWord, measure, named, words } from './numbers';
+import { named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const ARCHON_LAND = 8;
 
-/** The place after the sixth of a list (numbers.ts names six): a place, no number of the game. */
-const SEVENTH = PLACE.SIXTH + 1;
 /** The width of the arithmetic: two angles this near are as far as each other. No measure of the game. */
 const EDGE = 1e-9;
-/** The phases as the plan writes them ("In Phase III rotate", "In II use the diagonal"): numerals, no numbers of the game. */
-const ROMAN = ['', 'I', 'II', 'III'];
-function phaseOf(numeral: string | undefined, what: string): number {
-  const at = numeral === undefined ? -1 : ROMAN.indexOf(numeral);
-  if (at < 1) throw new Error(`${what}: "${numeral}" is no phase the plan names`);
-  return at;
-}
-
 /** The marks of the card under way that bear a name. */
 function parts(c: CardCtx, name: string): Hazard[] {
   return laid(c).filter((h) => h.own['part'] === name);
@@ -129,13 +120,13 @@ function justiciarPoint(code: string, heading: string): LordCard {
  * center-to-rim rays light together and stay live within the warned lines through strike end."
  */
 function divideTheTerrace(code: string, heading: string): LordCard {
-  const turned = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const turnedIn = phaseOf(/In Phase (\w+) rotate/.exec(words(heading, 'When'))?.[1], `${code}'s When`);
-  const countsFrom = measure(heading, 'When', 'L', PLACE.FIRST);
-  const rays = countWord(/^(\w+) radial/.exec(words(heading, 'Tell'))?.[1] ?? '');
-  const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
+  const turned = rad(byName(heading, 'turned_deg'));
+  const turnedIn = byName(heading, 'turnedInPhase');
+  const countsFrom = byName(heading, 'countsFrom_L');
+  const rays = byName(heading, 'rays');
+  const wide = byName(heading, 'wide_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  const onS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  const onS = byName(heading, 'on_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -164,11 +155,11 @@ function divideTheTerrace(code: string, heading: string): LordCard {
  * II use the diagonal instead of the I cardinal axis when safe."
  */
 function processionOfBlades(code: string, heading: string): LordCard {
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const off = measure(heading, 'When', 'L', PLACE.SECOND);
+  const wide = byName(heading, 'wide_L');
+  const off = byName(heading, 'off_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   const depth = named(heading, 'Strike', 'deep_L');
-  const diagonalIn = phaseOf(/In (\w+) use the diagonal/.exec(words(heading, 'What changes'))?.[1], `${code}'s What changes`);
+  const diagonalIn = byName(heading, 'diagonalInPhase');
   /** The two strips beside an axis: each its start, its aim and its length. */
   const strips = (c: CardCtx, axis: number): { from: Vec; aim: number; length: number }[] => {
     const ring = c.fight.ring!;
@@ -222,13 +213,13 @@ function processionOfBlades(code: string, heading: string): LordCard {
  * 0.65 s ... At 0.78 s the other wing stamps, lifting the other pair through 1.45 s."
  */
 function marbleSentence(code: string, heading: string): LordCard {
-  const side = measure(heading, 'When', 'L', PLACE.FIRST);
-  const slabs = countWord(/^(\w+) square/.exec(words(heading, 'Tell'))?.[1] ?? '');
+  const side = byName(heading, 'side_L');
+  const slabs = byName(heading, 'slabs');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "Four strike body keys: first stamp at 0.00 s, pivot at 0.65 s, second stamp at 0.78 s and wing
   // retraction at 1.45 s".
-  const firstOff = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const secondOn = measure(heading, 'Keys', 's', PLACE.THIRD);
+  const firstOff = byName(heading, 'firstOff_s');
+  const secondOn = byName(heading, 'secondOn_s');
   /** The bearing, from the checkerboard's middle, of the corner between slab `i` and the one before it, turned by the layout. */
   const cornerAt = (turn: number, i: number): number => gateAngle() + turn + (i * TURN) / slabs;
   /**
@@ -313,15 +304,15 @@ function marbleSentence(code: string, heading: string): LordCard {
  */
 function threeEdicts(code: string, heading: string): LordCard {
   const vertexR = named(heading, 'When', 'radius_L');
-  const sides = countWord(/^(\w+) /.exec(words(heading, 'Tell'))?.[1] ?? '');
-  const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
+  const sides = byName(heading, 'sides');
+  const wide = byName(heading, 'wide_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // The Strike's times in their order: the strike, S1's end, S2's end, S3's end, side two's cutoff, S4's end,
   // side three's cutoff. Each side lights when its beat starts and is harmless at its cutoff.
   const spans: [number, number][] = [
-    [0, measure(heading, 'Strike', 's', PLACE.SECOND)],
-    [measure(heading, 'Strike', 's', PLACE.THIRD), measure(heading, 'Strike', 's', PLACE.FIFTH)],
-    [measure(heading, 'Strike', 's', PLACE.FOURTH), measure(heading, 'Strike', 's', SEVENTH)],
+    [0, byName(heading, 'firstOff_s')],
+    [byName(heading, 'secondOn_s'), byName(heading, 'secondOff_s')],
+    [byName(heading, 'thirdOn_s'), byName(heading, 'thirdOff_s')],
   ];
   if (spans.length !== sides) throw new Error(`${code}: ${sides} sides and ${spans.length} beats`);
   return {
@@ -373,13 +364,13 @@ function sectorOf(c: CardCtx, axis: number, full: number, from: number, to: numb
  * the rim. If longer than 2.00 s, extend S3, delay S4".
  */
 function firstLight(code: string, heading: string): LordCard {
-  const full = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const full = rad(byName(heading, 'full_deg'));
   const refugeR = named(heading, 'When', 'radius_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // The Strike's times in their order: the least strike, S1's end, S2's end, S3's end, S4's end, the handover.
-  const firstOff = measure(heading, 'Strike', 's', PLACE.THIRD);
-  const secondOn = measure(heading, 'Strike', 's', PLACE.FOURTH);
-  const handoverS = measure(heading, 'Strike', 's', PLACE.SIXTH);
+  const firstOff = byName(heading, 'firstOff_s');
+  const secondOn = byName(heading, 'secondOn_s');
+  const handoverS = byName(heading, 'handover_s');
   /** The two sectors of a pair on an axis, from the refuge's edge to the wall. */
   const pair = (c: CardCtx, axis: number): Shape[] => [axis, axis + TURN / 2].map((a) => sectorOf(c, a, full, refugeR, c.fight.ring!.r));
   /** A front that sweeps a sector out from the refuge in a span of the strike. */
@@ -476,13 +467,13 @@ function firstLight(code: string, heading: string): LordCard {
  * 4.4 L per 0.94 s. At a rim stop, end on arrival without slowing."
  */
 function hingeLine(code: string, heading: string, inlayR: number): LordCard {
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const long = measure(heading, 'When', 'L', PLACE.SECOND);
+  const wide = byName(heading, 'wide_L');
+  const long = byName(heading, 'long_L');
   const depth = named(heading, 'Strike', 'deep_L');
   // "at 4.4 L per 0.94 s": the Strike's second length (its first is the front's depth) in its third time (its
   // first is the longest strike and its second the onset).
-  const paceL = measure(heading, 'Strike', 'L', PLACE.SECOND);
-  const paceS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const paceL = byName(heading, 'pace_L');
+  const paceS = byName(heading, 'pace_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -543,11 +534,11 @@ function terraceApart(code: string, heading: string): LordCard {
   // "stays live for another 1.24 s if followed by R7": the follow-up's code is the Strike's own word.
   const followUp = /if followed by (\w+)/.exec(words(heading, 'Strike'))?.[1];
   if (!followUp) throw new Error(`${code}'s Strike names no follow-up for its sector that lingers`);
-  const full = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const full = rad(byName(heading, 'full_deg'));
   const reach = named(heading, 'When', 'to_L');
-  const inner = measure(heading, 'When', 'L', PLACE.SECOND);
+  const inner = byName(heading, 'inner_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  const holdS = measure(heading, 'Strike', 's', PLACE.FOURTH);
+  const holdS = byName(heading, 'hold_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -590,7 +581,7 @@ export function archon(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   // The inlay's circle: R8's sectors start on it (l.741 "From the inlay ... from radius 2.1"), and R7's
   // hinges are picked on it.
-  const inlayR = measure(h['R8']!, 'When', 'L', PLACE.SECOND);
+  const inlayR = byName(h['R8']!, 'inner_L');
   return {
     section,
     helpers: null,

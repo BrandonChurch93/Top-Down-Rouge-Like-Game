@@ -12,18 +12,19 @@
 // signature (G8), her mount and the land she opens are read from her section of the plan (numbers.ts,
 // lordSection).
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
-// data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
+// data, asked there by its name (numbers.ts `named`; by-name.ts, the data's view of the lords' numbers: O375).
 import { cos } from '../../../core/math';
 import { attackCard, proseNumber } from '../../../data/index';
 import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
+import { byName } from './by-name';
 import { callCard, classOf, nameOf } from './cards';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
 import { QUARTER, base, curveOf, say, tellSeconds } from './late';
-import { PLACE, countWord, lordHelpers, measure, named, words } from './numbers';
+import { lordHelpers, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const QUEEN_LAND = 7;
@@ -110,25 +111,17 @@ function foldAt(c: CardCtx, card: LordCard, strikeAt: number, of: number): numbe
   return strikeAt + of + c.ctx.ticks(card.recoveryS);
 }
 
-/** Ordinal words of the plan's prose ("between the second and fourth keys"): words of English, no numbers of the game. */
-const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
-function ordinal(word: string): number {
-  const at = ORDINALS.indexOf(word.toLowerCase());
-  if (at < 0) throw new Error(`"${word}" is no place in a row the Queen's reader knows`);
-  return at + 1;
-}
-
 /**
  * G1 Thorn Courtesy (l.564 to l.571): "Within 2.6 L on its slot. Face the rider ... the 110-degree fan ...
  * Wand flicks a moving 0.55 L deep leading edge of thorns to 2.6 L within that fan ... Spent ground
  * disappears behind the edge."
  */
 function thornCourtesy(code: string, heading: string): LordCard {
-  const within = measure(heading, 'When', 'L', PLACE.FIRST);
+  const within = byName(heading, 'within_L');
   const full = rad(named(heading, 'Tell', 'angle_deg'));
   const strikeS = named(heading, 'Strike', 'duration_s');
   const depth = named(heading, 'Strike', 'deep_L');
-  const reach = measure(heading, 'Strike', 'L', PLACE.SECOND);
+  const reach = byName(heading, 'reach_L');
   return {
     ...base(code, heading),
     // PICK (l.564 "Within 2.6 L" names no point to measure from): from the middle of her body, as V1's
@@ -180,14 +173,14 @@ function tellOf(heading: string): number {
  * strike ends, from the same hit budget."
  */
 function mirrorCourt(code: string, heading: string): LordCard {
-  const beside = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const beside = rad(byName(heading, 'beside_deg'));
   const copyR = named(heading, 'When', 'radius_L');
   const wide = named(heading, 'Tell', 'wide_L');
   // "at 6.0 L per 0.50 s": the Strike's first length in its first time; its third time is the linger after
   // the strike (its second is the longest strike).
-  const paceL = measure(heading, 'Strike', 'L', PLACE.FIRST);
-  const paceS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const lingerS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const paceL = byName(heading, 'pace_L');
+  const paceS = byName(heading, 'pace_s');
+  const lingerS = byName(heading, 'linger_s');
   return {
     // THE SEAM OF THE DATA: the measures' file names no time of this Tell, where two times stand ("1.55 s"
     // and the copies' "first 0.30 s"), so the frame's timesOf has none to give; the data's attack card names
@@ -241,12 +234,12 @@ function mirrorCourt(code: string, heading: string): LordCard {
  * inside the ring band to 0.80 s."
  */
 function badGround(code: string, heading: string): LordCard {
-  const gap = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const gap = rad(byName(heading, 'gap_deg'));
   const r = named(heading, 'Tell', 'radius_L');
-  const band = measure(heading, 'Tell', 'L', PLACE.SECOND);
+  const band = byName(heading, 'band_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  const onS = measure(heading, 'Strike', 's', PLACE.SECOND);
-  const offS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const onS = byName(heading, 'on_s');
+  const offS = byName(heading, 'off_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -279,11 +272,11 @@ function badGround(code: string, heading: string): LordCard {
  * 0.93 s".
  */
 function kindlyLie(code: string, heading: string): LordCard {
-  const aside = measure(heading, 'When', 'L', PLACE.FIRST);
+  const aside = byName(heading, 'aside_L');
   const r = named(heading, 'Tell', 'radius_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  const onS = measure(heading, 'Strike', 's', PLACE.SECOND);
-  const offS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const onS = byName(heading, 'on_s');
+  const offS = byName(heading, 'off_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -325,9 +318,9 @@ function kindlyLie(code: string, heading: string): LordCard {
  * tend's to see (below).
  */
 function thornThroughGlass(code: string, heading: string): LordCard {
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
+  const wide = byName(heading, 'wide_L');
   const far = named(heading, 'When', 'to_L');
-  const aside = measure(heading, 'When', 'L', PLACE.THIRD);
+  const aside = byName(heading, 'aside_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   return {
     ...base(code, heading),
@@ -369,18 +362,18 @@ function thornThroughGlass(code: string, heading: string): LordCard {
 function silverFootfall(code: string, heading: string): LordCard {
   const far = named(heading, 'When', 'to_L');
   const r = named(heading, 'When', 'radius_L');
-  const aside = measure(heading, 'When', 'L', PLACE.THIRD);
+  const aside = byName(heading, 'aside_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
-  const holdS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  const holdS = byName(heading, 'hold_s');
   // "If followed by G1": the follow-up's code is the Strike's own word.
   const followUp = /If followed by (\w+) /.exec(words(heading, 'Strike'))?.[1];
   if (!followUp) throw new Error(`${code}'s Strike names no follow-up for its disk that lingers`);
   // "Ease movement between the second and fourth keys over the actual marked distance" (Wind-up) of "Five
   // wind-up keys" (Keys).
-  const between = /between the (\w+) and (\w+) keys/.exec(words(heading, 'Wind-up'));
-  const keys = /^(\w+) wind-up keys/.exec(words(heading, 'Keys'));
-  if (!between || !keys) throw new Error(`${code} names no keys of its wind-up that her step lies between`);
-  const keyCount = countWord(keys[1]!);
+  // The data names the three (windupKeys; stepFromKey and stepToKey, each a key's place in the row, from one).
+  const keyCount = byName(heading, 'windupKeys');
+  const stepFromKey = byName(heading, 'stepFromKey');
+  const stepToKey = byName(heading, 'stepToKey');
   // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7; the lead's mail of 3:45 AM MT,
   // C.7): "G7: eased, not an even pace (ENEMIES-lords.md l.632), and the disk is locked at the actual endpoint
   // before moving (l.630)". Her step is one ease in and out from the earlier key to the later one over the
@@ -427,8 +420,8 @@ function silverFootfall(code: string, heading: string): LordCard {
       c.own.mem['from'] = c.state.clock.tick;
       c.own.mem['strikeAt'] = strikeAt;
       const tellS = tellSeconds(c, strikeAt);
-      c.own.mem['stepFrom'] = keyAt(c, ordinal(between[1]!), tellS);
-      c.own.mem['stepTo'] = keyAt(c, ordinal(between[2]!), tellS);
+      c.own.mem['stepFrom'] = keyAt(c, stepFromKey, tellS);
+      c.own.mem['stepTo'] = keyAt(c, stepToKey, tellS);
       // "If stationary use the gate line": the copies stand to either side of that line.
       const path = travel > 0 ? c.own.aim : gateAngle();
       c.own.mem['path'] = path;
@@ -493,17 +486,17 @@ function silverFootfall(code: string, heading: string): LordCard {
  * at the same pace. At 1.85 s ... the second front ends."
  */
 function lastCourt(code: string, heading: string): LordCard {
-  const full = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const reach = measure(heading, 'When', 'L', PLACE.FIRST);
-  const apart = rad(measure(heading, 'When', 'degree', PLACE.SECOND));
-  const refuge = measure(heading, 'When', 'L', PLACE.SECOND);
-  const seamFrom = measure(heading, 'When', 'L', PLACE.THIRD);
+  const full = rad(byName(heading, 'full_deg'));
+  const reach = byName(heading, 'reach_L');
+  const apart = rad(byName(heading, 'apart_deg'));
+  const refuge = byName(heading, 'refuge_L');
+  const seamFrom = byName(heading, 'seamFrom_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   const depth = named(heading, 'Strike', 'deep_L');
   // "Four strike body keys: lead bow at 0.00 s, sleeve close at 0.75 s, opposite bow at 1.10 s and elbows
   // close at 1.85 s".
-  const firstOff = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const secondOn = measure(heading, 'Keys', 's', PLACE.THIRD);
+  const firstOff = byName(heading, 'firstOff_s');
+  const secondOn = byName(heading, 'secondOn_s');
   /** The part of a sector between two radii from the rosette. */
   const court = (c: CardCtx, axis: number, from: number, to: number): Shape => {
     const ring = c.fight.ring!;
