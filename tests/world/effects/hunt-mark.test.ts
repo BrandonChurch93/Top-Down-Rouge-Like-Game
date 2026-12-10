@@ -157,6 +157,21 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
     expect(lay(mark(), UNTIL + 30).parts).toEqual([]);
   });
 
+  it('between two ticks it does not pop either: the scene\'s sink says the tick AND the share of the step past it (view.ts: clock.tick + shareOf), and on the mark\'s last tick it is still seen at every share short of the whole step, weaker as the share grows, and gone when that step is over', () => {
+    // found on the fade's own stills (Dec 9, 2026, 10:50 PM MT): the dev page draws a tick at the END of its step (share 1), and the mark laid with one tick left was not on the still at all
+    let before = strongest(lay(mark(), UNTIL));
+    expect(before).toBeGreaterThan(0);
+    for (const share of [0.25, 0.5, 0.75, 0.99]) {
+      const s = strongest(lay(mark(), UNTIL + share));
+      expect(s, String(share)).toBeGreaterThan(0);
+      expect(s, String(share)).toBeLessThan(before);
+      before = s;
+    }
+    expect(lay(mark(), UNTIL + 1).parts).toEqual([]);
+    // and inside the whole stretch a share changes nothing
+    expect(strongest(lay(mark(), FROM + 10.5))).toBe(CAP);
+  });
+
   it('a mark the rules let go lays nothing, kept by the scene or not: laid again, the new circle stands at the same body on that very tick, and two would pass the cap; a dead foe keeps no ring', () => {
     expect(lay(mark({ endAt: FROM + 50 } as Partial<WorldItem>), FROM + 50).parts).toEqual([]);
     expect(lay(mark({ endAt: FROM + 50, keptUntil: FROM + 80 } as Partial<WorldItem>), FROM + 60).parts).toEqual([]);
