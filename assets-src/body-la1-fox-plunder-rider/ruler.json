@@ -1,18 +1,49 @@
 {
- "ofKeys": "091bbd43f6d024e68995d60f0d4575fe77da65940c00c950f3dbf76b2ffba24c",
+ "ofKeys": "60d209124c5ff6549730e3c2c04e030b0bc2f70b6667962b83e6a6a5adc2c3fc",
  "firstRidingKey": "rider-ride-1",
  "breadthPx": 123,
  "play": 0.02,
  "seen": 0.35,
  "off": 0.03,
  "verdicts": {
-  "not measured": 8,
+  "not measured": 9,
   "within": 30,
   "not ruled": 4,
-  "off, by one cut alone": 2,
-  "the cuts part": 2
+  "off, by one cut alone": 1,
+  "the cuts part": 3
  },
  "keys": {
+  "coin-1": {
+   "face": {
+    "size": 0.8,
+    "agrees": -1.0,
+    "play": [
+     0.8,
+     1.25
+    ],
+    "found": [
+     391,
+     520,
+     94,
+     59
+    ]
+   },
+   "left": {
+    "size": 0.8,
+    "agrees": -1.0,
+    "play": [
+     0.8,
+     1.25
+    ],
+    "found": [
+     391,
+     520,
+     65,
+     69
+    ]
+   },
+   "verdict": "not measured"
+  },
   "death-1": {
    "face": {
     "size": 0.91,
@@ -30,10 +61,10 @@
    },
    "left": {
     "size": 0.82,
-    "agrees": 0.32,
+    "agrees": 0.33,
     "play": [
      0.8,
-     0.905
+     0.895
     ],
     "found": [
      480,
@@ -123,7 +154,7 @@
    },
    "left": {
     "size": 0.82,
-    "agrees": 0.31,
+    "agrees": 0.32,
     "play": [
      0.8,
      0.99
@@ -154,10 +185,10 @@
    },
    "left": {
     "size": 0.82,
-    "agrees": 0.3,
+    "agrees": 0.31,
     "play": [
      0.8,
-     1.095
+     1.085
     ],
     "found": [
      377,
@@ -317,7 +348,7 @@
     "size": 0.835,
     "agrees": 0.32,
     "play": [
-     0.82,
+     0.81,
      0.965
     ],
     "found": [
@@ -448,7 +479,7 @@
     "agrees": 0.57,
     "play": [
      0.985,
-     1.035
+     1.02
     ],
     "found": [
      420,
@@ -511,7 +542,7 @@
    },
    "left": {
     "size": 0.985,
-    "agrees": 0.63,
+    "agrees": 0.64,
     "play": [
      0.975,
      0.99
@@ -643,7 +674,7 @@
    },
    "left": {
     "size": 0.965,
-    "agrees": 0.47,
+    "agrees": 0.48,
     "play": [
      0.94,
      0.99
@@ -743,7 +774,7 @@
    },
    "left": {
     "size": 0.81,
-    "agrees": 0.34,
+    "agrees": 0.35,
     "play": [
      0.8,
      1.07
@@ -756,8 +787,8 @@
     ]
    },
    "verdict": "not ruled",
-   "breadthPx": 103.9,
-   "size": 0.845
+   "breadthPx": 101.8,
+   "size": 0.828
   },
   "headoff-2": {
    "face": {
@@ -776,7 +807,7 @@
    },
    "left": {
     "size": 0.8,
-    "agrees": 0.35,
+    "agrees": 0.36,
     "play": [
      0.8,
      0.82
@@ -809,7 +840,7 @@
    },
    "left": {
     "size": 0.99,
-    "agrees": 0.32,
+    "agrees": 0.33,
     "play": [
      0.855,
      0.99
@@ -842,7 +873,7 @@
     "size": 1.065,
     "agrees": 0.38,
     "play": [
-     1.02,
+     1.025,
      1.135
     ],
     "found": [
@@ -939,7 +970,7 @@
    },
    "left": {
     "size": 1.045,
-    "agrees": 0.48,
+    "agrees": 0.5,
     "play": [
      1.02,
      1.055
@@ -972,7 +1003,7 @@
    },
    "left": {
     "size": 0.965,
-    "agrees": 0.41,
+    "agrees": 0.42,
     "play": [
      0.95,
      0.99
@@ -1005,9 +1036,9 @@
    },
    "left": {
     "size": 0.955,
-    "agrees": 0.46,
+    "agrees": 0.47,
     "play": [
-     0.925,
+     0.93,
      0.99
     ],
     "found": [
@@ -1017,7 +1048,7 @@
      82
     ]
    },
-   "verdict": "off, by one cut alone",
+   "verdict": "the cuts part",
    "breadthPx": 117.2,
    "size": 0.952
   },
@@ -1038,10 +1069,10 @@
    },
    "left": {
     "size": 0.99,
-    "agrees": 0.35,
+    "agrees": 0.37,
     "play": [
      0.96,
-     1.025
+     1.03
     ],
     "found": [
      422,
@@ -1070,22 +1101,22 @@
     ]
    },
    "left": {
-    "size": 0.965,
-    "agrees": 0.38,
+    "size": 0.98,
+    "agrees": 0.39,
     "play": [
      0.955,
      1.015
     ],
     "found": [
-     425,
-     470,
-     78,
-     83
+     424,
+     469,
+     79,
+     84
     ]
    },
    "verdict": "within",
-   "breadthPx": 118.7,
-   "size": 0.965
+   "breadthPx": 120.5,
+   "size": 0.98
   },
   "rider-caltrop-tell-2": {
    "face": {
@@ -1107,7 +1138,7 @@
     "agrees": 0.5,
     "play": [
      0.98,
-     1.03
+     1.035
     ],
     "found": [
      424,
@@ -1137,9 +1168,9 @@
    },
    "left": {
     "size": 1.045,
-    "agrees": 0.44,
+    "agrees": 0.45,
     "play": [
-     1.02,
+     1.03,
      1.07
     ],
     "found": [
@@ -1156,7 +1187,7 @@
   "rider-knife-recovery-1": {
    "face": {
     "size": 0.995,
-    "agrees": 0.4,
+    "agrees": 0.41,
     "play": [
      0.98,
      1.02
@@ -1170,9 +1201,9 @@
    },
    "left": {
     "size": 1.02,
-    "agrees": 0.39,
+    "agrees": 0.41,
     "play": [
-     0.98,
+     0.985,
      1.035
     ],
     "found": [
@@ -1203,9 +1234,9 @@
    },
    "left": {
     "size": 1.015,
-    "agrees": 0.44,
+    "agrees": 0.45,
     "play": [
-     0.97,
+     0.975,
      1.03
     ],
     "found": [
@@ -1222,7 +1253,7 @@
   "rider-knife-recovery-3": {
    "face": {
     "size": 0.965,
-    "agrees": 0.44,
+    "agrees": 0.45,
     "play": [
      0.955,
      0.995
@@ -1236,10 +1267,10 @@
    },
    "left": {
     "size": 0.99,
-    "agrees": 0.44,
+    "agrees": 0.46,
     "play": [
      0.955,
-     1.005
+     0.99
     ],
     "found": [
      423,
@@ -1255,7 +1286,7 @@
   "rider-knife-strike-1": {
    "face": {
     "size": 0.975,
-    "agrees": 0.36,
+    "agrees": 0.38,
     "play": [
      0.965,
      0.995
@@ -1269,9 +1300,9 @@
    },
    "left": {
     "size": 0.98,
-    "agrees": 0.42,
+    "agrees": 0.45,
     "play": [
-     0.97,
+     0.975,
      0.99
     ],
     "found": [
@@ -1302,10 +1333,10 @@
    },
    "left": {
     "size": 0.98,
-    "agrees": 0.41,
+    "agrees": 0.42,
     "play": [
      0.95,
-     1.005
+     1.01
     ],
     "found": [
      421,
@@ -1369,7 +1400,7 @@
    },
    "left": {
     "size": 0.99,
-    "agrees": 0.33,
+    "agrees": 0.34,
     "play": [
      0.96,
      1.02
@@ -1435,7 +1466,7 @@
    },
    "left": {
     "size": 0.99,
-    "agrees": 0.46,
+    "agrees": 0.47,
     "play": [
      0.975,
      1.035

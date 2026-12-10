@@ -142,6 +142,15 @@
       "from": "original/t1_between.png"
     },
     {
+      "name": "coin-1",
+      "file": "keys/coin-1.png",
+      "from": "original/t1_ride.png",
+      "anchor": [
+        412.6,
+        540.0
+      ]
+    },
+    {
       "name": "gore-tell-1",
       "file": "keys/gore-tell-1.png",
       "from": "original/t1_gore.png"
@@ -412,6 +421,15 @@
       "from": "original/t1_between.png"
     },
     {
+      "name": "edge-coin-1",
+      "file": "edge/coin-1.png",
+      "from": "original/t1_ride.png",
+      "anchor": [
+        412.6,
+        540.0
+      ]
+    },
+    {
       "name": "edge-gore-tell-1",
       "file": "edge/gore-tell-1.png",
       "from": "original/t1_gore.png"
@@ -601,6 +619,9 @@
           "move-6",
           "move-7",
           "move-8"
+        ],
+        "coin": [
+          "coin-1"
         ],
         "gore-tell": [
           "gore-tell-1",

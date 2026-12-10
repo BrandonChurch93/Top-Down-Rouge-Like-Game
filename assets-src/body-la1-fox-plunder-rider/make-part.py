@@ -3,6 +3,8 @@
 untouched file it was cut from; the sets the painter asks by clip (the rider's layer's keys are frames like any
 other, their sets named `rider-<clip>`; layers.json says which lies over which). Run after cut-keys.py, before
 derive.py. The way is the giants' painter's (assets-src/body-la1-siege-breaker-ogre/make-part.py).
+THE COIN (keys/index.json, `coins`; Dec 10, 2026): the one coin of the laying's layer is a key like any other, the
+one key of its set, and its frame and its edge say the anchor it hangs by (a layer cut on the body's canvas).
 The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
 table Enemy class, row Boss, column Drawn length (L)."""
 import json, os, re
@@ -37,7 +39,8 @@ def main():
     # is still written beside the key and held to the key byte for byte (tests/world/bodies/big/flash.test.ts).
     for sub, pre in (('keys', ''), ('edge', 'edge-')):
         for n in names:
-            frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
+            # a key that hangs by an anchor of its own (the coin: keys/index.json, `coins`) says it on its frame and on its edge
+            frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet'], **({'anchor': INDEX[n]['anchor']} if 'anchor' in INDEX[n] else {})})
     for n in names:
         sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
     for keys in sets.values():

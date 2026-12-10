@@ -4,6 +4,18 @@
   "derive.py"
  ],
  "files": {
+  "assets-src/body-la1-fox-plunder-rider/keys/coin-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png",
+   "sha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0"
+  },
+  "assets-src/body-la1-fox-plunder-rider/edge/coin-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png",
+   "sha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0"
+  },
+  "assets-src/body-la1-fox-plunder-rider/flash/coin-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png",
+   "sha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0"
+  },
   "assets-src/body-la1-fox-plunder-rider/keys/death-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_fall.png",
    "sha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c"
