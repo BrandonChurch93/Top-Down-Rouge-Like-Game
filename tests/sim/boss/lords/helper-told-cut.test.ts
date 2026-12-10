@@ -13,6 +13,10 @@
  *
  * The rides are the real loop's (union-ride.ts), a lord a ride, the three phases through: nothing is laid
  * by the test but the knight's steer and the hit that takes the lord to his next gate.
+ *
+ * And what the lord's own way-out check stands on (frame.ts, `answerable`: it asks a way out of his own marks
+ * and reads no mark of another owner): on these rides no hazard but his own stands unspent on a tick he
+ * tells or strikes, in any of the lands, with helpers or with none.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
@@ -49,14 +53,23 @@ interface Seen {
   outsideTicks: number;
 }
 
+interface Alone {
+  land: number;
+  /** The ticks the lord told or struck. */
+  ticks: number;
+  /** Each such tick a hazard of another owner than the boss stood unspent: the first few, in words. */
+  others: string[];
+}
+
 const seen: Seen[] = [];
+const alone: Alone[] = [];
 
 beforeAll(() => {
   for (const land of LANDS) {
     const r = lordRide(land, 1);
     const helpers = lordOf(r.ctx, land).helpers;
-    if (helpers === null) continue;
-    const s: Seen = { land, helper: helpers.name, shuts: 0, told: [], outside: [], outsideTicks: 0 };
+    const s: Seen = { land, helper: helpers?.name ?? '', shuts: 0, told: [], outside: [], outsideTicks: 0 };
+    const a: Alone = { land, ticks: 0, others: [] };
     let was = false;
     for (let phase = 1; phase <= r.phases && r.state.boss !== null; phase += 1) {
       for (let i = 0; i < PHASE_TICKS; i += 1) {
@@ -65,6 +78,11 @@ beforeAll(() => {
         const own = r.own();
         const tick = r.state.clock.tick;
         const ids = new Set(own.helpers.map((h) => h.id));
+        if (own.step === 'tell' || own.step === 'strike') {
+          a.ticks += 1;
+          const others = r.state.hazards.filter((h) => h.owner !== 'boss' && h.phase !== 'spent');
+          if (others.length > 0 && a.others.length < 4) a.others.push(`tick ${tick}, his ${own.step} of ${own.card}: ${others.map((m) => `${m.attack} of ${m.owner} ${m.ownerId}, ${m.phase}`).join(', ')}`);
+        }
         if (was && !own.window) {
           s.shuts += 1;
           for (const blow of r.ctx.modules.enemies.toldBlows?.(r.state, r.ctx) ?? []) {
@@ -86,7 +104,8 @@ beforeAll(() => {
         r.until(() => r.own().step !== 'break', 'the end of the break');
       }
     }
-    seen.push(s);
+    alone.push(a);
+    if (helpers !== null) seen.push(s);
   }
 });
 
@@ -113,5 +132,16 @@ describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lor
 
   it('"Outside that window helpers never attack": on no tick the window is shut does a helper\'s hazard stand unspent', () => {
     for (const s of seen) expect(s.outside, `land ${s.land}, the ${s.helper}: ${s.outsideTicks} ticks`).toEqual([]);
+  });
+});
+
+describe('what a lord\'s way-out check stands on: his tells and strikes are alone on the field', () => {
+  it('every lord is ridden, and tells and strikes on his ride', () => {
+    expect(alone.map((a) => a.land)).toEqual(LANDS);
+    for (const a of alone) expect(a.ticks, `land ${a.land}`).toBeGreaterThan(0);
+  });
+
+  it('on no tick a lord tells or strikes does a hazard of another owner than the boss stand unspent', () => {
+    for (const a of alone) expect(a.others, `land ${a.land}`).toEqual([]);
   });
 });
