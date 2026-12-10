@@ -47,6 +47,29 @@ export async function windowStart(rules, cfg, name) {
   return { window: name, view: viewOfKind(), viewOfKind, hudTop, capRow, family: layout.family, hudTopShare: share };
 }
 
+/** The rider who comes into a land with the gold of the lands before it (bots/riders.ts, riderStart). */
+export const EXPECTED = 'expected';
+
+/**
+ * What the rider `expected` comes into a level's land with, as the riders' own command hands it to him
+ * (bots/command.ts, runCommand, `expectedGold`): the gold the model's campaign has banked by the end of the land
+ * before (bots/plan.ts, readLandArrival and the PICK there, from the model's corrected output), the model's buy
+ * order (readBuyOrder, from the model itself), and that he rode before; nothing at the first land of the data.
+ * Without it he holds no rank and no Revive in any land and rides as the rider `none` (found Dec 10, 2026, MT, by
+ * the Land 7 team; the lead's ruling cap45 of 1:51 AM MT; tests/capture/judged-rider.test.ts). No number of it
+ * lies here: the two files are the riders' own names and the two readers the riders' own.
+ * @param {Record<string, any>} bots the riders' module (bots/index.ts)
+ * @param {{ read(file: string): string }} io
+ * @param {object} data the rules' data
+ * @param {string} level
+ * @returns {{ banked?: number, buyOrder?: readonly string[], rodeBefore?: boolean }}
+ */
+export function expectedGold(bots, io, data, level) {
+  for (const name of ['readLandArrival', 'readBuyOrder', 'levelFactsOf']) if (typeof bots[name] !== 'function') throw new Error(`${BOTS} gives no ${name}, and the rider ${EXPECTED} is started with the gold of the lands before by it (bots/command.ts).`);
+  const arrival = bots.readLandArrival(io.read(bots.CORRECTED_OUTPUT_FILE), bots.CORRECTED_OUTPUT_FILE, data.tables.levels.map((l) => l.number), bots.levelFactsOf(level, data).land);
+  return arrival.after === null ? {} : { banked: arrival.banked, buyOrder: bots.readBuyOrder(io.read(bots.MODEL_FILE)).value, rodeBefore: true };
+}
+
 /**
  * One ride: the rider of that name on that level and seed, in the window whose start is given. Gives the
  * replay file as `sim.replay()` holds it. `firstRun` marks the run as the first of a new save, as the game's
@@ -71,7 +94,7 @@ export async function recordRide(rules, io, ask) {
   const recipes = bots.readRecipes(io.read(bots.SYSTEMS_FILE), io.read(bots.BUILD_FILE), bots.weaponIdsByName(data)).value;
   if (typeof ask.start?.viewOfKind !== 'function' || !ask.start.hudTop) throw new Error('A ride\'s start holds no viewOfKind and hudTop: take it from windowStart (tools/lib/judged-ride.mjs), which asks the app for the window\'s view under a kind of bar.');
   const barView = bots.barViewOf(ask.start.hudTop, data, ask.level, ask.start.viewOfKind);
-  const start = bots.riderStart(ask.rider, { level: ask.level, view: barView.start, modelWay: false, data });
+  const start = bots.riderStart(ask.rider, { level: ask.level, view: barView.start, modelWay: false, data, ...(ask.rider === EXPECTED ? expectedGold(bots, io, data, ask.level) : {}) });
   if (ask.firstRun) start.firstRun = true;
   if (ask.keptAlive) start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), ask.seed, ask.start.capRow, sim.buildModules(), { data, buildCommit: ask.buildCommit ?? '' });
