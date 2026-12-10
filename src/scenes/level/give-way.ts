@@ -30,6 +30,23 @@ export const FOOT_RAMP_STEP_OF_RADIUS = 1 / 4;
 export const END_RAMP_STEPS = 2;
 
 /**
+ * THE SLIVER (the mapper's row O1264; the lead's sc167 of Dec 10, 2026, 4:45 AM MT, point 5: "a body of which
+ * only a sliver shows counts as hidden and the solid gives way. The measure is yours: ONE named number on the
+ * draw side, a share of the bodys drawn pixels; no number of the rules moves"): the share of a body's picture
+ * that may show beside a standing solid or over its top and the body still counts as hidden, so that the
+ * solid gives way to it (model.ts, bodyHidden; shownShare below).
+ * NOT YET FIXED: nothing, which is the letter of the ruling of Dec 4, 2026, 2:18 PM MT, point 3 ("only when
+ * NO part of its picture shows"), until the lead has seen the sheet he ordered ("Show me a sheet at two or
+ * three shares on the stone and on the broken pillar before you fix the number"). A model takes another for
+ * a test and a dev page's sheet (SceneModel.bodySliverShare).
+ * PICK (the scene holds no outline of a body's picture): the share is reckoned on the body's picture as the
+ * scene takes it, a box (model.ts, bodyBox), not on its painted pixels; a mane or a horn that shows is a
+ * smaller share of the pixels than of the box. To undo: an outline of the body from its painter.
+ * The scene's own drawing rule, no number of the game.
+ */
+export const BODY_SLIVER_SHARE = 0;
+
+/**
  * What a standing solid keeps to give way by.
  * The picture is cut across in `n` columns from `left`, each `width` wide: one for a round solid, which gives
  * way whole across; for a long one (a capsule) as many as its picture is wide in its own radius.
@@ -272,6 +289,46 @@ export function topAcross(g: GiveWay, xa: number, xb: number, lowest: boolean): 
  */
 export function standTop(g: GiveWay, c: number): number {
   return g.strips > 0 ? g.columnTop[c]! : Math.max(g.y0, g.line[c]! - g.high);
+}
+
+/**
+ * The share of the box from (x0, y0) to (x1, y1) of the frame of `g` (a body's picture, model.ts bodyBox)
+ * that SHOWS: the part of it beside the two sides of what stands of the solid (footLeft, footRight), over the
+ * top of what stands in each strip it lies under (the painted tops where the picture says them, else the
+ * columns' standTop) and under the picture's foot. 1 where no part of the box lies between the two sides: such
+ * a body is behind nothing. Each part is counted once, by its width and its height.
+ */
+export function shownShare(g: GiveWay, x0: number, y0: number, x1: number, y1: number): number {
+  const wide = x1 - x0;
+  const tall = y1 - y0;
+  if (!(wide > 0) || !(tall > 0)) return 1;
+  const xa = Math.max(x0, g.footLeft);
+  const xb = Math.min(x1, g.footRight);
+  if (xb <= xa) return 1;
+  // Beside the two sides, the whole height of it.
+  let shown = (Math.max(0, xa - x0) + Math.max(0, x1 - xb)) * tall;
+  // Under the picture's foot.
+  const under = Math.min(tall, Math.max(0, y1 - Math.max(g.y1, y0)));
+  const strips = g.strips > 0;
+  const k = strips ? g.strips : g.n;
+  const first = strips ? g.x0 : g.left;
+  const w = strips ? (g.x1 - g.x0) / g.strips : g.width;
+  if (k <= 0 || !(w > 0)) return (shown + (xb - xa) * tall) / (wide * tall);
+  // Between the sides and outside every strip: nothing stands there.
+  shown += (Math.max(0, Math.min(xb, first) - xa) + Math.max(0, xb - Math.max(xa, first + k * w))) * tall;
+  let from = Math.floor((xa - first) / w);
+  let to = Math.ceil((xb - first) / w) - 1;
+  if (from < 0) from = 0;
+  if (to > k - 1) to = k - 1;
+  for (let i = from; i <= to; i++) {
+    const a = Math.max(xa, first + i * w);
+    const b = Math.min(xb, first + (i + 1) * w);
+    if (b <= a) continue;
+    const top = strips ? g.stripTop[i]! : standTop(g, i);
+    const over = Math.min(tall, Math.max(0, top - y0));
+    shown += (b - a) * Math.min(tall, over + under);
+  }
+  return shown / (wide * tall);
 }
 
 /** Whether anything of the solid stands over its foot in the column `c`: a column that is all foot gives way to nothing (ruling (1)). */

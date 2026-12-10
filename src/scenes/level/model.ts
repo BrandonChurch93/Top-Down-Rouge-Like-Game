@@ -40,7 +40,7 @@ import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTic
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt, topAcross, topsOf } from './give-way';
+import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
@@ -297,31 +297,28 @@ function bodyReaches(g: GiveWay, x: number, y: number, r: number): boolean {
   return b.x1 > g.x0 && b.x0 < g.x1 && b.y1 > g.y0 && b.y0 < g.y1;
 }
 
-/** The columns in hand of bodyHidden. */
-const hiddenAcross = { from: 0, to: -1 };
-
 /**
- * Whether NO part of the picture of a body of the radius `r` whose feet stand at (x, y) shows beside a
- * standing solid or over its top (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 3: "a living body
+ * Whether the picture of a body of the radius `r` whose feet stand at (x, y) counts as hidden by a standing
+ * solid: some of it lies behind what stands of the solid, and no more of it than the share `sliver` shows
+ * beside the solid or over its top (give-way.ts, shownShare). On return boxInFrame holds the body's box in
+ * the frame.
+ * BY `sliver` NOTHING, the letter of the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 3 ("a living body
  * gives the solid way only when NO part of its picture shows beside the solid. ... A body half behind a
  * pillar reads as behind a pillar, which is what the pillar is for"): the body's picture, as bodyBox takes
  * it, lies between the two sides of what stands of the solid (give-way.ts, GiveWay.footLeft, footRight) and,
- * in every column it reaches into, under the top of what stands there (standTop). On return boxInFrame
- * holds the body's box in the frame.
+ * in every column it reaches into, under the top of what stands there (standTop).
+ * BY A SHARE (his sc167 of Dec 10, 2026, 4:45 AM MT, point 5, row O1264: "a body of which only a sliver shows
+ * counts as hidden and the solid gives way"): the same with that share of the body's picture let show.
  * WHERE THE PICTURE SAYS ITS TOPS (the mapper's row O1261; give-way.ts, GiveWay.strips): under the painted top
  * of every strip the body's box reaches into, so a body whose head shows over a round shoulder is not hidden.
  * PICK, for a picture that says none (the scene then knows a picture's box and not its outline): the solid is
  * its ground shape raised by its picture's height (GiveWay.high), so a solid may still give way to a body of
  * which a strip shows past the solid's own outline, at a round shoulder.
  */
-function bodyHidden(g: GiveWay, x: number, y: number, r: number): boolean {
+function bodyHidden(g: GiveWay, x: number, y: number, r: number, sliver: number): boolean {
   const b = bodyBox(g, x, y, r);
-  if (b.x0 < g.footLeft || b.x1 > g.footRight || b.y0 < g.y0 || b.y1 > g.y1) return false;
-  // The painted tops, where the picture says them: no strip the body reaches stands lower than the body's top.
-  if (g.strips > 0) return b.y0 >= topAcross(g, b.x0, b.x1, true);
-  columnsAcross(g, b.x0, b.x1, hiddenAcross);
-  for (let c = hiddenAcross.from; c <= hiddenAcross.to; c++) if (b.y0 < standTop(g, c)) return false;
-  return true;
+  const shows = shownShare(g, b.x0, b.y0, b.x1, b.y1);
+  return shows < 1 && shows <= sliver;
 }
 
 /** Nobody (cuedBodies with the cues off). */
@@ -805,6 +802,12 @@ export class SceneModel {
    * ruling beside the picture now (dev/line-wall.mjs).
    */
   lineWallCut = true;
+  /**
+   * The share of a body's picture that may show beside a standing solid or over its top and the body still
+   * counts as hidden (give-way.ts, BODY_SLIVER_SHARE; row O1264): the game sets it nowhere. A test sets the
+   * share it proves with, and a dev page the shares of a sheet.
+   */
+  bodySliverShare: number = BODY_SLIVER_SHARE;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
@@ -2910,8 +2913,8 @@ export class SceneModel {
    *    `hazard`; a `warning` is no danger mark, in-mark.ts) that reaches under that part as painted;
    *  - (b) "A LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", by its letter (ruling (3)): a living body that
    *    is laid under the solid (higher up than its anchor, neither winding up nor aloft: such a body is laid
-   *    over every solid) of whose picture no part shows beside the solid's (bodyHidden): the columns its
-   *    picture lies behind;
+   *    over every solid) of whose picture no part shows beside the solid's, or no more than a sliver
+   *    (bodyHidden; bodySliverShare, row O1264): the columns its picture lies behind;
    *  - (c) "THE KNIGHT IS NEVER HIDDEN BY A PROP, AND HE NEVER READS AS STANDING ON ONE HE IS BEHIND": the
    *    knight higher up than its anchor with his picture reaching into the box: the columns his picture lies
    *    behind go OVER him (GiveWay.overNow), the others stay.
@@ -3021,7 +3024,7 @@ export class SceneModel {
             if (markUnder(it, g, x0, standTop(g, c), x1, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
           }
         }
-        // (b) A living body of which nothing shows beside the solid: the columns its picture lies behind.
+        // (b) A living body of which nothing shows beside the solid, or no more than a sliver: the columns its picture lies behind.
         // NOT THE FALLEN BLOCK (the lead's ruling of Dec 5, 2026, 9:03 AM MT, (3): "it does NOT thin over a
         // body behind it (it stands lower than a rider and must be seen whole in a crowd), while the pike row
         // DOES give way"). It still gives way to a danger mark under it (a) and to the knight (c), which the
@@ -3038,7 +3041,7 @@ export class SceneModel {
         if (!wholeInCrowd) for (const e of state.enemies) {
           if (e.gone || over(e, now) !== 0) continue;
           const y = e.pos.y;
-          if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius)) continue;
+          if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius, this.bodySliverShare)) continue;
           columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
           for (let c = across.from; c <= across.to; c++) if (standsOver(g, c)) wantLoss[c] = loss;
         }

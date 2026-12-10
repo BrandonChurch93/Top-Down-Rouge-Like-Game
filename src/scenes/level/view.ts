@@ -787,6 +787,18 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * The share of a body's picture that may show beside a standing solid and the body still counts as hidden
+   * (model.ts, SceneModel.bodySliverShare; give-way.ts, BODY_SLIVER_SHARE; row O1264): for a dev page's
+   * sheet of two or three shares; the game sets it nowhere.
+   */
+  get bodySliverShare(): number {
+    return this.model.bodySliverShare;
+  }
+  set bodySliverShare(share: number) {
+    this.model.bodySliverShare = share;
+  }
+
+  /**
    * The box on the ground, in L, about every picture the last draw() laid for the body with the id `id` (the
    * id of its item of the kind enemy, a body's own id of the rules), in the tick's picture; null where it
    * laid none for it (the body is gone, off the view, or a stand-in's shapes). What `sink.laidBox` answers a
