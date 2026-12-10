@@ -2270,7 +2270,11 @@ export class ScreenPainter {
     // After a seat's rule a one-line word the composer marks stands by its capitals as on a plate with no seat
     // (the lead's order of Dec 6, 2026, 4:25 AM MT, (iv)): the capitals' middle at the middle of its box, less its lift.
     const caps = item.caps === true && this.oneLine.has(text) && lines.base !== undefined ? capsOf(item.sizePx, item.weight) : null;
-    const y = caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : Math.round(down - lines.top * fit);
+    // A word with no mark stands on its LINE as on a plate with no seat (row O2130, the third piece): its baseline on a whole point of the layout, the painter's own
+    // `wordPlace`, by which the composer reckons two words of one button as a block (src/ui/strip-words.ts `lineBase`). On a whole pixel of the canvas instead, a line
+    // stood a pixel off that reckoning where a point is 2 or 3 px (MEASURED on the built page of 20e698f7a, iPad, the Main Menu's button of two lines at Text 125 and
+    // 150: a pixel higher than reckoned, 2.3 and 2.5 px over the middle of its plate). Where the face tells no baseline the row is the one it was.
+    const y = caps !== null ? inkRow(item.rect, caps, lines.top + lines.base!, fit) - (item.lift ?? 0) : lines.base !== undefined ? wordPlace(item.rect, item.align, item.valign, words.width, lines, fit).y : Math.round(down - lines.top * fit);
     const body = item.lines === 1 ? capsOf(item.sizePx * fit, item.weight) : null;
     if (body === null) return { y, top: y + lines.top * fit, foot: y + (lines.top + lines.height) * fit };
     if (this.oneLine.has(text) && lines.base !== undefined) { const base = y + Math.round(lines.top + lines.base) * fit; return { y, top: base - body, foot: base }; }

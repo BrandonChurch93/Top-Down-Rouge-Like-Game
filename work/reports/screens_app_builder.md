@@ -1,3 +1,146 @@
+## sa8 (4), O2202 AND sa16 (3) (NO NOTICE WHERE NOTHING WAS KEPT): THREE ROWS, EACH RED FIRST AND A SHA OF ITS OWN; A RED OF MY OWN FOUND BY THE CHAIN AND CURED; ONE CHAIN TO ITS END ON THE TOP TREE. (Dec 9, 2026, 12:51 PM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. Over 9d2fb9363c1d2d2408dfe6c84264d4d99d471f91 (sa8 (2), handed in 8:37 AM); main 988badfc under it as before (60945f8e); no merge of main laid.
+- dd91760b6ef0251ce65f0643a1f816a60dfd135b: RED of sa8 (4), tests/app/stall-under-pause.test.ts alone.
+- 290c78cc577ed593465218beb36c5d6450b3e6fc: GREEN of sa8 (4), src/app/core.ts alone.
+- 948ba27e5f1561ed70978a5ee99b75ac0c40182a: RED of O2202, tests/app/stilled-view.test.ts alone.
+- 7231ede2eea754d29ae1e7cd91b281d4eab98fe4: GREEN of O2202, src/app/core.ts and src/app/game.ts.
+- cc6081c3b541ad25c48a01a5f2d80d8e05cba6e3: RED of sa16 (3), tests/app/kept-notice.test.ts alone.
+- d9e43304bf40033db7e505535d070e36b4c79eb7: GREEN of sa16 (3), src/app/core.ts, src/ui/kept-notice.ts, src/ui/run-moments.ts, tests/app/flow.test.ts.
+- 424d71414bc3c5192ffda310ffe19856969c1464: THE CURE OF MY OWN RED in O2202 (section 4), src/app/core.ts and src/ui/hud-top.ts.
+- the top, this report.
+SAID PLAINLY: the chain ran ONCE to its end, on 424d7141, the tree that holds the three rows and the cure; its page check HUNG and was run again alone on the same tree, green (section 5). On 290c78cc, 7231ede2 and d9e43304 alone I MEASURED tsc 0 and the files named in sections 1 to 3; the page check was NOT RUN on any of them alone, and 7231ede2 and d9e43304 ARE RED in the quick list by one test (section 4). A FIRST CHAIN on 7231ede2 (8:46:07 AM start; tsc 0, build 0, hostcheck 0, tests/doorways exit 0 by 8:46:47 AM, the quick list begun) I STOPPED BY HAND at 9:01:20 AM on your ruling of 8:56 AM, to lay the third row under one chain: it is thrown away and none of its figures is quoted below.
+
+### 1. sa8 (4): A STALLED FRAME UNDER A PAUSE THAT STANDS PRESSES NOTHING
+YOUR ORDER (12:53 AM): "no field runs under a Pause, so a stalled frame under a Pause that stands presses nothing; a stall in a field that runs pauses as built. The test: a Pause stands, a frame over the line, Resume pressed: the Pause ends in that step."
+WHAT WENT WRONG, READ: a stalled frame is told to the rules as a focus lost (src/app/core.ts `frame`), and the rules take a focus lost as the input `pause` (src/sim/loop/sim.ts). Where Resume was pressed and the frame that took it was itself over the line, the step took Resume and then the focus lost: the Pause ended and was laid again in one step, and the button did nothing a player could see.
+THE CURE: src/app/core.ts `standsUnder` reads the contract's own `run.pause` beside the overlay and the phases after the ride. One condition; no number.
+- RED dd91760b, `npx vitest run tests/app/stall-under-pause.test.ts`: 3 failed, 1 passed, tsc 0 (the third, "a stall in a field that runs pauses as built", fails before the cure only because it stands on a Pause ended by Resume in a stalled frame; the one that passes: a stalled frame under a standing Pause with no press leaves the Pause and its cause as they were).
+- GREEN 290c78cc: the same file 4 passed. THE NEIGHBOURS, `npx vitest run` of away, frame-cap, frame-clock, hand-moment/player, ride-fault, save/export-code, self-pause, stall-under-hand, stall-under-pause (tests/app) and tests/ui/binders/pause-stalled: 10 files, 345 passed.
+
+### 2. O2202: THE FIELD UNDER THE RIDE STOPPED PLATE IN A WINDOW LAID UNDER IT
+YOUR ORDER (2:35 AM): "a door of the core that gives a copy of the stilled state with the view of the window as it stands, and ONE scene.draw of it in src/app/game.ts inside the try of the plate; your two files, no sim, world or scene; if the draw throws again the field is hidden and the plate stands ... A failing test first, ONE sha of its own."
+WHAT STANDS:
+- src/app/core.ts, the door `stilled(): State | null`: null where no plate stands; else a copy of the halted ride's state whose view is laid by the rules' own `setViewBase` from the same whole thousandths the input `view` would carry (`viewInputOf(viewNow())`). The ride's own state, its hash and its replay are not touched; no step is taken.
+- src/app/game.ts `paintPlate`: the page keeps the window the field was last drawn in and the share of a step it was drawn at; where the window laid under the plate differs, ONE `scene.draw(still, alpha)` inside the try, before the plate is laid. A throw of it is the catch's as before: the field is hidden, the plate painted alone.
+- PICK (the order names the door and no way): the copy's view by `setViewBase` as src/sim/loop/sim.ts lays it; the solids' window (a part of a step) is not moved: nothing of it is drawn. Marked in the code.
+- RED 948ba27e, `npx vitest run tests/app/stilled-view.test.ts`: 5 failed of 5, tsc 0 (the door read through a cast; the page's lines read). SAID PLAINLY: the red was first committed with four tests (9077c870, never pushed); I added the fifth (the page's lines) and amended before any push.
+- GREEN 7231ede2: 5 passed. What the four of the core prove: upright to sideways, sideways to upright, wide to ipad under the plate: the copy's view is to the letter the view the rules hold after the same turn in a twin ride that runs; all else of the copy is the ride's own; the ride's view and hash stand; no step under the plate. With tests/app/field-halted, ride-fault and tests/no-clock: 4 files, 34 passed.
+- SEEN, THE PAGE'S HALF (on my machine, in no commit): two builds, before (290c78cc's src) and after (7231ede2's src), `?mode=live`, a ride ridden, the plate raised by the core's `halt()`, the browser's window sized to the other window, the page's own picture taken. BEFORE: the field keeps the picture of the old view (upright to sideways: a bare strip and black to the right of it; sideways to upright: a bare band and black under it; wide to the iPad's size: the rider large and off the middle). AFTER: the ground fills the window in all three, the plate in the middle. The stills are of 7231ede2's build and were NOT taken again on 424d7141 (its cure moves no behaviour: the door's test stands). sha256 of the six stills:
+  - after--phoneSideways-to-phoneUpright--turned.png 44a425857e4c0b3c65a797aed968a48014ad614d82434dfa7b00c9960c5a2c28
+  - after--phoneUpright-to-phoneSideways--turned.png bfa3014d27ea6475131c53c41bbf5d908f9f6c1b50b1f97f13079abcbd77f88c
+  - after--wide-to-ipad--turned.png ccfa3e3168fdff55c68497f2474a63d9f1d907d990daa90a48e24811788fb247
+  - before--phoneSideways-to-phoneUpright--turned.png 0ea925685d61d09c81df554d12b2e4181094f56d1a90caca965904cc0f02ba2a
+  - before--phoneUpright-to-phoneSideways--turned.png ced5e312ff22a3a093b76ed117d6c397c594b1c3d4b2a1900ac8d140408e9f86
+  - before--wide-to-ipad--turned.png 49bd7421b64e154bbf01f0439154559155df8f780837b268a643ca5ca7c10b32
+- NOT PROVEN BY A STANDING TEST: the page's one drawing in a browser (the stills above are by a scratch script; the standing test reads the page's lines); a throw of that one drawing (READ: the catch stands as it stood; not provoked).
+
+### 3. sa16 (3): NO NOTICE WHERE A RESTART KEPT NOTHING
+YOUR RULING (8:56 AM) on my pick of 5c200183 (the notice also at 0): "NO notice where nothing was kept. The line exists to answer a gold box that would read 0 a moment later (the plan: SCREENS-run.md l.89 rule PN and l.1100, GAME-PLAN-text.md l.282, row LR367); where the figure is 0 there is nothing to answer and the plate says a thing that reads as a fault. A failing test first, ONE small sha over 9d2fb936, with one still each on the computer and the upright phone of a figure above 0, and the proof that at 0 no plate is drawn."
+WHAT STANDS:
+- src/ui/kept-notice.ts: `keptWorthSaying(banked)`, what was banked is above nothing; the notice's moment and its binder read no figure that is not worth saying (a 0 handed to them draws no plate either).
+- src/app/core.ts `afterEnd`: the figure is kept, and the Found banner's start moved, only where a thing was kept; else the Found banner counts from the level's start as it did before sa8 (2).
+- tests/app/flow.test.ts: the one expectation of 5c200183 turned back (that ride held no gold: the ride's own screen stands after the Restart).
+- RED cc6081c3, `npx vitest run tests/app/kept-notice.test.ts`: 3 failed, 7 passed, tsc 0. The three: a ride that held no gold restarts under the ride's own screen, and the Found banner's file bound to it draws no plate, at every tick of the time a notice would have stood; where the level lends a weapon the Found banner stands at once, whole, and is gone at the end of its own stay and fade from the level's start; a Restart that kept nothing after one that kept gold shows no notice of the first.
+- GREEN d9e43304: the same file 10 passed; with tests/app/flow, kept-prompt and restart-begins: 4 files, 47 passed; tsc 0.
+- SEEN (on my machine, in no commit; a build of d9e43304, the page's true door for stills, `?mode=capture`): on the computer (wide) and on the upright phone, a Restart that kept 112 gold opens under "Kept 112 gold from the last run." on the Found banner's plate; a Restart that kept nothing opens with no plate. The sheets' script proves the two stills of each window differ (wide: 58,691 px in the box 493,126 to 1153,215; upright phone: 156,553 px in the box 48,528 to 1084,680). The stills by sha256:
+  - phoneUpright--keptchest--stands.png d086793d761272870e1668d0af935bb911fc56f4be146cbf4ce72823d64afa55
+  - wide--keptchest--stands.png d711b39dc024ca1c14368ad0577056f53415fa712cee2e401e3e1c1afee48130
+  - phoneUpright--kept0--stands.png cb083b04159efc6828a0d0a4b6ef0b55f3cc808b7c04ac72b97622ec20f0dc40
+  - wide--kept0--stands.png cd5eb78ea1e7c5e1a08f533108cf317fe4bcb85742b7c7705f0a9b2dcaed5281
+  - the two sheets: sheet-wide.jpg 94ec9f0b5e0f6649b6d6af66decf77fa5ee71b116b784b4b84cb924e44551bff, sheet-phoneUpright.jpg 7a88d60b628c068335d8dd4e86a08728cee2f7be328119910d141eda138007da
+- THE SCRIPT'S HAND, SAID PLAINLY: for the figure above 0 the scratch script put the ride's collected gold into the rules' state by hand (150, the data's own middle figure of chest_gold); 112 is the rules' own share of it at the Restart. I did so because a ride as it comes holds too little: MEASURED in the page, a ride left to itself held 1 gold when it fell at tick 1,915, and a ride walked round a ring held 1 gold when it fell at tick 11,154.
+- MEASURED BY THE WAY, in the page: a Restart of a ride that held 1 gold banked 0, so that ride too now restarts under no notice.
+
+### 4. A RED OF MY OWN, FOUND BY THE CHAIN, CURED IN 424d7141
+- WHAT: the chain on d9e43304 (9:10:07 AM start; tsc 0, build 0, hostcheck 0, tests/doorways exit 0) ended its quick list at 10:09:52 AM with exit 1 in 3,544 s: 1 failed, 712 passed, 1 skipped (714 files); 1 failed, 7,113 passed, 5 expected fail, 44 skipped, 5 todo. THE ONE: tests/ui/bar-view.test.ts, "the bar's view rule, handed out > is in one place: the app holds no copy of it": src/app/core.ts must not name VIEW_UNITS_PER_L, and my door `stilled` of 7231ede2 named it. I stopped that chain by hand at 10:12:31 AM; its page check (begun 10:09:52 AM) is thrown away.
+- WHY I DID NOT SEE IT AT 7231ede2: I ran the door's own test and three neighbours, not tests/ui/bar-view. The first chain, which would have shown it, I stopped at 9:01 AM for the third row.
+- THE CURE: src/ui/hud-top.ts `layView(state, body)`, a view's input laid on a state by the contract's own setViewBase as src/sim/loop/sim.ts lays it; the core's `stilled` calls it and names neither the unit nor setViewBase. No behaviour moves. The failing test is the standing one; no new test, and so NO RED SHA OF ITS OWN: the red stands in 7231ede2 and d9e43304 themselves.
+- MEASURED on 424d7141 before the chain: tsc 0; `npx vitest run` of tests/ui/bar-view, tests/app/stilled-view, field-halted, tests/ui/hud-top, bar-kinds, tests/no-clock and the 34 test files of tests/ui, tests/app and tests/ that name hud-top.ts or core.ts: 36 files, 541 passed.
+
+### 5. THE CHAIN on 424d7141 (the tree clean; alone on my machine; I wrote drafts in /tmp and read single files), 10:16:17 AM to 12:50:27 PM, THE PAGE CHECK RUN TWICE
+- tsc 0 (10:16:30 AM). `nice -n 15 npm run build` 0 (10:16:47 AM); identity of dist cd0b6ead55ebe762120d96570d13e2f898821e477d92aa67eb13a941463be014. `npm run hostcheck -- --no-build` 0 (10:16:49 AM).
+- tests/doorways (I touch no boot and no fetch of the kit; run as the rule of the landings asks): exit 0 in 8 s; 23 files passed; 165 tests passed, 3 expected fail.
+- THE QUICK LIST: exit 0 in 3,516 s (ended 11:15:33 AM): 713 files passed, 1 skipped (714); 7,114 tests passed, 5 expected fail, 44 skipped, 5 todo (7,168).
+- THE WHOLE PAGE CHECK, FIRST RUN, IN THE CHAIN (begun 11:15:33 AM): HUNG. No line after 11:41:37 AM; 662 PASS, 0 FAIL stood; the last line "phoneUpright: fault, a tap: the throw of the test door in a ride is caught", the next due "the one action by a tap loads the page again". READ at 12:12 PM: the check's node alive, the browser's gpu process at 313% of a core, one renderer 30 minutes old at 5%; no "Target crashed"; memory free 6,326 M. I stopped it at 12:12:44 PM. IT IS THROWN AWAY and none of its lines is counted.
+  - WHAT I CAN SAY OF IT: my own wait on the chain was cut off in the same minutes (the tool's call aborted, my session resumed at 11:46 AM); whether the machine stood still then is UNKNOWN. The step that hung had passed in this same run for Enter, Escape and a click on the upright phone and for all seven hands on the iPad. THE PART IS `fault`, THE RIDE STOPPED PLATE, WHICH O2202 TOUCHES (src/app/game.ts `paintPlate`): so I do not call it the machine's by my own word. NOT TRACED (your O2009).
+- THE WHOLE PAGE CHECK, SECOND RUN, ALONE, on the same tree and the same dist (identity read again: cd0b6ead...), 12:12:57 PM to 12:50:27 PM: exit 0 in 2,250 s; 822 PASS, 0 FAIL; last line "page-check: all passed".
+- NOT ALONE BY THIS MUCH: single reads under a second beside the runs (the stamps, a count of the PASS lines, one list of processes).
+- FREE SPACE: 603 M now, read after I took away out/work/dist-review (151 M, the page check's build); 605 M at the chain's start, 452 M at the page check's end before that. Nothing else went.
+- THE TRAILER CHECK before the push: 0 lines with an empty field.
+
+### 6. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the four browser roads of other owners; tests/app/pointer-ride-check.mjs.
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; `begin` sets `relay = null` (NOT PROVEN, for the keeper). O2285 is closed by your word of 8:56 AM: its test (tests/app/rest-word.test.ts, e80de703, red first af14e832) named to the keeper at 9:00 AM.
+- O2258, THE ONE LINE BEFORE I BUILD (your word of 5:46 AM): THE PLACE: behind the door's line. In a file where the block is left off, the door's line takes a press in the play copy, and the press lays the block on its plate in the band it stood in before O2207; a second press of the line takes it away. WHY NOT A SIXTH BAND, MEASURED on Main with a ride kept, upright phone (saved_upright_phone.json): the doors' row ends at 802 pt, the design box at 818: 16 pt, and the block needs a caption and a row of 40 pt; the one room not under a control is the rider's. THE COST: one press more; while the player holds it open the plate lies over the rider's picture (the file as it opens holds none, O2207 stands for it); the line needs the touch size of its family, so where a line's box cannot be grown to it clear of every control the line takes no press and the choice stays absent there (HOW MANY of the 32 files of Title and 95 of Main: NOT MEASURED yet; said in the hand-in); one control more in the keys' order, in the play copy alone.
+- NEXT: (3) End the run to Main, the road alone (THE LINE WAITS: no key of src/data/text.json says "Run ended. {amount} gold kept.", the words are the data builder's; and no carried file of main_menu holds a place of menu.abandon.receipt), then O2258 on your word, O2251.
+
+### 7. sa17, YOUR TWO QUESTIONS OF 10:08 AM (READ in src/app/game.ts and src/app/world.ts on 424d7141; nothing built, nothing measured in a browser)
+(a) ONE DOOR THAT SAYS THE FILES OF A RIDE'S LOAD HAVE ALL COME.
+- WHAT STANDS TODAY: `window.game.world()` gives `entering`: true from a level's begin until the land's door has answered (`door.enter`) AND the kit has answered the ride's list of single pictures (src/app/world.ts `entering`, `holds`); beside it `holding`, `window.game.kitParts()` (asked, come, whole) and `window.game.lateAsks()`. No one word says all of it.
+- WHAT THE PLAYED PAGE ITSELF WAITS ON before a step (src/app/game.ts, the loop): a ride stands, and not `world.entering()`, not `world.renewing()`, not `formsOwed` (the layouts of the ride), not `core.holding()`. ONE DOOR that hands out that same condition with the names of what is still waited for is my two files and a test: small, one sha (an hour and a chain). It would say what the page waits for and no more.
+- WHAT IT COULD NOT SAY without a word of other owners: the files the page asks for AFTER the first step by design: the door's fetch ahead of the next level (`ahead`, at the first step), the sheets of a level's later stages (`tend`, at rest), the kit's pictures of the way back (`bring`), the sounds. Whether the 76 of his count hold any of these: UNKNOWN to me. The land's own count (`WorldDoor.coming`, asked of the sheets builder Dec 5) is on no door I read: `landParts` still counts the land as one part.
+(b) CAN A PLAYER'S RIDE TAKE STEPS BEFORE THOSE FILES HAVE COME.
+- THE PLAYED PAGE (the clock): NO for the land and the ride's list. The loop takes no step and the field is not shown (`scene.root.visible` false, the loading look stands) until the land has answered and the ride's list has come; a pack that exists and does not load starts no level (R119).
+- THE DRIVEN DRIVE (`advance`, the tools' road): YES. `stepOnce` asks nothing of `world.entering()`; steps are taken whatever has come. That is the road his stills ride, and no player's.
+- NOT ANSWERED BY THIS: what a player sees where a file asked for after the first step (a later stage's sheet, the way back's pictures) comes late on a slow line. Those are waited for by no step by design; what is drawn meanwhile is the sheets builder's and the scene's, NOT READ and NOT MEASURED by me.
+
+## sa8 (2): WHAT A RESTART KEPT IS A PASSING NOTICE AS THE RESTARTED LEVEL OPENS. (Dec 9, 2026, 8:37 AM MT, clock read)
+
+src/data/MANIFEST.json: NOT MOVED. Over the road's record a1b384538604afa89f9f8ae6285025d574e22bcd (handed in 6:49 AM); main 988badfc under it as before (60945f8e); no merge of main laid.
+- ae425346ca07023e4569331f2662fb887733bd8c: RED, tests/app/kept-notice.test.ts alone.
+- 5c2001832b3af3dbee73ac5e568c4f24fde4bb45: GREEN (six files of src, one expectation of tests/app/flow.test.ts).
+- the top, this report.
+
+### 1. YOUR ORDER AND WHAT STANDS
+YOUR ORDER (12:53 AM, sa8 (2)): "Kept {amount} gold from the last run." (run.pause.restart_kept) "is a passing notice at the place of the Found banner as the restarted level opens at 0:00; where the level also has a Found banner the kept line goes first (LR367)". THE PLAN, READ: game-plan/SCREENS-run.md l.1100; rule PN l.89 ("It stays `found_weapon_banner_s` (4.0 s) and fades over 0.4 s ... It never takes focus and never stops the clock. Two that arise together are shown in the order they arose"); game-plan/GAME-PLAN-exact-rules.md l.114 ("show retained amount briefly").
+WHAT STANDS:
+- src/ui/kept-notice.ts (new, mine): `keptMoment` (the notice stands over the plain HUD of a ride a Restart began, from the level's start for the stay and through the fade, by the world's ticks) and `bindKept`. NO NEW FORM: the screen is `found_banner` with its carried file, the Found banner's own plate at its own place; the kept line lies where the banner's words stand. The stay and the fade are the data's two settings the Found banner reads; no number typed.
+- src/ui/run-moments.ts: two facts of the app, `RunFacts.restartKept` and `RunFacts.foundFrom`.
+- src/ui/flow.ts: the kept line is asked before the Found banner. src/ui/bound.ts: the notice's binder is chosen while the notice stands (a screen has one binder by its file; the notice has no file of its own).
+- src/app/core.ts, `afterEnd(route, banked)`: after `begin` of the restarted ride, `ui.restartKept` is the rules' own `runEnded { bankedGold }` of the ride the Restart ended, and `ui.foundFrom` the tick the notice is gone. The app works out no gold.
+- src/ui/binders/found_banner.ts, THE THIRD SCREENS HELPER'S FILE, BY HIS YES of 3:47 AM, quoted: "YES, YOUR EDIT BY MY YES, in your sha, quote this line in your hand-in. SCOPE: src/ui/binders/found_banner.ts, the two lines you name and the import they need: (1) `momentOf` reads the tick as `state.clock.tick - (foundFrom ?? 0)`, null while it is below 0, else as today (`< endsAt()`); (2) `bind` takes `ui` from its context and asks `shareAt` with the same tick. Where the fact is absent both read what they read today; `endsAt`, `shareAt` itself, MOMENT and the words of the file stand; no number and no English typed." That and no more is in the sha. No test of his turned (section 3).
+
+### 2. PICKS, each the reading easiest to undo
+- PICK 1 (SCREENS-run.md l.1100 says the place and the words and draws no picture of the notice): the weapon's picture of the banner is not shown and the words stand in the middle of the plate, on the lines the file gives them. Undo: the two lines of the box and the align in `bindKept`.
+- PICK 2 (rule PN l.89 names a stay and a fade out, no fade in): the notice stands whole from the first tick.
+- PICK 3 (l.1100 names no exception): the notice stands also where the Restart kept nothing, and says "Kept 0 gold from the last run." Undo: one condition in `keptMoment`.
+- PICK 4: the notice stands over the ride's lesson at the start, as the Found banner does today (src/ui/flow.ts asks both before the lesson); the lesson stands when the notice is gone.
+- SAID PLAINLY: a Found banner after a Restart now begins when the kept line is gone, and stands its whole stay and fade from there (LR367, "the kept line goes first"); before this sha it stood from 0:00.
+
+### 3. RED FIRST, THEN GREEN, MEASURED
+- RED, ae425346, `npx vitest run tests/app/kept-notice.test.ts` with no file of src changed: 6 failed, 1 passed (the one that passes: "a ride begun from the Title holds no such notice"); tsc 0. SAID PLAINLY: the red was first committed as 5f6744a3 and not pushed; its test "it stops no clock and takes no focus" read the world's tick before the Pause stood and so asked one tick too few; I corrected that expectation and amended the commit before any push (the sha was never on the remote). The count of the red is the same before and after the correction.
+- GREEN, 5c200183: the same file, 7 passed.
+- ONE EXPECTATION OF MINE TURNED, in the green sha: tests/app/flow.test.ts, "Restart asks, and on its confirm ...": the restarted ride stood on the HUD or the lesson; it stands under the notice now (`KEPT_SCREEN`).
+- THE THIRD SCREENS HELPER'S TESTS AND THE NEIGHBOURS, `nice -n 15 npx vitest run tests/ui/binders tests/app/kept-notice.test.ts tests/app/loan.test.ts tests/app/flow.test.ts tests/app/kept-prompt.test.ts tests/app/restart-begins.test.ts tests/app/teach-flow.test.ts tests/no-clock.test.ts tests/ui/hand-switch.test.ts`: 116 files, 115 passed, 1 failed (the expectation of flow named above, before I turned it); 941 passed, 1 failed, 5 expected fail, 1 skipped. After the turn: flow and kept-notice, 2 files, 32 passed. No file of tests/ui/binders turned.
+- THE CHAIN on 5c200183 (the tree clean; alone on my machine; I wrote drafts in /tmp and read single files), 6:58:55 AM to 8:36:55 AM:
+  - 6:59:07 AM `npx tsc --noEmit` exit 0.
+  - 6:59:25 AM `nice -n 15 npm run build` exit 0; the identity of dist 5ed911edc18776b7527db2b26b19e4ae0a3bcbe41599eb1aee361f39ba0f2801.
+  - 6:59:27 AM `npm run hostcheck -- --no-build` exit 0, PASS.
+  - 6:59:35 AM `npx vitest run tests/doorways` exit 0 in 8 s: 23 files passed; 165 tests passed, 3 expected fail.
+  - 7:58:53 AM the quick list exit 0 in 3,558 s: 711 files passed, 1 skipped; 7,102 tests passed, 5 expected fail, 44 skipped, 5 todo.
+  - 8:36:54 AM THE WHOLE PAGE CHECK, `nice -n 15 node tests/app/page-check.mjs`, exit 0 in 2,281 s: 822 PASS, 0 FAIL, "page-check: all passed".
+- FREE SPACE: 551 MB at the end of the chain (703 MB at its start); the whole page check built its play copy (out/work/dist-review, 151 MB), which I cleared after it: 702 MB now.
+- THE TRAILER CHECK before the push: 0 lines with an empty field.
+
+### 4. SEEN: THE STILLS (on my machine, in no commit; the page's true door `window.showcase.gamePng()`, the build of 5c200183, capture mode)
+The road in the page: RIDE, 900 steps, Pause, Restart, its confirm. In each of the four windows the still at the restarted ride's tick 0 (screen `found_banner`, the line "Kept 0 gold from the last run." on the banner's plate under the slots) and the still after the notice is gone (tick 264, screen `hud`). The two stills of each window differ (sha256 below); no page fault in any window. The ride of the stills banked 0 gold: a still with a figure above 0 was NOT taken (the Node test reads the figure of a ride with gold).
+- ipad--kept--after.png 95798312753e1dcf52f92f6de121befe7e87798d24f79742f66fadd83e6612c6
+- ipad--kept--stands.png f558007b7d3173bb72553ac8eed31d66c089bf452fd30c4c2f5e4fa4d24be330
+- phoneSideways--kept--after.png 6ac52753e89a5b35fa7a2d8a9aacc3b280eaea185e30b448e853cffdaee8820e
+- phoneSideways--kept--stands.png 5797eb7bec258bb62ec28488433bb8159032d91611a85ed31230dc6c468b1f1f
+- phoneUpright--kept--after.png 0b98a6fb035c79240bdabf274a1aaecb2831c8c9b2613c34c304a5f0488ef833
+- phoneUpright--kept--stands.png 1c4822c30a24074226f8f81b2551cbe568f584133c0ca175ed9645f1b7f3fc66
+- wide--kept--after.png f8dec2ae174d1e0249d9db7ca9e96b4ffb2ed2989a42b2d3f5e7bf71f990be54
+- wide--kept--stands.png bba6050a88f266bc10ed769c1069697bdeb5b7fa472f8ee9b74c1291601c64d3
+
+### 5. NOT RUN, UNKNOWN, OPEN
+- NOT RUN: the whole `npm test`; the four browser roads of other owners named in the road's record; tests/app/pointer-ride-check.mjs.
+- UNKNOWN: how the line reads in a language other than English (the words are the data's one line; the fit is measured with the figure of every count of digits up to the most a wallet keeps, in every carried file of the banner).
+- OPEN, named again: O2091 not ruled; the three offers (TakesFlashing, TakesGuideArrows, NamesCued) and the STALLS line with you; O2183 and O2184 with no cure ordered; `begin` sets `relay = null` (NOT PROVEN, for the keeper); O2258 (the cost of O2207), last in my list; O2251.
+- ASKED OF YOU, it holds no work: O2285 (the mapper's rev 209, laid by your line of 6:47 AM, "the page's word of rest waits for the four buttons too"): which word of the page and which four buttons is in no mail I hold; UNKNOWN to the mapper too. I build nothing of it before your line.
+- NEXT, in your order: (4) no stall pressed under a standing Pause, O2202, then (3) small, then O2258 (one line to you first), O2251.
+
 ## THE ROAD TO DEFEAT IS A REAL DEATH: TESTS ALONE, BEFORE END THE RUN GOES TO MAIN. (Dec 9, 2026, 6:49 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. NO FILE OF src IN MY COMMIT. OVER O2207's record 157d1b91c194311f8c03da144465f820a991fcaa, with TWO SHAS OF OTHERS LAID UNDER IT FIRST, each by a plain merge, no rebase, as you ordered:

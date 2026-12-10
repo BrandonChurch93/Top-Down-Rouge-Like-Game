@@ -5,6 +5,7 @@
 import type { BinderModule } from './bind';
 import type { State } from '../sim/contract/index';
 import type { RunUi } from './flow';
+import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import type { LayoutFile } from './layouts';
 
 const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
@@ -20,7 +21,9 @@ for (const [path, mod] of Object.entries(found)) {
 
 /** The file as it stands when the screen was opened from outside at a fixed moment (live false); else a copy with the binder's content. The file itself is never changed. */
 export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string): LayoutFile {
-  const binder = BINDERS[screen];
+  // The line of what a Restart kept stands in the Found banner's file and place, by its own binder
+  // (src/ui/kept-notice.ts): a screen has one binder by its file, and this notice has no file of its own.
+  const binder = screen === KEPT_SCREEN && state !== null && keptMoment(state, ui) !== null ? bindKept : BINDERS[screen];
   if (!live || binder === undefined) return file;
   const copy: LayoutFile = { ...file, elements: structuredClone(file.elements) };
   binder(copy.elements, { screen, state, ui, file: copy, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });

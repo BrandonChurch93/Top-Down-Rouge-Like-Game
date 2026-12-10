@@ -302,6 +302,8 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
+    // This ride held no gold, so the Restart kept nothing and no notice stands over the restarted ride (the
+    // lead's ruling of Dec 9, 2026, 8:56 AM MT; src/ui/kept-notice.ts; tests/app/kept-notice.test.ts).
     expect(RIDING).toContain(core.screen().id);
     expect(core.state()!.meta.start).toEqual({ ...before, firstRun: false });
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
