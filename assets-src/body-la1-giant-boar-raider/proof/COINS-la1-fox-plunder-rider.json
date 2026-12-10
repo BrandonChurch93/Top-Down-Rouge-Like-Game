@@ -1,0 +1,123 @@
+{
+ "main": "6a8f69df5b3a9cef473b20550ac0c6ff488c35e1 (by the knight's painter's head; no main merged by me)",
+ "tree": "4d60c5e796585f602a6935c6c9841aa7a8be9a95, 0 uncommitted file(s) of src/ or assets-src/",
+ "windows": {
+  "wide": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+   "step": 13516,
+   "tick": 13316,
+   "said": "rest",
+   "pxPerL": 64,
+   "still": [
+    1920,
+    1080
+   ],
+   "today": {
+    "folder": "out/work/giants/coins-wide-today",
+    "pack": "public/assets",
+    "sha256": "c0199a7c1b95dd813f896696603870f5d60ecd301627dd43b4236d749860dd3f"
+   },
+   "layer": {
+    "folder": "out/work/giants/coins-wide",
+    "pack": "out/work/giants/la6/pack",
+    "sha256": "c814cd11370d1f70a8f27eb3e7e2d0690b508af7c8f845b536ca027e087e8fb0"
+   },
+   "foxBox": [
+    1337,
+    528,
+    1621,
+    783
+   ],
+   "trueSizeCut": [
+    965,
+    469,
+    1865,
+    783
+   ],
+   "times": 3
+  },
+  "phoneUpright": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+   "step": 16972,
+   "tick": 14386,
+   "said": "rest",
+   "pxPerL": 96.4419122363506,
+   "still": [
+    1179,
+    2556
+   ],
+   "today": {
+    "folder": "out/work/giants/coins-phone-today",
+    "pack": "public/assets",
+    "sha256": "f35f349029e15ea1bf24ef73b8155ce9b9b6b27b92d78c7cfab3448678703c17"
+   },
+   "layer": {
+    "folder": "out/work/giants/coins-phone",
+    "pack": "out/work/giants/la6/pack",
+    "sha256": "48ec45727b368918b87edcaa049cd3bbc548025d0538a06c6ccf9e97a559cae8"
+   },
+   "foxBox": [
+    523,
+    2034,
+    951,
+    2418
+   ],
+   "trueSizeCut": [
+    222,
+    1061,
+    1122,
+    2418
+   ],
+   "times": 2
+  }
+ },
+ "knights": {
+  "wide": [
+   -2.23,
+   -1.57
+  ],
+  "phoneUpright": [
+   -1.56,
+   -10.73
+  ]
+ },
+ "sheets": [
+  {
+   "window": "wide",
+   "file": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, computer, today beside the layer - 3574x1703.jpg",
+   "bytes": 1042705,
+   "sha256": "dc491df7c1314efb1aefd5458aa06ae40dc1652d2c949ca3d9bb7e37098c24cd",
+   "coding": "JPEG, quality 92"
+  },
+  {
+   "window": "phoneUpright",
+   "file": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, upright phone, today beside the layer - 3582x1561.jpg",
+   "bytes": 1527709,
+   "sha256": "2f994accf4aa390f1173fae4f4ee3c5658fc6936bb98df3335dc9f8b828b0ca3",
+   "coding": "JPEG, quality 92"
+  }
+ ],
+ "fall": {
+  "folder": "out/work/giants/coins-fall",
+  "strips": {
+   "1x": {
+    "strip": "strip-wide-1x.png",
+    "sha256": "0680b0d8e992efd47ce3fc7c16c785cd9352bfab3fce2086c6bb8aaffe335c36",
+    "cells": [
+     "death 1",
+     "death 2",
+     "death 3",
+     "death 4",
+     "death, fading"
+    ]
+   },
+   "4x": {
+    "strip": "strip-wide-4x.png",
+    "sha256": "7fea4728a3ffe620c365ba0352a8cb706121b48338dfdc502d20b0ab0f52c228",
+    "cells": [
+     "death 4"
+    ]
+   }
+  }
+ }
+}
