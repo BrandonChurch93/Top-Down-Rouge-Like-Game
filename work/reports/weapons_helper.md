@@ -33,9 +33,9 @@ MEASURED, the bed (the data: rider_hurt_radius_L 0.32, rider_body_radius_L 0.36,
 | regular (Light, Graze by touch), every land | 0.24 | 0.56 | 0.007 to 0.010 L | 115 to 147 of 978 | all (LA7 from square: 118 of 129) | 71 to 91 | 6 to 7; 21 to 22 ticks | 13 to 14 ticks |
 | elite (Elite, Hit by touch), every land | 0.43 | 0.75 | 0.010 L | 125 to 172 of 853 to 936 | all (LA7 from square: 161 of 172) | 52 to 78 | 5 to 7; 26 to 28 ticks | 13 ticks |
 
-Lands 1 to 6 and 8 give the same figures to the digit for each start (LA7's three differ: its land's own rule). On the
+Lands 1 to 6 and 8 give the same figures to the digit for each start (LA7's from square and from behind differ; why was not read, UNKNOWN). On the
 first way to its half it is in touch reach with contact on for 52 to 75 ticks BEFORE it is on its half. It never stands
-on him: each stay is a passage (its stride at Run 0.0533 L a tick), and the passages go on for the whole ride, because
+on him: each stay is a passage (its longest stride in pursuit 0.0533 L a tick; LA7's 0.0536 the regular, 0.0686 the elite), and the passages go on for the whole ride, because
 its own cut carries it back over his line and it then walks back across him to its side. So: YES, its circle crosses
 his hurt circle and its centre crosses his body circle, to 0.007 L of his centre; and YES, it touches while crossing.
 
@@ -47,6 +47,10 @@ MEASURED, the real loop (the knight moved 0.0000 L in each ride; 1,500 world tic
 | LA1.1 Gargoyle Hound elite | 0.010 L | 132 | 65 | Crossing Pair 5 (Hit), contact 7 (Hit): 4 in its recovery 30 ticks after the card's hit (it lands 0.650 L from him, inside its touch reach of 0.75), 3 in pursuit 30 ticks after those, 0.577 L off |
 | LA7.1 Gloam Hound regular | 0.007 L | 140 | 87 | Cut-in 4, contact 3 |
 | LA7.1 Gloam Hound elite | 0.007 L | 183 | 87 | Crossing Pair 4, contact 9 |
+
+In the real loop the first hit by touch lands at tick 423 in three of the four rides (the elite of LA1.1: 513, after its
+first card), though by the bed the first passage is at about tick 50 to 75: the knight who never steers stands under the
+start's safety (src/sim/rider/index.ts, startSafety, addendum 042; STATED by reading, the tick of its end not read).
 
 WHAT THE PLAN SAYS (read at game-plan/ on 1b7666af; STATED):
 - ENEMIES-behaviours.md l.125 gives the Pack Flanker a goal that is not the knight ("Approach that point from a
