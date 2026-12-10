@@ -1032,7 +1032,8 @@ function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: num
   const st = need().state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
   const inView = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2;
   const live = st.enemies.filter((e) => !e.gone && e.hp > 0);
-  const held = live.filter((e) => e.stunUntil > now || stagedAll).map((e): HeldBody => {
+  const half = stagedHalf ? halfOf(st) : null;
+  const held = live.filter((e) => e.stunUntil > now || stagedAll || (half !== null && half.has(e.id))).map((e): HeldBody => {
     const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
     return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, until: e.stunUntil, px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k, inView: inView(e) };
   });
@@ -1044,6 +1045,29 @@ function heldNow(): { tick: number; clockS: number; pxPerL: number; enemies: num
  */
 let stagedAll = false;
 function standInAll(on: boolean): void { stagedAll = on; }
+/**
+ * A STAND-IN OF THE PAGE, said wherever it is used: A PACK HALF FROZEN (the keeper's row O1216; work/manager/BUILD-53.md
+ * point 6 (d): "a pack of a level's own size, half of it frozen"): every second living body, counted in the order of the
+ * rules' ids, shown frozen in a COPY of the state, so that a held body stands beside a free one. The run's state is not
+ * touched. `packNow` reads every living body in view with its place on the canvas and whether the picture shows it held.
+ */
+const EVERY_SECOND = 2;
+let stagedHalf = false;
+function standInHalf(on: boolean): void { stagedHalf = on; }
+function halfOf(state: State): Set<number> {
+  const live = state.enemies.filter((e) => !e.gone && e.hp > 0).map((e) => e.id).sort((a, b) => a - b);
+  return new Set(live.filter((_, i) => i % EVERY_SECOND === 0));
+}
+type PackBody = { id: number; look: string; form: string; part: string | null; baked: boolean; held: boolean; px: number; py: number; radiusPx: number };
+function packNow(): { tick: number; pxPerL: number; inView: PackBody[] } {
+  const st = need().state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+  const half = stagedHalf ? halfOf(st) : null;
+  const inView = st.enemies.filter((e) => !e.gone && e.hp > 0 && Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).map((e): PackBody => {
+    const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
+    return { id: e.id, look: e.body, form: e.form, part: b ? b.part : null, baked: b ? BAKED_PARTS.has(b.part) : false, held: e.stunUntil > now || stagedAll || (half !== null && half.has(e.id)), px: width / 2 + (e.pos.x - v.x) * k, py: height / 2 + (e.pos.y - v.y) * k, radiusPx: e.radius * k };
+  });
+  return { tick: now, pxPerL: k, inView };
+}
 
 /**
  * THE WAYS OF THE VEIL ON A HELD BAKED BODY, for a measure of what the added lay costs and a trial beside it (the lead's
@@ -1178,10 +1202,11 @@ function pictures(n: number, alpha: number): number {
 }
 function pictured(): State {
   const state = need().state;
-  if (staged === null && over === null && !stagedAll) return state;
+  if (staged === null && over === null && !stagedAll && !stagedHalf) return state;
   const copy = structuredClone(state);
-  if (stagedAll) for (const e of copy.enemies) {
-    if (e.gone || e.hp <= 0) continue;
+  const half = stagedHalf ? halfOf(state) : null;
+  if (stagedAll || half !== null) for (const e of copy.enemies) {
+    if (e.gone || e.hp <= 0 || !(stagedAll || half!.has(e.id))) continue;
     e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
     e.stunUntil = Math.max(e.stunUntil, copy.clock.tick + 1);
   }
@@ -2628,7 +2653,7 @@ const HEAD_LAYER = /^[^/]+\/head-/;
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
