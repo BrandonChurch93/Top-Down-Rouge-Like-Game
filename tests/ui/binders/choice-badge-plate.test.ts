@@ -11,7 +11,9 @@
 //
 // THE RULE HELD HERE, on the file as the page binds it, in the four windows at every Text size, for every
 // order of two changes of the two kinds: every badge shown is as wide as the same file composes the badge of
-// the word it says, and stands where the file has it. No width is typed: each is the file's own.
+// the word it says, and stands where the file has it; and what stands beside a badge on its line (the name, on
+// the sideways phone at the first Text size) keeps to the badge the gap the file gives it and ends where it
+// ended. No width is typed: each is the file's own.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -25,7 +27,7 @@ import { textScales } from '../../../src/ui/window-rule';
 import { layoutFile, makeCore } from '../../app/helpers';
 import { G2_READS_FILES_MS } from './g2-kit';
 
-const [X, W] = [0, 2] as const;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const KEY_BADGE = 'run.chest.choice_badge_';
 const sized = showcase.windows as unknown as Record<string, { width?: number } | string>;
 const WINDOWS = Object.keys(sized).filter((name) => typeof sized[name] === 'object');
@@ -39,6 +41,12 @@ const PAIRS: [string, DataId[]][] = [
 ];
 const kids = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 function* each(list: LayoutElement[]): Generator<LayoutElement> { for (const el of list) { yield el; yield* each(kids(el)); } }
+/** What stands in a badge's holder on the badge's own line, after it. */
+function beside(list: LayoutElement[], badge: LayoutElement): LayoutElement[] {
+  const holder = [...each(list)].find((el) => kids(el).includes(badge));
+  const [, y, , h] = badge.box as [number, number, number, number];
+  return holder === undefined ? [] : kids(holder).filter((k) => k !== badge && k.hidden !== true && k.box !== undefined && k.picture === undefined && k.box[Y]! < y + h && k.box[Y]! + k.box[H]! > y && k.box[X]! + k.box[W]! > badge.box![X]! + badge.box![W]! && k.box[X]! > badge.box![X]!);
+}
 const badges = (list: LayoutElement[], shownOnly: boolean): LayoutElement[] => {
   const out: LayoutElement[] = [];
   const walk = (els: LayoutElement[]): void => { for (const el of els) { if (shownOnly && el.hidden === true) continue; if (el.text_key?.startsWith(KEY_BADGE) === true) out.push(el); walk(kids(el)); } };
@@ -50,6 +58,7 @@ describe('the badge of a change is as wide as its word\'s badge is composed', ()
   it.each(WINDOWS)('%s: every order of two changes, at every Text size', (window) => {
     const faults: string[] = [];
     let seen = 0;
+    let besides = 0;
     for (const scale of textScales()) for (const [said, choices] of PAIRS) {
       const core = makeCore(window);
       core.setTextSize(pctOf(scale));
@@ -79,9 +88,21 @@ describe('the badge of a change is as wide as its word\'s badge is composed', ()
         const wide = [...want][0]!;
         if (el.box![W] !== wide) faults.push(`${where}: the badge of "${el.text_key}" is ${el.box![W]} wide; the file composes it ${wide} wide`);
         if (el.box![X] !== was[i]!.box![X]) faults.push(`${where}: the badge of "${el.text_key}" begins at ${el.box![X]}, not at the file's ${was[i]!.box![X]}`);
+        // What stands beside it: by its place among the holder's parts, the same thing of the file.
+        const before = beside(file.elements, was[i]!);
+        const after = beside(laid.elements, el);
+        after.forEach((part, k) => {
+          const first = before[k];
+          if (first === undefined) return;
+          besides += 1;
+          const gap = first.box![X]! - (was[i]!.box![X]! + was[i]!.box![W]!);
+          const has = part.box![X]! - (el.box![X]! + el.box![W]!);
+          if (has !== gap) faults.push(`${where}: "${part.name}" begins ${has} after the badge of "${el.text_key}"; the file keeps ${gap}`);
+          if (part.box![X]! + part.box![W]! !== first.box![X]! + first.box![W]!) faults.push(`${where}: "${part.name}" beside the badge ends at ${part.box![X]! + part.box![W]!}, not at the file's ${first.box![X]! + first.box![W]!}`);
+        });
       });
     }
-    console.log(`the badges of a choice, ${window}: ${seen} badges, ${faults.length} faults`);
+    console.log(`the badges of a choice, ${window}: ${seen} badges, ${besides} things beside one, ${faults.length} faults`);
     expect(seen).toBeGreaterThan(0);
     expect(faults.length, faults.slice(0, 12).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
