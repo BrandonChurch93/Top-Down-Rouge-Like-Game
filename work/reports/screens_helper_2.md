@@ -4,6 +4,194 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE PAIR WITH KIT 121: the chest's bare ribbon (chest.282), the war chest's pill (chest.283), the plain rule over the gold (defeat.98, victory.103), the lock's four skips lifted, my struck file (Dec 9, 2026, 7:46 PM MT, clock read)
+
+By the lead's word of Dec 9, 4:26 PM MT (chest.282: "Merge it under your head ... a failing test first, and you
+and the kit builder hand in the pair as ONE landing; no red sha alone"; "My mail says the hour B1 is in main;
+you write parts/struck/screens_helper_2.tsv then"), his R55 of 4:42 PM MT (the plain rule mine, the lined well
+the scaffold builder's under my word), his word of 5:05 PM MT (the four skipIf: "Whether the four places go now
+is yours") and his s2t of 6:26 PM MT (B1 is on main c0a13e39). Heads, in order, over 92c50eba (the fold, TAKEN
+for B2):
+- bd88e0dd: the kit's 31f07c9c (KIT 120) merged under.
+- 6e4dd372 (red: the bare ribbon), 000b58a9 (its cure; the four skips out).
+- 663e2fac: main c0a13e39 (B1) merged under; 988fef8a: parts/PARTS.json of that merge made whole (see below).
+- 65ef7e77 (red: the war chest's pill), 2ef68744 (its cure).
+- 016667a4: the parts keeper's 5d23f2cf merged under (his cure of his test, see below); fee57636: my struck file.
+- a6766893: the kit's KIT 121 b5ff7055 merged under.
+- 7a493ecb (red: the plain rule), a85399be (its cure); 2f66ce1e: three lines more of the struck file.
+- this record (it holds KIT 121 b5ff7055, not its child with main merged: the kit builder's word of 7:10 PM MT,
+  "hand in over b5ff7055 and say so").
+Files of mine: `src/ui/binders/chest.ts`, `src/ui/binders/results.ts`, `src/ui/pointed-rule.ts`, the new
+`tests/ui/binders/chest-bare-ribbon.test.ts`, `tests/ui/binders/chest-war-pill.test.ts` and
+`tests/ui/binders/results-plain-rule.test.ts`, `tests/ui/binders/chest-show.test.ts`, four rows and a paragraph
+of `tests/tools/skips.list.ts` (by the lead's word), the new `parts/struck/screens_helper_2.tsv` (by the lead's
+word and the mapper's form) with `parts/PARTS.json` as `npm run parts` writes it. No stored ride moved;
+MANIFEST not moved by me; no carried layout touched; no kit script run and no made file of the kit written by my
+hand (they came with the kit's shas).
+
+### Measures (MEASURED on 2f66ce1ec8a26e0f7349ca94ae99a14acc110026, this record's parent)
+
+- The list (one run, 7:09 to 7:45 PM MT, vitest 2,066 s): `npx vitest run tests/ui tests/tools/git-reads.test.ts
+  tests/tools/parts tests/world/kit tests/app/hand-moment/strike.test.ts tests/app/reveal.test.ts
+  tests/app/results-rise.test.ts tests/app/flow.test.ts tests/app/mount-road.test.ts tests/app/results.test.ts
+  tests/app/defeat-art.test.ts tests/app/chest-show tests/app/chest-calm-fade.test.ts
+  tests/app/chest-ground.test.ts tests/app/chest-show-paint.test.ts tests/app/chest-show-shares.test.ts
+  tests/app/chest-lesson.test.ts tests/app/run-screens.test.ts tests/app/card-fit.test.ts
+  tests/app/card-share.test.ts tests/app/no-dead-control.test.ts tests/app/teach-flow.test.ts
+  tests/doorways/mount-won-hold.test.ts tests/sim/cards tests/sim/chests tests/app/road-walk.test.ts
+  tests/app/road.test.ts tests/app/land-gate.test.ts tests/app/review-door.test.ts
+  tests/data/land-rule-names.test.ts tests/capture/walk-braces.test.ts tests/tools/skips.test.ts
+  tests/app/doors.test.ts tests/app/item-binding.test.ts tests/app/loan.test.ts tests/app/reveal-flag.test.ts
+  tests/app/review-plate.test.ts tests/app/review-zoom.test.ts tests/app/save-wiring.test.ts
+  tests/app/trouble.test.ts tests/app/view-victory.test.ts tests/capture/game-interface.test.ts
+  tests/capture/judged-list.test.ts tests/capture/playproof.test.ts tests/capture/views.test.ts
+  tests/doorways/held-together.test.ts tests/packs tests/page/boot-mark.test.ts tests/tools/gate2.test.ts`: Test
+  Files 2 failed, 443 passed, 1 skipped (446); Tests 3 failed, 5,289 passed, 20 expected fail, 5 skipped
+  (5,317). It is NOT the whole `npm test`: tests/sim, tests/world and tests/app were run only where named.
+- The three reds, none in a file of mine, each in a file byte-same on b5ff7055 and on my head (READ by
+  `git diff --stat b5ff7055 HEAD` over the test, its table, its script and public/assets/ui/kit: empty):
+  tests/ui/frame-faces.test.ts "the carried table is what the script reads from the kit's own pictures" (G3's
+  table src/ui/frame-faces.json against KIT 121's pictures; `python3 tests/ui/frame-faces.py --check` exit 1);
+  tests/ui/binders/codex_bestiary.test.ts "THE PANEL GROWS ..." and "the measured frame made smaller ..." (G3's
+  cure is one line of tests/ui/binders/codex_band.json, his word of 7:09 PM MT).
+- `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0;
+  `node src/ui/carry-layouts.mjs --check` exit 0; `python3 -B pipeline/compose/panel_rules.py --check` exit 0;
+  `node tools/skips.mjs --check` exit 0; `node pipeline/parts.mjs --check` exit 0 (PASS, part by part). Tree
+  clean after the run.
+- The red firsts, each on its own sha: 6e4dd372 (the ribbon), 65ef7e77 (1 failed, 4 passed: 12 files, 12 pills,
+  24 faults), 7a493ecb (1 failed, 3 passed: 72 rules, 288 faults). The cures: 2ef68744 (5 passed; 1,381 other
+  elements, 0 moved), a85399be (4 passed; 72 rules, 0 faults; 7,807 other elements, 0 moved).
+
+### What a player sees (STATED: stills of the built page, a walk of level 1 with the chest's places and its
+### source set by the probe's hand; the looks are WORKING PICTURES, NOT APPROVED, and I judge none)
+
+- The name's ribbon on a view of five (iPad war chest, sideways phone peak) is the kit's painted bare ribbon,
+  its ends cut at a slant with a thin gold line inside; the name stands in its face.
+- The war chest's line stands on the kit's small dark pill with a gold rim and two studs.
+- Over the gold's sum of Defeat the rule is the kit's plain gold rule, brighter in its middle, in the place of
+  the faint hairline.
+- One sheet of eight stills, each proved unlike every other by the sheet's script, went to the lead by mail
+  (not committed).
+
+### The bare ribbon (chest.282)
+
+- WHAT WAS THERE (MEASURED, the red test on 6e4dd372: 1 failed, 3 passed of 4): 12 carried files of the chest
+  (`chest_peak_five`, `chest_war_chest`) hold 60 name ribbons drawn by code, the composer's stand-in for the
+  kit's strip (its note: "STAND-IN: section.strip. ... drawn by code with no rivets and plain cut ends"), each a
+  ground, a line round it and one hairline inside; 180 faults.
+- WHAT IS BUILT: `BARE_RIBBON` (the kit's row `section.strip.iron.tall.bare`, KIT 120, a WORKING PICTURE, NOT
+  APPROVED; the name written whole) and `layBareRibbons` in `src/ui/binders/chest.ts`, called by the chest's
+  `bind` after the pointed rules: each such ribbon wears the kit's plate in its own box; its ground, line,
+  hairline and note go; nothing else of the tree is read or moved (MEASURED: 1,500 other elements of those
+  files, 0 moved); with no such row in the register the file's stands. The tall table (`tail-plates.json`,
+  G3's) is not touched: the 30 ribbons that are the kit's strip already stay the tall ribbon with its rivets.
+- PICK 1 (rule 24): the ribbon is found by the composer's own mark (the note's first words), not by a file's
+  name, so a file composed later with the same stand-in is laid alike. Reason: the list names two files, and
+  the mark stands on no other element of the carried files (MEASURED by a walk of the chest's and the lesson's
+  files: 60 of 60).
+- PICK 2: the name over the ribbon is not moved. Reason: it is a sibling laid by the file inside the ribbon's
+  box; G3's rules of seats and faces found nothing red on the new plate (MEASURED: tests/ui whole on 000b58a9).
+
+### The lock's four skips (the lead's word of 5:05 PM MT)
+
+- The four `it.skipIf(LOCK_WAITS)` of `tests/ui/binders/chest-show.test.ts` are plain tests and `LOCK_WAITS` is
+  gone: the lock's moment is in the carry, and a tree that carries none of its files is now red in "every part
+  of the show has its composed moment carried", not silent. Their four rows are out of
+  `tests/tools/skips.list.ts`, with a LIFTED paragraph.
+
+### The plain rule over the gold block (defeat.98, victory.103)
+
+- WHAT WAS THERE: in each of the 72 carried files of Defeat and Victory one hairline by code over the gold's sum
+  (`rule above the gold block`, 1 unit high), in the middle of a band from its holder's top to the top of the
+  sum (6 to 11 units).
+- WHAT IS BUILT: `RULE_PLAIN` (the kit's row `divider.plain`, KIT 121, a WORKING PICTURE, NOT APPROVED; whole),
+  `plainRuleBox` and `layPlainRule` in `src/ui/pointed-rule.ts`; `layPlainRules` in `src/ui/binders/results.ts`,
+  called by `bind` after the pointed rules, for the rule of the gold's sum alone.
+- PICK 3 (rule 24; the kit's row: "it reads as a rule from 2 pt of height, and the boxes of today are 1 pt
+  high: the box is the laying rev's"): THE PLAIN RULE IS AS THICK AS THE POINTED RULE'S ARM WOULD BE IN THE BAND
+  ITS FILE GIVES IT: the band's height times the share the plain rule's picture is of the arm's, both as made
+  (the register's sizes; 44 of 155 today), its middle on the hairline's middle, its ends the hairline's.
+  Reason: the plain rule was made by script of the arm's own rows, so the two rules of one screen (the pointed
+  one under the title of Defeat, the plain one over the gold) are of one thickness by the same law, and no
+  figure is typed. MEASURED: 1.70 to 3.12 units high over the 72 files. The kit builder said no no (6:15 PM MT).
+- PICK 4: the hairlines over the rows of the damage, under its head and under its pill stay by code. Reason:
+  the list names the rule over the gold block alone, and a painted rule over every row would be a new look of
+  the list that nobody ordered.
+- NOT MINE: the third rule the kit's row waits for (`evolve_fuse_choice`.146).
+
+### The war chest line's pill (chest.283)
+
+- MY WORD OF 3:07 PM MT WAS WRONG FOR THIS LINE ("chest.283 BUILT: pill.dark on the gold plate"): the kit's pill
+  I named is the gold plate under it; the war chest line's own pill was still drawn by code (found at 6:32 PM
+  MT while I wrote the struck file, said to both keepers).
+- A player of level 1 does not meet it (READ: a war chest is dropped by a boss of the role Runner alone,
+  `src/sim/boss/index.ts` l.3686, and `src/data/levels.json` holds a Runner in the first land on its 4th, 7th
+  and 8th level).
+- WHAT WAS THERE (MEASURED, the red test on 65ef7e77: 1 failed, 4 passed of 5): 12 carried files hold 12 pills
+  by code (the composer's mark `STAND-IN: pill.dark.`), 24 faults.
+- WHAT IS BUILT: `WAR_PILL` (the kit's row `pill.dark`, a plate asked by the chest, held through a run, NOT
+  JUDGED) and `layWarPills` in `src/ui/binders/chest.ts`, called by `bind` after the name's ribbon: the pill
+  wears the kit's plate in its own box; its ground, line, corner and note go; its words stand where the file
+  lays them; whether it is shown stays the war chest's. MEASURED: 5 passed, 0 faults; 1,381 other elements of
+  those files, 0 moved.
+- PICK 6 (rule 24; pick 5 is the four skips lifted): found by the composer's mark, as the ribbon is. Reason: the same as pick 1.
+
+### The merge of main c0a13e39 and parts/PARTS.json (a finding for whoever merges after me)
+
+- `git merge -X no-renames` of main into a head that holds the kit's 31f07c9c: one conflict, parts/PARTS.json.
+  I closed it by main's side and `npm run parts` (663e2fac). THAT WAS NOT WHOLE: the tool never moves a state,
+  so the 24 screens the kit's side held built stood a stand-in again and tests/tools/parts-screens.test.ts was
+  red (MEASURED: 1 failed). 988fef8a puts them back by the tool's own word, `npm run parts -- --state`, the 24
+  ids read from 000b58a9's file; no other state moved. The keeper of what is owed holds it as a row (rev 224).
+- The same at the merge of KIT 121 (a6766893): closed by my side and the tool; read part by part against the
+  kit's file: no part the kit held built stands a stand-in here (0).
+
+### My struck file (parts/struck/screens_helper_2.tsv)
+
+- 15 built, each with the test that holds it: chest.280, .281, .282, .283, .284, .285, defeat.97, .98,
+  pause.142 to .145, restart_confirm.93, settings.174, victory.103. 6 gone, each with its reason: chest.286,
+  .287, defeat.99, victory.104, .105, settings.171. Left a stand-in: settings.170 (the kept menu landscape,
+  the app builder's), settings.172 (the lined well, the scaffold builder's piece), settings.173 (the scroll's
+  thumb, the app builder's). `npm run parts -- --check` PASS.
+- A FINDING IN THE KEEPER'S TEST: the first struck file turned tests/tools/parts.test.ts red ("never moves a
+  state", l.309: a fresh register expected every part a stand-in). Said to the keeper at 6:36 PM MT; cured by
+  him in 5d23f2cf (agent/parts), named to me to merge under, merged at 016667a4. NOT TAKEN BY THE LEAD when I
+  merged it: said in my mail.
+- STATED, not MEASURED: that the named tests prove the line built in a player's eye (the form's own word:
+  "that is the owner's word and the lead's look"). pause.142 to .145, restart_confirm.93 and settings.174 name
+  the kit's test that holds every icon a carried layout names a picture of the kit.
+
+### Other owners' things met on this head
+
+- tests/world/kit/ui_kit.hands.test.ts (the kit's) is red in a sparse clone that holds no references/: two
+  scripts read two pictures of references/approved. Said to the kit builder at 7:07 PM MT; his cure rides his
+  child of KIT 121 (his word, 7:10 PM MT). In my clone the two pictures were written into the tree by
+  `git show` (not committed; references/ is not mine) and the test passes (6 of 6).
+- tests/ui/binders/codex_bestiary.test.ts, 2 failed on KIT 121's swap of panel.frame: G3's, his cure is one
+  line of tests/ui/binders/codex_band.json over the kit's child (his word, 7:09 PM MT).
+- tests/ui/frame-faces.test.ts, 1 failed, and `python3 tests/ui/frame-faces.py --check` exit 1 on KIT 121's
+  pictures: G3's table src/ui/frame-faces.json; said to him by test name with this head.
+- G3's finding of 7:37 PM MT on a screen of mine, a row asked of the keeper by him with me as owner: on Upgrades,
+  the wide window, Text 125, the price of a row stands 7.2 px above the middle of the room its pips leave it
+  (4 rows a look, 12 fixed looks and the road: 48 + 48 words; his measure, STATED here). A sister of O2129; my
+  c788a5d3 cured the upright phone only. Not in this head; a red test first when I take it.
+- The lined well (settings.172): the scaffold builder's ONE sha; I lent him the `ruled(` places of
+  tests/ui/binders/settings.test.ts for it (7:08 PM MT). His sha d80a2107 (agent/signs-b-b319-well, over
+  my 2f66ce1e, five files) is READ: on the computer the top line of the well's rim is all but lost (59 of 62
+  computer wells have the top on a half unit; his measure, his pictures). MY CALL (rule 24, 7:20 PM MT): the well
+  does not ride this head: a three-sided rim on the computer is a fault a player sees on the first Settings look.
+  The cure is the painter's (src/ui/paint.ts, the screens app builder's): he took it (7:23 PM MT; a nine-slice
+  frame's four edges on whole px, red first; about 11:30 PM MT, his word). The well and that line ride my next
+  head; settings.172 is struck then.
+- The lead's s2u (6:38 PM MT): the composing of controller_lost at text 125 and 150 on the two phones is mine
+  after this head; the app builder's list of the four files that lack a piece is read (6:39 PM MT).
+
+### A slip of mine, said as the rule asks
+
+- Two stamps of this session were TYPED, not read: "5:59 PM" in my mail to the kit builder and "6:14 PM" in my
+  mail to G3; the clock read about 6:05 PM at the second. Every stamp since is from `TZ=America/Boise date`.
+- I pushed 2f66ce1e before the trailer check; run right after: no commit of the 75 over c0a13e39 lacks it.
+
 ## THE RESULTS' FOLD (O1820, O1821): the thing the foot cuts by a little stands whole (Dec 9, 2026, 5:19 PM MT, clock read)
 
 Rows O1820 and O1821 of the list of what is owed (rev 220), mine by the lead's rule 24 (6) of Dec 9, 1:08 PM MT
