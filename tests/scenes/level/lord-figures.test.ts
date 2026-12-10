@@ -121,7 +121,9 @@ describe('the false figures of a lord are laid as bodies of their look, washed (
   }, TEST_MS);
 
   it('where no painter answers the look in the lord\'s form, where the list is empty and where the key is absent: no figure', () => {
-    for (const m of [made(undefined, false), made([]), made(null)]) {
+    // Each made and read in its turn: the first is read before the others name their painter.
+    for (const make of [() => made(undefined, false), () => made([]), () => made(null)]) {
+      const m = make();
       for (const share of SHARES) expect(figuresOf(m.model.list(m.state, share)).length).toBe(0);
     }
   }, TEST_MS);

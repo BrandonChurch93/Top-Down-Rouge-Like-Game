@@ -56,7 +56,7 @@ import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
-import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, rowFiguresOf } from './row-figures';
+import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
@@ -551,7 +551,7 @@ export class SceneModel {
   private readonly wallSolids: WallSolid[] = [];
   private readonly wallSolidsMade: WallSolid[] = [];
   /** The figures of the rows in this picture (row-figures.ts), the highest first; used again from picture to picture. */
-  private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1 }[] = [];
+  private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }[] = [];
   /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
   private readonly patchFades = new PatchFades();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
@@ -4212,6 +4212,21 @@ export class SceneModel {
     // is; after the kegs of the same place in the order. Only where a painter answers the regular look.
     const figures = this.rowFigures;
     let figuresCount = 0;
+    const putFigure = (x: number, y: number, r: number, look: string, facing: 1 | -1, form: EnemyForm): void => {
+      let at = figures[figuresCount];
+      if (!at) {
+        at = { x: 0, y: 0, r: 0, look: '', facing: 1, form: FIGURE_FORM };
+        figures.push(at);
+      }
+      at.x = x; at.y = y; at.r = r; at.look = look; at.facing = facing; at.form = form;
+      figuresCount++;
+      // The highest first, a figure after those of its own height listed before it: put in its place as it comes.
+      for (let k = figuresCount - 1; k > 0 && figures[k - 1]!.y > figures[k]!.y; k--) {
+        const up = figures[k - 1]!;
+        figures[k - 1] = figures[k]!;
+        figures[k] = up;
+      }
+    };
     for (const h of state.hazards) {
       const row = rowFiguresOf(h);
       if (row.length === 0) continue;
@@ -4221,27 +4236,28 @@ export class SceneModel {
         if (look === null) continue;
         const r = figureRadius(f.body);
         if (!seen(f.x, f.y, r)) continue;
-        let at = figures[figuresCount];
-        if (!at) {
-          at = { x: 0, y: 0, r: 0, look: '', facing: 1 };
-          figures.push(at);
-        }
-        at.x = f.x; at.y = f.y; at.r = r; at.look = look; at.facing = facing;
-        figuresCount++;
-        // The highest first, a figure after those of its own height listed before it: put in its place as it comes.
-        for (let k = figuresCount - 1; k > 0 && figures[k - 1]!.y > figures[k]!.y; k--) {
-          const up = figures[k - 1]!;
-          figures[k - 1] = figures[k]!;
-          figures[k] = up;
+        putFigure(f.x, f.y, r, look, facing, FIGURE_FORM);
+      }
+    }
+    // THE FALSE FIGURES OF A LORD (row-figures.ts, lordFiguresOf; BossFight.figures, B14; row O760): each a
+    // body's item as a row's figure is, in the form and the size of the fight's own body, facing as it says.
+    const falseFigures = lordFiguresOf(state.boss);
+    if (falseFigures.length > 0) {
+      const lord = enemyById(state, state.boss!.enemyId);
+      if (lord) {
+        for (const f of falseFigures) {
+          const look = figureLook(f.body, lord.form);
+          if (look === null || !seen(f.x, f.y, lord.radius)) continue;
+          putFigure(f.x, f.y, lord.radius, look, f.facing, lord.form);
         }
       }
     }
     let figuresLaid = 0;
     const strength = figuresCount > 0 ? figureStrength() : 0;
-    const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1 }): void => {
+    const layFigure = (f: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }): void => {
       const it = this.item('enemy', FIGURE_ID, f.x, f.y, f.r);
       it.look = f.look;
-      it.form = FIGURE_FORM;
+      it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
     };
@@ -5994,8 +6010,8 @@ export class SceneModel {
    *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
    *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
    *  - A solid prop (pikes) is a raised solid of the field when the field laid it (LordProp.barrier): it
-   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
-   *    drawn by the scene: NOT DONE). Neither is laid here.
+   *    stands in state.field.barriers and is drawn from there (list: the raised solids); a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14:
+   *    laid among the bodies, row-figures.ts, lordFiguresOf). Neither is laid here.
    *  - Every other prop.
    *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
    *    Sovereign's 'rim' is one, game-plan/ENEMIES-lords.md l.409, and src/sim/contract/types.ts l.1053 to
