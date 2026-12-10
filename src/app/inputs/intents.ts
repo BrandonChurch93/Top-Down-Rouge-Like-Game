@@ -4,6 +4,7 @@
 import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
+import { TURN } from '../../ui/binders/g2/turn';
 import { settingControl } from '../../ui/binders/settings';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
@@ -18,7 +19,9 @@ export type Intent =
   | { kind: 'focus'; step: 1 | -1; across?: boolean }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
-  | { kind: 'tab'; step: 1 | -1 };
+  | { kind: 'tab'; step: 1 | -1 }
+  /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
+  | { kind: 'turn'; step: 1 | -1 };
 
 export interface ControlLike { id: string; enabled: boolean; aside?: boolean }
 
@@ -160,6 +163,15 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       }
       if (screen.id !== 'pause') return 'none';
       return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
+    case 'turn': {
+      // GAME-PLAN-settings.md l.295, "Store, Outfitter, Loadout, Stable | Turn the plinth": the key and the
+      // trigger are the tap on the curved arrow of that way, where the screen shows it and it takes a press
+      // (src/ui/binders/g2/turn.ts); on every other screen, and where nothing stands on the plinth, nothing.
+      // PICK (GAME-PLAN-settings.md l.295 names the step and no focus): the focus stays where it is, the
+      // press being on no control in focus.
+      const arrow = intent.step > 0 ? TURN.right : TURN.left;
+      return has(arrow) ? core.act(arrow) : 'none';
+    }
     case 'pause':
     case 'back':
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).
