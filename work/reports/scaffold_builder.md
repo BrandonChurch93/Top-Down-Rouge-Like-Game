@@ -1,5 +1,41 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 9, 2026, 11:13 PM MT: sb9, O1131 TAKEN AS MY OWN PICK AND CURED (67a96c66, red first): A PAGE THAT COULD NOT SAVE KEEPS ITS TEMPORARY PROGRESS WHEN ITS CLAIM GOES
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
+
+**The head:** 67a96c66fba7930606aed8ffb4fa001aec0bf70e on `agent/signs-b-b319`, two commits over my last (cd06a242): 3bfa4d0a (red), 67a96c66 (the cure). `git diff --numstat cd06a242 67a96c66`: `src/app/save/saves.ts` 29 added, 4 removed; `tests/app/save/tabs.test.ts` 60 added, 0 removed. Both paths are mine. No expect of another agent's test moved, no skip and no todo added. Main c0a13e39 is still not merged under (the lead's disk word of 6:26 PM).
+
+**Why this row.** The keeper's rev 230 (8489affb, read with no pack) lists two rows of mine that wait on nothing, O1110 and O1968, and both were dealt with before that rev was read (cd06a242, taken by the lead at 10:32 PM). Of my other 20 rows one named nobody to wait on: O1131, "UNKNOWN: whether it is owed: V1 names it not ruled and asks nobody". Under rule 24 I took it as a question inside my own piece and answered it by a measure.
+
+- THE CASE: a page holds the claim, its store stops taking writes in the middle of its session (banner, memory ahead of the store), and another page takes the profile by Take over.
+- WHAT I MEASURED on cd06a242 (the two tests of 3bfa4d0a, red): the page went to "elsewhere" and wrote nothing, which holds; and it read the store over its memory, so the wallet it held beyond the store was gone (expected 2, got 1), and its export code was the stored profile's. Both tests failed at that line and at no line before it.
+- THE PLAN (exact-rules l.131, H7, READ): "If shared progress changed while blocked, do not overwrite it automatically; offer export of temporary progress or return to the existing saved profile." So the row is owed: nothing was overwritten, but the temporary progress was thrown away with no export left to offer.
+- A NEIGHBOUR ALREADY DECIDED THE SAME WAY: `handOver` (the page that hears the asking and cannot save) lets the claim go and keeps its memory for the export; tabs.test.ts holds it. The page that did not hear got the other treatment only because it slept.
+- THE PICK (written at `lose()` in saves.ts): a page that stood under the banner when its claim went is not read again from the store. It reads only and writes nothing, as every page that lost the claim; its memory and its export stay; `open()` or a Take over is the return to the saved profile. A page that could save is read again, as before.
+- THE TENSION I DID NOT RESOLVE BY RULE, ONLY BY PICK: H6 (l.129) gives a page that reads only "the last saved menu and settings" and disables "exporting new progress" there; it names no page that could not save. I held H7 for that page, as `handOver` does.
+
+**The chain:**
+- 3bfa4d0a, red, tsc 0: two tests, 2 failed. (1) the claim taken from a page that sleeps under the banner; (2) the same found at a write: the page hears neither the asking nor the browser's word, its store answers again, and Retry save finds the claim gone (answer `saved false, why held`).
+- 67a96c66, the cure: `lose()` notes whether the page could not save (status "cannotSave", or Retry save writing memory after the store answered again); where it could not, the store is not read over memory. Both tests green.
+- TEETH, each put back byte for byte: every page made to keep its memory: 2 older tests red (addendum 012 rule 6 beside J20; the suspended old tab), so the bound "a page that could save is read again" is held by tests that were there. The Retry half taken out: test (2) red, test (1) green.
+
+**MEASURED on 67a96c66, niced 15, one at a time, nothing else running beside each:**
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app/save`: 9 files passed, 220 tests passed, 0 failed (218 before, plus the two).
+- `tests/app` without the save folder: 112 files passed, 1,679 passed, 1 todo, exit 0.
+- The quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal): 69 files passed, 1,028 passed, 3 expected fail, exit 0.
+- In a real browser: `node tests/app/save/page-check.mjs` ALL PASS, exit 0; `frozen-tab-check.mjs` ALL PASS, exit 0; `hidden-page-check.mjs` ALL PASS, exit 0. The last two were not run for cd06a242; they are run here because the cure stands on the path of a lost claim.
+- `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole `npm test`, the build, `npm run replay`, the gate, old-build-check.mjs.
+
+**NOT DONE, and whose it is:**
+- The app does not offer the export on such a page. READ on my head: `src/app/trouble.ts` gives status "elsewhere" the banner `other_tab` (Take over), and `src/app/core.ts` l.1598 refuses the Settings export where the page reads only. So the save now keeps the temporary progress and its code, and no control of the page reaches it. That is not my path; one line to the keeper names it as a row.
+- UNKNOWN: whether Brandon wants that page to show its own unsaved wallet or the stored one while it reads only. The pick shows its own, as the neighbour does.
+- A Take over from that page returns it to the stored profile with no question asked: the temporary progress is then gone. H7 names that return as one of the two offers; nothing asks the player which.
+
+Free disk 3,625 MB. STILL OWED BY ME: warlord-la8.ts back after J2's child; O1360 with the lead; the lined well (d80a2107) waits on the painter's line; no gate until the lead names a head.
+
 ## Dec 9, 2026, 10:23 PM MT: sb7, THE TWO ROWS THAT WAIT ON NOTHING: O1110 CURED (08a91835, red first), O1968 DONE AND RIDING B2
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
