@@ -27,6 +27,7 @@ import { landRuleAttack, landRuleAttackNumber, views } from '../../../src/data/i
 import type { LandRuleAttackCard, LandRuleAttackMeasure } from '../../../src/data/index';
 import { FORMATION_RULE, fileMost, fileRelease, parallelLancers } from '../../../src/sim/enemies/formation';
 import { GLAMOUR_RULE, glamourMeasures, lessonCap } from '../../../src/sim/enemies/glamour';
+import { COUNT_WORDS } from '../../../src/sim/enemies/reads';
 
 /**
  * The time limit of one test of this file, in the machine's milliseconds (the lead's rule of Dec 4, 2026,
@@ -100,6 +101,19 @@ describe('the land rules\' hands ask the data for their measures by name (the ma
 
   it.fails('EXPECTED FAIL O2597 (the cure is the land rules\' builder\'s, in src/sim/enemies/formation.ts, `parallelLancers`): the most parallel Lancers of the Geometric Formation is the one that stands in the data\'s place', () => {
     expect(parallelLancers()).toBe(landRuleAttackNumber(cardOfRule(FORMATION_RULE), 'parallelLancers'));
+  }, READS_MADE_DATA_MS);
+
+  // BEFORE THE HANDS TURN TO THE DATA (O2597): the three counts the cards write in a word. The data's number,
+  // unmoved, is the count of the word the card writes where the hand reads it today, so the turn moves no number.
+  it('the three counts a card writes in a word: the data\'s own number is the count of the card\'s word', async () => {
+    const real = await vi.importActual<typeof import('../../../src/data/index')>('../../../src/data/index');
+    for (const [rule, name, words] of [[GLAMOUR_RULE, 'lessonCap', /cap (\w+) in lessons/], [FORMATION_RULE, 'fileMost', /up to (\w+) bodies per file/], [FORMATION_RULE, 'parallelLancers', /at most (\w+) parallel Lancers/]] as const) {
+      const card = cardOfRule(rule);
+      const when = real.enemyCards.find((c) => c.heading === card)?.fields['When']?.raw ?? '';
+      const word = words.exec(when)?.[1];
+      expect(word, `${rule} ${name}`).toBeDefined();
+      expect(COUNT_WORDS[real.landRuleAttackNumber(card, name)], `${rule} ${name}`).toBe(word);
+    }
   }, READS_MADE_DATA_MS);
 
   it('every name the view holds for the two cards is counted here: asked by its hand, owed by its hand, or another hand\'s', () => {
