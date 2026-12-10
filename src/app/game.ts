@@ -20,6 +20,7 @@ import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
+import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
@@ -83,6 +84,7 @@ import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
+import { revivePatch } from '../ui/revive-patch';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -1017,6 +1019,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
+    // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
+    // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
+    // holds for as long as the screen is laid.
+    if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: revivePatch(laid.elements, state.rider.pos, state.view, lay) };
     // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);

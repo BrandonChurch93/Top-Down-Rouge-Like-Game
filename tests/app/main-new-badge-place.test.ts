@@ -11,9 +11,12 @@
 // the word's box the plate's box), on Main's entry to the Store: between STORE's two sides, its middle to the
 // right of STORE's middle, across STORE's upper edge (its top above the edge and its foot below it). And the
 // Main of a profile with nothing owed and nothing new draws no badge.
-// The Main that draws it here is the one with a presentation owed: the only Main the core reaches today that
-// holds the badge (the core's account holds no ride kept, so no Main with the Resume card); when the binder binds the badge to the Store's new things this
-// file's account is the one line to change.
+// The Main that draws it here is the one of an account with BOTH a presentation owed and a found weapon revealed
+// and not yet seen (tests/app/main-new-badge.ts `ACCOUNTS.both`; the second screens' helper's word of Dec 10,
+// 2026, 7:55 AM MT, passed by the screens and app builder at 9:30 AM: the account of this line is `fresh` or
+// `both` under his `MainView.fresh` of O2418). `both` is taken since it draws the badge on either side of that
+// cure: before it Main holds the badge where a presentation is owed (the only Main the core reached then that
+// held it), after it where the Store holds a new thing.
 // PICK (game-plan/SCREENS-menus.md l.113, "gold `NEW` over Store"): "over" is held as the place the carried
 // files give it in every window and at every Text size (across STORE's upper edge, right of its middle), no
 // distance of it; the mark itself stays Brandon's to pass (LR430 (4), LR382, LEAD-RULINGS.md l.553 and l.505).
@@ -33,7 +36,7 @@ describe('where Main draws NEW it stands on the upper right of STORE, once, on i
   for (const window of WINDOWS) {
     for (const scale of textScales()) {
       it(`${window} at Text size ${pctOf(scale)}: the badge is on STORE, across its upper edge, right of its middle`, () => {
-        const core = mainOf(window, ACCOUNTS.owed, pctOf(scale));
+        const core = mainOf(window, ACCOUNTS.both, pctOf(scale));
         const screen = composed(core);
         const store = screen.controls.find((control) => control.id === STORE)!.drawn;
         const said = badges(core);
