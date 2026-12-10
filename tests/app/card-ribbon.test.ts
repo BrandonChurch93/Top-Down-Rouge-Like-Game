@@ -42,7 +42,7 @@ const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_to
 /** The rounding of the sums of a layout's boxes, in its units. */
 const HAIR = 1 / 100;
 const [X, , WIDTH, HEIGHT] = [0, 1, 2, 3] as const;
-/** The sides of a row's `face`, and the two words of its `face_inset` (tests/world/kit/ui_kit.hands.test.ts). */
+/** The sides of a row's `face` (left, top, right, bottom), and the figure of its `face_inset` that R209 lays at each end ("the face's inset 23 px each end"): the first of the two. */
 const [LEFT, , RIGHT] = [0, 1, 2, 3] as const;
 const ALONG = 0;
 const ENDS = [LEFT, RIGHT].length;
