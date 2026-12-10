@@ -65,7 +65,7 @@
 // nothing of it (R89: the boss imports nothing of src/sim/enemies).
 //
 // WAITS: nothing.
-import { cardOverride } from '../../data/index';
+import { cardOverride, landRuleAttackNumber } from '../../data/index';
 import type { BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
@@ -120,23 +120,20 @@ const FILE_CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
  * holds the three to one word.
  */
 export const FILE_KEY = 'file';
-/** The count words of the plan's sentences, each at the place of its count: words, no measures. */
-const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
-
 /**
  * What the rule's card says of a file (l.605, its When): the body that comes in files ("Marble Acolyte may
  * use the waves' rostered column budget"), how many a file holds ("up to three bodies per file") and how
- * far apart ("0.80 L apart along the grid bearing": the first length of the When, read by its place). The
- * same three sentences the director reads for the waves (src/sim/director/file.ts).
+ * far apart ("0.80 L apart along the grid bearing"). The count and the spacing are asked of the data by the
+ * card's own names of them (views.landRuleAttacks, `fileMost` and `fileGap_L`; the keeper's row O2615): no
+ * word of the card is read for them by a pattern or by its place. The body's name is read off the When as
+ * the director reads it for the waves (src/sim/director/file.ts).
  */
 export function fileOfCard(data: Ctx['data']): { body: string; most: number; gapL: number } {
   const when = data.tables.enemyCards.find((c) => c.heading === FILE_CARD)?.fields['When'];
   if (!when) throw new Error(`The data holds no card "${FILE_CARD}" with a When`);
   const body = /^(.+?) may use the waves' rostered column budget/.exec(when.raw)?.[1];
-  const most = COUNT_WORDS.indexOf(/up to (\w+) bodies per file/.exec(when.raw)?.[1] ?? '');
-  const gapL = when.measures.find((m) => m.unit === 'L')?.value;
-  if (!body || most < 0 || gapL === undefined) throw new Error(`The card "${FILE_CARD}" names no body, no count or no spacing of a file in its When`);
-  return { body, most, gapL };
+  if (!body) throw new Error(`The card "${FILE_CARD}" names no body of a file in its When`);
+  return { body, most: landRuleAttackNumber(FILE_CARD, 'fileMost'), gapL: landRuleAttackNumber(FILE_CARD, 'fileGap_L') };
 }
 
 /** A file of a call: its number (-1 until its first body is born), its bearing, and the places of its bodies, the first first. */
