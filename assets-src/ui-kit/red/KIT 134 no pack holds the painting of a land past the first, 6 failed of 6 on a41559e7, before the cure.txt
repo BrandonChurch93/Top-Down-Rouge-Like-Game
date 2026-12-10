@@ -1,0 +1,114 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lands.test.ts (6 tests | 6 failed) 71ms
+   ❯ the paintings of the lands the menus' pack does not hold (O2616) (6)
+     × holds a picture of every land of the data in one pack and in one alone: the menus' pack or the kit 15ms
+     × ships each as the approved key picture of its land whole, at its own size: a piece held with the menus, from a byte copy of the approved picture held to that folder's list of hashes 2ms
+     × is waited for by the screens whose carried files lay the saved run's land, no more and no fewer 3ms
+     × is answered by the page at every place of the saved run's land in every carried file, once the binder has named the land: the file of the row, a file of the site 5ms
+     × holds in the folder what the script writes and nothing else 16ms
+     × the kit's own script finds every copy what its take gives now, where python3 with Pillow answers 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > holds a picture of every land of the data in one pack and in one alone: the menus' pack or the kit
+AssertionError: picture.LA2: in the menus' pack false, in the kit false: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.lands.test.ts:101:194
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > ships each as the approved key picture of its land whole, at its own size: a piece held with the menus, from a byte copy of the approved picture held to that folder's list of hashes
+AssertionError: picture.LA2: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.lands.test.ts:111:25
+    109|       const name = `${WHOLE}${code}`;
+    110|       const row = parts[name];
+    111|       expect(row, name).toBeDefined();
+       |                         ^
+    112|       expect(row!.kind, name).toBe(KIND);
+    113|       expect(row!.status, name).toBe(STATUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > is waited for by the screens whose carried files lay the saved run's land, no more and no fewer
+AssertionError: picture.LA2: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "abandon_confirm",
+-   "main_menu",
+-   "resume_panel",
+-   "save_notices",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.lands.test.ts:145:61
+    143|     for (const code of owed) {
+    144|       const name = `${WHOLE}${code}`;
+    145|       expect([...(laid[name]?.screens ?? [])].sort(), name).toEqual(wa…
+       |                                                             ^
+    146|       expect([...(parts[name]?.awaited_by ?? parts[name]?.asked_by ?? …
+    147|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > is answered by the page at every place of the saved run's land in every carried file, once the binder has named the land: the file of the row, a file of the site
+AssertionError: abandon_confirm/abandon_computer.json: Resume card picture, LA2 picture: no pack holds the row, the place stays its plate: expected null not to be null
+ ❯ tests/world/kit/ui_kit.lands.test.ts:162:131
+    160|         const answer = menuPicture(shown, committed, sheets, screen);
+    161|         expect(answer?.row, `${screen}/${file}: ${shown.name}`).toBe(n…
+    162|         expect(answer?.address ?? null, `${screen}/${file}: ${shown.na…
+       |                                                                                                                                   ^
+    163|         expect(answer!.address, `${screen}/${file}: ${shown.name}`).to…
+    164|         expect(existsSync(join(ROOT, SITE, answer!.address!)), `${scre…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > holds in the folder what the script writes and nothing else
+Error: ENOENT: no such file or directory, scandir 'assets-src/ui-kit/lands'
+ ❯ tests/world/kit/ui_kit.lands.test.ts:172:12
+    170|
+    171|   it('holds in the folder what the script writes and nothing else', ()…
+    172|     expect(readdirSync(dir).sort()).toEqual([RECORD, SCRIPT, ...owed.m…
+       |            ^
+    173|     expect(Object.keys(said()).sort()).toEqual(owed.map((code) => `${W…
+    174|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.lands.test.ts > the paintings of the lands the menus' pack does not hold (O2616) > the kit's own script finds every copy what its take gives now, where python3 with Pillow answers
+AssertionError: python3: can't open file 'assets-src/ui-kit/lands/make.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/world/kit/ui_kit.lands.test.ts:179:54
+    177|   it.skipIf(!pillow)('the kit\'s own script finds every copy what its …
+    178|     const ran = spawnSync('python3', [join(dir, SCRIPT), '--check'], {…
+    179|     expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+       |                                                      ^
+    180|     expect(ran.stdout).not.toContain('WRONG');
+    181|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  15:06:28
+   Duration  6.59s (import 77%, transform 21%, tests 1%)
+
