@@ -380,8 +380,10 @@ function comingPaint(ask: ComingHoldAsk, x2: number, y2: number): boolean {
  * The rulings it holds are told where the list asks it (list(), the gold cue: ACROSS HIS WAY, 2:52 AM MT;
  * UNDER THE TOP, 3:31 AM MT; ON THE PLAN'S BORDER, 4:55 AM MT): at each edge the inner of the plan's border
  * (kinds.ts, edgeMarkerInsetsL) and of the hold across his way (his radius; under the top on a level way
- * the marks' painter's comingTopL, his radius at the least). A field narrower than its two holds: its
- * middle. `out` is written and given back (the list hands its own, so that a picture makes no object).
+ * the marks' painter's comingTopL, his radius at the least). A field narrower than its two holds: the place
+ * midway between the two (heldBetween; the field's own middle where the two holds are alike, as across they
+ * are; tests/scenes/level/coming-hold.test.ts, row O2331 (b)). `out` is written and given back (the list
+ * hands its own, so that a picture makes no object).
  * THE PARTS OVER THE FIELD (the lead's order of Dec 9, 2026, 7:00 AM MT, S1, row O2289, on the marks'
  * painter's measure of a made ride at 1920 by 1080, where the tray of slots hangs 69 px under the strip's
  * foot at the upper left and lay over a cue held there: "the hold of the cues place stands clear of every
