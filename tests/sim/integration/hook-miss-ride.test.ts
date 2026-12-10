@@ -1,0 +1,281 @@
+// THE HOOK MISSES THE KNIGHT WHO MOVES FROM ITS FRONT, ON THE REAL LOOP: the player's half of the Swarmer's
+// Hook (row O1940 of work/OWED.md; named NOT HELD in the sibling hook-ride.test.ts: "that the knight who
+// moves from its front is missed (l.87)").
+// THE PLAN'S LINES, game-plan/ENEMIES-behaviours.md:
+//   l.81: "No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.70 s.";
+//   l.84: "**Strike**: 0.10 s, 0.75 L reach, 55-degree full Cone, Graze."; "it does not hit beyond the
+//     Cone.";
+//   l.87: "**Rider answer**: Move away from its front when it halts and loads the swing, or ride past the
+//     flank before it lands (LR467 (8)).".
+// The lesson of minute zero stands on it: the wind-up is the only warning a regular gives, so the time of
+// the wind-up has to be enough to ride out of the cone, and a knight who does must not be hit by it.
+// THE RIDES, on the bed's first level at a view of 1 BY NAME (ZOOM_NONE: no clause here is of the view; the
+// lead's rule of Dec 5, 2026, 7:56 PM MT), every module the real one, the knight kept alive, each seed of
+// the bed. THE SCOUT stands from the first step on, and every Hook of a regular is watched on him. THE
+// HALT is a Hook of the scout's ride that was spent on him on the first step of its strike. A TWIN
+// stands as the scout does until the halt's first step: the same inputs on the same seed, so the same
+// state, body and wind-up; at his very next asking and at every one after it he rides one way of the grid
+// that does not lead back at the body (none against the Hook's bearing, which points from the body at
+// him): away from its front. The twins are tried in their order, the scout's Hooks as they came and for
+// each the ways from the nearest to the bearing on, until one's body lives to the end of its strike with
+// nothing but the Hook between its cone and the twin. A twin whom every hit is turned from on the first
+// step of the strike (State.rider.safetyUntil: another body hit him on his way, or a hand opened), or who
+// takes a hit on a step of the strike with the cone still standing, proves nothing of this cone: he is
+// passed over and counted, as l.87 has it, "In a crowd, clear a riding lane rather than entering a second
+// body". A twin whom the cone itself hits is NOT passed over: he is the halt, and the clause of l.84 is
+// red on him. The twins tried have a bound.
+// One clause a test:
+//   the scout's ride is whole: Hooks came to their strike on him and some were spent on him;
+//   the twin's ride is whole: a halt and a way were found within the bound; it is the scout's Hook (the
+//     body, the first step, the knight's place on it); the way does not lead back at the body; he answered
+//     inside its wind-up; its strike ran its steps and he was open to a hit on each;
+//   l.87, the twin who stood: the Hook hit the knight who stands: its cone was gone on the first step of
+//     its strike and the count of hits he took rose on that step;
+//   l.87, "Move away from its front when it halts": on every step of the strike the knight who rode away
+//     is further from the body than the cone's reach and the radius he is hurt in;
+//   l.84, "it does not hit beyond the Cone": the cone of that strike stands, hurting and not spent, on
+//     every step of the strike: it missed him;
+//   and the bed's guards find no fault on either ride.
+// HOW A HIT IS READ, with no file of the rider or the enemies: a strike's cone hurts once (Hazard.once of
+// src/sim/contract/types.ts) and is taken out when it is spent, so a cone that is gone on the first step
+// of its strike, on a step that raised state.stats.hitsTaken, was spent on the knight; a cone that stands
+// in the phase 'live' to the strike's last step hit nobody.
+// NOT HELD HERE: "or ride past the flank before it lands"; a turn later in the wind-up than its first
+// sample; a way that leads back at the body; the least ride that clears the cone; which lane of a crowd
+// is clear (the twins that met a second body are counted, not judged); what the hit costs and its knockback
+// (l.85); an elite's Hook, whose mark is the warning; other levels; a real thumb.
+// No number of the game is typed: the times and the reach are the plan's, read from the data; the radius is
+// the setting's; the card is named by its data id; the ways are sums of the steer's own grid; the seeds are
+// the bed's; every count is of what the rides met.
+import { describe, expect, it } from 'vitest';
+import { hypot } from '../../../src/core/math';
+import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
+import { NO_TICK, STEER_GRID, ZOOM_NONE, ticksOf } from '../../../src/sim/index';
+import type { InputBody, RunStart, State } from '../../../src/sim/index';
+import { BED_SEEDS, StandRider, bedRun, level, start } from './bed';
+import type { BedRider } from './bed';
+import { rideLimit } from './limits';
+
+rideLimit();
+
+type Steer = InputBody & { type: 'steer' };
+
+/** Counts of the test, no number of the game. */
+const NONE = 0;
+const ONCE = 1;
+const TWO = ONCE + ONCE;
+/** The card, by its data id (ENEMIES-behaviours.md l.78). */
+const HOOK = 'Hook, Swarmer';
+/** l.81, l.84, l.85: the three times of the card, in steps. */
+const TELL = ticksOf(enemyAttackNumber(HOOK, 'tell_s'));
+const STRIKE = ticksOf(enemyAttackNumber(HOOK, 'strike_s'));
+const RECOVERY = ticksOf(enemyAttackNumber(HOOK, 'recovery_s'));
+/** l.84: the cone's reach, in L. */
+const REACH = enemyAttackNumber(HOOK, 'reach_L');
+/** The radius the knight is hurt in (ENEMIES-behaviours.md l.27, "`rider_hurt_radius_L`"). */
+const HURT = settingNumber('rider_hurt_radius_L');
+/** The steps of the scout's ride: a quarter of the level's length. A bound, not a figure of the rule. */
+const WATCH = Math.floor(ticksOf(level.lengthS) / (TWO * TWO));
+/** The calls a twin may take past the halt's first: twice the card's whole time. A bound, not a figure of the rule. */
+const PAST = TWO * (TELL + STRIKE + RECOVERY);
+/** The most twins of a scout that are tried. A bound of the test. */
+const TRIES = TWO * TWO * TWO;
+/** The eight ways of the grid: each a sum of whole parts of STEER_GRID. */
+const WAYS: readonly Steer[] = [-STEER_GRID, NONE, STEER_GRID]
+  .flatMap((x) => [-STEER_GRID, NONE, STEER_GRID].map((y): Steer => ({ type: 'steer', x, y })))
+  .filter((s) => s.x !== NONE || s.y !== NONE);
+/** How far a way of the grid leads along a bearing, for a way of length 1. */
+function along(w: Steer, dir: Pair): number {
+  return (w.x * dir[NONE] + w.y * dir[ONCE]) / hypot(w.x, w.y);
+}
+/** The ways of the grid that do not lead back at the body (none against the bearing), the nearest to the bearing first. */
+function waysFrom(dir: Pair): Steer[] {
+  return WAYS.filter((w) => along(w, dir) >= NONE).sort((a, b) => along(b, dir) - along(a, dir));
+}
+/** The bed's start at a view of 1 by name, the knight kept alive. */
+const START: RunStart = { ...start, keptAlive: true, fieldZoomStart: ZOOM_NONE };
+
+type Pair = readonly [number, number];
+/** One step of a Hook: the tick, the act's state, how many shapes its body had made stood, whether each hurt, whether the knight took a hit on the step, the tick before which every hit is turned from him (State.rider.safetyUntil, as the step left it), and how far he was from the body. */
+interface Row { tick: number; st: string; laid: number; live: boolean; hit: boolean; safeUntil: number; apart: number }
+/** One Hook: its body, the first step of its wind-up, its bearing, the knight's place on that step, the calls the rider had taken by then, and its steps. */
+interface Hook { id: number; since: number; dir: Pair; him: Pair; calls: number; rows: Row[] }
+
+/**
+ * The knight of this file. He stands, and answers a hand, a chest and the prompt as the other riders of
+ * the bed do (the bed's StandRider). With a halt to answer and a way to ride he rides away from the halt's
+ * first step on: at every asking with no overlay open he sends that way. At every asking that the world
+ * has stepped since the last, he reads every regular's Hook.
+ */
+class HaltRider implements BedRider {
+  private readonly stand = new StandRider();
+  private readonly open = new Map<number, Hook>();
+  private lastTick: number = NO_TICK;
+  private hits = NONE;
+  private calls = NONE;
+  private riding = false;
+  readonly hooks: Hook[] = [];
+  /** The halt as this ride met it, and the world's tick of his first sample of the answer. */
+  met: Hook | null = null;
+  answeredAt: number = NO_TICK;
+
+  constructor(private readonly halt: Pick<Hook, 'id' | 'since'> | null = null, private readonly way: Steer | null = null) {}
+
+  private read(state: State): void {
+    const tick = state.clock.tick;
+    const hit = state.stats.hitsTaken > this.hits;
+    this.hits = state.stats.hitsTaken;
+    const him: Pair = [state.rider.pos.x, state.rider.pos.y];
+    const seen = new Set<number>();
+    for (const e of state.enemies) {
+      const act = e.act;
+      if (e.gone || e.form !== 'regular' || act === undefined || act.card !== HOOK || act.state === 'move') continue;
+      seen.add(e.id);
+      let hook = this.open.get(e.id);
+      if (act.state === 'tell' && (hook === undefined || hook.since !== act.since)) {
+        hook = { id: e.id, since: act.since, dir: [act.dir.x, act.dir.y], him, calls: this.calls, rows: [] };
+        this.open.set(e.id, hook);
+        this.hooks.push(hook);
+        if (this.halt !== null && this.halt.id === hook.id && this.halt.since === hook.since && tick === hook.since) {
+          this.met = hook;
+          this.riding = true;
+        }
+      }
+      if (hook === undefined) continue;
+      const laid = state.hazards.filter((h) => h.ownerId === e.id);
+      hook.rows.push({ tick, st: act.state, laid: laid.length, live: laid.every((h) => h.phase === 'live'), hit, safeUntil: state.rider.safetyUntil, apart: hypot(him[NONE] - e.pos.x, him[ONCE] - e.pos.y) });
+    }
+    for (const id of [...this.open.keys()]) if (!seen.has(id)) this.open.delete(id);
+  }
+
+  inputs(state: State): InputBody[] {
+    if (state.clock.tick !== this.lastTick) {
+      this.lastTick = state.clock.tick;
+      this.read(state);
+    }
+    this.calls += ONCE;
+    if (state.run.overlay !== null || this.way === null || !this.riding) return this.stand.inputs(state);
+    if (this.answeredAt === NO_TICK) this.answeredAt = state.clock.tick;
+    return [this.way];
+  }
+}
+
+/** The steps of a Hook's strike. */
+function strikeOf(hook: Hook): Row[] {
+  return hook.rows.filter((r) => r.st === 'strike');
+}
+
+/**
+ * Whether something else than this Hook stood between its cone and the knight: every hit was turned from
+ * him on the first step of its strike (the step before left safetyUntil later than that step), or he took
+ * a hit on a step of the strike with the cone still standing (a hit of another body, which turns the rest).
+ * A hit of the cone itself is not this: the cone is gone on that step.
+ */
+function turned(hook: Hook): boolean {
+  const strike = strikeOf(hook);
+  const first = strike[NONE];
+  const tells = hook.rows.filter((r) => r.st === 'tell');
+  const before = tells[tells.length - ONCE];
+  if (first === undefined || before === undefined) return true;
+  return first.tick < before.safeUntil || strike.some((r) => r.hit && r.laid === ONCE);
+}
+
+/** What the rides of a seed met: the scout's Hooks that came to their strike and those spent on him; the twins tried and those of them who met a second hit or a hand before the strike was over; the halt on each ride, the way the twin rode, and the faults. */
+interface Met {
+  struck: number;
+  spent: Hook[];
+  tried: number;
+  crowded: number;
+  stood: Hook | null;
+  rode: Hook | null;
+  way: Steer | null;
+  answeredAt: number;
+  scoutSteps: number;
+  scoutFaults: string[];
+  twinFaults: string[];
+}
+
+/** The rides of a seed: the scout, then a twin for each Hook spent on him and each way from it, in their order, until one's body lives through its strike with the knight open to a hit on every step of the Hook; no more than TRIES twins. */
+function ridesOf(seed: number): Met {
+  const scout = new HaltRider();
+  const scoutRun = bedRun(`the Hook's scout, seed ${seed}`, seed, scout, { start: START, capSteps: WATCH });
+  const spent = scout.hooks.filter((h) => {
+    const first = strikeOf(h)[NONE];
+    return first !== undefined && first.laid === NONE && first.hit;
+  });
+  const met: Met = { struck: scout.hooks.filter((h) => strikeOf(h).length > NONE).length, spent, tried: NONE, crowded: NONE, stood: null, rode: null, way: null, answeredAt: NO_TICK, scoutSteps: scoutRun.steps, scoutFaults: scoutRun.faults, twinFaults: [] };
+  for (const halt of spent) {
+    for (const way of waysFrom(halt.dir)) {
+      if (met.tried === TRIES || met.rode !== null) break;
+      met.tried += ONCE;
+      const twin = new HaltRider(halt, way);
+      const run = bedRun(`the Hook's twin who rides away from the step ${halt.since}, seed ${seed}`, seed, twin, { start: START, capSteps: halt.calls + PAST });
+      if (twin.met === null || strikeOf(twin.met).length !== STRIKE) continue;
+      if (turned(twin.met)) {
+        met.crowded += ONCE;
+        continue;
+      }
+      met.stood = halt;
+      met.rode = twin.met;
+      met.way = way;
+      met.answeredAt = twin.answeredAt;
+      met.twinFaults = run.faults;
+    }
+  }
+  return met;
+}
+
+const RIDES = BED_SEEDS.map((seed) => ({ seed, met: ridesOf(seed) }));
+
+describe('the plan\'s words of the Hook', () => {
+  it('are three times, a reach and the knight\'s radius, and none of them is none', () => {
+    for (const n of [TELL, STRIKE, RECOVERY, REACH, HURT]) expect(n).toBeGreaterThan(NONE);
+  });
+});
+
+describe.each(RIDES)('a Hook of the bed\'s first level on a knight who stands and on his twin who rides away at the halt, seed $seed', ({ met }) => {
+  it('the scout\'s ride is whole: Hooks came to their strike on him and some were spent on him', () => {
+    expect(met.scoutSteps).toBe(WATCH);
+    expect(met.struck).toBeGreaterThan(NONE);
+    expect(met.spent.length).toBeGreaterThan(NONE);
+  });
+
+  it('the twin\'s ride is whole: a halt and a way were found within the bound, it is the scout\'s Hook, the way does not lead back at the body, he answered inside its wind-up, its strike ran its steps and he was open to a hit on each', () => {
+    expect(met.tried).toBeLessThanOrEqual(TRIES);
+    expect(met.stood).not.toBeNull();
+    expect(met.rode).not.toBeNull();
+    expect(met.way).not.toBeNull();
+    expect(met.crowded).toBeLessThan(met.tried);
+    const stood = met.stood!;
+    const rode = met.rode!;
+    expect([rode.id, rode.since, rode.him, rode.dir]).toEqual([stood.id, stood.since, stood.him, stood.dir]);
+    expect(along(met.way!, rode.dir)).toBeGreaterThanOrEqual(NONE);
+    expect(met.answeredAt).toBeGreaterThanOrEqual(rode.since);
+    expect(met.answeredAt).toBeLessThan(rode.since + TELL);
+    expect(strikeOf(rode).length).toBe(STRIKE);
+    expect(strikeOf(rode)[NONE]!.tick).toBe(rode.since + TELL);
+    expect(turned(rode)).toBe(false);
+  });
+
+  it('l.87, the twin who stood: the Hook hit the knight who stands: its cone was gone on the first step of its strike and the count of hits he took rose on that step', () => {
+    const first = strikeOf(met.stood!)[NONE]!;
+    expect(first.tick).toBe(met.stood!.since + TELL);
+    expect(first.laid).toBe(NONE);
+    expect(first.hit).toBe(true);
+  });
+
+  it('l.87, "Move away from its front when it halts": on every step of the strike the knight who rode away is further from the body than the cone\'s reach and the radius he is hurt in', () => {
+    const near = strikeOf(met.rode!).find((r) => !(r.apart > REACH + HURT));
+    expect(near === undefined ? '' : `on the step ${near.tick} of the strike he is ${near.apart} L from the body`).toBe('');
+  });
+
+  it('l.84, "it does not hit beyond the Cone": the cone of that strike stands, hurting and not spent, on every step of the strike', () => {
+    const gone = strikeOf(met.rode!).find((r) => r.laid !== ONCE || !r.live);
+    expect(gone === undefined ? '' : `on the step ${gone.tick} of the strike ${gone.laid} shapes of the body stand${gone.live ? '' : ', not all of them hurting'}`).toBe('');
+  });
+
+  it('the bed\'s guards find no fault on either ride', () => {
+    expect(met.scoutFaults).toEqual([]);
+    expect(met.twinFaults).toEqual([]);
+  });
+});
