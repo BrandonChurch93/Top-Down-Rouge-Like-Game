@@ -1531,3 +1531,28 @@ levels were ridden two and three side by side.
   body.
   NOT RUN: the contract builder's judge on 4dd79fda, tests/sim/integration, rider, weapons, scenes and every
   other folder, the whole `npm test`, a build, the page check, a bot ride.
+- THE HAUL-BACK'S LASTING LOOK (the lead's order of Dec 10, 2026, 1:44 PM MT; the keeper writes the row).
+  Head f6ac300dbbda9c3092c9112135fbb4a942895dea (`agent/land-8-haul-look`, one commit over the roles'
+  builder's c0dbd21757efdd2c5a604a77b83813241d01aea9, which lent `tests/sim/boss/bombardier-la8.test.ts`
+  by name; it stands over his). The fault (the floor reader 3's, LA8.6): since O783 the haul-back's
+  leading band is the contract's box and the scene laid it as ground, a filled block 1 L by 1 L that slid.
+  The cure, in `src/sim/boss/bombardier-la8.ts`: the answer of `burst` asks the role for `mark: 'lane'`, so
+  the hazard carries the whole lane as its print from the tick it is laid and the scene cuts it behind the
+  band and keeps it ahead; the head words (the CAPSULE words) are mended. One marked choice, how the lane
+  is cut behind the censer (ENEMIES-animation.md l.93; undo: leave `mark` out).
+  MEASURED Dec 10, 2026, each run alone on the machine: two new clauses red before the cure at 3:10 PM MT
+  (2 failed, 34 passed of 36), 36 of 36 after; `tests/sim/boss/bombardier-la8.test.ts` with
+  `tests/sim/boss/bombardier.test.ts` 105 passed (36 and 69) at 3:11 PM; `npx tsc --noEmit` exit 1 with 105
+  lines, none outside tests/world/effects, at 4:06 PM; `tests/sim/boss` with `tests/lands/la8` 3:38 to
+  4:00 PM: 342 files passed, 5 skipped, 5,904 tests passed, 1 expected failure, exit 0; 25 files (the scene's
+  files that name the footprint, two of tests/sim/integration, two of tests/sim/enemies, the guards) 4:00 to
+  4:06 PM: 197 passed, 3 expected failures, exit 0; `node tools/skips.mjs --check` PASS.
+  THE STORED RIDES (`node tools/replay.mjs`, the 23 of replays/ and judged/, 3:12 to 3:30 PM): 14 play
+  equal, 9 do not; the same 9 played again with the one line of the cure taken out (3:30 to 3:37 PM) give
+  the same 18 lines of failure, hash for hash. NO MOVER: the cure moves no stored ride, and no stored ride
+  is of Land 8; the 9 are of the head beneath. No stored ride is written; `src/data/MANIFEST.json` does
+  not move.
+  NOT HELD: the censer's own picture travelling back over the leading band (asked of the scene's builder,
+  who names the painter), and which way the refill fills (a look of the scene's fill, not read by a test).
+  NOT RUN: tests/scenes/level and tests/world/marks whole, tests/sim/integration whole, the rider, the
+  whole `npm test`, a build, the page check, a bot ride, a ride of Level 80 watched on a page.
