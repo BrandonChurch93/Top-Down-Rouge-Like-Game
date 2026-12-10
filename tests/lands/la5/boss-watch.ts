@@ -31,6 +31,8 @@ export interface Act {
   card: string;
   since: number;
   until: number;
+  /** The `since` it said on the tick it was first seen: where it began, before a freeze moved its clock on. */
+  began: number;
   moved: boolean;
   dir: Vec;
   pos: Vec;
@@ -223,7 +225,7 @@ export function watchBosses(level: LevelId, land: number, last: number | null, s
       const same = a !== undefined && key === actKey && (shift === 0 || (shift === tick - seenTick && a.until - actUntil === shift));
       if (a && !same) {
         c.acts.push({
-          at: tick, state: a.state, card: a.card ?? '', since: a.since, until: a.until, moved: false, dir: { ...a.dir }, pos: bossAt, rider: riderAt,
+          at: tick, state: a.state, card: a.card ?? '', since: a.since, until: a.until, began: a.since, moved: false, dir: { ...a.dir }, pos: bossAt, rider: riderAt,
           open: f.open, targetable: e.targetable, loop,
         });
       } else if (a) {

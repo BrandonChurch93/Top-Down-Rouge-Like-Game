@@ -13,7 +13,7 @@
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, unitOf, wrap } from './geometry';
+import { TURN, along, bearing, dist, gateAngle, head, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
 import { PLACE, countWord, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -192,7 +192,7 @@ function processionOfBlades(code: string, heading: string): LordCard {
       const preferred = (place: number): boolean => cardinal(place) !== (c.own.phase === diagonalIn);
       const order = [...axesByRider(c, preferred), ...axesByRider(c, (place) => !preferred(place))].map(axisAt);
       const laidOut = order.map((axis) => strips(c, axis));
-      const picked = laidOut[firstLegal(c, strikeAt, laidOut.map((pair) => pair.map((s) => lane(s.from, s.aim, s.length, wide))))]!;
+      const picked = laidOut[firstLegal(c, strikeAt, laidOut.map((pair) => pair.map((s) => laneBox(s.from, s.aim, s.length, wide))))]!;
       const of = c.ctx.ticks(strikeS);
       for (const s of picked) {
         // "Tell: Two Stampede lanes" (l.687): each strip's rectangle is its mark (frame.ts, layLane).
@@ -510,7 +510,7 @@ function hingeLine(code: string, heading: string, inlayR: number): LordCard {
       });
       // "Clip at rim".
       const lines = ways.map((aim) => ({ aim, length: Math.min(long, toWall(ring, hinge, aim)) }));
-      const line = lines[firstLegal(c, strikeAt, lines.map((l) => [lane(hinge, l.aim, l.length, wide)]))]!;
+      const line = lines[firstLegal(c, strikeAt, lines.map((l) => [laneBox(hinge, l.aim, l.length, wide)]))]!;
       c.own.mem['x'] = hinge.x;
       c.own.mem['y'] = hinge.y;
       c.own.mem['aim'] = line.aim;

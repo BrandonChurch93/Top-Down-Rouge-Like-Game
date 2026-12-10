@@ -576,7 +576,11 @@ function rowClauses(card: string, row: Row, stronger: boolean): Clause[] {
         if (row.runsOn) {
           // "continues running": no recovery, and the sled rides on through the act that follows.
           expect(a.state, `${row.attack}: no recovery`).toBe('move');
-          const [from, to] = [tockAt(f, a.since), tockAt(f, a.until)];
+          // An act that names no end runs until another takes its place (the ride for the gate, when the
+          // escape time ran out as the card ended): its way is read to the tick the next act is first seen,
+          // or to the fight's last tick.
+          const end = a.until > a.since ? a.until : f.acts[f.acts.indexOf(a) + 1]?.at ?? f.ticks.at(-1)?.tick ?? a.until;
+          const [from, to] = [tockAt(f, a.since), tockAt(f, end)];
           if (from && to && !a.moved) expect(dist(from.boss, to.boss), `${row.attack}: the way ridden after it`).toBeGreaterThan(STRIDE_SEEN);
           continue;
         }
@@ -1005,7 +1009,9 @@ function sledClauses(): Clause[] {
         const c = cue(f);
         if (!c) return;
         const stall = f.acts[f.acts.indexOf(c) + 1]!;
-        expect([stall.since, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
+        // Where the stall began is its first word (`began`): a stun that falls in the stall holds its clock
+        // and moves both its ends on (boss-watch.ts, `moved`), so `since` is no longer where it began.
+        expect([stall.began, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
         const next = f.acts[f.acts.indexOf(stall) + 1];
         if (next) expect(next.since, 'the act after the stall begins at its end').toBeGreaterThanOrEqual(stall.until);
       },

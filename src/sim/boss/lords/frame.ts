@@ -15,7 +15,7 @@ import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Dang
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape, lane, laneBox, unitOf } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, laneBox, unitOf } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -320,6 +320,12 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
     // spends its fellows of the same card on the next tick (noteLanded).
     once: true,
     raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
+    // The contract's word of the card a mark plays (types.ts, H8: "the code of the card it plays, the key the
+    // data's tables of the cards are read by"), as the entry mark says it (neutralMark): what a hand outside
+    // this frame reads a lord's mark by (the scene's marks row; the lead's order LD5Q of Dec 10, 2026,
+    // 1:08 AM MT, the keeper's row O2565: the two signs of B5 The Toll Returns had no card to be read by).
+    // The own bag keeps the same code for this frame's own readers.
+    card: card.code,
     own: { card: card.code },
   });
   // The marks of one play of a card are one cast (l.34 "One damage event per card, even if more than one
@@ -460,14 +466,14 @@ export function runs(c: CardCtx, length: number, pace: number): boolean {
 
 /**
  * Lay a lane of a card: from a point along an aim, a length and a full width, as the card states them.
- * STAND-IN (the lead's rule of Dec 3, 2026, 5:27 PM MT, BUILD-36): until every reader of a box reads it
- * rightly, what hurts, what is told and what the way out asks is the capsule as wide as the lane, drawn in at
- * both ends so that it reaches past neither end of the card, its four corners short (geometry.ts `lane`); the
- * card's rectangle itself rides in the hazard's mark as a box for the paint (`printLane`), so that the paint
- * at no time shows less than what hurts.
+ * What is told, what hurts and what the way out asks is the card's rectangle, the contract's box
+ * (geometry.ts `laneBox`; the lead's ruling on the keeper's row O823, "it ends with the box"), and the same
+ * rectangle rides in the hazard's mark for the paint (`printLane`): the paint, the tell and the hurt are one
+ * rectangle. Until Dec 10, 2026 a capsule stood in for the first three, its four corners short (the lead's
+ * rule of Dec 3, 2026, 5:27 PM MT, BUILD-36: "until every reader of a box reads it rightly").
  */
 export function layLane(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, strikeTicks: number): Hazard {
-  const h = lay(c, card, lane(from, aim, length, wide), strikeAt, strikeTicks);
+  const h = lay(c, card, laneBox(from, aim, length, wide), strikeAt, strikeTicks);
   printLane(c, h, family, laneBox(from, aim, length, wide));
   return h;
 }

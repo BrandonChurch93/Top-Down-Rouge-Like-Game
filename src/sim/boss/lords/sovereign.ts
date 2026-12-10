@@ -11,11 +11,11 @@
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
 import { sin } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
-import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, seenToItsEnd, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
 import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -94,6 +94,10 @@ function borealSweep(code: string, heading: string): LordCard {
       // screen), as W2's sweep is turned (warden.ts).
       const share = of > 1 ? t / (of - 1) : 1;
       const dir = c.own.aim - left + (left + right) * Math.min(1, share);
+      // The beam stays the capsule drawn in at both ends, and no box: the contract's own rule of this word
+      // (marks.ts, frontStrays: "a beam: the rules' lane from the fan's point, a capsule drawn in at both ends
+      // by half the mark's `wide`"; the lead's ruling of Dec 6, 2026, 11:54 AM MT, WAY A), which the painter's
+      // print is laid round (inBeamPrint). The keeper's row O823 is of a lane's rectangle; a beam's mark is a fan.
       h.shape = lane({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }, dir, reach, wide);
     },
   };
@@ -264,7 +268,7 @@ function lowDiamonds(code: string, heading: string): LordCard {
       const side = across < 0 ? -1 : 1;
       // "mirrored if needed" (l.419).
       const tries = [side, -side].map((s) => cuts(c, s));
-      const picked = tries[firstLegal(c, strikeAt, tries.map((list) => list.map((k) => lane(k.from, k.dir, k.travel, wide))))]!;
+      const picked = tries[firstLegal(c, strikeAt, tries.map((list) => list.map((k) => laneBox(k.from, k.dir, k.travel, wide))))]!;
       let of = 1;
       for (const k of picked) of = Math.max(of, c.ctx.ticks(k.travel / pace));
       for (const k of picked) {
@@ -311,12 +315,19 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
   const long = measure(heading, 'When', 'L', PLACE.SECOND);
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
   const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
-  /** A ridge from the corner: the joint is whole (l.436 "it never becomes a gap"), its far end inside its length. */
-  const arm = (c: CardCtx, corner: Vec, dir: number): Shape & { kind: 'capsule' } => {
+  /**
+   * A ridge from the corner: a rectangle of the ridge's width, the contract's box (geometry.ts, laneBox; the
+   * keeper's row O823), its far end at its length.
+   * PICK (l.436, "it never becomes a gap": the joint is whole; l.430 "joining at a right angle"; no line says
+   * where a ridge's own end lies at the corner): it begins half a width behind the corner, where the other
+   * ridge's rectangle lies too, so the two make one square corner. It is the rectangle the arm's mark has
+   * painted since Dec 3, 2026; the capsule that hurt inside it until Dec 10, 2026 was round at that corner.
+   * To undo: `laneBox` from the corner itself.
+   */
+  const arm = (c: CardCtx, corner: Vec, dir: number): BoxShape => {
     const r = wide / 2;
     const reach = Math.min(long, toWall(c.fight.ring!, corner, dir));
-    const end = along(corner, dir, Math.max(0, reach - r));
-    return { kind: 'capsule', x0: corner.x, y0: corner.y, x1: end.x, y1: end.y, r };
+    return laneBox(along(corner, dir, -r), dir, r + Math.max(0, reach), wide);
   };
   return {
     ...base(code, heading),
@@ -341,14 +352,10 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
       const placements = ways.map((pair) => pair.map((dir) => arm(c, corner, dir)));
       const picked = firstLegal(c, strikeAt, placements);
       const of = c.ctx.ticks(strikeS);
-      placements[picked]!.forEach((s, i) => {
+      placements[picked]!.forEach((s) => {
         // "Tell: Two joined Bolt lines forming an elbow" (l.431): each arm's rectangle is its mark, a bolt
-        // line's (frame.ts, printLane).
-        // PICK (l.436, "it never becomes a gap": the arm is whole at the corner, so it is no lane drawn in at
-        // both ends, and no line says whose rectangle the corner's round end rides in): the least box along
-        // the arm that holds it whole (geometry.ts, boxRound), from half a width behind the corner, where
-        // the other arm's box lies too, to the arm's far end. To undo: `laneBox` from the corner.
-        printLane(c, lay(c, this, s, strikeAt, of), 'boltLine', boxRound(corner, ways[picked]![i]!, wide, [s]));
+        // line's (frame.ts, printLane): the very rectangle that is told and hurts (`arm`).
+        printLane(c, lay(c, this, s, strikeAt, of), 'boltLine', { ...s });
       });
       return of;
     },

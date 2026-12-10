@@ -124,7 +124,22 @@ describe('V3 Pike Wall when its tips land on the knight (the lead\'s rule of Dec
     expect(events(twin, 'riderHit')).toHaveLength(0);
     // At the lock: two rows, each one of the card's two segments, each a barrier of the field.
     expect(pikes(f)).toHaveLength(2);
-    expect(pikes(f).map((p) => p.shape)).toEqual(told);
+    // A segment is told as its rectangle (the contract's box: the keeper's row O823); a row that blocks is
+    // a solid of the field, a capsule and no box (types.ts, SolidShape): the capsule that lies in its
+    // segment's rectangle, as wide as it and drawn in at both ends (the lords' geometry.ts, lane).
+    pikes(f).forEach((p, i) => {
+      const box = told[i]!;
+      const row = p.shape;
+      if (box.kind !== 'box' || row.kind !== 'capsule') throw new Error(`a segment is told as a ${box.kind} and its row stands as a ${row.kind}`);
+      const half = Math.hypot(box.hx, box.hy);
+      expect(half).toBeGreaterThanOrEqual(box.w);
+      const part = (half - box.w) / half;
+      expect(row.r).toBeCloseTo(box.w);
+      expect(row.x0).toBeCloseTo(box.x - box.hx * part);
+      expect(row.y0).toBeCloseTo(box.y - box.hy * part);
+      expect(row.x1).toBeCloseTo(box.x + box.hx * part);
+      expect(row.y1).toBeCloseTo(box.y + box.hy * part);
+    });
     expect(pikes(f).every((p) => p.solid && p.barrier !== undefined)).toBe(true);
     expect(barriers(f).map((b) => b.id).sort()).toEqual(pikes(f).map((p) => p.barrier!).sort());
     // The same rows, the same ticks and the same solids as the twin's.
