@@ -13,6 +13,7 @@ import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import { LIGHT } from '../../../src/ui/change-light';
+import { artAddress } from '../../../src/ui/item-art';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf } from './screens3_helpers';
 
@@ -21,8 +22,11 @@ const SCREEN = screens[0];
 const CUE = 'mount cue';
 const isCue = (el: LayoutElement): boolean => el.name.startsWith(CUE);
 const isLight = (el: LayoutElement): boolean => el.name.endsWith(` ${LIGHT}`);
-/** The name of a picture's file with no folder and no ending. */
-const stem = (address: string): string => address.replace(/^.*\//, '').replace(/\.\w+$/, '');
+/** Every element on show under an element. */
+function shown(el: LayoutElement, out: LayoutElement[] = []): LayoutElement[] {
+  for (const kid of el.children ?? []) if (kid.hidden !== true) { out.push(kid); shown(kid, out); }
+  return out;
+}
 
 /** Every picture on show under an element, with what lies just before it in its holder. */
 function pictures(el: LayoutElement, out: { picture: LayoutElement; before: LayoutElement | undefined }[] = []): typeof out {
@@ -72,7 +76,8 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
         const has = before !== undefined && isLight(before);
         if (isCue(picture)) { expect(has, `${at}: a cue has no light`).toBe(false); cues += 1; } else { expect(has, `${at}: has its light just before it`).toBe(true); lit += 1; }
       }
-      const lights = cardsOf(bound).flatMap((card) => pictures(card)).filter(({ picture }) => isLight(picture)).length;
+      // A light is no picture: a holder of a glow and rays, laid by code (src/ui/change-light.ts).
+      const lights = cardsOf(bound).flatMap((card) => shown(card)).filter(isLight).length;
       expect(lights, `${moment} ${family}${size}: one light a picture`).toBe(sample(bound).filter(({ picture }) => !isCue(picture)).length);
     }
     expect(lit).toBeGreaterThan(0);
@@ -85,12 +90,15 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
       for (const moment of momentsOf(SCREEN)) {
         const page = inWindow(bind, SCREEN, moment, window);
         if (page === null) continue;
-        const shown = sample(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)))).filter(({ picture }) => !isCue(picture));
-        for (const name of new Set(shown.map(({ picture }) => stem(picture.picture!)))) {
-          const drawn = page.items.filter((item) => item.kind !== 'text' && item.art !== undefined && stem(item.art.address) === name);
-          expect(drawn.length, `${window} ${moment}: ${name} drawn`).toBe(shown.filter(({ picture }) => stem(picture.picture!) === name).length);
+        const cards = sample(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)))).filter(({ picture }) => !isCue(picture));
+        // The file of the site a picture is drawn from, by the page's own rule (src/ui/item-art.ts): none for a cut one.
+        const files = cards.map(({ picture }) => artAddress(picture));
+        for (const file of new Set(files)) {
+          expect(file, `${window} ${moment}: a sample card's picture has a file of the site`).not.toBeNull();
+          const drawn = page.items.filter((item) => item.kind !== 'text' && item.art?.address === file);
+          expect(drawn.length, `${window} ${moment}: ${file} drawn`).toBe(files.filter((f) => f === file).length);
         }
-        seen += shown.length;
+        seen += cards.length;
       }
     }
     expect(seen).toBeGreaterThan(0);
