@@ -96,7 +96,7 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -152,6 +152,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     need: (el) => needOf(el, file),
     told: (el) => wordWidth(el, file),
     ribbon: RIBBON_SHAPES.includes(file.shape) ? ribbonEnds() : null,
+    rows: [],
   };
 }
 
@@ -311,15 +312,26 @@ const besideWord = (tag: LayoutElement): number => (tag.icon === undefined || ta
  * kept"): the word as the faces' own widths tell it at the file's Text size, with the picture beside it and their
  * gap, and the ends' share of the height (`ribbonEnds`). The row keeps the middle and the gap the file gives it.
  * PICK (R209 names no rounding): up to the next whole unit, as every box of the carried files is whole or a half.
- * PICK (R209 says nothing of a row wider than its card): a row of ribbons wider than the card overhangs it equally
- * on both sides, as the file's own rows of pills already do; no tag is dropped or set smaller for it here.
+ * A row of ribbons wider than its card is not laid: the hand's own check (`settleTags`) gives every card of such a
+ * hand the file's own tags.
  * Where the faces' widths have not come yet (`form.told` null) the ribbon keeps the file's width for that laying;
  * the page lays again when they come (src/ui/own-words.ts `widthsOwed`).
  */
 function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], form: CardForm): void {
+  const made = tagRow(places, keys, form, form.ribbon);
+  if (made === null) return;
+  card.children = [...kids(card).filter((k) => !places.includes(k)), ...made];
+  form.rows.push({ card, places, keys, made });
+}
+
+/** A card's row of tags as a laying made it: the file's places it was made of, the tags' keys, and the tags made. */
+interface TagRow { card: LayoutElement; places: LayoutElement[]; keys: string[]; made: LayoutElement[] }
+
+/** The row of tags of `bindTags`, made and not yet laid in its card: with `ribbon` (the ends' share) its state tags are ribbons, with null every tag is the file's own. Null where the file gives the card no place for a tag. */
+function tagRow(places: LayoutElement[], keys: string[], form: CardForm, ribbon: number | null): LayoutElement[] | null {
   const sorted = places.filter((el) => el.box !== undefined).sort((a, b) => a.box![X]! - b.box![X]!);
   const last = sorted[sorted.length - 1];
-  if (last === undefined) return;
+  if (last === undefined) return null;
   const [a, b] = sorted;
   const gap = b === undefined ? 0 : Math.max(0, b.box![X]! - a!.box![X]! - a!.box![WIDTH]!);
   const middle = (sorted[0]!.box![X]! + last.box![X]! + last.box![WIDTH]!) / 2;
@@ -339,13 +351,13 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
       if (own.gap !== undefined) copy.gap = own.gap;
     }
     let width = tagWidth(key, sorted[i] ?? last, form);
-    if (form.ribbon !== null && STATE_TAGS.includes(key)) {
+    if (ribbon !== null && STATE_TAGS.includes(key)) {
       copy.part = RIBBON_PART;
       copy.style = RIBBON_INK;
       // The file's note of a stand-in is no longer true of this tag (a word the carried files hold beside the type).
       delete (copy as { note?: string }).note;
       const word = form.told(copy);
-      if (word !== null) width = Math.ceil(word + besideWord(copy) + form.ribbon * copy.box![HEIGHT]! - HAIR);
+      if (word !== null) width = Math.ceil(word + besideWord(copy) + ribbon * copy.box![HEIGHT]! - HAIR);
     }
     return { copy, width };
   });
@@ -355,7 +367,33 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
     tag.copy.box = tag.copy.box!.map((v, at) => (at === X ? from : at === WIDTH ? tag.width : v));
     x += tag.width + gap;
   }
-  card.children = [...kids(card).filter((k) => !places.includes(k)), ...made.map((tag) => tag.copy)];
+  return made.map((tag) => tag.copy);
+}
+
+/**
+ * A HAND WHOSE RIBBONS DO NOT FIT KEEPS THE FILE'S OWN TAGS, EVERY CARD OF IT. R209 widens a ribbon to its word
+ * and says nothing of a row that is then wider than its card. MEASURED on the carried files (tests/app/
+ * card-ribbon.test.ts holds it): on the computer at the largest Text size and on the iPad at the middle one a
+ * row of three tags with two ribbons is wider than its card by more than two cards stand apart, so the points of
+ * two cards' ribbons would lie over each other; the dark pills of the same rows fit.
+ * PICK (the plan settles no rule for it; easiest to undo, this one function): where the row of ANY card of the
+ * hand is wider than its card with its ribbons, every card of that hand is laid with the file's own tags, as the
+ * carried file composes it. One look a hand, no tag dropped, no word set smaller, nothing over anything. What a
+ * row of ribbons too wide for its card should do in the end (break, yield a tag, or stand smaller as the composer
+ * sets the tags of the held card's hand on the iPad) is a rule of the plan's and is not worked out here.
+ */
+function settleTags(form: CardForm): void {
+  if (form.ribbon === null) return;
+  const wider = (row: TagRow): boolean => {
+    const [first, last] = [row.made[0], row.made[row.made.length - 1]];
+    if (first?.box === undefined || last?.box === undefined || row.card.box === undefined) return false;
+    return last.box[X]! + last.box[WIDTH]! - first.box[X]! > row.card.box[WIDTH]! + HAIR;
+  };
+  if (!form.rows.some(wider)) return;
+  for (const row of form.rows) {
+    const plain = tagRow(row.places, row.keys, form, null);
+    if (plain !== null) row.card.children = [...kids(row.card).filter((k) => !row.made.includes(k)), ...plain];
+  }
 }
 
 /**
@@ -830,6 +868,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  settleTags(form);
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
