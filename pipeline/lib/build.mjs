@@ -890,6 +890,36 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers a row of the plan's sound list names in its words (views.cueNumbers): the seconds the Runner's
+  // bar ticks at its end ("last five seconds", in the cue's name), the entry key a cue plays on ("third entry
+  // pose", "Entry key <n>") and the key pose of a signature ("Lost in the Dust key <n>"), in the row's
+  // plays_when. The code of the fights read them off the rows by patterns typed there, two of them with a
+  // typed nought where the words read no more (MEASURED on main c0a13e39; the lead's word of Dec 9, 2026,
+  // 11:04 PM MT, pb13). The same reader as the cards' numbers, a cue for a card and a column for a field; the
+  // where file names the cue, the key and the read (column/pattern/), and a row that reads no number stops the
+  // build by name. PICK: the keys (lastSeconds, entryKey, lostInTheDustKey): the list gives the numbers no names.
+  // PICK: the keys of the rows of Dec 9, 2026 at the end of pipeline/lord-numbers.where.tsv (rays, turnedInPhase,
+  // diagonalInPhase, slabs, sides, windupKeys, stepFromKey, stepToKey) and of pipeline/landrule-numbers.where.tsv
+  // (fileMost, fileGap_L, parallelLancers, lessonCap): the cards give these numbers no names, so each key is the name
+  // the code that reads it gives it. To undo: rename the row.
+  const cueNumbersWhere = 'pipeline/cue-numbers.where.tsv';
+  const cueNumbers = (() => {
+    const cuesFile = `${soundDir}/cues.tsv`, columns = cues.columns.filter((c) => !cues.numericColumns.includes(c));
+    const asCards = { cards: cues.order.map((id) => ({ heading: id, file: cuesFile, fields: Object.fromEntries(columns.map((c) => [c, { raw: String(cues.rows[id][c] ?? ''), measures: [] }])) })) };
+    const asProv = { cards: cues.order.map((id) => ({ line: cues.provenance[id].line, fields: Object.fromEntries(columns.map((c) => [c, cues.provenance[id].line])) })) };
+    let r;
+    try {
+      r = readEliteNumbers(asCards, asProv, {}, cuesFile, () => null, { path: cueNumbersWhere, text: fs.readFileSync(path.join(root, cueNumbersWhere), 'utf8') });
+    } catch (e) { if (e instanceof EliteNumberError) throw new BuildError(`${e.message} (a card of this file is a cue of ${cuesFile}, a field one of its columns)`); throw e; }
+    if (r.order.length === 0) throw new BuildError(`${cueNumbersWhere}: the file names no cue`);
+    if (r.counts.numbers !== (r.counts.byPattern ?? 0)) throw new BuildError(`${cueNumbersWhere}: every read of a cue is by a pattern of the plan's words (column/pattern/)`);
+    views.values.cueNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cues: Object.fromEntries(r.order.map((id) => [id, { cue: id, file: cuesFile, name: String(cues.rows[id].name), numbers: r.cards[id].numbers }])) };
+    views.counts.views++;
+    views.provenance.cueNumbers = { file: cuesFile, line: r.provenance[r.order[0]].line, where: cueNumbersWhere, how: 'the cues of the where file: each key by its read, the plan\'s words of one column of the cue\'s row as a pattern with one group (figures, a count in a word, a place in an order in a word)', counts: { cues: r.order.length, numbers: r.counts.numbers }, cues: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+
   // The numbers of the kit cards a ruling holds (pipeline/LAWFUL.cards.tsv): no setting, and no line of the
   // overrides reaches them, so the plan's own value is held and a change of the plan that breaks a rule stops here.
   const lawfulCardsName = 'pipeline/LAWFUL.cards.tsv';
@@ -898,7 +928,7 @@ export function buildData(root, opt = {}) {
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
-  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values, mutations: ownTables.values.tables.mutations, lordFights: views.values.lordFights, lordRules: views.values.lordRules, eliteAttacks: views.values.eliteAttacks, attackCards: attackCards.value, bossSignatures: views.values.bossSignatures },
+  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values, mutations: ownTables.values.tables.mutations, lordFights: views.values.lordFights, lordRules: views.values.lordRules, eliteAttacks: views.values.eliteAttacks, attackCards: attackCards.value, bossSignatures: views.values.bossSignatures, unlocks: views.values.unlocks },
     { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
   // What ends each loop: the sound owner's rules over the starts, with pipeline/sound-ends.where.tsv.
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
@@ -1094,6 +1124,7 @@ export function buildData(root, opt = {}) {
   counts.eliteNumbers = eliteNumbers.counts;
   counts.behaviourNumbers = behaviourNumbers.counts;
   counts.lordNumbers = lordNumbers.counts;
+  counts.cueNumbers = { cues: cueNumbers.order.length, numbers: cueNumbers.counts.numbers };
   counts.kitNumbers = kitNumbers.counts;
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;

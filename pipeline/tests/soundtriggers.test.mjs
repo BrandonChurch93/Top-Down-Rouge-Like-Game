@@ -13,7 +13,7 @@ const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.jso
 const wherePath = prov.where, mapPath = prov.map;
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8'), mapText = recordText(mapPath);
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks, attackCards: 'attackCards' in o ? o.attackCards : loadData('attack-cards.json'), bossSignatures: loadData('views.json').bossSignatures },
+const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks, attackCards: 'attackCards' in o ? o.attackCards : loadData('attack-cards.json'), bossSignatures: loadData('views.json').bossSignatures, unlocks: 'unlocks' in o ? o.unlocks : loadData('views.json').unlocks },
   { path: mapPath, text: o.map ?? mapText }, { path: wherePath, text: o.where ?? whereText });
 const whereRows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 
@@ -432,4 +432,22 @@ test('sound triggers: a boss loop with a fromEntry row starts at the row\'s beat
   const loneId = sound.cueOrder.find((id) => !taken.has(id) && sound.cues[id].group !== sound.cues[rows[0].cells[1]].group && prov.cues[id].whereLines === undefined);
   const lone = `${end}\nfromEntry\t${loneId}\t${sound.cues[loneId].name}\t${rows[0].cells[3]}\t${rows[0].cells[4]}\n`;
   assert.throws(() => run({ where: lone }), (e) => e instanceof SoundTriggerError && e.message.includes(loneId) && /reads no fromEntry row/.test(e.message));
+});
+
+test('sound triggers (O2601): a mount\'s voice is paired with its reveal only where a land gives the mount; the mount of the start has no reveal, so no pair', () => {
+  // The lead's ruling pm179 (Dec 10, 2026, 4:10 AM MT): "the line of app.mountWon mount_destrier struck from the
+  // pairing, a test that no mount outside WON is paired". Which mounts a land gives is read from the made unlocks
+  // (views.unlocks, pipeline/unlocks.where.tsv), as the screen of the mount won reads it; no name is typed here.
+  const unlocks = loadData('views.json').unlocks, locks = unlocks.locks;
+  const mounts = Object.keys(locks).filter((id) => locks[id].table === 'mounts').sort();
+  const given = mounts.filter((id) => locks[id].land !== null);
+  assert.ok(given.length > 0 && given.length < mounts.length, 'some mounts are given by a land and some are not');
+  const keysOf = (trigger) => Object.values(made.cues).flat().filter((p) => p.trigger === trigger && p.key !== '*').map((p) => p.key).sort();
+  assert.deepEqual(keysOf('app.mountWon'), given);
+  // The pick in the Stable stays for every mount, the mount of the start with them.
+  assert.deepEqual(keysOf('app.stablePick'), mounts);
+  // A mount the unlocks do not know, and unlocks not handed over, are said, not guessed.
+  const short = clone(unlocks); delete short.locks[given[0]];
+  assert.throws(() => run({ unlocks: short }), SoundTriggerError);
+  assert.throws(() => run({ unlocks: undefined }), SoundTriggerError);
 });
