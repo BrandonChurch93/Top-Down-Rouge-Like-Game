@@ -67,7 +67,7 @@ import { partsOf } from './hand-moment/parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
-import type { PackPages } from './doorways/pack-pages';
+import type { PackNotice, PackPages } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
@@ -118,7 +118,7 @@ export interface CoreOptions {
    * keeps what it began with"): told when a ride begins from a screen and when a run is over or left. Null or
    * absent in a build with `packs` off.
    */
-  packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
+  packs?: (Pick<PackPages, 'runStarts' | 'runEnds'> & Partial<Pick<PackPages, 'takeNotices'>>) | null;
   /**
    * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
    * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
@@ -1194,18 +1194,37 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
   /** Go to Main with the Title as its way back (game-plan/SCREENS-menus.md l.576). */
-  function toMain(): void {
+  function toMain(notice?: PackNotice): void {
     trail = [stop('title', titleMoment())];
     const road = roads.main_menu!;
-    stand('main_menu', road, seen('main_menu', road, undefined), null);
+    stand('main_menu', road, seen('main_menu', road, notice === undefined ? undefined : { notice }), null);
   }
-  function leaveRun(): void {
+  /**
+   * The packs' notice owed to a screen of the menus (game-plan/PACKS.md l.170: "The notices of states 8 and 10
+   * stand on the first menu screen after the run. They never stand over a run or over a pause"; row O206 of
+   * work/OWED.md; floor reader 6's lines). The pages give each once, and none while a run stands
+   * (src/app/doorways/pack-pages.ts `takeNotices`), so it is asked for after `endPacksRun`. PICK (l.154, l.159:
+   * "One notice"; no line says what stands where more than one is due): the last of those due, as a pack's
+   * own page shows them (src/packs/pages.ts, `due[due.length - 1]`). Not named where none is due or the
+   * pages give none.
+   */
+  function packNotice(): PackNotice | undefined {
+    const due = packs?.takeNotices?.() ?? [];
+    return due[due.length - 1];
+  }
+  /**
+   * `onMain`: Main is where the player comes to stand, and the packs' notice stands on it. PICK (PACKS.md
+   * l.170, "the first menu screen after the run"): a road that only passes Main on its way to another screen
+   * (`toLoadout`, `toMap`) takes no notice, for Main's view is not kept there and a notice taken would be told
+   * on no screen; it stays owed, to the next Main a run is left for or to a pack's own page.
+   */
+  function leaveRun(onMain = true): void {
     sim = null;
     endPacksRun();
     aside = false;
     store.setHasSave(true);
     fixed = null;
-    toMain();
+    toMain(onMain ? packNotice() : undefined);
   }
 
   /** Open the Settings from the screen showing, which becomes their way back, on the first group of the rail. */
@@ -1247,7 +1266,7 @@ export function createCore(options: CoreOptions): Core {
     if (road === undefined) return false;
     const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
     if (moment === null || !here.moments.includes(moment)) return false;
-    leaveRun();
+    leaveRun(false);
     // A parent this family holds no layout of is left out of the way back; the Loadout then returns to the one before it.
     openTo('world_map', undefined, true, undefined);
     openTo('land_view', { land, level }, true, undefined);
@@ -1320,7 +1339,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function toMap(owed: { run_id: string; land: string } | null): Taken {
     showing = null;
-    if (sim !== null) leaveRun(); else toMain();
+    if (sim !== null) leaveRun(false); else toMain();
     const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
     if (openTo('world_map', lifting === undefined ? undefined : { lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
     return 'screen';
