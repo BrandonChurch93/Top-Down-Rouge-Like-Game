@@ -16,6 +16,10 @@
 // without end is given a room and its arrowheads are laid at places that are no number (21 of 21); one
 // whose half is no number wears a whole ring's 24 ways. No test of this file holds that conduct; the row is
 // named to the keeper.
+// MARKS 218 (the lead's YES of mp174, 10:44 AM MT Dec 10): CURED. The test "an arc of a ring or a notched
+// disk whose way or half angle is no number or without end says no" was written first and was red on the
+// file as it stood; shock.ts now asks the two with the other numbers. The counts under MEASURED below are
+// of the file before the cure.
 //
 // THE LAW ASKED is the file's own word, each quoted in its test's name: "a round mark, a ring with a gap or
 // an arc of a ring (a wedge with a hole, or wider than a half turn)"; "A ring too short for three wears two,
@@ -143,6 +147,21 @@ describe('MARKS 217: which marks hold the Shockwave\'s ticks and where the child
     const bare = held('a surround of none', ring, { ...THIN, surround: 0 });
     expect(bare.rows).toBe(SHOCK_TICKS.rows);
     expect(bare.to).toBeCloseTo(9 - LONG / 2, CLOSE);
+  });
+
+  it('MARKS 218, "It never throws": an arc of a ring or a notched disk whose way or half angle is no number or without end says no', () => {
+    const arc = wedge(9, 2, 0.5, 0.2 * Math.PI);
+    const notched = wedge(9, 0, 0.5, 0.8 * Math.PI);
+    expect(room(arc), 'the arc as it is').not.toBeNull();
+    expect(room(notched), 'the notched disk as it is').not.toBeNull();
+    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(room(wedge(9, 2, bad, 0.2 * Math.PI)), `an arc of a ring, way ${bad}`).toBeNull();
+      expect(room(wedge(9, 2, 0.5, bad)), `an arc of a ring, half ${bad}`).toBeNull();
+      expect(room(wedge(9, 0, bad, 0.8 * Math.PI)), `a notched disk, way ${bad}`).toBeNull();
+      expect(room(wedge(9, 0, 0.5, bad)), `a notched disk, half ${bad}`).toBeNull();
+      // A ring said as a wedge with no gap: its way is read by nothing, and is still to be a number.
+      expect(room(wedge(9, 2, bad, Math.PI)), `a ring said as a wedge, way ${bad}`).toBeNull();
+    }
   });
 
   it('the code\'s own line: an arc of a ring whose angle is under none says no', () => {
