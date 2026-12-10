@@ -17,7 +17,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, asAsked, aspectOf, capShownOf, copy, ofTheCap, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, asAsked, aspectOf, capShownOf, copy, groundPhase, ofTheCap, recorder, windowPx } from './run';
 import type { Part } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
@@ -41,7 +41,7 @@ const SLACK = 1e-12;
 
 function laid(state: State, id: number, weapon: string, shape: AnyShape): WeaponShape {
   const tick = state.clock.tick;
-  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: groundPhase(weapon), shape };
   state.shapes.push(sh);
   return sh;
 }

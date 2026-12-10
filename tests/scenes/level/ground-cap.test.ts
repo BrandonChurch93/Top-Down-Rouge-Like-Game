@@ -20,7 +20,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, riderRadius } from '../../../src/scenes/level/kinds';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, capShownOf, ofTheCap, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, capShownOf, groundPhase, ofTheCap, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 type Pixi = typeof import('pixi.js');
@@ -64,7 +64,7 @@ function paint(look: string): void {
 
 function laid(state: State, id: number, weapon: string, shape: AnyShape): WeaponShape {
   const tick = state.clock.tick;
-  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape };
+  const sh: WeaponShape = { id, slot: 0, weapon, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: groundPhase(weapon), shape };
   state.shapes.push(sh);
   return sh;
 }
