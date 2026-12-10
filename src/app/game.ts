@@ -19,6 +19,7 @@ import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
@@ -1672,7 +1673,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.step();
   }
 
-  const onKeyDown = (e: KeyboardEvent): void => {
+  /**
+   * A LISTENER OF A PRESS UNDER THE FRAME'S CATCH (O1748; the manager's BUILD-55, point 2; src/app/ride-fault.ts):
+   * a throw inside a press's handler in a ride is told in the console, the page is halted and the plate stands,
+   * as after a throw in the frame (`loop`). With no ride on hand it is thrown on, as before (row O1379).
+   * NOT UNDER IT: the window's own listeners (blur, visibilitychange, resize, pointerleave, a controller gone).
+   */
+  const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => {
+    underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => { listener(e); });
+  };
+  const onKeyDown = caught((e: KeyboardEvent): void => {
     soundDoor.tap();
     if (e.repeat) { e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
@@ -1693,8 +1703,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     else if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
     steerFromKeys();
-  };
-  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); };
+  });
+  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); });
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
@@ -1716,6 +1726,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     return null;
   }
+  /**
+   * A TAP ANYWHERE ON A REVEAL IS ITS SKIP (row O512 (a); game-plan/GAME-PLAN-exact-rules.md l.59, D7: "The
+   * plated Skip button is drawn on every reveal and holds focus; a tap anywhere on the reveal also skips, as do
+   * `Space`, `Enter`, a click and controller `A`. On a choice and on the summary only the buttons act; a tap
+   * elsewhere does nothing"; LEAD-RULINGS.md l.481, LR358). The plated Skip that takes a press, where one is laid:
+   * the chest's reveal and Moments 1 to 3 of an evolution's and a fusion's lay it, and the choice, the summary and
+   * the card at rest do not (src/ui/binders/chest.ts, src/ui/binders/fusion.ts), so on those a press beside the
+   * buttons stays nobody's. No hit box is widened: the plate is drawn and focused as it was, and a pointer that
+   * only moves lights nothing it is not over.
+   */
+  function skipAnywhere(): Composed['controls'][number] | null {
+    return controlsNow().find((c) => c.id === REVEAL_SKIP && c.enabled && !c.unseen) ?? null;
+  }
   /** True where the point lies on the way back the marked screen shows while its land is asked for (`layTaken`). */
   function waitBackAt(p: { x: number; y: number }): boolean {
     refresh();
@@ -1733,7 +1756,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const overlay = core.state()?.run.overlay ?? null;
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
-  const onPointerDown = (e: PointerEvent): void => {
+  const onPointerDown = caught((e: PointerEvent): void => {
     soundDoor.tap();
     // A finger says where it landed: the first landing in the stick's zone after a Pause the player did not ask for is dropped (src/app/deaf-moment.ts, O1365).
     if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
@@ -1757,9 +1780,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
-    const hit = bar ? null : controlAt(p);
+    const on = bar ? null : controlAt(p);
+    // A press that lands on no button of a reveal is its Skip's (`skipAnywhere`, row O512 (a)): it goes the Skip's
+    // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
+    // by the mouse stays the bar's.
+    const hit = on ?? (bar ? null : skipAnywhere());
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    const along = hit !== null && hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined;
+    const along = on !== null && on.drawn.width > 0 ? (p.x - on.drawn.x) / on.drawn.width : undefined;
     // A finger on a control inside a list that scrolls does not act at the press: it may be the start of a drag
     // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
     // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or
@@ -1842,7 +1869,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
-  };
+  });
   /**
    * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
    * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
@@ -1873,7 +1900,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const groove = grooveOf(slide.id);
     if (groove !== null) core.act(slide.id, alongOf(groove, x));
   };
-  const onPointerMove = (e: PointerEvent): void => {
+  const onPointerMove = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
@@ -1921,17 +1948,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
     stick.move(p.x, p.y);
     steerFromTouch();
-  };
+  });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
   const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
-  const onWheel = (e: WheelEvent): void => {
+  const onWheel = caught((e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
     // A wheel that turns one way alone moves a window that pans sideways too; a window that moves both ways takes each turn its own way.
     for (const m of wheeled(composed!.scrolls, list, e.deltaX * core.window().deviceScale, e.deltaY * core.window().deviceScale)) scrollBy(m.list, m.by);
     e.preventDefault();
-  };
-  const onPointerUp = (e: PointerEvent): void => {
+  });
+  const onPointerUp = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (pick !== null && pick.pointer === e.pointerId) {
       // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
@@ -1986,7 +2013,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
     stick.end();
     core.steer(0, 0);
-  };
+  });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
     keys.clear();
@@ -2072,6 +2099,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composedKey = '';
     plateFor = '';
     plateWatch();
+    // A throw in a press leaves the loop's frame asked for: it is taken back ("the loop stops for good"); after a throw in the frame none is asked.
+    cancelAnimationFrame(raf);
     raf = requestAnimationFrame(plateLoop);
   }
 

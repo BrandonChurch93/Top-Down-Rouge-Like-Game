@@ -19,7 +19,7 @@ import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
-import { handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { firstHandLesson, handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
@@ -82,6 +82,7 @@ import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import { leaveOffer } from './leave-banner';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { STATUS_MOMENT } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { ABANDONED } from '../ui/binders/main_menu';
 import { UNREADABLE } from '../ui/binders/resume_panel';
@@ -735,6 +736,14 @@ export function createCore(options: CoreOptions): Core {
   /** The lessons whose plates were laid on the hand that stood on the step before (`handLessonStep`). */
   let handLessons: HandLessons | null = null;
   /**
+   * The first hand's lesson due on the hand that stood after the rules' last step, by the hand's number and its
+   * deal (`handLessonStep`); and the one due on the hand as it stood before that hand or that deal came (a
+   * chain's next hand, a Reroll, a Banish's refill): the hand whose cards a swap still draws going out
+   * (`RunFacts.handLessonBefore`, said by `handShows`; row O2751).
+   */
+  let handDue: { handNo: number; op: number; due: LessonNow | null } | null = null;
+  let handDueBefore: LessonNow | null = null;
+  /**
    * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
    * the floor reader's src/ui/binders/first-hand-lesson.ts). The hand's binder lays the plates of the lesson
    * due where they meet no card and no button of the hand's file (`layFirstHandLesson`); the app reads the same
@@ -744,13 +753,19 @@ export function createCore(options: CoreOptions): Core {
    * PICK (as chestLessonStep's): a hand cut short by the ride's end is not marked.
    */
   function handLessonStep(state: State): void {
-    if (ui.lesson === undefined) { handLessons = null; return; }
+    if (ui.lesson === undefined) { handLessons = null; handDue = null; handDueBefore = null; return; }
     const { over, now } = handLessonsAfter(handLessons, state, handLessonLaid(state, ui, runScreen(state, ui), lay.family, store.textSizePct()));
     if (over.length > 0) {
       keepLessons(over);
       ui.lessonsSeen = lessonsSeen();
     }
     handLessons = now;
+    // WHAT WAS DUE ON THE HAND AS IT STOOD (row O2751): kept a step, so that a frame which still draws the cards
+    // of a hand the rules hold no longer is moved by that hand's lesson and not by the next one's.
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'hand') { handDue = null; handDueBefore = null; return; }
+    if (handDue !== null && (handDue.handNo !== open.handNo || handDue.op !== open.op)) handDueBefore = handDue.due;
+    handDue = { handNo: open.handNo, op: open.op, due: firstHandLesson(state, ui) };
   }
 
   /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
@@ -837,6 +852,14 @@ export function createCore(options: CoreOptions): Core {
    * the view of the Title or of Main showing is made again when the banner it carries is not the one that stands.
    */
   function sync(): void {
+    // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
+    // paused run gives way to the form composed for how the save stands now. The "copied" form gives way to a
+    // trouble's alone: its line stays over a save that is kept.
+    if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
+      const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
+      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
+      if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
+    }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     if (carried(menuView) === troubleNow()) return;
     const road = roads[menu.id]!;
@@ -861,6 +884,8 @@ export function createCore(options: CoreOptions): Core {
     riseSteps = null;
     chestLessonStood = false;
     handLessons = null;
+    handDue = null;
+    handDueBefore = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -1470,8 +1495,8 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  /** The Settings' view: every value the store holds, and what the device asks of motion. */
-  const settingsView = (): SettingsView => settingsViewOf(store.settings(), { values: {}, calm: deviceCalm });
+  /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
+  const settingsView = (): SettingsView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow() });
   /**
    * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
    * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
@@ -1502,12 +1527,29 @@ export function createCore(options: CoreOptions): Core {
     calmFlashing();
   }
 
+  /**
+   * The form of the Save group composed for the save's trouble (the lead's row sa62 (b);
+   * game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or `Dusk Knight is open
+   * in another tab` read-only notice"). Null for the plain group: a save that is kept, and a page with no save.
+   * NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): the form composed for a profile with no ride
+   * kept (`save_no_run`; game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"). The "copied" form
+   * holds no such line, so the rows under it would step up under a press of Export; it waits for a composed form
+   * that holds both.
+   */
+  function saveForm(): string | null {
+    const trouble = troubleNow();
+    if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
+    return trouble === undefined ? null : STATUS_MOMENT[trouble];
+  }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {
     const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
     // Over a paused run a group composed for it is shown (the Save group: Import and Delete dim, with their reason).
     const paused = `${group.slice(GROUP.length)}${FROM_PAUSE}`;
     if (aside && held.includes(paused)) return paused;
+    // The Save group outside a paused run: the form composed for how the save stands, where this family holds it.
+    const stands = group === SETTINGS_SAVE && !aside ? saveForm() : null;
+    if (stands !== null && held.includes(stands)) return stands;
     // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
     // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
     // while the controller list of Section 4 stays), not by the device's shape (LR394)"): a window with no touch
@@ -1921,6 +1963,13 @@ export function createCore(options: CoreOptions): Core {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
+      // A banner's offer on the Save group composed for a trouble (Retry save, Export code; Take over) is the
+      // notices' reducer's and is asked of the save, as on the Title and on Main (the lead's row sa62 (b)). Only
+      // an offer of the trouble that stands is answered here: every other control goes on to the refusals below.
+      sync();
+      const banner = aside ? undefined : troubleNow();
+      const offer = banner !== undefined && menu.moment === STATUS_MOMENT[banner] ? pressNotice({ trouble: banner, ground: 'settings' }, control) : null;
+      if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
       if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
@@ -2273,8 +2322,13 @@ export function createCore(options: CoreOptions): Core {
     const lengths = handData();
     const seen = seenOf(state, sameCard, ui.controllerLost);
     const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
-    if (moment === null) { ui.handMoment = null; return; }
+    if (moment === null) { ui.handMoment = null; delete ui.handLessonBefore; return; }
     const moved = moment.name === 'swap' || moment.name === 'choice' ? moment : null;
+    // THE LESSON OF THE HAND THE CARDS BEFORE COME FROM (RunFacts.handLessonBefore; row O2751): through a choice
+    // the rules are held with the hand picked from, so it is that hand's; through a swap the rules hold what
+    // came after it (the next hand of a chain, the same hand dealt anew), so it is the one kept from before.
+    if (moved === null || ui.lesson === undefined) delete ui.handLessonBefore;
+    else ui.handLessonBefore = moved.name === 'choice' ? handDue?.due ?? null : handDueBefore;
     ui.handMoment = {
       name: moment.name,
       step: moment.name === 'rest' ? null : moment.step,
@@ -2670,6 +2724,10 @@ export function createCore(options: CoreOptions): Core {
       if (!made || menu.id !== SETTINGS || aside) return;
       const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
       const group = SETTINGS_SAVE.slice(GROUP.length);
+      // PICK (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`"; no composed
+      // form holds both a banner and the "copied" line): under a trouble the group stays as composed for the
+      // trouble, and the line is not shown; Retry save does not leave a page that cannot save (the lead's row sa62 (b)).
+      if (saveForm() !== null) return;
       // The line stands on the Save group as it is shown outside a run (the one form composed with it).
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },

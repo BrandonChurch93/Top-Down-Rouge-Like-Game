@@ -2,7 +2,9 @@
 // Settings): each row of a group's list shows the value the view holds of its setting. A row is found by
 // its label's text key (`menu.settings.<setting>.label`), which every row of the composed files bears; what
 // kind of row it is, its choices and its range are the plan's table (src/ui/settings-rows.ts). The tabs,
-// Back and the Save group's rows are not this file's. See src/ui/bind.ts for a binder's shape.
+// Back and the Save group's rows are not this file's; the Save status row under a trouble of the save is laid
+// by a helper of its own (src/ui/save-status-row.ts). See src/ui/bind.ts for a binder's shape.
+// The view's `save` is that trouble, as the app tells it; none where the page saves.
 import { strings } from '../../data/index';
 import { each, kids } from '../bind';
 import type { BindContext, Binder } from '../bind';
@@ -14,6 +16,8 @@ import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
 import { hasWords, words } from '../words';
 import { layLinedWells } from '../lined-well';
 import { layPointedRules } from '../pointed-rule';
+import { laySaveStatus } from '../save-status-row';
+import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
 
 export const screens = ['settings'] as const;
@@ -25,7 +29,7 @@ type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolea
  * What the screen shows. `values` holds every setting of the plan's table. `calm` is what the device asks of
  * motion, which the app gives; the player's own on or off wins over it (GAME-PLAN-settings.md l.89).
  */
-export interface SettingsView { values: Record<string, string | number>; calm: boolean }
+export interface SettingsView { values: Record<string, string | number>; calm: boolean; save?: Banner | undefined }
 /** The deed a press asks: the one value set. */
 export const SET = 'set';
 const PREFIX = 'setting:';
@@ -214,6 +218,7 @@ const bindRows: Binder = (elements, ctx) => {
  */
 export const bind: Binder = (elements, ctx) => {
   bindRows(elements, ctx);
+  laySaveStatus(elements, viewIn<SettingsView>(ctx)?.save, ctx);
   layPointedRules(elements);
   layLinedWells(elements);
 };

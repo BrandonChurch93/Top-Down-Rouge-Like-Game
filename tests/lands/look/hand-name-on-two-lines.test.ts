@@ -1,0 +1,194 @@
+// A CARD'S NAME ON TWO LINES STANDS CLEAR OF ITS OWN TAGS AND OF ITS OWN RANK ROW, A MEASURE AND NO LOOK (the
+// keeper's row O2754, lent to the keeper of the look sample by the lead's word of Dec 10, 2026, 11:56 AM MT, sm32:
+// "the next row the keeper names you", and the keeper's of 11:59 AM MT: "the failing test alone, a new file
+// under tests, no file of src"; the owner's yes, the screens' second helper, 12:03 PM MT).
+//
+// TURNED WITH THE CURE (the sound's builder, by the lead's cm183 of Dec 10, 2026, 2:14 PM MT: "ONE head of yours
+// over his with the marks out of 04a62979 and 2f42e46e and l.228 turned, so that the control asks what now
+// holds"). This file is its writer's, the keeper of the look sample, as it stands at 2f42e46e; here it rides over
+// the app builder's 906f313c with the cure laid: the names of a hand step down one list of sizes together
+// (src/ui/binders/g2/hand-names.ts, called from `bindHand` of src/ui/binders/level_up.ts). What is changed: the
+// marks are out and the clauses are plain tests; the words about them say what now holds. The rows of
+// tests/tools/skips.list.ts are not on this tree (they stand on the writer's line) and go at the join.
+//
+// THE ROW, the keeper's words: "at Text 150 a card's name of two lines ("Knight's Lance") runs under its tags
+// and over its own "New" and pips row on both phones, on the first hand of a new save's first ride". Found by
+// floor reader 1 on stills of builds that are not main. THE TREE THIS FILE STANDS ON: main
+// 57b00891ece29f0883179de1aeb3f2093a1a3a6c with the head of this file's line over it, which moves no file of
+// src/ui, of src/app or of src/sim/cards (READ at GitHub by the writer: the files of src it moves are of
+// src/data, src/sim/boss/lords and src/sim/enemies). So what is composed here is composed by main's own
+// composer, binders and carried files.
+//
+// THE PICK (mine, rule 24; no line of the plan names the measure): the first hand of a first ride is reached by
+// the app's own road (tests/app/helpers.ts `toHand`, from the Title of a first launch) in each judged window at
+// each Text size, and composed as the page composes it (`composed`), the widths' table come. Each card's name
+// is then laid as the painter lays it: on the lines it is told (src/ui/line-break.ts, by the composer), each as
+// tall as the word's size times its line height, the block in its room by its `valign` (the painter's rule of
+// fitting, tests/ui/warning-walk.ts `blockOf`, written there because Node has no canvas). THE RULE HELD: where
+// that block stands outside the name's own room, over it or under it, it meets no other word of its own card
+// and none of the card's tags. A box that only touches is no meeting; what two rooms of a carried file share by
+// the file's own hand is not measured (the room is the layout's, the lines are the row's).
+//
+// WHAT IS HELD:
+//   1. THE ROAD IS LIVE, and the rule can be met: every judged window at every Text size opens a hand of cards,
+//      each card's name is composed once, some name of the road is told on two lines, and every name whose room
+//      is as tall as the lines it is told stays inside its room.
+//   2. (O2754) every name stands clear. BEFORE THE CURE it did not (the writer's measure on main 57b00891): where
+//      a name was told on two lines in a room one line tall, its lines stood over the tags above it and over the
+//      rank words under it, on the upright phone at the two larger Text sizes and the sideways phone at the
+//      largest. A fault is named by its place and how far, in px.
+// What is NOT held: the look; the built page (no page is opened: the block is the painter's rule written again,
+// not the browser's own laying); a hand other than the first of a first ride at the judged seed; the pips, which
+// are no word (the rank words beside them are measured).
+//
+// No number of the game is typed: windows, sizes, names and boxes are read by name. No file of src is touched.
+import { beforeAll, describe, expect, it } from 'vitest';
+import showcase from '../../../config/showcase.json';
+import { bound } from '../../../src/ui/bound';
+import { pctOf } from '../../../src/ui/chest-extras';
+import type { Control, Item } from '../../../src/ui/compose';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { textScales } from '../../../src/ui/window-rule';
+import type { Rect } from '../../../src/ui/window-rule';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand } from '../../app/helpers';
+import { blockOf, bottom, linesOf, meetsBy, ready, right, type Word } from '../../ui/warning-walk';
+
+/** The time the road to the first hand may take in every window at every Text size, in ms: a real ride each. A test's patience, not a number of the game. */
+const WALK_MS = 240_000;
+/** The keeper's row this file is the failing test of. */
+const ROW = 'O2754';
+/** The screen of the hand, by its folder. */
+const HAND = 'level_up';
+/** The judged windows by their names in config/showcase.json (its `windows` holds a note beside them, as tests/app/hand-frame.test.ts reads it). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+/** A card of the hand among the screen's controls, by its id's head (src/ui/compose.ts). */
+const CARD = 'card:';
+/** A card's row in a carried file, by its name's head. */
+const CARD_ROW = 'card ';
+/** A card's name in a carried file, by its name's tail. */
+const NAME_TAIL = ' name';
+/** One line; and nothing. Counts of the test's own. */
+const ONE = 1;
+const NONE = 0;
+/** What a room may lack of its lines' height and still hold them, in px: a sum's rounding. */
+const HAIR_PX = 0.01;
+
+/** A name of the road as it is laid. */
+interface Named {
+  window: string;
+  pct: number;
+  moment: string;
+  name: string;
+  /** The lines the name is drawn on. */
+  lines: string[];
+  /** The lines its room is tall enough for. */
+  roomLines: number;
+  /** How far its lines stand outside its own room, over it and under it together, in px. */
+  leaves: number;
+  /** What its lines meet of its own card where they stand outside its room: each with how far the two share, in px, down and across. */
+  meets: { what: string; down: number; across: number }[];
+}
+
+const centreIn = (inner: Rect, outer: Rect): boolean => {
+  const x = inner.x + inner.width / 2;
+  const y = inner.y + inner.height / 2;
+  return x >= outer.x && x <= right(outer) && y >= outer.y && y <= bottom(outer);
+};
+const shared = (a: Rect, b: Rect): { down: number; across: number } => ({
+  down: Math.min(bottom(a), bottom(b)) - Math.max(a.y, b.y),
+  across: Math.min(right(a), right(b)) - Math.max(a.x, b.x),
+});
+
+/** The name elements of the cards of a bound file, in the file's order: the binder says the name's own words in the element the carried file names so. */
+function nameElements(file: LayoutFile): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement, inCard: boolean): void => {
+    const card = inCard || (el.role === 'row' && el.name.startsWith(CARD_ROW));
+    if (card && el.name.endsWith(NAME_TAIL) && el.text !== undefined && el.hidden !== true) out.push(el);
+    for (const kid of el.children ?? []) walk(kid, card);
+  };
+  for (const el of file.elements) walk(el, false);
+  return out;
+}
+
+let walked: { names: Named[]; hands: number; cards: number; sizes: number } | null = null;
+/** The first hand of a first ride in every judged window at every Text size, each name laid. Walked once. */
+function road(): { names: Named[]; hands: number; cards: number; sizes: number } {
+  if (walked !== null) return walked;
+  const names: Named[] = [];
+  let hands = NONE;
+  let cards = NONE;
+  for (const window of WINDOWS) for (const scale of textScales()) {
+    const core = makeCore(window);
+    core.setTextSize(pctOf(scale));
+    toHand(core);
+    const screen = core.screen();
+    if (screen.id !== HAND) throw new Error(`${window}: the road ends at ${screen.id}, not at the hand`);
+    hands += ONE;
+    const moment = screen.moment ?? screen.id;
+    const family = core.layout().family;
+    const sibling = (other: string): LayoutFile | null => { try { return layoutFile(screen.id, other, family, scale); } catch { return null; } };
+    // The file as the binder leaves it (src/ui/bound.ts, as tests/app/helpers.ts `composed` binds it): the names' own elements, for their style's measure.
+    const file = bound(screen.id, layoutFile(screen.id, moment, family, scale), core.state(), core.ui(), !core.fixed(), sibling, core.view());
+    const now = composed(core);
+    const words = now.items.filter((item): item is Word => item.kind === 'text');
+    const controls: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+    const elements = nameElements(file);
+    if (elements.length !== controls.length) throw new Error(`${window}, Text ${pctOf(scale)}: ${controls.length} cards composed, ${elements.length} names in the bound file`);
+    controls.forEach((control, index) => {
+      cards += ONE;
+      const el = elements[index]!;
+      const said = el.text!;
+      const mine = words.filter((word) => word.text === said && centreIn(word.rect, control.drawn));
+      if (mine.length !== ONE) throw new Error(`${window}, Text ${pctOf(scale)}: the name "${said}" is composed ${mine.length} times in its card`);
+      const item = mine[0]!;
+      const lines = linesOf(item, el, file);
+      const block = blockOf(item, el, lines).rect;
+      const line = item.sizePx * Math.max(item.lineHeight, ONE);
+      const others: { what: string; rect: Rect }[] = [
+        ...words.filter((word) => word !== item && centreIn(word.rect, control.drawn) && !control.over.includes(word) && !control.over.some((tag) => tag.kind === 'text' && tag.text === word.text && tag.rect.x === word.rect.x && tag.rect.y === word.rect.y)).map((word) => ({ what: `the word "${word.text}"`, rect: word.rect })),
+        ...control.over.map((over: Item) => ({ what: over.kind === 'text' ? `the tag's word "${over.text}"` : 'a tag\'s plate', rect: over.rect })),
+      ];
+      // What of the block stands outside the name's own room, over it and under it: the room is the layout's
+      // (two boxes of a carried file may share a few px by the file's own hand: no fault of the lines).
+      const over: Rect = { x: block.x, y: block.y, width: block.width, height: Math.max(NONE, item.rect.y - block.y) };
+      const under: Rect = { x: block.x, y: bottom(item.rect), width: block.width, height: Math.max(NONE, bottom(block) - bottom(item.rect)) };
+      const outside = [over, under].filter((strip) => strip.height > HAIR_PX);
+      names.push({
+        window, pct: pctOf(scale), moment, name: said, lines,
+        roomLines: Math.floor((item.rect.height + HAIR_PX) / line),
+        leaves: outside.reduce((sum, strip) => sum + strip.height, NONE),
+        meets: outside.flatMap((strip) => others.filter((other) => meetsBy(strip, other.rect)).map((other) => ({ what: other.what, ...shared(strip, other.rect) }))),
+      });
+    });
+  }
+  walked = { names, hands, cards, sizes: textScales().length };
+  return walked;
+}
+
+const told = (n: Named): string => `${n.window}, Text ${n.pct}, ${n.moment}: "${n.name}" on ${n.lines.length} lines in a room of ${n.roomLines} stands on ${n.meets.map((m) => `${m.what} by ${m.down.toFixed(1)} px down`).join(', ')}`;
+
+describe(`a card's name on two lines stands clear of its own tags and rank row (the keeper's row ${ROW})`, () => {
+  beforeAll(async () => { await ready(); });
+
+  it('the road is live: every judged window at every Text size opens the first hand of a first ride, some name of it is told on two lines, and every name whose room is as tall as its lines stays inside it', () => {
+    const { names, hands, cards, sizes } = road();
+    expect(hands).toBe(WINDOWS.length * sizes);
+    expect(cards).toBeGreaterThan(NONE);
+    expect(names.length).toBe(cards);
+    expect(names.some((n) => n.lines.length > ONE), 'a name of the road is told on more lines than one').toBe(true);
+    const roomy = names.filter((n) => n.roomLines >= n.lines.length);
+    expect(roomy.some((n) => n.lines.length > ONE), 'a name told on two lines has a room two lines tall somewhere: the rule can be met').toBe(true);
+    expect(roomy.filter((n) => n.leaves > HAIR_PX || n.meets.length > NONE).map(told)).toEqual([]);
+    // Printed, not held: what the road meets (the windows, the sizes, the names on two lines).
+    console.log(`${ROW}: ${hands} hands, ${cards} cards; on two lines: ${names.filter((n) => n.lines.length > ONE).map((n) => `${n.window} ${n.pct} "${n.name}" room ${n.roomLines}`).join('; ')}`);
+  }, WALK_MS);
+
+  // WAS AN EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29); its mark is out in the head of the
+  // cure (the lead's cm183): a plain test.
+  it('O2754 (the first hand of a first ride): no card\'s name, laid on the lines it is told, stands on its own tags or on its own rank words, in any judged window at any Text size', () => {
+    const { names } = road();
+    const faults = names.filter((n) => n.meets.length > NONE).map(told);
+    expect(faults).toEqual([]);
+  }, WALK_MS);
+});

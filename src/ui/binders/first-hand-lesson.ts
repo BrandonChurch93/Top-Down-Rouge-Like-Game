@@ -97,18 +97,28 @@
 // of the file's own list is what is not drawn: an empty frame under the plate would be met by it still. To
 // undo: `underLesson` gives `part` itself.
 // KNOWN (the same frames as the line under this): through a choice no plate is laid, so the strip stands there.
-// KNOWN, NOT CURED HERE: under the Banish prompt (PICK H3) the hand stands where the prompt's own file lays it;
-// through a choice in a chain the cards before are drawn by the plan of the hand that follows.
+// PICK H12 (the owner's, the screens and app builder, Dec 10, 2026, 12:59 PM MT; row O2751): THE CARDS GOING OUT
+// STAND WHERE THEIR HAND STOOD. "The frame's facts carry it": the app says what was due on the hand the going
+// cards come from (`RunFacts.handLessonBefore`, src/app/core.ts `handShows`) while the cards before are laid,
+// and `lowerHandForLesson` reads that on a frame that draws them, the state's on every other
+// (`lessonOfCardsDrawn`). Before it, a pick in a chain drew the going cards by the plan of the hand that
+// follows: they leapt on the frame of the press. To undo: the fact out, the binder reads the state as before.
+// UNDER THE BANISH PROMPT THE HAND STANDS WHERE IT STOOD (the screens and app builder, Dec 10, 2026; the test
+// that held it red: tests/app/prompt-shade-whole.test.ts, "each card of a hand stands under the shade of Banish
+// as it stood before, part for part"): the prompt's own file lays the hand again under its dim, and the hand
+// bound from it is moved by the plan of that hand as that file lays it, so the cards do not leap when the
+// prompt opens or is taken back. PICK H3 stands for the plate alone: no plate is laid under the prompt.
 import type { State } from '../../sim/contract/types';
 import type { Binder } from '../bind';
 import { pctOf } from '../chest-extras';
 import { takesPress } from '../compose';
 import type { RunUi } from '../flow';
+import type { RunUiFacts } from '../run-moments';
 import { heldLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { textScales } from '../window-rule';
 import type { Family } from '../window-rule';
-import { handCards, handTools } from './hand-parts';
+import { handCards, handTools, laysNew } from './hand-parts';
 import { HAND_MOMENTS, factsOf, lessonNow, platesOf, screens as LESSON_SCREENS, show } from './teach_captions';
 import type { GivenFacts, LessonNow, LessonPlate } from './teach_captions';
 
@@ -345,17 +355,36 @@ function planOn(due: LessonNow, hand: Pick<LayoutFile, 'elements'> | null, famil
 }
 
 /**
+ * THE LESSON BY WHICH THE CARDS OF THIS FRAME ARE MOVED (row O2751; PICK H12, the owner's, the screens and app
+ * builder, Dec 10, 2026, 12:59 PM MT: "the frame's facts carry it ... `lowerHandForLesson` reads THAT on a
+ * frame that draws the cards before, and the state's on every other"). A frame of a choice or of a swap's first
+ * half draws the cards BEFORE it (src/ui/binders/hand-parts.ts `laysNew`; src/ui/hand-moment.ts
+ * `HandMomentNow.before`); in a chain the rules hold the next hand by then, and its lesson would move the going
+ * cards on the frame of the press. Where the app says what was due on the hand those cards come from
+ * (`RunFacts.handLessonBefore`) they are moved by that, so they go out where they stood. Where it does not (a
+ * core that counts no moment, a state bound by hand) and on every other frame: the lesson of the hand the state
+ * holds. To undo: `lowerHandForLesson` asks `firstHandLesson` again.
+ */
+function lessonOfCardsDrawn(state: State, ui: RunUi): LessonNow | null {
+  const said = ui as RunUi & GivenFacts & Pick<RunUiFacts, 'handMoment' | 'handLessonBefore'>;
+  const moment = said.handMoment ?? null;
+  const before = moment !== null && moment.before !== null && !laysNew(moment.parts);
+  if (before && said.lesson !== undefined && said.handLessonBefore !== undefined) return said.handLessonBefore;
+  return firstHandLesson(state, ui);
+}
+
+/**
  * Move the hand as it is bound by what the lesson due on it asks (`handLessonPlan`): the cards of the list and
  * what stands as high as they do (PICK H9), each as one piece, its size kept. Called by the hand's binder on
  * every frame of a hand, BEFORE a card is bound: `elements` is the list as the file lays it, `file` the hand's
- * file as carried. Returns how far the hand was moved (down: more than nothing): nothing on a file of another
- * screen (PICK H3), where no lesson is due, or where the plan moves nothing.
+ * file as carried, or the Banish prompt's, whose hand is `elements`. Returns how far the hand was moved (down:
+ * more than nothing): nothing where no lesson is due, or where the plan moves nothing.
  */
 export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): number {
-  if (file.screen_id !== HAND_SCREEN) return 0;
-  const due = firstHandLesson(state, ui);
+  const due = lessonOfCardsDrawn(state, ui);
   if (due === null) return 0;
-  const { by } = planOn(due, file, file.shape, pctOf(file.text_scale));
+  // On a file of another screen (the Banish prompt's) the hand is the list handed in, as that file lays it.
+  const { by } = planOn(due, file.screen_id === HAND_SCREEN ? file : { elements }, file.shape, pctOf(file.text_scale));
   if (by !== 0) for (const el of spanOf(elements)?.moved ?? []) el.box = lowered(el.box!, by);
   return by;
 }
