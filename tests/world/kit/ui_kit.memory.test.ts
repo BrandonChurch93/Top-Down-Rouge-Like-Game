@@ -39,7 +39,7 @@ const CHANNELS = 4;
 
 type Row = { file: string; size: [number, number]; kind: string; hold?: string; trimmed?: { from: [number, number]; of: string; scale: number } };
 type Plan = { of: string; of_sha256: string; from: [number, number]; size: [number, number]; scale: number; by: string; x: [number, number][]; y: [number, number][] };
-type Made = { register: { parts: Record<string, Row> }; files: Map<string, Uint8Array>; sources: Map<string, string>; faults: string[] };
+type Made = { register: { parts: Record<string, Row> }; files: Map<string, Uint8Array>; faults: string[] };
 
 /** The kit as it is cut (`lossless: false`): the files the plan reads. */
 const made = build(ROOT, { lossless: false }) as Made;
