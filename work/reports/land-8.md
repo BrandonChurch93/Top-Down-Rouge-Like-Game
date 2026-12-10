@@ -55,6 +55,13 @@ chest's show (9).
   tests/app/chest-show/ with tests/no-clock, tests/engine-math, tests/tools/picks,
   tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 13 files, 313 passed, 11:13:02 to
   11:13:24 AM MT; `node tools/skips.mjs --check` PASS.
+- THE CLOSING MEASURE OF THE SWEEP (MEASURED, alone, 11:15:19 to 11:18:21 AM MT, at 6855a2135, written
+  11:18 AM MT): every test file of the files swept and of this seat's Land 8 in one run: tests/lands/la8/,
+  the six LA8 boss files' tests, the three archon files, the formation files, tests/app/chest-show/ and the
+  six guards named above: 49 files passed, 1,091 tests passed and the 2 kept rows of D8 failed as expected
+  (they turn plain on `agent/land-8-d8-plain` with the boss builder's ONE head). The 50th file,
+  `tests/sim/cards/outside-rides.test.ts`, CANNOT RUN in my clone: it walks `assets-src`, which my clone
+  leaves out (ENOENT at its l.29); it is NOT RUN here. No tracked file moved by the run.
 - NOT RUN: the whole npm test, a build, any stored ride, the show in a browser. src/data/MANIFEST.json does
   not move; no stored ride moves. Free disk 4,957 MB.
 
