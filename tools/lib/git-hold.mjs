@@ -328,7 +328,8 @@ export function offTheList(m) {
 //      of holdForRides) or, in words, why it reads no blob a clone can lack (`not`);
 //   3. a file that calls and has no row, a row whose file no longer calls, and a file whose calls are more or
 //      fewer than its row says, are each a red of that test: by name, with the lines, before any run.
-// What the walk cannot see is said where it is used: a path joined from parts or read out of a file is found
+// What the walk cannot see is said where it is used: a word given to a name that the file proves no hand of git
+// is passed over (gitCallsIn, the narrower word rule of O1994); a path joined from parts or read out of a file is found
 // only by the row its reader is given; whether a `not` is true is its writer's reading, and git's trace of
 // every gate (offTheList) still names the read that proves it false.
 
@@ -339,24 +340,80 @@ export const WALKED = { folders: ['tests', 'src', 'pipeline', 'tools', 'bots'], 
 const BY_NAME = ['show', 'cat-file'];
 const QUOTE = '[\'"`]';
 
+/** A name of code, where it stands alone and is no part of another's (`x.name`, `$name`, `rename`). */
+const NAME = '[A-Za-z_$][\\w$]*';
+/** The words of a line that start a process or name git, in any case: a line that holds one proves nothing. */
+const STARTS = /git|exec|spawn|fork|process|shell|popen|system/i;
+
+/** A line of code without what follows ` // ` or ` # ` on it; null for a line that is all comment. */
+function codeOfLine(whole) {
+  const trimmed = whole.trim();
+  if (/^(\/\/|\/\*|\*|#)/.test(trimmed)) return null;
+  return trimmed.replace(/\s(\/\/|#)\s.*$/, '');
+}
+
+/**
+ * Whether a file of code PROVES a name to be no hand of git (the narrower word rule, O1994). Proven only where
+ * all of this holds, read in the lines of code of the file: the name is set by `const`, `let` or `var`, each
+ * time in ONE line that ends with `;`; no such line holds a word that names git or starts a process (STARTS)
+ * or calls a name that stands alone (`other(`: a call of `x.other(` is of an object and is passed); and the
+ * name stands nowhere else in the file but where it is called (`name(`): a name handed on, taken as a
+ * parameter, imported, or made by `function` or `def` is not proven. What this cannot see is said at the
+ * walk's head: git's trace of every gate still names the read that proves a pass false.
+ * @param {string[]} code the lines of code of the file @param {string} name
+ */
+function provenNoHand(code, name) {
+  const word = name.replace(/\$/g, '\\$');
+  const set = new RegExp(`^(?:export\\s+)?(?:const|let|var)\\s+${word}\\s*=(?!=)(.*);$`);
+  const stands = new RegExp(`(?<![\\w$])${word}(?![\\w$])(\\s*\\()?`, 'g');
+  const calls = new RegExp(`(?<![.\\w$])${NAME}\\s*\\(`);
+  let sets = 0;
+  for (const line of code) {
+    const m = line.match(set);
+    if (m) {
+      if (STARTS.test(m[1]) || calls.test(m[1])) return false;
+      sets += 1;
+    }
+    let seen = 0;
+    for (const at of line.matchAll(stands)) {
+      seen += 1;
+      // The first place of a line that sets the name is the name being set; every other place must be a call.
+      if (!(m && seen === 1) && at[1] === undefined) return false;
+    }
+  }
+  return sets > 0;
+}
+
 /**
  * The lines of a text of code that call git for an object by name: a quoted word `show` or `cat-file` in a
  * file that also has the quoted word `git` (the words of a call, given one by one), or the two in one quoted
  * string (`git show ...`, `git -C x cat-file ...`: a line for a shell). A line that is all comment is passed
  * over, and so is what follows ` // ` or ` # ` on a line of code.
+ *
+ * The word rule is narrower by one proof (O1994, Dec 9, 2026; the case: `say('show', 0)` of
+ * src/world/bodies/dev/tougher-level.mjs, a word to the bodies' own page in a file that asks git only for
+ * the commit it stands on): on a line with no quoted `git`, a quoted word is passed over where it is the
+ * FIRST word given to a name that stands alone (`name('show'`, `name(['show'`) and the file proves that name
+ * no hand of git (provenNoHand). Every place of the word on the line must be so proven; a word that is not
+ * the first given, given to an object's name (`x.name(`), or left in a list of its own, stands as a call.
  * @param {string} text @returns {{ line: number, sub: string }[]}
  */
 export function gitCallsIn(text) {
   const src = String(text ?? '');
-  const hasGit = new RegExp(`${QUOTE}git${QUOTE}`).test(src);
+  const quotedGit = new RegExp(`${QUOTE}git${QUOTE}`);
+  const hasGit = quotedGit.test(src);
+  const lines = src.split('\n').map(codeOfLine);
+  const code = lines.filter((l) => l !== null);
+  const proofs = new Map();
+  const proven = (name) => { if (!proofs.has(name)) proofs.set(name, provenNoHand(code, name)); return proofs.get(name); };
+  const givenTo = new RegExp(`(?<![.\\w$])(${NAME})\\s*\\(\\s*\\[?\\s*$`);
   const out = [];
-  src.split('\n').forEach((whole, i) => {
-    const trimmed = whole.trim();
-    if (/^(\/\/|\/\*|\*|#)/.test(trimmed)) return;
-    const code = trimmed.replace(/\s(\/\/|#)\s.*$/, '');
+  lines.forEach((line, i) => {
+    if (line === null) return;
     for (const sub of BY_NAME) {
-      const word = hasGit && new RegExp(`${QUOTE}${sub}${QUOTE}`).test(code);
-      const shell = new RegExp(`${QUOTE}[^'"\`]*\\bgit(?:\\s+-[A-Za-z-]+(?:[ =][^\\s'"\`]+)?)*\\s+${sub}\\b`).test(code);
+      const places = hasGit ? [...line.matchAll(new RegExp(`${QUOTE}${sub}${QUOTE}`, 'g'))] : [];
+      const word = places.length > 0 && (quotedGit.test(line) || !places.every((at) => { const to = line.slice(0, at.index).match(givenTo); return to !== null && proven(to[1]); }));
+      const shell = new RegExp(`${QUOTE}[^'"\`]*\\bgit(?:\\s+-[A-Za-z-]+(?:[ =][^\\s'"\`]+)?)*\\s+${sub}\\b`).test(line);
       if (word || shell) out.push({ line: i + 1, sub });
     }
   });
@@ -380,7 +437,6 @@ export function codeOf(root, folders = WALKED.folders) {
 }
 
 const BY_HAND = 'a builder\'s own script, run by hand: no file under tests/ and no script of package.json starts it';
-const BY_HAND_TOO = `It is ${BY_HAND} (tests/world/bodies/tougher-level.test.ts reads the record it left, and starts nothing)`;
 const OWN_REPO = 'a test of the holder: it calls git in a repo of its own making under the machine\'s temp folder, and reads texts of its own';
 
 /**
@@ -415,10 +471,6 @@ export const GIT_READERS = [
   { file: 'src/world/bodies/big/dev/prepare.py', not: BY_HAND },
   { file: 'src/world/bodies/big/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/bodies/dev/flash-in-pack.mjs', not: BY_HAND },
-  // The tougher form's probe of the real level (the bodies builder's, by hand; a run a window): the walk takes
-  // its word `show` for git's because the file also calls git. READ in the file on the first cut of round T58,
-  // 4b557790 (the lead's order of Dec 7, 2026, 5:27 PM MT), and confirmed by no owner yet.
-  { file: 'src/world/bodies/dev/tougher-level.mjs', not: 'its lines with the word `show` are a word to the bodies\' own page (`say(\'show\', ...)`: draw the picture of this tick), and no call of git; git it asks only which commit the tree stands on and whether the tree is clean (`rev-parse HEAD`, `status --porcelain`): no object by name, no blob. ' + BY_HAND_TOO },
   { file: 'src/world/marks/dev/aura-floors.py', not: BY_HAND },
   { file: 'src/world/marks/dev/proof.mjs', not: BY_HAND },
   { file: 'src/world/sheets/dev/closer.py', not: BY_HAND },

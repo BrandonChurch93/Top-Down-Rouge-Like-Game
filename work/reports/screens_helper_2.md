@@ -4,6 +4,184 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE RESULTS' FOLD (O1820, O1821): the thing the foot cuts by a little stands whole (Dec 9, 2026, 5:19 PM MT, clock read)
+
+Rows O1820 and O1821 of the list of what is owed (rev 220), mine by the lead's rule 24 (6) of Dec 9, 1:08 PM MT
+and the mapper's word of the same day ("waits on nothing": my pick stands, build and write it here). One head
+over ee0d10a9 (the receipt, TAKEN for B2): bcdd4134 (red: 1 failed of 1, 6 faults in 6 windows of 65),
+2dbde3fe (the cure), this record after them. Files of mine: `src/ui/binders/results.ts`, the new
+`tests/ui/binders/results-near-fold.test.ts`. No stored ride moved; MANIFEST not moved; no carried layout
+touched; no state of parts/PARTS.json moved; no new skipIf.
+
+### What was there
+
+- STATED (my still of the built game, the upright phone at Text 100, a level 1 Defeat with one weapon): the
+  head "Damage by weapon" stood alone at the window's foot and no row of the damage showed before a scroll. A
+  new player on a phone meets it at the first death: a sight of the first ten minutes.
+- MEASURED (the red test, on the carried files bound as the page binds them): in 6 windows of 65 the foot cut a
+  thing by 1 to 3 units of 28 to 82.5, and the binder grew the things over it till the foot stood on the one
+  before, so the thing went out of sight whole: `defeat_standard` upright phone (the first row lacked 3 of 28),
+  `defeat_standard` iPad Text 150 (the third row lacked 1 of 82.5: two rows showed for three, each frame half
+  as high again, O1821), `victory_weapon_revealed` iPad Text 150, `defeat_weapon_revealed` computer Text 125
+  and 150, iPad Text 125.
+- THE CAUSE: `restWhole` (the lead's rule of Dec 6, 8:51 AM MT, (2): what scrolls rests on whole rows) knew one
+  way to rest, the growing of LR494 (2)(h), however little the cut thing lacked.
+
+### What is built
+
+- `closer(things, cut, room)`: where the foot cuts a thing by no more than `LAST_ROW_SHOWS` of it (the share a
+  foot may show, src/ui/binders/chest.ts, LR494 (2)(h)), the things over it give what it lacks, in half units,
+  alike from the top down: a room between two things at most half of itself; a row of the damage half a unit of
+  its own frame (`shorterRow`), the cut row too, and only where its words and its picture stay whole inside the
+  lower row (`givesOf`: the words keep their box, the picture its size). Then the window's foot is that thing's
+  foot. Where they cannot give so much, or the cut is deeper, `closer` says no and the things grow as before.
+- `restWhole` asks `closer` first; `growThings` takes a share less than nothing (a thing that is no row has that
+  much less room under it; a row is that much lower).
+
+### PICKS (rule 24, mine inside my piece; each for the lead to turn)
+
+1. THE CLOSING ITSELF. LR494 (2)(h) names the growing and no closing; it bends that letter in the one case
+   where the growing hides a thing that lacked a unit or three. Reason: the rule's aim is whole rows at rest
+   and as much of the list as the window holds; a head alone at the fold and two rows for three serve neither.
+2. THE SHARE is `LAST_ROW_SHOWS`, the plan's own figure for what a foot may show of a row, read by name: no new
+   number.
+3. A ROOM KEEPS HALF OF ITSELF, a row gives half a unit and no more: no type is smaller, no thing meets
+   another (held by the test).
+4. A RING'S ROWS and the sideways phone's two columns are laid anew by the binder before the rest and have no
+   witness in a carried file: the test counts them (13 and 10 windows) and judges the 6 it can witness. The
+   rule is the same code for all.
+5. O1822 ("two lines of gold a line apart") STAYS AS BUILT. STATED (my stills): on the sideways phone at Text
+   100 the lines stand close, no fault seen; on the iPad at Text 150 the gold's window holds two lines and four
+   fifths of a third, which is two lines of type high there, so 56.5 units of 131.5 are to share and the two
+   lines stand a line apart. The third lacks more than the rooms can give, so the new rule does not reach it.
+   The other way to rest (the two lines close and a bare band a line and a half high under them) reads worse.
+   The cure at its root is the composer's window for the gold at that size: a change of carried files, not
+   taken here; offered as a row.
+6. O2337 (the HUD's level, health, clock and gold read dim under the chest) IS NOT OF THE CHEST'S FILES. STATED
+   (my still of the Pause over a ride): the same four read dim there too; it is the page's dim over a ride
+   under every modal. No change in my piece; it reaches beyond it (the page's road), so it is the lead's and
+   the screens app builder's to rule.
+
+### Measured (on 2dbde3fe, my list of gates and tests; no whole `npm test`, by the disk rule)
+
+- MEASURED, the list of 5:18 PM MT (tsc, plan-values --check, `npm run build`, carry-layouts --check,
+  panel_rules --check, frame-faces --check, skips --check: each 0; then vitest over tests/ui, tests/world/kit,
+  tests/tools/git-reads and parts-screens, and the app tests of my screens and of Main): 429 files, 428 passed,
+  0 failed, 1 skipped; 5,169 tests, 5,144 passed, 20 expected fail, 5 skipped. One file and one test more than
+  on a9616092 (the new test). Disk after it: 3,038 MB free.
+- MEASURED on bcdd4134 (the red): tests/ui/binders/results-near-fold.test.ts 1 failed of 1; tsc 0.
+- MEASURED on 2dbde3fe: the 20 test files of the results (tests/ui/binders/results*, tests/app/results*,
+  tests/ui/results*): 20 passed, 77 tests passed, 2 expected fail.
+
+### A look (scratch stills of the built game, not committed; every figure of them STATED)
+
+One sheet, four stills, each proved unlike every other by the script: the upright phone at Text 100, a level 1
+Defeat, before (ee0d10a9: the head alone at the fold) and after (the first row whole under its head); the iPad
+at Text 150 with six weapons laid on the ride by the probe's hand, before (two rows, frames grown) and after
+(three rows). The sideways phone at Text 100 reads the same before and after (no near cut there).
+
+### Not done, and what waits
+
+- chest.282 (the bare ribbon on the five-view): the lead's yes of 4:26 PM MT; on the kit's 31f07c9c, a pair
+  with the kit builder's KIT 121. Next.
+- The plain rule (defeat.98, victory.103) after KIT 121; settings.172 (the lined well) is laid by the scaffold
+  builder under my word (the lead's R55 of 4:42 PM MT): the paths and the test's form went to him at 4:44 PM MT.
+- parts/struck/screens_helper_2.tsv: after the lead's word that B1 is in main.
+- O2283, O2284, O2115, O2215, O2218, O2295, O2373, the looks owed of s2j, the Pause's Build rows on `laySlot`.
+
+## THE RECEIPT ON MAIN (LR385): an abandoned ride's line in the room the Resume card left (Dec 9, 2026, 4:15 PM MT, clock read)
+
+The lead's s2n of Dec 9, 1:51 PM MT ("the receipt line on Main: your picks, build them") and s2p of 3:17 PM MT
+("Next as you name it: the receipt line on Main, a failing test first"); the screens app builder's word of
+2:55 PM MT by the lead's sa20 (2) ("no line where nothing was kept; at 0 gold Main shows no receipt ... The
+failing test first is yours (main_menu.ts); on my side I lay `receipt` on MainView only where the amount kept
+is above nothing"). One head over 016e15ad: 94c58421 (red: 6 failed, 1 passed of 7), a9616092 (the cure), this
+record after them. Files of mine: `src/ui/binders/main_menu.ts` (lent for this row), the new
+`tests/ui/binders/main-receipt.test.ts`. No stored ride moved; MANIFEST not moved; no carried layout touched; no
+state of parts/PARTS.json moved; no new skipIf.
+
+### What the plan says, and what was there
+
+- STATED game-plan/GAME-PLAN-text.md l.370: `menu.abandon.receipt`, room 312/16/2, "Main menu after Confirm from
+  Resume". SCREENS-menus.md l.483 ("On Confirm, show `Run abandoned. 266 gold kept.` ... Resume disappears") and
+  l.579 ("Confirm from Resume goes to Main with the receipt"). LEAD-RULINGS.md LR385: the line "stands in the
+  room the Resume card has just left, so nothing else moves, and stays until the player leaves Main. It is not a
+  passing notice: it is the receipt of a thing the player just chose, and it covers nothing."
+- MEASURED before: no file of Main is composed with the line, the view named none, and after ABANDON the page
+  stood on the Main of no ride (the head with its seal, the column higher): the receipt was never shown.
+
+### What is built (the binder's side; the app lays `receipt` on the view, the screens app builder's side)
+
+- `MainView.receipt?: Receipt` (`{ key, amount }`), `ABANDONED` (the key), `receiptOf(view)` (null beside a ride
+  kept and where nothing was kept), `leftMain(view)` (the view as Main is left: no receipt, the tip shut).
+- `momentOf`: a view with a receipt stands on the Resume card's file of its banner (`saved`, `second_tab`,
+  `cannot_save_saved_not_approved`), so every other piece stands where it stood beside the card.
+- `show` lays the receipt in the card's room and takes the card away (`layReceipt`); `viewOf` carries the
+  receipt while the account holds no ride; `press` keeps it on a step that stays on Main and drops it on every
+  step that opens another screen.
+- Held by tests/ui/binders/main-receipt.test.ts (7 tests over the 36 card files, the four windows at the three
+  Text sizes): the line is there once with its amount; the card is gone and no other top-level piece moved;
+  the plate stands inside the card's room; the line is drawn whole at its size (lines told against the
+  plate's height, by the composer); none at no gold and none beside a ride; kept on a stay, dropped on an open.
+
+### PICKS (rule 24, inside my piece; each with its reason)
+
+1. WHAT THE LINE WEARS (no plan line names it; bare words on the painting stand on no plate's face): Main's own
+   notice of the same window and Text size, read from the sibling file `locked_row_tooltip`: on the upright
+   phone the kit's `plate.notice` with its two studs, in the other windows the words-plate `tooltip`, without
+   its pointer (a receipt points at nothing). One look for what Main tells its player; every measure the file's.
+2. WHERE IT STANDS (LR385 names the room, not the place in it): at the FOOT of the card's room, on the room's
+   middle, so it reads with the menu under it, as the upright phone's lock notice stands over LEVEL SELECT.
+3. ITS SIZE: the model's own type, never smaller (GAME-PLAN-text.md l.34); as wide as its line and what the
+   model keeps at the words' ends, never wider than the card's room; there it breaks at the sentence's end
+   (STATED, my probe: two lines at Text size 150 on both phones, one everywhere else; the test holds that the lines told fit the plate).
+4. LEVEL SELECT wears the gold of the Main of no ride (its sibling under the same banner) in its own box: with
+   the card gone it is the one gold control, as on every Main without a ride. Its box is the same in all 36.
+5. NOT BESIDE IT: the lock tip and VIEW VICTORY are not shown on the card's files today, so not beside the
+   receipt either (the gap is the card files' own, older than this row; said, not cured here).
+6. WHEN IT GOES: on every press that opens another screen; kept on a press that stays (a locked door's tip).
+
+### For the screens app builder (his side)
+
+On ABANDON confirmed from Resume, where the gold kept is above nothing: the view Main stands on carries
+`receipt: { key: ABANDONED, amount }` (the gold kept). `viewOf(account, was)` carries it on; `leftMain(view)` is
+the view to keep when Main is left by a road that is not `press` (the gear, Back). Nothing else is asked.
+
+### What a player sees (STATED: live stills of a scratch build; the receipt set on the view by a probe)
+
+The sheet /tmp/one/rcpt/sheet-receipt.jpg (not committed; 15 stills, each unlike every other by the script):
+per window the card, Main as it stands today after the run is gone, and the receipt; at Text size 150 on the
+iPad and both phones. The road of the stills is Defeat's MAIN MENU with the probe's receipt, not ABANDON's own
+(that road needs the app's side). No still is called finished: the look sample is not approved.
+
+### Seen on the way, not mine (said to their owners)
+
+- STATED (the stills): the `NEW` badge over STORE stands on every Main with the Resume card and on none
+  without: the card files compose it and the binder binds it to nothing (SCREENS-menus.md l.113: "`NEW` is
+  earned, not a sale tag"). Main's binder beyond the receipt is the screens app builder's: told to him.
+- UNKNOWN: in 2 of 8 stills taken about 1.6 s after Main opened from Defeat the rider's picture was not yet
+  drawn; at 5 s it was, in both. A slow machine or a late picture: not measured.
+
+### NOT DONE
+
+- The app's side (the receipt on the view at ABANDON): the screens app builder's.
+- chest.282, the bare ribbon of a view of five (KIT 120 dc998b19): my way agreed with the kit builder (the
+  chest's binder lays `section.strip.iron.tall.bare` by name); it needs his register row under my head and his
+  child at the same landing (his let_go test is red in my tree until then). Asked of the lead.
+- parts/struck/screens_helper_2.tsv: waits on the lead's word that the rule rev is landed.
+- The looks owed by s2j; the mapper's ten rows (O1820 O1821 O1822 O2115 O2215 O2218 O2283 O2284 O2295 O2337).
+
+### MEASURED on a9616092fabe9be027e39bd2336ce1c8215aa6ea (the code of this head; this record is the one file after it)
+
+- My list (tests/ui, tests/world/kit, the tests of tests/app, tests/capture, tests/doorways, tests/packs,
+  tests/page and tests/tools that read Main or my screens; not the whole `npm test`, by the lead's word on disk):
+  428 files, 427 passed, 0 failed, 1 skipped; 5,168 tests, 5,143 passed, 20 expected fail, 5 skipped; exit 0.
+- `npx tsc --noEmit -p .` 0; `node tools/plan-values.mjs --check` 0; `npm run build` 0;
+  `node src/ui/carry-layouts.mjs --check` 0; `python3 -B pipeline/compose/panel_rules.py --check` 0;
+  `python3 tests/ui/frame-faces.py --check` 0; `node tools/skips.mjs --check` 0.
+- The red, 94c58421: tests/ui/binders/main-receipt.test.ts 6 failed, 1 passed of 7.
+- Disk 2,888 MB free at the end of the list.
+
 ## THE LOOK SAMPLE'S ROWS (the pillar's soft head, the pointed rule from the kit) AND O2315 (a scroll's end) (Dec 9, 2026, 3:07 PM MT, clock read)
 
 The lead's s2n of Dec 9, 1:51 PM MT ("LOOK SAMPLE FIRST ... FOR EACH ID THAT IS YOURS: if a player of level 1

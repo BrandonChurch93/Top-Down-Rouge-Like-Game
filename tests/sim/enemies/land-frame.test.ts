@@ -119,8 +119,8 @@ const fan = (bed: Bed, e: Enemy, at: Vec = FAR): Omit<Hazard, 'id'>[] => {
 };
 
 describe('The land rules\' list: the rules in files of their own', () => {
-  it('holds the four rules of lands 4, 5, 7 and 8 by the names of their cards, in the plan\'s order', () => {
-    const names = ['Sand Ridges', 'Shatter Shards', 'Fae Glamour', 'Geometric Formation'];
+  it('holds the six rules of lands 2, 3, 4, 5, 7 and 8 by the names of their cards, in the plan\'s order (Briar Snags and Lingering Bile for their giant alone, ENEMIES-bosses.md l.612; Cinder Fall is the kill\'s)', () => {
+    const names = ['Briar Snags', 'Lingering Bile', 'Sand Ridges', 'Shatter Shards', 'Fae Glamour', 'Geometric Formation'];
     expect(RULES.map((r) => r.rule)).toEqual(names);
     for (const name of names) expect(enemyCards.filter((c) => c.heading.split(',')[0] === name).length).toBe(1);
   });

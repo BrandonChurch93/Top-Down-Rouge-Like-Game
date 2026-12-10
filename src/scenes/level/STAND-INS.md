@@ -65,3 +65,10 @@ in the game it is laid nowhere, and it is drawn only where no painter of the wor
 - `level.hazard`
 - `level.warning`
 - `level.arena`
+
+## Fallbacks in one land
+
+A stand-in a painter answers for in every level of one land wherever that land's pack stands (`FALLBACKS_BY_LAND` of `standins.ts`,
+held by `tests/scenes/level/fallbacks-by-land.test.ts`); in every other land it is a stand-in still. For the register's state by land.
+
+- LA1: `level.prop`, `level.gem`, `level.coin`, `level.pickup`, `level.chest`, `level.enemy`, `level.enemy.form`, `level.enemy.flash`, `level.elite.going`

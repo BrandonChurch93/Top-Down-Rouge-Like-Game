@@ -7,8 +7,10 @@
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords } from './words-middle.mjs';
+import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
+import { COMMITTED, lay } from '../../src/ui/kit-register';
 import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
+import { frameRows } from '../../src/ui/strip-words';
 
 /** The time limit of each test here, in milliseconds: they read the kit's register, the table of the plates' edges and the carried layouts' folders. */
 const LIMIT_MS = 60_000;
@@ -23,6 +25,10 @@ interface GroupRow { screen: string; on: string; with: string; as: string; laid_
 const together = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-groups.json'), 'utf8')) as { groups: GroupRow[] };
 /** The table of the screens the door from outside opens with no ride, and whose reading stands for each (tests/ui/words-middle-road.json). */
 const road = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-road.json'), 'utf8')) as { no_ride: { screen: string; stands: string }[] };
+/** The faces of the frames as the kit's pictures tell them (src/ui/frame-faces.json, made by tests/ui/frame-faces.py). */
+const frames = JSON.parse(readFileSync(at('src', 'ui', 'frame-faces.json'), 'utf8')).parts as Record<string, { size: number[]; top: number; foot: number }>;
+/** A state of the styles that draws a part's own picture through a filter (src/data/ui/styles.json): a row that cannot be used is drawn so. */
+const FILTERED = Object.entries(JSON.parse(readFileSync(at('src', 'data', 'ui', 'styles.json'), 'utf8')).states as Record<string, unknown>).find(([, row]) => typeof (row as { filter?: unknown } | null)?.filter === 'string')![0];
 const underShade = JSON.parse(readFileSync(at('tests', 'ui', 'words-middle-looks-shade.json'), 'utf8')) as { looks: Record<string, { screen: string; moment: string; live?: boolean }[]> };
 
 interface Row { text: string; part: string; judged: boolean; off: boolean; down: number; block: boolean; stacked: boolean; shade: boolean; judgedAcross: boolean; offAcross: boolean; across: number; place: string; group?: { as: string; with: string[] } | null }
@@ -365,6 +371,82 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
     expect(asideOf(aside)).toBe(1);
+  }, LIMIT_MS);
+});
+
+// THE FACE OF A FRAME AS THE KIT TELLS IT (row O2349). The page's walk from a word finds the face's end where the paint steps. A frame drawn in a state's look
+// that darkens it (a row that cannot be used) steps less at the inner edge of its band than the walk asks, and the walk runs on into the band. MEASURED on the
+// built page of ff0ea0e7, Dec 9, 2026 (upright phone, Settings, Text 125): on the darkened row of the screen shake the walk read the face 3 px in from the box,
+// on every lit row 8, where the kit's picture tells 8 of both; the label and the value over the knob, laid in the middle of the room between the face and the
+// knob, were read 3 px too low and called off. The kit's table of the frames' faces (src/ui/frame-faces.json, made from the pictures as the walk walks them)
+// is handed to the judge (`frames`): a walk that ran past the face the table tells is held to it. No tolerance moves: a walk that stopped inside the face stands.
+describe('the face of a frame the kit tells, under a word (row O2349)', () => {
+  /** A frame the kit names a plate whose face the table tells, a made scale of its band, and a tall box of it. */
+  const TOLD = Object.keys(frames).find((part) => register[part]?.kind === 'frame' && part.startsWith('plate.'))!;
+  const PT = 4;
+  const tall = { ...BOX, height: 160 };
+  const framed = (state?: string) => ({ kind: 'rect', rect: tall, piece: { part: TOLD, pt: PT, ...(state !== undefined ? { state } : {}) }, alpha: 1 });
+  /** The face as the composer lays it (src/ui/strip-words.ts `frameRows` of the part as laid): its first row and its last. */
+  const faceOf = (part: string, pt: number, rect: typeof BOX, state?: string): { top: number; foot: number } => {
+    const piece = { part, pt, ...(state !== undefined ? { state } : {}) };
+    const rows = frameRows(lay(COMMITTED, piece, rect), rect)!;
+    return { top: Math.round(rows.top), foot: Math.round(rows.foot) - 1 };
+  };
+  /** A picture of the kit under the word, across its columns: the word is read in the room it leaves, by the paint alone (the ruling (C)). */
+  const under = { x: 220, y: tall.y + 110, width: 160, height: 20 };
+  /** A word whose capitals' body stands in the middle between the row `top` and the picture, its walk having stopped at the row `read`. */
+  const over = (top: number, read: number) => {
+    const middle = (top + under.y) / 2;
+    const made = word('ABC', middle - BODY / 2, middle + BODY / 2);
+    return { item: made.item, ink: { ...made.ink, face: [tall.x, read, tall.x + tall.width - 1, tall.y + tall.height - 1] } };
+  };
+  const read = (things: Parameters<typeof look>[0], table: typeof frames | null): Row[] => (judge(look(things), register, edges, null, [], [], table) as { rows: Row[] }).rows.filter((r) => r.judged);
+
+  it('the judge tells the face of a frame as the composer lays it, its first row and its last, of every part of the table, lit or in a state of the styles', () => {
+    let told = 0;
+    for (const part of Object.keys(frames)) for (const pt of [1, 2, PT]) for (const rect of [tall, { x: 7, y: 13.5, width: 300, height: 90 }]) for (const state of [undefined, FILTERED]) {
+      const piece = { part, pt, ...(state !== undefined ? { state } : {}) };
+      expect(toldFace(piece, rect, register, frames), `${part} ${pt} ${state ?? ''}`).toEqual(faceOf(part, pt, rect, state));
+      told += 1;
+    }
+    expect(told).toBeGreaterThan(0);
+    expect(toldFace({ part: PLATE, pt: PT }, tall, register, frames)).toBeNull();
+  }, LIMIT_MS);
+
+  it('a word over a picture on such a frame whose walk ran past the face into the band is read against the face the kit tells: in the middle of its room it is not off', () => {
+    const face = faceOf(TOLD, PT, tall);
+    const past = face.top - tall.y;
+    expect(past / 2).toBeGreaterThan(OFF);
+    const things = [framed(FILTERED), piece(PICTURE, under), over(face.top, tall.y)];
+    expect(read(things, frames).map((r) => [r.stacked, r.off, r.down])).toEqual([[true, false, 0]]);
+    // With no table handed, the walk alone: the same word is read too low by half of what the walk ran past, as before.
+    expect(read(things, null).map((r) => [r.stacked, r.off, r.down])).toEqual([[true, true, past / 2]]);
+  }, LIMIT_MS);
+
+  it('a walk that stopped inside the face the kit tells stands: the word is read against where it stopped, with the table as without', () => {
+    const face = faceOf(TOLD, PT, tall);
+    const inside = face.top + 2 * (OFF + 1);
+    const things = [framed(), piece(PICTURE, under), over(inside, inside)];
+    expect(read(things, frames).map((r) => [r.stacked, r.off, r.down])).toEqual([[true, false, 0]]);
+    expect(read(things, null).map((r) => [r.stacked, r.off, r.down])).toEqual([[true, false, 0]]);
+    // A word laid by the face the kit tells, its walk stopped that far inside it, is off by half of it, too high: no reading is moved toward the table.
+    const high = [framed(), piece(PICTURE, under), over(face.top, inside)];
+    expect(read(high, frames).map((r) => [r.off, r.down])).toEqual([[true, -(OFF + 1)]]);
+  }, LIMIT_MS);
+});
+
+// THE LINE OF WORDS SIDE BY SIDE (row O2349). The body of a row of words runs from the highest capitals' top to the lowest line the letters stand on ("a tail
+// or a comma under the line is not counted"). Before, the line was taken of the words whose INK ends lowest: beside a larger word, a smaller one with a tail
+// under its line (a bracket, a comma) ended lowest, and its higher line was read as the row's. MEASURED on the kept looks of the built page (upright phone,
+// Settings, Text 100): the label of the screen shake beside its value in brackets was read with the value's line, 4 px over the label's.
+describe('the line of words side by side on a plate (row O2349)', () => {
+  it('a tail under the smaller of two words side by side does not make its line the row\'s: the body runs from the higher capitals to the lower line', () => {
+    const [large, little, tail] = [24, 12, 10];
+    expect(tail - (large - little) / 2).toBeGreaterThan(OFF);
+    const left = word('ABC', MIDDLE - large / 2, MIDDLE + large / 2, 0, 110, 140);
+    const right = word('(de)', MIDDLE - little / 2, MIDDLE + little / 2, tail, 340, 140);
+    const { rows } = rowsOf([piece(PLATE, BOX), left, right]);
+    expect(rows.map((r) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
   }, LIMIT_MS);
 });
 

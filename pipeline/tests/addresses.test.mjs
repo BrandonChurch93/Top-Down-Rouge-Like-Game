@@ -100,3 +100,22 @@ test('dropping an address keeps the words of the link and everything about it', 
   assert.equal(withoutAddresses({ a: [text], b: 'no link' }, found).a[0], 'as the guide says (The Guide (2nd)) and another.');
   assert.deepEqual(found, [{ at: '/a/0', text }]);
 });
+
+test('the typed access: a module imports no type whose name it holds only inside a quoted string (a card\'s heading in a union of names is no use of a type)', () => {
+  // views.lordNumbers names the card "Fight, space and warnings" and the levels' module gives the type Fight:
+  // the maker took the word in the heading for a use, laid an import nothing used, and tsc stopped (TS6196).
+  let imports = 0;
+  for (const n of fs.readdirSync(DATA).filter((x) => x.endsWith('.ts'))) {
+    const lines = fs.readFileSync(path.join(DATA, n), 'utf8').split('\n');
+    const body = lines.filter((l) => !/^import /.test(l)).join('\n').replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "''");
+    for (const l of lines) {
+      const m = /^import type \{ ([\w, ]+) \} from /.exec(l);
+      if (!m) continue;
+      for (const name of m[1].split(', ')) {
+        imports++;
+        assert.ok(new RegExp(`\\b${name}\\b`).test(body), `${n} imports the type ${name} and uses it nowhere outside a quoted string`);
+      }
+    }
+  }
+  assert.ok(imports > 0);
+});

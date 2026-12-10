@@ -10,10 +10,10 @@
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
 import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
-import { ruleCap, ruleInPlay } from '../landrule';
+import { restSite, ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
@@ -287,6 +287,7 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
 function placeOf(of: Hazard['shape']): Vec {
   // A holed shape's place is its whole shape's: the hole moves no middle (the contract's wholeOf; the flip of
   // Hazard.shape to HazardShape, its mail of Dec 4, 2026, 1:55 AM MT: this reader fills).
+  // Held with a shape that has a hole by tests/sim/enemies/elites/hole-readers.test.ts (the keeper's row O2022).
   const s = wholeOf(of);
   // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
@@ -1202,7 +1203,7 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
  * are handed on side by side all the same, so that a print that one day differs from its tell is read too.
  * A shot prints the ground its disk sweeps, which is the shape it is told with: one shape.
  */
-function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
+function paintedOf(state: State, m: Mark, lock: Lock): AnyShape[] {
   const laid = shaped(state, m, lock);
   return printedOf(m, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
 }
@@ -1216,12 +1217,15 @@ function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
  * with a tell of its own while its card is under way, `layPools` for a Troll's pool, the chain for the finish a
  * rush links into, `died` for the ring of a felled veteran.
  */
-function shown(state: State, ctx: Ctx, shape: HazardShape): boolean {
+function shown(state: State, ctx: Ctx, shape: AnyShape): boolean {
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
-  // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
-  const b = boxRound(wholeOf(shape));
+  // The box round the shape. It is an AnyShape and no HazardShape: this reader is asked only of shapes this
+  // hand makes itself before they are hazards (`paintedOf`, a pool, a felled veteran's ring), none of which
+  // has a hole, so it fills none and tsc holds that no holed shape reaches it (the keeper's row O2022; it
+  // filled one with wholeOf from the contract's flip of Hazard.shape until Dec 9, 2026).
+  const b = boxRound(shape);
   if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   for (const p of hudOverGround(state)) {
     if (b.x1 + paint > p.x && b.x0 - paint < p.x + p.w && b.y1 + paint > p.y && b.y0 - paint < p.y + p.h) return false;
@@ -1627,6 +1631,18 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   // bag, as a snag does under a host with no `rest` (a bed of one hand).
   if (patch.rule && host.rest) host.rest(e, h);
   else bag.sites.push({ x: p.x, y: p.y, r: patch.r, until: endAt + patch.rest });
+  // D6 of Land 2 (the keeper's row O2392; MEASURED on the kiter's ride of LA2.6, Dec 9, 2026: a Thorn Archer's
+  // Briar Snags laid on the glyph's site inside the site's rest): the glyph is laid "obeying
+  // `LandRule.SiteRest` 1.50 s" (ENEMIES-elites.md l.143), and the rest is of the site, whoever comes to it
+  // next (ENEMIES-behaviours.md l.523: "before the same footprint may host another instance (any intersection
+  // of shapes counts as the same site)"). The bag's note above is read by this Witch's next glyph alone; the
+  // land's rule and every other hand ask the module's reader (../landrule.ts siteFree), which reads the
+  // module's mark of a site at rest. So the glyph's site rests with the module too, laid here by the one who
+  // lays the effect (the enemies' builder's word of Dec 9, 2026, 4:14 PM MT), under the glyph's own name: no
+  // rule's count holds a rest (ruleInPlay), it shows nothing, slows nothing and hurts nothing. The rest's
+  // length is the module's, the one `LandRule.SiteRest` of both cards' lines. Held by
+  // tests/sim/enemies/elites/glyph-site-rest.test.ts.
+  if (!patch.rule) restSite(state, ctx, e, patch.of, card.heading, h.shape, endAt, h.id);
   if (patch.rule) ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: patch.of, class: 'none', beat: 'tell', pos: { x: p.x, y: p.y }, liveAt });
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: patch.beat });
 }

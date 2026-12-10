@@ -275,6 +275,18 @@ export interface WorldItem {
    */
   readonly turnFrom?: number | undefined;
   /**
+   * kind rider: the tick a whole swing to the gait he is in would have begun for his wings to stand where
+   * they stand now (the lead's ruling R54 of Dec 9, 2026; the scene builder's words of 4:40 PM MT; the
+   * knight's painter's name). He stands where his item's `speed` is 0, else he rides. On a step of the
+   * rules `now` where that differs from the step before, with `N` the swing's ticks, read by the scene
+   * from the rider's rig, nought where the rig names none: `p` is `N` where none was told before, else the
+   * lesser of `N` and `now - gaitFrom`; then `gaitFrom = now - (N - p)`, as `turnFrom` counts a flip.
+   * Absent until he first sets off. Earlier by the gate's ticks the world has stood since, as `sweepAt`
+   * is. The same under every word of Flashing and of Reduce Motion. No rule reads it. On every other
+   * kind it is absent.
+   */
+  readonly gaitFrom?: number | undefined;
+  /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
    * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the
@@ -330,7 +342,7 @@ export interface WorldItem {
    * `lanedAt`: on a block of the Skylord, in (A), (B) and (C), the first tick a lane ended at it, the same
    * tick while it lies and once it is gone; absent while no lane has, and on every other thing.
    * `what`: the rules' word of what the barrier is (Barrier.what, a word of BARRIER_WHATS), on each of the
-   * four where its maker said one; absent where none was said, and on every other thing. A field of its
+   * four where its maker said one, and on kind shape the weapon's word of which of its shapes it is (WeaponShape.what) where the weapon said one; absent where none was said, and on every other thing. A field of its
    * own and not the form (the scene's pick of 11:42 AM MT: the foot and the fall hold the form).
    */
   readonly lanedAt?: number | undefined;

@@ -6,8 +6,11 @@
 // banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
 import { levels } from '../../data/index';
 import { count, each, named, setText, setVars } from '../bind';
-import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { BindContext, Binder } from '../bind';
+import { controlId } from '../compose';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { LINE_HEIGHT, lineCount, saidBy, wordWidth } from '../own-words';
+import { sizeAt } from '../text-size';
 import type { Step } from '../road';
 import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
@@ -52,6 +55,27 @@ export interface MainView {
   trouble?: Banner;
   /** The ride kept, where the account hands it whole: the Resume card tells it. Not named: the card stands as its file composes it. */
   ride?: SavedRun;
+  /**
+   * The receipt of a ride just abandoned, laid on the view by the app when ABANDON is confirmed from Resume
+   * (game-plan/SCREENS-menus.md l.579: "Confirm from Resume goes to Main with the receipt"). It stands in the
+   * room the Resume card left until the player leaves Main (LEAD-RULINGS.md LR385). Not named: none.
+   */
+  receipt?: Receipt;
+}
+/** A receipt: the key of its line (game-plan/GAME-PLAN-text.md, `menu.abandon.receipt`) and the gold kept. */
+export interface Receipt { key: string; amount: number }
+/** The line of an abandoned ride's receipt. */
+export const ABANDONED = 'menu.abandon.receipt';
+/**
+ * The receipt a view shows, or null. None beside a ride kept (the card stands in its room), and none where
+ * nothing was kept (the lead's sa20 (2), Dec 9, 2026: "no line where nothing was kept; at 0 gold Main shows no
+ * receipt").
+ */
+export const receiptOf = (view: MainView): Receipt | null => (!view.run && view.receipt !== undefined && view.receipt.amount > 0 ? view.receipt : null);
+/** A view as Main is left: the lock tip shut and the receipt gone (LR385: it "stays until the player leaves Main"). */
+export function leftMain(view: MainView): MainView {
+  const { receipt: _gone, ...rest } = view;
+  return { ...rest, tip: null };
 }
 /** One entry of the account's `pending`, as the save keeps it. */
 export type Pending = NonNullable<Kept['pending']>[number];
@@ -98,7 +122,9 @@ export type MainMoment =
  * where a presentation is owed, else a lock tip that is open, else the menu alone. A banner and what else
  * Main shows stand together, so no order between them is picked. NOT SHOWN, for no file of Main is composed
  * with them: a lock tip or VIEW VICTORY beside the Resume card, and a lock tip beside VIEW VICTORY (there
- * VIEW VICTORY is shown, as the gold control, and the tip is not). Where the planning's `view_victory` is
+ * VIEW VICTORY is shown, as the gold control, and the tip is not). A receipt of an abandoned ride stands on
+ * the Resume card's file, in the card's room (`layReceipt`), and what is not shown beside the card is not
+ * shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
  * (`VICTORY_BUILT`), the copy is taken in its place.
  */
@@ -107,7 +133,8 @@ export function momentOf(view: MainView, moments: readonly string[] = []): MainM
   return of === 'view_victory' && moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
 }
 function listed(view: MainView): MainMoment {
-  if (view.run) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
+  // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
+  if (view.run || receiptOf(view) !== null) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
   const tip = view.tip === null ? null : TIP_END[view.tip];
   if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';
   if (view.trouble === UNSAVED) return view.victory !== undefined ? 'cannot_save_view_victory_not_approved' : tip !== null ? `cannot_save_tooltip${tip}_not_approved` : 'cannot_save_not_approved';
@@ -120,7 +147,9 @@ function listed(view: MainView): MainMoment {
  * and on the Resume card the ride kept: its land and that land's picture, its level, its clock, what it carries.
  * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
  */
-export function show(elements: LayoutElement[], view: MainView): void {
+export function show(elements: LayoutElement[], view: MainView, from?: Pick<BindContext, 'file' | 'sibling'>): void {
+  const receipt = receiptOf(view);
+  if (receipt !== null) layReceipt(elements, receipt, view, from);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === view.open.land);
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: view.open.level });
@@ -133,9 +162,119 @@ export function show(elements: LayoutElement[], view: MainView): void {
   if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
 }
 
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** The composed boxes stand on halves of a unit of the layout (src/ui/own-words.ts, HALF). */
+const HALF = 2;
+/** Less than this of a unit is the arithmetic's own. */
+const HAIR = 1e-6;
+const halfUp = (n: number): number => Math.ceil(n * HALF - HAIR) / HALF;
+const halfDown = (n: number): number => Math.floor(n * HALF + HAIR) / HALF;
+const halfNear = (n: number): number => Math.round(n * HALF) / HALF;
+/** The name of the receipt's plate on the page (no word a player reads). */
+const RECEIPT = 'receipt';
+/** The moment of a lock tip open on a Main at rest: the file that holds Main's own notice in each window. */
+const NOTICE_FILE: MainMoment = `locked_row_tooltip${TIP_END[EARNED[0]]}`;
+const isLockLine = (el: LayoutElement): boolean => EARNED.some((d) => el.text_key === lockKey(d));
+const controlled = (el: LayoutElement, control: string): boolean => el.role !== undefined && controlId(el, 0) === control;
+/** The room a word keeps free at its two ends (`pad`), as the composer reads it (src/ui/compose.ts). */
+const padsOf = (el: LayoutElement): number => (Array.isArray(el.pad) ? (el.pad[0] ?? 0) + (el.pad[1] ?? el.pad[0] ?? 0) : (el.pad ?? 0) * HALF);
+
+/**
+ * Main's own notice as a file composes it for a lock tip: the plate, its words, and what the plate keeps at
+ * each end of the words' box. On the upright phone the words stand on a plate of the kit with its two studs
+ * (`plate.notice`); in the other windows the words wear their plate themselves (`tooltip`, in a holder with
+ * its pointer, which a receipt has no use for: it points at nothing).
+ */
+interface Notice { plate: LayoutElement; word: LayoutElement; left: number; right: number }
+function noticeOf(elements: LayoutElement[]): Notice | null {
+  for (const holder of each(elements)) {
+    const word = (holder.children ?? []).find(isLockLine);
+    if (word === undefined || word.box === undefined) continue;
+    if (holder.part !== undefined && holder.box !== undefined) return { plate: holder, word, left: word.box[X]!, right: holder.box[W]! - word.box[X]! - word.box[W]! };
+    return word.part === undefined ? null : { plate: word, word, left: 0, right: 0 };
+  }
+  return null;
+}
+
+/**
+ * THE RECEIPT OF AN ABANDONED RIDE (game-plan/SCREENS-menus.md l.483 and l.579; LEAD-RULINGS.md LR385: the line
+ * "stands in the room the Resume card has just left, so nothing else moves, and stays until the player leaves
+ * Main. It is not a passing notice: it is the receipt of a thing the player just chose, and it covers nothing").
+ * The view stands on the Resume card's file (`momentOf`); here the card goes and the line stands in its room.
+ * No file of Main is composed with the line, so it is laid from what the files do compose:
+ *  - PICK (rule 24; no plan line names what the line wears, and bare words on the painting are held by no
+ *    plate's face): it wears MAIN'S OWN NOTICE of the same window and Text size, the plate of the lock tip
+ *    (the sibling `locked_row_tooltip`): one look for what Main tells its player, and every measure the file's;
+ *  - the plate is as wide as the line and what the model keeps at the words' ends, never wider than the card's
+ *    room, where the line stands on as many lines as it needs at its full size (GAME-PLAN-text.md l.34, "never
+ *    smaller type"), broken at the sentence's end; as high as its lines and what the model keeps over its own;
+ *    a stud keeps its distance from its end and stands at the middle of the plate's height;
+ *  - PICK (the lock notice of the upright phone stands over LEVEL SELECT by the gap the card keeps to it): the
+ *    plate stands at the FOOT of the card's room, on the room's middle, so it reads with the menu under it;
+ *  - PICK (a Main with no ride has its one gold control in LEVEL SELECT; on the card's file the card was it):
+ *    LEVEL SELECT wears what it wears on the Main of no ride under the same banner, in its own place.
+ * Where the model has not come (the page lays the screen again when it has) the card's room stands empty.
+ */
+function layReceipt(elements: LayoutElement[], receipt: Receipt, view: MainView, from?: Pick<BindContext, 'file' | 'sibling'>): void {
+  // The card, or what holds it and its lines where it is dead (the read-only Main's file).
+  const at = elements.findIndex((top) => [...each([top])].some((el) => controlled(el, RESUME_CARD)));
+  const room = at < 0 ? undefined : elements[at]!.box;
+  if (room === undefined) return;
+  const model = noticeOf(from?.sibling?.(NOTICE_FILE)?.elements ?? []);
+  const plate = model === null || from === undefined ? null : receiptPlate(model, receipt, room, from.file);
+  if (plate === null) elements.splice(at, 1); else elements[at] = plate;
+  // LEVEL SELECT as the Main of no ride wears it, where its box is the same.
+  const { victory: _owed, ...plain } = leftMain(view);
+  const bare = from?.sibling?.(listed({ ...plain, run: false }))?.elements.find((el) => controlled(el, LEVEL_SELECT));
+  const select = elements.findIndex((el) => controlled(el, LEVEL_SELECT));
+  const mine = select < 0 ? undefined : elements[select]!.box;
+  if (bare?.box === undefined || mine === undefined || bare.box[W] !== mine[W] || bare.box[H] !== mine[H]) return;
+  elements[select] = { ...structuredClone(bare), box: [...mine] };
+}
+
+/** The receipt's plate in the card's room: a copy of the model, fitted to the line it shows. */
+function receiptPlate(model: Notice, receipt: Receipt, room: number[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): LayoutElement | null {
+  const { plate: of, word: wordOf, left, right } = model;
+  if (of.box === undefined || wordOf.box === undefined) return null;
+  const word: LayoutElement = { ...structuredClone(wordOf), text_key: receipt.key, vars: { amount: count(receipt.amount) } };
+  delete word.text;
+  const size = sizeAt(wordOf, file);
+  const line = size * (wordOf.line_height ?? LINE_HEIGHT);
+  const pads = padsOf(wordOf);
+  const [said, sample] = [saidBy(word), saidBy(wordOf)];
+  const [one, was] = [wordWidth(word, file), lineCount(sample, wordOf.style, size, wordOf.box[W]! - pads)];
+  // The model's own measures until the widths' table has come (src/ui/own-words.ts `widthsOwed`: the page lays the screen again).
+  let [wide, high, lines] = [of.box[W]!, of.box[H]!, wordOf.lines ?? 1];
+  if (one !== null && was !== null) {
+    wide = Math.min(halfUp(one + pads) + left + right, room[W]!);
+    lines = lineCount(said, word.style, size, wide - left - right - pads) ?? 1;
+    high = halfUp(lines * line + halfDown(of.box[H]! - was * line));
+  }
+  const box = [halfNear(room[X]! + (room[W]! - wide) / HALF), room[Y]! + room[H]! - high, wide, high];
+  const grown = high - of.box[H]!;
+  word.lines = lines;
+  if (lines > 1 && word.break === undefined) word.break = 'sentence';
+  if (of === wordOf) return { ...word, name: RECEIPT, box };
+  word.name = word.name.replace(of.name, RECEIPT);
+  word.box = [left, wordOf.box[Y]!, wide - left - right, wordOf.box[H]! + grown];
+  const kids = (of.children ?? []).map((kid): LayoutElement => {
+    if (kid === wordOf) return word;
+    const copy = structuredClone(kid);
+    copy.name = copy.name.replace(of.name, RECEIPT);
+    if (copy.box === undefined) return copy;
+    // What stands past the plate's middle keeps its distance from the far end; every such part stands at the middle of the plate's height.
+    const far = copy.box[X]! + copy.box[W]! / HALF > of.box![W]! / HALF;
+    copy.box = [far ? wide - (of.box![W]! - copy.box[X]!) : copy.box[X]!, grown === 0 ? copy.box[Y]! : halfNear((high - copy.box[H]!) / HALF), copy.box[W]!, copy.box[H]!];
+    return copy;
+  });
+  const out: LayoutElement = { ...structuredClone(of), name: RECEIPT, box, children: kids };
+  delete (out as { note?: string }).note;
+  return out;
+}
+
 const laid: Binder = (elements, ctx) => {
   const view = viewIn<MainView>(ctx);
-  if (view !== undefined) show(elements, view);
+  if (view !== undefined) show(elements, view, ctx);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
 export const bind: Binder = walleted(laid);
@@ -143,7 +282,8 @@ export const bind: Binder = walleted(laid);
 /**
  * The view of an account. The doors earned are the account's `doors` (the save's own key: see
  * src/ui/binders/g2/account.ts); a tip that was open stays open while its door is locked; a trouble the
- * app laid on the view stays. PICK (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first", and the
+ * app laid on the view stays, and so does the receipt of a ride just abandoned (a view made anew, with no
+ * `was`, holds none: Main was left). PICK (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first", and the
  * save names no order of `pending`): the first entry of the list is read as the oldest.
  */
 export function viewOf(account: Kept, was?: MainView): MainView {
@@ -154,6 +294,8 @@ export function viewOf(account: Kept, was?: MainView): MainView {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
     ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
+    // The receipt of a ride just abandoned stays while Main stands (LR385); none beside a ride kept, none of nothing kept.
+    ...(was === undefined || hasRun(account) === true || receiptOf({ ...was, run: false }) === null ? {} : { receipt: was.receipt! }),
   };
 }
 
@@ -173,8 +315,10 @@ const BEHIND: Record<Door, string> = { stable: OPENS.stable, codex: Object.value
  * dim (SHUT_READ_ONLY) takes no press. A banner's offers are not taken here: the notices' reducer takes them.
  */
 export function press(view: MainView, control: string): Step<MainView> | null {
-  const shut: MainView = { ...view, tip: null };
-  if (control === 'back') return view.tip !== null ? { kind: 'stay', view: shut } : null;
+  // A step that stays on Main shuts the tip alone; one that opens another screen leaves Main, and the receipt goes (LR385).
+  const stays: MainView = { ...view, tip: null };
+  const shut = leftMain(view);
+  if (control === 'back') return view.tip !== null ? { kind: 'stay', view: stays } : null;
   const door = EARNED.find((d) => control === doorKey(d));
   if (door !== undefined) {
     if (view.doors.includes(door)) return { kind: 'open', view: shut, screen: BEHIND[door] };

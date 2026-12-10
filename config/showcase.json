@@ -153,7 +153,7 @@
           "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 698.983,
+          "second": 258.733,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still2": {
@@ -161,7 +161,7 @@
           "shows": "wide screen: the level's last boss with its marks on the ground",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 753.233,
+          "second": 754.95,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still3": {
@@ -169,7 +169,7 @@
           "shows": "iPad: the Level up hand over the field",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 680.833,
+          "second": 266.117,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still1: second 698.983 to 258.733; still2: second 753.233 to 754.95; still3: second 680.833 to 266.117. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -203,7 +203,7 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": 20261202,
           "level": "LA1.5",
-          "second": 197.133,
+          "second": 670.983,
           "replay": "judged/la1-5-none-seed-20261202-phone-upright.json"
         },
         "still2": {
@@ -211,7 +211,7 @@
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": 20261202,
           "level": "LA1.5",
-          "second": 226.083,
+          "second": 227.433,
           "replay": "judged/la1-5-none-seed-20261202-wide.json"
         },
         "still3": {
@@ -219,7 +219,7 @@
           "shows": "iPad: the land's lord in a later phase",
           "seed": 20261203,
           "level": "LA1.10",
-          "second": 987.8,
+          "second": 984.117,
           "replay": "judged/la1-10-all-seed-20261203-ipad.json"
         },
         "still4": {
@@ -227,7 +227,7 @@
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 639.167,
+          "second": 645.8,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "clip": {
@@ -235,12 +235,12 @@
           "shows": "a stretch of a committed replay of one of the land's middle levels",
           "seed": 20261202,
           "level": "LA1.5",
-          "second": 203.5,
+          "second": 211.5,
           "lengthSeconds": 20,
           "replay": "judged/la1-5-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; views moved: still3: second 980.833 to 987.8. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261203, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still1: second 197.133 to 670.983; still2: second 226.083 to 227.433; still3: second 987.8 to 984.117; still4: second 639.167 to 645.8; clip: second 203.5 to 211.5. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261203, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "land-2": {
       "name": "Blackwood Weald",
@@ -603,7 +603,7 @@
           "shows": "wide screen: the knight on the first horse at a gallop in a crowd",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 738.033,
+          "second": 614.517,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still2": {
@@ -613,14 +613,15 @@
           "level": null,
           "second": null,
           "screen": "stable",
-          "moment": "stall_save_a"
+          "moment": "stall_save_a",
+          "composed": "the save that has ridden level 1 keeps the Stable locked (Main says: Trigger your first mutation), so no press reaches it; a save whose ride has triggered a first mutation would show it, the keeper's row"
         },
         "still3": {
           "window": "phoneUpright",
           "shows": "upright phone: a mutation at its third stage in play",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 698.983,
+          "second": 698.8,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still4": {
@@ -636,12 +637,12 @@
           "shows": "a ride in which a mutation rises through its stages",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 705.3,
+          "second": 608.15,
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still1: second 738.033 to 614.517; still3: second 698.983 to 698.8; clip: second 705.3 to 608.15. First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -654,7 +655,7 @@
           "shows": "wide screen: several evolved weapons firing in a crowd",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 452.783,
+          "second": 454.783,
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         },
         "still2": {
@@ -662,7 +663,7 @@
           "shows": "upright phone: a fusion firing",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 586.583,
+          "second": 585.467,
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         },
         "still3": {
@@ -670,7 +671,7 @@
           "shows": "iPad: pickups and statuses in view",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 701.533,
+          "second": 736.767,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
@@ -687,11 +688,11 @@
           "seed": 20261202,
           "level": "LA1.1",
           "second": 0,
-          "lengthSeconds": 735.283,
+          "lengthSeconds": 638.133,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still1: second 452.783 to 454.783; still2: second 586.583 to 585.467; still3: second 701.533 to 736.767; clip: lengthSeconds 735.283 to 638.133. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -704,7 +705,7 @@
           "shows": "wide screen: the HUD in a boss fight",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 776.733,
+          "second": 774.05,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still2": {
@@ -712,7 +713,7 @@
           "shows": "upright phone: Level up",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 746.117,
+          "second": 747.033,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still3": {
@@ -728,7 +729,7 @@
           "shows": "sideways phone: Results",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 818.517,
+          "second": 817.3,
           "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
           "end": "Victory"
         },
@@ -737,110 +738,110 @@
           "shows": "a chest opening into an evolution",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 704.767,
+          "second": 607.617,
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still5": {
           "window": "wide",
           "shows": "wide screen: Defeat inside a boss's ring",
-          "seed": 20261203,
+          "seed": 20261204,
           "level": "LA1.8",
-          "second": 244.5,
+          "second": 262.367,
+          "replay": "judged/la1-8-none-seed-20261204-wide.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261203-wide.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still6": {
           "window": "ipad",
           "shows": "iPad: Defeat inside a boss's ring",
-          "seed": 20261207,
+          "seed": 20261203,
           "level": "LA1.8",
-          "second": 291.217,
+          "second": 256.4,
+          "replay": "judged/la1-8-none-seed-20261203-ipad.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261207-ipad.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still7": {
           "window": "phoneUpright",
           "shows": "upright phone: Defeat inside a boss's ring",
-          "seed": 20261206,
+          "seed": 20261203,
           "level": "LA1.8",
-          "second": 261.183,
+          "second": 228,
+          "replay": "judged/la1-8-none-seed-20261203-phone-upright.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261206-phone-upright.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still8": {
           "window": "phoneSideways",
           "shows": "sideways phone: Defeat inside a boss's ring",
-          "seed": 20261204,
+          "seed": 20261205,
           "level": "LA1.8",
-          "second": 241.283,
+          "second": 243.8,
+          "replay": "judged/la1-8-none-seed-20261205-phone-sideways.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261204-phone-sideways.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still9": {
           "window": "phoneUpright",
           "shows": "upright phone: Defeat inside a boss's ring, the list turned to its end",
           "scroll": "end",
-          "seed": 20261206,
+          "seed": 20261203,
           "level": "LA1.8",
-          "second": 261.183,
+          "second": 228,
+          "replay": "judged/la1-8-none-seed-20261203-phone-upright.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261206-phone-upright.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still10": {
           "window": "phoneSideways",
           "shows": "sideways phone: Defeat inside a boss's ring, the list turned to its end",
           "scroll": "end",
-          "seed": 20261204,
+          "seed": 20261205,
           "level": "LA1.8",
-          "second": 241.283,
+          "second": 243.8,
+          "replay": "judged/la1-8-none-seed-20261205-phone-sideways.json",
           "end": "Defeat",
-          "endMoment": "defeat_boss_ring",
-          "replay": "judged/la1-8-none-seed-20261204-phone-sideways.json"
+          "endMoment": "defeat_boss_ring"
         },
         "still11": {
           "window": "wide",
           "shows": "wide screen: the knight thrown from the saddle at his death",
-          "seed": 20261202,
+          "seed": 20261203,
           "level": "LA1.5",
-          "second": 718.617,
-          "replay": "judged/la1-5-none-seed-20261202-wide.json",
+          "second": 447.117,
+          "replay": "judged/la1-5-none-seed-20261203-wide.json",
           "afterEnd": 16
         },
         "still12": {
           "window": "ipad",
           "shows": "iPad: the knight thrown from the saddle at his death",
-          "seed": 20261202,
+          "seed": 20261203,
           "level": "LA1.5",
-          "second": 448.533,
-          "replay": "judged/la1-5-none-seed-20261202-ipad.json",
+          "second": 259.067,
+          "replay": "judged/la1-5-none-seed-20261203-ipad.json",
           "afterEnd": 16
         },
         "still13": {
           "window": "phoneUpright",
           "shows": "upright phone: the knight thrown from the saddle at his death",
-          "seed": 20261202,
+          "seed": 20261206,
           "level": "LA1.5",
-          "second": 424.283,
-          "replay": "judged/la1-5-none-seed-20261202-phone-upright.json",
+          "second": 620.167,
+          "replay": "judged/la1-5-none-seed-20261206-phone-upright.json",
           "afterEnd": 16
         },
         "still14": {
           "window": "phoneSideways",
           "shows": "sideways phone: the knight thrown from the saddle at his death",
-          "seed": 20261202,
+          "seed": 20261203,
           "level": "LA1.5",
-          "second": 288.783,
-          "replay": "judged/la1-5-none-seed-20261202-phone-sideways.json",
+          "second": 145.317,
+          "replay": "judged/la1-5-none-seed-20261203-phone-sideways.json",
           "afterEnd": 16
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord), still5 (seed 20261203, rider none) and still6 (seed 20261207, rider none) and still7 (seed 20261206, rider none) and still8 (seed 20261204, rider none) and still9 (seed 20261206, rider none) and still10 (seed 20261204, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still1: second 776.733 to 774.05; still2: second 746.117 to 747.033; still4: second 818.517 to 817.3; clip: second 704.767 to 607.617; still5: seed 20261203 to 20261204, second 244.5 to 262.367, replay judged/la1-8-none-seed-20261203-wide.json to judged/la1-8-none-seed-20261204-wide.json; still6: seed 20261207 to 20261203, second 291.217 to 256.4, replay judged/la1-8-none-seed-20261207-ipad.json to judged/la1-8-none-seed-20261203-ipad.json; still7: seed 20261206 to 20261203, second 261.183 to 228, replay judged/la1-8-none-seed-20261206-phone-upright.json to judged/la1-8-none-seed-20261203-phone-upright.json; still8: seed 20261204 to 20261205, second 241.283 to 243.8, replay judged/la1-8-none-seed-20261204-phone-sideways.json to judged/la1-8-none-seed-20261205-phone-sideways.json; still9: seed 20261206 to 20261203, second 261.183 to 228, replay judged/la1-8-none-seed-20261206-phone-upright.json to judged/la1-8-none-seed-20261203-phone-upright.json; still10: seed 20261204 to 20261205, second 241.283 to 243.8, replay judged/la1-8-none-seed-20261204-phone-sideways.json to judged/la1-8-none-seed-20261205-phone-sideways.json; still11: seed 20261202 to 20261203, second 718.617 to 447.117, replay judged/la1-5-none-seed-20261202-wide.json to judged/la1-5-none-seed-20261203-wide.json; still12: seed 20261202 to 20261203, second 448.533 to 259.067, replay judged/la1-5-none-seed-20261202-ipad.json to judged/la1-5-none-seed-20261203-ipad.json; still13: seed 20261202 to 20261206, second 424.283 to 620.167, replay judged/la1-5-none-seed-20261202-phone-upright.json to judged/la1-5-none-seed-20261206-phone-upright.json; still14: seed 20261202 to 20261203, second 288.783 to 145.317, replay judged/la1-5-none-seed-20261202-phone-sideways.json to judged/la1-5-none-seed-20261203-phone-sideways.json. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT (\"The four stills of the knight thrown (screens-run still11 to still14) ride APART\": each window's first seed whose ride of the middle level ends by death), still5 (seed 20261204, rider none) and still6 (seed 20261203, rider none) and still7 (seed 20261203, rider none) and still8 (seed 20261205, rider none) and still9 (seed 20261203, rider none) and still10 (seed 20261205, rider none) and still11 (seed 20261203, rider none) and still12 (seed 20261203, rider none) and still13 (seed 20261206, rider none) and still14 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -855,7 +856,14 @@
           "level": null,
           "second": null,
           "screen": "main_menu",
-          "moment": "saved"
+          "moment": "early_locked",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu"
+            ]
+          }
         },
         "still2": {
           "window": "phoneUpright",
@@ -864,7 +872,15 @@
           "level": null,
           "second": null,
           "screen": "world_map",
-          "moment": "realm_save_a"
+          "moment": "realm_save_a",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "level_select"
+            ]
+          }
         },
         "still3": {
           "window": "ipad",
@@ -873,7 +889,17 @@
           "level": null,
           "second": null,
           "screen": "loadout",
-          "moment": "save_a"
+          "moment": "save_a",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "level_select",
+              "menu.map.enter",
+              "menu.land.start"
+            ]
+          }
         },
         "still4": {
           "window": "phoneSideways",
@@ -882,7 +908,16 @@
           "level": null,
           "second": null,
           "screen": "store",
-          "moment": "tab_weapons"
+          "moment": "weapons_found_none",
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261202-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "menu.main.store",
+              "menu.store.item.knight_lance"
+            ]
+          }
         },
         "clip": {
           "window": "phoneUpright",
@@ -896,7 +931,7 @@
           "ride": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is ridden by the tape of judged/la1-1-none-seed-20261202-phone-upright.json. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -934,7 +969,7 @@
           "shows": "iPad: the Results of the first run",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 803.283,
+          "second": 809.233,
           "replay": "judged/la1-1-none-seed-20261202-ipad.json",
           "end": "Victory"
         },
@@ -948,7 +983,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 7, 2026, 6:29 PM MT on the data set facc23d8644e by `node tools/judged.mjs --set game`, recorded again: the data set moved from 136ea754261b to facc23d8644e, the build moved from c7b52d260 to 4b557790d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after. Made anew Dec 8, 2026, 4:19 PM MT from the stored inputs, not ridden again, on the head 8d3a343f0: the data set moved to 0147251edfa0; every ride came to its own end at its own step, so each view's second stands."
+      "viewsNote": "Set Dec 9, 2026, 9:51 PM MT on the data set 1a4744002388 by `node tools/judged.mjs --set game`, recorded again: the data set moved from 0147251edfa0 to 1a4744002388, the build moved from 4b557790d to 290c4dcc4; views moved: still4: second 803.283 to 809.233. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

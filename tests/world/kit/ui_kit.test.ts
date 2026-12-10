@@ -263,7 +263,9 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // (A picture painted again larger, KIT 34, is a working picture Brandon has not seen: its row says so, and
       // holds the record's word beside it as what it was.)
       const larger = (row as Redrawn).redrawn;
-      expect(larger?.before.status ?? row!.status, name).toBe(taken!.status);
+      // (A row by code the lead keeps by code, KIT 120b, says his ruling, and holds the record's word beside it the same way.)
+      const kept = row as { ruled?: string; record_status?: string };
+      expect(kept.ruled !== undefined ? kept.record_status : larger?.before.status ?? row!.status, name).toBe(taken!.status);
       if (larger) expect(row!.status, `${name}: painted again, a working picture`).toBe(REDRAWN_STATUS);
       if (file === null) {
         // The ramp by code: no picture; the record's own words that call it a proposal ride on the row.

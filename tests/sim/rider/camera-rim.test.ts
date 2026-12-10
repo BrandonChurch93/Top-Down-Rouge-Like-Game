@@ -10,11 +10,13 @@
 // the strike's first tick it stands at the rider's outer edge or at the new rim, whichever is farther out,
 // and only ever comes in. The windows are the plan's own (the table of l.55); the two rims are the plan's
 // (lord_arena_radius_L; the card's Tell, radius_L); no number of the game is typed.
-// A FINDING, NOT HELD HERE (work/reports/rider_field_builder.md, the entry of this file; mailed to the lead):
-// where the new rim fits whole (the computer and the iPad), the knight's room above a fitted ring (BUILD-41A,
-// cam.up) is read from the ring's new radius at once, so a rim that comes in or opens in ONE tick steps the
-// view's place in that tick. The place's "no jump" is therefore held here where no room is asked (the two
-// phones) and, in every window, for the wall that follows him in; the zoom's and the view at rest in all four.
+// THE KNIGHT'S ROOM EASES WITH THE WEIGHTS (the lead's ruling of Dec 9, 2026, 10:08 AM MT, rf13 (2), on the
+// finding this file's first rev named: "YES, A JUMP ... the whole view steps at once while a wall comes in,
+// and the ruling says no jump. THE CURE as you pick it: the knights room above a fitted ring eased with the
+// weights, over boss_camera_ease_s ... The rim opened in one step ... is covered by the same cure"). Where
+// the new rim fits whole (the computer and the iPad) the knight's room above a fitted ring (BUILD-41A, cam.up)
+// was read from the ring's new radius at once, so a rim that came in or opened in ONE tick stepped the view's
+// place in that tick. The place's "no jump" is held here in all four windows, both ways, since that ruling.
 // G48, G49 (work/reports/rider_field_builder.md, batch G): a new weight of one axis alone, the zoom and the
 // other axis's weight as they were, starts the ease. Each test was seen red on its own throwaway change of
 // src/sim/rider/index.ts; the file itself is not moved.
@@ -161,7 +163,7 @@ describe('the camera at a rim that comes in and opens again (rf12 (6), Q3; ENEMI
   });
 
   for (const w of WINDOWS) {
-    it(`${w.name}: the wall comes in at once (he stands inside the new rim): the zoom eases by no jump over boss_camera_ease_s and the view comes to the view of a fight on the new rim; the rim opens again: the same backwards, to the view it had${roomed(w) ? '' : '; the place by no jump, both ways'}`, () => {
+    it(`${w.name}: the wall comes in at once (he stands inside the new rim): the zoom eases by no jump over boss_camera_ease_s and the view comes to the view of a fight on the new rim; the rim opens again: the same backwards, to the view it had; the place by no jump, both ways${roomed(w) ? ', the knight\'s room above the ring eased with the weights' : ''}`, () => {
       for (const [x, y] of WAYS) {
         const what = `${w.name}, off the centre by ${x}, ${y}`;
         // He stands off the centre, inside the new rim.
@@ -198,7 +200,7 @@ describe('the camera at a rim that comes in and opens again (rf12 (6), Q3; ENEMI
         expect(f.state.boss!.ring!.r, what).toBe(NEW_RIM);
         const closing = eased();
         zoomEases(closing.zooms, wholeZoom, `${what}, the closing`);
-        if (!roomed(w)) placeEases(closing.steps, whole, `${what}, the closing`);
+        placeEases(closing.steps, whole, `${what}, the closing`);
         // The ease's time over, the view is the view of a fight that began on the new rim, and stays.
         same(shown(f), end, `${what}, the closing's end`);
         tick(f);
@@ -207,7 +209,7 @@ describe('the camera at a rim that comes in and opens again (rf12 (6), Q3; ENEMI
         f.state.boss!.ring!.r = OLD_RIM;
         const reset = eased();
         zoomEases(reset.zooms, wholeZoom, `${what}, the reset`);
-        if (!roomed(w)) placeEases(reset.steps, whole, `${what}, the reset`);
+        placeEases(reset.steps, whole, `${what}, the reset`);
         same(shown(f), before, `${what}, the reset's end`);
       }
     });
@@ -314,4 +316,115 @@ describe('a new weight of one axis alone starts the ease (G48, G49; BALANCE-feel
       }
     });
   }
+});
+
+describe('the knight\'s room eases with the weights (rf13 (2); BUILD-41A (i), (ii); ENEMIES-lords.md l.411)', () => {
+  /** The camera's own part of the state. */
+  const camOf = (f: Fixture): Record<string, unknown> => (f.state.rider.own as unknown as { cam: Record<string, unknown> }).cam;
+  /** The room that stood when an ease began in a ring: there only for that ease. */
+  const KEPT = 'upFrom';
+  /** A fight on a ring of that radius, he at its middle, the view at rest; with Reduce motion or without. */
+  const stood = (w: Window, r: number, reduce = false): Fixture => {
+    const f = fixture(w);
+    if (reduce) f.state.options = { ...f.state.options, reduceMotion: true };
+    toFight(f, r);
+    steer(f, 0, 0);
+    tick(f, EASE + EASE);
+    return f;
+  };
+  /** The windows that frame both rims whole: the room is asked before the rim moves and after. */
+  const BOTH = WINDOWS.filter((w) => { const a = fitOf(w, OLD_RIM); return roomed(w) && a.fitsX && a.fitsY && !a.held; });
+
+  it('the bed: some window frames the new rim whole, and some both rims', () => {
+    expect(WINDOWS.filter(roomed).length).toBeGreaterThan(0);
+    expect(BOTH.length).toBeGreaterThan(0);
+  });
+
+  it('the room goes one way: where both rims are framed whole, the view goes up or down the same way on every tick of the closing\'s ease, and the other way on every tick of the reset\'s; it does not fall away and come back with the zoom', () => {
+    for (const w of BOTH) {
+      const f = stood(w, OLD_RIM);
+      const ways = (): number[] => {
+        const signs: number[] = [];
+        let last = f.state.view.y;
+        for (let i = 0; i < EASE; i++) {
+          tick(f);
+          signs.push(Math.sign(f.state.view.y - last));
+          last = f.state.view.y;
+        }
+        return signs;
+      };
+      f.state.boss!.ring!.r = NEW_RIM;
+      const closing = new Set(ways());
+      closing.delete(0);
+      expect(closing.size, `${w.name}, the closing`).toBe(1);
+      f.state.boss!.ring!.r = OLD_RIM;
+      const reset = new Set(ways());
+      reset.delete(0);
+      expect(reset.size, `${w.name}, the reset`).toBe(1);
+      expect([...reset][0], `${w.name}, the reset the other way`).toBe(-[...closing][0]!);
+    }
+  });
+
+  it('an ease that begins from the field keeps nothing: through a warning, a fight and the way back on a rim that stands, the camera\'s part never holds the kept room, in any window', () => {
+    for (const w of WINDOWS) {
+      for (const r of [RING_R, OLD_RIM, NEW_RIM]) {
+        const f = fixture(w);
+        steer(f, 1, -1);
+        tick(f, EASE);
+        const fight: BossFight = {
+          fight: 0, last: false, card: 'test-card', enemyId: -1, stage: 'warning', warningUntil: f.state.clock.tick + WARNING,
+          ring: { x: f.state.rider.pos.x, y: f.state.rider.pos.y, r, locked: false }, open: false, openUntil: 0, own: {},
+        };
+        f.state.boss = fight;
+        const seen = (n: number): void => {
+          for (let i = 0; i < n; i++) {
+            tick(f);
+            expect(KEPT in camOf(f), `${w.name}, a ring of ${r} L, tick ${f.state.clock.tick}`).toBe(false);
+          }
+        };
+        seen(WARNING);
+        fight.ring!.x = f.state.rider.pos.x;
+        fight.ring!.y = f.state.rider.pos.y;
+        fight.ring!.locked = true;
+        fight.stage = 'fight';
+        seen(EASE + EASE);
+        f.state.boss = null;
+        seen(EASE + EASE);
+      }
+    }
+  });
+
+  it('the kept room is there for that ease alone: from the tick the rim comes in to the ease\'s last tick, and gone with its end; and gone at once where the fight ends in the ease', () => {
+    for (const w of WINDOWS.filter(roomed)) {
+      const f = stood(w, OLD_RIM);
+      expect(KEPT in camOf(f), w.name).toBe(false);
+      f.state.boss!.ring!.r = NEW_RIM;
+      for (let i = 1; i < EASE; i++) {
+        tick(f);
+        expect(KEPT in camOf(f), `${w.name}, tick ${i} of the ease`).toBe(true);
+      }
+      tick(f);
+      expect(KEPT in camOf(f), `${w.name}, the ease's end`).toBe(false);
+      // The rim opens again; the fight is gone a few ticks into that ease.
+      f.state.boss!.ring!.r = OLD_RIM;
+      tick(f, TWO);
+      expect(KEPT in camOf(f), `${w.name}, the reset's ease`).toBe(true);
+      f.state.boss = null;
+      tick(f);
+      expect(KEPT in camOf(f), `${w.name}, the fight gone`).toBe(false);
+    }
+  });
+
+  it('with Reduce motion the room steps with the zoom (BALANCE-feel.md l.178, "replaces zoom swoops with ... step cut"): the tick the rim comes in, the view is the view of a fight on the new rim, and nothing is kept', () => {
+    for (const w of WINDOWS.filter(roomed)) {
+      const f = stood(w, OLD_RIM, true);
+      const fresh = stood(w, NEW_RIM, true);
+      expect(f.state.rider.pos, w.name).toEqual(fresh.state.rider.pos);
+      f.state.boss!.ring!.r = NEW_RIM;
+      tick(f);
+      tick(fresh);
+      same(shown(f), shown(fresh), w.name);
+      expect(KEPT in camOf(f), w.name).toBe(false);
+    }
+  });
 });

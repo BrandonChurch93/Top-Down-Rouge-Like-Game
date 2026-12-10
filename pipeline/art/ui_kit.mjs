@@ -430,6 +430,16 @@ export const LAID_BY_CODE = {
   // stud and its shade (assets-src/ui-kit/bare/make.py): to be laid in the place of `section.strip.iron.tall` on the chest, where
   // the approved picture shows a ribbon with no rivets (the look sample's line chest.282). NOT WIRED and not approved: see NOT_DRAWN_YET.
   'section.strip.iron.tall.bare': { screens: ['chest'], what: 'part', by: 'the chest\'s binder or the composer\'s table of tall kinds, where a chest\'s names stand on the ribbon (the layouts of chest); the look sample\'s line chest.282, and the lead\'s yes of Dec 9, 2026, 2:15 PM MT, (B)' },
+  // KIT 120c: the scroll bar's thumb, the kit's kept `scroll.thumb` laid standing on the thumb of every list longer than its window
+  // (the look sample's line settings.173; the lead's yes of Dec 9, 2026, 3:00 PM MT, kt5 (2): "scroll.thumb goes to hold run ...
+  // and lands with the screens app builders rev"; the track stays by code, STAND-INS entry 3.17). A RULE OF THE COMPOSER LAYS IT, no
+  // element of a layout: for an element with `clip: "y"`, and for one with `clip: true` and a `content_h`; not for `clip: "x"`, not
+  // where the element says `scrollbar: false` (the screens app builder's mail of 3:28 PM MT, READ by him in src/ui/compose.ts at his
+  // 399acd91: "the rule is the composer's own and names no screen"). So the screens are those whose carried layouts hold such a list:
+  // tests/world/kit/ui_kit.thumb.test.ts holds this list to the layouts. Some of them stand in a ride (the chest, Pause, Settings from
+  // Pause), so the picture is held for a ride from this rev, BEFORE the composer's piece joins (the lead's precedent of KIT 111, Dec
+  // 7, 2026, 8:07 PM MT: "YES, the child first"); it is no row of NOT_DRAWN_YET.
+  'scroll.thumb': { screens: ['abandon_confirm', 'buy_confirm', 'chest', 'codex_achievements', 'codex_armoury', 'codex_bestiary', 'controller_lost', 'credits', 'defeat', 'delete_save', 'end_run_confirm', 'evolution', 'fusion', 'import_save', 'land_view', 'leave_prompt', 'loadout', 'outfitter', 'pause', 'refund_confirm', 'remap_keys', 'restart_confirm', 'resume_panel', 'save_notices', 'settings', 'stable', 'store', 'teach_captions', 'upgrades', 'victory', 'world_map'], what: 'part', by: 'src/ui/compose.ts scrollBar, on the thumb of every list longer than its window (the screens app builder\'s 399acd91, his mails of Dec 9, 2026, 2:55, 3:25 and 3:28 PM MT); the lead\'s yes of 3:00 PM MT, kt5 (2)' },
   // KIT 85: the close mark in a light ink, the dark mark `icon.close`'s own picture drawn by code in the ink of the kit's other
   // light copies (kit.json, `copy_of`, `ink`): for the kit's dark icon box, where the dark mark is 1.26 to 1 on the face and is
   // nearly lost (KIT 82, fault 5; the lead's word of Dec 6, 2026, 2:32 PM MT: "icon.close.light, a copy by code in the light ink
@@ -742,7 +752,10 @@ export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
   'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
-  'icon.guide_arrow.elite': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the elite\'s marker as "a dark rounded square by code with the tool\'s icon.guide_arrow", not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the elite\'s marker from this picture' },
+  // KIT 107 held the elite's arrow (icon.guide_arrow.elite) here, "not drawn yet". KIT 120c takes it off BEFORE the painter's piece
+  // joins (the screens app builder's ask of Dec 9, 2026, 3:25 PM MT: his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` lay
+  // the row whole, by the lead's order of 3:17 PM MT on hud.160, "the elites marker is that gold arrow alone, no box", and his chain
+  // must hold the arrow in a ride; the lead's precedent of KIT 111: "YES, the child first"). The row's word goes back to `run` by itself.
   // KIT 120: the chest's ribbon with no rivets, a working look no code lays yet (the lead's yes of Dec 9, 2026, 2:15 PM MT, (B): "you and
   // the screens helper who lays the ribbon decide between you"). By the rule of this list it is of the menus until the rev that lays it,
   // and it is taken off IN THAT REV: the base of a ride does not grow by a picture no ride draws.
@@ -1131,6 +1144,31 @@ const CARRIED = [WINDOW_KEY, 'head', 'larger_cut', 'painted_as', 'turned', 'slic
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece', stretch: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
 const BY_CODE = ['ramp', 'dashed', 'glyph'];
+/**
+ * THE ROWS BY CODE THE LEAD KEEPS BY CODE (KIT 120b). The lead, Dec 9, 2026, 2:53 PM MT, on his look of the look
+ * sample keeper's sheet of the five (each as the game draws it at true size in the four windows, beside the
+ * approved picture where one shows it); his mail kt5 of 3:00 PM MT: "RULED at 2:53 PM on my look of the look sample
+ * keepers sheet: the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel,
+ * button.tool.spent. Write it in the kits register in your form, so that the register no longer names the 14 screens
+ * stand-ins by these rows".
+ *
+ * THE FORM: the row of `by_code` says `status`, the word below; `ruled`, the ruling with its hour; and
+ * `record_status`, the record's own word of how far the row was judged (the record is not edited). Nothing a
+ * painter reads moves; `proposal`, the record's account of where the colours come from, stays.
+ *
+ * THE WORD is the keeper of what is owed's, not the kit's (his mail of Dec 9, 2026, 3:13 PM MT, MEASURED by him
+ * in pipeline/parts.mjs l.409): his parts tool reads the `status` of a row under `by_code` and nothing else, and
+ * a stand-in ends at one of its FINAL_STATUSES; "kept by code" is not one and would change nothing. The test
+ * tests/world/kit/ui_kit.kept_by_code.test.ts reads his list and holds this word in it.
+ *
+ * NOT SAID BY IT: that Brandon has seen the five. The look is the lead's "before it is Brandons" (his mail kt2 of
+ * 2:26 PM MT).
+ */
+export const KEPT_BY_CODE = {
+  status: 'kept by the lead',
+  ruled: 'the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper\'s sheet (his mail kt5 of 3:00 PM MT): "the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent"',
+  names: ['bar.fill.red', 'bar.fill.cyan', 'bar.fill.gold', 'bar.fill.steel', 'button.tool.spent'],
+};
 /** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
 export const COMPOSE = 'research/round7/compose/compose.py';
 /** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
@@ -2130,7 +2168,13 @@ export function build(root = ROOT, given = {}) {
     if (!row) return false;
     // A row by code: the record's numbers. Where the record calls the row a proposal the row keeps the record's
     // words (`proposal`) and the record's own word of how far it is judged (`status`).
-    if (BY_CODE.includes(row.kind)) { const { status, by_code: _b, ...rest } = row; byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest; return true; }
+    // A row the lead keeps by code (KEPT_BY_CODE) says so: the kept word, his ruling, and the record's word before it.
+    if (BY_CODE.includes(row.kind)) {
+      const { status, by_code: _b, ...rest } = row;
+      if (KEPT_BY_CODE.names.includes(name)) byCode[name] = { ...rest, status: KEPT_BY_CODE.status, ruled: KEPT_BY_CODE.ruled, record_status: status };
+      else byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest;
+      return true;
+    }
     if (typeof row.copy_of === 'string') {
       // The same picture in another colour: one file, the colour given by the code (`ink`).
       const base = kit.rows[row.copy_of];
@@ -2307,6 +2351,7 @@ export function build(root = ROOT, given = {}) {
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
+  for (const name of KEPT_BY_CODE.names) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_BY_CODE), and the register holds no row by code of it`);
   // The soft end of a cut list is the one this script names, in kit.json as here.
   { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
   // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.
