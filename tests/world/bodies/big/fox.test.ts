@@ -13,7 +13,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf, deathShares } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { FOX_PART, foxBody, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
+import { FOX_PART, foxBody, foxPainter, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
@@ -297,7 +297,7 @@ describe('the Fox Plunder-Rider\'s painter', () => {
   it('asks only for frames the part holds through every state, and lays the shadow, each layer with its edge and each layer\'s shape of a hit', () => {
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
-    const paint = bigPainter(body, book);
+    const paint = foxPainter(body, book);
     const lay = (it: WorldItem, now: number): number => {
       let n = 0;
       paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink);
@@ -307,8 +307,10 @@ describe('the Fox Plunder-Rider\'s painter', () => {
     for (const [word, card, ticks, isOpen] of states()) for (let now = T0; now < T0 + ticks; now++) for (const hitAt of [undefined, T0]) {
       const it = item({ state: word, stateSince: T0, until: T0 + ticks, card, flags: FLAG.flash | (isOpen ? FLAG.open : 0), hitAt });
       const p = pose(at({ state: word, stateSince: T0, until: T0 + ticks, card, open: isOpen, hitAt }), now);
-      // one key: the shadow, the key, its edge, its shape; two layers: the rider, his edge and his shape more
-      expect(lay(it, now), `${word} ${card} at ${now}`).toBe(p.over ? 7 : 4);
+      // one key: the shadow, the key, its edge, its shape; two layers: the rider, his edge and his shape more;
+      // and for each loose coin the key hangs (./fox-coins.test.ts): the coin, its edge, its shape
+      const coins = saddles.coins?.at[p.over?.frame ?? p.frame]?.length ?? 0;
+      expect(lay(it, now), `${word} ${card} at ${now}`).toBe((p.over ? 7 : 4) + 3 * coins);
       if (word === 'gored' || word === 'shied' || word === 'spilled') { waiting.add(p.frame); if (p.over) waiting.add(p.over.frame); }
     }
     // every state above is ridden (the item's speed the run's): no key of the flinch is asked in it, hit or not

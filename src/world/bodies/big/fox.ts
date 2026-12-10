@@ -26,16 +26,21 @@
 import { runnerKit } from '../../../sim/boss/runner';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { FLAG } from '../../index';
 import type { Clip } from '../clip';
 import { keyAt } from '../clip';
-import { stepHz } from '../plan';
+import { hitLookOf, reducedHitTint, stepHz } from '../plan';
+import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
+import { BIG_SHARES, bigMomentOf, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
+import { bigPainter } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
+import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import saddlesJson from './saddles.json';
+import { layShape } from './shape';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const FOX_PART = 'body-la1-fox-plunder-rider' satisfies PartName;
@@ -49,6 +54,12 @@ export interface Saddles {
   readonly ride: readonly string[];
   /** How far the rider's layer is laid from the feet of each key of the mount, in L, above 0 down the screen. */
   readonly down: Readonly<Record<string, number>>;
+  /**
+   * The loose coins, where the part's painter cut them out of its keys (./saddles.mjs, coinsOf): `frame`, the one
+   * coin's key; `at`, for each key that hangs coins, each coin's middle from the part's ground point, `[out, down]`
+   * in L of the picture's own space, `out` above 0 toward the side the key faces, `down` above 0 down the screen.
+   */
+  readonly coins?: { readonly frame: string; readonly at: Readonly<Record<string, readonly (readonly number[])[]>> } | undefined;
 }
 export type SaddledPart = keyof typeof saddlesJson.parts;
 export function saddlesOf(part: SaddledPart): Saddles {
@@ -278,6 +289,68 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     return back(bigPoseAt(clips, at, now), died);
   };
   return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+}
+
+/** The colour a picture is laid in where nothing tints it. */
+const WHITE = 0xffffff;
+
+/**
+ * HIS LOOSE COINS, ONE SMALL LAYER BEHIND THE CHEST (O1497 of work/OWED.md; the card, l.160: "Painted apart: ...
+ * the chest and its spill"; l.162: "Small motion: cloak and tail streaming, coins bouncing"). His part's painter
+ * cut the loose coins out of the keys and left ONE coin, with its edge, and for each key the places its coins
+ * hung at as painted (the part's keys/index.json; ./saddles.json, `coins`, made by ./saddles.mjs). What the big
+ * bodies' painter lays behind his body (./painter.ts, `behind`): the one coin at each place of the key shown,
+ * hung by the coin's own anchor, the middle of its paint.
+ *   WHOSE KEY: the rider's, where two layers are laid (`pose.over`): his coins ride with him, moved down with the
+ *   saddle as his key is; else the one baked key's. The place is from the feet, so it is stretched by the key's
+ *   squash and leaned about the feet with the key, and the coin's own picture is stretched and turned as the key
+ *   is: a coin lies where the key's painting had it, as if it were still paint of the key.
+ *   THE SIDE: the body's as drawn (the painter hands the item on the side it is laid to, ./painter.ts, drawnSide),
+ *   so the coins stay behind the chest where he is laid away from his aim.
+ *   THROUGH AN EASE out of a key (BigPose.ease) the key before keeps its coins at the share the pose's own key has
+ *   not yet grown to, and the pose's key hangs its own at the grown share: the coins change as the keys do.
+ *   A HIT: each coin wears its own shape in the body's colour of the hit, at the body's strength of it, as the
+ *   coins did when they were paint of the key (./painter.ts, the hit); under the player's `flashing` reduced the
+ *   bodies' tint for the tint's own time, under off nothing.
+ *   A KEY THAT KEEPS ITS PAINTED SPRAY names no place and hangs none; the last key of the death names none.
+ *   A PACK THAT HOLDS NO COIN (the game's until the sheets' builder packs the part anew) hangs none: nothing else
+ *   of the body's picture moves.
+ * PICKS, mine by RULE 24 (no line of the plan says how a coin of the layer moves; the card asks "coins bouncing"
+ * of the painted keys, and the keys' places are that bounce, key by key): the code adds NO motion of its own to a
+ * coin, so the layer is the same under Reduce Motion, where "Body keys ... still play" (game-plan/
+ * ENEMIES-animation.md l.102). NAMED, not cured here (the knight's painter's own fresh eye): the count of coins
+ * changes key to key, so a coin appears or goes at a key's change, as the painted coins did; the one coin is
+ * smaller than the coins the baked keys had painted. To undo: `bigPainter` in place of `foxPainter` in ./index.ts.
+ */
+function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const name = `${part}/${coins.frame}`, f = frames(name);
+  if (!f) return;
+  const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
+  const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
+  const tint = reducedHitTint(), now = sink.now ?? 0;
+  const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
+  const hang = (key: string, dy: number, squash: number, tilt: number, strength: number): void => {
+    const places = coins.at[key];
+    if (places === undefined || !(strength > 0)) return;
+    const tall = 1 + squash, rot = tilt * item.facing;
+    for (const [outL, downL] of places) {
+      const out = (outL ?? 0) * scale * item.facing, up = -((downL ?? 0) + dy) * scale * tall;
+      const x = item.x + out * Math.cos(rot) + up * Math.sin(rot), y = item.y + out * Math.sin(rot) - up * Math.cos(rot);
+      sink.picture(name, x, y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, strength, f.ax, f.ay);
+      if (edge) sink.picture(edgeName, x, y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, strength, edge.ax, edge.ay);
+      if (shown) layShape(sink, frames, part, coins.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], x, y, rot, hit === 'tint' ? tint.rgb : hitPulseRgb(), hit === 'tint' ? strength * tint.alpha : strength);
+    }
+  };
+  const ease = pose.ease, under = ease ? frames(`${part}/${ease.frame}`) : undefined;
+  if (ease && under) hang(ease.frame, 0, ease.squash, ease.tilt, alpha * (1 - ease.grown));
+  hang(pose.over?.frame ?? pose.frame, pose.over?.dy ?? 0, pose.squash, pose.tilt, ease && under ? alpha * ease.grown : alpha);
+}
+
+/** The Fox's painter: the big bodies' own, with his loose coins hung behind his body where his key names them. */
+export function foxPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
+  const part = body.part as PartName, coins = saddlesOf(part as SaddledPart).coins;
+  if (coins === undefined) return bigPainter(body, frames, moment);
+  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCoins(part, coins, frames, item, sink, pose, scale, alpha));
 }
 
 /**
