@@ -4,6 +4,43 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE STANDING WALL OF A LOCKED RING LIES OVER WHAT LIES ON THE GROUND (written Dec 9, 7:51 PM MT by my clock)
+
+The lead's yes: sc56 of Dec 9, 7:35 PM MT, by kit/REQUESTS.md R193 (l.209). The fault: the effects' painter's mail of
+6:55 PM MT, point (3).
+The head of the code is 9e61b345f61cf84c2000db225aaf9a96fe564e15, over RED 19f2820cf32fc714d86aa8e9ef98c62338640615,
+over the record ec6adf3ea7061b4f930838b5b122625870cf7b4b; main under it 988badfcc1f3260a6bc346f61221a67cef699955.
+src/data/MANIFEST.json does not move. No ride is stored; no stored ride was replayed (NOT RUN), the list's order is
+no word of the rules (STATED).
+
+Files moved (MEASURED, git diff-tree ec6adf3e..9e61b345, 5 files):
+- tests/scenes/level/ring-wall-over.test.ts (new, 2 cases).
+- src/scenes/level/model.ts: `ringStands` l.3678, set l.3694, the one call l.3855; the comment l.3671.
+- src/contracts/world.ts l.863 to l.867: the one sentence lent by the lead, no other letter.
+- tests/scenes/level/arena-wall.test.ts l.103, l.115: after the ring, no more right after it, while locked; the
+  dead form still right after.
+- tests/scenes/level/model.test.ts l.19: the wall's place in the order between the marks and the loose things.
+
+MEASURED:
+- RED 19f2820c: ring-wall-over.test.ts 2 failed of 2 (mark 1 at place 9, the wall at place 8); tsc 0.
+- 9e61b345: ring-wall-over.test.ts 2 of 2; tests/scenes/level 236 files, 1261 passed, 0 failed, 3 skipped; 30 files
+  of tests/world/floors, tests/world/marks, tests/sim/contract, tests/sim/cards, tests/app, tests/doorways and the
+  scene's that name the ring: 455 passed, 0 failed; tsc 0; npm run parts -- --check PASS.
+- NOT RUN: the whole test list, the build, the stills (disk 1,273 MB free, under the lead's 1,600).
+
+PICKS:
+1. The form `dead` whole is the wreck and stays right after the `arena` item (R193 names the standing pieces and
+   the wreck, no form). Undo: keep the dead ring's item as `ringStands` too (model.ts l.3676).
+2. The standing wall after the map's walls and gates, under the gems, the gold, the pickups, the chests and every
+   body (R193 names no place among the things over the floor; as R99). Undo: move the one call (model.ts l.3855).
+
+WHAT A PLAYER SEES: while the ring is locked, a pool, a ground look of the knight's weapons, a danger mark's paint,
+a revive's floor paint and the safety's ring that reach the band lie UNDER the standing stakes, no more over them.
+After the boss's death the fallen wall lies under the marks as before. No painted look is judged here.
+
+Open beyond this piece: none.
+
+
 ## ROW O2331 (b): A TEST HOLDS THE HOLD OF A NARROW FIELD (written Dec 9, 7:24 PM MT by my clock)
 
 The head of the code is 779ea617e1ec8090afbaaca69db344f703000763, over the record 2db83a1c45afc46a9c743daa5025e2191c4166a5;
