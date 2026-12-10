@@ -17,8 +17,8 @@
  * A count without its sizes, a row without its bytes and a file that is no row are a throw: what was not
  * counted is not what is not held.
  */
-export function heldOfFiles(snap, files, rows, asked = null) {
-  if (snap?.held === null || typeof snap?.held !== 'object') throw new Error('The page\'s count holds no sizes of the textures held (`held`).');
+/** The told files of `files` among `rows` (see `heldOfFiles`): their sizes, each to its file's bytes, and how many files are told. */
+function toldOf(files, rows, asked) {
   const names = new Set(rows.map((r) => r.file));
   const mine = new Set(files.map((r) => r.file));
   const fetched = asked === null ? null : new Set(asked);
@@ -32,6 +32,20 @@ export function heldOfFiles(snap, files, rows, asked = null) {
     told += 1;
     own.set(r.size, r.bytes);
   }
+  return { own, told };
+}
+/**
+ * THE SIZES `heldOfFiles` COUNTS, each to the bytes of its file: what a reader hands a page that is to weigh
+ * the group's own textures itself, at every texture it makes (tests/doorways/level-change.mjs, `watch`; the
+ * trial of T64, Dec 10, 2026). The same rows, the same told files, the same throws: a page that weighs by
+ * these sizes and a picture's count weighed by `heldOfFiles` say the same bytes of the same textures.
+ */
+export function toldSizes(files, rows, asked = null) {
+  return toldOf(files, rows, asked).own;
+}
+export function heldOfFiles(snap, files, rows, asked = null) {
+  if (snap?.held === null || typeof snap?.held !== 'object') throw new Error('The page\'s count holds no sizes of the textures held (`held`).');
+  const { own, told } = toldOf(files, rows, asked);
   let textures = 0, bytes = 0;
   for (const [size, each] of own) {
     const count = snap.held[size] ?? 0;

@@ -1,25 +1,25 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound elite\" --replay judged/la1-1-none-seed-20261202-wide.json --teller elite --forms regular,event,helper,elite --to 760",
-  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "browser": "159.0.8154.6",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound elite\" --replay judged/la1-1-none-seed-20261202-wide.json --teller elite --forms regular,event,helper,elite --out /tmp/sc/o/tells --to 760",
+  "tree": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "head": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "browser": "156.0.8078.48",
   "drawing": "software (SwiftShader)",
   "window": "wide",
   "width": 1920,
   "height": 1080,
   "seed": 20261202,
-  "tick": 28927,
-  "now": 28927.5,
+  "tick": 30845,
+  "now": 30845.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 11,
+    "actsOfTheForm": 13,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
-    "steps": 45436,
+    "sha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+    "steps": 48083,
     "checkpoints": {
-      "passed": 70,
-      "equal": 70,
-      "of": 117
+      "passed": 71,
+      "equal": 71,
+      "of": 114
     }
   },
   "door": {
@@ -34,206 +34,205 @@
     "forms": [
       "regular",
       "event",
+      "helper",
       "elite"
     ],
     "ground": "LA1"
   },
   "counts": {
-    "parts": 679,
-    "pool": 705,
-    "dynamicShapes": 3,
-    "pictures": 641,
-    "standIns": 6,
+    "parts": 1581,
+    "pool": 1581,
+    "dynamicShapes": 30,
+    "pictures": 679,
+    "standIns": 1,
     "standInIds": [
-      "level.enemy",
-      "level.enemy.form",
-      "level.enemy.flash",
-      "level.elite.going",
-      "level.shot",
       "level.weapon.trace"
     ]
   },
   "tellClip": "windup",
   "walkClip": "move",
   "tellersInWindow": 1,
-  "walkersInWindow": 14,
+  "walkersInWindow": 15,
   "teller": {
-    "id": 1230,
+    "id": 898,
     "form": "elite",
     "state": "tell",
-    "stateSince": 28893,
-    "until": 28944,
+    "stateSince": 30820,
+    "until": 30871,
     "card": "Crossing Pair, elite Pack Flanker",
-    "x": -11.832778838537575,
-    "y": 23.311925859344093,
+    "x": 19.661125341713376,
+    "y": 1.9731534754250877,
     "size": 0.43,
     "facing": 1,
-    "px": 773.6007756491631,
-    "py": 463.838652594323,
+    "px": 780.2817538645027,
+    "py": 592.9463740531904,
     "rPx": 34.4,
-    "share": 0.6764705882352942,
+    "share": 0.5,
     "frames": [
       "body-common/shadow",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/flash-head-windup-3",
-      "body-la1-gargoyle-hound-elite/nohead-windup-3",
-      "body-la1-gargoyle-hound-elite/head-windup-3"
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/flash-head-windup-2",
+      "body-la1-gargoyle-hound-elite/nohead-windup-2",
+      "body-la1-gargoyle-hound-elite/head-windup-2"
     ]
   },
   "walker": {
-    "id": 1079,
+    "id": 867,
     "form": "regular",
     "state": null,
     "stateSince": null,
     "until": null,
     "card": null,
-    "x": -8.499914664256512,
-    "y": 23.382735094855686,
+    "x": 21.361899662139948,
+    "y": -1.3465346827259839,
     "size": 0.24,
-    "facing": -1,
-    "px": 1040.2299095916483,
-    "py": 469.5033914352504,
+    "facing": 1,
+    "px": 916.3436994986284,
+    "py": 327.37132140110475,
     "rPx": 19.2,
     "share": null,
     "frames": [
       "body-common/shadow",
-      "body-la1-gargoyle-hound/move-3",
-      "body-la1-gargoyle-hound/edge-move-3"
+      "body-la1-gargoyle-hound/move-3"
     ]
   },
   "walkersMeasured": [
     {
-      "id": 1136,
-      "px": 641
+      "id": 812,
+      "px": 1634
     },
     {
-      "id": 1196,
-      "px": 558
+      "id": 892,
+      "px": 1675
     },
     {
-      "id": 1200,
-      "px": 1615
+      "id": 885,
+      "px": 1866
     },
     {
-      "id": 1187,
-      "px": 1664
+      "id": 867,
+      "px": 1896
     },
     {
-      "id": 1189,
-      "px": 1790
+      "id": 860,
+      "px": 1067
     },
     {
-      "id": 1198,
-      "px": 679
+      "id": 887,
+      "px": 1573
     },
     {
-      "id": 1079,
-      "px": 1947
+      "id": 874,
+      "px": 1184
     },
     {
-      "id": 1220,
-      "px": 1111
+      "id": 836,
+      "px": 1350
     },
     {
-      "id": 1261,
-      "px": 1743
+      "id": 840,
+      "px": 1215
     },
     {
-      "id": 1255,
-      "px": 1901
+      "id": 872,
+      "px": 1320
     },
     {
-      "id": 1266,
-      "px": 1883
+      "id": 816,
+      "px": 1282
+    },
+    {
+      "id": 901,
+      "px": 1896
     }
   ],
-  "file": "pipeline/art/proof/Dusk Knight - Gargoyle Hound elite in a tell beside one walking through the door, seed 20261202 tick 28927 - 1920x1080.png",
-  "bytes": 5301995,
-  "sha256": "50fdc39565e69e16f1f805d32f48a609409b228280ad3578dc189f29a605c022",
+  "file": "/tmp/sc/o/tells/Dusk Knight - Gargoyle Hound elite in a tell beside one walking through the door, seed 20261202 tick 30845 - 1920x1080.png",
+  "bytes": 5732082,
+  "sha256": "936ebc87d4655942ad6f231aadf3510cbf68f1573208da4b1b0c55160e564108",
   "outside": 0,
   "errors": [],
   "drawn": {
     "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
     "teller": {
       "box": [
-        699,
-        410,
-        827,
-        473
+        714,
+        527,
+        887,
+        611
       ],
-      "pixels": 5213
+      "pixels": 5460
     },
     "walker": {
       "box": [
-        1013,
-        435,
-        1074,
-        479
+        883,
+        293,
+        944,
+        336
       ],
-      "pixels": 1947
+      "pixels": 1896
     },
     "cuts": [
       [
-        608,
-        286,
-        918,
-        596
+        645,
+        414,
+        955,
+        724
       ],
       [
-        888,
-        302,
-        1198,
-        612
+        758,
+        159,
+        1068,
+        469
       ]
     ],
     "side": 310,
-    "unlike": 96099
+    "unlike": 96100
   },
-  "sheet": "pipeline/art/proof/Dusk Knight - Gargoyle Hound elite in its tell beside one walking at 400 percent, seed 20261202 tick 28927 - 2488x1382.jpg"
+  "sheet": "/tmp/sc/o/tells/Dusk Knight - Gargoyle Hound elite in its tell beside one walking at 400 percent, seed 20261202 tick 30845 - 2488x1382.jpg"
 }

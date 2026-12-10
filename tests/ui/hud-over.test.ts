@@ -7,6 +7,8 @@ import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { SyntaxKind } from 'typescript/unstable/ast';
+import { createScanner } from 'typescript/unstable/ast/scanner';
 import showcase from '../../config/showcase.json';
 import { firstRideStart, hudOverGround, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
 import type { HudRect } from '../../src/sim/contract/index';
@@ -20,6 +22,45 @@ import { layoutFile, makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '
 const RIDES_LOOP_MS = 240_000;
 /** The time limit of a test here that reads the carried layouts, in ms (the same rule). Its own, named. */
 const READS_FILES_MS = 60_000;
+/** The tokens after which a `/` divides; after any other it opens a regular expression (as tests/engine-math.test.ts tells them). */
+const ENDS_A_VALUE = new Set<SyntaxKind>([
+  SyntaxKind.Identifier, SyntaxKind.NumericLiteral, SyntaxKind.BigIntLiteral, SyntaxKind.StringLiteral,
+  SyntaxKind.NoSubstitutionTemplateLiteral, SyntaxKind.TemplateTail, SyntaxKind.RegularExpressionLiteral,
+  SyntaxKind.CloseParenToken, SyntaxKind.CloseBracketToken, SyntaxKind.CloseBraceToken,
+  SyntaxKind.PlusPlusToken, SyntaxKind.MinusMinusToken, SyntaxKind.ThisKeyword, SyntaxKind.SuperKeyword,
+  SyntaxKind.TrueKeyword, SyntaxKind.FalseKeyword, SyntaxKind.NullKeyword,
+]);
+const TRIVIA = new Set<SyntaxKind>([
+  SyntaxKind.SingleLineCommentTrivia, SyntaxKind.MultiLineCommentTrivia, SyntaxKind.WhitespaceTrivia, SyntaxKind.NewLineTrivia,
+]);
+
+/**
+ * A file's CODE ALONE: its text with every comment taken out and all else left letter for letter. The scanner
+ * tells a comment from a string, a template's text and a regular expression, so a `//` inside one of those
+ * stays. Why: the clause below asks what the app's code holds; a word of a comment is no copy of the HUD's
+ * sizes (the join of t64: one comment of src/app/core.ts spoke of "the order of its slots, each by ...").
+ */
+function codeAlone(text: string): string {
+  const s = createScanner(false, undefined, text);
+  const braces: boolean[] = []; // true: the brace of a template's ${ }
+  let prev: SyntaxKind = SyntaxKind.Unknown;
+  let out = '';
+  let t = s.scan();
+  while (t !== SyntaxKind.EndOfFile) {
+    if ((t === SyntaxKind.SlashToken || t === SyntaxKind.SlashEqualsToken) && !ENDS_A_VALUE.has(prev)) t = s.reScanSlashToken();
+    if (t === SyntaxKind.TemplateHead) braces.push(true);
+    else if (t === SyntaxKind.OpenBraceToken) braces.push(false);
+    else if (t === SyntaxKind.CloseBraceToken && braces.pop() === true) {
+      t = s.reScanTemplateToken(false);
+      if (t === SyntaxKind.TemplateMiddle) braces.push(true);
+    }
+    if (t !== SyntaxKind.SingleLineCommentTrivia && t !== SyntaxKind.MultiLineCommentTrivia) out += s.getTokenText();
+    if (!TRIVIA.has(t)) prev = t;
+    t = s.scan();
+  }
+  return out;
+}
+
 const PCT = 100; // per cent: a unit
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const SCALES = textScales();
@@ -168,8 +209,27 @@ describe('the HUD\'s parts over the field (ViewSize.hudOver)', () => {
     expect('hudOver' in core.state()!.view.base).toBe(false);
   }, RIDES_LOOP_MS);
 
+  it('the code of a file is told from its comments: a comment goes, a string, a template and a pattern stay as written', () => {
+    const lines = [
+      '// weapon slot 1 of a comment',
+      'const a = \'weapon slot 1\'; // slot one',
+      '/* slot two',
+      '   slot three */ const b = `relic slot ${a} // no comment`;',
+      'const c = /\\/\\/ slot /.test(b) ? a / 2 : 0; /** slot four */',
+    ];
+    const code = codeAlone(lines.join('\n'));
+    expect(code).toBe([
+      '',
+      'const a = \'weapon slot 1\'; ',
+      ' const b = `relic slot ${a} // no comment`;',
+      'const c = /\\/\\/ slot /.test(b) ? a / 2 : 0; ',
+    ].join('\n'));
+  }, READS_FILES_MS);
+
   it('is in one place: the app holds no copy of it', () => {
-    const source = readFileSync(fileURLToPath(new URL('../../src/app/core.ts', import.meta.url)), 'utf8');
+    // THE CODE ALONE (`codeAlone`): what the app would hold of a copy is a line of code (a call of the
+    // measure, or the layouts' word of a slot's piece in a string); a comment that speaks of slots holds none.
+    const source = codeAlone(readFileSync(fileURLToPath(new URL('../../src/app/core.ts', import.meta.url)), 'utf8'));
     expect(source).toContain('windowView(');
     expect(source).not.toContain('hudOverPx(');
     expect(source).not.toContain('slot ');

@@ -2101,6 +2101,7 @@
         "bottom": 93
       },
       "slice_pt": 29,
+      "repeat": "mirror",
       "floor": "floor.iron",
       "floor_inset_pt": 10.5,
       "inner_shadow_pt": 31.5,

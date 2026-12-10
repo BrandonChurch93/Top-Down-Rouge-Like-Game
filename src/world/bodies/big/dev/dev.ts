@@ -28,6 +28,16 @@
 //                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
+//   closing(gone, lead)  the moments of a giant KILLED AS ITS OPENING CLOSES for two strips, tick by tick: the dead
+//                 item as the scene lays it under this tree and as the contract builder's clause has it laid
+//                 (./big.ts, blowOf). No rules and no scene: no claim of what the game shows at play;
+//   blow(state, card, share, lead)  the moments of a body KILLED INSIDE A CARD for two strips, tick by tick: the dead
+//                 item as the scene lays it under this tree and as the contract builder's head has it laid
+//                 (./big.ts, blowMoment). No rules and no scene: no claim of what the game shows at play;
+//   into(way, card, kept, every)  the moments of an attack's RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT for a
+//                 strip, a cell every so many ticks: as built, or by the page's own trials of which keys the recovery
+//                 shows (no code of the game draws the trials). No rules and no scene: a strip of them shows the
+//                 PAINTER told those words, no claim of what the game shows at play;
 //   wind(card, stronger)  the moments of the Crank Wind's window for a strip: one a tick the window has run, from
 //                 the first tick of the named card's recovery on into the rest, each with the count the rules would
 //                 say on that tick (`spin`) and, where asked, the stronger form's picture. A strip of them shows the
@@ -47,6 +57,9 @@
 //                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
 //   besideEnter() the bodies beside brought into the picture memory: the door loads of a pack only the groups the
 //                 level's bodies lie in, so a body beside that the level played never shows was drawn as nothing.
+//   giants()      the giants the page holds, each with its added attack and whether its pack is entered;
+//   intoKeys(n)   the shown giant's added attack's recovery into the opening key by key, as built: a moment a key of
+//                 the recovery, n of the opening, one of the walk (still.mjs, --into-all).
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
@@ -58,14 +71,21 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
+import { GIANT_JUGGERNAUT_PART } from '../charger';
+import { GIANT_HELLHOUND_PART } from '../flanker';
+import { GIANT_ASH_PART } from '../giant';
+import { WORKING_LINES } from '../working';
 import { partKeys } from '../plan';
+import { paintedAs } from '../../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
 import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
 import { crankWindTicks } from '../../../effects/crank';
 import { STRONGER_PICTURE } from '../big';
+import { drawnSide } from '../painter';
+import type { BigClips } from '../big';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -73,6 +93,8 @@ const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
+/** Every line the page can draw: the game's (../index.ts, LINES) and the working looks, which no door of the game names (../working.ts). */
+const BODIES = [...LINES, ...WORKING_LINES];
 const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
   giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
   giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
@@ -80,7 +102,8 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
   giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
   quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART),
   giantBody(GIANT_REDCAP_PART), flankerGiantBody(GIANT_GLOAM_PART), heavyGiantBody(GIANT_KNIGHT_PART),
-  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART)];
+  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART),
+  giantBody(GIANT_ASH_PART), flankerGiantBody(GIANT_HELLHOUND_PART), chargerGiantBody(GIANT_JUGGERNAUT_PART)];
 /** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
 const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
 /** A body in layers less what it lays over its own item (LayeredBody.over). */
@@ -115,7 +138,34 @@ function info(): Record<string, unknown> {
     own: Object.entries(GIANT.clips.own ?? {}).map(([state, o]) => ({ state, prefix: o.prefix, ticks: o.clip.ticks, keys: [...o.clip.starts] })),
     first: attackOf(GIANT.clips, undefined)?.names[0],
     times: GIANT.clips.times,
+    /** Whether its clips name the ease out of the opening's key (./big.ts, BigClips.openEase). */
+    eases: GIANT.clips.openEase === true,
+    /** The keys of its added attack's recovery it lays before its opening (./big.ts, BigClips.openInto), null where it names none; and whether the page shows it as before that (`before`). */
+    into: GIANT.clips.openInto ?? null,
+    asBefore: BEFORE,
   };
+}
+
+/**
+ * THE BODY AS IT WAS BEFORE ITS RECOVERY INTO THE OPENING WAS NAMED (../big.ts, BigClips.openInto): the same body
+ * with no count named, which the painter draws as every body before (tests/world/bodies/big/into-opening.test.ts
+ * holds that a body with no count plays the recovery whole and the opening's key to its last tick). The page's
+ * own, for a strip or a clip of BEFORE beside AFTER from one tree; no code of the game reads it. While it is on,
+ * every body picked is so; `info()` says it (`asBefore`).
+ */
+let BEFORE = false;
+// AND AS IT WAS BEFORE A POSE WAS LAID AWAY FROM ITS AIM (../big.ts, BigPose.away; O1840: ../fox.ts): the same body
+// whose poses say no `away`, which the painter draws on the item's own side as every pose before.
+const asBefore = (b: BigBody): BigBody => {
+  const own = b.poseAt;
+  const less: BigBody = own === undefined ? b : { ...b, poseAt: (at, now) => { const p = own(at, now); return p.away === undefined ? p : { ...p, away: undefined }; } };
+  return less.clips.openInto === undefined ? less : { ...less, clips: { ...less.clips, openInto: undefined } };
+};
+function before(on: boolean): Record<string, unknown> {
+  BEFORE = on;
+  const whole = ALL.find((b) => b.id === GIANT.id);
+  if (whole) GIANT = on ? asBefore(whole) : whole;
+  return info();
 }
 
 /** Show the body of this id from now on (the id of the data, the item's `look`). Every other keeps the scene's own painter. */
@@ -125,7 +175,7 @@ function pick(look: string): Record<string, unknown> {
   const line = BODIES.find((b) => b.look === look);
   if (line && ABSENT.includes(line.pack)) throw new Error(`The pack "${line.pack}" of "${look}" does not stand in the folder the page was given: it has no painted look here`);
   says('item');
-  if (body) GIANT = body;
+  if (body) GIANT = BEFORE ? asBefore(body) : body;
   ELITE = elite ?? null;
   LINE = BODIES.find((b) => b.look === look)!;
   return info();
@@ -394,26 +444,29 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     if (mode === 'off') { unregister('enemy', part.look, part.form); continue; }
     const own = part.painter(frameInfo);
     // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
-    paint(part.pack, 'enemy', part.look, part.form, mode !== 'rules' ? own : (item, sink) => {
+    paint(part.pack, 'enemy', part.look, part.form, paintedAs(part.form, mode !== 'rules' ? own : (item, sink) => {
       // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
       PART = { item: { ...walled(partFromRules(item)) }, painter: own };
       own(PART.item, sink);
-    });
+    }));
   }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
   /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */
   const aimed = mode === 'rules' && !ELITE && layered(GIANT);
-  paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
+  // AS A BODY OF ITS FORM, as the game's own door names every line (../index.ts, installBig; ../../plan.ts, paintedAs):
+  // the hit of a boss and of a giant is the capped pulse with Flashing on too. Before Dec 9, 2026 the page named
+  // its painters bare, and a giant hit on the page was the whole white shape, which the game does not draw.
+  paint(LINE.pack, 'enemy', LINE.look, LINE.form, paintedAs(LINE.form, (item, sink) => {
     asked += 1;
     SPUN = null;
     const handed = aimed ? spinFromRules(aimFromRules(item)) : item;
     // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, or bigPoseAt where it has none: the call the painter itself makes)
     const told = mode !== 'rules' || ELITE ? null : fromRules(handed);
-    const named: { frame: string; over?: { frame: string } | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
+    const named: { frame: string; over?: { frame: string } | undefined; away?: boolean | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
     // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
     const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN };
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away) };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -427,11 +480,11 @@ function says(mode: 'off' | 'item' | 'rules'): void {
       else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
       else if (b.plain) b.plain({ ...own, form: PLAIN_FORM }, sink);
     });
-  });
+  }));
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1 } | null = null;
 const painted = (): typeof last => last;
 
 /** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
@@ -501,6 +554,27 @@ export interface StripMoment {
    * `deadAt` and `hitAt`, as the scene's item does. None: the body alone, its item as before.
    */
   part?: { stand?: NonNullable<WorldItem['stand']>; deadAt?: number };
+  /**
+   * THE PAGE'S OWN TRIAL OF AN EASE BETWEEN TWO KEYS (no code of the game draws so; the lead's order of Dec 9, 2026,
+   * 8:59 PM MT: "as built and with the cross-fade done by the page alone"): before the cell's own picture the body
+   * of ANOTHER moment (the key before) is laid at the strength `under`, and the cell's own at the strength `over`.
+   * Where `under` is whole the shadow of the cell's own is not laid (one shadow, the one beneath). None: as built.
+   */
+  ease?: { at: Partial<BigMoment>; now: number; under: number; over: number };
+  /** The page's own trial too: the cell's own pictures are laid times this colour (a tint that eases out); none: as built. */
+  tintBy?: number;
+  /**
+   * The body is drawn LESS THE EASE ITS CLIPS NAME (./big.ts, BigClips.openEase): as it was before the ease was
+   * built, so that a sheet can lay the fall of before beside the game's, and the page's trials stand on the body
+   * they were drawn on. None: the body as the game draws it.
+   */
+  plain?: boolean;
+  /**
+   * THE PAGE'S OWN TRIAL OF A RECOVERY THAT SHOWS ITS FIRST KEYS ALONE (no code of the game draws so; `into`,
+   * below): the body is drawn with the recovery of the attack named `card` showing its first `kept` keys, spread
+   * evenly over the recovery's own ticks. None: the body as the game draws it.
+   */
+  recovery?: { card: string; kept: number };
 }
 
 /**
@@ -551,6 +625,249 @@ function eliteMoments(body: EliteBody): StripMoment[] {
   return out;
 }
 
+/**
+ * A GIANT'S FALL TICK BY TICK, AS BUILT OR WITH THE PAGE'S OWN TRIAL OF AN EASE (the lead's order of Dec 9, 2026,
+ * 8:59 PM MT; no code of the game draws the trials): a cell a tick from the tick it died to the fall's last, the
+ * item saying what the scene's dead item says (src/scenes/level/model.ts, layDead: `deadAt`, `hitAt`, and the bit
+ * `open` where it died in its opening; no flash).
+ *   'built'  the painter as it is: a key is switched whole in one tick, but for the switch a body's clips ease
+ *            (./big.ts, BigClips.openEase: the game's own ease out of the opening's key, RULED Dec 9, 2026,
+ *            10:00 PM MT), which its cells then say.
+ *   'plain'  the body less the ease its clips name: every key switched whole in one tick, as before the ease
+ *            was built. The three trials below are laid on this body.
+ *   'cross'  through the first `share` of a new key's time the key before it (as its last tick showed it) is laid
+ *            beneath, paling, and the new key over it, growing: the two strengths add to one.
+ *   'over'   the key before stays whole beneath through that time and the new key grows over it; then it is gone.
+ *   'tint'   no second picture: the new key is laid times `tints[its frame]` (a colour the sheet's script reckons
+ *            from the two keys' own pixels), eased to white through that time.
+ * Gives the moments and, beside them, what the rules of the page read: the ticks of the hitstop, of a key, of the
+ * fall, and how many ticks an ease lasts.
+ */
+function fall(way: 'built' | 'plain' | 'cross' | 'over' | 'tint', open: boolean, share: number, tints: Record<string, number> = {}): { moments: StripMoment[]; hitstop: number; stand: number; fall: number; ease: number } {
+  const c = GIANT.clips, base = 100000, total = deathTicks(c);
+  const at: Partial<BigMoment> = { deadAt: base, hitAt: base, open };
+  const stand = Math.min(c.times.deathKey, c.times.deathFall / Math.max(c.deathKeys, 1));
+  const ease = Math.max(1, Math.round(stand * share));
+  const key = (t: number): string => (GIANT.poseAt ? GIANT.poseAt({ id: 0, open: false, ...at }, base + t) : bigPoseAt(c, { id: 0, open: false, ...at }, base + t)).frame;
+  const mix = (a: number, b: number, u: number): number => {
+    const ch = (sh: number) => Math.round(((a >> sh) & 0xff) + (((b >> sh) & 0xff) - ((a >> sh) & 0xff)) * u);
+    return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+  };
+  const out: StripMoment[] = [];
+  for (let t = 0; t < total; t++) {
+    const k = key(t);
+    let since = 0;
+    while (t - since - 1 >= 0 && key(t - since - 1) === k) since += 1;
+    const before = t - since - 1;
+    const m: StripMoment = { at, now: base + t, label: `tick ${t}: ${k}` };
+    if (way !== 'built') m.plain = true;
+    // the game's own ease, where the body names one: said from the pose
+    const own = way !== 'built' || GIANT.poseAt ? undefined : bigPoseAt(c, { id: 0, open: false, ...at }, base + t).ease;
+    if (own) m.label += `, ${Math.round(own.grown * 100)} of 100 over ${own.frame}`;
+    if (way !== 'built' && way !== 'plain' && before >= 0 && since < ease) {
+      const u = (since + 1) / (ease + 1);
+      if (way === 'cross') m.ease = { at, now: base + before, under: 1 - u, over: u };
+      else if (way === 'over') m.ease = { at, now: base + before, under: 1, over: u };
+      else if (tints[k] !== undefined) m.tintBy = mix(tints[k]!, 0xffffff, u);
+      m.label += way === 'tint' ? (m.tintBy === undefined ? '' : `, times ${m.tintBy.toString(16).padStart(6, '0')}`) : `, ${Math.round(u * 100)} of 100 over ${key(before)}`;
+    }
+    out.push(m);
+  }
+  return { moments: out, hitstop: c.times.deathHitstop, stand, fall: c.times.deathFall, ease };
+}
+
+/**
+ * A GIANT KILLED AS ITS OPENING CLOSES, BEFORE AND NOW (./big.ts, blowOf; the lead's order of Dec 10, 2026, 2:38 AM
+ * MT: "then road C on the contract builders clause once the scene writes it"). A body that names a recovery into
+ * its opening (BigClips.openInto) lays the keys it left out as the opening closes. The blow falls when `gone` of
+ * those keys' time is past (a share of the page's own asking). Two rows of the same ticks, by the same painter:
+ *   'before'  the dead item as the scene lays it under this tree (src/scenes/level/model.ts, layDead): `deadAt`,
+ *             `hitAt` and the bit `open`, no clock.
+ *   'now'     the dead item as the contract builder's clause has the scene lay it (50f11079acadee227fec9e2bfb3eb690fd435d0d
+ *             on agent/door-cover: `stateSince` and `until` as the living item said them, `diedIn` 'opening').
+ * Each row begins with `lead` ticks of the living body before the blow (the same in both), then every tick of the
+ * death. No rules and no scene: the scene lays none of those words under this tree, so 'now' is the painter as it
+ * WILL draw and no claim at play. Gives the moments and what the page read: the ticks the keys left out stand, the
+ * ticks of them left at the blow, the hitstop and the fall.
+ */
+function closing(gone: number, lead: number): { before: StripMoment[]; now: StripMoment[]; tail: number; left: number; lead: number; opening: number; hitstop: number; fall: number } {
+  const c = GIANT.clips, a = c.attacks[c.attacks.length - 1], kept = c.openInto;
+  if (ELITE || kept === undefined || !a || !(kept >= 1 && kept < a.recovery.starts.length)) throw new Error(`closing: the body shown names no recovery into its opening (BigClips.openInto)`);
+  if (!(gone > 0 && gone < 1)) throw new Error('closing: the share of the closing keys\' time past at the blow, between 0 and 1');
+  if (!(lead >= 1 && Number.isInteger(lead))) throw new Error('closing: so many ticks of the living body before the blow, 1 or more');
+  const tail = a.recovery.ticks - a.recovery.starts[kept]!, base = 100000, total = deathTicks(c);
+  const left = Math.min(tail - 1, Math.max(1, Math.round(tail * (1 - gone))));
+  const until = base + left, stateSince = until - c.times.opening;
+  const alive: Partial<BigMoment> = { state: 'opening', stateSince, until, open: true };
+  const bare: Partial<BigMoment> = { deadAt: base, hitAt: base, open: true };
+  const worded: Partial<BigMoment> = { ...bare, stateSince, until, diedIn: 'opening' };
+  const key = (at: Partial<BigMoment>, now: number): string => (GIANT.poseAt ? GIANT.poseAt({ id: 0, open: false, ...at }, now) : bigPoseAt(c, { id: 0, open: false, ...at }, now)).frame;
+  const row = (dead: Partial<BigMoment>): StripMoment[] => {
+    const out: StripMoment[] = [];
+    for (let k = lead; k >= 1; k--) out.push({ at: alive, now: base - k, label: `alive, ${k} before the blow: ${key(alive, base - k)}` });
+    for (let t = 0; t < total; t++) out.push({ at: dead, now: base + t, label: `tick ${t}: ${key(dead, base + t)}` });
+    return out;
+  };
+  return { before: row(bare), now: row(worded), tail, left, lead, opening: c.times.opening, hitstop: c.times.deathHitstop, fall: c.times.deathFall };
+}
+
+/**
+ * A BIG BODY KILLED INSIDE A CARD, BEFORE AND NOW (./big.ts, blowMoment; ./fox.ts, `back`). The blow falls when
+ * `share` of the card's tell, strike or recovery is past (a share of the page's own asking). Two rows of the same
+ * ticks, by the same painter:
+ *   'before'  the dead item as the scene lays it under this tree (src/scenes/level/model.ts, layDead): `deadAt` and
+ *             `hitAt`, no word of the card.
+ *   'now'     the dead item as the contract builder's head has the scene lay it (50f11079acadee227fec9e2bfb3eb690fd435d0d
+ *             on agent/door-cover): the same and `diedIn` (the living item's last word of `state`), `card`,
+ *             `stateSince`, `until`.
+ * Each row begins with `lead` ticks of the living body before the blow (the same in both), then every tick of the
+ * death. The item's aim is the strip's own in every cell (`angle` 0, to the side it faces: what a dead item says
+ * under this tree, and what the head has it say for a body aimed to that side). No rules and no scene: 'now' is the
+ * painter as it WILL draw and no claim at play. A cell's label says the key named and whether the pose is laid away
+ * from its aim (BigPose.away).
+ */
+function blow(state: 'tell' | 'strike' | 'recovery', card: string, share: number, lead: number): { before: StripMoment[]; now: StripMoment[]; state: string; card: string; ticks: number; past: number; lead: number; hitstop: number; fall: number } {
+  const c = GIANT.clips, a = c.attacks.find((x) => x.names.includes(card));
+  if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
+  if (!(share > 0 && share < 1)) throw new Error('blow: the share of the card\'s tell, strike or recovery past at the blow, between 0 and 1');
+  if (!(lead >= 1 && Number.isInteger(lead))) throw new Error('blow: so many ticks of the living body before the blow, 1 or more');
+  const ticks = Math.ceil((state === 'tell' ? a.tell : state === 'strike' ? a.strike : a.recovery).ticks);
+  const past = Math.min(ticks - 1, Math.max(1, Math.round(ticks * share)));
+  const base = 100000, total = deathTicks(c), stateSince = base - past, until = stateSince + ticks;
+  const alive: Partial<BigMoment> = { state, card, stateSince, until };
+  const bare: Partial<BigMoment> = { deadAt: base, hitAt: base };
+  const worded: Partial<BigMoment> = { ...bare, diedIn: state, card, stateSince, until };
+  const said = (at: Partial<BigMoment>, now: number): string => {
+    const p = GIANT.poseAt ? GIANT.poseAt({ id: 0, open: false, ...at }, now) : bigPoseAt(c, { id: 0, open: false, ...at }, now);
+    return `${p.frame}${p.away === true ? ', laid away' : ''}`;
+  };
+  const row = (dead: Partial<BigMoment>): StripMoment[] => {
+    const out: StripMoment[] = [];
+    for (let k = lead; k >= 1; k--) out.push({ at: alive, now: base - k, label: `alive, ${k} before the blow: ${said(alive, base - k)}` });
+    for (let t = 0; t < total; t++) out.push({ at: dead, now: base + t, label: `tick ${t}: ${said(dead, base + t)}` });
+    return out;
+  };
+  return { before: row(bare), now: row(worded), state, card, ticks, past, lead, hitstop: c.times.deathHitstop, fall: c.times.deathFall };
+}
+
+/**
+ * AN ATTACK'S RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT, AS BUILT OR BY THE PAGE'S OWN TRIALS (no code of
+ * the game draws the trials; no rules and no scene). A giant's loop ends "G2 Pounce Chain, opening"
+ * (game-plan/boss-cards/LA6-ashen-citadel.md l.194; the rules: a recovery, then the opening of `times.opening`
+ * ticks), and a card's recovery poses end by bringing the body up again (the same line: "3. Scrambles back onto all
+ * four claws into prowling rest"), so that as built he comes up and the opening lays him low again. A cell every
+ * `every` ticks, at the middle of each such stretch, from the recovery's first tick to the opening's last, and one
+ * cell of the walk the loop begins again with.
+ *   'built'  the painter as it is: the recovery's keys in order over the recovery, then the opening's held pose.
+ *   'low'    the recovery shows its first `kept` keys alone, spread evenly over its ticks; then the opening.
+ *   'late'   as 'low', and the keys left out are shown at the END of the opening, each through the ticks it stands
+ *            in the recovery as built: he comes up as the opening closes, into the walk.
+ * Gives the moments and, beside them, the ticks of the recovery and of the opening and the ticks the keys left out
+ * stand.
+ */
+function into(way: 'built' | 'low' | 'late', card: string, kept: number, every: number): { moments: StripMoment[]; recovery: number; opening: number; keys: number; kept: number; leftOut: number; every: number } {
+  // THE TRIALS ARE LAID ON THE CLIPS WITH NO RECOVERY INTO THE OPENING NAMED (big.ts, BigClips.openInto): a body
+  // that names one would mix its own order into the page's. 'built' alone is the painter as it is, the count and all.
+  if (way !== 'built' && GIANT.clips.openInto !== undefined) throw new Error(`into: ${GIANT.id} names a recovery into its opening (BigClips.openInto ${GIANT.clips.openInto}); the page's trials '${way}' are of a body that names none. Ask 'built'.`);
+  const c = GIANT.clips, a = c.attacks.find((x) => x.names.includes(card));
+  if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
+  const rec = a.recovery.ticks, open = c.times.opening, keys = a.recovery.starts.length;
+  if (!(kept >= 1 && kept < keys && Number.isInteger(kept))) throw new Error(`into: the recovery of "${card}" has ${keys} keys; keep 1 to ${keys - 1} of them`);
+  if (!(every >= 1)) throw new Error('into: a cell every so many ticks, 1 or more');
+  /** A tick far from 0, the page's own (as `moments`). */
+  const base = 100000, name = a.names[0]!;
+  // the ticks the keys left out stand in the recovery as built
+  const left = rec - a.recovery.starts[kept]!;
+  const trial = way === 'built' ? {} : { recovery: { card: name, kept } };
+  const out: StripMoment[] = [];
+  const said = (m: Partial<BigMoment>, now: number): string => {
+    const shown: BigClips = way === 'built' ? c : keptClips(c, name, kept);
+    return bigPoseAt(shown, { id: 0, open: false, ...m }, now).frame;
+  };
+  for (let s = every / 2; s < rec + open; s += every) {
+    const now = base + s;
+    let at: Partial<BigMoment>, word: string, shown = trial;
+    if (s < rec) { at = { state: 'recovery', until: base + rec, card: name }; word = `recovery ${Math.floor(s)}`; }
+    else if (way === 'late' && s >= rec + open - left) { at = { state: 'recovery', until: base + rec + open, card: name }; word = `opening ${Math.floor(s - rec)}, the key left out`; shown = {}; }
+    else { at = { state: 'opening', until: base + rec + open, stateSince: base + rec }; word = `opening ${Math.floor(s - rec)}`; }
+    const frame = shown === trial ? said(at, now) : bigPoseAt(c, { id: 0, open: false, ...at }, now).frame;
+    out.push({ at, now, label: `${word}: ${frame}`, ...shown });
+  }
+  const then: Partial<BigMoment> = { state: 'approach' };
+  out.push({ at: then, now: base + rec + open + every / 2, label: `then the walk: ${bigPoseAt(c, { id: 0, open: false, ...then }, base + rec + open + every / 2).frame}` });
+  return { moments: out, recovery: rec, opening: open, keys, kept, leftOut: left, every };
+}
+
+/**
+ * THE GIANTS THE PAGE HOLDS, EACH WITH ITS ADDED ATTACK: every body of the page whose line is of the giants' form and
+ * whose clips hold two attacks, the inherited move first and the added attack second (giant.ts, flanker.ts,
+ * charger.ts, heavy.ts: each lays them in that order), and whether its pack is entered. For still.mjs, --into-all.
+ */
+function giants(): { look: string; part: string; pack: string; entered: boolean; added: string; prefix: string }[] {
+  return ALL.flatMap((b) => {
+    const line = BODIES.find((l) => l.look === b.id), a = b.clips.attacks[1];
+    if (!line || line.form !== PLAIN_FORM || b.clips.attacks.length !== 2 || !a) return [];
+    return [{ look: b.id, part: b.part, pack: line.pack, entered: !ABSENT.includes(line.pack) && entered(line.pack), added: a.names[0]!, prefix: a.prefix }];
+  });
+}
+
+/**
+ * THE ADDED ATTACK'S RECOVERY INTO THE OPENING, KEY BY KEY, AS BUILT, of the body shown: one moment at the middle of
+ * each key the recovery shows, `open` moments of the opening's held part, evenly spread (so that both keys of its
+ * breath are met where it holds two), one at the middle of each key the body shows as the opening closes (a body that
+ * names a recovery into its opening: big.ts, BigClips.openInto; none of any other), and one of the walk the loop
+ * begins again with. The game's own clips: no trial. The page's own list (still.mjs, --into-all); the count of the
+ * opening's moments is the page's.
+ */
+function intoKeys(open: number): { moments: StripMoment[]; card: string; prefix: string; recovery: number; opening: number; keys: number; before: number; closing: number; closingTicks: number; named: number | null } {
+  const c = GIANT.clips, a = c.attacks[1];
+  if (ELITE || c.attacks.length !== 2 || !a) throw new Error('intoKeys: the body shown is no giant of two attacks');
+  if (!(open >= 1 && Number.isInteger(open))) throw new Error('intoKeys: the moments of the opening, 1 or more');
+  const rec = a.recovery.ticks, len = c.times.opening, base = 100000, name = a.names[0]!;
+  const key = (m: Partial<BigMoment>, now: number): string => bigPoseAt(c, { id: 0, open: false, ...m }, now).frame;
+  const out: StripMoment[] = [];
+  // THE KEYS AS THE PAINTER LAYS THEM, read tick by tick and typed nowhere here: a moment at the middle of each
+  // stretch of ticks that shows one key. A body that names a recovery into its opening (big.ts, BigClips.openInto)
+  // shows fewer keys in the recovery and the keys left out as the opening closes: those cells are said `closing`.
+  const stretches = (at: Partial<BigMoment>, from: number, ticks: number): { key: string; from: number; to: number }[] => {
+    const runs: { key: string; from: number; to: number }[] = [];
+    for (let t = 0; t < ticks; t++) {
+      const k = key(at, from + t), last = runs[runs.length - 1];
+      if (last && last.key === k) last.to = t + 1; else runs.push({ key: k, from: t, to: t + 1 });
+    }
+    return runs;
+  };
+  const inRec: Partial<BigMoment> = { state: 'recovery', until: base + rec, card: name };
+  const before = stretches(inRec, base, rec);
+  for (const r of before) { const s = (r.from + r.to) / 2; out.push({ at: inRec, now: base + s, label: `recovery ${Math.floor(s)}: ${key(inRec, base + s)}` }); }
+  const inOpen: Partial<BigMoment> = { state: 'opening', until: base + rec + len, stateSince: base + rec };
+  // the ticks at the opening's end that show a key of the recovery: none where the body names no count
+  let closingTicks = 0;
+  while (closingTicks < len && key(inOpen, base + rec + len - 1 - closingTicks).startsWith(`${a.prefix}-recovery-`)) closingTicks++;
+  const held = len - closingTicks;
+  for (let k = 0; k < open; k++) {
+    const s = ((k + 0.5) * held) / open;
+    out.push({ at: inOpen, now: base + rec + s, label: `opening ${Math.floor(s)}: ${key(inOpen, base + rec + s)}` });
+  }
+  const closing = stretches(inOpen, base + rec + held, closingTicks);
+  for (const r of closing) { const s = held + (r.from + r.to) / 2; out.push({ at: inOpen, now: base + rec + s, label: `closing ${Math.floor(s)}: ${key(inOpen, base + rec + s)}` }); }
+  const then: Partial<BigMoment> = { state: 'approach' };
+  out.push({ at: then, now: base + rec + len + 1, label: `then the walk: ${key(then, base + rec + len + 1)}` });
+  return { moments: out, card: name, prefix: a.prefix, recovery: rec, opening: len, keys: a.recovery.starts.length, before: before.length, closing: closing.length, closingTicks, named: c.openInto ?? null };
+}
+
+/** The clips with the recovery of the attack named showing its first `kept` keys alone, spread evenly over its ticks: the page's trial (StripMoment.recovery). */
+function keptClips(c: BigClips, card: string, kept: number): BigClips {
+  return {
+    ...c,
+    // the trial is the page's own order: the body's own count is not read beside it (big.ts, BigClips.openInto)
+    openInto: undefined,
+    attacks: c.attacks.map((a) => (a.names.includes(card)
+      ? { ...a, recovery: { ...a.recovery, starts: Array.from({ length: Math.min(kept, a.recovery.starts.length) }, (_, k) => (k * a.recovery.ticks) / Math.min(kept, a.recovery.starts.length)) } }
+      : a)),
+  };
+}
+
 /** Every key of the body at the middle of its time, clip by clip: the page's own list for the proof. */
 function moments(): StripMoment[] {
   if (ELITE) return eliteMoments(ELITE);
@@ -580,9 +897,9 @@ function moments(): StripMoment[] {
 
 /**
  * Draw the moments in rows of `perRow` at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's
- * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
+ * own pixels show), on a ground of one colour, `room` L of clear ground more under each row, the cells of `whole` pixels where asked. Gives the PNG's data address, its size and the frames laid.
  */
-async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
+async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1, room = 0, whole = false): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
   // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
@@ -613,7 +930,10 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       }
     }
   }
-  const CELL_W = 2 * (side + MARGIN), CELL_H = up + down + 2 * MARGIN, FOOT = (up + MARGIN) / CELL_H;
+  // `room`: so many L of clear ground more under each figure (the page's own, for a strip whose cells are cut one by one: a soft shadow reaches under the frames' own box)
+  // `whole`: a cell is a whole count of pixels wide and high (rounded up), so that every figure stands at the same share of a pixel and two cells of one key are the same pixels
+  const fit = (l: number): number => (whole ? Math.ceil(l * px) / px : l);
+  const CELL_W = fit(2 * (side + MARGIN)), CELL_H = fit(up + down + 2 * MARGIN + room), FOOT = (up + MARGIN) / CELL_H;
   const rows = Math.ceil(list.length / perRow);
   const w = Math.ceil(Math.min(perRow, list.length) * CELL_W * px), h = Math.ceil(rows * CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -626,7 +946,9 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   const cells: string[][] = list.map(() => []);
   /** Where each of those pictures was laid, in the strip's own pixels before any zoom: the point its anchor stands on. */
   const places: number[][][] = list.map(() => []);
-  list.forEach((m, i) => {
+  /** One moment laid in the cell `i`: as built where `strength` is whole, `tintBy` white and `shadow` true (the page's trial of an ease says otherwise). */
+  const lay = (m: StripMoment, i: number, strength: number, tintBy: number, shadow: boolean, counted: boolean): void => {
+    const times = (a: number, b: number): number => (Math.round((((a >> 16) & 0xff) * ((b >> 16) & 0xff)) / 0xff) << 16) | (Math.round((((a >> 8) & 0xff) * ((b >> 8) & 0xff)) / 0xff) << 8) | Math.round(((a & 0xff) * (b & 0xff)) / 0xff);
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
@@ -635,19 +957,20 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
         const t = frame(name);
         if (!t) return;
+        if (!shadow && name.includes('shadow')) return;
         const s = new Sprite(t);
         s.anchor.set(ax, ay);
         s.position.set(x * px, y * px);
         s.scale.set((sx * px) / t.width, (sy * px) / t.height);
         s.rotation = rot;
-        s.tint = tint;
-        s.alpha = alpha;
+        s.tint = tintBy === 0xffffff || name.includes('shadow') ? tint : times(tint, tintBy);
+        s.alpha = alpha * strength;
         // a picture laid as light (the contract's `add`: the crank's glint under Flashing on) is added to what lies under it
         if (add) s.blendMode = 'add';
         row.addChild(s);
         cells[i]!.push(name);
         places[i]!.push([x * px, y * px]);
-        if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
+        if (counted && !name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
       // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
       // bodies since Dec 5, 2026, so a strip whose sink had `picture` alone would show no hit, no reduced tint and
@@ -667,27 +990,36 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
           0, 0, 0, 0, ((colour >> 16) & 0xff) / 0xff,
           0, 0, 0, 0, ((colour >> 8) & 0xff) / 0xff,
           0, 0, 0, 0, (colour & 0xff) / 0xff,
-          0, 0, 0, alpha, 0,
+          0, 0, 0, alpha * strength, 0,
         ];
         s.filters = [one];
         row.addChild(s);
       },
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
-    if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
+    // each painter as a body of its line's form, as the game's door names it (paintedAs): a giant's and a boss's hit is the capped pulse
+    if (ELITE) paintedAs(LINE.form, elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at })))(item, sink);
     else {
       // A moment that says a count of the crank's spin: the item says the moment's own words too, as the scene's item
       // would, so that what the body lays over its own item (LayeredBody.over) reads the same moment as its painter.
       // A moment that says the body's part: the part's own line first, then he with the moment's `deadAt` and `hitAt` on his item (StripMoment.part).
       const partLine = m.part === undefined ? undefined : BODIES.find((l) => l.look === LINE.look && l.form !== LINE.form);
       if (m.part !== undefined && !partLine) throw new Error(`The body "${LINE.look}" has no part: no line of its look under another form`);
-      if (partLine && m.part) partLine.painter(frameInfo)({ ...item, id: 1, form: partLine.form, flags: 0, ...m.part } as WorldItem, sink);
+      if (partLine && m.part) paintedAs(partLine.form, partLine.painter(frameInfo))({ ...item, id: 1, form: partLine.form, flags: 0, ...m.part } as WorldItem, sink);
       const whole = m.part === undefined ? item : ({ ...item, ...(m.at.deadAt === undefined ? {} : { deadAt: m.at.deadAt }), ...(m.at.hitAt === undefined ? {} : { hitAt: m.at.hitAt }) } as WorldItem);
       const aimed = m.angle === undefined ? whole : { ...whole, angle: m.angle };
       const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
-      (m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
+      const less: BigBody = m.plain && GIANT.clips.openEase !== undefined ? { ...GIANT, clips: { ...GIANT.clips, openEase: undefined } } : GIANT;
+      // the page's trial of a recovery that shows its first keys alone (StripMoment.recovery)
+      const shown: BigBody = m.recovery ? { ...less, clips: keptClips(less.clips, m.recovery.card, m.recovery.kept) } : less;
+      paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(shown, moment))(said, sink);
     }
+  };
+  list.forEach((m, i) => {
+    // the page's trial of an ease: the key before beneath, then the cell's own (StripMoment.ease, tintBy)
+    if (m.ease) lay({ at: m.ease.at, now: m.ease.now, label: m.label, plain: true }, i, m.ease.under, 0xffffff, true, false);
+    lay(m, i, m.ease?.over ?? 1, m.tintBy ?? 0xffffff, !(m.ease && m.ease.under >= 1), true);
   });
   app.renderer.render(app.stage);
   const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells, places };
@@ -701,7 +1033,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, closing, blow, into, intoKeys, giants, wind, pick, before, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };
