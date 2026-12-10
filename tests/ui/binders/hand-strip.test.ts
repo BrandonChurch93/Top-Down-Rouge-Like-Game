@@ -18,7 +18,7 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { kids } from '../../../src/ui/bind';
 import { bodyLines, partnerLine } from '../../../src/ui/card-lines';
 import type { RunUi } from '../../../src/ui/flow';
-import { handDetail, handStrip } from '../../../src/ui/binders/hand-detail';
+import { handDetail, handStrip, PANE } from '../../../src/ui/binders/hand-detail';
 import type { HandDetail } from '../../../src/ui/binders/hand-detail';
 import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
@@ -42,7 +42,8 @@ const STAGE_WORD = 'card.mutation.stage';
 const stageName = (id: string): string => `card.mutation.${id}.name`;
 const stageLine = (id: string): string => `card.mutation.${id}.line`;
 
-const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+// A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE;
 const isTool = (el: LayoutElement): boolean => el.kind === 'tool';
 const shown = (el: LayoutElement): boolean => el.hidden !== true;
 const foot = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;

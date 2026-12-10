@@ -557,8 +557,13 @@ export const PANE = 'card pane';
  *   place and stays as it is; so does every file that lays each card once;
  * - it is shown and handed to `lay` with the card of the row that wears its rim, as a pane is; where that row
  *   holds no card of the hand it stays hidden (PICK P1 again);
- * - `lay` names it by its card, as it names every row: the file names the two alike, and this read knows the
- *   whole choice by its rim, not by its name;
+ * - once laid it is named as a pane is, `PANE`: RULES.md l.23 calls it one ("Where one choice is open in a
+ *   pane (the sideways phone at 125% and 150%, the iPad at 150%)"). `lay` names it by its card as it names
+ *   every row, and under that name it stood as one more card of the hand to every reader that counts a hand's
+ *   cards by their rows; a hand may hold one card in two places, so only a name of its own tells it from them.
+ *   A reader of the cards leaves out the row named `PANE` (the hand's parts know it by its rim and its place,
+ *   ./hand-parts.ts `handWhole`, which reads no name). A page's elements are bound once, a copy of the file's
+ *   (src/ui/bound.ts l.28): this read knows the whole choice by its rim before it names it;
  * - PICK P3 (RULES.md l.70 names "the padding" as one size of a hand, and no line gives the air a whole choice
  *   keeps at its foot): `lay` is told the least air any row of the file keeps under the lowest thing it
  *   holds, the file's own padding. By the whole choice's own sample (10 pt on ten files, 36.5 and 137 pt on the
@@ -582,6 +587,7 @@ export function handPane(elements: LayoutElement[], cards: readonly (HandCard | 
     const airs = rows.map(footAir).filter((air): air is number => air !== null);
     delete whole.hidden;
     lay(whole, card, airs.length === 0 ? 0 : Math.min(...airs));
+    whole.name = PANE;
     return whole;
   }
   const at = rimOf(pane);

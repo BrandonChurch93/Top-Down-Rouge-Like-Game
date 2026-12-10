@@ -14,7 +14,7 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { each, kids } from '../../../src/ui/bind';
 import { bodyLines, partnerLine } from '../../../src/ui/card-lines';
 import type { RunUi } from '../../../src/ui/flow';
-import { handDetail } from '../../../src/ui/binders/hand-detail';
+import { handDetail, PANE } from '../../../src/ui/binders/hand-detail';
 import type { HandDetail } from '../../../src/ui/binders/hand-detail';
 import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
@@ -63,7 +63,8 @@ const toolOf = (tool: LayoutElement): keyof ToolTold => tool.name.split(' ').pop
 const helpOf = (tool: LayoutElement): string => `run.card.help_${tool.name.split(' ').pop()!}`;
 const DIGIT = /\d/;
 
-const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+// A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE;
 const isTool = (el: LayoutElement): boolean => el.kind === 'tool';
 const rect = (el: LayoutElement): { x: number; y: number; width: number; height: number } => ({ x: el.box![X]!, y: el.box![Y]!, width: el.box![W]!, height: el.box![H]! });
 const within = (inner: LayoutElement, outer: readonly number[]): boolean =>

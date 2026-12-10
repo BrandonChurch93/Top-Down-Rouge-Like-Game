@@ -12,6 +12,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { HandOverlay, State } from '../../src/sim/contract/index';
 import { each } from '../../src/ui/bind';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { bind } from '../../src/ui/binders/level_up';
 import type { RunUi } from '../../src/ui/flow';
 import { showItem } from '../../src/ui/item-art';
@@ -29,7 +30,8 @@ const PROMPT = 'banish_confirm';
 const PANEL_DIM = 'panel';
 const NONE = 0;
 const ONE = 1;
-const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+// A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE;
 const shown = (el: LayoutElement): boolean => el.hidden !== true;
 const cut = (elements: LayoutElement[]): number => elements.map((el) => el.dim).lastIndexOf(PANEL_DIM);
 /** What a card says its name is: the element the file names `<item> name`, by the item it names or by its own words. */
