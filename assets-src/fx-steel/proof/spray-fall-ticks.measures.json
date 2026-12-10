@@ -1,0 +1,275 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "of": {
+  "commit": "abaa14c90aafafaba97c74596015bc2818d29bde",
+  "cleanTree": true,
+  "made": "Dec 10, 2026, 1:55 PM MT",
+  "ticks": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "lifeTicks": 30,
+  "deathTicks": 18
+ },
+ "rows": {
+  "death-blood-on": {
+   "pxPerL": 106.66666666666667,
+   "bodyRadiusPx": 21.333,
+   "stepsPx": [
+    2.5,
+    3.37,
+    3.17,
+    3.13,
+    4.13,
+    3.45,
+    3.9,
+    4.65,
+    4.1,
+    4.72,
+    5.14
+   ],
+   "changeOfTheStepFromTickToTickPx": [
+    0.87,
+    -0.2,
+    -0.04,
+    1.0,
+    -0.68,
+    0.45,
+    0.75,
+    -0.55,
+    0.62,
+    0.42
+   ],
+   "cells": [
+    {
+     "tick": 16,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 17,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 18,
+     "theSprayAlone": true,
+     "pxSeen": 472
+    },
+    {
+     "tick": 19,
+     "theSprayAlone": true,
+     "pxSeen": 465,
+     "lowerThanTheTickBeforeByPx": 2.5,
+     "acrossFromTheTickBeforeByPx": -0.62
+    },
+    {
+     "tick": 20,
+     "theSprayAlone": true,
+     "pxSeen": 476,
+     "lowerThanTheTickBeforeByPx": 3.37,
+     "acrossFromTheTickBeforeByPx": -0.25
+    },
+    {
+     "tick": 21,
+     "theSprayAlone": true,
+     "pxSeen": 449,
+     "lowerThanTheTickBeforeByPx": 3.17,
+     "acrossFromTheTickBeforeByPx": -0.11
+    },
+    {
+     "tick": 22,
+     "theSprayAlone": true,
+     "pxSeen": 445,
+     "lowerThanTheTickBeforeByPx": 3.13,
+     "acrossFromTheTickBeforeByPx": 0.41
+    },
+    {
+     "tick": 23,
+     "theSprayAlone": true,
+     "pxSeen": 441,
+     "lowerThanTheTickBeforeByPx": 4.13,
+     "acrossFromTheTickBeforeByPx": -0.4
+    },
+    {
+     "tick": 24,
+     "theSprayAlone": true,
+     "pxSeen": 438,
+     "lowerThanTheTickBeforeByPx": 3.45,
+     "acrossFromTheTickBeforeByPx": -0.06
+    },
+    {
+     "tick": 25,
+     "theSprayAlone": true,
+     "pxSeen": 440,
+     "lowerThanTheTickBeforeByPx": 3.9,
+     "acrossFromTheTickBeforeByPx": 0.24
+    },
+    {
+     "tick": 26,
+     "theSprayAlone": true,
+     "pxSeen": 421,
+     "lowerThanTheTickBeforeByPx": 4.65,
+     "acrossFromTheTickBeforeByPx": -0.12
+    },
+    {
+     "tick": 27,
+     "theSprayAlone": true,
+     "pxSeen": 419,
+     "lowerThanTheTickBeforeByPx": 4.1,
+     "acrossFromTheTickBeforeByPx": -0.41
+    },
+    {
+     "tick": 28,
+     "theSprayAlone": true,
+     "pxSeen": 411,
+     "lowerThanTheTickBeforeByPx": 4.72,
+     "acrossFromTheTickBeforeByPx": -0.26
+    },
+    {
+     "tick": 29,
+     "theSprayAlone": true,
+     "pxSeen": 365,
+     "lowerThanTheTickBeforeByPx": 5.14,
+     "acrossFromTheTickBeforeByPx": 0.62
+    }
+   ]
+  },
+  "death-blood-off": {
+   "pxPerL": 106.66666666666667,
+   "bodyRadiusPx": 21.333,
+   "stepsPx": [
+    2.77,
+    3.0,
+    3.22,
+    3.4,
+    3.53,
+    3.98,
+    3.9,
+    4.25,
+    4.72,
+    4.39,
+    4.85
+   ],
+   "changeOfTheStepFromTickToTickPx": [
+    0.23,
+    0.22,
+    0.18,
+    0.13,
+    0.45,
+    -0.08,
+    0.35,
+    0.47,
+    -0.33,
+    0.46
+   ],
+   "cells": [
+    {
+     "tick": 16,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 17,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 18,
+     "theSprayAlone": true,
+     "pxSeen": 929
+    },
+    {
+     "tick": 19,
+     "theSprayAlone": true,
+     "pxSeen": 919,
+     "lowerThanTheTickBeforeByPx": 2.77,
+     "acrossFromTheTickBeforeByPx": -0.4
+    },
+    {
+     "tick": 20,
+     "theSprayAlone": true,
+     "pxSeen": 903,
+     "lowerThanTheTickBeforeByPx": 3.0,
+     "acrossFromTheTickBeforeByPx": -0.24
+    },
+    {
+     "tick": 21,
+     "theSprayAlone": true,
+     "pxSeen": 909,
+     "lowerThanTheTickBeforeByPx": 3.22,
+     "acrossFromTheTickBeforeByPx": -0.38
+    },
+    {
+     "tick": 22,
+     "theSprayAlone": true,
+     "pxSeen": 883,
+     "lowerThanTheTickBeforeByPx": 3.4,
+     "acrossFromTheTickBeforeByPx": 0.49
+    },
+    {
+     "tick": 23,
+     "theSprayAlone": true,
+     "pxSeen": 876,
+     "lowerThanTheTickBeforeByPx": 3.53,
+     "acrossFromTheTickBeforeByPx": -0.07
+    },
+    {
+     "tick": 24,
+     "theSprayAlone": true,
+     "pxSeen": 875,
+     "lowerThanTheTickBeforeByPx": 3.98,
+     "acrossFromTheTickBeforeByPx": -0.46
+    },
+    {
+     "tick": 25,
+     "theSprayAlone": true,
+     "pxSeen": 860,
+     "lowerThanTheTickBeforeByPx": 3.9,
+     "acrossFromTheTickBeforeByPx": 0.66
+    },
+    {
+     "tick": 26,
+     "theSprayAlone": true,
+     "pxSeen": 844,
+     "lowerThanTheTickBeforeByPx": 4.25,
+     "acrossFromTheTickBeforeByPx": -0.24
+    },
+    {
+     "tick": 27,
+     "theSprayAlone": true,
+     "pxSeen": 818,
+     "lowerThanTheTickBeforeByPx": 4.72,
+     "acrossFromTheTickBeforeByPx": -0.47
+    },
+    {
+     "tick": 28,
+     "theSprayAlone": true,
+     "pxSeen": 782,
+     "lowerThanTheTickBeforeByPx": 4.39,
+     "acrossFromTheTickBeforeByPx": -0.32
+    },
+    {
+     "tick": 29,
+     "theSprayAlone": true,
+     "pxSeen": 699,
+     "lowerThanTheTickBeforeByPx": 4.85,
+     "acrossFromTheTickBeforeByPx": 0.87
+    }
+   ]
+  }
+ },
+ "leaf": {
+  "file": "Dusk Knight - The spray of a death falls, tick by tick, a regular death on the dev page, the page of abaa14c9 - main 57b00891 - 4812x1007.png",
+  "bytes": 212231
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: from the tick the body is gone the fan stands alone over bare ground to the end of the burst; it stands lower at every tick, yet for the first of them it is a fan of specks in the air. (2) MOTION THAT STUTTERS OR FLOATS: the steps are measured, the look in motion is not. The step measured wavers by up to a pixel from one tick to the next and the middle wanders across by parts of a pixel; whether that is the measure's own or a shimmer a player would see is UNKNOWN: no film. (3) The fan comes down as one picture; its drops neither spread nor land. (4) Flat ground of a dev page, each pixel drawn twice its size."
+}
