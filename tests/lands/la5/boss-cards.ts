@@ -662,9 +662,14 @@ function ettinClauses(): Clause[] {
           seen.add(a.loop);
           const before = f.acts[f.acts.indexOf(a) - 1];
           expect(before?.state, 'the act the quarrel follows').not.toBe('tell');
-          // The signature's own count of the ticks held (fight.own), as it stood before the heads erupted.
-          const held = f.sign.filter((s) => s.at < a.since && s.at >= a.since - 2 * hold - REST()).map((s) => Number(s.own['held']));
-          expect(Math.max(...held) + 1, 'the ticks held inside the blind side before the quarrel').toBeGreaterThanOrEqual(hold);
+          // The signature's own count of the ticks held (fight.own), as it stood on the tick before the hold came
+          // whole (its `ready`): the heads erupt "between tells" (l.30), so a hold that came whole in a tell or
+          // a strike waits, however long, for the next place between two. Read back from the tick the quarrel
+          // first stood (Act.at; a weapon's Freeze moves its `since` on).
+          const said = f.sign.filter((s) => s.at < a.at);
+          let last = said.length - 1;
+          while (last >= 0 && said[last]!.own['ready'] === true) last -= 1;
+          expect(Number(said[last]?.own['held']) + 1, 'the ticks held inside the blind side before the quarrel').toBeGreaterThanOrEqual(hold);
         }
       },
     },
@@ -934,9 +939,10 @@ function mammothClauses(): Clause[] {
         for (const a of openActs(f, num('mammoth.platform_stagger_s'))) {
           expect(seen.has(a.loop), `a second rattle in loop ${a.loop}`).toBe(false);
           seen.add(a.loop);
-          const thrown = beats.filter((m) => m.endAt <= a.since).at(-1);
+          // From the tick the stagger first stood (Act.at): a weapon's Freeze moves its `since` on (boss-watch.ts).
+          const thrown = beats.filter((m) => m.endAt <= a.at).at(-1);
           expect(thrown, 'the throw the rattle follows').toBeDefined();
-          expect(a.since - thrown!.endAt, 'the ticks from the throw to the rattle').toBeLessThanOrEqual(T(num('mammoth.crew_window_s') - num('mammoth.crew_bolt_tell_s')));
+          expect(a.at - thrown!.endAt, 'the ticks from the throw to the rattle').toBeLessThanOrEqual(T(num('mammoth.crew_window_s') - num('mammoth.crew_bolt_tell_s')));
           // The next W1 or W2 that is played out is followed by no line of the crew.
           const next = f.acts.find((x) => x.since >= a.until && x.state === 'recover' && after.includes(x.card));
           if (!next) continue;
