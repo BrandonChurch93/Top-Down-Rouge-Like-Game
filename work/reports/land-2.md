@@ -3,6 +3,77 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## O2397: the waves and the gold runner held on every ride; D8 and D9 found; the enemies' ONE sha under; D6 cured (6:55 PM MT Dec 9, clock read)
+
+UNDER THIS HEAD: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
+merged at fa723e9e with -X no-renames. The join, his word of 6:34 PM MT: my side whole in level-5-ride and
+level-7-ride with the D4 entry and its comment out; in tests/tools/skips.list.ts his lifted rows out (D1, D3,
+D4, D6 of the level files), the D5 row he still carried out (cured at 70f5576e), both ADDED notes kept.
+THE CONTRACT'S LINE (O2439): daf8a86b, the line WRITER of 'chevrons' names src/sim/boss/lords/warden.ts (the
+contract builder's yes of 6:07 PM, the lead's of 6:26 PM).
+D6 CURED in a sha of its own (work/reports/elites_builder.md, ELITES 55 second half).
+
+THE WAVES (the keeper's row O2397; tests/lands/la2/waves.ts, wired into landLevel, level.ts): two clauses
+more on every ride of both riders.
+1. The waves are the table's (ENEMIES-behaviours.md l.643 to l.668): every body of the waves' form is one the
+   level has taught or its gold runner; every ordinary arrival is the body of a slot of its own minute's row
+   (the director's minutePlan, whose own tests hold it to the plan's text, STATED); every slot of every
+   minute the arrivals ran through whole sent a body.
+2. The gold runner keeps its place (l.488, l.500, l.648, l.661; BALANCE.md l.328, l.330): none before the
+   level that first meets it (LA2.6); each in the order of the level's times and not before its own; one at
+   a time; alone with the companion in its lesson's beat; the slot its event takes sends none while it
+   stands; each burst and its rest the tier's.
+The watcher (ride.ts) follows every gold runner from its first tick to its last and writes every purse.
+MEASURED on the 17 rides (6:39 to 6:53 PM MT): both clauses green on all; 2,310 to 10,797 ordinary arrivals a
+ride; 17 gold runners on 9 rides (LA2.6 to LA2.10; none on LA2.1 to LA2.5), on the wave's ticks 8400 and
+30000 on the ten-minute levels (the kiter's 8423, 8556, 28800) and 10800, 30600, 43200 on LA2.10; a runner
+stood in minute 8 of a gold event's slot on every ten-minute level from LA2.6.
+NOT RIDDEN, said plainly: 0 bursts on 17 runners (no rider came within the burst's range of one, so the
+burst clause asked nothing); 0 purses (D8); the Back Kick (no runner kicked); on LA2.10 no runner stood in a
+minute of a gold event's slot. A NOTE, no difference: on LA2.10 the runner of 8:30 takes no slot, the lord
+column's row of 480 s names a scripted event and not the gold one (the director's reading).
+
+D8, A KILLED GOLD RUNNER LEAVES NO PURSE (BALANCE.md l.197, l.398; BALANCE-build.md l.127;
+ENEMIES-behaviours.md l.488). The field's `drop` (src/sim/field/index.ts) lays a gem, an elite's pouch and a
+carried coin; it names the line `purse` and lays none, and no other file of src/sim lays one (READ).
+tests/lands/la2/relic-stag-purse.test.ts: the real loop with the real enemies and field, a Stag killed by one
+made hit: (1) plain, it is a true kill and leaves one gem of its class; (2) EXPECTED FAIL D8, one coin of the
+line purse holding the data's purse. MEASURED red for its own reason before the mark and again on the merged
+tree: "expected [] to deeply equal [ 50 ]". It is every land's Plunderer, not Land 2's alone. The cure: the
+field's folder (rider_field_builder), named in the row. In the rides: the kiter's first runner of LA2.6 left
+1113 ticks after it was seen with 0.29 of its health, between walls, before its clock: by the code READ a
+kill is the one way left; the watcher does not write how a runner left, so that is not MEASURED.
+
+D9, ON THE OPEN FIELD THE FAR REMOVAL TAKES A GOLD RUNNER WHOSE ESCAPE CLOCK RUNS (ENEMIES-behaviours.md l.29,
+"Do not cull ... a Plunderer in its own escape sequence"; l.488, "Do not escape before that clock expires
+... no disappearance short of it"; BALANCE.md l.197). cleanUp (src/sim/enemies/index.ts) spares a Plunderer
+between walls alone; his own hand takes no step off the camera while the clock runs and comes no nearer, so
+a knight who rides the other way leaves him past the margin and he is gone with no word of an escape.
+tests/lands/la2/relic-stag-left-behind.test.ts: the real loop with the real modules but the director, the
+weapons and the cards (stubs: the Stag alone with the knight), on LA2.7 (the first Open Field level with a
+runner): (1) plain, beside a knight who stands the Stag is not gone before its clock; (2) plain, ridden away
+from it is seen and not killed; (3) EXPECTED FAIL D9, ridden away from at full tilt it is not gone before
+its clock. MEASURED red for its own reason, before the mark and on the merged tree: "expected 559 to be
+greater than or equal to 1201" (seen on tick 1). In the rides: the three runners of LA2.10 left 509, 571 and
+590 ticks after they were seen, whole of health, in no fight; LA2.7's 420 and 684 (the fighter) and 482 (the
+kiter). The cure: the enemies' folder (enemies_builder), named in the row.
+Neither is a fault of the first ten minutes: the lands' rosters first meet a Plunderer on level 6.
+
+MEASURED (6:38 to 6:54 PM MT, one run after the other, niced):
+- tsc exit 0 on the merged tree with all of this.
+- tests/sim/enemies/elites whole: 59 files, 2749 passed, 1 skipped, 0 failed.
+- 15 files (the nine that read a site's rest or a patch, tests/tools/skips.test.ts, writers-named,
+  tests/sim/enemies/plunderer.test.ts, the two new files, antler-rush-chevrons): 195 passed, 2 expected fail
+  (D8, D9), 0 failed.
+- the 17 level files of tests/lands/la2: 17 exit 0, 165 passed, 1 expected fail (D2 on level 4), 0 failed.
+- the contract's line (daf8a86b, before the merge): writers-named, tests/world/marks, antler-rush-chevrons,
+  lane-marks: 123 files, 2916 passed.
+- node tools/skips.mjs --check exit 0: 146 places, 146 rows.
+NOT RUN on this head: tests/sim/boss/lords and tests/world/marks over the merge; the rest of tests/sim;
+tests/scenes, tests/capture, the bots; the whole npm test; build.
+EXPECTED FAILS LEFT IN LAND 2: D2 (level-4-ride, O2359, the enemies builder's next sha), D8, D9.
+STILL OWED OF O2397: a ride that draws a burst, a kick and a kill of a runner (a rider who chases one).
+
 ## D7 CURED: the Antler Rush's lane carries the word chevrons (the keeper's row O2439) (6:17 PM MT Dec 9, clock read)
 
 WHOSE: the lords' builder's mail of 6:04 PM MT (STATED): src/sim/boss/lords/warden.ts is the Land 2 team's

@@ -7,6 +7,9 @@
 // WRITTEN OUT, never read by a test: when the machine's environment names LA2_SEEN, what the watcher saw
 // is written as JSON into that folder (a path from the repo's root; out/work/ is git-ignored), for the
 // team's reading of the plan against the ride. Nothing is written when it is not named.
+// THE WAVES AND THE GOLD RUNNER ARE HELD ON EVERY LEVEL'S RIDE (the keeper's row O2397; waves.ts says what
+// each clause reads and of which plan lines): the bodies that came are the table's, minute by minute, and
+// the land's gold runner (the Relic Stag) keeps its times, its lesson, its slot and its burst.
 // TWO CLAUSES OF THE LAND'S RULE ARE HELD ON EVERY LEVEL'S RIDE (the land team's reading of the plan against
 // the rides), on the slowing patches the watcher saw (the land's Briar Snags and the Elder Briar Witch's
 // Hex-Cross Root Glyph; a patch that slows is the land's own thing, no other body of the land lays one):
@@ -53,6 +56,7 @@ import { eliteAttackNumber } from '../../../src/data/index';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import { SEED, landRide, levelAt } from './ride';
 import type { LandRide, LandRider, SeenHazard } from './ride';
+import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minuteOf, offTheRow, ordinaryOf, runnerTimes, runnersAtOnce, slotsUnsent, strangersOf } from './waves';
 
 const NONE = 0;
 const ONE = 1;
@@ -182,6 +186,27 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     it('the bed\'s guards find no fault at any tick of the ride', () => {
       expect(ride.run.faults, `${level.id}: ${ride.run.faultCount} faults`).toEqual([]);
       expect(ride.run.faultCount).toBe(NONE);
+    }, BED_MS);
+
+    it('the waves are the table\'s (ENEMIES-behaviours.md l.643 to l.668): every body of the waves is one the level has taught or its gold runner, every ordinary arrival is the body of a slot of its own minute\'s row, and every slot of every minute the arrivals ran through whole sent a body', () => {
+      const w = { level, seen: ride.seen };
+      const ordinary = ordinaryOf(w).length;
+      console.log(`  ${level.id}: ${ordinary} ordinary arrivals of the waves, the last body seen in minute ${minuteOf(lastWaveOf(w))}`);
+      expect(ordinary).toBeGreaterThan(NONE);
+      expect(strangersOf(w)).toEqual([]);
+      expect(offTheRow(w)).toEqual([]);
+      expect(slotsUnsent(w)).toEqual([]);
+    }, BED_MS);
+
+    it('the gold runner keeps its place (ENEMIES-behaviours.md l.488, l.500, l.648, l.661; BALANCE.md l.328, l.330): none before the level that first meets it, each in the order of the level\'s times and not before its own, one at a time, alone with the companion in its lesson\'s beat, the slot its event takes sends no body while it stands, and each burst and its rest are the tier\'s', () => {
+      const w = { level, seen: ride.seen };
+      const runners = ride.seen.runners;
+      console.log(`  ${level.id}: ${runners.length} gold runners, on the wave's ticks ${runners.map((r) => r.wave).join(', ') || 'none'}; ${runners.reduce((n, r) => n + r.bursts.length, NONE)} bursts seen; a runner stood in the minutes ${goldMinutes(w).join(', ') || 'none'} of a gold event's slot`);
+      expect(runnerTimes(w)).toEqual([]);
+      expect(runnersAtOnce(w)).toEqual([]);
+      expect(lessonCompany(w)).toEqual([]);
+      expect(goldSlotKept(w)).toEqual([]);
+      expect(burstFaults(w)).toEqual([]);
     }, BED_MS);
 
     clause('D6', () => {
