@@ -83,7 +83,12 @@ tests/sim/rider/lord-ring-no-room.test.ts (23 tests) that holds what the pick st
 20" is MEASURED by a test: a ring of lord_arena_radius_L fits none of the four windows of config/showcase.json
 under its composed strip, under any of the five kinds of the boss's bar (need past the cap; zoom the cap; not
 held; with a data that asks no room every figure of ringFit is the same).
-FOUND IN WRITING IT (a finding inside my piece, no cure): under the plan's own table of windows
+SET RIGHT 4:00 AM MT, Dec 10: what follows is NOT a new finding. It is the known and RULED parting of the iPad's
+lord from the plan's table (the lead, Dec 5, 12:59 AM MT, under work/CAMERA.md ruling 6: "THE CAMERA STANDS AS
+BUILT ... What parts from the plan is the table's row (the iPad: fits, no markers), for a lord's fight alone"),
+held on the real loop by the lords' builder's tests/sim/boss/lords/ipad-lord-camera.test.ts and carried on the
+keeper's row O869. I read that ruling after my mails rf35 and to the keeper, and told both so. No new row.
+FOUND IN WRITING IT (inside my piece, no cure): under the plan's own table of windows
 (BALANCE-feel.md l.55, its Top HUD share) a lord's ring DOES fit one window, the iPad 4:3 (need 1.2109 against
 the cap boss_camera_max_zoom_out; MEASURED by the first draft's red). The game never shows that view: the app
 sends the composed strip, which is the deeper in every judged window of that shape (held by the test). There

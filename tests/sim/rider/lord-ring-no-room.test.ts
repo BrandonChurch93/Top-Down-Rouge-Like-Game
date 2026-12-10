@@ -15,6 +15,11 @@
 //      pick stands on: its strips are shallower than the composed ones, and under them a lord's ring fits one
 //      of its windows. There the room asked is the knight's own and no more, the zoom is within the cap and
 //      the ring is not held. Should a composed strip ever come as shallow, test (1) says so.
+//      That the iPad's lord parts from the plan's table so is RULED, not new: the lead, Dec 5, 2026, 12:59 AM
+//      MT, under work/CAMERA.md ruling 6: "THE CAMERA STANDS AS BUILT ... a lord's fight on the iPad takes
+//      l.176's branch for a ring over the cap ... What parts from the plan is the table's row (the iPad:
+//      fits, no markers), for a lord's fight alone"; held on the real loop by the lords' builder's
+//      tests/sim/boss/lords/ipad-lord-camera.test.ts (the keeper's row O869).
 // No number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
