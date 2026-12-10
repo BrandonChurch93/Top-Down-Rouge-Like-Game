@@ -8,7 +8,7 @@ import type { DamageClass, Shape, Vec } from '../../contract/index';
 import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, seenToItsEnd, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
-import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
+import { hasField, hasKey, keyed, named } from './numbers';
 
 const CLASSES: DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 
@@ -34,14 +34,13 @@ export function nameOf(heading: string): string {
 
 /** The times every card has: its tell, its plain recovery, and its open recovery where it lists one. */
 export function timesOf(heading: string): { tellS: number; recoveryS: number; openS: number | null } {
-  const recovery = words(heading, 'Recovery');
-  // "0.92 s plain, 1.36 s open": the plain time is the field's first time and the open one its second
-  // (THE SEAM OF THE DATA: the data names the first only).
-  const open = /\bopen\b/.test(recovery) && measureCount(heading, 'Recovery', 's') > PLACE.SECOND;
+  // "0.92 s plain, 1.36 s open": the plain time is the field's named time and the open one the card's key
+  // `open_s` in the data's view of the lords' cards, held by a card whose Recovery names an open time and by
+  // no other (tests/sim/boss/lords/reads-by-name.test.ts, on every card this serves).
   return {
     tellS: named(heading, 'Tell', 'time_s'),
     recoveryS: named(heading, 'Recovery', 'duration_s'),
-    openS: open ? measure(heading, 'Recovery', 's', PLACE.SECOND) : null,
+    openS: hasKey(heading, 'open_s') ? keyed(heading, 'open_s') : null,
   };
 }
 
@@ -222,9 +221,9 @@ export function thrustCard(code: string, heading: string): LordCard {
 export function runCard(code: string, heading: string): LordCard {
   const wide = named(heading, 'Strike', 'wide_L');
   const far = named(heading, 'When', 'to_L');
-  // "at a fixed attack pace of 5 L per 0.50 s": the Strike's second length over its second time (THE SEAM OF
-  // THE DATA: neither has a name; its first length is the lane's width and its first time the longest strike).
-  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.SECOND);
+  // "at a fixed attack pace of 5 L per 0.50 s": the length of the pace over its time, by the card's keys
+  // `pace_L` and `pace_s` (the Strike's first length is the lane's width and its first time the longest strike).
+  const pace = keyed(heading, 'pace_L') / keyed(heading, 'pace_s');
   // "Set endpoint to 5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
   const travelOf = (c: CardCtx): number => {
     const ring = c.fight.ring!;
