@@ -22,6 +22,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { handDetail, handPane, handStrip } from './hand-detail';
+import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
@@ -909,6 +910,9 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
   // PICK (the sound builder's P2): the pad is the pane's, not the sample's of `formOf`. To undo: `pad` out.
   handPane(elements, laid, (pane, c, pad) => bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c)));
+  // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
+  // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
+  handNames(elements, file);
   settleTags(form);
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
