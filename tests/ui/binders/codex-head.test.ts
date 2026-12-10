@@ -12,6 +12,15 @@
 // label keeps at least S.pad_s from its plate's left and right edges"): the row of tabs fills the width the
 // pill leaves it, every label at its size on one line with the same room beside each, never less than that
 // floor.
+// THE FLOOR IS ALSO THE PAINTED PLATE'S (added the same day, after the page was seen: on the sideways phone a
+// label at the rules' floor stands on the tab's studs): no label nearer its plate's edge than the plate's picture
+// stays clear (the register's `clear_from`, src/ui/kit-register.ts `clearOf`).
+// THE SEAL (the second pick of src/ui/codex-head.ts): where the tabs at that floor do not make the room, the
+// short header's seal is not drawn, and the plate, the title and the row begin earlier by the seal and the room
+// after it, as the sideways phone's own files of Text 125 and 150 lay the header.
+// THE ROOMS (its third pick): where that does not make the room either, the rooms of the line narrow by one
+// share, never under half of the file's: before the row, between two tabs, before the pill; the labels at
+// their floor and no seal drawn.
 // Held here for the three tabs' files, every one of them, with a purse of one digit up to the digits of the
 // most a wallet keeps (the data's `wallet_gold_max`), each made of the widest digit of the purse's face.
 // No word and no number of the game is typed: the gold is the test's own digits, the floor and the most are
@@ -28,7 +37,8 @@ import * as armoury from '../../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../../src/ui/binders/codex_bestiary';
 import { isWallet } from '../../../src/ui/binders/g2/wallet';
 import type { Item } from '../../../src/ui/compose';
-import { COMMITTED } from '../../../src/ui/kit-register';
+import { headRoom } from '../../../src/ui/head-room';
+import { COMMITTED, clearOf } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, over, widths, wordWidth } from '../../../src/ui/own-words';
 import { RIDES_LOOP_MS } from '../fit/patience';
@@ -44,6 +54,8 @@ const HALF = 1 / 2;
 /** The most a wallet keeps (src/app/save/numbers.ts reads it by this name). */
 const MOST = settingNumber('wallet_gold_max');
 const TAB = 'tab';
+/** The header's plate and its title, by the names the composed files give them (src/ui/head-room.ts). */
+const [HEAD_PLATE, HEAD_TITLE] = ['header plate', 'screen title'];
 /** The floor of the room beside a tab's label, in the units of a shape's files (rules.json `_tab_label_inset_note`; src/ui/line-break.ts reads it so). */
 const RULES = rules as unknown as { tab_label_inset_pt: number; shapes: Record<string, { scale?: number; tab_label_inset?: number } | undefined> };
 const floorOf = (shape: string): number => RULES.shapes[shape]?.tab_label_inset ?? RULES.tab_label_inset_pt * (RULES.shapes[shape]?.scale ?? 1);
@@ -64,6 +76,13 @@ const SCREENS = Object.keys(LAY) as Screen[];
 const hook = { iconWidth: (piece: Parameters<typeof iconWidth>[1], h: number): number => iconWidth(COMMITTED, piece, h) };
 const purseOf = (elements: LayoutElement[]): LayoutElement | null => elements.find((el) => isWallet(el) && el.size !== undefined && el.hidden !== true) ?? null;
 const rowOf = (elements: LayoutElement[]): LayoutElement | null => elements.find((el) => (el.children ?? []).some((tab) => tab.role === TAB)) ?? null;
+const SEAL = 'seal';
+const sealOf = (elements: LayoutElement[]): LayoutElement | null => elements.find((el) => el.part === SEAL && el.box !== undefined) ?? null;
+/** How far in from a tab's left and right edges its painted plate stops, in the file's units: the more of the two, or null where the register names none. */
+function clearEdge(tab: LayoutElement): number | null {
+  const clear = clearOf(COMMITTED, { part: tab.part!, ...(tab.state === undefined ? {} : { state: tab.state }), pt: 1 }, { x: 0, y: 0, width: tab.box![W]!, height: tab.box![H]! });
+  return clear !== null && clear.kind === 'plate' ? Math.max(clear.left, clear.right) : null;
+}
 const tabsOf = (row: LayoutElement): LayoutElement[] => (row.children ?? []).filter((tab) => tab.role === TAB);
 /** Whether two boxes share a line of the screen. */
 const sameLine = (a: number[], b: number[]): boolean => a[Y]! < b[Y]! + b[H]! - NEAR && b[Y]! < a[Y]! + a[H]! - NEAR;
@@ -87,8 +106,12 @@ interface Seen {
   underFloor: string[]; uneven: string[]; gaps: string[]; begins: string[];
   /** The row moved where it shares no line with the purse, or with the file's own gold. */
   movedAlone: string[]; movedSample: string[];
-  /** The fewest and the most digits at which a row gave way, by family. */
-  gave: Record<string, [number, number]>;
+  /** The fewest and the most digits at which a row gave way, by family; and at which the seal was not drawn. */
+  gave: Record<string, [number, number]>; unsealed: Record<string, [number, number]>; shared_: Record<string, [number, number]>;
+  /** A label on its plate's studs; the tabs whose plate the register names a clear edge of. */
+  onStuds: string[]; cleared: number;
+  /** A seal not drawn where the tabs at their floor held, or the file's own gold; a head that is not laid as the pick has it where the seal is gone, or is not the file's where it is drawn. */
+  sealEarly: string[]; head: string[];
 }
 const seen: Partial<Record<Screen, Seen>> = {};
 /** Every carried file of a tab, bound with a purse of each count of digits: read once a tab. */
@@ -96,7 +119,7 @@ function walk(screen: Screen): Seen {
   const done = seen[screen];
   if (done !== undefined) return done;
   const { bind, view } = LAY[screen];
-  const out: Seen = { files: 0, shared: 0, laid: 0, families: new Set(), narrowPurse: [], narrowTab: [], meets: [], underFloor: [], uneven: [], gaps: [], begins: [], movedAlone: [], movedSample: [], gave: {} };
+  const out: Seen = { files: 0, shared: 0, laid: 0, families: new Set(), narrowPurse: [], narrowTab: [], meets: [], underFloor: [], uneven: [], gaps: [], begins: [], movedAlone: [], movedSample: [], gave: {}, unsealed: {}, shared_: {}, onStuds: [], cleared: 0, sealEarly: [], head: [] };
   for (const of of carried(screen)) {
     const file = of.file;
     const [purse0, row0] = [purseOf(file.elements), rowOf(file.elements)];
@@ -113,6 +136,7 @@ function walk(screen: Screen): Seen {
       bind(elements, contextOf(screen, of, elements, view(Number(purse0.text!.replace(/\D/g, '')))));
       const laid = purseOf(elements);
       if (laid !== null && laid.text === purse0.text && JSON.stringify(rowOf(elements)) !== JSON.stringify(row0)) out.movedSample.push(`${screen}/${of.name}`);
+      if (laid !== null && laid.text === purse0.text && sealOf(file.elements) !== null && sealOf(elements)?.hidden === true) out.sealEarly.push(`${screen}/${of.name}: the file's own gold`);
     }
     // The widest digit of the purse's face at this file's size: the purse of each count of digits is made of it.
     const wide = [...DIGITS].sort((a, b) => wordWidth(purse0, file, b)! - wordWidth(purse0, file, a)!)[0]!;
@@ -137,14 +161,52 @@ function walk(screen: Screen): Seen {
       const last = tabs[tabs.length - 1]!;
       const end = row.box![X]! + last.box![X]! + last.box![W]!;
       const least = Math.min(...between0, purse0.box![X]! - row0.box![X]! - row0.box![W]!);
-      if (purse.box![X]! - end < least - NEAR) out.meets.push(`${at}: the pill begins at ${purse.box![X]!}, the last tab ends at ${end}, the room between the file's tabs is ${least}`);
-      if (Math.abs(row.box![X]! - row0.box![X]!) > NEAR || Math.abs(tabs[0]!.box![X]! - tabs0[0]!.box![X]!) > NEAR) out.begins.push(at);
-      tabs.slice(1).forEach((tab, i) => { const gap = tab.box![X]! - tabs[i]!.box![X]! - tabs[i]!.box![W]!; if (Math.abs(gap - between0[i]!) > HALF + NEAR) out.gaps.push(`${at}: ${gap} between ${tabs[i]!.name} and ${tab.name}, the file has ${between0[i]!}`); });
+      // The rooms of the line: the file's own, or all of them narrower by one share where nothing else made the room.
+      const between = tabs.slice(1).map((tab, i) => tab.box![X]! - tabs[i]!.box![X]! - tabs[i]!.box![W]!);
+      const narrowed = between.some((gap, i) => gap < between0[i]! - HALF - NEAR);
+      // A narrowed room is its share of the file's, down to a half of a unit: the share is the most any room shows.
+      const part = narrowed ? Math.max(...between.map((gap, i) => gap / between0[i]!)) : 1;
+      if (purse.box![X]! - end < least * Math.min(1, part) - HALF - NEAR) out.meets.push(`${at}: the pill begins at ${purse.box![X]!}, the last tab ends at ${end}, the room between the file's tabs is ${least}, the rooms' share ${part.toFixed(2)}`);
+      // The seal: gone only where the tabs at their floor would not have held; the head then begins earlier by the seal and the room after it.
+      const [seal0, seal] = [sealOf(file.elements), sealOf(elements)];
+      const gone = seal0 !== null && seal0.hidden !== true && seal?.hidden === true;
+      const [plate0, plate] = [file.elements.find((el) => el.name === HEAD_PLATE)!, elements.find((el) => el.name === HEAD_PLATE)!];
+      const title0 = file.elements.find((el) => el.name === HEAD_TITLE)!;
+      const gives = gone ? title0.box![X]! - seal0.box![X]! : 0;
+      const floors = tabs0.map((tab) => Math.max(floor, clearEdge(tab) ?? 0));
+      if (gone) {
+        const was = out.unsealed[of.family]; out.unsealed[of.family] = was === undefined ? [digits, digits] : [Math.min(was[0], digits), Math.max(was[1], digits)];
+        const atFloor = tabs0.reduce((sum, tab) => sum + wordWidth(tab, file)!, 0) + between0.reduce((a, b) => a + b, 0) + 2 * tabs0.length * Math.max(...floors);
+        if (atFloor <= purse.box![X]! - least - row0.box![X]! - tabs0[0]!.box![X]! + NEAR) out.sealEarly.push(`${at}: the tabs at their floor ask ${atFloor.toFixed(1)}`);
+        const room = headRoom(elements);
+        const word = wordWidth(title0, file)!;
+        if (room === null) out.head.push(`${at}: the title has no room read`);
+        else {
+          const middle = room.title.box![X]! + room.title.box![W]! / 2;
+          if (Math.abs(middle - (room.from + room.to) / 2) > HALF + NEAR) out.head.push(`${at}: the title's middle ${middle} in a room from ${room.from} to ${room.to}`);
+          if (over(word, room.to - room.from)) out.head.push(`${at}: the title's ${word.toFixed(1)} in ${(room.to - room.from).toFixed(1)}`);
+        }
+      }
+      if (Math.abs(plate.box![W]! - (plate0.box![W]! - gives)) > NEAR || Math.abs(plate.box![X]! - plate0.box![X]!) > NEAR) out.head.push(`${at}: the header's plate is ${plate.box![W]!} wide, the file has ${plate0.box![W]!}, the seal gives ${gives}`);
+      if ((!narrowed && Math.abs(row.box![X]! - (row0.box![X]! - gives)) > NEAR) || row.box![X]! > row0.box![X]! - gives + NEAR || Math.abs(tabs[0]!.box![X]! - tabs0[0]!.box![X]!) > NEAR) out.begins.push(`${at}: the row begins at ${row.box![X]!}, the file has ${row0.box![X]!}, the seal gives ${gives}`);
       const beside = tabs.map((tab) => (tab.box![W]! - wordWidth(tab, file)!) / 2);
+      if (!narrowed) between.forEach((gap, i) => { if (Math.abs(gap - between0[i]!) > HALF + NEAR) out.gaps.push(`${at}: ${gap} between ${tabs[i]!.name} and ${tabs[i + 1]!.name}, the file has ${between0[i]!}`); });
+      else {
+        const was = out.shared_[of.family]; out.shared_[of.family] = was === undefined ? [digits, digits] : [Math.min(was[0], digits), Math.max(was[1], digits)];
+        // One share for every room, never under half; the labels at their floor, no seal drawn, and the row no further from the plate than its share.
+        between.forEach((gap, i) => { if (gap < between0[i]! / 2 - NEAR || gap > between0[i]! * part + NEAR || gap < between0[i]! * part - HALF - NEAR) out.gaps.push(`${at}: ${gap} between ${tabs[i]!.name} and ${tabs[i + 1]!.name}, the file has ${between0[i]!}, the share is ${part.toFixed(2)}`); });
+        beside.forEach((room, i) => { if (room > floors[i]! + HALF + NEAR) out.gaps.push(`${at}: the rooms are narrowed while ${tabs[i]!.name} keeps ${room.toFixed(2)} beside its label, its floor is ${floors[i]!.toFixed(2)}`); });
+        if (seal !== null && seal.hidden !== true) out.gaps.push(`${at}: the rooms are narrowed while the seal is drawn`);
+        const [head0, head] = [row0.box![X]! - gives - plate0.box![X]! - (plate0.box![W]! - gives), row.box![X]! - plate.box![X]! - plate.box![W]!];
+        if (head < head0 / 2 - NEAR || head > head0 * part + HALF + NEAR) out.gaps.push(`${at}: ${head} between the header's plate and the row, the file has ${head0}, the share is ${part.toFixed(2)}`);
+      }
       if (Math.max(...beside) - Math.min(...beside) > HALF + NEAR) out.uneven.push(`${at}: ${beside.map((n) => n.toFixed(2)).join(', ')} beside the labels`);
       tabs.forEach((tab, i) => {
         const pad = typeof tab.pad === 'number' ? tab.pad : 0;
         if (pad < floor - NEAR || beside[i]! < floor - NEAR) out.underFloor.push(`${at}: ${tab.name} keeps ${Math.min(pad, beside[i]!).toFixed(2)} beside its label, the floor is ${floor}`);
+        const clear = clearEdge(tab);
+        if (clear !== null) out.cleared += 1;
+        if (clear !== null && beside[i]! < clear - HALF - NEAR) out.onStuds.push(`${at}: ${tab.name} keeps ${beside[i]!.toFixed(2)} beside its label, its plate is clear from ${clear.toFixed(2)}`);
         for (const item of wordsOf(file, elements, said(tab), false)) {
           const { room, need } = fitOf(item, tab.style);
           if (over(need, room)) out.narrowTab.push(`${at}: ${tab.name}: ${need.toFixed(1)} px of label in ${room.toFixed(1)} px`);
@@ -161,8 +223,8 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
 
   it('each of the three tabs lays the gold it is handed in every carried file, of the four families; on two of them the tabs and the purse share a line', () => {
     for (const screen of SCREENS) {
-      const { files, shared, laid, families, gave } = walk(screen);
-      console.log(`the head of ${screen}: ${files} files with a purse and a row of tabs, ${shared} where the two share a line; ${laid} purses laid with the test's gold; the row gave way from so many digits to so many: ${Object.entries(gave).map(([family, [from, to]]) => `${family} ${from} to ${to}`).join(', ')}`);
+      const { files, shared, laid, families, gave, unsealed, shared_ } = walk(screen);
+      console.log(`the head of ${screen}: ${files} files with a purse and a row of tabs, ${shared} where the two share a line; ${laid} purses laid with the test's gold; the row gave way from so many digits to so many: ${Object.entries(gave).map(([family, [from, to]]) => `${family} ${from} to ${to}`).join(', ')}; the seal was not drawn: ${Object.entries(unsealed).map(([family, [from, to]]) => `${family} ${from} to ${to}`).join(', ')}; the rooms of the line narrowed: ${Object.entries(shared_).map(([family, [from, to]]) => `${family} ${from} to ${to}`).join(', ')}`);
       expect(files, screen).toBeGreaterThan(0);
       expect(laid, screen).toBe(files * String(MOST).length);
       expect([...families].sort(), screen).toEqual([...FAMILIES].sort());
@@ -174,7 +236,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
     it(`${screen}: a purse of one digit up to the most a wallet keeps is drawn at the size of its row`, () => {
       expect(walk(screen).narrowPurse).toEqual([]);
     }, RIDES_LOOP_MS);
-    it(`${screen}: the pill stands on no tab, and no nearer the last tab than the file's tabs stand to each other`, () => {
+    it(`${screen}: the pill stands on no tab, and no nearer the last tab than the file's tabs stand to each other, or than its share of that where the rooms of the line are narrowed`, () => {
       expect(walk(screen).meets).toEqual([]);
     }, RIDES_LOOP_MS);
     it(`${screen}: every tab's label is drawn at its size on one line, never nearer its plate's edge than the rules' floor`, () => {
@@ -182,7 +244,17 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
       expect(narrowTab).toEqual([]);
       expect(underFloor).toEqual([]);
     }, RIDES_LOOP_MS);
-    it(`${screen}: the row begins where the file has it, the same room stands beside each label, and the tabs keep the file's room between them`, () => {
+    it(`${screen}: no label stands on its plate's studs: each keeps the room the plate's picture leaves clear, which the register names for the tabs`, () => {
+      const { onStuds, cleared } = walk(screen);
+      expect(cleared).toBeGreaterThan(0);
+      expect(onStuds).toEqual([]);
+    }, RIDES_LOOP_MS);
+    it(`${screen}: the head's seal is not drawn only where the tabs at their floor do not make the room; the plate then ends earlier by the seal and its room, the title in the middle of its own`, () => {
+      const { sealEarly, head } = walk(screen);
+      expect(sealEarly).toEqual([]);
+      expect(head).toEqual([]);
+    }, RIDES_LOOP_MS);
+    it(`${screen}: the row begins where the file has it, or earlier by the seal's room where the seal is not drawn; the same room stands beside each label, and the tabs keep the file's room between them, or one share of it and never under half where nothing else makes the room`, () => {
       const { begins, uneven, gaps } = walk(screen);
       expect(begins).toEqual([]);
       expect(uneven).toEqual([]);
