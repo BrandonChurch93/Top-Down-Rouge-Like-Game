@@ -155,4 +155,46 @@ describe('(iv) a marked word on a seated plate stands by its capitals, as it doe
     expect(judged.size).toBeGreaterThan(0);
     expect({ count: faults.length, first: faults.slice(0, SHOWN) }).toEqual({ count: 0, first: [] });
   }, SEATED_MS);
+
+  // A WORD THE COMPOSER DOES NOT MARK STANDS ON ITS LINE AFTER A SEAT'S RULE AS IT DOES ON A PLATE WITH NO SEAT (row O2130, the third piece: the Main Menu's button of two
+  // lines). The painter's `word` puts a line's baseline on a whole POINT of the layout (src/ui/paint.ts `wordPlace`), and the composer lays two words of one button as a block
+  // by that line (src/ui/strip-words.ts `lineBase`, the clause of `STACK_PLATES`). After a seat's rule the painter's `after` put the canvas on a whole PIXEL instead, so on a
+  // window of 2 or 3 px a point a line stood a pixel off the line the block was reckoned by: MEASURED on the built page of 20e698f7a, iPad, "LEVEL SELECT" over "Borderland
+  // Keep \u2022 Level N" a pixel higher than reckoned and so 2.3 px (Text 125, Text 150 on button.second2) and 2.5 px (Text 150 on button.gold) over the middle of its plate.
+  it('every word of one line the composer does not mark, laid after a seat\'s rule, is drawn on the row the painter\'s own word gives it: its baseline on a whole point', () => {
+    const of = seatOf(COMMITTED);
+    expect(of, 'the kit holds a seat').not.toBeNull();
+    const faults: string[] = [];
+    const judged = new Map<string, number>();
+    const by = new Map<string, number>();
+    for (const held of walked) {
+      const name = `${held.screen}/${held.name}`;
+      const made = composed(held);
+      const items = made.items;
+      const painter = new Painter(kitOf());
+      painter.show(made, null, null);
+      const drawn = textsOf(painter.root as unknown as Node);
+      const sockets = new Set<Item>();
+      items.forEach((item, i) => { if (item.kind === 'text' && item.icon !== undefined && item.icon.side === 'left' && of!.seat.icons.includes(item.icon.piece.part)) { const plate = plateOf(items, i, of!); if (plate !== null) sockets.add(plate); } });
+      items.forEach((item, i) => {
+        if (item.kind !== 'text' || item.caps === true || item.lines !== 1 || (item.icon !== undefined && !of!.seat.icons.includes(item.icon.piece.part))) return;
+        const plate = plateOf(items, i, of!);
+        if (plate === null || !sockets.has(plate)) return;
+        const from = seatIn(plate.rect, of!, HAIR_PX).from;
+        const label = paint.wordLabel(item, paint.STAND_IN_FACE);
+        // A line's canvas begins over its letters: on a plate too short for two lines (the larger text sizes) the upper line's canvas begins over the plate's top, by less than the word's size.
+        const mine = drawn.filter((node) => node.label === label && node.y >= plate.rect.y - item.sizePx && node.y <= bottom(plate.rect) && node.x >= plate.rect.x && node.x <= right(plate.rect));
+        if (mine.length !== 1) { faults.push(`${name}: "${item.text}": ${mine.length} such words drawn on its plate`); return; }
+        const want = painter.wordOf({ ...item, icon: undefined, rect: { ...item.rect, x: from, width: Math.max(0, right(item.rect) - from) } } as Word);
+        judged.set(held.file.shape, (judged.get(held.file.shape) ?? 0) + 1);
+        if (mine[0]!.y === want.y) return;
+        faults.push(`${name}: "${item.text}" on a seated ${plate.piece!.part}: drawn at y ${mine[0]!.y}, on its line ${want.y}`);
+        by.set(`${held.file.shape} ${mine[0]!.y - want.y} px`, (by.get(`${held.file.shape} ${mine[0]!.y - want.y} px`) ?? 0) + 1);
+      });
+      painter.destroy();
+    }
+    console.log(`seated-caps: words of one line with no mark after a seat's rule, by window: ${[...judged.entries()].sort().map(([shape, count]) => `${shape} ${count}`).join(', ') || 'none'}; off their line: ${faults.length}${by.size === 0 ? '' : ` (${[...by.entries()].sort().map(([k, n]) => `${k}: ${n}`).join(', ')})`}`);
+    expect(judged.size).toBeGreaterThan(0);
+    expect({ count: faults.length, first: faults.slice(0, SHOWN) }).toEqual({ count: 0, first: [] });
+  }, SEATED_MS);
 });

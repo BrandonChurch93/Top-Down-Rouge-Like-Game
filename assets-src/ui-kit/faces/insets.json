@@ -16,6 +16,7 @@
     "section.strip",
     "section.strip.iron",
     "section.strip.iron.tall",
+    "section.strip.iron.tall.bare",
     "key.wide",
     "tab",
     "tab.selected",
@@ -209,6 +210,18 @@
     "section.strip.iron.tall": {
       "file": "kit/section.strip.iron.tall.webp",
       "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "size": [
+        1896,
+        230
+      ],
+      "inset": [
+        38,
+        37
+      ]
+    },
+    "section.strip.iron.tall.bare": {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
       "size": [
         1896,
         230

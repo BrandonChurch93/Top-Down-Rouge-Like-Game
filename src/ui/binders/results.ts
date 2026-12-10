@@ -12,6 +12,7 @@ import type { RunUi } from '../flow';
 import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
+import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
@@ -590,16 +591,60 @@ function tallerRow(row: LayoutElement, more: number): void {
 }
 
 /**
+ * The things of a window that scrolls grow, each by its share of `grows` (one for every thing, in their order
+ * down the window), and everything under a thing that grew goes down by it. A row of the damage is taller by its
+ * share (`tallerRow`). A thing that is no row keeps its height and takes its share as room: UNDER it (the window's
+ * start: "a line of words grows by the room under it"), or, with `over`, OVER it (the window's end: the room
+ * stands over the line, none under the last). What is no thing (a rule, a head's line) goes down as the thing it
+ * stands in, or the next under it.
+ */
+function growThings(pane: LayoutElement, things: readonly Thing[], grows: readonly number[], over = false): void {
+  const before = things.map((_, i) => grows.slice(0, i).reduce((sum, g) => sum + g, 0));
+  const shifts = things.map((t, i) => before[i]! + (over && !isRow(t.el) ? grows[i]! : 0));
+  const after = things.map((_, i) => before[i]! + grows[i]!);
+  const was = things.map((t) => ({ top: t.top, foot: t.foot }));
+  /** What a thing that is no row goes down by: as the row it stands in (the amount of a line, the rule of a head). */
+  const shiftAt = (y: number, among: number[]): number => { const i = among.find((j) => y >= was[j]!.top - HAIR && y < was[j]!.foot - HAIR) ?? among.find((j) => y < was[j]!.top) ?? -1; return i < 0 ? after[after.length - 1]! : shifts[i]!; };
+  const all = things.map((_, i) => i);
+  for (const holder of new Set(things.map((t) => t.holder))) {
+    const mine = all.filter((i) => things[i]!.holder === holder);
+    if (holder === null) {
+      const moved = new Set(things.map((t) => t.el));
+      for (const k of kids(pane)) if (k.box !== undefined && !moved.has(k) && !things.some((t) => t.holder === k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(k.box[Y]!, all), k.box[W]!, k.box[H]!];
+      for (const i of mine) things[i]!.el.box = [things[i]!.el.box![X]!, things[i]!.el.box![Y]! + shifts[i]!, things[i]!.el.box![W]!, things[i]!.el.box![H]!];
+      continue;
+    }
+    const [first, last] = [mine[0]!, mine[mine.length - 1]!];
+    const base = holder.box![Y]!;
+    const rows = new Set(mine.map((i) => things[i]!.el));
+    for (const k of kids(holder)) if (k.box !== undefined && !rows.has(k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(base + k.box[Y]!, mine) - shifts[first]!, k.box[W]!, k.box[H]!];
+    for (const i of mine) {
+      const row = things[i]!.el;
+      row.box = [row.box![X]!, row.box![Y]! + shifts[i]! - shifts[first]!, row.box![W]!, row.box![H]!];
+      if (isRow(row) && grows[i]! > 0) tallerRow(row, grows[i]!);
+    }
+    holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + after[last]! - shifts[first]!];
+  }
+}
+
+/**
  * A window that scrolls at rest (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
  * rest ... rule: what scrolls rests on whole rows at its start and its end").
  * At its start: where the window's foot cuts a row, the rows over it grow alike till the window's foot is the
  * foot of the last whole one (LR494 (2)(h): "the rows grow by the same amount till the window's foot is a whole
  * row's foot"; a line of words grows by the room under it), in halves of a unit, the odd halves to the first.
  * At its end: where the window's top would cut a row, the list is longer by what brings its top to the next
- * row's top (a bare foot under the last row, at the list's end alone).
+ * row's top. NO BARE BAND STANDS UNDER THE LAST ROW THERE (the lead's ruling of Dec 9, 2026, 10:08 AM MT, s2l
+ * (7): "at the end of a scroll the room under the last row is no more than the room over the first row at
+ * rest"): that room goes to the things the window shows at its end that it does not show at its start, alike,
+ * as the start's grow (a row taller, a line by the room over it), so both rests stand on whole rows and the
+ * list ends on its last row's foot. PICK (his rule 24 of Dec 9, 2026, 1:08 PM MT; no line says where the room
+ * goes): the rows, not a pad and not a row cut, for the two rules then both hold; a last row alone in the
+ * window grows to the window's height. Only where no thing can take it (every thing the end shows stands in
+ * view at the start too, or two of them stand side by side) the list is still made longer by a thing of no colour.
  * A window of two lists side by side is not rested (none is left on the sideways phone but the one not built);
  * with `endToo` a window that holds things side by side (the stats over the upright phone's list) grows no row
- * and still rests at its end.
+ * at its start and still rests at its end.
  */
 function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
   const things = thingsOf(pane, apart);
@@ -614,38 +659,28 @@ function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
     const slack = room - things[cut - 1]!.foot;
     const alike = Math.floor((slack / cut) * HALF) / HALF;
     const odd = Math.round((slack - alike * cut) * HALF);
-    const grows = things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0));
-    const shifts = things.map((_, i) => grows.slice(0, i).reduce((sum, g) => sum + g, 0));
-    const was = things.map((t) => ({ top: t.top, foot: t.foot }));
-    /** What a thing that is no row goes down by: as the row it stands in (the amount of a line, the rule of a head). */
-    const shiftAt = (y: number, among: number[]): number => { const i = among.find((j) => y >= was[j]!.top - HAIR && y < was[j]!.foot - HAIR) ?? among.find((j) => y < was[j]!.top) ?? -1; return i < 0 ? shifts[shifts.length - 1]! + grows[grows.length - 1]! : shifts[i]!; };
-    const all = things.map((_, i) => i);
-    for (const holder of new Set(things.map((t) => t.holder))) {
-      const mine = all.filter((i) => things[i]!.holder === holder);
-      if (holder === null) {
-        const moved = new Set(things.map((t) => t.el));
-        for (const k of kids(pane)) if (k.box !== undefined && !moved.has(k) && !things.some((t) => t.holder === k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(k.box[Y]!, all), k.box[W]!, k.box[H]!];
-        for (const i of mine) things[i]!.el.box = [things[i]!.el.box![X]!, things[i]!.el.box![Y]! + shifts[i]!, things[i]!.el.box![W]!, things[i]!.el.box![H]!];
-        continue;
-      }
-      const [first, last] = [mine[0]!, mine[mine.length - 1]!];
-      const base = holder.box![Y]!;
-      const rows = new Set(mine.map((i) => things[i]!.el));
-      for (const k of kids(holder)) if (k.box !== undefined && !rows.has(k)) k.box = [k.box[X]!, k.box[Y]! + shiftAt(base + k.box[Y]!, mine) - shifts[first]!, k.box[W]!, k.box[H]!];
-      for (const i of mine) {
-        const row = things[i]!.el;
-        row.box = [row.box![X]!, row.box![Y]! + shifts[i]! - shifts[first]!, row.box![W]!, row.box![H]!];
-        if (isRow(row) && grows[i]! > 0) tallerRow(row, grows[i]!);
-      }
-      holder.box = [holder.box![X]!, base + shifts[first]!, holder.box![W]!, holder.box![H]! + shifts[last]! + grows[last]! - shifts[first]!];
-    }
+    growThings(pane, things, things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0)));
   }
   const laid = thingsOf(pane, apart);
   const over = Math.max(...laid.map((t) => t.foot)) - room;
   const cutAtEnd = laid.findIndex((t) => t.top < over - HAIR && t.foot > over + HAIR);
   const next = cutAtEnd < 0 ? undefined : laid[cutAtEnd + 1];
   if (next === undefined) return;
-  // What makes the list longer: a thing of no colour at its new foot (the composer measures a list by what is drawn in it).
+  // The room the end asks, to the things the window shows at its end and not at its start, one under another.
+  const out = laid.findIndex((t) => t.top >= room - HAIR);
+  const from = Math.max(cutAtEnd + 1, out);
+  const stacked = out >= 0 && laid.every((t, i) => i <= from || t.top >= laid[i - 1]!.foot - HAIR);
+  if (stacked) {
+    const [band, n] = [next.top - over, laid.length - from];
+    const alike = Math.floor((band / n) * HALF) / HALF;
+    const odd = Math.floor((band - alike * n) * HALF);
+    // What is less than a half unit goes to the first with the odd halves.
+    const rest = band - alike * n - odd / HALF;
+    growThings(pane, laid, laid.map((_, i) => (i < from ? 0 : alike + (i - from < odd ? 1 / HALF : 0) + (i === from ? rest : 0))), true);
+  }
+  // The list ends where its last thing's box ends, or, where no thing could take the room, that much further: a
+  // thing of no colour at that foot (the composer measures a list by what is drawn in it, and a row's face ends
+  // over its box's foot).
   const unit = 1 / HALF;
   pane.children = [...kids(pane), { name: `${pane.name} foot`, box: [0, next.top + room - unit, unit, unit], fill: NO_SHADE }];
 }
@@ -1127,7 +1162,7 @@ const EDGE_ART = ART_OF['PLACEHOLDER Defeat art']!;
  * the kit's builder by the lead's leave by name; held by tests/world/kit/ui_kit.defeat_look.test.ts.
  */
 const FIELD_DIM = true;
-export const bind: Binder = (elements, { state, ui, file, sibling }) => {
+const bindEnded: Binder = (elements, { state, ui, file, sibling }) => {
   if (state === null) return;
   bindResults(elements, state, ui, file, sibling?.(ROWS_FORM) ?? null);
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
@@ -1179,6 +1214,17 @@ export const bind: Binder = (elements, { state, ui, file, sibling }) => {
     dimmed = true;
   }
   rise(elements, resultsRiseOf(ui));
+};
+/**
+ * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is
+ * laid, every rule of it that stands in for the kit's pointed divider is the kit's three parts, in its own box.
+ * PICK (rule 24; the list names the line on the chest and on Defeat, and names none for the heads of Pause, its
+ * prompts and Settings, which hold the same rule by code): every screen G2 binds lays it alike, so that a head's
+ * rule is one look from the Pause to the Defeat of one ride.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindEnded(elements, ctx);
+  layPointedRules(elements);
 };
 
 /**

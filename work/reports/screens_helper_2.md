@@ -4,6 +4,110 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LOOK SAMPLE'S ROWS (the pillar's soft head, the pointed rule from the kit) AND O2315 (a scroll's end) (Dec 9, 2026, 3:07 PM MT, clock read)
+
+The lead's s2n of Dec 9, 1:51 PM MT ("LOOK SAMPLE FIRST ... FOR EACH ID THAT IS YOURS: if a player of level 1
+still meets a stand-in, build it before any other row"; "O2315 and the receipt line on Main: your picks, build
+them"). One head over 50f94aa0: b6938fe7 (red) and c415bfba (O2315); c15279ea (red) and 3668e961 (the pillar);
+a464213e (red) and 7bfbc428 (the pointed rule); this record after them. No stored ride moved; MANIFEST not
+moved; no carried layout touched; no state of parts/PARTS.json moved.
+
+### The look sample: one line a part (ids of parts/PARTS.json; `<screen>.<n>` is the line of STAND-INS.md Part 2)
+
+STATED unless a test is named: read on my stills of a walk of Borderland Keep level 1 (seed 1) on the built page.
+- chest.280 BUILT: the picture's field is the kit's well.art.field (tests/ui/binders/chest-tile.test.ts).
+- chest.281 BUILT IN THIS HEAD: the card's rule is divider.arm, divider.star, divider.arm mirrored (tests/ui/binders/g2-pointed-rule.test.ts).
+- chest.282 STAND-IN: the flat ribbon by code on a peak of five and the war chest; waits on the kit's ribbon with no rivets (KIT 120).
+- chest.283 BUILT: pill.dark on the gold plate. chest.284 BUILT: chest.front.closed/open (tests/world/kit/ui_kit.treasure.test.ts).
+- chest.285 BUILT, AND A FAULT CURED IN THIS HEAD: the show's lights by code (tests/app/chest-show-paint.test.ts); the pillar's hard edge (tests/ui/chest-show-edge.test.ts).
+- chest.286, chest.287 GONE: lines of the composing tool; the game draws no such thing.
+- pause.142, .143, .144 BUILT: icon.resume, icon.restart, icon.quit. pause.145 and settings.174 BUILT: icon.boss_skull. restart_confirm.93 BUILT.
+- defeat.97 BUILT: the knight's painting (tests/app/defeat-art.test.ts, tests/ui/binders/results-knight-edge.test.ts).
+- defeat.98 HALF: the rule with a diamond BUILT IN THIS HEAD (the same test); the plain rule over the gold block stays by code, waits on KIT 121.
+- defeat.99, victory.104, victory.105, settings.171 GONE. victory.103 STAND-IN: a plain rule only, waits on KIT 121.
+- settings.170 STAND-IN: the kept menu landscape under Settings from the Title; the app builder's (src/app/title-art.ts) with KIT 120.
+- settings.172 STAND-IN: the lined well by code; the kit holds no piece (KIT 121). settings.173 STAND-IN: the scroll's thumb; the app builder's (src/ui/compose.ts).
+- The seven screens: still held from built only by rows by code that nobody judges yet (bar.fill.red, .cyan, .gold, button.tool.spent).
+- THE REGISTER: `npm run parts -- --state screen_stand_in:<id>=built` passed `--check` and turned
+  tests/tools/parts-rule.test.ts red (MEASURED, 1 of 54, then put back): the kind had no rule. The keeper's rule
+  for the kind (c25d6ba9 on agent/parts, parts/struck/screens_helper_2.tsv) is not on main yet: my eleven built
+  and six gone lines go into that file once the lead says it is landed.
+
+### The pillar of the chest's show has a soft head while it grows
+
+- SEEN on the stills of the first chest (the computer and the upright phone): while the pillar rises its top was
+  a straight bright edge across its whole breadth, a box of light over the chest. A fault of the first ten
+  minutes; one line to the lead at 2:11 PM MT.
+- THE CAUSE, READ (src/ui/chest-show-look.ts `pillar`): the two beams ended at their top with a light above
+  nothing (the share grown of 0.3 and of 0.22) while the top stood inside the window.
+- RED FIRST, MEASURED (tests/ui/chest-show-edge.test.ts, new: every step of every part, a chest of every count,
+  with and without the flash, under Reduce Motion; 3,840 looks): 15 looks with a light that ends lit inside the
+  window, the strongest 0.23; then 0.
+- THE CURE: the top is dark for as long as it stands inside the window; the light goes over into nothing along
+  the head, the last `LOOK.rise.head` of the full pillar's length; past the window's edge the top takes its
+  light back as it goes, so the grown pillar is laid as before, corner for corner, and nothing pops.
+- PICKS (rule 24): (a) the head is 0.3 of the full pillar's length (a look's figure in the file's own table
+  LOOK, no number of the game): long enough to read as a light that thins, short enough that the body is as
+  bright as before; (b) a grown pillar and the calm frame are not touched, so no stored share and no other
+  test of the show moves.
+
+### The pointed rule is laid from the kit
+
+- THE KIT'S WORD (the kit builder to me, 2:13 PM MT, by the lead's words of Dec 4, 7:47 and 7:57 AM MT kept in
+  the rows `divider.arm` and `divider.star`, both `not approved`, hold `run`): three boxes in the rule's box, all
+  of its height: the star in the middle of its picture's own shape, an arm from the left end to the star, the
+  same arm mirrored to the right end. The kit's first `divider` stays `fault` and is not the one. A plain rule
+  with no diamond has no painted piece: it stays the hairline by code (his pick to the lead).
+- BUILT: src/ui/pointed-rule.ts (new; `layPointedRules(elements)`, `pointedParts(name, wide, high)`), pure. It
+  finds the stand-in by its shape, not by a name: an element of the part `divider`, or a holder of two lines by
+  code and one diamond of `pips`. The binders of the chest, the results, Pause with its prompts and Settings
+  call it once after their tree is laid (a wrapper about each `bind`; the lent `bindPrompt` lines untouched).
+- RED FIRST, MEASURED (tests/ui/binders/g2-pointed-rule.test.ts, new): 357 carried files of my screens hold 484
+  such rules; 357 files kept one bound, 0 laid; then 0 kept, 484 laid, each the three parts abutting in the
+  rule's box, the star of the register's own shape.
+- TESTS MOVED WITH IT: six expectations of tests/ui/binders/settings.test.ts and one of settings-packs.test.ts
+  held a bound tree equal to its file; they hold it equal to the file with its rules laid (`ruled`, new in
+  tests/ui/binders/g2-kit.ts).
+- PICKS (rule 24): (a) every screen I bind lays it alike, though the list names the line on the chest and on
+  Defeat only: the heads of Pause, the prompts and Settings hold the same rule by code, and a head's rule is
+  then one look from the Pause to the Defeat of one ride. (b) One helper for all: G3 calls it for
+  banish_confirm.78 and evolve_fuse_choice.145 (his word of 2:33 PM MT); I named him the call. (c) In the
+  binder, not in the carried files: no layout is touched, and the stand-in comes back by itself where a kit
+  holds neither row. (d) The star is small in a rule 12 units high (about 11 across): the lead's "never stands
+  taller than" its box; a larger star is a look for after the sample.
+- BEYOND MY PIECE, said to the lead: the same rule by code stands on screens others bind (the scan of the
+  carried files: store, land_view, world_map, remap_keys and more); until their binders call the helper a
+  player sees both looks.
+
+### O2315: at the end of a scroll no bare band stands under the last row
+
+- THE RULING (s2l (7), Dec 9, 10:08 AM MT): "at the end of a scroll the room under the last row is no more than
+  the room over the first row at rest ... If the rule that adds the foot serves something, name it".
+- WHAT THE FOOT SERVED: his rule of Dec 6, 8:51 AM MT, (2), "what scrolls rests on whole rows at its start and
+  its end": the list was made longer by a thing of no colour so that the window's top at the end stands on a
+  row's top; that room stood bare under the last row.
+- RED FIRST, MEASURED (tests/ui/binders/results-end-band.test.ts, new: every carried file of Victory and
+  Defeat with as many weapons as its rows, every window that scrolls by the composer's account): 50 of 68
+  windows with a band, the most 182 px; then 0 of 68. tests/ui/binders/results-sum-in-view.test.ts: 0 rows cut
+  at either rest, as before.
+- THE CURE (src/ui/binders/results.ts `restWhole`, new helper `growThings`): the room goes to the things the
+  window shows at its end that it does not show at its start, alike in halves of a unit (a row taller, a line
+  by the room over it). The thing of no colour stays at the list's foot only as the composer's measure of the
+  list (it measures a list by what is drawn, and a row's face ends over its box's foot).
+- PICKS (rule 24): (a) both rules hold: the rows take the room, no pad and no row cut; (b) a last row alone in
+  its window grows to the window's height; (c) only where nothing can take the room (every thing the end shows
+  is in view at the start too, or two stand side by side) the list is still made longer.
+- ON THE BUILT PAGE (STATED: my probe /tmp/one/s2j/vscroll.mjs, a ride ended early and told a clear by the
+  probe's hand; no test holds the stills): the upright and the sideways phone at 150, Victory at the scroll's
+  end: the band under the Greatsword's row is gone, the stills at rest are the same to the byte.
+
+### Measured on this head's tree (7bfbc428, before this record)
+
+tsc 0; plan-values --check 0; build 0; carry --check 0; panel_rules --check 0; frame-faces --check 0; skips
+--check 0; my list (tests/ui whole, tests/world/kit, tests/tools/git-reads and parts-screens, the app's tests of
+my screens): 402 files, 401 passed, 0 failed, 1 skipped; 4,778 tests, 4,753 passed, 20 expected fail, 5
+skipped, 0 failed. No whole `npm test` (the lead's disk rule). Free disk 3,114 MB.
+
 ## O2313: THE WORDS OF THE PAUSE'S STAT PLATE STAND TOGETHER IN THE MIDDLE OF ITS FACE (Dec 9, 2026, 1:44 PM MT, clock read)
 
 The lead's s2l of Dec 9, 10:08 AM MT, (3): "the Pauses stat plates are still off live (plate.stat: upright phone

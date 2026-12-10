@@ -13,7 +13,7 @@ import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
 import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
 import { riderStart } from './riders';
-import { harmNotes, holdsElites, printTable, show, withoutElites } from './table';
+import { NOT_THE_PLANS_EXPECTED, NO_CELL_NOTE, harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
 /** The folder of the replay files: under out/work/, which git ignores. */
@@ -473,7 +473,19 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the ${WINDOW_NAME} window of ${SHOWCASE_FILE}), its top HUD strip ${show(share * 100, '%')} of the height (${strip.from}; the plan's share is ${show(hud.value * 100, '%')}, ${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
   const unlocked = unlockNote(args.unlock);
   const harm = harmNotes([{ id: args.level, fights: data.level(args.level).fights }]).join('\n\n');
-  const note = `${unlocked ? `${unlocked}\n\n` : ''}${RIDER_NOTE}\n\n${harm}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
+  // A level the model prints no cell for is ridden and says so once, here (bots/plan.ts, ModelOutput.cells, the PICK there).
+  const cellNote = model.cells !== null ? '' : `${NO_CELL_NOTE} (${CORRECTED_OUTPUT_FILE} l.${model.cellsLine}, the head of its table of cells): the model's column of every table below says so, the bands are the plan's (${BALANCE_FILE}) and the riders' rows are whole.`;
+  // PICK (game-plan/BALANCE.md l.39 has the expected rider spend his share "of all gold earned so far", and no
+  // line of the plan says what a level ridden alone has earned before it; bots/riders.ts, expectedRanks):
+  // this command starts him on a new save at every level, and from the campaign's second level on the table
+  // says that he is not the plan's rider. The campaign (bots/campaign.mjs) rides him with the gold he banked.
+  // To undo: hand `banked` to riderStart here.
+  const firstLand = data.tables.levels[0];
+  const first = firstLand?.levels[0];
+  const isFirst = firstLand !== undefined && first !== undefined && level.land === firstLand.number && level.level === first.level;
+  const expectedNote = isFirst || !args.riders.includes('expected') ? '' : `The rider expected is ${NOT_THE_PLANS_EXPECTED} on this level: the plan's has spent his share of the gold earned on the levels before it (${BALANCE_FILE} l.39), and this command starts him on a new save, with nothing banked and no rank. His rows here are the rider none's, under another name; the campaign (bots/campaign.mjs) rides him with his gold.`;
+  const more = [cellNote, expectedNote].filter((n) => n !== '').map((n) => `${n}\n\n`).join('');
+  const note = `${unlocked ? `${unlocked}\n\n` : ''}${more}${RIDER_NOTE}\n\n${harm}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {

@@ -4,7 +4,8 @@
 //                                      stand-ins of the composed screens and the level scene's own stand-ins
 //   node pipeline/parts.mjs --check    make it in memory and fail if the committed parts/PARTS.json differs
 //   node pipeline/parts.mjs --count    print the count by kind, by row of the kit's table and by unit; write nothing
-//   node pipeline/parts.mjs --state <kind>:<id>=<state> [...]   move the state of parts (the one way a state moves)
+//   node pipeline/parts.mjs --state <kind>:<id>=<state> [...]   move the state of parts (the one way a state moves,
+//                                      but for the screens' stand-in lines: parts/struck/<owner>.tsv, see STRUCK_DIR)
 //   node pipeline/parts.mjs --painted  print the bodies a committed pack paints beside their state, and the one
 //                                      line of --state that moves those still counted a stand-in; write nothing
 //   node pipeline/parts.mjs --first-run <screen>=<way> [...] --by "<who proves it>"   name the screens a first run
@@ -24,6 +25,8 @@
 //   2. Nothing is removed. A part the sources no longer name keeps its line and gains `"gone": true`.
 //   3. Making the register never moves a state. A new line is `stand-in`; a line that is there keeps the state it
 //      has. A state moves by `--state` alone, so that a painted piece is `built` and passes.
+//      ONE KIND IS OTHERWISE, by the lead's order of Dec 9, 2026, 2:33 PM MT: the state of a `screen_stand_in` is
+//      read, each time the register is made, from its owners' tables (STRUCK_DIR below) and from nothing else.
 // The file and its hash: parts/FILES.tsv (id, tab, path) names the one file a part is drawn or heard from, where it
 // has one of its own. A part with no file of its own has `file: null` and `hash: null`.
 import fs from 'node:fs';
@@ -36,6 +39,25 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const STATES = ['stand-in', 'built', 'fallback'];
 export const STAND_INS_FILE = 'research/round7/compose/STAND-INS.md';
 export const SCENE_STAND_INS_FILE = 'src/scenes/level/standins.ts';
+/**
+ * THE SCREENS' STAND-IN LINES, STRUCK BY THEIR OWNERS (the lead's order of Dec 9, 2026, 2:33 PM MT, his thing 450:
+ * "its table a file of the repo outside research/, written by each lines owner: built with the path of the test
+ * that holds it, or no stand-in in the game with its reason ...; the register reads the state from it, so
+ * research/ is never edited. The form is your pick, such that two owners never write the same file").
+ * THE FORM (PICK, the mapper's): a file an owner, `parts/struck/<owner>.tsv`, the owner's name in small letters,
+ * digits and _; a line an id, three cells with a tab between:
+ *   <screen>.<line>   built   <the path of the test that holds the line built: a *.test.* file under tests/>
+ *   <screen>.<line>   gone    <why the game holds no stand-in of it>
+ * A line that begins with # is words; an empty line is nothing. An id stands in ONE line of ONE file: the script
+ * stops on a second. An owner writes his own file alone (the mapper's yes for each owner's own file in this
+ * folder), then runs `npm run parts`, which writes the state into parts/PARTS.json; `--state` moves no part of
+ * this kind. Where two owners' heads meet in parts/PARTS.json at a join, `npm run parts` on the joined tree
+ * makes the lines of this kind right again from the two files, whichever side was taken.
+ * NOT HELD HERE: that the named test proves what its owner says. That is the owner's word and the lead's look.
+ */
+export const STRUCK_DIR = 'parts/struck';
+/** The two words of the second cell: `built`, and `gone` for "no stand-in in the game". */
+export const STRUCK_SAYS = ['built', 'gone'];
 export const KIT_PARTS_FILE = 'references/kit/kit_parts.json';
 export const METHOD_FILE = 'kit/03-METHOD.md';
 export const REGISTER_FILE = 'parts/PARTS.json';
@@ -325,14 +347,17 @@ export const KINDS = [
       ...d.screensRun.screens.map((s) => ({ id: s.id, unit: 'screens-run', row: 'screens_run' })),
       ...d.screensMenus.screens.map((s) => ({ id: s.id, unit: 'screens-menus', row: 'screens_menus' })),
     ] },
-  { kind: 'screen_stand_in', on: true, from: `${STAND_INS_FILE}, Part 2: the writers' stand-in lines, named "<screen> <line>"`,
+  { kind: 'screen_stand_in', on: true, from: `${STAND_INS_FILE}, Part 2: the writers' stand-in lines, named "<screen> <line>", less the lines an owner's table says are no stand-in in the game (${STRUCK_DIR}/<owner>.tsv, which also gives the state of each)`,
     parts: (d) => {
       const run = new Set(d.screensRun.screens.map((s) => s.id));
       // A screen of neither list (the packs' two) is a menu's: the packs live in the menus (game-plan/PACKS.md).
-      return standInLines(d.standIns).map((id) => (run.has(id.split(' ')[0])
+      // A line its owner says is gone is named no more: it keeps its line of the register, marked gone (rule 2).
+      return standInLines(d.standIns).filter((id) => d.struck?.get(id.replace(' ', '.'))?.says !== 'gone').map((id) => (run.has(id.split(' ')[0])
         ? { id: id.replace(' ', '.'), unit: 'screens-run', row: 'screens_run' }
         : { id: id.replace(' ', '.'), unit: 'screens-menus', row: 'screens_menus' }));
-    } },
+    },
+    // The one kind whose state the register reads (rule 3): built where its owner's line says so, else a stand-in.
+    state: (d, id) => (d.struck?.get(id)?.says === 'built' ? 'built' : 'stand-in') },
   { kind: 'kit_piece', on: true, row: 'screens_run', from: `${KIT_PARTS_FILE}, parts: the pieces of the interface kit (PICK: both halves of the screens use them; they stand with the run's, which the sample needs first)`,
     parts: (d) => d.kit.parts.map((p) => ({ id: p.id, unit: 'screens-run' })) },
   { kind: 'icon', on: true, row: 'icons', from: `${KIT_PARTS_FILE}, icons: one line an icon of each class (ICON_CLASSES)`,
@@ -395,6 +420,15 @@ export const RULED = [
   { kind: 'icon', table: `src/ui/item-art.ts, ITEM_IDS (an item's single picture); public/assets/ui/kit/register.json, the rows icon.achievement.* and icon.element.*, and for the other classes the row that the icon's line of ${ICONS_FILE} names`, test: RULE_TEST,
     classes: { evolved_weapons: 'item', fused_weapons: 'item', base_weapons: 'item', relics: 'item', achievement_medals: 'icon.achievement.|achievement_', mutation_elements: 'icon.element.|',
       currency: 'map', stats: 'map', status_marks: 'map', roast_haunch: 'map', button_icons: 'map', marks: 'map', menu_icons: 'map', input_icons: 'map' } },
+  // The lead's word of Dec 9, 2026, 2:26 PM MT, on the ask of the look sample's keeper: "the kind weapon has no
+  // picture of its own and is built when its effect and its icon are built". Neither leg alone builds it.
+  { kind: 'weapon', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the weapons\' class under the same id, each built by its own rule; the weapon is built when both are', test: RULE_TEST },
+  // The lead's word of Dec 9, 2026, 3:05 PM MT, on the mapper's ask: "the same rule for evolved_form and fusion: no
+  // picture of its own, built when the rule of its effect and the rule of its icon both say built, neither alone".
+  { kind: 'evolved_form', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the evolved weapons\' class under the same id, each built by its own rule; the evolved form is built when both are', test: RULE_TEST },
+  { kind: 'fusion', table: 'no picture of its own: two lines of this register, weapon_effect:<id> and the icon of the fused weapons\' class under the same id, each built by its own rule; the fusion is built when both are', test: RULE_TEST },
+  // The lead's order of Dec 9, 2026, 2:33 PM MT (thing 450): the state is read from the owners' tables (STRUCK_DIR).
+  { kind: 'screen_stand_in', table: `${STRUCK_DIR}/<owner>.tsv: a file an owner, a line an id: built with the path of the test that holds it, or gone (no stand-in in the game) with its reason; the register reads the state from it`, test: 'tests/tools/parts-struck.test.ts' },
 ];
 
 /**
@@ -489,7 +523,7 @@ export function screensText(root) {
 }
 
 /** The lines of the printed head that say it: the kinds a rule holds, the screens' numbers, each kind and class no rule holds with its number, the kinds that wait, and the fallbacks. */
-export function ruleLines(register, screens = null, falls = []) {
+export function ruleLines(register, screens = null, falls = [], struck = null) {
   const silent = notRuled(register);
   const whole = silent.filter((s) => s.of === undefined);
   const classes = silent.filter((s) => s.of !== undefined);
@@ -503,7 +537,56 @@ export function ruleLines(register, screens = null, falls = []) {
     `parts: NOT RULED YET, ${whole.length} kinds${classes.length ? ` and ${classes.length} classes of the icons` : ''}, ${parts} parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: ${whole.map((s) => `${s.kind} ${s.parts}`).join(', ')}${classes.length ? `; of the icons: ${classes.map((s) => `${s.of} ${s.parts}`).join(', ')}` : ''}`,
     ...(held.length ? [`parts: WAITS ON ${names.join(' AND ').toUpperCase()}, ${held.length} kinds, ${held.reduce((n, h) => n + h.parts, 0)} parts: no builder owes a rule for these, so none is to be read as built, as owed or as not ruled: ${held.map((h) => `${h.kind} ${h.parts} (${h.what})`).join(', ')}`] : []),
     ...fallbackLines(register, falls),
+    ...(struck ? struckLines(register, struck) : []),
   ];
+}
+
+/**
+ * The owners' tables of the screens' stand-in lines (STRUCK_DIR), read whole: `files` is [{ file, text }], `ids` the
+ * lines of Part 2 as the register writes them, `exists(path)` says whether a file of the repo is there. Gives a
+ * Map of id -> { says, by, owner, file }: `by` is the test of a built line or the reason of a gone one. Stops on
+ * a file that is no owner's, a line that is not three cells, an id that is no line, a word that is neither, a
+ * built line with no test that is there, a gone line with no reason, and an id named twice.
+ */
+export function struckOf(files, ids, exists) {
+  const known = new Set(ids);
+  const out = new Map();
+  for (const { file, text } of files) {
+    const name = file.slice(file.lastIndexOf('/') + 1);
+    const m = /^([a-z0-9_]+)\.tsv$/.exec(name);
+    if (!m) throw new Error(`${file} is no <owner>.tsv (${STRUCK_DIR} holds a file an owner, its name in small letters, digits and _)`);
+    text.split('\n').forEach((line, i) => {
+      if (!line.trim() || line.startsWith('#')) return;
+      const at = `${file}, line ${i + 1}`;
+      const cells = line.split('\t');
+      if (cells.length !== 3) throw new Error(`${at}: a line is three cells with a tab between (the id, built or gone, the test or the reason), and this has ${cells.length}`);
+      const [id, says, by] = cells.map((c) => c.trim());
+      if (!known.has(id)) throw new Error(`${at}: "${id}" is no line of ${STAND_INS_FILE}, Part 2 (an id is <screen>.<line>, as parts/PARTS.json writes it)`);
+      if (!STRUCK_SAYS.includes(says)) throw new Error(`${at}: "${says}" is neither built nor gone`);
+      if (says === 'built') {
+        if (!/^tests\/.+\.test\.[a-z]+$/.test(by)) throw new Error(`${at}: "${by}" is no test (a built line names the *.test.* file under tests/ that holds it)`);
+        if (!exists(by)) throw new Error(`${at}: the test ${by} is not there`);
+      } else if (!by) throw new Error(`${at}: a gone line says no reason`);
+      if (out.has(id)) throw new Error(`${at}: "${id}" is named twice (also in ${out.get(id).file}); an id stands in one line of one file`);
+      out.set(id, { says, by, owner: m[1], file });
+    });
+  }
+  return out;
+}
+
+/** The same from the tree: every file of STRUCK_DIR, in the order of their names; no folder, no line. */
+export function readStruck(root, ids) {
+  const dir = path.join(root, STRUCK_DIR);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).sort().map((name) => ({ file: `${STRUCK_DIR}/${name}`, text: fs.readFileSync(path.join(dir, name), 'utf8') })) : [];
+  return struckOf(files, ids, (p) => fs.existsSync(path.join(root, p)));
+}
+
+/** The line of the printed head that says them, apart from the stand-ins left. */
+export function struckLines(register, struck = new Map()) {
+  const live = register.parts.filter((p) => p.kind === 'screen_stand_in' && !p.gone);
+  const all = [...struck.values()];
+  const files = [...new Set(all.map((x) => x.file))];
+  return [`parts: STRUCK BY THEIR OWNERS (the screens' stand-in lines; their state is read from ${STRUCK_DIR}/<owner>.tsv alone): ${live.filter((p) => p.state === 'built').length} built, each with the test that holds it; ${all.filter((x) => x.says === 'gone').length} no stand-in in the game, each with its reason; ${live.filter((p) => p.state === 'stand-in').length} left a stand-in; ${files.length ? `files: ${files.join(', ')}` : 'no owner has written a file yet'}`];
 }
 
 /** The stand-in lines of Part 2 of STAND-INS.md: the first cell of a row, `<screen> <line>`, up to the list `Open, by screen`. */
@@ -560,6 +643,7 @@ export function readSources(root, firstRunFile = path.join(root, FIRST_RUN_FILE)
   const levels = readJson(root, `${data}levels.json`);
   const rows = methodRows(recordText(root, METHOD_FILE));
   const filmRow = rows.find((r) => r.row === 'film');
+  const standIns = recordText(root, STAND_INS_FILE);
   return {
     units: Object.keys(config.units),
     rows,
@@ -577,7 +661,8 @@ export function readSources(root, firstRunFile = path.join(root, FIRST_RUN_FILE)
     screensRun: readJson(root, `${data}ui/screens_run.json`),
     screensMenus: readJson(root, `${data}ui/screens_menus.json`),
     kit: JSON.parse(recordText(root, KIT_PARTS_FILE)),
-    standIns: recordText(root, STAND_INS_FILE),
+    standIns,
+    struck: readStruck(root, standInLines(standIns).map((id) => id.replace(' ', '.'))),
     sceneStandIns: sceneStandIns(recordText(root, SCENE_STAND_INS_FILE), levels.lands),
   };
 }
@@ -627,7 +712,8 @@ export function buildRegister(sources, previous = null, files = new Map(), hash 
       seen.add(key);
       const old = before.get(key);
       const file = files.get(key) ?? null;
-      const part = { id, kind: k.kind, row, unit, state: old?.state ?? 'stand-in', file, hash: file ? hash(file) : null };
+      // rule 3: a state is kept as it stands, but for a kind whose line says where its state is read
+      const part = { id, kind: k.kind, row, unit, state: k.state ? k.state(sources, id) : (old?.state ?? 'stand-in'), file, hash: file ? hash(file) : null };
       if (sample.has(key)) part.sample = true;
       parts.push(part);
     }
@@ -800,7 +886,7 @@ function main() {
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
-    for (const line of ruleLines(register, screensText(root), fallbacksOf(root))) console.log(line);
+    for (const line of ruleLines(register, screensText(root), fallbacksOf(root), sources.struck)) console.log(line);
     for (const k of register.kinds) console.log(`parts:   ${k.kind.padEnd(16)} ${k.on ? String(c.by_kind[k.kind] ?? 0).padStart(5) : '    -'}  ${k.on ? k.from : `NOT REGISTERED: ${k.waits}`}`);
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
@@ -820,6 +906,7 @@ function main() {
       const [key, state] = [move.slice(0, at), move.slice(at + 1)];
       const part = byKey.get(key);
       if (at < 0 || !part) { console.error(`parts: FAIL: the register holds no part "${key}"`); process.exit(1); }
+      if (KINDS.find((k) => k.kind === part.kind)?.state) { console.error(`parts: FAIL: the state of a ${part.kind} is not moved by --state: it is read from its owner's line of ${STRUCK_DIR}/<owner>.tsv (a line an id: the id, a tab, built or gone, a tab, the test that holds it or the reason). Write the line, then run: npm run parts`); process.exit(1); }
       if (!STATES.includes(state)) { console.error(`parts: FAIL: "${state}" is none of ${STATES.join(', ')}`); process.exit(1); }
       console.log(`parts: ${key}: ${part.state} -> ${state}`);
       part.state = state;
@@ -854,7 +941,7 @@ function main() {
     console.log(`parts:   ${'total'.padEnd(16)} ${String(record.register.total).padStart(5)} ${String(record.data.total).padStart(5)}  ${record.register.total === record.data.total ? 'equal' : 'DIFFERS'}`);
     console.log(`parts: by row of the table of ${METHOD_FILE}, the parts of the register in each:`);
     for (const r of record.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.parts ? 'has parts' : 'NO PART '}  ${r.name}`);
-    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root), fallbacksOf(root))) console.log(line);
+    if (committed !== null) for (const line of ruleLines(JSON.parse(committed), screensText(root), fallbacksOf(root), sources.struck)) console.log(line);
     console.log(`parts: by state: ${Object.entries(record.register.byState).map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}; lines kept of parts the data no longer names: ${record.gone.length}`);
     // Said, not failed on (PICK: the gate's step stays the register beside the data; tests/tools/parts-painted.test.ts
     // is what holds a painted body out of the stand-ins, so that a new pack is red in a test and not in the gate's step).
