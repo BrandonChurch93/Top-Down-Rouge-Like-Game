@@ -83,11 +83,12 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
 /**
  * One step of a body between its cards: where the rider stood, and how the body moved. `pressed`: at the
  * step's end a body of the crowd no lighter than he stood so near him that the crowd's parting may have
- * moved him on this step (see `pressers`). `resuming`: a body that came back, on a step before the fresh
+ * moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
+ * stood so near him that the pack may have left him no room for his stride (see `crowders`). `resuming`: a body that came back, on a step before the fresh
  * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
  * grace counts from the first tick it is on screen again).
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; resuming: boolean }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -134,6 +135,16 @@ function ride(level: LevelId): Seen {
   const weight = (radius: number): number => Math.max(radius, light);
   const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && weight(o.radius) >= weight(e.radius)
     && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + push + push + SLACK);
+
+  // THE PACK (src/sim/enemies/pack.ts, on BALANCE-feel.md l.248 and the lead's ruling quoted at its head: "a
+  // follower with no room ahead stops"; "Every body of the crowd counts, whatever it is doing"). A stride is
+  // not taken where its end comes under the parting's distance of another body. So a body that left him no
+  // room stands, at the step's end, within that distance, the stride he did not take, the way the other went
+  // on the step (PICK: no more than a stride at the knight's ride speed and the parting's cap) and the cap
+  // that may have moved him: every body that stopped him is among these.
+  const room = landData.number('knight_ride_speed_L_s') / landData.stepHz;
+  const crowders = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone
+    && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + room + room + push + push + SLACK);
 
   const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
     let stay = stays.get(e.id);
@@ -182,7 +193,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace) });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace) });
       }
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick });
       stay.adds = Math.max(stay.adds, state.enemies.filter((c) => !c.gone && c.parent === e.id).length);
@@ -548,7 +559,11 @@ function caller(seen: () => Seen): void {
     // Beyond the band she is the shared pursuit's (ENEMIES-behaviours.md): it may take her round a solid, a
     // step across the rider's bearing, so the clause is held over the steps together and no step is a retreat
     // (a retreat is a stride straight away; half a stride is this file's own line between the two).
-    expect(far.filter((s) => s.moved === 0).length, 'steps beyond the band on which she stood').toBe(0);
+    // She stands beyond her band only where the pack leaves her no room (`Step.crowded`; the veteran ride of
+    // the rider and field's f3fb1df8 under this head has her walk out of a block of her own Draugr, the
+    // Huskarls and the Jarl, and stand on four steps of it).
+    expect(far.filter((s) => !s.crowded && s.moved === 0).length, 'steps beyond the band on which she stood with no body of the crowd by her').toBe(0);
+    expect(far.some((s) => !s.crowded), 'steps beyond the band with no body of the crowd by her').toBe(true);
     expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
     expect(far.filter((s) => s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider').toBe(0);
     expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
