@@ -10,6 +10,9 @@
 // script say one thing, so that a sheet of two rides of ONE state, a still under a hit's flash or a still with the
 // page's rider standing on him turns a test red. Whether the key reads right is a picture's matter. No number of the
 // game is typed: every key, window and length is read from the part's own files.
+// THE FOUR JUDGED WINDOWS (config/showcase.json): the wide window and the upright phone stand in one record, the iPad
+// and the sideways phone in a second (look-stills-sheet.py open-ipad-sideways). Every clause of a record is held for
+// both, and one clause holds that the two records together are the four windows and no other.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -37,7 +40,11 @@ const said = read<{ clips: Clip[] }>('open-stills.json');
 const look = read<{ was: string; clips: Clip[] }>('look-stills.json');
 const index = read<{ keys: Record<string, unknown> }>(join('keys', 'index.json'));
 const script = readFileSync(join(DIR, 'open-stills.mjs'), 'utf8');
-const record = (): Rec => read<Rec>(join('proof', 'open-stills-sheet.json'));
+/** The records beside the sheets: the first two windows, then the other two of the four judged windows. */
+const RECORDS = ['open-stills-sheet.json', 'open-stills-sheet-ipad-sideways.json'] as const;
+const recordOf = (name: string): Rec => read<Rec>(join('proof', name));
+/** The four judged windows, read from the showing's own file (its `note` is no window). */
+const judged = (): string[] => Object.keys(JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')).windows as Record<string, unknown>).filter((k) => k !== 'note');
 const stills = (r: Rec): [string, Still][] => Object.entries(r.windows).flatMap(([w, win]) => win.clips.flatMap((c) => c.stills.map((s): [string, Still] => [w, s])));
 /** The script's own length, in L, that the page's rider stands off before a still is taken: read from the script, not typed. */
 const clearL = (): number => Number((/const CLEAR_L = ([0-9.]+);/.exec(script) ?? [])[1]);
@@ -58,6 +65,15 @@ describe('Castellan Vane, the thrust\'s open recovery of Phase III in the game\'
     expect(/const ROUND_S = [0-9.]+;/.test(readFileSync(join(ROOT, 'src', 'world', 'bodies', 'dev', 'dev.ts'), 'utf8'))).toBe(true);
     expect(clearL()).toBeGreaterThan(0);
   });
+
+  it('the two records together hold the four judged windows, each once, and no other', () => {
+    const held = RECORDS.flatMap((name) => Object.keys(recordOf(name).windows));
+    expect([...held].sort()).toEqual([...judged()].sort());
+  });
+});
+
+describe.each(RECORDS)('Castellan Vane, the thrust\'s open recovery of Phase III in the game\'s own stills: the record %s', (name) => {
+  const record = (): Rec => recordOf(name);
 
   it('the record is of the main the look rows\' clips name, ridden by the script, and its cured key is the clip\'s', () => {
     const r = record();

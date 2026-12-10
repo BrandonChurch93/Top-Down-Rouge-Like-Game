@@ -17,6 +17,10 @@ at 100 and 300 percent, as cure 1 and cure 2 had (cure1-game-sheet.py, cure2-gam
                                                                                 (open-stills.json, ridden by open-stills.mjs into
                                                                                 out/work/bodies-q4/open/cut-<window> and was-<window>
                                                                                 between the same `lay` and `back`) and proof/open-stills-sheet.json
+    python3 assets-src/body-la1-castellan-vane/look-stills-sheet.py open-ipad-sideways
+                                                                                the same clip in the other two of the four judged
+                                                                                windows (--windows ipad, --windows phoneSideways)
+                                                                                and proof/open-stills-sheet-ipad-sideways.json
 
 `lay` writes the working tree alone (git's index is not touched) and PROVES that the keys' pictures that differ from
 HEAD's are the keys the clips name and no other; `back` proves that nothing of the folder differs from HEAD any more.
@@ -63,8 +67,16 @@ OPEN_NAME = "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase I
 SETS = {
     'look': dict(clips='look-stills.json', stills=STILLS, by='clip-stills.mjs', record='look-stills-sheet.json'),
     'open': dict(clips='open-stills.json', stills='out/work/bodies-q4/open', by='open-stills.mjs', record='open-stills-sheet.json'),
+    # the other two of the four judged windows of config/showcase.json, the same clip and the same script, a record of their own
+    'open-ipad-sideways': dict(clips='open-stills.json', stills='out/work/bodies-q4/open', by='open-stills.mjs', record='open-stills-sheet-ipad-sideways.json',
+                               windows={'ipad': 'iPad', 'phoneSideways': 'sideways phone'}),
 }
 WINDOWS = {'wide': 'wide window', 'phoneUpright': 'upright phone'}
+
+
+def cap(w):
+    """a first letter made large, but for a name that is written small (iPad)"""
+    return w if w.startswith('iPad') else w[0].upper() + w[1:]
 NAME = "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills"
 # the sheet's own picks (PICKS, mine), no number of the game
 PAD_L = 0.2                    # the floor kept about the figure's box in a cell, in L
@@ -128,6 +140,7 @@ def word(k):
 
 def main(which='look'):
     the = SETS[which]; name_of = NAME if which == 'look' else OPEN_NAME
+    WIN = the.get('windows', WINDOWS); gasp = which != 'look'          # the set's own windows; `gasp`: a set of the open recovery
     part = json.load(open(os.path.join(HERE, 'part.json'), encoding='utf8'))
     spec = json.load(open(os.path.join(HERE, 'keys.json'), encoding='utf8'))
     trial = said(); was_rev = trial['was']
@@ -149,8 +162,10 @@ def main(which='look'):
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, glob.escape(name_of) + '*')): os.remove(old)
-    record = dict(made_by='look-stills-sheet.py' + ('' if which == 'look' else ' ' + which), stillsBy=the['by'], clipsOf=the['clips'], was=was_rev, tree=tree, cured=cut_keys if which == 'look' else named(clipset), notStilled={}, windows={}, sheets=[])
+    # the sheets this set laid before go; a set of the open recovery removes its own windows' alone (the sets share the name's beginning)
+    for begin in ([name_of] if not gasp else [f'{name_of}, {w}' for w in WIN.values()]):
+        for old in glob.glob(os.path.join(out, glob.escape(begin) + '*')): os.remove(old)
+    record = dict(made_by='look-stills-sheet.py' + ('' if which == 'look' else ' ' + which), stillsBy=the['by'], clipsOf=the['clips'], was=was_rev, tree=tree, cured=cut_keys if not gasp else named(clipset), notStilled={}, windows={}, sheets=[])
 
     def save(sheet):
         buf = io.BytesIO(); sheet.save(buf, 'JPEG', quality=LS.QUALITY, optimize=True, progressive=True)
@@ -184,17 +199,17 @@ def main(which='look'):
 
     covered = clipset.get('covered', [])
     for c in covered:
-        if c['window'] not in WINDOWS or c['clip'] not in [x['name'] for x in clipset['clips']]: stop(f"`covered` names {c['window']}, {c['clip']}")
+        if c['window'] not in WIN or c['clip'] not in [x['name'] for x in clipset['clips']]: stop(f"`covered` names {c['window']}, {c['clip']}")
     record['covered'] = covered
     per_window = {}
-    for window, wword in WINDOWS.items():
+    for window, wword in WIN.items():
         rides = {}
         for row in ('was', 'cut'):
             p = os.path.join(ROOT, the['stills'], f'{row}-{window}', 'CLIPS.json')
             if not os.path.exists(p): stop(f"no stills of {row}-{window}: run {the['by']} (the head of this file)")
             rides[row] = json.load(open(p, encoding='utf8'))
         a, c = rides['was'], rides['cut']
-        for k in ('seed', 'level', 'rider', 'keptAlive', 'windows', 'drawing', 'clips') + (('bearing', 'clearL') if which == 'open' else ()):
+        for k in ('seed', 'level', 'rider', 'keptAlive', 'windows', 'drawing', 'clips') + (('bearing', 'clearL') if gasp else ()):
             if a[k] != c[k]: stop(f'{window}: the two rides differ in {k}')
         if a['clips'] != clipset['clips']: stop(f"{window}: the rides are not of the clips of {the['clips']}")
         clips = []; lacking = []
@@ -215,7 +230,7 @@ def main(which='look'):
                 # the page's own word of a hit's flash, in both rides: a still under it shows the game's hit look and not the key
                 for z in (x, y):
                     if z['at'].get('flash') is not False: stop(f"{window} {n}: a still was taken while the page said a hit's flash lay on him (or its record holds no such word)")
-                if which == 'open':
+                if gasp:
                     if x['riderOffL'] != y['riderOffL']: stop(f'{window} {n}: the rider stood elsewhere in the two rides')
                     if x['riderOffL'] < a['clearL']: stop(f"{window} {n}: the rider stood {x['riderOffL']} L from him, nearer than the ride's own {a['clearL']}")
                 per = x['at']['pxPerL']; f = per / key_px_a_l; face = x['at']['facing']
@@ -240,7 +255,7 @@ def main(which='look'):
                 if n not in cut_keys and most > ONE_LEVEL: stop(f'{window} {n}: the two stills of a key no cure touched stand {most} levels apart')
                 outside = int((apart > ONE_LEVEL).sum()) - in_cell
                 cells['was'].append(ca); cells['cut'].append(cc)
-                facts.append(dict(key=n, cured=n in cut_keys, flash=x['at']['flash'], **({'riderOffL': x['riderOffL']} if which == 'open' else {}), tick=x['tick'], keyFirstTick=x['keyFirstTick'], ticksPassedForAFlash=x['tick'] - x['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)], pxPerL=round(per, 3), zoom=x['at'].get('zoom'), facing=face,
+                facts.append(dict(key=n, cured=n in cut_keys, flash=x['at']['flash'], **({'riderOffL': x['riderOffL']} if gasp else {}), tick=x['tick'], keyFirstTick=x['keyFirstTick'], ticksPassedForAFlash=x['tick'] - x['keyFirstTick'], feetPx=[round(px, 2), round(py, 2)], pxPerL=round(per, 3), zoom=x['at'].get('zoom'), facing=face,
                                   state=x['at']['state'], cell=list(rect), cellMeetsTheWindowsEdge=clipped, pxOfTheCellThatDiffer=in_cell, pxOfTheCell=int(cell_apart.size), pxOutsideTheCellThatDiffer=outside, mostLevelsApart=most, files=[x['file'], y['file']]))
             clips.append((clip, keys, cells, facts))
         record['notStilled'][window] = lacking
@@ -264,17 +279,17 @@ def main(which='look'):
                 else "UPPER ROW: the key AS IT WAS (the main the branch holds, {w}). LOWER ROW: the same key AS CUT by the two cures of the mapper's row O1650 ((2) by the cut alone, (1) the gasp's raised head, one take; the branch's head). ").format(w=was_rev[:8])
     says = [
         f"NOTHING IS CUT HERE AND NO TAKE WAS MADE: WORKING PICTURES FOR THE LOOK SAMPLE. THE GAME'S OWN STILLS ({by} on the bodies' dev page: the real rules of {first['level']}, seed {first['seed']}, {rider_say}, the game's floor and marks, the lord laid by the game's code from a pack of "
-        f"assets-src/). {'; '.join(where).capitalize()}. " + rows_say +
+        f"assets-src/). {cap('; '.join(where))}. " + rows_say +
         "The guard of the phase stands first in each clip and is the same key in both rows. This script lays no figure: each cell is the same rectangle of the two stills, about the place the page gives for his feet.",
     ]
-    if which == 'open':
+    if gasp:
         says.append("WHERE THE GAME LAYS THIS KEY (READ in the rules: src/sim/boss/lords/vane.ts, frame.ts, cards.ts): only where the thrust stands in the last slot of his loop as the fallback for a Last Gate that has no run, "
                     "which is where he stands at the ring's wall and the knight on its far side of him. A player meets it where he fights Vane with his own back to the wall. The page's own riding never laid it "
                     "(a probe of mine, STATED: eight loops ridden at him to his death, 27 loops of the page's round); open-stills.mjs steers the page's rider to the south wall by the page's own two ways of riding and stills the key there.")
     says += [
         f"THE SAME RIDE TWICE, proven before writing: the same tick, key, place of his feet, px a L, facing and state in every pair of stills; the two stills of each guard are one picture but for one level of 255; THE TWO STILLS OF EACH CURED KEY DIFFER inside their cell (by {min(cells_px)} to {max(cells_px)} px of the cell). "
         "A still is taken at its key's first tick at which the page says no hit's flash lies on him (where().flash; under the game's hit look he is laid pale) and the picture holds no white flash"
-        + (f", and at which the page's rider, a stand-in of that page, stands {first['clearL']} L or more from him" if which == 'open' else '')
+        + (f", and at which the page's rider, a stand-in of that page, stands {first['clearL']} L or more from him" if gasp else '')
         + (': ticks passed over, ' + ', '.join(passed) + '.' if passed else '; none was passed over.') + (' A cell that meets the window\'s edge is cut off there: ' + ', '.join(met) + '.' if met else '')
         + " What else stands in a cell (the knight, a number of a hit, the game's marks on the ground) is the game's and is the same in both rows.",
     ]
@@ -287,10 +302,10 @@ def main(which='look'):
     def blocks_of(group, times):
         bl = []
         for wword, (clip, keys, cells, facts) in group:
-            names = ', '.join(word(k) for k in keys) + ''.join('. ' + c['say'] for c in covered if WINDOWS[c['window']] == wword and c['clip'] == clip['name'])
+            names = ', '.join(word(k) for k in keys) + ''.join('. ' + c['say'] for c in covered if WIN[c['window']] == wword and c['clip'] == clip['name'])
             smooth = ', no smoothing' if times > 1 else ''
-            bl.append((f"{wword.capitalize()}: {clip['name']}, {'AS THEY WERE' if which == 'look' else 'AS IT WAS'}, {times * 100} percent{smooth}: {names}", strip(cells['was'], times)))
-            bl.append((f"{wword.capitalize()}: {clip['name']}, AS CUT, {times * 100} percent{smooth}: {names}", strip(cells['cut'], times)))
+            bl.append((f"{cap(wword)}: {clip['name']}, {'AS THEY WERE' if which == 'look' else 'AS IT WAS'}, {times * 100} percent{smooth}: {names}", strip(cells['was'], times)))
+            bl.append((f"{cap(wword)}: {clip['name']}, AS CUT, {times * 100} percent{smooth}: {names}", strip(cells['cut'], times)))
         return bl
 
     every = [(w['word'], cl) for w in per_window.values() for cl in w['clips']]
@@ -301,10 +316,10 @@ def main(which='look'):
         while groups:
             g = groups.pop(0)
             clips_of = sorted({e[1][0]['name'] for e in g}, key=[c['name'] for c in clipset['clips']].index)
-            windows_of = [w for w in WINDOWS.values() if any(e[0] == w for e in g)]
+            windows_of = [w for w in WIN.values() if any(e[0] == w for e in g)]
             what = (('every clip' if len(clips_of) == len(clipset['clips']) else ', '.join(clips_of)) + ', ' if which == 'look' else '') + ' and '.join(windows_of)
             head = "the keys of the look rows AS THEY WERE and AS CUT" if which == 'look' else "the thrust's open recovery of Phase III (the gasp) AS IT WAS and AS CUT"
-            s = page(f"Dusk Knight: Castellan Vane, {head}, in the game's own stills (working pictures, nothing finished). {times * 100} percent. {what[0].upper() + what[1:]}", says, blocks_of(g, times), foot)
+            s = page(f"Dusk Knight: Castellan Vane, {head}, in the game's own stills (working pictures, nothing finished). {times * 100} percent. {cap(what)}", says, blocks_of(g, times), foot)
             b = save(s)
             if len(b) <= LS.MOST: done.append((g, s.size, b, what)); continue
             if len(clips_of) > 1: groups = [[e for e in g if e[1][0]['name'] == n] for n in clips_of] + groups
@@ -313,7 +328,7 @@ def main(which='look'):
         for g, size, b, what in done:
             name = f"{name_of}, {what} at {times * 100} percent - {size[0]}x{size[1]}.jpg"
             open(os.path.join(out, name), 'wb').write(b)
-            record['sheets'].append(dict(file=name, bytes=len(b), percent=times * 100, holds=[[{v: k for k, v in WINDOWS.items()}[e[0]], e[1][0]['name'], e[1][1]] for e in g])); print('written', name, len(b), 'B')
+            record['sheets'].append(dict(file=name, bytes=len(b), percent=times * 100, holds=[[{v: k for k, v in WIN.items()}[e[0]], e[1][0]['name'], e[1][1]] for e in g])); print('written', name, len(b), 'B')
     with open(os.path.join(out, the['record']), 'w', encoding='utf8') as f: f.write(json.dumps(record, indent=1, ensure_ascii=False))
 
 
@@ -321,5 +336,5 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['lay']: lay()
     elif sys.argv[1:] == ['back']: back()
     elif sys.argv[1:] == []: main()
-    elif sys.argv[1:] == ['open']: main('open')
-    else: stop('look-stills-sheet.py [lay|back|open]')
+    elif sys.argv[1:] in (['open'], ['open-ipad-sideways']): main(sys.argv[1])
+    else: stop('look-stills-sheet.py [lay|back|open|open-ipad-sideways]')
