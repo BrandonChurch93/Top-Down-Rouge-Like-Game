@@ -2,6 +2,118 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 9, 2026, 5:25 PM (clock read) MT: what the base holds by family, the peak, and where 10 MB can be won (the lead's R58)
+
+A MEASURE AND PICKS, NOTHING BUILT. No file of the game, of the kit, of a pack or of the ledger is touched; this
+record alone. The lead rules on the table.
+
+THE TREE READ. Round A's, 29b3b8793c9e28484b87b7f01823c2af09a63e22 (agent/packs-t62a; its tree 527202ce). A MB is
+the ledger's, the decimal one. WHAT IS MEASURED AND WHAT IS STATED: the sums and rows of
+pipeline/PICTURE-MEMORY.tsv are the ledger's own, MEASURED by its tool and held by its tests. Every split and
+every win below is a figure of a PROBE OF MINE (three scripts under /tmp, in no commit; they read the ledger's
+rows, public/assets/common/pack.json, public/assets/ui/kit/register.json, the layouts of src/ui/layouts with
+px_per_pt of src/data/ui/rules.json, and the pictures' own alpha): STATED until a test holds it. The kit
+builder's 296.8 MB of 300 on his tree 31f07c9c is STATED by him and by the screens app builder (5:11 PM:
+"peak 296.2 to 296.8 MB of 300"); not read by me.
+
+THE PLAN LINE THAT SETS THE CAP: game-plan/STORES.md l.175, "A written ledger of picture memory, with a danger
+line at about 300 MB." (the ledger's l.4 says it: "# danger line 300 MB"; the tool reads the number from that
+sentence and types it nowhere). THE TRIPWIRE OF 290 MB IS SET BY NO PLAN LINE: it is the lead's ruling of Dec 4,
+2026, 8:33 PM MT ("judged against 290 MB on the iPad"), held in src/app/doorways/picture-memory.mjs l.148 to
+l.152 (`TRIPWIRE`, window ipad).
+
+THE PEAK, ITS MOMENT AND ITS WINDOW
+- The ledger's peak is 290.5 MB of 300 (the ledger's l.429). IT IS A SUM OF WORST CASES AND HAS NO MOMENT: the
+  base 74.4 + the pictures marked over 22.2 + the pictures marked asked 37.6 + the kept bytes of the let-go
+  files 18.8 (the menus' 12.8, over 2.3, asked 3.7) + the page's own textures in a ride 9.4 + LA1 by its
+  heaviest level LA1.10 128.0. Its window is the iPad (the page's row is the heaviest window's, the iPad's
+  9,441,304 B). Room to the cap: 9.5 MB.
+- The PLAYED peak (the rows written on this tree, MEASURED by the played check): the highest of the four
+  windows is phoneUpright, 125,871,276 B beside its land at leave_prompt; the judged window, the iPad, holds
+  120,997,032 B beside its land at end_run_confirm; with LA1.10's 128.0 MB that is 249.0 MB of the tripwire
+  of 290. On the new road out of a ride (pr7, an older base): the iPad's highest count is at chest/chest_open
+  (117,689,132 B), the computer's and the sideways phone's at pause/pause_build, the upright phone's at
+  chest/chest_lands. So the played line has about 41 MB of room; THE THIN ROOM IS THE LEDGER'S SUM, and only
+  bytes taken out of a counted group (or a ruling on what a group counts) widen it.
+
+THE BASE BY FAMILY, 74.4 MB, 124 files (what stays loaded a whole ride)
+| Family | MB | What |
+| --- | --- | --- |
+| the kit, other than the HUD | 45.6 | 111 files of assets/ui/kit less the HUD's below |
+| the HUD | 10.4 | 20 files a layout of the HUD asks 4.0; the boss bar's own 6 files 2.2; the bars' rims and wells, 11 files with no row of the register, 4.2 |
+| the knight | 4.2 | of the common pack: the destrier 173 frames 3.0, the rider 27 frames 1.2 |
+| the weapons | 0 in the base | their pictures are the 56 item files of the group asked, 36.5 MB (432 by 432, 0.75 MB each) |
+| the effects | 13.3 | of the common pack, 27 families fx-*: horn 1.8 (4 frames), greatsword 1.3, bulwark 1.3 (1 frame), cathedral 1.1 (1 frame), frost 1.1, steel 1.0, comet 0.9, censer 0.9, fireball 0.9, rings 0.8, the other 17 together 2.1 |
+| the marks | 0.2 | of the common pack: status-mark 0.05, the kit's 13 small frames 0.12 |
+| the rest | 0.8 | of the common pack: the body of ice 0.76, the shadow 0.01 |
+The common pack is two sheets, 18.4 MB (common-0 2048 by 2036, common-1 240 by 1796), 324 frames, 94.8% of
+its area painted frames; a family's MB is its share of the sheets by its frames' area.
+The kit of the base by name, the heaviest: floor 12.2 (floor.iron 6.3, asked by Defeat alone; floor.parchment
+5.9, asked by the chest alone), bar 8.4, button 6.9, chest 6.3 (the three chests seen from the front), plate
+3.5, banner 2.7, panel 2.3, section 2.1, box 1.9, well 1.8, header 1.3, pill 1.3.
+The kit of the base by who asks (the register's `asked_by`): by no layout 10.9 (24 files: the three chest
+fronts 6.3, laid by src/ui/binders/chest.ts; section.strip.iron.tall 1.7; the rest small); by the chest alone
+7.0; by Defeat alone 6.3; by Level up alone 3.0; by the boss bar alone 2.2; by two screens 7.2; by three or
+more 10.9.
+THE OTHER GROUPS OF THE PEAK: over 22.2 (frame.page.corners.t2 4.8 and frame.page.rails.t1 4.8, asked by the
+campaign's ending and Mount won alone; cap.trigger.wide 2.6; panel.parchment.frame 2.1; header.bar 1.2;
+tooltip 1.0); asked 37.6 (items 36.5, mutations 1.1).
+
+PICKS: WHERE 10 MB CAN BE WON WITH NO CHANGE A PLAYER SEES (STATED, my probe; in my order of worth)
+- W1. PICTURES THAT HOLD A CLEAR MIDDLE: 13.4 MB of fully clear pixels (alpha 0) stand in the middle of 12
+  files (over 10.4, base 3.0). The two page frames alone: frame.page.rails.t1 is 1499 by 800 with a clear
+  middle of 1435 by 688 (3.95 of its 4.80 MB), frame.page.corners.t2 1500 by 800 with 1443 by 674 clear (3.89
+  of 4.80): 7.8 MB. Then panel.parchment.frame 1.75 of 2.08, panel.frame 1.40 of 2.11, tooltip 0.59,
+  bar.boss.track.rim 0.36, bar.escape.track.rim 0.35, card.frame.evolved 0.32, the other four 0.78. THE CUT:
+  the kit's tool writes a frame's band as its strips (the corners and the rails) and the drawer lays them where
+  they stood; no painted pixel moves. MY PICK, FIRST: the two page frames (7.8 MB, two files, two screens).
+- W2. THE ITEMS IN TWO CUTS: every item file is 432 px (the largest any layout draws: the chest's burst), 0.75
+  MB each, 56 of them counted. By the layouts' boxes, the screens of a ride draw an item at 290 px at most
+  (Level up; Pause 225; the HUD 72; Victory and Defeat 99) but for the chest (5 different items over 290 px
+  in one layout at most), Evolution and Fusion (2) and the teaching captions (3); of the menus the store and
+  its confirm draw 6 large. A cut of 290 px is 0.34 MB: 56 of them 18.8 MB, and six of the large cut held
+  while a screen that draws them large stands 4.5 MB: 23.3 against 36.5, 13.2 MB won, less the kept bytes of
+  56 small files (about 2 MB, UNKNOWN until cut). Never drawn larger than its file, as now.
+- W3. SMALLER CUTS FOR KIT PIECES DRAWN SMALL: by the layouts' boxes times px_per_pt (the phones' 3 the
+  largest), about 6.7 MB: cap.trigger.wide (over) is 1405 by 462 and is drawn 143 by 89 px at most: 2.5 of its
+  2.6 MB; button.disabled.run970 0.9; bar.boss.track 0.6; bar.boss.dread 0.6; pips.square (two files, 236 px,
+  drawn 30 px) 0.4; bar.health.track 0.3; bar.escape.track 0.3; cap.small 0.3; flourish.rule 0.3;
+  tooltip.pointer 0.2; plate.wallet 0.2; plate.level 0.2. Plates whose run is drawn wider than the cut would
+  leave (bar.xp.track) and frames whose middle I could not tell are left out. MY PICK: cap.trigger.wide first.
+- W4. PIECES THAT ONE SCREEN DRAWS, LOADED WITH THAT SCREEN: IT WINS NOTHING IN THE SUM AS THE LEDGER COUNTS
+  TODAY (the word "over" already lets them go at a land's load; the ledger counts the group whole beside the
+  land, the worst case). It wins only by a ruling of the lead: "of the screens that cannot stand together the
+  ledger counts the heaviest". Then: the chest 13.2 (floor.parchment and its four, the three fronts), Defeat
+  6.9 (floor.iron), Mount won and the ending 10.5 (the page frames), Level up 3.0 are 33.6 MB in the sum and
+  would be 13.2: 20.4 MB. NOT MY PICK NOW: the chest and Level up open in a going ride, so a load there must be
+  awaited and a player could see the wait; Defeat and Mount won are safe (they are awaited today).
+- W5. PICTURES HELD TWICE: no two files of the ledger are the same bytes (sha256 of every file: 0 groups).
+  The same plate at two cuts: button.disabled (2048 by 210, 1.72) and button.disabled.run970 (1724 by 180,
+  1.24), both in the base. A bar's track and its rim are two files of one size (the rim's clear middle is in
+  W1).
+- NOT OFFERED: the kept bytes (18.8 MB) are counted by the lead's ruling of Dec 3, 3:30 PM and are no picture
+  memory of the graphics process; taking them out is a ruling, not a cut. The effects of weapons a ride does
+  not hold (fx-horn 1.8, fx-bulwark 1.3, fx-cathedral 1.1 and the like) stay loaded all ride: UNKNOWN what a
+  load at the pick of a weapon would show.
+- UNKNOWN, the kit builder's to say: five names stand in no layout and in no source file but the table of
+  edges (section.strip.gold 0.37, pips.square 0.45, badge.gold 0.19, toggle.track.on 0.10, divider.arm 0.09;
+  1.2 MB); a name built by code (a state) may still draw them.
+- THE KIT BUILDER'S OWN LIST (STATED by him, his mail of 5:24 PM, a probe by the kit's holdsOf on his head
+  8e35abf42, KIT 121; no test holds it): held for a run 115 files of public/assets/ui, 53,889,532 B; of them
+  25 files, 11,384,800 B, are named or awaited by the layouts of ONE screen: the chest 7 files 8,233,528 B,
+  the boss bar 11 files 2,202,768 B, the boss warning 1 file 686,400 B (banner.danger.tall), the rest 6 files
+  262,104 B. ONE PICTURE HELD TWICE ON HIS HEAD: section.strip.iron.tall and its bare twin
+  (section.strip.iron.tall.bare, new in KIT 120), 1,744,320 B each, both for the chest: "when the second
+  screens helper's chest binder lays the bare one, the other may be one no chest draws any more" (1.7 MB; the
+  second screens helper's to say). His list holds no floor: on round A's tree the register says floor.iron is
+  asked by Defeat alone and floor.parchment by the chest alone, both held for a run (12.2 MB); which of the
+  two readings stands on the joined tree is UNKNOWN to me.
+W1's page frames and W3's cap.trigger.wide are 10.3 MB in three files, all of the group over; with W1 whole and
+W2 it is 26.6 MB.
+
+NOT RUN: no build, no played check, no test for this piece; the kit's tree 31f07c9c and the joined tree of
+round B not read. The probes are not in the repo.
+
 ## Dec 9, 2026, 5:12 PM MT: the three doorway scripts walk End the run to the Main menu (the lead's pr7), over c21f4cb6
 
 WHAT IT IS. A head of its own over pr6 5378dc7428664b9e2e0ea0488d460ee5e94bc37e, branch agent/packs-t62, with the
