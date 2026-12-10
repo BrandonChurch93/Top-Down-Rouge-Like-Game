@@ -68,8 +68,13 @@ const field = typeof a.field !== 'string' || a.field === 'own' ? null : cfg.wind
 if (typeof a.field === 'string' && a.field !== 'own' && (!field || typeof field !== 'object')) { console.error(`effects still: there is no window "${a.field}" in config/showcase.json`); process.exit(1); }
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as the bodies' strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
-/** The moments of a strip, as shares of the effect's life: the page's own choice of what to show. */
-const SHARES = [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95];
+/**
+ * The moments of a strip, as shares of the effect's life: the page's own choice of what to show.
+ * --moments 0.6,0.6333,...: a sheet's own moments in their place (a strip tick by tick: the sheet's script makes
+ * the shares of the settings, assets-src/fx-steel/spray_fall_sheet.py `ticks`); the facts say the shares in force.
+ */
+const SHARES = typeof a.moments === 'string' ? a.moments.split(',').map(Number) : [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95];
+if (SHARES.length === 0 || SHARES.some((t) => !(t >= 0 && t < 1))) throw new Error(`--moments: shares of a life, each from 0 to under 1: ${a.moments}`);
 
 // --packed <folder>: the art is not packed again; a pack made before by the same call of pipeline/art/pack.mjs from the same assets-src is copied in (a still's tool: many stills of one tree)
 if (typeof a.packed === 'string') {

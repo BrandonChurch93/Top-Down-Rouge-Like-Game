@@ -13,6 +13,9 @@ TWO HANDS:
       key. Refuses a tree with a tracked file changed. Writes <folder>/HEAD.json (the commit, made when).
   python3 assets-src/fx-steel/spray_fall_sheet.py sheet --before <folder> --after <folder> --main <sha> [--look]
       the leaf and its record under assets-src/fx-steel/proof/.
+  ... game --before --after --main --death --ticks --box --where --said: the same on the game's own floor.
+  ... ticks <folder>, then ticksheet --of <folder> --main <sha>: ONE state tick by tick (still.mjs --moments), from
+      two ticks before the death's end to the burst's last; the step of every tick measured on the strip.
 
 PROVED before the leaf is written (the script stops where one fails):
   1. the two folders are of two commits, each made on a clean tree; between the two no file under src/ differs
@@ -55,6 +58,9 @@ FROM_CELL = 2
 TIMES = {'regular': 3, 'big': 2}
 SEEN = 0
 ACROSS_PX = 0.5
+# The strip tick by tick: the ticks shown before the death's end, and how many times each pixel is drawn.
+LEAD_IN = 2
+TICK_TIMES = 2
 LOOSE = {'fx-steel/blood-2', 'fx-steel/grit'}
 GUARD = ('A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, '
          'Borderland Keep level 1.')
@@ -373,6 +379,150 @@ def game(a):
     print(json.dumps(cells))
 
 
+def ticks_of(sec):
+    """As the rules count ticks (src/sim/contract/ticks.ts, ticksOf: whole thousandths of a second, rounded up)."""
+    return (round(sec * 1000) * int(setting('sim_step_hz')) + 999) // 1000
+
+
+def lives():
+    """The ticks a burst lives (the plan's Steel fade) and the ticks a regular body's death takes (the plan's card)."""
+    row = next(l for l in (ROOT / 'game-plan/ENEMIES-behaviours.md').read_text().splitlines() if l.startswith('| Death |'))
+    regular_s = float(re.match(r'(\d+) over ([\d.]+) s', row.split('|')[2].strip()).group(2))
+    return ticks_of(setting('steel_blood_fade_s')), ticks_of(regular_s)
+
+
+def make_ticks(folder):
+    out = Path(folder)
+    if not str(out).startswith('out/'):
+        S.die('the folder of the strips is one under out/')
+    dirty = [l for l in git('-c', 'status.renames=false', 'status', '--short').stdout.splitlines() if not l.startswith('??')]
+    if dirty:
+        S.die(f'the tree holds changed tracked files: {dirty}')
+    head = git('rev-parse', 'HEAD').stdout.strip()
+    life, death = lives()
+    ks = list(range(death - LEAD_IN, life))
+    r = subprocess.run(['node', 'src/world/effects/dev/still.mjs', '--strips', '--only', 'death-blood', '--moments', ','.join(repr(k / life) for k in ks),
+                        '--packed', 'public/assets', '--out', str(out / 'ticks')], cwd=ROOT)
+    if r.returncode != 0:
+        S.die('the strips tick by tick failed')
+    subprocess.run(['rm', '-rf', str(ROOT / out / 'ticks' / 'assets')], check=True)
+    made = subprocess.run(['date', '+%b %-d, %Y, %-I:%M %p MT'], capture_output=True, text=True, env=dict(os.environ, TZ='America/Boise')).stdout.strip()
+    (ROOT / out / 'ticks' / 'HEAD.json').write_text(json.dumps({'commit': head, 'cleanTree': True, 'made': made, 'ticks': ks, 'lifeTicks': life, 'deathTicks': death}, indent=1) + '\n')
+    print(f'strips tick by tick of {head} in {out}/ticks: ticks {ks[0]} to {ks[-1]} of {life}')
+
+
+def ticksheet(a):
+    """ONE state, tick by tick: no pair is claimed to differ; what is claimed is measured on the strip itself."""
+    head = json.load(open(ROOT / a.of / 'ticks' / 'HEAD.json'))
+    if not head.get('cleanTree'):
+        S.die(f'{a.of}: not made on a clean tree')
+    life, death = lives()
+    if head['lifeTicks'] != life or head['deathTicks'] != death:
+        S.die('the strips are of other lives than the settings give')
+    ks = head['ticks']
+    z = TICK_TIMES
+    measures = {'main': a.main, 'of': head, 'rows': {}}
+    panels = []
+    for label, title in (('death-blood-on', 'BLOOD ON'), ('death-blood-off', 'BLOOD OFF (grit in the spray\'s place)')):
+        f, ff = strip(a.of, 'ticks', label)
+        if len(ff['shares']) != len(ks) or any(abs(sh * life - k) > 1e-6 for sh, k in zip(ff['shares'], ks)):
+            S.die(f'{label}: the strip is not of the ticks its record names')
+        px = ff['pxPerL']
+        r_px = setting('enemy_fodder_body_radius_L') * px
+        cw = f.shape[1] / len(ks)
+        cell = lambda i: f[:, int(round(i * cw)):int(round((i + 1) * cw))]
+        ground = f[0, 0]
+        if not bool((f[0] == ground[None, :]).all()):
+            S.die(f'{label}: the ground is not one flat colour along the strip\'s first row')
+        cells, was = [], None
+        for i, k in enumerate(ks):
+            alone = set(ff['laid'][i]) <= LOOSE and len(ff['laid'][i]) > 0
+            m = {'tick': k, 'theSprayAlone': alone}
+            if k >= death and not alone:
+                S.die(f'{label}, tick {k}: the page laid more than the spray after the death\'s end: {ff["laid"][i]}')
+            if alone:
+                mid = middle(cell(i), ground)
+                if mid is None:
+                    S.die(f'{label}, tick {k}: nothing stands over the ground')
+                m['pxSeen'] = mid[2]
+                if was is not None:
+                    m['lowerThanTheTickBeforeByPx'] = round(mid[0] - was[0], 2)
+                    m['acrossFromTheTickBeforeByPx'] = round(mid[1] - was[1], 2) + 0.0
+                    if not m['lowerThanTheTickBeforeByPx'] > 0:
+                        S.die(f'{label}, tick {k}: the spray does not stand lower than the tick before ({m["lowerThanTheTickBeforeByPx"]} px)')
+                    if abs(m['acrossFromTheTickBeforeByPx']) > ACROSS_PX:
+                        S.die(f'{label}, tick {k}: the spray is moved across by {m["acrossFromTheTickBeforeByPx"]} px from the tick before (0 wanted)')
+                was = mid
+            cells.append(m)
+        steps = [c['lowerThanTheTickBeforeByPx'] for c in cells if 'lowerThanTheTickBeforeByPx' in c]
+        if len(steps) < life - death - 1:
+            S.die(f'{label}: fewer steps measured than the ticks after the death\'s end: {len(steps)}')
+        if not steps[-1] > steps[0]:
+            S.die(f'{label}: the last step is not larger than the first: it does not fall faster to the end')
+        jumps = [round(y - x, 2) for x, y in zip(steps, steps[1:])]
+        measures['rows'][label] = {'pxPerL': px, 'bodyRadiusPx': round(r_px, 3), 'stepsPx': steps, 'changeOfTheStepFromTickToTickPx': jumps, 'cells': cells}
+        panels.append((label, title, f, cells, cw, steps, jumps))
+    font, bold, small, title_font = S.label_font(15), S.label_font(15, True), S.label_font(12), S.label_font(22, True)
+    W = int(round(len(ks) * panels[0][4])) * z + 32
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    on, off = measures['rows']['death-blood-on'], measures['rows']['death-blood-off']
+    texts = [
+        (title_font, S.INK, 'DUSK KNIGHT. THE SPRAY OF A DEATH FALLS, TICK BY TICK, a working look'),
+        (font, S.INK, f'WHAT IT IS: the dev page of the effects (flat ground, the wide window\'s pixels a L, the pack as it stands on main {a.main[:8]}), the page of {head["commit"][:8]} (made {head["made"]}): ONE state, a regular death, '
+                      f'a cell a tick, from tick {ks[0]} to tick {ks[-1]} of the {life} a burst lives; the body is gone from tick {death} (the death\'s own time). Each pixel is drawn {z} times its size. No BEFORE stands here: '
+                      'the other leaf sets the two side by side.'),
+        (font, S.DIM_INK, f'MEASURED on the strip itself, in the cells where the page laid the spray alone (its middle: the mean row and column of every pixel off the flat ground, weighed by how far it stands off it): '
+                          f'it stands LOWER THAN THE TICK BEFORE AT EVERY TICK, blood on by {min(on["stepsPx"]):g} to {max(on["stepsPx"]):g} px a tick, blood off by {min(off["stepsPx"]):g} to {max(off["stepsPx"]):g} px; the step of the last tick is larger than the first\'s; '
+                          f'from one tick to the next the step changes by {min(on["changeOfTheStepFromTickToTickPx"]):g} to {max(on["changeOfTheStepFromTickToTickPx"]):g} px (blood on) and {min(off["changeOfTheStepFromTickToTickPx"]):g} to {max(off["changeOfTheStepFromTickToTickPx"]):g} px (blood off); '
+                          f'the offset across from tick to tick is at most {max(abs(c.get("acrossFromTheTickBeforeByPx", 0)) for c in on["cells"]):g} px (blood on) and {max(abs(c.get("acrossFromTheTickBeforeByPx", 0)) for c in off["cells"]):g} px (blood off), 0 wanted. '
+                          'The step of each tick stands under its cell.'),
+        (font, (236, 196, 110), 'WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults),
+        (font, (236, 196, 110), S.LINE),
+        (font, (236, 196, 110), GUARD),
+    ]
+    lines = []
+    for fnt, ink, text in texts:
+        for l in S.wrap(probe, text, fnt, W - 32):
+            lines.append((fnt, ink, l))
+        lines.append((font, S.INK, ''))
+    head_h = sum((f.size + 7) if t else 6 for f, _, t in lines) + 16
+    im = Image.new('RGB', (W, head_h + sum(24 + p[2].shape[0] * z + 26 + 12 for p in panels) + 8), S.BG)
+    d = ImageDraw.Draw(im)
+    y = 14
+    for fnt, ink, t in lines:
+        if t:
+            d.text((16, y), t, font=fnt, fill=ink)
+            y += fnt.size + 7
+        else:
+            y += 6
+    for label, title, f, cells, cw, steps, jumps in panels:
+        d.text((16, y + 3), f'A REGULAR DEATH, {title} ({head["commit"][:8]})', font=bold, fill=S.INK)
+        y += 24
+        cut = Image.fromarray(f.astype(np.uint8))
+        cut = cut.resize((cut.width * z, cut.height * z), Image.NEAREST)
+        im.paste(cut, (16, y))
+        y += cut.height
+        for i, c in enumerate(cells):
+            t = f'tick {c["tick"]}'
+            if 'lowerThanTheTickBeforeByPx' in c:
+                t += f' · {c["lowerThanTheTickBeforeByPx"]:g} px lower'
+            elif c['theSprayAlone']:
+                t += ' · the spray alone'
+            else:
+                t += ' · the body fades'
+            d.text((16 + int(round(i * cw)) * z + 4, y + 5), t, font=small, fill=S.DIM_INK)
+        y += 26 + 12
+    if a.look:
+        S.OUT = ROOT / 'out/work/sprayfall/leaves'
+    stem = f'Dusk Knight - The spray of a death falls, tick by tick, a regular death on the dev page, the page of {head["commit"][:8]} - main {a.main[:8]}'
+    name, size = S.save(im, stem)
+    measures['leaf'] = {'file': name, 'bytes': size}
+    measures['faults'] = a.faults
+    if not a.look:
+        (S.OUT / 'spray-fall-ticks.measures.json').write_text(json.dumps(measures, indent=1) + '\n')
+    print(json.dumps({k: {'stepsPx': v['stepsPx'], 'change': v['changeOfTheStepFromTickToTickPx']} for k, v in measures['rows'].items()}))
+
+
 def setting_seed():
     return json.load(open(next((ROOT / 'out/work/sprayfall').glob('game_*/FACTS-t*.json'))))['seed']
 
@@ -399,14 +549,26 @@ def main():
     g.add_argument('--said', required=True, help='the words of the command the stills were made by')
     g.add_argument('--faults', default='NOT YET LOOKED AT: a first leaf into scratch.')
     g.add_argument('--look', action='store_true')
+    k = sub.add_parser('ticks')
+    k.add_argument('folder')
+    ks = sub.add_parser('ticksheet')
+    ks.add_argument('--of', required=True)
+    ks.add_argument('--main', required=True)
+    ks.add_argument('--faults', default='NOT YET LOOKED AT: a first leaf into scratch.')
+    ks.add_argument('--look', action='store_true')
     a = ap.parse_args()
     if a.hand == 'strips':
         make_strips(a.folder)
+        return
+    if a.hand == 'ticks':
+        make_ticks(a.folder)
         return
     if not a.look and a.faults.startswith('NOT YET'):
         S.die('a leaf for the proof folder says what a fresh eye would fault: --faults')
     if a.hand == 'sheet':
         sheet(a)
+    elif a.hand == 'ticksheet':
+        ticksheet(a)
     else:
         game(a)
 
