@@ -7,7 +7,7 @@ import { createStage, finish } from '../../../core/renderer';
 import { levels, settingNumber, settingNumbers } from '../../../data/index';
 import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
-import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
+import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf, wholeOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
 import { holdStill } from '../../../sim/boss/bombardier-la1';
 import { HOOF_KICK, strideFallsOn, strideTicks } from '../../../world/effects/hoof';
@@ -23,7 +23,7 @@ import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../ground-cap';
 import type { LevelView } from '../view';
 import { ANY, install as installWorld, lookFor, register, unregister } from '../../../world/index';
 import type { WorldPainter } from '../../../contracts/world';
-import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
+import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, SPARKS_LIE, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
@@ -2596,8 +2596,120 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
   return out;
 }
 
+/**
+ * THE PAGE'S HANDS FOR THE SHEET OF WHERE A FOE'S SPARK AND THE BURST OF ITS DEATH LIE (spark-order-still.mjs;
+ * the lead's sc173 of Dec 10, 2026, 8:47 AM MT: "ONE SHEET for my look: before and after, a cut of the sword
+ * over the spark of its own blow, and a death burst among a crowd, computer and upright phone at true size").
+ * sparksLieAs: the word of the model's switch (kinds.ts, SPARKS_LIE) for the pictures that follow.
+ * sparkMoment: rides the run in hand on, a step at a time, to the first step that shows what is asked:
+ *  - `cut`: a foe is hit on this step by the weapon of the knight's first slot, at a place inside a live
+ *    shape of that weapon, and the list (the sparks with their bodies) holds a spark there UNDER that
+ *    shape's item;
+ *  - `cutAny`: the same with the spark and the shape's item both listed, in either order (where no step
+ *    of the ride has the shape over the spark, the sheet shows what the list does);
+ *  - `crowd`: a foe dies on this step, the list holds a burst at its place, `crowd` live bodies or more
+ *    stand within `nearL` of it and one of them, lower on the screen and within half of that, is listed
+ *    OVER the burst.
+ * It is a ride of the rules: no state is made by hand. `nearL` and `crowd` are the script's own framing.
+ * placePx: where a place of the ground lies in the window at the picture last listed, in pixels.
+ */
+function sparksLieAs(word: string): string {
+  const lie = (SPARKS_LIE as Record<string, (typeof SPARKS_LIE)[keyof typeof SPARKS_LIE]>)[word];
+  if (lie === undefined) throw new Error(`There is no word "${word}" of where the sparks lie: the words are ${Object.keys(SPARKS_LIE).join(', ')}`);
+  (scene as unknown as { model: { sparksLie: string } }).model.sparksLie = lie;
+  return lie;
+}
+
+function placePx(x: number, y: number): { x: number; y: number } {
+  const cam = (scene as unknown as { model: { camera: { x: number; y: number; w: number; h: number } } }).model.camera;
+  const px = Math.max(width / cam.w, height / cam.h);
+  return { x: width / 2 + (x - cam.x) * px, y: height / 2 + (y - cam.y) * px };
+}
+
+function sparkMoment(want: string, most: number, crowd: number, nearL: number): Record<string, number | string | boolean> {
+  if (want !== 'cut' && want !== 'cutAny' && want !== 'crowd') throw new Error(`There is no moment "${want}": the moments are cut, cutAny, crowd`);
+  if (!run) throw new Error('sparkMoment: no run is started');
+  const sim = run;
+  const model = (scene as unknown as { model: { sparksLie: string; list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const was = model.sparksLie;
+  model.sparksLie = SPARKS_LIE.withBody;
+  const hz = settingNumber('sim_step_hz');
+  let found: Record<string, number | string | boolean> | null = null;
+  // Whether a place lies in a shape of the rules, by its outline (an arc's whole circle: the hit's own weapon names the blow).
+  const inShape = (holed: State['shapes'][number]['shape'], x: number, y: number): boolean => {
+    const sh = wholeOf(holed);
+    if (sh.kind === 'circle') return Math.hypot(x - sh.x, y - sh.y) <= sh.r;
+    if (sh.kind === 'capsule') {
+      const dx = sh.x1 - sh.x0, dy = sh.y1 - sh.y0, len2 = dx * dx + dy * dy;
+      const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - sh.x0) * dx + (y - sh.y0) * dy) / len2)) : 0;
+      return Math.hypot(x - (sh.x0 + dx * t), y - (sh.y0 + dy * t)) <= sh.r;
+    }
+    if (sh.kind === 'box') return Math.hypot(x - sh.x, y - sh.y) <= Math.hypot(Math.hypot(sh.hx, sh.hy), sh.w);
+    return Math.hypot(x - sh.x, y - sh.y) <= sh.rOuter;
+  };
+  const nearest = (list: readonly DrawItem[], kind: string, x: number, y: number): number => {
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const o = list[i]!;
+      if (o.kind !== kind) continue;
+      const d = Math.hypot(o.x - x, o.y - y);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return bestD <= nearL / 2 ? best : -1;
+  };
+  let steps = 0;
+  // What the search met on its way, said where nothing is found.
+  const met = { hits: 0, inShape: 0, sparks: 0, shapeListed: 0, deaths: 0, crowds: 0, bursts: 0 };
+  const out = rideUntil(sim, hz, most, () => found !== null, (state, events) => {
+    scene.tick(state, events);
+    steps++;
+    const first = state.build.weapons[0];
+    for (const e of events) {
+      if (found) break;
+      if ((want === 'cut' || want === 'cutAny') && e.type === 'enemyHit' && first && e.weapon === first.item) {
+        met.hits++;
+        const sh = state.shapes.find((o) => o.weapon === e.weapon && o.phase === 'live' && inShape(o.shape, e.pos.x, e.pos.y));
+        if (!sh) continue;
+        met.inShape++;
+        const list = model.list(state, 0);
+        const spark = nearest(list, 'spark', e.pos.x, e.pos.y);
+        const shape = list.findIndex((o) => o.kind === 'shape' && o.id === sh.id);
+        if (spark >= 0) met.sparks++;
+        if (shape >= 0) met.shapeListed++;
+        if (spark < 0 || shape < 0 || (want === 'cut' && shape < spark)) continue;
+        // Where the bodies lie in the list, for the reader of the two places.
+        let firstBody = -1, lastBody = -1;
+        for (let i = 0; i < list.length; i++) if (list[i]!.kind === 'enemy') { if (firstBody < 0) firstBody = i; lastBody = i; }
+        found = { found: true, want, tick: state.clock.tick, x: e.pos.x, y: e.pos.y, weapon: String(e.weapon), form: first.form, shape: wholeOf(sh.shape).kind, sparkAt: spark, shapeAt: shape, firstBodyAt: firstBody, lastBodyAt: lastBody, riderAt: list.findIndex((o) => o.kind === 'rider'), listed: list.length, ...met };
+      }
+      if (want === 'crowd' && e.type === 'enemyKilled') {
+        const about = state.enemies.filter((o) => !o.gone && o.id !== e.id && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) <= nearL);
+        met.deaths++;
+        if (about.length < crowd) continue;
+        met.crowds++;
+        const list = model.list(state, 0);
+        const burst = nearest(list, 'burst', e.pos.x, e.pos.y);
+        if (burst < 0) continue;
+        met.bursts++;
+        let over = 0;
+        for (let i = burst + 1; i < list.length; i++) {
+          const o = list[i]!;
+          if (o.kind === 'enemy' && o.y > e.pos.y && Math.hypot(o.x - e.pos.x, o.y - e.pos.y) <= nearL / 2) over++;
+        }
+        if (over === 0) continue;
+        found = { found: true, want, tick: state.clock.tick, x: e.pos.x, y: e.pos.y, body: String(e.body), form: e.form, about: about.length, over, burstAt: burst, listed: list.length };
+      }
+    }
+  });
+  model.sparksLie = was;
+  return found ?? { found: false, want, end: out.end, steps, tick: sim.state.clock.tick, weapon: String(sim.state.build.weapons[0]?.item ?? 'none'), ...met };
+}
+
 const sceneDev = {
   width, height,
+  sparksLieAs,
+  sparkMoment,
+  placePx,
   loadGoing,
   loadCleared,
   loadLane,
