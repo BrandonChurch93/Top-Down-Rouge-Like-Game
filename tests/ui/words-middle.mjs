@@ -427,6 +427,16 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const place = Object.keys(places).find((name) => places[name] === across) ?? '';
       // A word set aside on the same rows of the container (too dim to read, out of the window): the row is not the whole of what stands there.
       const halved = !block && (lost.get(j) ?? []).some((r) => r.y < y1 && r.y + r.height > y0 && (r.x + r.width <= x0 || r.x >= x1));
+      // THE END OF A BAR'S FILLING IS NOT THE END OF ITS FACE. A filling is what the composer lays in the container as its WELL (`well`: the container's own box); it
+      // comes and goes with a ride (a hurt rider's health). Where one ends in the room beside the word, clear of its ink, and the ground as read ends there (within
+      // ONE_PX), the page has read the filling's end, not the face's: the word is not judged across in that look (it is in every look where the filling ends under
+      // the word or beyond its room; up and down it is judged as ever). MEASURED: the HUD's "21 / 100", the sideways phone, the level 8 ride at step 14400.
+      // No tolerance is widened: the look is set aside across, and the count of words judged across falls by it. Such a look was passed before only where the misread ground fell to the far
+      // side of the boxes' middle (`agreed`: 0 where the signs disagree), which is no reading of the word; the same word on the same bar is judged in the looks
+      // where the filling is whole or ends under it.
+      const fillEnds = items.slice(j + 1, upto).filter((p) => p.kind !== 'text' && (p.alpha ?? 1) > 0 && p.well && p.well.rect.x === cr.x && p.well.rect.y === cr.y && p.well.rect.width === cr.width && p.well.rect.height === cr.height
+        && p.rect.y < y1 && p.rect.y + p.rect.height > y0).flatMap((p) => [p.rect.x, p.rect.x + p.rect.width]);
+      const filled = fillEnds.some((end) => end > roomL + ONE_PX && end < roomR - ONE_PX && (end <= x0 || end >= x1) && Math.min(Math.abs(end - gl), Math.abs(end - gr)) <= ONE_PX);
       const text = ws.map(([, t]) => t.text).join(block ? ' / ' : ' + ');
       const low = !LETTER.test(text) || (block && ws.some(([, t]) => !LETTER.test(t.text)));
       const cls = kd === 'plate' ? 'P' : small ? 'S' : '-';
@@ -437,7 +447,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || lines === 1) ? 1 : 0;
       if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : cutBy !== undefined ? CUT_SAID : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
       rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, group, readings: readings.map((d) => Math.round(d * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
-        judgedAcross: !low && !block && !cut && !panel && !halved && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
+        judgedAcross: !low && !block && !cut && !panel && !halved && !filled && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
     }
     // THE LINES OF ONE PLATE STAND OVER ONE ANOTHER: a line with no picture of its own, under or over a line of the same container that stands beside
     // pictures, is right where the two share their middle (a fault of that line is told on it, once) (the kit's seat moves a plate's lines together, src/ui/seat.ts `lineFrom`).
