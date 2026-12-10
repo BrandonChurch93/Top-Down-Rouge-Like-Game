@@ -562,10 +562,10 @@ export interface Build {
  *    PICK (BALANCE-weapons.md l.703 names the bounce and no measure of a trace): the far end is the
  *    shape's place on THIS tick, not the place of the tick before (as `flown` of a hazard's shot is), since
  *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo: the word's sentence, and its writer takes the last step off.
- *  - `what` (the lead's order ct31 of Dec 9, 2026; kit/REQUESTS.md R208): which of its shapes a shape is, where a weapon lays two of one kind: the weapon's own word, the same on every tick the shape is listed. The
- *    Frostfire Maelstrom says `ice` and `fire` (BALANCE-weapons.md l.1115, "Each cooldown sends an ice ring, then a fire ring"). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the
- *    scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed of every state of every ride. Hashed with its shape (hash.ts, rule
- *    9). PICK (the order names "an optional string said by the weapon" and no list of words): no list in the contract; the words are the weapon's. To undo: a list beside BARRIER_WHATS, and the guard asks it.
+ *  - `what` (the lead's order ct31 of Dec 9, 2026; kit/REQUESTS.md R208): which of its shapes a shape is, where a weapon lays two of one kind: the weapon's own word, the same on every tick the shape is listed. The Frostfire Maelstrom says `ice` and `fire`
+ *    (BALANCE-weapons.md l.1115, "Each cooldown sends an ice ring, then a fire ring"); the Stormward Snares say `bolt` on a bolt's circle and nothing on a snare's (BALANCE-weapons.md l.1107, "Each snap calls a bolt on the snared spot"; the lead's yes wb28 of Dec 9, 2026, 3:52
+ *    PM MT to the weapons' builder). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed
+ *    of every state of every ride. Hashed with its shape (hash.ts, rule 9). PICK (the order names "an optional string said by the weapon" and no list of words): no list in the contract; the words are the weapon's. To undo: a list beside BARRIER_WHATS, and the guard asks it.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
  * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
