@@ -27,6 +27,8 @@ import { withWord } from './made';
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const BOWMAN = { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', card: 'Single Bolt, Skirmisher' } as const;
+/** The card of his elite (game-plan/ENEMIES-behaviours.md l.252). */
+const ELITE_CARD = 'Fan Shot, elite Skirmisher';
 const HERALD = { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', card: 'Rally, War Banner' } as const;
 
 interface Release { sight_key: string; sight_forward_L: number; sight_up_L: number }
@@ -47,10 +49,10 @@ const item = (look: string, over: Record<string, unknown> = {}): WorldItem =>
   ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form: 'regular', t: 0, value: 1, flags: 0, ...over }) as unknown as WorldItem;
 
 /** The glint as the effects' painter lays it for this item at this tick, by this test's own sum of the place: null where the key laid is not the sight's. */
-function glintAt(body: RegularBody, it: WorldItem, now: number, scale: number, rel: Release = RELEASE): Shape[] | null {
+function glintAt(body: RegularBody, it: WorldItem, now: number, scale: number, rel: Release = RELEASE, card: string = BOWMAN.card): Shape[] | null {
   const pose = poseAt(body.clips, momentOf(it), now);
   if (frameOf(pose) !== rel.sight_key) return null;
-  const c = body.clips.attacks.get(BOWMAN.card)!.windup;
+  const c = body.clips.attacks.get(card as typeof BOWMAN.card)!.windup;
   const from = c.starts[pose.key]!, to = c.starts[pose.key + 1] ?? c.ticks;
   const share = (pose.t - from) / (to - from);
   const rot = pose.tilt * it.facing, tall = 1 + pose.squash;
@@ -129,25 +131,34 @@ describe('THE SIGHT\'S GLINT ON THE BRIGAND CROSSBOWMAN\'S W3 (game-plan/ENEMIES
     // the measure is of his own keys: it is not the regular's place
     expect([rel.sight_forward_L, rel.sight_up_L]).not.toEqual([RELEASE.sight_forward_L, RELEASE.sight_up_L]);
     const elite = regularBody(BOWMAN.id, part, true);
-    const ea = elite.clips.attacks.get(BOWMAN.card)!;
+    // the card the rules give an elite of his (game-plan/ENEMIES-behaviours.md l.252 to l.256, "W3 hold aim, W4 muzzle
+    // branches into three"), and the regular's card where the body holds it: the glint is of the key, whichever plays it
+    const cards = [...elite.clips.attacks.keys()] as string[];
+    expect(cards).toContain(ELITE_CARD);
     const paint = regularPainter(elite, book(part), 0);
-    const lit = new Map<string, number>(), stood = new Set<string>();
-    let keyed = 0;
-    for (let now = 0; now < ea.times.tell; now++) {
-      const it = item(BOWMAN.id, { form: 'elite', state: 'tell', until: ea.times.tell, card: BOWMAN.card, x: 2, y: 1, facing: -1 });
-      const { sink, shapes } = shapesOf(now);
-      paint(it, sink);
-      const want = glintAt(elite, it, now, 1, rel);
-      expect(`step ${now}: ${JSON.stringify(shapes)}`).toBe(`step ${now}: ${JSON.stringify(want ?? [])}`);
-      const frame = frameOf(poseAt(elite.clips, momentOf(it), now));
-      stood.add(frame);
-      if (shapes.length > 0) lit.set(frame, (lit.get(frame) ?? 0) + 1);
-      if (want !== null) keyed++;
+    for (const card of cards) {
+      const ea = elite.clips.attacks.get(card as typeof BOWMAN.card)!;
+      const lit = new Map<string, number>(), stood = new Set<string>();
+      let keyed = 0, drawn = 0;
+      for (let now = 0; now < ea.times.tell; now++) {
+        const it = item(BOWMAN.id, { form: 'elite', state: 'tell', until: ea.times.tell, card, x: 2, y: 1, facing: -1 });
+        const { sink, shapes } = shapesOf(now);
+        paint(it, sink);
+        const want = glintAt(elite, it, now, 1, rel, card);
+        expect(`${card}, step ${now}: ${JSON.stringify(shapes)}`).toBe(`${card}, step ${now}: ${JSON.stringify(want ?? [])}`);
+        const frame = frameOf(poseAt(elite.clips, momentOf(it), now));
+        stood.add(frame);
+        if (shapes.length > 0) lit.set(frame, (lit.get(frame) ?? 0) + 1);
+        if (want !== null) keyed++;
+        if (want !== null && want.length > 0) drawn++;
+      }
+      expect(`${card}: ${keyed > 1}`).toBe(`${card}: true`);
+      expect([...lit.keys()]).toEqual([rel.sight_key]);
+      // a key that begins between two steps is lit from its first step; one that begins on a step, from its second
+      expect(lit.get(rel.sight_key)).toBe(drawn);
+      expect(keyed - drawn).toBeLessThanOrEqual(1);
+      if (card === ELITE_CARD) expect(stood.has(last)).toBe(true);
     }
-    expect(keyed).toBeGreaterThan(1);
-    expect([...lit.keys()]).toEqual([rel.sight_key]);
-    expect(lit.get(rel.sight_key)).toBe(keyed - 1);
-    expect(stood.has(last)).toBe(true);
   });
 
   it('the Warhorn Herald, whose part names no sight, lays no shape through his tell', () => {

@@ -13,6 +13,7 @@
 // BEFORE, the same step with the glint's shapes not laid (dev.ts, glint 'off': what main 817cc4b7 drew).
 // No step, tick or id is typed: the keys' first steps are the body's own clip (bodiesDev.bodies, hook.keys.windup).
 //   node src/world/bodies/dev/sight-glint-still.mjs --seed <seed> [--from 5] [--within 600] [--rider round]
+//        [--part <his part> --name <his name> --level <LA1.n>] [--probe] [--nopack]
 //        [--windows wide,phoneUpright] [--out out/work/bodies/sightglint]
 // Writes <out>/glint-<window>-<step>-<before|after>.png and <out>/SIGHT-GLINT.json.
 // assets-src/body-common/sight-glint-proof.py proves the stills and lays the sheet.
@@ -32,13 +33,20 @@ const from = typeof a.from === 'string' ? Number(a.from) : 5;
 const within = typeof a.within === 'string' ? Number(a.within) : 600;
 const rider = typeof a.rider === 'string' ? a.rider : 'round';
 const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneUpright'];
-const BODY = { part: 'body-la1-brigand-crossbowman', name: 'the Brigand Crossbowman', level: 'LA1.2' };
+/** Whose tell: the regular Brigand Crossbowman in the level the roster first sends him, or (--part, --name, --level) another part of his with a sight of its own. */
+const BODY = {
+  part: typeof a.part === 'string' ? a.part : 'body-la1-brigand-crossbowman',
+  name: typeof a.name === 'string' ? a.name : 'the Brigand Crossbowman',
+  level: typeof a.level === 'string' ? a.level : 'LA1.2',
+};
+/** --probe: ride and say who was found and which bodies played a card whole; no still. --nopack: the pack of a run before is read again. */
+const PROBE = a.probe === true || a.probe === 'true', NOPACK = a.nopack === true || a.nopack === 'true';
 /** The page's own, no number of the game: the cut round him in his own drawn lengths, wide and tall, and how far over his feet its middle lies; how many steps of the sight's key are shown at most. */
 const CUT_WIDE = 4.2, CUT_TALL = 3, CUT_UP = 0.5, W3_SHOWN = 4;
 
 const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
 const dirty = spawnSync('git', ['status', '--porcelain', '--', 'src', 'assets-src'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+const packed = NOPACK ? { status: 0, stdout: '', stderr: '' } : spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', 'out/work/bodies/pack', '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
 if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
 
 const server = await createServer({
@@ -75,19 +83,22 @@ try {
     const first = await page.evaluate((sec) => window.bodiesDev.rideTo(sec), from);
     const hz = Math.round(first.tick / first.clockS);
     const rode = await page.evaluate(([w, p]) => window.bodiesDev.rideToAct(w, 1, p), [within, BODY.part]);
+    if (PROBE) { console.log(`bodies sight glint: probe: ${name}: ${BODY.level}, seed ${seed}, ${within} s from second ${from}: ${rode.found ? `FOUND ${rode.found.part} (${rode.found.form}, id ${rode.found.id}) "${rode.found.card}" at tick ${rode.found.tick}` : `none of ${BODY.part} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''})`}; played whole: ${JSON.stringify(rode.seen)}; missed: ${JSON.stringify(rode.missed)}`); await context.close(); continue; }
     if (!rode.found) { fail(`${name}: ${BODY.name} played no card whole and well inside the view within ${within} s of second ${from} of ${BODY.level} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''})`); await context.close(); continue; }
     const found = rode.found;
     const tell = found.stages.find((g) => g.state === 'tell');
-    const hook = await page.evaluate((p) => window.bodiesDev.bodies.find((b) => b.part === p && !b.elite), BODY.part);
+    const hook = await page.evaluate((p) => window.bodiesDev.bodies.find((b) => b.part === p), BODY.part);
     const starts = hook.hook.keys.windup;
     if (hook.hook.card !== found.card || starts.length < 3 || tell.until - tell.since !== hook.hook.tell) { fail(`${name}: the card played ("${found.card}", a tell of ${tell.until - tell.since} steps) is not the page's card of him ("${hook.hook.card}", ${hook.hook.tell} steps, ${starts.length} keys)`); await context.close(); continue; }
     // the steps of the tell shown: the first of W1 and of W2, then of W3 (the tell's steps from starts[2] to its last) its first, its second and the rest evenly to the last
-    const w3 = starts[2], last = tell.until - tell.since - 1;
+    // a part with a fourth key (his elite: l.245, "Elite W4 reveals a forked charge at the muzzle") holds the sight's key to that key's first step
+    const w3 = starts[2], ends = tell.until - tell.since, last = (starts[3] ?? ends) - 1;
     const inner = [];
     for (let i = 0; i < W3_SHOWN; i++) inner.push(Math.round(w3 + 1 + (i * (last - w3 - 1)) / (W3_SHOWN - 1)));
     const steps = [
       { what: 'w1', key: 1, step: starts[0] }, { what: 'w2', key: 2, step: starts[1] }, { what: 'w3-first', key: 3, step: w3 },
       ...[...new Set(inner)].map((s) => ({ what: `w3-${s - w3 + 1}`, key: 3, step: s })),
+      ...(starts[3] !== undefined ? [{ what: 'w4-first', key: 4, step: starts[3] }, { what: 'w4-last', key: 4, step: ends - 1 }] : []),
     ];
     console.log(`bodies sight glint: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}" in ${BODY.level}: tell ${tell.since} to ${tell.until}; his keys begin at steps ${starts.join(', ')} of it`);
     // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
@@ -96,13 +107,13 @@ try {
     let box = null;
     for (const s of steps) {
       const tick = tell.since + s.step;
-      const shot = await page.evaluate(([t, h, id, cw, ct, cu, W, H, fixed]) => {
+      const shot = await page.evaluate(([t, h, id, cw, ct, cu, W, H, fixed, part]) => {
         const dev = window.bodiesDev;
         const there = dev.rideTo((t - 0.5) / h);
         dev.paint('on'); dev.show(0);
         const where = dev.where(id);
         if (!where) return { tick: there.tick, at: null };
-        const drawn = dev.bodies.find((b) => b.part === 'body-la1-brigand-crossbowman' && !b.elite).drawnL * where.pxPerL;
+        const drawn = dev.bodies.find((b) => b.part === part).drawnL * where.pxPerL;
         // one box for the whole tell, round where he stands at its first step shown (he stands still in his tell; the camera follows the knight)
         const w = Math.round(cw * drawn), hh = Math.round(ct * drawn);
         const x = Math.min(Math.max(Math.round(where.px - w / 2), 0), W - w), y = Math.min(Math.max(Math.round(where.py - cu * drawn - hh / 2), 0), H - hh);
@@ -115,7 +126,7 @@ try {
         const dropped = dev.glintSeen();
         dev.glint('game'); dev.show(0);
         return { tick: there.tick, at: where, box: b, after, before, shapes, dropped, standIns: dev.standInsLeft ? dev.standInsLeft() : null };
-      }, [tick, hz, found.id, CUT_WIDE, CUT_TALL, CUT_UP, width, height, box]);
+      }, [tick, hz, found.id, CUT_WIDE, CUT_TALL, CUT_UP, width, height, box, BODY.part]);
       if (shot.tick !== tick || !shot.at) { fail(`${name}: tick ${tick} was not shown (the run stood at ${shot.tick}; the body ${shot.at ? 'was' : 'was not'} handed to its painter)`); continue; }
       if (shot.at.state !== 'tell' || !shot.at.key.endsWith(`windup-${s.key}`)) { fail(`${name}: tick ${tick}: the rules say tell and key ${s.key}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); continue; }
       box = box ?? shot.box;

@@ -5,6 +5,7 @@ upright phone"; game-plan/ENEMIES-behaviours.md l.246; the keeper's rows O2576 a
 
   node src/world/bodies/dev/sight-glint-still.mjs --seed 20261202      (the stills, out/work/bodies/sightglint/SIGHT-GLINT.json)
   python3 assets-src/body-common/sight-glint-proof.py
+  python3 assets-src/body-common/sight-glint-proof.py elite      the elite's (the stills by --part body-la1-brigand-crossbowman-elite --out out/work/bodies/sightglint-elite)
       proves, measures and lays the sheet into proof/, with sight-glint-measures.json
 
 WHAT THE STILLS ARE (sight-glint-still.mjs): cuts of the level's own window on the bodies' dev page, LA1.2 ridden by
@@ -42,9 +43,27 @@ def module(name, path):
 
 P = module('painted_proof', os.path.join(ROOT, 'assets-src', 'body-ice', 'painted-proof.py'))
 
-PROOF = os.path.join(HERE, 'proof')
-SAID = 'out/work/bodies/sightglint/SIGHT-GLINT.json'
-STEM = "Dusk Knight - Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged"
+# WHOSE SHEET (the first word of the command line; none: the regular's). Each: the run's folder, the folder of the
+# sheet and its measures, the sheet's words that are his alone.
+ELITE_PART = 'body-la1-brigand-crossbowman-elite'
+WHOSE = {
+    'regular': {
+        'run': 'out/work/bodies/sightglint', 'proof': os.path.join(HERE, 'proof'), 'faults': os.path.join(HERE, 'sight-glint-faults.txt'),
+        'stem': "Dusk Knight - Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged",
+        'title': "THE BRIGAND CROSSBOWMAN'S TELL IN THE REAL LEVEL, BEFORE AND AFTER HIS SIGHT'S GLINT: W3 now shows where the shot will come from (a WORKING picture)",
+    },
+    'elite': {
+        'run': 'out/work/bodies/sightglint-elite', 'proof': os.path.join(HERE, '..', ELITE_PART, 'proof'), 'faults': os.path.join(HERE, '..', ELITE_PART, 'sight-glint-faults.txt'),
+        'stem': "Dusk Knight - Elite Brigand Crossbowman, his tell in the real level before and after his sight's glint, step by step at 100 percent and the sight's key enlarged",
+        'title': "THE ELITE BRIGAND CROSSBOWMAN'S TELL IN THE REAL LEVEL, BEFORE AND AFTER HIS SIGHT'S GLINT: his W3 now shows where the shot will come from; his W4 lays none (a WORKING picture)",
+    },
+}
+WHO = sys.argv[1] if len(sys.argv) > 1 else 'regular'
+if WHO not in WHOSE:
+    sys.exit(f"STOPPED: whose sheet? one of {', '.join(WHOSE)}")
+PROOF = os.path.normpath(WHOSE[WHO]['proof'])
+SAID = WHOSE[WHO]['run'] + '/SIGHT-GLINT.json'
+STEM = WHOSE[WHO]['stem']
 ORDER = ('wide', 'ipad', 'phoneUpright', 'phoneSideways')
 # the proof's own, no number of the game: how much redder than green and blue a pixel of the quarrel's head is, and how
 # near the changed pixels' middle must lie to the head's middle, in the changed pixels' own box (its longer side)
@@ -108,7 +127,8 @@ def main():
         for s in shots:
             two = ims[s['what']]
             n, seen = D.measure(two['before'], two['after'])
-            first = s['key'] < 3 or s['what'] == 'w3-first'
+            # no glint: on the keys before the sight's, on the sight's key's first step, and on a key after it (an elite's W4)
+            first = s['key'] != 3 or s['what'] == 'w3-first'
             row = {'what': s['what'], 'key': s['key'], 'step': s['step'], 'tick': s['tick'], 'laid': s['laid'], 'glintShapes': s['shapes'], 'beforeAndAfterDifferPx': n}
             if first:
                 if s['shapes'] != 0 or n != 0:
@@ -142,12 +162,17 @@ def main():
                 return f"{k}, its first step: step {s['step'] + 1} of the tell's {c['tell']['steps']}"
             if s['what'] == 'w3-first':
                 return f"W3, its first step (step {s['step'] + 1}): the glint opens from nothing"
-            return f"W3, step {s['step'] + 1} of the tell" + (': the last before the release' if s is shots[-1] else '')
+            if s['what'] == 'w4-first':
+                return f"W4, its first step (step {s['step'] + 1}): the sight's key is past, no glint"
+            if s['what'] == 'w4-last':
+                return f"W4, step {s['step'] + 1} of the tell: the last before the release"
+            w3_last = [x for x in shots if x['key'] == 3][-1]
+            return f"W3, step {s['step'] + 1} of the tell" + ((': the last before the release' if w3_last is shots[-1] else ": the key's last step") if s is w3_last else '')
 
         offs = [r['glintFromHeadPx'] for r in m['steps'] if 'glintFromHeadPx' in r]
         parts.append((
             f"{what.upper()} ({c['width']}x{c['height']}, {c['pxPerL']:.2f} px a L, cap row {c['capRow']}): {c['level']}, seed {c['seed']}; the body {c['id']} of the run ({c['form']}) plays \"{c['card']}\": his tell is steps {c['tell']['since']} to {c['tell']['until']} of the rules "
-            f"({c['tell']['steps']} steps); his three keys begin at steps {', '.join(str(k + 1) for k in c['keyStarts'])} of it. The glint's shapes the page counted, step by step as shown: {' '.join(str(s['shapes']) for s in shots)}. "
+            f"({c['tell']['steps']} steps); his {len(c['keyStarts'])} keys begin at steps {', '.join(str(k + 1) for k in c['keyStarts'])} of it. The glint's shapes the page counted, step by step as shown: {' '.join(str(s['shapes']) for s in shots)}. "
             f"MEASURED on the stills: the middle of the pixels the glint changes lies {min(abs(o[0]) for o in offs):.1f} to {max(abs(o[0]) for o in offs):.1f} px beside and {min(abs(o[1]) for o in offs):.1f} to {max(abs(o[1]) for o in offs):.1f} px over or under the middle of the red of his quarrel's head.",
             20, S.TITLE, None))
         parts.append((f"BEFORE: the tell as main {measures['main'][5:]} draws it, each cut at 100 percent (the same steps, the glint's shapes not laid).", P.SMALL, S.TITLE, P.beside([P.captioned(ims[s['what']]['before'], word(s)) for s in shots])))
@@ -163,7 +188,8 @@ def main():
     main_word = S.main_of()
     faced = {s['facing'] for n in cases for s in said['cases'][n]['shots']}
     not_faced = '' if len(faced) > 1 else f"a Crossbowman facing {'left' if 1 in faced else 'right'} (every run gave one facing {'right' if 1 in faced else 'left'}); "
-    common = [
+    whose_part = "this painter's" if WHO == 'elite' else "the knight's painter's"
+    regular = [
         "WHAT IS SHOWN: the Brigand Crossbowman's wind-up in the real level where a player first meets him (game-plan/ENEMIES-rosters.md l.67, Level 2), on the bodies' dev page with the game's own painted floor, marks, effects, knight and bodies, the real rules riding the seed. "
         "The plan (game-plan/ENEMIES-behaviours.md l.244 and l.246): a regular has no ground mark before release, \"The wind-up is the warning\"; \"W3 holds the straight aiming silhouette, sight glint at the origin\".",
         "THE FAULT (found by the knight's painter, Dec 10, 2026, 1:30 AM MT; the lead's order bod166): the glint was made by the effects' painter (src/world/effects/shots.ts, sightGlint) and laid by nothing of the game. "
@@ -172,8 +198,20 @@ def main():
         f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2 and W3's first step are one picture and the page counted no shape of the glint there; {pairs} pairs on the later steps of W3 differ pixel for pixel, the page counted the glint's shapes on each, "
         "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place and the share on the painter itself, a step at a time.",
         "NOT DONE: his elite's part and his tougher part have no measure of their own sight and lay no glint (each is of pictures of its own). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
+    ]
+    elite = [
+        "WHAT IS SHOWN: the elite Brigand Crossbowman's wind-up in a real level of Borderland Keep, on the bodies' dev page with the game's own painted floor, marks, effects, knight and bodies, the real rules riding the seed. "
+        "The plan (game-plan/ENEMIES-behaviours.md l.245): \"W3 holds the straight aiming silhouette, sight glint at the origin. Elite W4 reveals a forked charge at the muzzle.\"",
+        "THE FAULT (NOT DONE of the lead's order bod166): the elite's part held no measure of its own sight, so his W3 laid no glint. "
+        "BUILT: assets-src/body-la1-brigand-crossbowman-elite/release.json, made by release.py from his own kept keys by the regular's measure (the middle of the quarrel's head on windup-3), never typed; the body's painter (src/world/bodies/sight.ts) reads it and no code is changed. "
+        "The glint's look is the effects' painter's and is not changed; its size is the shot's disk as on the regular and does not grow with the body (a PICK: sight.ts l.27 to l.30).",
+        f"MEASURED before the sheet was written: {same} pairs BEFORE and AFTER on W1, W2, W3's first step and W4 are one picture and the page counted no shape of the glint there; {pairs} pairs on the later steps of W3 differ pixel for pixel, the page counted the glint's shapes on each, "
+        "and the middle of the changed pixels lies at the red of his quarrel's head. tests/world/bodies/sight-glint.test.ts holds the place, the share and the empty W4 on the painter itself, a step at a time.",
+        "NOT DONE: his tougher part (its release.json is the knight's painter's, on a head not yet under this tree). NOT RUN, NOT SEEN: the iPad and the sideways phone; the glint as motion (stills alone, no film); the app's own window (these are the dev page's cuts of the level's scene); a crowd about him; " + not_faced + "a held or a hit Crossbowman in his tell; sound.",
+    ]
+    common = (elite if WHO == 'elite' else regular) + [
         "__FAULTS__",
-        f"The body's keys are generated WORKING pictures of the knight's painter's part; the glint is shapes of code, no picture. No take was made for this sheet. Made on {main_word}.",
+        f"The body's keys are generated WORKING pictures of {whose_part} part; the glint is shapes of code, no picture. No take was made for this sheet. Made on {main_word}.",
         "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
     ]
     os.makedirs(os.path.join(ROOT, 'out', 'work', 'bodies'), exist_ok=True)
@@ -183,17 +221,17 @@ def main():
         words = P.label(text, size=size, colour=colour, width=wide)
         laid.append(words if r is None else P.under([words, r], gap=4))
     body = P.under(laid, gap=P.GAP // 2)
-    faults = os.path.join(HERE, 'sight-glint-faults.txt')
+    faults = os.path.normpath(WHOSE[WHO]['faults'])
     if not os.path.exists(faults):
-        body.save(os.path.join(ROOT, 'out', 'work', 'bodies', 'sight-glint-look.png'))
+        body.save(os.path.join(ROOT, 'out', 'work', 'bodies', f'sight-glint-look-{WHO}.png'))
         json.dump(measures, open(os.path.join(ROOT, 'out', 'work', 'bodies', 'sight-glint-measures.json'), 'w'), indent=1)
-        sys.exit(f'STOPPED before the sheet: {faults} is not written: what a fresh eye faults is said on the sheet, after a look at out/work/bodies/sight-glint-look.png')
+        sys.exit(f'STOPPED before the sheet: {faults} is not written: what a fresh eye faults is said on the sheet, after a look at out/work/bodies/sight-glint-look-{WHO}.png')
     common[common.index('__FAULTS__')] = ' '.join(open(faults).read().split())
     os.makedirs(PROOF, exist_ok=True)
     for f in os.listdir(PROOF):
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
-    sheet = S.legend(body, "THE BRIGAND CROSSBOWMAN'S TELL IN THE REAL LEVEL, BEFORE AND AFTER HIS SIGHT'S GLINT: W3 now shows where the shot will come from (a WORKING picture)", common)
+    sheet = S.legend(body, WHOSE[WHO]['title'], common)
     fname = f"{STEM}, {', '.join(S.WINDOWS[n] for n in cases)}, {main_word} - {sheet.width}x{sheet.height}.jpg"
     size = S.write(sheet, os.path.join(PROOF, fname))
     print(f'{fname}  {size} bytes')
