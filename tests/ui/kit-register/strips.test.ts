@@ -27,6 +27,8 @@ const REACH: Sides = { left: 12, top: 8, right: 14, bottom: 10 };
 const BLEED: Sides = { left: 3, top: 5, right: 7, bottom: 9 };
 /** A made frame's slices: its strips are these. */
 const SLICE: Sides = { left: 30, top: 20, right: 40, bottom: 10 };
+/** Strips thicker than the slices at the left and the bottom, thinner at the top and the right. */
+const MIXED: Sides = { left: SLICE.left + REACH.left, top: REACH.top, right: REACH.right, bottom: SLICE.bottom + REACH.bottom };
 const plus = (a: Sides, b: Sides): Sides => ({ left: a.left + b.left, top: a.top + b.top, right: a.right + b.right, bottom: a.bottom + b.bottom });
 const BLED_SIZE: [number, number] = [SIZE[0] + BLEED.left + BLEED.right, SIZE[1] + BLEED.top + BLEED.bottom];
 const whole = (more: Record<string, unknown>): Record<string, unknown> => ({ file: 'kit/made.png', size: SIZE, kind: 'piece', ...more });
@@ -53,6 +55,9 @@ const GOOD: Record<string, Record<string, unknown>> = {
   'frame.thick.whole': frame({}),
   'frame.thin.mirror.strips': frame({ strips: REACH, repeat: MIRRORED }),
   'frame.thin.mirror.whole': frame({ repeat: MIRRORED }),
+  // Thicker on two sides and thinner on the two others: a mirrored length of a run then lies in two strips, in parts.
+  'frame.mixed.mirror.strips': frame({ strips: MIXED, repeat: MIRRORED }),
+  'frame.mixed.mirror.whole': frame({ repeat: MIRRORED }),
 };
 /** The rows whose word cannot be laid: the file of such a row is a pack, so the row is left out and said, never drawn as if it were whole. */
 const ILL: Record<string, Record<string, unknown>> = {
@@ -293,7 +298,7 @@ describe('a picture written as the strips of its band (R210)', () => {
   });
 
   it('A FRAME WITH THE WORD IS LAID WHERE THE SAME FRAME WITH NONE IS, by the same slices at the same scale, and each run that names no `repeat` in one length, as before', () => {
-    for (const name of ['frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror']) {
+    for (const name of ['frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror', 'frame.mixed.mirror']) {
       for (const on of BOXES) {
         const [a, b] = [laid(`${name}.strips`, on), laid(`${name}.whole`, on)];
         if (a.kind !== 'slices' || b.kind !== 'slices') throw new Error(`${name} is laid ${a.kind}`);
@@ -328,7 +333,7 @@ describe('a picture written as the strips of its band (R210)', () => {
   });
 
   it('EVERY PX OF THE BAND IS DRAWN WHERE THE SAME ROW WITH NO WORD DRAWS IT, as often and mirrored alike, and no px of the middle the strips leave is drawn: a piece whole and stretched and with a bleed, a frame whose strips are its slices, thinner than they, thicker than they, with a bleed, with `repeat` beside the word', () => {
-    for (const name of ['page', 'stretch', 'bled', 'frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror']) {
+    for (const name of ['page', 'stretch', 'bled', 'frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror', 'frame.mixed.mirror']) {
       const row = MADE.parts[`${name}.strips`]!;
       const [w, h] = row.size;
       const reach = row.strips!;

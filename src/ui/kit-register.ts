@@ -172,8 +172,8 @@ export interface KitPart {
    * from the picture's edge, in whole px of the picture (its bleed counted). The row's `file` is then the PACK
    * (`stripBoxes`; tests/ui/kit-register/strips.py writes and reads it): the four strips alone, the middle they
    * leave, which is clear on the whole, not stored. Every other number of the row stays the whole picture's.
-   * Read on a piece laid whole and on a frame whose strips are its slices with its bleed; a row whose word
-   * cannot be laid is left out and said, for its file is no picture to draw whole.
+   * Read on a piece laid whole and on a frame, whose strips are held to nothing of its slices; a row whose
+   * word cannot be laid is left out and said, for its file is no picture to draw whole.
    */
   strips?: Sides;
 }
@@ -217,20 +217,24 @@ export function stripBoxes(size: readonly [number, number], reach: Sides): { pac
   return { pack: [Math.max(w, side) + gap, y - STRIP_APRON], strips };
 }
 /**
- * A box of the whole picture that lies in one strip, as its box in the pack; null where no strip holds it whole.
- * Upright: as far in from the strip's corner as in the whole. Turned with the clock: as far from the strip's
- * right end as from its top in the whole, and as far from its top as from its left.
+ * A box of the whole picture as the pack holds it: for every strip that holds a part of it, that part (`of`, in
+ * the whole picture's px) and its box in the pack. Upright: as far in from the strip's corner as in the whole.
+ * Turned with the clock: as far from the strip's right end as from its top in the whole, and as far from its top
+ * as from its left. What no strip holds is the clear middle and has no part.
  */
-function inPack(packed: Packed, box: Rect): { source: Rect; turned: boolean } | null {
+function inPack(packed: Packed, box: Rect): { of: Rect; source: Rect; turned: boolean }[] {
+  const out: { of: Rect; source: Rect; turned: boolean }[] = [];
   for (const strip of stripBoxes(packed.size, packed.reach).strips) {
     const { of, source } = strip;
-    if (box.x < of.x || box.y < of.y || box.x + box.width > of.x + of.width || box.y + box.height > of.y + of.height) continue;
-    const [across, down] = [box.x - of.x, box.y - of.y];
-    return strip.turned
-      ? { source: { x: source.x + of.height - down - box.height, y: source.y + across, width: box.height, height: box.width }, turned: true }
-      : { source: { x: source.x + across, y: source.y + down, width: box.width, height: box.height }, turned: false };
+    const [x, y] = [Math.max(box.x, of.x), Math.max(box.y, of.y)];
+    const [width, height] = [Math.min(box.x + box.width, of.x + of.width) - x, Math.min(box.y + box.height, of.y + of.height) - y];
+    if (!(width > 0 && height > 0)) continue;
+    const [across, down] = [x - of.x, y - of.y];
+    out.push(strip.turned
+      ? { of: { x, y, width, height }, source: { x: source.x + of.height - down - height, y: source.y + across, width: height, height: width }, turned: true }
+      : { of: { x, y, width, height }, source: { x: source.x + across, y: source.y + down, width, height }, turned: false });
   }
-  return null;
+  return out;
 }
 /** The record's kind of a picture laid whole on its box, whatever the box's shape. */
 export const STRETCH = 'stretch';
@@ -322,13 +326,11 @@ export function sliceAsCut(row: KitPart): Sides | undefined {
 }
 
 const SIDE_NAMES = ['left', 'top', 'right', 'bottom'] as const;
-/** The word of a frame that paints its own middle (`KitPart.middle`). */
-const OWN_MIDDLE = 'own';
 /**
  * Why a row's `strips` cannot be laid, or null. Such a row is left out: its file is a pack, no picture to draw
- * whole. The word is four whole lengths in from the picture's edges, on a piece laid whole or on a frame whose
- * strips are its slices with its bleed (so each corner and each run lies in one strip, and the middle the
- * slices leave is the middle the pack does not hold).
+ * whole. The word is four whole lengths in from the picture's edges, on a piece laid whole or on a frame. It
+ * tells how the picture is stored, never how it is laid: a frame's strips are held to nothing of its slices
+ * (the kit measures the band; where it is thinner than a slice, the slice's clear rest is not stored).
  */
 function stripsFault(row: Record<string, unknown>, size: [number, number]): string | null {
   const strips = row.strips;
@@ -339,12 +341,6 @@ function stripsFault(row: Record<string, unknown>, size: [number, number]): stri
   if (row.turned === true) return 'is turned and written as `strips`';
   if (row.ink === true) return 'is drawn in one ink and written as `strips`';
   if (row.kind === 'piece' && row.px_per_pt !== undefined) return 'is a floor written as `strips`';
-  if (row.kind === 'frame') {
-    if (row.middle === OWN_MIDDLE) return 'paints its own middle and is written as `strips`';
-    const slice = row.slice as Sides;
-    const bleed = isSides(row.bleed) ? row.bleed : null;
-    if (!SIDE_NAMES.every((side) => strips[side] === slice[side] + (bleed === null ? 0 : bleed[side]))) return 'is a frame whose `strips` are not its slices with its bleed';
-  }
   return null;
 }
 const REPEAT_FAULT = `carries a \`repeat\` that is not read (the word is one of ${REPEATS.join(', ')}, on a row of kind frame): the row is drawn with its one stretched run`;
@@ -1039,6 +1035,12 @@ export interface FramePiece extends FloorTile { turned?: true }
  * (a frame over a floor has a clear middle, and a painted middle is not this word's to repeat). The crops lie
  * side by side and cover the laid picture once. None where the frame was laid with no lengths: it is drawn by
  * its slices, as before.
+ *
+ * A row written as `strips` (`Laid.strips`; R210, line 1) is drawn by its crops always, for its file is the
+ * pack and `size` is not read: a piece laid whole in one crop a strip; a frame in the crops above, each in as
+ * many parts as strips hold of it (one where the strips are the slices; two where a corner lies in two thinner
+ * strips), at their places in the pack, `turned` where the strip lies turned. Every px of the band is drawn
+ * where the same row with no word draws it; what no strip holds is the clear middle and is not drawn.
  */
 export function framePieces(laid: Extract<Laid, { kind: 'slices' | 'whole' }>, size: readonly [number, number]): FramePiece[] {
   const packed = laid.strips;
@@ -1071,13 +1073,22 @@ export function framePieces(laid: Extract<Laid, { kind: 'slices' | 'whole' }>, s
     const box = { x: a.from, y: d.from, width: a.long, height: d.long };
     const rect = { x: a.at, y: d.at, width: a.over, height: d.over };
     if (packed === undefined) { out.push({ source: box, rect, flipX, flipY }); return; }
-    // Written as strips: the crop at its place in the pack (a corner or a run lies in one strip: the strips are the slices).
-    const there = inPack(packed, box);
-    if (there !== null) out.push({ source: there.source, rect, flipX, flipY, ...(there.turned ? { turned: true as const } : {}) });
+    // Written as strips: the crop in as many parts as strips hold of it, each at its place in the pack and over
+    // its share of the crop's place (from the far side where the crop is mirrored). What no strip holds is clear.
+    for (const part of inPack(packed, box)) {
+      const [left, top] = [(part.of.x - box.x) / box.width, (part.of.y - box.y) / box.height];
+      const [wide, high] = [part.of.width / box.width, part.of.height / box.height];
+      out.push({
+        source: part.source,
+        rect: { x: rect.x + (flipX ? 1 - left - wide : left) * rect.width, y: rect.y + (flipY ? 1 - top - high : top) * rect.height, width: wide * rect.width, height: high * rect.height },
+        flipX, flipY,
+        ...(part.turned ? { turned: true as const } : {}),
+      });
+    }
   };
   for (const d of down) for (const a of across) if (!(a.run && d.run)) put(a, d, a.mirrored, d.mirrored);
-  // The middle: what the corners leave, one piece. A pack holds none: the middle of a picture written as strips is clear.
-  if (packed === undefined && runs.across !== null && runs.down !== null) {
+  // The middle: what the corners leave, one piece (of a picture written as strips, what its strips hold of it: none where the strips are no thicker than the slices).
+  if (runs.across !== null && runs.down !== null) {
     put(
       { from: cut.left, long: size[0] - cut.left - cut.right, at: laid.x + cut.left * scale, over: (laid.width - cut.left - cut.right) * scale, mirrored: false, run: true },
       { from: cut.top, long: size[1] - cut.top - cut.bottom, at: laid.y + cut.top * scale, over: (laid.height - cut.top - cut.bottom) * scale, mirrored: false, run: true },
@@ -1168,7 +1179,7 @@ export function floorOf(register: KitRegister, piece: Piece | undefined, rect: R
   if (hit === null || hit.row.kind !== 'frame' || hit.row.fixed === true) return null;
   const row = hit.row;
   const named = typeof piece.floor === 'string' ? piece.floor : row.floor;
-  const fill = piece.floor === undefined && row.middle !== OWN_MIDDLE && named === undefined ? row.floor_fill ?? null : null;
+  const fill = piece.floor === undefined && row.middle !== 'own' && named === undefined ? row.floor_fill ?? null : null;
   if (named === undefined && fill === null) return null;
   if (!isPlain(row.floor_inset_pt)) return null;
   const laid = lay(register, piece, rect);
