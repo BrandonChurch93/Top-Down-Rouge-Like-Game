@@ -2,6 +2,84 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 8: `src/sim/boss/lords/archon.ts`
+
+Written Dec 10, 2026, 10:52 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 7.
+193 mutants, 165 killed, 28 live.
+
+- THE FIRST SWEEP (MEASURED, alone, 10:14:11 to 10:40:37 AM MT) against `archon-cards.test.ts` and
+  `archon-fight.test.ts` (46 tests): 150 killed (1 of them by the 120 s limit: l.48 with its divisor made
+  nought), 43 lived.
+- WHY THESE LIVED: the old tests ask the fixed axes a little off every tie and never on one; where the room
+  to answer is short they never look at the end of an axis that lies behind the rider; the ring's wall is
+  never what stops R1's step; and at the game's own ride speed R6's handover is always the plan's 2.00 s,
+  never the longer side-step.
+- TESTS ADDED, one new file, `tests/sim/boss/lords/archon-edges.test.ts` (10 tests, limit 240,000 ms by
+  name, as the cards' file has it), each card asked by hand as `archon-cards.test.ts` asks (THE TEST'S HAND):
+  - R1 (l.102, l.113): his body a little inside the wall, his aim slanted along it, the rider at the wall
+    on that aim, both inside the ring: the wall is the least of the three things that stop him, by the
+    test's own reckoning of each; he steps to it at an even pace ALONG his aim, no farther, and says his
+    step once;
+  - R2 (l.143): a place exactly the named distance from the middle counts, on each of the floor's four lines;
+  - the axes at their ties, through R6 (l.48): the rider's bearing exactly between two fixed axes, all
+    eight such bearings: the gate line over either diagonal, the first diagonal over the line across, the
+    line across over the other diagonal;
+  - R6 and R8 at a tell that leaves no ride (l.384, l.558), over 432 places of the ring: where the card
+    found room the pair is never laid over the rider, at either end of its axis; the test counts the places
+    behind the gate line where the nearest axis was passed over, and there are some;
+  - R6 with a ride half as fast, by the test's hand on the kit (l.406 twice, l.407): the handover is the
+    side-step and the read margin, longer than the plan's, and the later pair is warned and goes live by it;
+  - R7 (l.499, l.505, l.506): the gate's hinge for a rider on the arena's middle and the earlier of two for
+    a rider exactly between them, all eight; the rider exactly on a hinge, his line along the cardinal
+    nearest his own locked aim, all four; the way from the hinge to the rider exactly between two
+    cardinals, all four;
+  - R8 (l.561, l.564 twice): the rider exactly on the hollow's edge has the dotted sector on his side; a
+    hair inside it is the one nearer the gate.
+  All ten passed at their first run (MEASURED, alone, 10:47 AM MT): the source does what its own comments
+  and the plan's lines say at every place tried. No fault of the source found.
+- THE RERUN of the 43 that lived against the new file alone (MEASURED, alone, 10:47:30 to 10:49:40 AM MT):
+  15 more killed, the fifteen named above and no other.
+- THE 28 THAT LIVE:
+  - 5 are an edge of the arithmetic's own width (`<= EDGE` made `< EDGE` at l.73, l.509, l.570; `<` made
+    `<=` beside `- EDGE` at l.499; `room > 0` made `>= 0` at l.251): they differ only where a difference
+    of two rounded sums is one named figure to the last bit.
+  - 20 give the SAME ANSWER:
+    - l.146, l.149: R2's cross turned or counted the other way round is the same four rays a quarter apart;
+    - l.179, l.384 (the `+`), l.418, l.558 (the `+`), l.559: half a turn the other way round is the same
+      direction;
+    - l.233, l.285, l.288 twice: R4's slabs laid in the other order fall in the same pairs (the pair is
+      the slab's place by twos);
+    - l.243: a rider on the middle gets the middle by the long road too;
+    - l.246, l.497: one more turn of a loop meets the first corner, the first hinge, again;
+    - l.248, l.249, l.251 (the `-`): the board's four outer corners are the same set turned or mirrored
+      (l.249 by the gate standing on a line of the floor, as the game's does), and the least is over the set;
+    - l.452: after the first sweep's tick no later line of the strike has anything to do;
+    - l.570 (`> 0`), l.571: at a tie the measure is a quarter turn and never nought, and a nought is the
+      tie the line before has taken.
+  - 3 are NOT HELD:
+    - l.31 `at < 1` made `<= 1`: it would refuse a card that names Phase I; the plan's two such lines name
+      II and III, and the reader is not exported;
+    - l.73 `a - b` made `a + b`: the order of a tie. This engine's sort asks a later place against an
+      earlier one alone, and both sums are then above nought; another sort could tell them apart;
+    - l.564 `<=` made `<`: a rider exactly square to the axis R8 took, which is so only where the three
+      nearer axes had no room.
+- THE LEAD'S WORD ON THE NOTE OF PIECE 6 (ld8aa, 10:13 AM MT, STATED): the pick of the diagonal in
+  `breaker-la8.ts` l.314 to l.317 lies inside my own piece and STANDS by rule 24. No source line is changed
+  for it.
+- D8, THE SECOND NAME, MEASURED AGAIN with the ONE head: a scratch join, never pushed, of
+  `agent/land-8-d8-plain` 3d15cc4db1876b7425dbf4f22926a1c793de16e8 with agent/boss-39 =
+  728676b205ee4c2dc0064d178acc1ee21a8d8b38 (alone, 10:13:37 to 10:13:44 AM MT): the 4 of
+  `called-marks-ride.test.ts` and the 14 of tests/tools/skips pass (18), `node tools/skips.mjs --check`
+  PASS. The lead's ld8aa: it lands with that head in the round after, never without it; the stored rides
+  the box moves are made anew at that landing by their owners, I for mine.
+- MEASURED at this tree, alone: `npx tsc --noEmit` 10:50:45 to 10:51:02 AM MT, exit 1 with 105 lines, 0 of
+  them outside tests/world/effects (a first run named one unread name in the new file, taken out); the
+  three archon test files with tests/no-clock, tests/engine-math, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 9 files, 139 passed, 10:51:09 to
+  10:51:21 AM MT; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole npm test, a build, any stored ride. src/data/MANIFEST.json does not move; no stored
+  ride moves. Free disk 4,965 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 7: `src/sim/boss/warlord-la8.ts`
 
 Written Dec 10, 2026, 10:12 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 6.
