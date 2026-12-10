@@ -69,7 +69,19 @@
 //   reading on the ride's last state errs only to red.
 // A clause that the ride shows broken is a DIFFERENCE: it is carried as an expected fail named in the form
 // of RULE R47 with its row in tests/tools/skips.list.ts, and its owner takes mark and row out in the sha
-// of the cure. This file carries none today.
+// of the cure.
+// EXPECTED FAIL D6, CARRIED (Dec 10, 2026, on the join of trial t64, 932aadc7, by the lead's ruling lb66 as
+// the landing builder's mail of 11:06 AM MT says it): THE HELPERS OF A FIGHT, on the levels of HELPERS_OWED
+// below. What the ride shows there: a Warlord's call tells an entry mark on the ring's wall where a solid
+// of the field stands, and the guard of that mark is born at the field's nearest free place beside it, so
+// he is first seen on no told mark (ENEMIES-bosses.md l.108, "on an entry mark"; ENEMIES-behaviours.md
+// l.29, "Skip blocked or unsafe points"). A fault that lay asleep on main: the weapons' head ecc733f9 of
+// that trial moved the ride onto it and changes no line of the call. The cure is the boss roles
+// builder's (src/sim/boss/warlord.ts, entryMarks: no mark where the guard's body is not free). On those
+// levels the clause whole is the expected fail, and a plain test beside it holds every other word of the
+// clause: nothing is wrong there but helpers of that one kind (besideCoveredMark). Its row stands in
+// tests/tools/skips.list.ts. TO FLIP IT: empty HELPERS_OWED, take the two tests of the `owed` arm and
+// the row out; once the cure makes the clause pass on a level, vitest reds its expected fail until then.
 // No number of the game is typed. Nothing of src/sim/enemies/landrule.ts is read.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -119,6 +131,11 @@ const CALLING_GIANT = 'Swarmer';
 const CALLING_GIANT_CARD = 'G1';
 /** The clearance of a helper's entry from the rider, by the data's name (l.108). */
 const CLEARANCE = 'boss_helper_clearance_L';
+/**
+ * The levels whose ride shows the helpers' clause broken, EXPECTED FAIL D6 (the head words above), by their
+ * place in the land's list, counted from nought: the fourth, the sixth and the tenth. No number of the game.
+ */
+export const HELPERS_OWED: readonly number[] = [3, 5, 9];
 
 /** The most helpers a fight of a level's row may have alive at once (l.107): its role's, the calling giant's card's, or none. */
 export function helperCapOf(row: { role?: string; giantOf?: readonly string[]; lord?: boolean }): number {
@@ -179,16 +196,33 @@ export function movedOffSolid(b: Pick<SeenBody, 'x' | 'y' | 'radius' | 'ringX' |
 }
 
 /**
+ * Whether a helper stands where EXPECTED FAIL D6 says (the head words above): a mark of its call is no free
+ * place for its body, and it stands at the field's free place of that mark (the room a body's own radius,
+ * as the clause gives it), by the field's own freePlace on the ride's last state. False where the ride left
+ * no state: such a helper stays wrong in every reading.
+ */
+export function besideCoveredMark(b: Pick<SeenBody, 'x' | 'y' | 'radius'>, marks: readonly Vec[], ended: State | null): boolean {
+  if (ended === null) return false;
+  const fixture = makeFixture({ modules: buildModules(), init: false });
+  return marks.some((m) => {
+    const to = fixture.modules.field.freePlace?.(ended, fixture.ctx, { x: m.x, y: m.y }, b.radius);
+    return to !== undefined && (to.x !== m.x || to.y !== m.y) && Math.sqrt((to.x - b.x) ** 2 + (to.y - b.y) ** 2) <= b.radius;
+  });
+}
+
+/**
  * THE HELPERS OF THE FIGHTS OF A RIDE, held (ENEMIES-bosses.md l.105 to l.108; the head of this file says the
  * clause whole): what is wrong, a line a fault, and what was seen, a line a fight. Asked by every level's
  * ride of the fighter and by a ride of another rider of this folder (queen-call-ride.test.ts).
  */
-export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[] } {
+export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[]; beside: string[] } {
   const level = ride.level;
   const clearance = data.number(CLEARANCE);
   const far = (ax: number, ay: number, bx: number, by: number): number => Math.sqrt((ax - bx) ** 2 + (ay - by) ** 2);
   const wrong: string[] = [];
   const said: string[] = [];
+  /** The lines of `wrong` that are EXPECTED FAIL D6's own: a helper born beside a told mark a solid covers. */
+  const besideMark: string[] = [];
   level.fights.forEach((fight, i) => {
     const cap = helperCapOf(fight.row);
     const most = ride.seen.mostHelpers[i] ?? NONE;
@@ -216,11 +250,15 @@ export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[] }
       else if (walled && tooNear) moved += ONE;
       else if (walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
       else if (!walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role) && movedOffSolid(b, ride.ended)) offSolid += ONE;
-      else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`);
+      else {
+        const line = `${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`;
+        wrong.push(line);
+        if (call !== undefined && besideCoveredMark(b, call.marks, ride.ended)) besideMark.push(line);
+      }
     }
     said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word, ${offSolid} moved off a solid of the field on the wall), the most at once ${most} of a cap of ${cap}`);
   });
-  return { wrong, said };
+  return { wrong, said, beside: besideMark };
 }
 
 /** The rides of this process by the level's place, so that a file with more describes rides once. */
@@ -401,11 +439,25 @@ export function landLevel(place: number): void {
       if (broods.size > NONE) expect(Math.max(...broods.values())).toBe(count);
     }, BED_MS);
 
-    it('the helpers of a fight: never more alive at once than the fight\'s cap, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the ring\'s wall', () => {
-      const { wrong, said } = helpersHeld(ride);
-      console.log(`  ${level.id}: ${said.join('; ')}`);
-      expect(wrong).toEqual([]);
-    }, BED_MS);
+    if (!HELPERS_OWED.includes(place)) {
+      it('the helpers of a fight: never more alive at once than the fight\'s cap, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the ring\'s wall', () => {
+        const { wrong, said } = helpersHeld(ride);
+        console.log(`  ${level.id}: ${said.join('; ')}`);
+        expect(wrong).toEqual([]);
+      }, BED_MS);
+    } else {
+      it.fails('EXPECTED FAIL D6 (game-plan/ENEMIES-bosses.md l.108 with ENEMIES-behaviours.md l.29; the cure is the boss roles builder, src/sim/boss/warlord.ts, entryMarks): the helpers of a fight: never more alive at once than the cap of the fight, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the wall of the ring', () => {
+        const { wrong, said } = helpersHeld(ride);
+        console.log(`  ${level.id}: ${said.join('; ')}`);
+        expect(wrong).toEqual([]);
+      }, BED_MS);
+
+      it('the helpers of a fight, what stands beside EXPECTED FAIL D6: nothing of the clause is wrong but a helper born at the free place of the field beside a told mark of its call where its body is not free', () => {
+        const { wrong, beside } = helpersHeld(ride);
+        console.log(`  ${level.id}: ${beside.length} of ${wrong.length} wrong helpers born beside a told mark a solid covers`);
+        expect(wrong.filter((w) => !beside.includes(w))).toEqual([]);
+      }, BED_MS);
+    }
 
     it('the named elites: every hazard a named elite makes carries the name of an attack the catalogue lists under its body, and stands by that card\'s numbers', () => {
       const held = elitesHeld(ride, number);

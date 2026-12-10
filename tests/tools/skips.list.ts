@@ -354,6 +354,14 @@
 // the scene builder's (src/scenes/level/model.ts). The owner of the cure takes the mark and the row out in the
 // sha of the cure.
 //
+// ADDED (Dec 10, 2026, the team of Land 3, on the join of trial t64, 932aadc7, by the lead's ruling lb66 and his
+// rule R47): 1 place new, an `it.fails` of tests/lands/la3/level.ts, EXPECTED FAIL D6 (the helpers of a fight:
+// a Warlord's call tells an entry mark under a solid of the field on the ring's wall and the guard is born at
+// the free place beside it; a fault that lay asleep, met by the rides of levels 4, 6 and 10 once the weapons'
+// head of that trial moved them). One place, three tests: the name is made for each level it stands on. The
+// cure is the boss roles builder's (src/sim/boss/warlord.ts, entryMarks), who takes the mark and the row out in
+// the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -365,6 +373,7 @@ export const KEPT = [
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'leaves no half clip when the encoder refuses the pictures, and says so with the encoder\\\'s words', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'refuses a clip of no picture before the encoder is started', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/lands/la3/level.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/ENEMIES-bosses.md l.108 with ENEMIES-behaviours.md l.29; the cure is the boss roles builder, src/sim/boss/warlord.ts, entryMarks): the helpers of a fight: never more alive at once than the cap of the fight, each a body of this land, each first seen the clearance from the rider, on a point of an entry mark told before or, in a fight whose kit says the wall or where the rider stood too near its mark, on the wall of the ring', owner: 'boss_roles_builder', lifts: 'the cure of entryMarks in src/sim/boss/warlord.ts (Land 3, D6); its row of the mappers list is the keeper to write' },
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/gate-leaving-game.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (the cure is scene_builder\\\'s, src/scenes/level/model.ts; O1082\\\'s order read for the boss\\\'s Runner: "he is drawn until he has crossed the threshold"): at the step he gets away the scene still lists him, going off', owner: 'scene_builder', lifts: 'O1082' },
