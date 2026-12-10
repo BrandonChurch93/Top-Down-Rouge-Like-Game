@@ -2,6 +2,37 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## MY THREE ROWS OF OWED rev 230, READ (the lead's wh6): NONE WAITS ON NOTHING; O1972 IS ANSWERED ON MAIN BY ANOTHER OWNER'S LOOK (Dec 9, 2026, 10:55 PM MT)
+
+No code, no test, no run: every line below is STATED (read by `git show` at main
+c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 and at the keeper's 8489affb, work/OWED.md), except where MEASURED.
+
+- O2406 (R48): built, c34b2394527eb681c56506ef46562345f6ab54ae, inside the screens app builder's one head
+  774bae59 (MEASURED 10:01 PM: `git merge-base --is-ancestor c34b2394 774bae59` exit 0). Waits on that head's
+  landing. MEASURED 10:52 PM: main c0a13e39 (landed 6:11 PM MT by its commit's time) is NOT under my head
+  (`git merge-base --is-ancestor c0a13e39 HEAD` exit 1); the main under it is 988badfc.
+- O1388: not owed, by the row's own words (rev b d379283e is under main).
+- O1972 (my two UNKNOWNs of Dec 7: does any look draw a trace behind a dive or an arrow; how it looks with
+  the word `sinceTurn`; no still made). ANSWERED ON MAIN, not by me:
+  - THE DIVE: yes. src/world/effects/falcons.ts (the effects painter's, rows O2234 and O2275; in the register at
+    src/world/effects/weapons.ts l.376, `storm_falcons`, base and evolved) lays a trace behind the bird in
+    flight and READS THE WORD: `const long = Math.min(item.arc, FALCONS.traceR * r)` (l.251), `arc` being the
+    scene's handing of `sinceTurn` on a flown circle (src/scenes/level/model.ts, shapeInto). Its head: "a trace
+    ... back along its way (never past the perch it left: `arc`)". Held by tests/world/effects/falcons.test.ts
+    l.303 ("never longer than it has flown (no trace on ground past the perch it left)"). NOT RUN by me.
+  - THE STILLS: made by the effects painter on the game's own built page and looked at by the lead (his report
+    on main, work/reports/effects_painter.md, the sections of Dec 9, 6:17 AM, 7:36 AM, 9:01 AM and 1:09 PM MT:
+    "ONE SHEET OF FOUR LEAVES OF THE GAME'S OWN STILLS FROM THE PACK", in assets-src/fx-falcon/proof/). NOT
+    LOOKED AT by me.
+  - THE LONGBOW'S ARROW: no trail, by its painter's own words (src/world/effects/starters.ts l.206: "It has
+    no trail: a copy of the arrow behind it reads as a second arrow").
+  - THE WILD HUNT (its flock's dives and its arrow): no painter on main (weapons.ts l.288: "OF THE PLAN'S
+    LIST NOT HERE TODAY: three of the six fusions (Stormward Snares, Frostfire Maelstrom, The Wild Hunt)"), so
+    the scene's stand-in draws its shapes' edges and no trace. That look is the effects painter's order (the
+    fusions, row O2234), not a row of mine.
+  MY PICK for the keeper: O1972 closes for the dive and the Longbow's arrow; what is left (the Hunt) is his
+  O2234 already.
+
 ## THE BOSS'S BLOCK THINNED OVER A BIG BODY (R48, the lead's sa24), AS THE SCREENS AND APP BUILDER'S HAND (Dec 9, 2026, 4:55 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moves (a drawing alone: nothing of it is written
