@@ -544,10 +544,10 @@
    774
   ],
   "p3-v2-recopen-1": [
-   971,
-   541,
-   1044,
-   631
+   974,
+   557,
+   1046,
+   639
   ],
   "p3-v2-rec-1": [
    1064,
@@ -837,5 +837,15 @@
    ]
   },
   "sayOfBody": "p2-v3-tell-2 is cut smaller by cut-keys.py by its BODY's factor (keys.json, `headOver`, `keys`; singles.json, `body`; my pick in the T51 hand-in, the lead's yes of Dec 6, 2026, 4:23 AM MT): its head is turned and the helm's table holds no factor of it. Its box here is the box as it stood on the key before the cut, CARRIED by code as the four above were (the same rule, keys/index.json before and after); the box before stands in `before` and in the hand-in d4409d1b."
+ },
+ "raised": {
+  "say": "p3-v2-recopen-1 is cut anew from original/t1_p3gasp.png (row O1650 (1); the lead's kp21 of Dec 10, 2026, 4:45 AM MT): its own raised head with the open mouth, as it was painted before the retake of Dec 5, laid back smaller by code and mended by the tool. Its box is read by the same eye on a grid of the new key's pixels (STATED, good to about three px): the back of the hair to the nose's tip, the top of the hair to the beard's tip. The box of the bowed head it replaces (971, 541, 1044, 631) stands in 9b52cb98. `walk` names the walk's two keys whose middle the bound of Dec 5 is laid on.",
+  "keys": [
+   "p3-v2-recopen-1"
+  ],
+  "walk": [
+   "p3-move-1",
+   "p3-move-2"
+  ]
  }
 }

@@ -260,16 +260,6 @@
     "p3-v2-rec-1": 1.102
    }
   },
-  "t3_p3recopenhead.png": {
-   "size": 1.025,
-   "agrees": 0.796,
-   "boxTall": 1.0185,
-   "boxBroad": 1.0414,
-   "row": "passed-in/p3-thrust-recopen-3.json",
-   "sizeOf": "p3-v2-recopen-1",
-   "yardstickSize": 1.025,
-   "yardstickAgrees": 0.658
-  },
   "t2_gates.png": {
    "size": 1.025,
    "agrees": 0.655,
@@ -314,6 +304,16 @@
    "bodyFit": 0.995,
    "polePassedIn": 486,
    "poleDrawn": 498
+  },
+  "t1_p3gasp.png": {
+   "size": 1.05,
+   "agrees": 0.733,
+   "boxTall": 1.0231,
+   "boxBroad": 1.0987,
+   "row": "passed-in/p3-recopen-gasp.json",
+   "sizeOf": "p3-v2-recopen-1",
+   "yardstickSize": 1.015,
+   "yardstickAgrees": 0.627
   }
  },
  "keys": {
@@ -1777,25 +1777,6 @@
    ],
    "stance": 139.5
   },
-  "p3-v2-recopen-1": {
-   "sheet": "original/t3_p3recopenhead.png",
-   "sheetSha256": "42ffa1af48354bcdad4a44a7fc2540603757ce66555f50f40d417fe493030bd9",
-   "sheetBox": [
-    665,
-    170,
-    1039,
-    675
-   ],
-   "factor": 1.10865,
-   "box": [
-    838,
-    540,
-    415,
-    560
-   ],
-   "stance": 162.5,
-   "takenOutPx": 299
-  },
   "gate1-3": {
    "sheet": "original/t2_gates.png",
    "sheetSha256": "23e3080973b4c7977c54ed61bc0c6165eebcd3e976e145f9fbb89097203b6eae",
@@ -2011,6 +1992,24 @@
     951
    ],
    "stance": 359.0
+  },
+  "p3-v2-recopen-1": {
+   "sheet": "original/t1_p3gasp.png",
+   "sheetSha256": "c0d61a5fe6311268ba7ec7fe80be706d1896aa829dfb00e9bb027b083ba9bcec",
+   "sheetBox": [
+    656,
+    167,
+    1042,
+    670
+   ],
+   "factor": 1.08225,
+   "box": [
+    837,
+    556,
+    418,
+    544
+   ],
+   "stance": 163.0
   }
  }
 }

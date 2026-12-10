@@ -11,6 +11,13 @@
 // head was retaken (boots-before.json, made by boots-before.py from the sha keys.json names), and a key named in
 // `takenOut` holds no paint in the place named there. Whether he then reads right is a picture's matter, judged on
 // the sheet. No number of the game is typed: each place and each count is read from the part's own files.
+//   Row O1650 (1), cured by one take on Dec 10 (the gasp): "does not match the approved picture: the open recovery's
+//   head was raised with the mouth open (the gasp); retaken with the walk's head laid on it is bowed, mouth shut. CURE:
+//   a later repaint of that key's face alone, mouth open, held to the bound 19.5 to 21.5 px broad." The take painted
+//   the place of O1650 (2) whole, so that key is named `mended` and the cut clears nothing of it: the two clauses
+//   under the horn's hold that, and that its head stands within the bound of the lead's ruling of Dec 5 (`within 5
+//   percent` of the walk's middle in breadth), read from the record of that day's head sheet and heads.json's boxes.
+//   Whether the mouth reads as a gasp is a picture's matter, judged on the sheet.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -28,9 +35,19 @@ const PAINT_ALPHA = 24;
 interface Canvas { width: number; height: number; footX: number; footY: number }
 interface Before { rows: number; reach: number; keys: Record<string, { from: string; first: number; columns: number[] }> }
 interface Place { columns: [number, number]; top: number; line: [[number, number], [number, number]] }
-interface Keys { canvas: Canvas; bootsOf?: { record: string; keys: Record<string, string> }; takenOut?: { keys: Record<string, Place> } }
-interface Index { keys: Record<string, { box: [number, number, number, number]; bootsSlide?: number; takenOutPx?: number }> }
-interface Heads { boxes: Record<string, [number, number, number, number]>; slid?: { was: Record<string, [number, number, number, number]> } }
+interface Sheet { figures: string[]; sizeOf?: string }
+interface Keys {
+  canvas: Canvas; sheets: Record<string, Sheet>; thrown: Record<string, string>;
+  bootsOf?: { record: string; keys: Record<string, string> };
+  takenOut?: { keys: Record<string, Place>; mended?: Record<string, { say: string; was: Place }> };
+}
+interface Index { keys: Record<string, { sheet: string; box: [number, number, number, number]; bootsSlide?: number; takenOutPx?: number }> }
+interface Heads {
+  boxes: Record<string, [number, number, number, number]>; slid?: { was: Record<string, [number, number, number, number]> };
+  raised?: { say: string; keys: string[]; walk: string[] };
+}
+/** The record of the head sheet of Dec 5 that laid the bound on this key's head: the share each way of the walk's middle in breadth. */
+const BOUND_RECORD = 'proof/head-sheet-p3-thrust-recopen.json';
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(DIR, rel), 'utf8')) as T;
 const alphaOf = (name: string): { width: number; at: (x: number, y: number) => number } => {
   const png = decodePng(readFileSync(join(DIR, 'keys', `${name}.png`))) as { width: number; height: number; data: Uint8Array };
@@ -77,7 +94,8 @@ describe('Castellan Vane, rows of the look list cured by the cut alone', () => {
     const keys = json<Keys>('keys.json');
     expect(keys.takenOut, 'keys.json names `takenOut`').toBeDefined();
     const named = Object.entries(keys.takenOut!.keys);
-    expect(named.length).toBeGreaterThan(0);
+    // a key whose place a later take painted whole is named `mended` and no longer here: the two lists together hold what the row named
+    expect(named.length + Object.keys(keys.takenOut!.mended ?? {}).length).toBeGreaterThan(0);
     for (const [name, place] of named) {
       const a = alphaOf(name);
       const [[x0, y0], [x1, y1]] = place.line;
@@ -88,6 +106,41 @@ describe('Castellan Vane, rows of the look list cured by the cut alone', () => {
       }
       expect(left, `${name}: pixels of cover left in the place`).toBe(0);
       expect(json<Index>('keys/index.json').keys[name]!.takenOutPx, name).toBeGreaterThan(0);
+    }
+  });
+
+  it('a key keys.json names `mended` under `takenOut` is cut from a take asked for it that no `thrown` names, the cut clears nothing of it, and the place as it was is kept (O1650)', () => {
+    const keys = json<Keys>('keys.json');
+    const index = json<Index>('keys/index.json').keys;
+    expect(keys.takenOut?.mended, 'keys.json names `takenOut.mended`').toBeDefined();
+    const mended = Object.entries(keys.takenOut!.mended!);
+    expect(mended.length).toBeGreaterThan(0);
+    for (const [name, rec] of mended) {
+      expect(Object.keys(keys.takenOut!.keys), name).not.toContain(name);
+      expect(rec.say.length, name).toBeGreaterThan(0);
+      expect(rec.was.columns[1], name).toBeGreaterThan(rec.was.columns[0]);
+      const file = index[name]!.sheet.split('/').pop()!;
+      expect(keys.sheets[file], `${name}: its sheet ${file} is a sheet of keys.json`).toBeDefined();
+      expect(keys.sheets[file]!.sizeOf, `${name}: ${file} was asked for it`).toBe(name);
+      expect(Object.keys(keys.thrown), name).not.toContain(file);
+      expect(index[name]!.takenOutPx, `${name}: the cut clears nothing of it`).toBeUndefined();
+    }
+  });
+
+  it('the head of a mended key, raised again, is as broad as the walk\'s middle within the bound of the head sheet\'s record, by heads.json\'s boxes (O1650)', () => {
+    const keys = json<Keys>('keys.json');
+    const heads = json<Heads>('heads.json');
+    const { bound } = json<{ bound: number }>(BOUND_RECORD);
+    expect(bound).toBeGreaterThan(0);
+    expect(heads.raised, 'heads.json names `raised`').toBeDefined();
+    expect((heads.raised!.say ?? '').length).toBeGreaterThan(0);
+    expect([...heads.raised!.keys].sort()).toEqual(Object.keys(keys.takenOut?.mended ?? {}).sort());
+    expect(heads.raised!.walk.length).toBeGreaterThan(0);
+    const broad = (k: string): number => heads.boxes[k]![2] - heads.boxes[k]![0];
+    const middle = heads.raised!.walk.map(broad).reduce((a, b) => a + b, 0) / heads.raised!.walk.length;
+    for (const k of heads.raised!.keys) {
+      expect(broad(k) / middle, `${k}: ${broad(k)} px of the key against the walk's middle ${middle}`).toBeGreaterThanOrEqual(1 - bound);
+      expect(broad(k) / middle, `${k}: ${broad(k)} px of the key against the walk's middle ${middle}`).toBeLessThanOrEqual(1 + bound);
     }
   });
 

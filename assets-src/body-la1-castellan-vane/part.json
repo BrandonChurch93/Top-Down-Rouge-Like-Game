@@ -412,11 +412,6 @@
       "from": "original/t1_p3thrust.png"
     },
     {
-      "name": "p3-v2-recopen-1",
-      "file": "keys/p3-v2-recopen-1.png",
-      "from": "original/t3_p3recopenhead.png"
-    },
-    {
       "name": "gate1-3",
       "file": "keys/gate1-3.png",
       "from": "original/t2_gates.png"
@@ -475,6 +470,11 @@
       "name": "p2-v6-strike-1",
       "file": "keys/p2-v6-strike-1.png",
       "from": "original/t2_p2bannerside.png"
+    },
+    {
+      "name": "p3-v2-recopen-1",
+      "file": "keys/p3-v2-recopen-1.png",
+      "from": "original/t1_p3gasp.png"
     },
     {
       "name": "edge-p1-open-1",
@@ -877,11 +877,6 @@
       "from": "original/t1_p3thrust.png"
     },
     {
-      "name": "edge-p3-v2-recopen-1",
-      "file": "edge/p3-v2-recopen-1.png",
-      "from": "original/t3_p3recopenhead.png"
-    },
-    {
       "name": "edge-gate1-3",
       "file": "edge/gate1-3.png",
       "from": "original/t2_gates.png"
@@ -940,6 +935,11 @@
       "name": "edge-p2-v6-strike-1",
       "file": "edge/p2-v6-strike-1.png",
       "from": "original/t2_p2bannerside.png"
+    },
+    {
+      "name": "edge-p3-v2-recopen-1",
+      "file": "edge/p3-v2-recopen-1.png",
+      "from": "original/t1_p3gasp.png"
     }
   ],
   "looks": [
@@ -1116,9 +1116,6 @@
         "p3-v2-rec": [
           "p3-v2-rec-1"
         ],
-        "p3-v2-recopen": [
-          "p3-v2-recopen-1"
-        ],
         "gate2": [
           "gate2-1",
           "gate2-2",
@@ -1134,6 +1131,9 @@
         ],
         "p2-v6-strike": [
           "p2-v6-strike-1"
+        ],
+        "p3-v2-recopen": [
+          "p3-v2-recopen-1"
         ]
       }
     }

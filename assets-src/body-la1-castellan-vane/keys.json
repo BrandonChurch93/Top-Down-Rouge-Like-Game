@@ -317,17 +317,6 @@
    ],
    "say": "its fourth figure was p3-v2-recopen-1 until Dec 5, 2026, 1:07 PM MT; that key's head stood a fifth broader than the walk's (the head strip) and the key is now cut from t3_p3recopenhead.png"
   },
-  "t3_p3recopenhead.png": {
-   "row": "passed-in/p3-thrust-recopen-3.json",
-   "figures": [
-    "yardstick",
-    "p3-v2-recopen-1",
-    "unused",
-    "unused"
-   ],
-   "sizeOf": "p3-v2-recopen-1",
-   "say": "the lead's word of Dec 5, 2026, 1:04 PM MT (p3-v2-recopen-1 alone next), the third take of three: the key's own figure passed in twice with a walk key's head laid on by code at two sizes (head-row.py), the key cut by the size of its own body; the second figure is the key; the third, laid smaller, is not used"
-  },
   "t2_gates.png": {
    "row": "passed-in/p2-five.json",
    "figures": [
@@ -379,6 +368,17 @@
    "sizeOf": "p2-v6-strike-1",
    "say": "THE BANNER'S STRIKE ASKED A SECOND TIME, ITS HEAD TURNED BY CODE (head-row.py, `p2-strike-turned`): the row is tell 4, the strike twice as it lay mirrored by the cut, and tell 1. In figure 2 the strike's OWN head was cut out, turned left for right about the collar's middle and made 1.14 times larger; in figure 3 tell 4's head was laid on. The tool mended the join of both. Figure 2 is the key (the head thrown back in the shout, as the strike was approved), cut by the size read on its own body (`sizeOf`); figure 3 came clean too and is not used.",
    "sizeBy": "pole"
+  },
+  "t1_p3gasp.png": {
+   "row": "passed-in/p3-recopen-gasp.json",
+   "figures": [
+    "yardstick",
+    "p3-v2-recopen-1",
+    "unused",
+    "unused"
+   ],
+   "sizeOf": "p3-v2-recopen-1",
+   "say": "THE OPEN RECOVERY'S GASP (row O1650 (1) of the list, its painter's own fault of Dec 5, 2026: `the open recovery's head was raised with the mouth open (the gasp); retaken with the walk's head laid on it is bowed, mouth shut`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT; head-row.py, `p3-recopen-gasp`): the row is the walk's two keys at the ends and the open recovery twice between them as it lay, the bowed head taken off whole and the key's OWN RAISED HEAD, as it was painted before the retake, laid back smaller by code at 0.81 and at 0.79. The key is cut by the size of its own body; the second figure is the key; the third, laid smaller, is not used. WORKING PICTURE."
   }
  },
  "redrawn": {
@@ -441,24 +441,28 @@
   }
  },
  "takenOut": {
-  "say": "A PLACE OF A KEY THE CUT CLEARS (row O1650 (2) of the list, its painter's own fault of Dec 5, 2026: `a black spur about 4 by 6 px of the game right of the beard, where the far shoulder's edge shows now the head is smaller`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). The open recovery's head was retaken smaller and the take left a black horn standing where the larger head had been. `columns`, `top`, `line`, px of the canvas: in each of the columns every pixel from the row `top` down to the line through the two points is cleared; what lies under the line stays, the shade between his beard and his shoulder. PICKS of its painter's eye on the key at eight times its pixels: the columns from the beard's edge to the pauldron's, the line from under the beard's tip to the pauldron's top. Nothing is painted in. The index says how many pixels went (`takenOutPx`); the cut stops if the place holds none. Held by tests/world/rider/vane-look-rows.test.ts.",
-  "keys": {
+  "say": "A PLACE OF A KEY THE CUT CLEARS (row O1650 (2) of the list, its painter's own fault of Dec 5, 2026: `a black spur about 4 by 6 px of the game right of the beard, where the far shoulder's edge shows now the head is smaller`; the lead's kp21 of Dec 10, 2026, 4:45 AM MT). The open recovery's head was retaken smaller and the take left a black horn standing where the larger head had been. `columns`, `top`, `line`, px of the canvas: in each of the columns every pixel from the row `top` down to the line through the two points is cleared; what lies under the line stays, the shade between his beard and his shoulder. PICKS of its painter's eye on the key at eight times its pixels: the columns from the beard's edge to the pauldron's, the line from under the beard's tip to the pauldron's top. Nothing is painted in. The index says how many pixels went (`takenOutPx`); the cut stops if the place holds none. Held by tests/world/rider/vane-look-rows.test.ts. `mended` (Dec 10, 2026): a key that held such a place and is cut anew from a take that painted the place whole; the cut clears nothing of it.",
+  "keys": {},
+  "mended": {
    "p3-v2-recopen-1": {
-    "columns": [
-     1041,
-     1065
-    ],
-    "top": 586,
-    "line": [
-     [
+    "say": "since Dec 10, 2026 this key is cut from t1_p3gasp.png (row O1650 (1), the gasp: its own raised head laid back smaller): the take painted the collar and the far shoulder whole beside the beard, so the cut clears no place of it. `was` is the place the cut cleared in the key of 9b52cb98, kept as the record.",
+    "was": {
+     "columns": [
       1041,
-      606
+      1065
      ],
-     [
-      1064,
-      612
+     "top": 586,
+     "line": [
+      [
+       1041,
+       606
+      ],
+      [
+       1064,
+       612
+      ]
      ]
-    ]
+    }
    }
   }
  },
@@ -495,6 +499,7 @@
   "t1_p3recopenhead.png": "the first take of the open recovery's head (passed-in/p3-thrust-recopen.png): the row left a ring of the old head round the laid one and the tool painted the head out to it, broader than the bound, with a gold streak over the hair",
   "t2_p3recopenhead.png": "the second take (passed-in/p3-thrust-recopen-2.png, the old head taken off whole): clean, but cut as the key its head read 21.7 px broad in the wide window by my box, a hair over the bound's 21.5",
   "t1_p2heads.png": "it held p2-v6-tell-2 alone (its own head made larger by code); that key was mirrored by the cut and is now cut from t1_p2bannerside.png, painted facing our right: no key is cut from this take any more",
-  "t3_p2heads.png": "it held p2-v6-strike-1 alone (its own head made larger by code); that key was mirrored by the cut and is now cut from t2_p2bannerside.png, painted facing our right: no key is cut from this take any more"
+  "t3_p2heads.png": "it held p2-v6-strike-1 alone (its own head made larger by code); that key was mirrored by the cut and is now cut from t2_p2bannerside.png, painted facing our right: no key is cut from this take any more",
+  "t3_p3recopenhead.png": "it held p3-v2-recopen-1 alone (the walk's head laid on by code, bowed, the mouth shut); that key is now cut from t1_p3gasp.png, its own raised head with the open mouth laid back smaller: no key is cut from this take any more"
  }
 }
