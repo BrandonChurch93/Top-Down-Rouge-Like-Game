@@ -45,6 +45,12 @@
     const W = A.width, H = A.height, a = A.data, b = B.data;
     const texts = items.map((it, n) => ({ it, n })).filter(({ it }) => it.kind === 'text' && /\S/.test(it.text) && it.alpha > 0);
     const inks = [];
+    // The thing each word stands on: the last thing drawn before it that holds the middle of its room (-1 where none).
+    const stands = {};
+    for (const { it, n } of texts) {
+      stands[n] = -1;
+      for (let q = n - 1; q >= 0 && stands[n] < 0; q -= 1) { const c = items[q]; if (c.kind !== 'text' && (c.alpha ?? 1) > 0 && c.rect.x <= it.rect.x + it.rect.width / 2 && c.rect.x + c.rect.width >= it.rect.x + it.rect.width / 2 && c.rect.y <= it.rect.y + it.rect.height / 2 && c.rect.y + c.rect.height >= it.rect.y + it.rect.height / 2) stands[n] = q; }
+    }
     for (const { it, n } of texts) {
       const m = Math.ceil(Math.max(6, 0.3 * it.sizePx));
       let x0 = Math.floor(it.rect.x - m), y0 = Math.floor(it.rect.y - m), x1 = Math.ceil(it.rect.x + it.rect.width + m), y1 = Math.ceil(it.rect.y + it.rect.height + m);
@@ -60,6 +66,10 @@
       for (let q = n - 1; q >= 0 && on < 0; q -= 1) { const c = items[q]; if (c.kind !== 'text' && (c.alpha ?? 1) > 0 && c.rect.x <= own.x + own.width / 2 && c.rect.x + c.rect.width >= own.x + own.width / 2 && c.rect.y <= own.y + own.height / 2 && c.rect.y + c.rect.height >= own.y + own.height / 2) on = q; }
       const under = on < 0 ? [] : texts.filter((t) => t.n < on).map((t) => t.it.rect).filter((r) => r.x < own.x + own.width && r.x + r.width > own.x && r.y < own.y + own.height && r.y + r.height > own.y);
       const off = (x, y) => on >= 0 && !(x >= items[on].rect.x && x < items[on].rect.x + items[on].rect.width && y >= items[on].rect.y && y < items[on].rect.y + items[on].rect.height) && under.some((r) => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height);
+      // A WORD LAID OVER THIS ONE'S ROOM (the same tooltip, read from under it; floor reader 9's measure of Dec 10, 2026: the row "Save status" of Settings'
+      // Save read by the ink of the tip "Save code copied."): the room of a word drawn later, where it lies on the thing that word stands on and that thing
+      // was drawn after this word, holds that word's ink and not this one's, inside this word's own room too.
+      const later = texts.filter((t) => t.n > n && stands[t.n] > n).map((t) => { const r = t.it.rect, c = items[stands[t.n]].rect; const lx = Math.max(r.x, c.x), ly = Math.max(r.y, c.y); return { x: lx, y: ly, width: Math.min(r.x + r.width, c.x + c.width) - lx, height: Math.min(r.y + r.height, c.y + c.height) - ly }; }).filter((r) => r.width > 0 && r.height > 0 && r.x < x1 && r.x + r.width > x0 && r.y < y1 && r.y + r.height > y0);
       // UNDER A SHADE (a filled shape that is no piece, part seen through, drawn after the word over its whole room): what is left of the light of the
       // word and of its ground is one less the shade's cover, of each shade in turn; the levels the measure asks of a letter and of a step of the paint
       // are that much lower, so the word is read as it would be with no shade.
@@ -79,6 +89,7 @@
       for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) {
         if (!inOwn(x + 0.5, y + 0.5) && others.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
         if (under.length > 0 && off(x + 0.5, y + 0.5)) continue;
+        if (later.length > 0 && later.some((r) => x + 0.5 >= r.x && x + 0.5 < r.x + r.width && y + 0.5 >= r.y && y + 0.5 < r.y + r.height)) continue;
         const p = (y * W + x) * 4;
         const dd = Math.max(Math.abs(a[p] - b[p]), Math.abs(a[p + 1] - b[p + 1]), Math.abs(a[p + 2] - b[p + 2]));
         if (dd <= thr) continue;
