@@ -75,7 +75,21 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect([r.width, r.height]).toEqual([windows[r.window]!.width, windows[r.window]!.height]);
     for (const [way, ride] of Object.entries(r.rides)) {
       expect(ride.lastTick, way).toBeGreaterThan(ride.firstStepTick);
-      // every tick from his first step to the ride's last was drawn or passed by the rules alone, and the page jumped none
+    }
+  });
+
+  it('the riding script asks the next tick short of a whole tick and fails where the page rides more than one tick at an asking; every tick of a ride was drawn or passed and none jumped', () => {
+    // RED FIRST (MEASURED Dec 10, 2026, 3:33 PM MT on the first rides' record): round, 55,197 ticks drawn and passed of 55,240.
+    const half = Number(one(/^const HALF = ([\d.]+);/m, rides));
+    expect(half).toBeGreaterThan(0);
+    expect(half).toBeLessThan(1);
+    expect(rides).toContain('}, [(tick + HALF) / hz, id]);');
+    expect(rides).toContain('const r1 = d.rideTo((t + half) / hzNow);');
+    expect(rides).not.toContain('(tick + 1) / hz');
+    expect(rides).not.toContain('(t + 1) / hzNow');
+    expect(rides).toContain('if (next === null && r.tick !== tick + 1) { jumped += r.tick - tick - 1;');
+    expect(rides).toContain('if (r1.tick !== t + 1) { jump += r1.tick - t - 1; t = r1.tick; why = \'jump\'; break; }');
+    for (const [way, ride] of Object.entries(record().rides)) {
       expect(ride.ticksJumped, way).toBe(0);
       expect(ride.ticksDrawn + ride.ticksPassed, way).toBe(ride.lastTick - ride.firstStepTick);
     }
