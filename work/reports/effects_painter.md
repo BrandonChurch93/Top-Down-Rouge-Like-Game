@@ -1,5 +1,38 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 10:53 PM MT: WHICH WEAPONS DRAW EACH FX PART OF THE SHARED PACK: A TABLE AND ITS TEST, FOR THE SHEETS BUILDER'S GROUPS (his ask of 10:43 PM); NOT HANDED IN (it rides in my one sha after B2)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): no look moves here; nothing is called finished.
+
+THE ASK: the lead ruled (3:42 PM, STATED by the sheets builder) that the pictures a weapon shows only while a run holds it go into groups of the shared pack. He asked me, for each of the 30 fx parts of the shared pack, which ids of src/data are the only things that make it drawn, or "always".
+
+THE FILE: `src/world/effects/held-by.json`, in the form he proposed: one line a part, a sorted list of ids of src/data/weapons.json (weapons and fusions), or the word "always". No frame, no painter and no pack moves; MANIFEST not moved; no stored ride moves.
+
+THE TABLE (MEASURED by the test's drive):
+- "always" (12): fx-bell (the storm mutation; the stone's ring), fx-bulwark (the slowed status), fx-censer (the blight mutation's curls), fx-frost, fx-greatsword (the holy mutation; the Hook's swing), fx-knife, fx-pulse, fx-quarrel, fx-rings, fx-rot (the death burst), fx-steel, fx-trail (the fire mutation).
+- one id: fx-cathedral cathedral_of_dawn; fx-comet comet_flail; fx-curse blight_curse; fx-glaive rime_glaive; fx-hatchet cinder_hatchets; fx-mire plague_mire; fx-stone rune_stones; fx-sunder knight_lance.
+- more: fx-eagle, fx-eaglebolt, fx-falcon: storm_falcons, the_wild_hunt. fx-fireball: cinder_hatchets, comet_flail, fireball, frostfire_maelstrom, pyre_nova. fx-flail: comet_flail, spiked_flail. fx-horn: frost_horn, frostfire_maelstrom. fx-lance: knight_lance, unbroken_charge. fx-longbow: longbow, the_wild_hunt. fx-maw, fx-snare: iron_snares, stormward_snares.
+
+THE TEST (`tests/world/effects/held-by.test.ts`, 6 clauses; RED first: 1 file failed for the missing table):
+1. the table names exactly the fx parts whose part.json says the shared pack; each list is of data ids, sorted, none twice, none empty;
+2. THE DRIVE: every line `installEffects` names and the two weapons held out of the register (`WAITS_ON_A_LOOK`), each painted on 4,000 seeded items (seed 20261202) of every shape, phase, form and word of weapons.ts, with a frame book that writes down who asked. Run with THREE books, because a painter falls back to another part's frame where its own is not held: one that answers every name; one of every fx part of assets-src; one of the shared pack's fx parts alone. No line asks a part it is not named for, and the ids seen asking each listed part EQUAL its list (a name too many fails as a name too few does);
+3. THE READING: the files of src/world/effects whose code names a listed part (by its word or by a constant that holds it, to the end of the chain) are the files I read for the table; a new file that names one fails the test until it is read;
+4. the keg's flash is not by fire (kegs.ts names fx-fireball/blast only under `KEG_FLASH.by === 'fire'`; today 'warm'): were it, fx-fireball would be "always";
+5. the blight line never falls back to the Curse's strike: fx-rot holds each frame it asks first, in the shared pack, and is "always"; and with fx-rot's frames taken out of the book the line DOES ask the strike (the row is not idle);
+6. no file of src/ outside src/world/effects names a frame of an fx part.
+
+FOUND WHILE BUILDING IT: mutations.ts still names the Curse's strike as the blight burst's fall-back "until the pack carries the part fx-rot". The pack carries it; the fall-back is dead code today and is why fx-curse stays the Curse's alone. Left as it is (a look of level 1 hangs on nothing here); clause 5 holds the reason.
+
+MEASURED (10:53 PM, the tree of this commit): tests/world/effects + the quick list: 63 files, 1,053 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0. No build, no whole list, no still job. Free disk 1,632 MB.
+
+MY PICKS (inside my piece, rule 24 (1)): (1) the flat form he proposed, in my folder, so the table moves in the commit that moves a painter; (2) "always" for a part that a mutation, a status, a foe or the stone's bounce draws, whatever else draws it; (3) an id is named for a part whatever its form: an evolved weapon keeps its id, and the Wild Hunt is named for the eagle's parts though it flies them in one form only (a name too many costs memory, a name too few an empty picture); (4) the two weapons whose looks wait are named now, so the table does not move when they leave the list; (5) fx-keg and fx-hoof are land 1's pack and are not in the table.
+
+WHAT A GROUP COULD STILL WIN, NOT ASKED AND NOT BUILT: fx-censer, fx-greatsword and fx-bell are "always" only for ONE frame each that a mutation or the Hook borrows. Their other frames are their weapon's alone; a cut of those borrowed frames into a part of their own would free the rest. That is a move of frames' names: the sheets builder's rule today is that no name moves, so I name it and leave it.
+
+NOT DONE: nothing of B2's rows (main is still c0a13e39 at 10:53 PM); the table is on my branch, not handed in.
+
 ## Dec 9, 2026, 10:40 PM MT: THE HUNT'S MARK: A FAULT OF ITS LAST TICK FOUND ON ITS OWN STILLS AND CURED, RED FIRST; A SHEET OF THE FADE BY THE GAME'S OWN PAINTER; NOT HANDED IN (it rides in my one sha after B2)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -9,9 +9,11 @@
 // game. A name too many costs memory alone. So where the form the scene will say is not known, the id is named.
 // HOW IT IS HELD:
 //  1. THE DRIVE: every line `installEffects` names, and the two weapons held out of the register, is handed a
-//     frame book that answers every name and writes down who asked, and is painted on seeded items of every shape,
-//     phase, form and word of weapons.ts. No line asks a frame of a part it is not named for; every id named for a
-//     part asks it.
+//     frame book that writes down who asked, and is painted on seeded items of every shape, phase, form and word of
+//     weapons.ts. No line asks a frame of a part it is not named for; every id named for a part asks it. THREE
+//     BOOKS, because a painter falls back to another part's frame where its own is not held: one that answers
+//     every name; one that holds the frames of every fx part of assets-src (a run of land 1); one that holds the
+//     shared pack's fx parts alone (a land with none of land 1's).
 //  2. THE READING: a drive finds what its items reach. So for every part with a list, the files of
 //     src/world/effects (dev/ apart) that name the part, by its word or by the constant that holds it, are written
 //     here; a new file that names one breaks this test, and its author reads the table.
@@ -53,12 +55,25 @@ function sharedParts(): string[] {
 // the drive's own count of items a line and its own seed: no number of the game
 const ITEMS_A_LINE = 4000;
 const SEED = 20261202;
-/** Who asked which part: a line's name -> its parts. */
-function drive(): Map<string, Set<string>> {
+/** The frames of the fx parts of assets-src, by each part's own part.json: every pack's, or the shared pack's alone. */
+function framesHeld(sharedAlone: boolean): Set<string> {
+  const out = new Set<string>();
+  for (const name of readdirSync(join(ROOT, 'assets-src'))) {
+    if (!name.startsWith('fx-')) continue;
+    let part: { part?: string; pack?: string; frames?: (string | { name?: string })[] };
+    try { part = JSON.parse(readFileSync(join(ROOT, 'assets-src', name, 'part.json'), 'utf8')); } catch { continue; }
+    if (!part.part || (sharedAlone && part.pack !== SHARED)) continue;
+    for (const f of part.frames ?? []) { const frame = typeof f === 'string' ? f : f.name; if (frame) out.add(`${part.part}/${frame}`); }
+  }
+  return out;
+}
+const BOOKS = ['every name', 'every fx part', 'the shared pack alone'] as const;
+/** Who asked which part: a line's name -> its parts. `held`: the frames the book holds; null: it answers every name. */
+function drive(held: Set<string> | null): Map<string, Set<string>> {
   const asked = new Map<string, Set<string>>();
   let who = 'while the lines were named';
   const note = (frame: string): void => { let s = asked.get(who); if (!s) { s = new Set(); asked.set(who, s); } s.add(frame.split('/')[0]!); };
-  const book: FrameBook = (name) => { note(name); return { wL: 1, hL: 1, ax: 0.5, ay: 0.5 }; };
+  const book: FrameBook = (name) => { note(name); return held && !held.has(name) ? null : { wL: 1, hL: 1, ax: 0.5, ay: 0.5 }; };
   const lines: { name: string; kind: string; look: string; form: string; painter: WorldPainter }[] = [];
   installEffects({ paint: (_pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter) => { lines.push({ name: `${kind} ${look} ${form}`, kind, look, form, painter }); }, frameInfo: book, ANY: '*' });
   // the weapons held out of the register until their looks are shown: they are named for their parts all the same
@@ -68,7 +83,7 @@ function drive(): Map<string, Set<string>> {
     for (const [form, painter] of Object.entries(l.forms ?? {})) lines.push({ name: `shape ${l.look} ${form}`, kind: 'shape', look: l.look, form, painter });
   }
   // every word weapons.ts tells a shape by: its exported lower-case words (the tell, the held form, the bolt, the mark, the ice, the fire, the shatter, and each that comes)
-  const words = Object.values(weaponWords).filter((v): v is string => typeof v === 'string' && /^[a-z]+$/.test(v));
+  const words = (Object.values(weaponWords) as unknown[]).filter((v): v is string => typeof v === 'string' && /^[a-z]+$/.test(v));
   const shapes = ['circle', 'ring', 'capsule', 'sector', 'box', 'cone'];
   const phases = ['tell', 'live', 'spent', 'reach', ...words];
   const forms = ['base', 'evolved', 'fusion', 'regular', 'elite', 'live', ''];
@@ -99,7 +114,16 @@ function filesNaming(part: string): string[] {
   const code = new Map(files.map((f) => [f, readFileSync(join(EFFECTS, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1')]));
   const holders = new Set<string>();
   const word = new RegExp(`['"\`]${part}(?:/[^'"\`]*)?['"\`]`);
-  for (const text of code.values()) for (const m of text.matchAll(new RegExp(`(?:const|let)\\s+([A-Z][A-Z0-9_]*)\\s*(?::[^=]+)?=\\s*['"\`]${part}['"\`]`, 'g'))) holders.add(m[1]!);
+  // a constant holds the word where what it is set to names the word, or a constant that holds it (LANCE_FRAMES of LANCE_PART): to the end
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const text of code.values()) {
+      for (const m of text.matchAll(/(?:const|let)\s+([A-Z][A-Z0-9_]*)\s*(?::[^=;]+)?=\s*([^;]*);/g)) {
+        if (holders.has(m[1]!)) continue;
+        if (word.test(m[2]!) || [...holders].some((h) => new RegExp(`\\b${h}\\b`).test(m[2]!))) { holders.add(m[1]!); grew = true; }
+      }
+    }
+  }
   const out: string[] = [];
   for (const [f, text] of code) {
     if (word.test(text) || [...holders].some((h) => new RegExp(`\\b${h}\\b`).test(text))) out.push(f);
@@ -112,11 +136,15 @@ function filesNaming(part: string): string[] {
  *  - open.ts holds the first weapons' painters and every part's word; index.ts hands each its setting.
  *  - kegs.ts names the Fireball's blast for a foe's keg under the word KEG_FLASH.by 'fire', which is not the game's
  *    (held below): were it, fx-fireball would be "always".
+ *  - mutations.ts names the Blight Curse's strike for the blight line's burst and stain WHERE THE BOOK HOLDS NO
+ *    FRAME OF fx-rot ("until the pack carries the part fx-rot"): the shared pack carries it and the table holds it
+ *    "always" (held below), so the strike is asked by the Curse alone; the drive's two books of real frames reach
+ *    no such ask.
  */
 const NAMED_IN: Record<string, string[]> = {
   'fx-cathedral': ['cathedral.ts'],
   'fx-comet': ['comet.ts'],
-  'fx-curse': ['open.ts'],
+  'fx-curse': ['mutations.ts', 'open.ts'],
   'fx-eagle': ['falcons.ts'],
   'fx-eaglebolt': ['falcons.ts'],
   'fx-falcon': ['falcons.ts'],
@@ -125,7 +153,7 @@ const NAMED_IN: Record<string, string[]> = {
   'fx-glaive': ['glaive.ts'],
   'fx-hatchet': ['hatchets.ts'],
   'fx-horn': ['maelstrom.ts', 'open.ts'],
-  'fx-lance': ['index.ts', 'starters.ts', 'unbroken.ts'],
+  'fx-lance': ['index.ts', 'starters.ts'],
   'fx-longbow': ['hunt.ts', 'starters.ts'],
   'fx-maw': ['snares.ts'],
   'fx-mire': ['mire.ts'],
@@ -148,21 +176,23 @@ describe('held-by.json: the weapons whose holding draws each fx part of the shar
   });
 
   it('THE DRIVE: no line asks a frame of a part it is not named for, and every id named for a part asks it', () => {
-    const asked = drive();
-    // nothing is asked while the lines are named: a frame is asked when it is laid
-    expect([...(asked.get('while the lines were named') ?? [])]).toEqual([]);
     const seen = new Map<string, Set<string>>();
-    for (const [who, parts] of asked) {
-      const [kind, look] = who.split(' ');
-      const weapon = kind === 'shape' && IDS.includes(look!) ? look! : null;
-      for (const part of parts) {
-        const by = TABLE[part];
-        // a part of a land's pack, or of a body's: not this table's
-        if (by === undefined) continue;
-        if (by === ALWAYS) continue;
-        expect(weapon, `${part} is asked by the line "${who}", which is no weapon's: the table must say "always"`).not.toBeNull();
-        expect(by, `${part} is asked by ${weapon}`).toContain(weapon);
-        let s = seen.get(part); if (!s) { s = new Set(); seen.set(part, s); } s.add(weapon!);
+    for (const which of BOOKS) {
+      const asked = drive(which === 'every name' ? null : framesHeld(which === 'the shared pack alone'));
+      // nothing is asked while the lines are named: a frame is asked when it is laid
+      expect([...(asked.get('while the lines were named') ?? [])], which).toEqual([]);
+      for (const [who, parts] of asked) {
+        const [kind, look] = who.split(' ');
+        const weapon = kind === 'shape' && IDS.includes(look!) ? look! : null;
+        for (const part of parts) {
+          const by = TABLE[part];
+          // a part of a land's pack, or of a body's: not this table's
+          if (by === undefined) continue;
+          if (by === ALWAYS) continue;
+          expect(weapon, `the book of ${which}: ${part} is asked by the line "${who}", which is no weapon's: the table must say "always"`).not.toBeNull();
+          expect(by, `the book of ${which}: ${part} is asked by ${weapon}`).toContain(weapon);
+          let s = seen.get(part); if (!s) { s = new Set(); seen.set(part, s); } s.add(weapon!);
+        }
       }
     }
     for (const [part, by] of Object.entries(TABLE)) {
@@ -182,6 +212,16 @@ describe('held-by.json: the weapons whose holding draws each fx part of the shar
 
   it('a foe\'s keg is not flashed by the Fireball\'s blast: the word that would make fx-fireball "always" is not the game\'s', () => {
     expect(KEG_FLASH.by).not.toBe('fire');
+  });
+
+  it('the blight line never falls back to the Curse\'s strike: the part fx-rot holds each frame it asks first, in the shared pack, and is held "always"', () => {
+    expect(TABLE['fx-rot']).toBe(ALWAYS);
+    const shared = framesHeld(true);
+    for (const frame of ['splash-burst', 'splash-whole', 'splash-sink', 'stain']) expect(shared, frame).toContain(`fx-rot/${frame}`);
+    // and with fx-rot's frames taken out of the book the mutation's lines DO ask the strike: the row of the reading is not idle
+    const without = new Set([...framesHeld(false)].filter((f) => !f.startsWith('fx-rot/')));
+    const asked = drive(without);
+    expect([...asked].filter(([, parts]) => parts.has('fx-curse')).map(([who]) => who.split(' ')[1]).filter((look) => look !== 'blight_curse').length).toBeGreaterThan(0);
   });
 
   it('no file of src/ outside src/world/effects names a frame of an fx part', () => {
