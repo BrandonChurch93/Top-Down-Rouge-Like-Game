@@ -1,10 +1,12 @@
 // The controller: the standard mapping of the Gamepad API read once per step, into steering and intents
 // (game-plan/GAME-PLAN-settings.md l.276 to l.295, Xbox labels). A button is an intent on its fresh press only.
-import { settingNumber } from '../../data/index';
+// The buttons of the rows of the controller's list of Remap keys (l.309) are read from what the app holds of
+// them and, for a row it holds nothing of, from the plan's own tables.
+import { planTable, settingNumber } from '../../data/index';
 import { STEER_GRID } from '../../sim/contract/index';
-import type { Bindings } from '../../ui/binders/remap_keys';
+import type { Bindings, Keys } from '../../ui/binders/remap_keys';
 import type { Intent } from './intents';
-import { PLAN_KEYS, TURN_WAYS, capsIn, planKeyRows, turnCaps } from './keyboard';
+import { PLAN_KEYS, PLAN_MAP, QUICKS, ROW, TURN_WAYS, capsIn, planKeyRows } from './keyboard';
 
 /** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
 export const PAD = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
@@ -37,6 +39,62 @@ export function padPlace(cap: string, family?: string): number | null {
   return null;
 }
 
+/**
+ * The word of the cap a button bears, by its place, in a family of caps: what `padPlace` reads, read back. The
+ * Xbox label where no family is named or the family has no column in the plan's table; a PlayStation face by
+ * the mark its composed cap bears. Null for a place the plan gives no label (l.269): a button no cap shows.
+ */
+export function padCap(place: number, family?: string): string | null {
+  const label = Object.entries(LABEL).find(([, at]) => at === place)?.[0];
+  if (label === undefined) return null;
+  const xbox = planKeyRows(PLAN_KEYS.controller);
+  const column = family === undefined ? -1 : planKeyRows(family).at;
+  if (column < 0 || column === xbox.at) return label;
+  const word = capsIn(xbox.rows.find((r) => capsIn(r[xbox.at])[0] === label)?.[column])[0];
+  if (word === undefined) return label;
+  return Object.entries(FACE_MARKS).find(([, name]) => name === word)?.[0] ?? word;
+}
+
+/**
+ * The rows of the controller's list the plan's table of the logical actions names a button of (l.260 to l.263,
+ * l.266), each by the words its row of that table is told by: `Hold` is the row "Previous tab / Hold".
+ */
+const PLAN_ROW: Readonly<Record<string, string>> = {
+  [ROW.pause]: 'Pause', [ROW.reroll]: 'Reroll', [ROW.banish]: 'Banish', [ROW.hold]: 'Hold', [ROW.skip]: 'Skip', [ROW.previousTab]: 'Previous tab', [ROW.nextTab]: 'Next tab',
+};
+/** The plan's table of the default map (l.276 to l.295): the head of its controller's column, the words of the action of the row of the Title and Main (l.291), and how that row's cell names the button that opens the Settings. */
+const PLAN_OPENS = { controller: 'Controller', action: 'open Settings', cell: /`([^`]+)` opens Settings/ } as const;
+/** The Xbox label of the button that opens the Settings on the Title and on Main (l.291: "`Menu` opens Settings"), read from the data. */
+function planOpens(): string | undefined {
+  const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.includes(PLAN_MAP.action) && t.header.includes(PLAN_MAP.keyboard));
+  const row = table?.rows.find((r) => r[table.header.indexOf(PLAN_MAP.action)]?.includes(PLAN_OPENS.action) === true);
+  return PLAN_OPENS.cell.exec(row?.[table!.header.findIndex((h) => h.startsWith(PLAN_OPENS.controller))] ?? '')?.[1];
+}
+const OWN_BUTTONS = new Map<string, Keys>();
+/**
+ * THE ROWS' OWN BUTTONS: the button each row of the controller's list has with nothing set (l.309: "the same
+ * actions less the four Move rows, one slot each"), by the word of its cap in a family of caps (none named: the
+ * Xbox labels, l.269), as the composed lists bear them (tests/app/remap-pad-played.test.ts holds every row to
+ * the caps of every composed list). What the list shows, and what a first button set starts from.
+ * Read from the plan as src/data carries it: the table of the logical actions (l.256 to l.266) for Pause, the
+ * hand's four tools, the tabs and the turn; the default map's row of the Title and Main (l.291) for Open
+ * Settings; the quick picks have no button (l.281 names keys alone).
+ */
+export function ownButtons(family?: string): Keys {
+  const known = OWN_BUTTONS.get(family ?? '');
+  if (known !== undefined) return known;
+  const xbox = planKeyRows(PLAN_KEYS.controller);
+  const cap = (label: string | undefined): string | null => (label === undefined || LABEL[label] === undefined ? null : padCap(LABEL[label], family));
+  const of = (head: string): (string | null)[] => [cap(capsIn(xbox.rows.find((r) => r[0]?.includes(head) === true)?.[xbox.at])[0])];
+  const keys: Record<string, (string | null)[]> = {};
+  for (const [action, head] of Object.entries(PLAN_ROW)) keys[action] = of(head);
+  for (const quick of QUICKS) keys[quick] = [null];
+  for (const way of TURN_WAYS) keys[way.action] = of(way.plan);
+  keys[ROW.openSettings] = [cap(planOpens())];
+  OWN_BUTTONS.set(family ?? '', keys);
+  return keys;
+}
+
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[] }
 
 /** `aim`: the right stick's lean after the dead zone, nothing inside it (BALANCE-feel.md l.281: the radial dead zone "on both sticks"); the page's facing reads it (src/app/inputs/face.ts). */
@@ -54,13 +112,34 @@ export class PadReader {
   private back = false;
   /**
    * `onPause`: the screen has tabs the shoulders switch (Pause; the Settings, GAME-PLAN-settings.md l.297).
-   * `bindings`: what the app holds of the buttons the player set (Remap keys); absent, or an action it does
-   * not name: the plan's own button. Read for the turn alone.
+   * `bindings`: what the app holds of the buttons the player set (Remap keys) and of the family of the caps;
+   * absent, or a row it does not name: the row's own button (`ownButtons`).
+   * `listen`: a slot of Remap keys listens (l.309, "Press a button, or B to cancel"): the next button that
+   * bears a cap is the slot's, handed by the word of its cap in the family held.
+   *
+   * WHAT STAYS FIXED (l.309: "the sticks, the D-pad, `A` and `B` stay fixed"; "controller `A` Confirm and `B`
+   * Back stay fixed in menus"): `A` confirms and `B` is the way back off the ride, whatever listens and
+   * whatever a row holds; on the ride `B` pauses as it did (l.280, "`Menu` or `B`"; the row Pause holds the
+   * other one). Neither is handed to a slot, nor the D-pad; the sticks are no buttons.
+   * PICK (l.309 names no list of the buttons a slot may take): a button is handed where the plan gives its
+   * place a label (l.269; `padCap`), so the cap shows a word the plan writes; any other button of the
+   * controller is handed to no slot, and the prompt stays.
+   * PICK (l.266 and l.291: the plan gives `Menu` to Pause and to Open Settings; the list bears it on both
+   * rows): a button that is both rows' says the two in one intent, and the taker knows which the screen takes
+   * (./intents, `settings`). Open Settings is read off the ride alone.
+   * PICK (l.281 gives the controller no quick pick; the list's three rows are empty): a button set on one says
+   * the quick pick off the ride; the hand alone takes it (./intents).
    */
-  read(pad: PadLike, ride: boolean, onPause: boolean, bindings?: Bindings): PadRead {
+  read(pad: PadLike, ride: boolean, onPause: boolean, bindings?: Bindings, listen = false): PadRead {
     const dead = settingNumber('gamepad_deadzone');
     const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
     const fresh = (i: number): boolean => down(i) && this.was[i] !== true;
+    const family = bindings?.prompts;
+    /** A fresh press of a button of a row: the ones the app holds of it (a slot may hold none), else the row's own. */
+    const plays = (action: string): boolean => (bindings?.controller?.[action] ?? ownButtons(family)[action] ?? []).some((cap) => {
+      const place = cap === null ? null : padPlace(cap, family);
+      return place !== null && fresh(place);
+    });
     const intents: Intent[] = [];
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
@@ -84,29 +163,45 @@ export class PadReader {
       this.was = pad.buttons.map((b) => b.pressed);
       return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, aim, intents, active };
     }
-    if (fresh(PAD.menu)) intents.push({ kind: 'pause' });
-    if (fresh(PAD.b)) intents.push({ kind: ride ? 'pause' : 'back' });
-    if (!ride) {
-      if (fresh(PAD.a)) intents.push({ kind: 'confirm' });
-      if (fresh(PAD.x)) intents.push({ kind: 'reroll' });
-      if (fresh(PAD.y)) intents.push({ kind: 'banish' });
-      if (fresh(PAD.lb)) intents.push(onPause ? { kind: 'tab', step: -1 } : { kind: 'hold' });
-      if (fresh(PAD.rb)) intents.push(onPause ? { kind: 'tab', step: 1 } : { kind: 'skip' });
-      // The turn of the figure on its plinth (l.264, l.265; l.295: "`LT` and `RT` step 45 deg left/right
-      // (single-press ...)"): a fresh press, one step; which screen shows a plinth is the taker's (./intents).
-      // PICK (l.295, "single-press digital"): a trigger is down when the standard mapping says its button is
-      // `pressed`; no depth of the trigger is read, the plan and the data naming none for the turn.
-      for (const way of TURN_WAYS) {
-        const places = turnCaps(way, bindings?.controller, PLAN_KEYS.controller).map((cap) => padPlace(cap, bindings?.prompts));
-        if (places.some((place) => place !== null && fresh(place))) intents.push({ kind: 'turn', step: way.step });
-      }
-      // The focus: the D-pad's fresh press, or the stick past the dead zone after it was at rest.
+    // The focus: the D-pad's fresh press, or the stick past the dead zone after it was at rest.
+    const focus = (): void => {
       const lean = Math.abs(x) >= Math.abs(y) ? Math.sign(x) : Math.sign(y);
       const pressed = fresh(PAD.right) || fresh(PAD.down) ? 1 : fresh(PAD.left) || fresh(PAD.up) ? -1 : 0;
       // Left and Right are told apart from Up and Down: a slider in focus takes them (GAME-PLAN-settings.md l.297).
       const sideways = fresh(PAD.right) || fresh(PAD.left);
       if (pressed !== 0) intents.push(sideways ? { kind: 'focus', step: pressed, across: true } : { kind: 'focus', step: pressed });
       else if (len > 0 && this.stickWas === 0 && lean !== 0) intents.push(Math.abs(x) >= Math.abs(y) ? { kind: 'focus', step: lean > 0 ? 1 : -1, across: true } : { kind: 'focus', step: lean > 0 ? 1 : -1 });
+    };
+    if (listen) {
+      // l.309: `B` cancels the capture and `A` confirms; the first other button that bears a cap is the slot's.
+      const fixed: readonly number[] = [PAD.a, PAD.b, PAD.up, PAD.down, PAD.left, PAD.right];
+      if (fresh(PAD.b)) intents.push({ kind: 'back' });
+      else if (fresh(PAD.a)) intents.push({ kind: 'confirm' });
+      else {
+        const key = pad.buttons.map((_, i) => (fixed.includes(i) || !fresh(i) ? null : padCap(i, family))).find((cap) => cap !== null);
+        if (key !== undefined && key !== null) intents.push({ kind: 'heard', key });
+      }
+      focus();
+    } else {
+      const pauses = plays(ROW.pause), opens = !ride && plays(ROW.openSettings);
+      if (opens) intents.push(pauses ? { kind: 'settings', pause: true } : { kind: 'settings' });
+      else if (pauses) intents.push({ kind: 'pause' });
+      if (fresh(PAD.b)) intents.push({ kind: ride ? 'pause' : 'back' });
+    }
+    if (!ride && !listen) {
+      if (fresh(PAD.a)) intents.push({ kind: 'confirm' });
+      QUICKS.forEach((row, position) => { if (plays(row)) intents.push({ kind: 'quick', position }); });
+      if (plays(ROW.reroll)) intents.push({ kind: 'reroll' });
+      if (plays(ROW.banish)) intents.push({ kind: 'banish' });
+      // The shoulders' two rows a way (l.262, l.263): the tabs where the screen has them, the hand's tools elsewhere.
+      if (onPause ? plays(ROW.previousTab) : plays(ROW.hold)) intents.push(onPause ? { kind: 'tab', step: -1 } : { kind: 'hold' });
+      if (onPause ? plays(ROW.nextTab) : plays(ROW.skip)) intents.push(onPause ? { kind: 'tab', step: 1 } : { kind: 'skip' });
+      // The turn of the figure on its plinth (l.264, l.265; l.295: "`LT` and `RT` step 45 deg left/right
+      // (single-press ...)"): a fresh press, one step; which screen shows a plinth is the taker's (./intents).
+      // PICK (l.295, "single-press digital"): a trigger is down when the standard mapping says its button is
+      // `pressed`; no depth of the trigger is read, the plan and the data naming none for the turn.
+      for (const way of TURN_WAYS) if (plays(way.action)) intents.push({ kind: 'turn', step: way.step });
+      focus();
     }
     // The stick's rest is kept through the ride too (game-plan/GAME-PLAN-settings.md l.281: "D-pad or Left Stick
     // (neutral-reset)"): a stick that was leaning when a screen opened moves no focus until it has been at rest.
