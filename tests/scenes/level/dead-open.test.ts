@@ -67,6 +67,8 @@ const OPEN_AND_NOT_THE_STAND = ['recovery', 'wallStun'] as const;
 interface Death {
   /** What the body's living item said at each living tick, the last of them its last: the bit, and its word of state. */
   living: { open: boolean; state: string | undefined }[];
+  /** The two ticks of its state the living item said at each living tick: the state's first tick and its end. */
+  ticks: { stateSince: number | undefined; until: number | undefined }[];
   /** Its dead item at the tick of its death, at each of two pictures, and at a tick after. */
   dead: DrawItem[];
 }
@@ -79,6 +81,7 @@ interface Death {
 function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (one: Enemy) => void = () => {}): Death {
   const { state, model, one } = fightOf(who);
   const living: Death['living'] = [];
+  const ticks: Death['ticks'] = [];
   for (const word of said) {
     state.clock.tick++;
     state.boss!.open = word !== false;
@@ -89,6 +92,7 @@ function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (on
     expect(it, 'the living body is listed').toBeDefined();
     expect(it!.deadAt).toBeUndefined();
     living.push({ open: (it!.flags & FLAG.open) !== 0, state: it!.state });
+    ticks.push({ stateSince: it!.stateSince, until: it!.until });
   }
   state.clock.tick++;
   const killed: SimEvent = { type: 'enemyKilled', tick: state.clock.tick, id: one.id, body: one.body, form: one.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...one.pos } };
@@ -107,8 +111,18 @@ function deathAfter(who: Big, said: Said[], atDeath: boolean | null, before: (on
   state.clock.tick++;
   model.tick(state, []);
   find(0);
-  return { living, dead };
+  return { living, ticks, dead };
 }
+
+/** How long before a living tick the act of the test's body began, and how long after it the act is to end, in ticks. The test's own, no number of the game. */
+const BEGAN_TICKS = 7;
+const ENDS_TICKS = 40;
+/**
+ * The act the rules write on the fight's body in a phase (src/sim/boss/index.ts, showFight: the phase's state,
+ * its first tick and its end): one that began BEGAN_TICKS before `tick` and ends ENDS_TICKS after it. The
+ * tests hand it the count of the living tick, so each living tick says two ticks of its own.
+ */
+const actAt = (tick: number): NonNullable<Enemy['act']> => ({ state: 'recover', since: tick - BEGAN_TICKS, until: tick + ENDS_TICKS, card: 'a test', dir: { x: 0, y: 0 } });
 
 const isOpen = (it: DrawItem): boolean => (it.flags & FLAG.open) !== 0;
 
@@ -183,6 +197,63 @@ describe('the dead item of a giant, a boss and a lord: the bit of its opening', 
       expect(it.stateSince).toBeUndefined();
       expect(it.until).toBeUndefined();
       expect(it.card).toBeUndefined();
+    }
+  }, TEST_MS);
+});
+
+describe('the dead item of a giant, a boss and a lord that says the bit of its opening says the two ticks of that state (the lead\'s ct46 of Dec 10, 2026, 2:02 AM MT; src/contracts/world.ts at the contract builder\'s 30474365, l.415 to l.423)', () => {
+  it.each(BIG)('a %s killed in its stand open: its dead item says `stateSince` and `until` as its living item said them at its last living tick, at every picture it is listed, whether the fight is open, shut or gone on the tick of the death; no card comes with them', (who) => {
+    for (const atDeath of [true, false, null]) {
+      let now = 0;
+      const { living, ticks, dead } = deathAfter(who, [STATE_OPENING, STATE_OPENING], atDeath, (one) => { now++; one.act = actAt(now); });
+      expect(living[1]).toEqual({ open: true, state: STATE_OPENING });
+      // The living item said its act's two ticks, other ones at each tick (or this proves nothing).
+      const last = ticks[1]!;
+      expect(last.stateSince).toBeDefined();
+      expect(last.until).toBeDefined();
+      expect(last.until! - last.stateSince!).toBe(BEGAN_TICKS + ENDS_TICKS);
+      expect(ticks[0]).not.toEqual(last);
+      for (const it of dead) {
+        expect(isOpen(it)).toBe(true);
+        expect({ stateSince: it.stateSince, until: it.until }, `the fight on the tick of the death: ${String(atDeath)}`).toEqual(last);
+        expect(it.state).toBeUndefined();
+        expect(it.card).toBeUndefined();
+      }
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('a %s killed aloft in its stand open says the word `aloft` and the same two ticks', (who) => {
+    let now = 0;
+    const { ticks, dead } = deathAfter(who, [false, STATE_OPENING], false, (one) => { now++; one.pose = POSE_ALOFT; one.act = actAt(now); });
+    for (const it of dead) {
+      expect(it.state).toBe(DEAD_ALOFT);
+      expect(isOpen(it)).toBe(true);
+      expect({ stateSince: it.stateSince, until: it.until }).toEqual(ticks[1]);
+      expect(it.card).toBeUndefined();
+    }
+  }, TEST_MS);
+
+  it.each(BIG)('CONTROL: a %s whose living item said no tick at its last living tick says none dead, with the bit; and one that says no bit says none, though its living item said them', (who) => {
+    // No act on its last living tick: the bit, and no tick.
+    let now = 0;
+    const none = deathAfter(who, [STATE_OPENING, STATE_OPENING], true, (one) => { now++; one.act = now === 1 ? actAt(now) : undefined; });
+    expect(none.ticks[0]!.stateSince).toBeDefined();
+    expect(none.ticks[1]).toEqual({ stateSince: undefined, until: undefined });
+    for (const it of none.dead) {
+      expect(isOpen(it)).toBe(true);
+      expect(it.stateSince).toBeUndefined();
+      expect(it.until).toBeUndefined();
+    }
+    // An open recovery, a wall stun, a fight not open: no bit, and no tick.
+    for (const word of [...OPEN_AND_NOT_THE_STAND, false] as Said[]) {
+      now = 0;
+      const other = deathAfter(who, [STATE_OPENING, word], true, (one) => { now++; one.act = actAt(now); });
+      expect(other.ticks[1]!.stateSince).toBeDefined();
+      for (const it of other.dead) {
+        expect(isOpen(it)).toBe(false);
+        expect(it.stateSince, String(word)).toBeUndefined();
+        expect(it.until, String(word)).toBeUndefined();
+      }
     }
   }, TEST_MS);
 });
