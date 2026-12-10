@@ -11994,6 +11994,11 @@
       "source": "rules"
     },
     {
+      "key": "body",
+      "name": "lastUp.body",
+      "source": "rules"
+    },
+    {
       "key": "weapon",
       "name": "weaponLaidDown",
       "source": "rules"

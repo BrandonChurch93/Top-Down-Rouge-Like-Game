@@ -109,7 +109,7 @@
         }
       ],
       "whereLines": [
-        8
+        7
       ]
     },
     "B045": {
@@ -137,7 +137,7 @@
         }
       ],
       "whereLines": [
-        15
+        14
       ]
     },
     "B180": {
@@ -189,7 +189,7 @@
         }
       ],
       "whereLines": [
-        10
+        9
       ]
     },
     "B331": {
@@ -222,8 +222,8 @@
         }
       ],
       "whereLines": [
-        11,
-        12
+        10,
+        11
       ]
     },
     "B368": {
@@ -239,7 +239,7 @@
         }
       ],
       "whereLines": [
-        13
+        12
       ]
     },
     "B384": {
@@ -255,7 +255,7 @@
         }
       ],
       "whereLines": [
-        9
+        8
       ]
     },
     "B391": {
@@ -331,7 +331,7 @@
         }
       ],
       "whereLines": [
-        14
+        13
       ]
     },
     "E027": {
@@ -355,7 +355,7 @@
     "E032": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind under the ground comes up",
       "line": 158
     },
     "E033": {
@@ -373,19 +373,19 @@
     "E097": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind under the ground comes up",
       "line": 223
     },
     "E098": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind under the ground comes up",
       "line": 224
     },
     "E099": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind under the ground comes up",
       "line": 225
     },
     "M001": {
@@ -430,8 +430,8 @@
         }
       ],
       "whereLines": [
-        22,
-        23
+        21,
+        22
       ]
     },
     "S001": {
@@ -555,7 +555,7 @@
         }
       ],
       "whereLines": [
-        16
+        15
       ]
     },
     "W043": {
@@ -583,7 +583,7 @@
         }
       ],
       "whereLines": [
-        17
+        16
       ]
     },
     "W058": {
@@ -599,7 +599,7 @@
         }
       ],
       "whereLines": [
-        18
+        17
       ]
     },
     "X007": {
@@ -615,7 +615,7 @@
         }
       ],
       "whereLines": [
-        19
+        18
       ]
     },
     "X008": {
@@ -631,7 +631,7 @@
         }
       ],
       "whereLines": [
-        20
+        19
       ]
     },
     "X009": {
@@ -647,7 +647,7 @@
         }
       ],
       "whereLines": [
-        21
+        20
       ]
     }
   },

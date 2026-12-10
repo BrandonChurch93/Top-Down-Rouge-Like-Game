@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 7:57 AM MT: a loop that starts as a body goes under the ground ends when the LAST body of its kind under the ground comes up (a new trigger `lastUp.body`), asked by the sound's builder. THE DATA SET MOVES: `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871` to `b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6`. THIS HEAD IS RED WITHOUT THE SOUND'S SIDE and is named to its builder alone: he hands the lead the green join.
+
+**Why.** STATED (the sound's builder, 7:46 AM MT, MEASURED by him on main 57b00891): a burrower's travel loop (E032, E097, E098, E099) is one voice a kind, and the data ended it at `enemyBeat <body>|surface`, the FIRST body's coming up, so the loop was cut while others of its kind were still under the ground ("E032 38 times on one kept ride of LA2.5, E099 35 times on LA5.6").
+
+**What.** `pipeline/sound-triggers.where.tsv` l.47: a trigger `lastUp.body`, source `rules`, key `body`, no one event (it is told by the sound from two events of the rules, as `weaponLaidDown` is). `pipeline/lib/soundends.mjs`: the four loops end at `lastUp.body` by the body's key, then at `lastGone.body`, then with the run; the word row `surface` of `pipeline/sound-ends.where.tsv` is gone with its last reader. Made by the tool: `src/data/sound-ends.json`, `src/data/sound-triggers.json` and `.ts`, their provenance, the MANIFEST.
+
+**MEASURED.** Red first (the commit before): `node --test pipeline/tests/soundends.test.mjs` 6 of 7. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 317 of 317; the three lists of unread (data, settings, words) exit 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 141 files green.
+
+**RED HERE, the sound's side to cure, as its builder foretold.** `npx tsc --noEmit -p .` exit 1 in his files alone: src/sound/low.ts l.24 and tests/sound/elite.test.ts (5 places), where his own list of trigger names holds no `lastUp.body` yet. tests/sound/ends.test.ts 2 red and tests/sound/pairing.test.ts 2 red: MEASURED, the same four tests were red on bb6ccb08 before this commit (the sound's side of O2601 and O2602, M014 and S027, lies in the weapons' helper's 1344fdf2 and not under this line); this head adds the four loops to the lines that differ in ends.test.ts (5 before, 9 now: his maker still ends the four at `surface`).
+
+**NOT DONE.** The sound's side (src/sound/signals.ts says the trigger; his maker and his list of names): his. The whole npm test and the stored rides: not run.
+
 ## Dec 10, 2026, 7:08 AM MT: the attack that may follow a lord's card is a named word of the data (views.lordWords, `followUp`), built for the builder of the lords of lands 5 to 8 (the map's rows O2543 and O2544). This line holds the list's upkeep (488c76d8) and the body that comes in files (463a1da1) under it. THE DATA SET MOVES: `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477` to `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871`.
 
 **Why.** STATED (the land rules' builder, 6:54 AM MT): "the follow-up's word comes as a named word of the data ... for each of the three cards the follow-up's code under one name, read by a reader that stops by name where the row is not there". MEASURED: FOUR cards of game-plan/ENEMIES-lords.md say "if followed by" (l.356 D6, l.523 A5, l.633 G7, l.744 R8), and four files read it by a pattern of their own (src/sim/boss/lords/pharaoh.ts l.372, monarch.ts l.262, queen.ts l.376, archon.ts l.544).
