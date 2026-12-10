@@ -2,6 +2,39 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O1344, BY THE ENEMIES' BUILDER'S YES: THE FIGURE THE ROW HELD BACK. SECONDS 40 TO 60 OF LA1.1 AFTER THE PACK'S RULE: NO PURSUING PAIR UNDER THE DISTANCE (Dec 10, 2026, 12:01 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. A scratch measure: no src, no test, no commit but this record. The whole `npm test` was NOT RUN.
+
+THE YES (the enemies' builder's mail of 12:00 PM MT): "YES, your O1344 figure as you wrote it at 11:56 (LA1.1, seconds 40
+to 60, the pursuing pairs under enemy_sep_factor, main and 1b7666af; a scratch measure, the figures to me)."
+WHAT WAS HELD BACK (his record l.1455 to l.1461; src/sim/enemies/pack.ts, its header): before the pack's rule, "26 to 41
+pursuing pairs under the 0.90 at every tick of seconds 40 to 60, the least 0.63 of the radii's sum"; "no figure of the
+same ride after it is measured".
+
+HOW: one scratch file under tests/sim/enemies/ (removed; its print is /tmp/flank/horde-main.txt and horde-d.txt, not
+in the repo), run alone on each tree (`npx vitest run tests/sim/enemies/horde.scratch.test.ts`, 1 passed, about 10 s):
+the first Ride's level on the real loop (createSim, buildModules, the cap row `computer`, keptAlive, the view of 1), the
+integration bed's two seeds (BED_SEEDS) and two of its riders (StandRider, EveryTickRider); on every world tick of
+seconds 40 to 60 (1,201 ticks a ride) the wave's bodies in pursuit (owner `enemies`, not gone, state `move`), every
+pair of them, the distance of the centres over the sum of the two radii, against `enemy_sep_factor` (0.9, read from the
+data). Which rider and seed the first figure was taken on is not said in a line I hold: UNKNOWN; these are not that ride.
+
+MEASURED, equal on main 57b00891 and on 1b7666af but where a second figure stands in brackets (1b7666af's):
+
+| Ride | bodies | in pursuit | pairs under 0.9 of the radii's sum | the nearest pair's share | pairs at the distance (0.9 to 0.9009) a tick | pairs whose circles overlap (under 1) a tick |
+|---|---|---|---|---|---|---|
+| stands, seed 20261202 | 9 to 18 (10 to 18) | 9 to 18 (10 to 18) | 0 on 1,201 of 1,201 ticks | 0.900000 | 0 to 1 | 0 to 1 (0 to 2) |
+| stands, seed 20261203 | 11 to 19 (10 to 18) | 10 to 19 (9 to 18) | 0 on 1,201 of 1,201 ticks | 0.900000 | 0 to 1 | 0 to 2 |
+| steers, seed 20261202 | 20 to 43 | 20 to 43 | 0 on 1,201 of 1,201 ticks | 0.900000 | 0 to 21 | 1 to 47 |
+| steers, seed 20261203 | 38 to 56 | 38 to 56 | 0 on 1,201 of 1,201 ticks | 0.900000 | 10 to 28 | 34 to 63 |
+
+So after the rule no pursuing pair stands under the distance on any tick of seconds 40 to 60 in the eight rides (four a
+tree), where the header's figure before it was 26 to 41 a tick and a least share of 0.63. The measure is not blind: up
+to 28 pairs a tick stand AT the distance and up to 63 have circles that overlap, which the 0.90 allows.
+NOT MEASURED: how the horde looks (whether it reads as one block on the screen); a ride of the prober's own; any level
+but LA1.1. The line to the lead on O1344 stays the enemies' builder's.
+
 ## LENT BY THE ENEMIES' BUILDER: LINGERING BILE, "SAME POOL ON TOUGHER ... VERSIONS" (l.557): A HOLD, GREEN ON MAIN (Dec 10, 2026, 11:59 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src. The whole `npm test` was NOT RUN.
