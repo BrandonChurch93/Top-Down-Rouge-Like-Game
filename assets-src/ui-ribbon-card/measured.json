@@ -1,0 +1,139 @@
+{
+ "note": "Written by make.py, never by hand: what it measured, as whole numbers of the pictures' own px (red, green, blue). `--check` holds it word for word.",
+ "face": {
+  "cream": [
+   247,
+   237,
+   218
+  ],
+  "measured_on": {
+   "of": "UI3-1",
+   "box": [
+    210,
+    608,
+    444,
+    655
+   ],
+   "brighter_than": 200,
+   "says": "the cream of the approved Level Up picture: the letters of the first card's line \"Damage +15%\", their px brighter than the dark ground they stand on"
+  },
+  "the_take_s_face_was": [
+   253,
+   209,
+   114
+  ],
+  "px": 38470,
+  "rows": [
+   14,
+   92
+  ],
+  "rows_of_the_notches_points": [
+   [
+    52,
+    54
+   ],
+   [
+    52,
+    55
+   ]
+  ]
+ },
+ "not_kept": {
+  "the_card_s_parchment": {
+   "colour": [
+    186,
+    139,
+    87
+   ],
+   "measured_on": {
+    "of": "UI3-1",
+    "box": [
+     538,
+     292,
+     585,
+     386
+    ],
+    "says": "the parchment of the second card beside its picture: the colour first picked for the face. It measures tan, not cream, and a face of it does not stand off the card's own parchment (seen by the maker on a scratch picture, on no sheet); not kept. The look sheet lays the ribbon on a ground of this colour"
+   }
+  }
+ },
+ "gold": {
+  "the_rim_of_this_picture": {
+   "px": 16271,
+   "low": [
+    136,
+    65,
+    0
+   ],
+   "middle": [
+    204,
+    130,
+    20
+   ],
+   "high": [
+    253,
+    234,
+    152
+   ]
+  },
+  "the_rim_of_the_Evolve_Ready_tag": {
+   "measured_on": {
+    "of": "UI3-1",
+    "box": [
+     900,
+     472,
+     1117,
+     477
+    ]
+   },
+   "low": [
+    62,
+    11,
+    0
+   ],
+   "middle": [
+    193,
+    126,
+    38
+   ],
+   "high": [
+    255,
+    225,
+    131
+   ]
+  },
+  "the_frame_of_the_third_card": {
+   "measured_on": {
+    "of": "UI3-1",
+    "box": [
+     859,
+     259,
+     1158,
+     266
+    ]
+   },
+   "low": [
+    34,
+    23,
+    3
+   ],
+   "middle": [
+    169,
+    93,
+    15
+   ],
+   "high": [
+    243,
+    187,
+    64
+   ]
+  }
+ },
+ "run": {
+  "columns": [
+   76,
+   479
+  ],
+  "alike": true
+ }
+}
