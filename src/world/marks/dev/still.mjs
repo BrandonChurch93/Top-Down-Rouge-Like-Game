@@ -1,6 +1,6 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept | --word <w> | --hole <look> | --line <show>] [--interface off] [--out <dir>]
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept | --word <w> | --hole <look> | --line <show>] [--edges off|whole|no-sectors] [--interface off] [--out <dir>]
 // The page is the game's page (index.html), served by the pinned Vite from the source. Since T29 the app
 // itself calls the world's door at boot (kit/REQUESTS.md R8): it names the marks' painters and loads the packs.
 //   --painted      nothing is put there: the game's own page, the marks on the painted floor with the
@@ -27,6 +27,14 @@
 //                  place, [--gap <deg>] half the arc of its gap at [--bearing <deg>], [--strip <from>x<to>] the
 //                  strip's two ends in L from the middle along [--way <deg>], [--t <share>]; [--whole] the
 //                  same mark with no hole.
+//   --edges <how>  beside any of the above: the listing of a mark's two edge lines above the weapons' looks
+//                  (paint.ts, edgesOf) is another in the page's memory alone, no file is written: off (it lays
+//                  nothing: the ground's own lines alone), whole (the lines whole, cut by no box), no-sectors
+//                  (as built less the true sectors laid on a round shape's own corners; edge-fade.ts,
+//                  onCorners; what the mark's own cut lays whole of a line stays). A picture
+//                  as built less the picture `off` is what the listing paints that the ground's line does not
+//                  (row O2523 of work/OWED.md was read so). The source is turned by its own words: where they
+//                  are not found the tool stops and says so.
 // A pack is held back by answering its pack.json with no JSON: the loader of src/world/sheets/load.ts takes
 // that as "no pack lies there", the door answers false and the scene draws its stand-ins; no file is asked
 // for that is not there, so the page logs nothing. The packs are the list of src/world/sheets/packs.json.
@@ -52,6 +60,10 @@ const steps = String(a.steps).split(',').map(Number);
 const named = a.window === undefined ? [windowNames(cfg)[0]] : String(a.window).split(',');
 const asked = named.includes('all') ? windowNames(cfg) : named;
 const clip = a.clip === undefined ? null : Number(a.clip);
+if (a.edges !== undefined && !['off', 'whole', 'no-sectors'].includes(String(a.edges))) {
+  console.error('marks still: --edges off|whole|no-sectors');
+  process.exit(1);
+}
 const out = typeof a.out === 'string' ? a.out : 'out/work/marks-paint';
 const standIns = a['stand-ins'] !== undefined;
 const painted = a.painted !== undefined;
@@ -94,8 +106,30 @@ try {
   const server = await createServer({
     configFile: at('vite.config.ts'), root: ROOT, logLevel: 'error',
     server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
-    cacheDir: at('out/work/marks-paint/.vite'),
+    cacheDir: at(a.edges === undefined ? 'out/work/marks-paint/.vite' : `out/work/marks-paint/.vite-edges-${a.edges}`),
     plugins: [{
+      // --edges: the source as the page reads it, turned before it is built (`pre`: the words are the source's).
+      name: 'marks-dev-edges', enforce: 'pre',
+      transform(code, id) {
+        if (a.edges === undefined) return null;
+        const file = id.split('?')[0];
+        const turn = (from, to) => {
+          if (!code.includes(from)) throw new Error(`marks still: --edges ${a.edges}: the words to turn are not in ${file}`);
+          return { code: code.replace(from, to), map: null };
+        };
+        if (file.endsWith('/src/world/marks/paint.ts')) {
+          const head = 'function edgesOf(it: WorldItem, sink: WorldSink): void {\n';
+          const tail = 'edgesLess(it, sink, read, EDGE_FADE.steps);\n}';
+          if (a.edges === 'off') return turn(head, `${head}  if (sink) return;\n`);
+          if (a.edges === 'whole') return turn(tail, 'edgesLess(it, sink, [], EDGE_FADE.steps);\n}');
+        }
+        if (file.endsWith('/src/world/marks/edge-fade.ts') && a.edges === 'no-sectors') {
+          const add = "            if (!dry) to.add('sector', of.x, of.y, of.sx, of.sy, c.from + at * c.step + (m * c.step) / 2,";
+          return turn(add, add.replace('if (!dry) to.add', 'if (0) to.add'));
+        }
+        return null;
+      },
+    }, {
       name: 'marks-dev-page',
       configureServer(dev) {
         if (!held) return;

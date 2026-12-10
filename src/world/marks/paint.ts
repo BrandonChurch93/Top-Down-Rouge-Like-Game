@@ -10,14 +10,14 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { boxFade } from './box-fade';
-import { fadedLine, recorded } from './edge-fade';
-import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { fadedLine, recorded, type Ground } from './edge-fade';
+import { allOf, bandsOf, boxHole, cutParts, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -26,13 +26,14 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
+import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { clampAsk, laneClamp, type ClampAsk } from './clamp';
 import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
-import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
+import { arcLine, fill, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -329,8 +330,10 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `clamp`: a lane's tell wears a Clamp box's two closing seams in place of the band, asked so (clampOf; clamp.ts).
  * `bolt`: a piece of a bent bolt's tell wears its share of the one fill and of the one head line in place of
  * the band of its own, asked so (boltOf; bolt-one.ts, boltFront).
+ * `toll`: a disk with a notch wears the two signs of The Toll Returns in place of its growing fill, and its
+ * strike the dotted stripes over its fill, asked so (tollOf; toll.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -344,7 +347,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -367,6 +370,24 @@ export interface TicksAsk { readonly run: number }
  */
 function ticksOf(it: WorldItem): TicksAsk | null {
   if (it.mark !== SHOCK_TICKS.word || it.form === 'live') return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
+}
+
+/**
+ * THE TWO SIGNS OF THE TOLL RETURNS (numbers.ts, TOLL_SIGNS, PICK 88; toll.ts): what a row of kind hazard
+ * wears that says the card (WorldItem.card; the lead's ruling of Dec 9, 2026, 11:53 PM MT: "read by the
+ * marks card (Hazard.card), not by a new key"); null for every other row. Whether the mark can hold them is
+ * the front's to say (toll.ts, tollRoom). THE ONE STRIPE'S RUN: evenly with the row's own share of the
+ * tell, at its stop at release; none (null) once the strike has begun: in the strike, and in the harmless
+ * drop between the two beats, where the row says a tell again past the tick it went live on (`liveAt`, by
+ * the picture's moment). With no clock a tell wears the stripe. Reduce Motion: the run's share at the last
+ * of the data's three steps the tell has reached (chevronStep). Never a throw.
+ */
+function tollOf(it: WorldItem, sink: WorldSink): TollAsk | null {
+  if (it.kind !== 'hazard' || it.card !== TOLL_SIGNS.card) return null;
+  const { liveAt } = it;
+  if (it.form === 'live' || (liveAt !== undefined && sink.now !== undefined && sink.now >= liveAt)) return { run: null };
   const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
   return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
 }
@@ -989,7 +1010,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -1052,9 +1073,18 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
+  // The two signs of The Toll Returns (toll.ts): the footprint is fixed, one stripe runs outward on it and
+  // two dotted stripes stand at its rim, through the strike too; where the mark cannot hold them it wears
+  // the shockwave's fill, as every such mark without the card does.
+  const signs = toll ? tollRoom(card, n.outsetL, w) : null;
   if (live) {
     // The strike: the whole footprint is filled.
     fill(core, card, under, cutBands(sink, card, under, n.palette.core, n.coreStrength, false));
+    if (toll && signs) tollSigns(card, toll, signs, dark, pale, under, w);
+    return;
+  }
+  if (toll && signs) {
+    tollSigns(card, toll, signs, dark, pale, under, w);
     return;
   }
   // Way A on a ring (shock.ts): the footprint is fixed and ticks run outward on it; where the ring cannot
@@ -1097,15 +1127,77 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     return;
   }
   core('sector', card.x, card.y, r, r, card.dir, card.half, inner);
-  roundGlow(card, r, from, true, sink, n, w);
-  // The part of each grown side the fill has reached: a box that ends inside the fill's circle.
+  // A disk with a notch (shapes.ts, wedgeBuild: `closing`, no hole): the notch is painted closed from the apex
+  // to the grown apex, a kite. Where the head stands short of the grown apex the notch is closed as far as the
+  // head stands, and the fill is the whole circle: the notch's own fan beside the card's. From the grown apex
+  // on, the kite whole, as `fill` lays it, so the strike's fill finds it where it lies.
+  const notch = build === 'closing' && from === 0 && under > 0 ? Math.PI - card.half : 0;
+  const shut = notch > 0 && r * Math.sin(notch) < under;
+  if (shut) core('sector', card.x, card.y, r, r, card.dir + Math.PI, notch, 0);
+  else if (notch > 0) kite(core, card.x, card.y, card.dir, notch, under);
+  roundGlow(card, r, from, !shut, sink, n, w);
+  // The part of each grown side the fill has reached: a box that ends inside the fill's circle; and the two
+  // round corners a side ends with (shapes.ts, fill): at the hole, where the cone has one, and beyond the rim.
   const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
   const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
-  if (under > 0 && reach > start) {
+  if (under > 0 && card.r > start) {
+    // One box's end stands bare behind the head's line where the head is near the middle: there a side is
+    // laid in strips along it, every strip as long as the fill's circle lets it be and so broad that its
+    // bare end lies under the line (the squares of the strips' far edges rise evenly, so every end is as
+    // deep). One strip is the one box. Where a strip ends on a round corner the head has not passed whole,
+    // it ends inside the round, and the strips are so many that their steps lie under the inner half of the
+    // mark's own pale edge line (edgeLines), which is laid over them.
+    const hide = line + w.surround;
+    const room = r > hide ? r * r - (r - hide) * (r - hide) : r * r;
+    const byHead = Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room)));
+    const lap = Math.min(under, line / 2);
+    const byRound = Math.min(END_SLICES, Math.max(byHead, Math.ceil((under * under) / (under * under - (under - lap) * (under - lap)))));
+    // A box of a side: from `a` to `b` along it, from `near` to `far` off it.
+    const strip = (e: number, side: number, a: number, b: number, near: number, far: number): void => {
+      if (!(b > a)) return;
+      const mid = (a + b) / 2;
+      const off = (near + far) / 2;
+      core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * off, card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * off, b - a, far - near, e);
+    };
+    // The head has passed the hole's round corner whole; it stands on the rim's; it has passed the rim's whole.
+    const holeWhole = build === 'band' && reach > start;
+    const rimOn = r > card.r;
+    const rimWhole = r >= card.r + under;
+    // Beside a closed notch the sides begin where the head has passed the grown apex (the kite above).
+    const sides = build === 'band' || reach > start;
+    const strips = build === 'band' || notch > 0 ? byHead : 1;
     for (const side of [-1, 1] as const) {
       const e = card.dir + side * card.half;
-      const mid = (start + reach) / 2;
-      core('box', card.x + Math.cos(e) * mid + Math.cos(e + side * HALF) * (under / 2), card.y + Math.sin(e) * mid + Math.sin(e + side * HALF) * (under / 2), reach - start, under, e);
+      const ux = Math.cos(e);
+      const uy = Math.sin(e);
+      // The round corner where the side ends on the hole: whole, the strike's own piece (shapes.ts, fill);
+      // while the head crosses it, strips that end inside the round and inside the fill's circle.
+      if (holeWhole) core('sector', card.x + ux * card.hole, card.y + uy * card.hole, under, under, e + side * (Math.PI - HALF / 2), HALF / 2, 0);
+      else if (build === 'band') {
+        for (let k = 0; k < byRound; k++) {
+          const near = under * Math.sqrt(k / byRound);
+          const far = under * Math.sqrt((k + 1) / byRound);
+          strip(e, side, card.hole - Math.sqrt(Math.max(0, under * under - far * far)), Math.min(card.hole, Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
+      }
+      // The side itself, from the hole (or the foot of the grown apex) to the card's rim.
+      if (sides) {
+        for (let k = 0; k < strips; k++) {
+          const near = under * Math.sqrt(k / strips);
+          const far = under * Math.sqrt((k + 1) / strips);
+          strip(e, side, start, Math.min(card.r, Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
+      }
+      // The round corner at the side's far end, beyond the card's rim: whole, the strike's own piece; while
+      // the head stands on it, strips that end inside the round and inside the fill's circle.
+      if (rimWhole) core('sector', card.x + ux * card.r, card.y + uy * card.r, under, under, e + side * (HALF / 2), HALF / 2, 0);
+      else if (rimOn) {
+        for (let k = 0; k < byRound; k++) {
+          const near = under * Math.sqrt(k / byRound);
+          const far = under * Math.sqrt((k + 1) / byRound);
+          strip(e, side, card.r, Math.min(card.r + Math.sqrt(Math.max(0, under * under - far * far)), Math.sqrt(Math.max(0, r * r - far * far))), near, far);
+        }
+      }
     }
   }
   // The arc runs on over the two grown sides, as far as they are wide where it stands: beside a side's
@@ -1116,7 +1208,8 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (past > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - past * past)));
   const short = build === 'band' ? card.hole - (mid - around / 2) : 0;
   if (short > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - short * short)));
-  const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : 0;
+  // A notch that is closed where the line stands, however near the apex: the line runs the whole circle.
+  const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : notch > 0 && wide > 0 ? Math.PI : 0;
   const half = Math.min(Math.PI, card.half + more);
   arcLine(dark, card.x, card.y, mid, card.dir - half, card.dir + half, around);
   arcLine(pale, card.x, card.y, mid, card.dir - half, card.dir + half, line);
@@ -1142,7 +1235,8 @@ function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: numbe
   }
 }
 
-// How many slices a round end of a lane is cut into where the band's head stands inside it.
+// How many slices a round end of a lane is cut into where the band's head stands inside it; and the most
+// strips a cone's grown side, or a round corner it ends with, is laid in (front).
 const END_SLICES = 32;
 
 /**
@@ -1323,7 +1417,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt);
+    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink));
   };
   const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   if (cuts.length === 0) {
@@ -1537,6 +1631,14 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // whole mark: `fadedLine` says so before it lays a thing. No step: the cut square, as before the fade.
   if (steps >= 1 && length > 0 && boxes.length > 0) {
     const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
+    // THE GROUND'S LAY of a stroke these cutters part (edge-fade.ts, the file's head; row O2523): what `own`
+    // lays of a shape, read by the same words, and the sink under it. None where nothing cuts, or the sink
+    // given is itself one that cuts (its cut is not read here: the lines are laid as before).
+    const groundOf = (cutters: Cutter[]): Ground | null => {
+      if (cutters.length === 0 || cutting(sink, 0, 0, 0)) return null;
+      const by = allOf(cutters);
+      return { under: sink, of: (l, whole) => cutParts(by, tol, l.shape, l.x, l.y, l.sx, l.sy, l.rot, l.p0, l.p1, whole ? lap : 0, lap * STRIP.lapMost, barOf(w)) };
+    };
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
     // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
@@ -1559,7 +1661,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
     const caps = broken && card.kind === 'round' ? recorded((lay) => rimCaps(lay, card, n.outsetL, w.dark + w.pale, broken)) : null;
     // Asked of all before any is laid: a mark is laid one way whole.
-    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(cuts), band, lines, ask)) {
+    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(cuts), band, lines, ask, groundOf(cuts))) {
       if (caps) fadedLine(own(cuts), caps, [{ colour: n.edge, laid: caps }], ask);
       if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
       return;

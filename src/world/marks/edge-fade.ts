@@ -62,6 +62,47 @@
 // two fades that meet in the midst of one step lie side by side. THE PRICE, SAID: a fade is a run a step, and a run whose weaker end is not
 // nothing is two parts (a flat box under its `fade`), where the ladder laid one run a fade. A laid shape
 // whose corners are not known (`roundOf` null) keeps the ladder and the runs of before.
+// THE GROUND'S LAY (row O2523 of work/OWED.md; the lead's order of Dec 10, 2026, 1:08 AM MT: "The cure is
+// your own road B: the listing follows the grounds lay"; tests/world/marks/edge-fade-ring-pixels.test.ts,
+// "a mark the room's wall cuts"). A ring's part that the MARK'S OWN CUT meets (a wall, a hole: the sink
+// given cuts) is not laid on the ground as the scene's whole ring: the cut (hole.ts, `round`) lays the runs
+// it does not meet as true sectors of its own slices, each a sector whose corners are steps of ITS OWN
+// span, and the slices it meets as straight pieces. A whole stretch laid on the whole ring's corners
+// through that cut has its corners at other places than the ground's line all the way round (MEASURED,
+// MARKS 205: single device pixels on the lines' rims, other ones with every step of a box over the rim).
+// So of such a piece every stroke's whole stretches are laid AS THE GROUND LAYS THAT STROKE (`Ground`, said
+// by the caller: what the cut lays of the stroke's shape, and the sink under the cut): a sector of the
+// ground's the stretch holds whole, as it came, number for number; one it holds a part of, on THAT
+// sector's own corners (whole steps of them and a box a step beside, as on a ring no cut meets); the
+// straight pieces of a run of met slices the stretch holds whole, as they came. All of these go to the sink
+// under the cut: they are the cut's own pieces and are not cut again.
+// A RUN OF MET SLICES THE STRETCH HOLDS A PART OF (a body's box or its fade ends on the very slices the wall
+// meets) is laid of the cut's own straight pieces too, each clipped to the part's wedge of ways (hole.ts,
+// `partIn`: a piece wholly inside the wedge goes as it came, number for number; else what the wedge keeps
+// of it): no line of the listing there is another line than the ground's but the two straight sides of the
+// wedge, where the line is cut anyway.
+// AN EARLIER STROKE LIES WHOLE ONLY WHERE EVERY LATER STROKE LIES WHOLE (`wholeAbove`): the strokes of a cut
+// piece have each their own corners (a sector's are steps of its own span), so one stroke's sector may end
+// where another's has not begun; where a later stroke is a box on its side or a clipped part, the earlier
+// one is laid inside its bare part (`insideOf`, `bounds`: clear of the later stroke's circle and of its
+// straight sides), so no dark edge shows under a pale part that is drawn in.
+// THE FADES OF SUCH A PIECE are laid stroke by stroke, each on the corners of the ground's sector it lies
+// in (a box a step on that sector's own side) and, in the slices the cut meets, as flat steps of the cut's
+// own pieces clipped to the step's wedge and the stroke's bare part (`metFade`); a fade there is flat steps
+// in any case (below, BESIDE THE MARK'S OWN CUT).
+// THE PRICE, SAID: a clipped piece has corners the ground's line has not (on the two sides of its wedge),
+// and a drawer that rounds corners coarsely may lay a pixel otherwise there; COUNTED: none at a 16th and a
+// 256th of a device pixel (the test above: a body at 48 places all the way round, the wall's crossings
+// among them, three marks, two windows). More parts where a body stands on the met slices: a wedge a step.
+// A MARK NO CUT OF ITS OWN MEETS (`ground` null, or the cut takes nothing) is laid as before, number for
+// number.
+// A SINK THAT SAYS NO PIXEL (no lap is asked: no sink of the game, which always says `pixelL`; a test's) is
+// laid as before too, every stroke on the whole shape's corners. WHY: with no lap a fade lies as broad as
+// the bare part of its line, and strokes that stand each on their own corners would then either lie one
+// under another by the sag of a step (law 8) or leave that sag open between them; with a lap the fades
+// stand a lap apart and the sag falls inside it (`insideOf`). MEASURED on the day of the cure, both ways
+// tried: tests/world/marks/edge-fade.test.ts, law 9, red the one way; edges.test.ts, "with a hole and the
+// knight's box", four clauses red the other (work/reports/marks_painter.md, MARKS 207).
 // BESIDE THE MARK'S OWN CUT (a hole, a wall: the sink given cuts) a `fade` would be laid whole (hole.ts,
 // cut), so there a run is laid in `steps` flat boxes, which the cut cuts (law 9); on a ring's own sides
 // the flat steps of the whole fade are shared out among its runs by their share of the way, one a run at
@@ -81,7 +122,7 @@
 // Every number here is geometry's own: no size of the game is typed.
 import type { LaidBox, WorldShape, WorldSink } from '../../contracts/world';
 import { edgeEnds, lengthOf, pieceOf, type EdgePiece, type Joint, type Span } from './edge-ends';
-import { cutting } from './hole';
+import { cutting, partIn, type CutShape } from './hole';
 import { RING_MADE } from './numbers';
 import type { Lay } from './shapes';
 
@@ -284,7 +325,7 @@ function stepsMade(span: number): number {
 }
 
 /** The corners of a ring or a sector as it was laid; null: a shape whose corners are not known. */
-function roundOf(l: Laid): Corners | null {
+function roundOf(l: CutShape): Corners | null {
   if (l.shape === 'annulus' && l.p0 !== undefined && l.p0 > 0) return { from: l.rot, step: RING_MADE.stepRad, count: Infinity };
   if (l.shape === 'sector' && l.p0 !== undefined && l.p0 > 0) {
     const half = Math.min(l.p0, Math.PI);
@@ -292,6 +333,81 @@ function roundOf(l: Laid): Corners | null {
     return { from: l.rot - half, step: (half * 2) / count, count };
   }
   return null;
+}
+
+/**
+ * The ground's lay of a stroke the mark's own cut parts (the file's head, THE GROUND'S LAY). `of`: what the
+ * cut lays of a shape of the stroke at full strength, in the order it lays it (hole.ts, cutParts); null
+ * where it does not meet the shape; `whole` false: as it lays it at a strength less than whole (its straight
+ * pieces side by side, none laid out over another). `under`: the sink under that cut.
+ */
+export interface Ground { readonly under: WorldSink; of(l: Laid, whole: boolean): readonly CutShape[] | null }
+
+/** A line of the plane: the places where `nx * x + ny * y` is at most `c` lie on its near side (hole.ts, partIn). */
+type Line = readonly [number, number, number];
+
+/** The two lines about the part of the plane from the way round `u` to `v` about x, y (less than half a turn), each moved out by `out0`, `out1`. */
+function wedge(x: number, y: number, u: number, v: number, out0: number, out1: number): Line[] {
+  return [
+    [Math.sin(u), -Math.cos(u), Math.sin(u) * x - Math.cos(u) * y + out0],
+    [-Math.sin(v), Math.cos(v), -Math.sin(v) * x + Math.cos(v) * y + out1],
+  ];
+}
+
+/** The lines square to the way `m` from x, y at the lengths `lo` and `hi` along it (null: none): between them lies what they keep. */
+function between(x: number, y: number, m: number, lo: number | null, hi: number | null): Line[] {
+  const cx = Math.cos(m);
+  const cy = Math.sin(m);
+  const out: Line[] = [];
+  if (lo !== null) out.push([-cx, -cy, -(lo + cx * x + cy * y)]);
+  if (hi !== null) out.push([cx, cy, hi + cx * x + cy * y]);
+  return out;
+}
+
+// A part of a run of met slices laid whole is parted into wedges no wider than this (each less than half a turn).
+const MET_MOST = Math.PI / 2;
+
+/** A run of the ground's lay of a round piece, from a way round to a way round: one true sector, or the straight pieces of a run of met slices. */
+interface GroundRun { readonly from: number; readonly to: number; readonly sector: CutShape | null; readonly straight: readonly CutShape[] }
+
+/**
+ * The runs of the ground's lay of a round piece, in their order round it (hole.ts, `round`: the piece is
+ * walked one way round; a whole ring from a slice the cutter meets). `from`, `to`: the piece's own ends
+ * (a whole ring: none, the runs go round). Null: the lay holds no true sector, or a shape that is neither a
+ * sector nor a straight piece: the caller lays the piece as before.
+ */
+function groundRuns(got: readonly CutShape[], ends: readonly [number, number] | null): GroundRun[] | null {
+  const runs: GroundRun[] = [];
+  let held: CutShape[] = [];
+  let lead: CutShape[] | null = null;
+  let first = NaN;
+  let at = ends ? ends[0] : NaN;
+  for (const l of got) {
+    if (l.shape === 'tri' || l.shape === 'box') {
+      held.push(l);
+      continue;
+    }
+    if (l.shape !== 'sector' || l.p0 === undefined || !(l.p0 > 0)) return null;
+    const half = Math.min(l.p0, Math.PI);
+    let u = l.rot - half;
+    if (Number.isNaN(at)) {
+      // A whole ring: what was laid before its first sector lies in the run that ends at it, the last of all.
+      lead = held;
+      first = u;
+    } else {
+      // The ways rise round the piece: a sector is said about its own way, which may be whole turns behind.
+      u += Math.ceil((at - u) / TURN - NEAR) * TURN;
+      if (u - at > TURN * SAME || held.length > 0) runs.push({ from: at, to: u, sector: null, straight: held });
+    }
+    held = [];
+    runs.push({ from: u, to: u + half * 2, sector: l, straight: [] });
+    at = u + half * 2;
+  }
+  if (Number.isNaN(at)) return null;
+  const end = ends ? ends[1] : first + TURN;
+  const last = lead ? [...held, ...lead] : held;
+  if (end - at > TURN * SAME || last.length > 0) runs.push({ from: at, to: end, sector: null, straight: last });
+  return runs;
 }
 
 /** A ring's part from the way round `a` to `b`, step by step of its corners: of each step the two ways and the step's middle way. */
@@ -335,6 +451,22 @@ function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, 
 /** A breadth drawn in by `lap` on either side; as it came where it is no broader than twice the lap. */
 function inside(over: Across, lap: number): Across {
   return lap > 0 && over[1] - over[0] > lap * 2 ? [over[0] + lap, over[1] - lap] : over;
+}
+
+/**
+ * A breadth of a round piece the mark's own cut parts, drawn in by `lap` (THE GROUND'S LAY, the file's
+ * head: the strokes of such a piece have each their own corners). At a side that is the stroke's own rim
+ * (`own`: the stroke's whole breadth) as `inside`. At a side that a later stroke's rim sets, clear of that
+ * stroke's line wherever ITS corners stand: beyond its circle where it lies below, and within its straight
+ * sides where it lies above, for a box a step of the scene's (numbers.ts, RING_MADE) or shorter. Null:
+ * nothing is left.
+ */
+function insideOf(bare: Across, own: Across, lap: number): Across | null {
+  if (bare[0] <= own[0] && bare[1] >= own[1]) return inside(bare, lap);
+  const c = Math.cos(RING_MADE.stepRad / 2);
+  const lo = bare[0] > own[0] ? (bare[0] + lap) / c : bare[0] + lap;
+  const hi = bare[1] < own[1] ? (bare[1] * c - lap) * c : bare[1] - lap;
+  return hi > lo ? [lo, hi] : null;
 }
 
 /** A box on a run, from the way `t0` to `t1` along it and over the breadth `over` across it. */
@@ -406,8 +538,11 @@ function leftOf(cut: readonly Span[], len: number, closed: boolean): Span[] {
  * piece of a line and no join of two (the file's head), or a stroke is not the band's shape for shape; the
  * caller lays the line another way.
  * Where the boxes take nothing of the line, every stroke is laid as it came, number for number.
+ * `given`: `sink` cuts, and this is how it lays a stroke on the ground (the file's head, THE GROUND'S LAY);
+ * not read where no lap is asked (the file's head, A SINK THAT SAYS NO PIXEL).
  */
-export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: readonly FadeStroke[], ask: FadeAsk): boolean {
+export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: readonly FadeStroke[], ask: FadeAsk, given: Ground | null = null): boolean {
+  const ground = ask.lap > 0 ? given : null;
   // The band's pieces in their order, and the place in the band of each; the shapes of its join.
   const pieces: EdgePiece[] = [];
   const placeOf: number[] = [];
@@ -509,6 +644,252 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       }
     }
   }
+  const pieceAt = new Map(placeOf.map((at, i) => [at, i]));
+  /** Spans in their order, those that meet as one. */
+  const merged = (spans: Span[]): Span[] => {
+    const out: Span[] = [];
+    for (const [u, v] of [...spans].sort((x, y) => x[0] - y[0])) {
+      const last = out[out.length - 1];
+      if (last && u <= last[1] + SAME) last[1] = Math.max(last[1], v);
+      else out.push([u, v]);
+    }
+    return out;
+  };
+  /**
+   * How a stroke lays the whole stretches of a round piece whose corners are known: `lay`, from the way
+   * round `A` to `B`; `only`: the ways where it may lie WHOLE (as the ground's line lies: sectors and the
+   * cut's own pieces), null: everywhere; elsewhere it is boxes on its own side inside its bare part; `dry`:
+   * nothing is laid. Gives the ways where it lies whole. `cut`: the mark's own cut parts this stroke's piece.
+   */
+  interface Layer {
+    readonly cut: boolean; readonly corners: Corners; readonly runs: readonly GroundRun[] | null;
+    lay(A: number, B: number, out0: boolean, out1: boolean, only: readonly Span[] | null, dry: boolean): Span[];
+    /** A fade's part in the slices the cut meets, the run `j` of `runs` less whole turns `turn`, from the way `lo` to `hi`: flat steps, `count` of them at least, each at the strength `at` says of its middle way. */
+    metFade(j: number, turn: number, lo: number, hi: number, count: number, at: (way: number) => number): void;
+  }
+  const layers = new Map<number, Layer | null>();
+  // THE GROUND'S LAY of a stroke's piece (the file's head): its runs, where the sink's cut meets the piece.
+  const grounds = new Map<number, GroundRun[] | null>();
+  const groundOf = (k: number, at: number, whole = true): GroundRun[] | null => {
+    const key = (k * band.length + at) * 2 + (whole ? 0 : 1);
+    const had = grounds.get(key);
+    if (had !== undefined) return had;
+    const i = pieceAt.get(at);
+    const p = i === undefined ? null : pieces[i]!;
+    const l = strokes[k]!.laid[at]!;
+    const g = p && p.kind === 'arc' ? roundOf(l) : null;
+    const cutAs = ground && g ? ground.of(l, whole) : null;
+    const runs = cutAs && g && p && p.kind === 'arc' ? groundRuns(cutAs, p.to - p.from >= TURN - SAME ? null : [g.from, g.from + g.step * g.count]) : null;
+    grounds.set(key, runs);
+    return runs;
+  };
+  /** Whether the mark's own cut parts a stroke of this piece: its strokes then have each their own corners. */
+  const cutAt = (at: number): boolean => strokes.some((_, k) => groundOf(k, at) !== null);
+  /** The breadth of a straight box of stroke `k` on a round piece's own side: inside the bare part of its line by the lap (the file's head). */
+  const withinOf = (k: number, i: number): Across | null => {
+    const bare = faded[k]![i];
+    if (!(ask.lap > 0)) return whole[k]![i]!;
+    if (!bare) return null;
+    return cutAt(placeOf[i]!) ? insideOf(bare, whole[k]![i]!, ask.lap) : inside(bare, ask.lap);
+  };
+  const layerOf = (k: number, at: number): Layer | null => {
+    const key = k * band.length + at;
+    const had = layers.get(key);
+    if (had !== undefined) return had;
+    const at_ = at;
+    const made = ((): Layer | null => {
+      const i = pieceAt.get(at);
+      if (i === undefined) return null;
+      const p = pieces[i]!;
+      if (p.kind !== 'arc') return null;
+      const s = strokes[k]!;
+      const l = s.laid[at]!;
+      const g = roundOf(l);
+      if (!g) return null;
+      const within = withinOf(k, i);
+      // ON THE CORNERS OF A ROUND SHAPE AS THE SCENE MAKES IT (the file's head, law 3): of the shape `of`, whose
+      // corners are `c`, the part from the way round `A` to `B`, through `to`: sectors of whole steps, and a
+      // straight box a step on the shape's own side for what is left, inside the bare part by the lap.
+      const onCorners = (to: WorldSink, of: CutShape, c: Corners, A: number, B: number, out0: boolean, out1: boolean, only: readonly Span[] | null, dry: boolean): Span[] => {
+        const got: Span[] = [];
+        const sides = (u: number, v: number, at0: boolean, at1: boolean): void => {
+          if (!within || dry) return;
+          const steps = stepsOf(c, u, v);
+          steps.forEach(([su, sv, am], j) => {
+            const run = sideRun(p, am, c.step / 2, su, sv, 'out', 'out');
+            boxOn(to, 'box', run, run.t0 - (j > 0 || at0 ? ask.lap : 0), run.t1 + (j < steps.length - 1 || at1 ? ask.lap : 0), within, s.colour, 1);
+          });
+        };
+        // The half angle of a sector the scene makes in just `m` steps of this shape's; null: it makes none so.
+        // As long as it is where the numbers give the steps so, else shorter by a hair (never a step more).
+        const halfOf = (m: number): number | null => {
+          const half = (m * c.step) / 2;
+          if (stepsMade(half * 2) === m) return half;
+          return stepsMade(half * (1 - SHORT) * 2) === m ? half * (1 - SHORT) : null;
+        };
+        const part = (A: number, B: number, out0: boolean, out1: boolean): void => {
+          const i0 = Math.max(0, Math.ceil((A - c.from) / c.step - SAME));
+          const i1 = Math.min(c.count, Math.floor((B - c.from) / c.step + SAME));
+          if (!(i1 > i0)) {
+            sides(A, B, out0, out1);
+            return;
+          }
+          sides(A, c.from + i0 * c.step, out0, true);
+          for (let at = i0, n = 0; at < i1 && n < MOST_STEPS; n++) {
+            // The longest sector from here that leaves no single step behind it (a single step is a box).
+            let m = i1 - at;
+            let half: number | null = null;
+            for (; m >= RING_MADE.leastSteps; m--) {
+              if (i1 - at - m === 1) continue;
+              half = halfOf(m);
+              if (half !== null) break;
+            }
+            if (half === null) {
+              sides(c.from + at * c.step, c.from + (at + 1) * c.step, true, true);
+              at += 1;
+              continue;
+            }
+            if (!dry) to.add('sector', of.x, of.y, of.sx, of.sy, c.from + at * c.step + (m * c.step) / 2, s.colour, 1, half, of.shape === 'annulus' ? of.p0 : of.p1);
+            got.push([c.from + at * c.step, c.from + (at + m) * c.step]);
+            at += m;
+          }
+          sides(c.from + i1 * c.step, B, true, out1);
+        };
+        if (!only) {
+          part(A, B, out0, out1);
+          return got;
+        }
+        // Whole only where it may be: between those ways, boxes on its own side.
+        let from = A;
+        for (const [su, sv] of only) {
+          const u = Math.max(A, su);
+          const v = Math.min(B, sv);
+          if (!(v - u > SAME)) continue;
+          if (u - from > SAME) sides(from, u, from > A ? true : out0, true);
+          part(u, v, u > A ? true : out0, v < B ? true : out1);
+          from = v;
+        }
+        if (B - from > SAME) sides(from, B, from > A ? true : out0, out1);
+        return got;
+      };
+      const runs = groundOf(k, at);
+      // The lines that keep a part of this stroke about the way `m`, half as wide as `w`, inside its bare part
+      // where a later stroke's rim sets its side (`insideOf`): beyond that stroke's circle, within its
+      // straight sides, which in the slices a cut meets lie off its circle by no more than the pad. Null:
+      // nothing of the stroke is bare.
+      const bounds = (m: number, w: number): Line[] | null => {
+        if (!(ask.lap > 0)) return [];
+        const bare = faded[k]![i];
+        const own = whole[k]![i]!;
+        if (!bare) return null;
+        const lo = bare[0] > own[0] ? bare[0] + ask.lap : null;
+        const hi = bare[1] < own[1] ? (bare[1] - ask.pad - ask.lap) * Math.cos(w) : null;
+        if (hi !== null && !(hi > (lo ?? bare[0]))) return null;
+        return between(p.x, p.y, m, lo, hi);
+      };
+      // THE SLICES THE CUT MEETS (the file's head): of the cut's own straight pieces there, what lies from the
+      // way `u` to `v`, at the strength `alpha`; `bound`: inside the stroke's bare part only (wedges a step wide).
+      const metPut = (shapes: readonly CutShape[], u: number, v: number, o0: number, o1: number, bound: boolean, alpha: number): void => {
+        if (!ground || !(v - u > SAME)) return;
+        const n = Math.max(1, Math.ceil((v - u) / (bound ? RING_MADE.stepRad : MET_MOST) - SAME));
+        for (let j = 0; j < n; j++) {
+          const a = u + ((v - u) * j) / n;
+          const b = u + ((v - u) * (j + 1)) / n;
+          const more = bound ? bounds((a + b) / 2, (b - a) / 2) : [];
+          if (!more) return;
+          const lines = [...wedge(p.x, p.y, a, b, j > 0 ? ask.lap : o0, j < n - 1 ? ask.lap : o1), ...more];
+          for (const q of shapes) {
+            if (q.shape !== 'tri' && q.shape !== 'box') continue;
+            const all = partIn((sh, x, y, sx, sy, rot) => ground.under.add(sh, x, y, sx, sy, rot, s.colour, alpha), q.shape, q.x, q.y, q.sx, q.sy, q.rot, lines);
+            if (all) ground.under.add(q.shape, q.x, q.y, q.sx, q.sy, q.rot, s.colour, alpha, q.p0, q.p1);
+          }
+        }
+      };
+      // A part of a run of met slices at the whole strength: whole where it may be, else inside its bare part.
+      const met = (shapes: readonly CutShape[], lo: number, hi: number, at0: boolean, at1: boolean, only: readonly Span[] | null, dry: boolean): Span[] => {
+        const lap = ask.lap;
+        if (!only) {
+          if (!dry) metPut(shapes, lo, hi, at0 ? lap : 0, at1 ? lap : 0, false, 1);
+          return [[lo, hi]];
+        }
+        const got: Span[] = [];
+        let from = lo;
+        for (const [su, sv] of only) {
+          const u = Math.max(lo, su);
+          const v = Math.min(hi, sv);
+          if (!(v - u > SAME)) continue;
+          if (!dry) {
+            if (u - from > SAME) metPut(shapes, from, u, from > lo || at0 ? lap : 0, lap, true, 1);
+            metPut(shapes, u, v, u > lo || at0 ? lap : 0, v < hi || at1 ? lap : 0, false, 1);
+          }
+          got.push([u, v]);
+          from = v;
+        }
+        if (!dry && hi - from > SAME) metPut(shapes, from, hi, from > lo || at0 ? lap : 0, at1 ? lap : 0, true, 1);
+        return got;
+      };
+      const metFade = (j: number, turn: number, lo: number, hi: number, count: number, at: (way: number) => number): void => {
+        const run = runs?.[j];
+        if (!run) return;
+        // The cut's pieces as it lays them at a strength less than whole (side by side), where it lays the same runs so.
+        const side = groundOf(k, at_, false)?.[j];
+        const shapes = side && !side.sector && Math.abs(side.from - run.from) <= SAME && Math.abs(side.to - run.to) <= SAME ? side.straight : run.straight;
+        const n = Math.max(1, count, Math.ceil((hi - lo) / RING_MADE.stepRad - SAME));
+        for (let q = 0; q < n; q++) {
+          const a = lo + ((hi - lo) * q) / n;
+          const b = lo + ((hi - lo) * (q + 1)) / n;
+          const alpha = at((a + b) / 2);
+          if (alpha > SAME) metPut(shapes, a - turn, b - turn, 0, 0, true, Math.min(1, alpha));
+        }
+      };
+      const lay = (A: number, B: number, out0: boolean, out1: boolean, only: readonly Span[] | null, dry: boolean): Span[] => {
+        if (!runs || !ground) return merged(onCorners(sink, l, g, A, B, out0, out1, only, dry));
+        // AS THE GROUND LAYS IT (the file's head): of each run of the ground's lay, what the stretch holds.
+        const got: Span[] = [];
+        for (const run of runs) {
+          for (let turn = Math.ceil((A - run.to) / TURN - NEAR) * TURN; run.from + turn < B - SAME; turn += TURN) {
+            const lo = Math.max(A, run.from + turn);
+            const hi = Math.min(B, run.to + turn);
+            if (!(hi - lo > SAME)) continue;
+            // As it came where the stretch holds the run whole and it may lie whole all along.
+            const all = lo <= run.from + turn + SAME && hi >= run.to + turn - SAME && (!only || only.some(([u, v]) => u <= lo + SAME && v >= hi - SAME));
+            const at0 = lo > A ? true : out0;
+            const at1 = hi < B ? true : out1;
+            if (all) {
+              const laid = run.sector ? [run.sector] : run.straight;
+              if (!dry) for (const piece of laid) ground.under.add(piece.shape, piece.x, piece.y, piece.sx, piece.sy, piece.rot, s.colour, 1, piece.p0, piece.p1);
+              got.push([lo, hi]);
+            } else if (run.sector) {
+              // A part of a sector: on its own corners, the ways said about its own.
+              const own = roundOf(run.sector)!;
+              const off = run.from + turn - own.from;
+              const mine = onCorners(ground.under, run.sector, own, lo - off, hi - off, at0, at1, only ? only.map(([u, v]): Span => [u - off, v - off]) : null, dry);
+              for (const [u, v] of mine) got.push([u + off, v + off]);
+            } else got.push(...met(run.straight, lo - turn, hi - turn, at0, at1, only ? only.map(([u, v]): Span => [u - turn, v - turn]) : null, dry).map(([u, v]): Span => [u + turn, v + turn]));
+          }
+        }
+        return merged(got);
+      };
+      return { cut: runs !== null, corners: g, runs, lay, metFade };
+    })();
+    layers.set(key, made);
+    return made;
+  };
+  /**
+   * Where the strokes laid over stroke `k` lie WHOLE on a stretch of a round piece the mark's own cut parts
+   * (the file's head, THE GROUND'S LAY: each stroke's sectors there are on its OWN corners, so one may end
+   * where another has not begun); null: no cut parts the piece (every stroke on the same corners), or no
+   * stroke lies over this one.
+   */
+  const wholeAbove = (k: number, at: number, A: number, B: number, out0: boolean, out1: boolean): Span[] | null => {
+    if (!cutAt(at)) return null;
+    const above = (j: number): Span[] | null => {
+      if (j >= strokes.length) return null;
+      const layer = layerOf(j, at);
+      return layer ? layer.lay(A, B, out0, out1, above(j + 1), true) : above(j + 1);
+    };
+    return above(k + 1);
+  };
   // The fades first, so that a whole stretch laid out over a fade's strong end lies as the whole line lies.
   for (let i = 0; i < pieces.length; i++) {
     const p = pieces[i]!;
@@ -524,24 +905,58 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         const a0 = p.from + r.from / mid;
         const a1 = p.from + r.to / mid;
         const g = roundOf(band[placeOf[i]!]!);
-        // On the ring's own corners: a run a step, each on the ring's own side there (the file's head).
-        if (g && a1 - a0 > SAME) {
+        // On the corners `c` of a round shape (the ways of this piece said about its own: less `off`), from
+        // the way `lo` to `hi` of this ramp: a run a step, each on the shape's own side there (the file's head).
+        const stepRuns = (c: Corners, off: number, lo: number, hi: number, out: typeof runs): void => {
           // How a run ends at a way: at an end of the ramp where another ramp of the piece ends, in the
           // midst of a step, square (the two lie side by side); at nothing, in; else out over what lies beside.
           const meets = (at: number): boolean => ends[i]!.ramps.some((o) => o !== r && (o.from === at || o.to === at));
           const endOf = (way: number, am: number, s: number, at: number | null): RunEnd => {
-            if (at !== null && meets(at) && Math.abs(way - am) < g.step / 2 - SAME) return 'square';
+            if (at !== null && meets(at) && Math.abs(way - am) < c.step / 2 - SAME) return 'square';
             return s > SAME ? 'out' : 'in';
           };
-          for (const [u, v, am] of stepsOf(g, a0, a1)) {
-            const s0 = r.at + ((r.end - r.at) * (u - a0)) / (a1 - a0);
-            const s1 = r.at + ((r.end - r.at) * (v - a0)) / (a1 - a0);
+          for (const [u, v, am] of stepsOf(c, lo - off, hi - off)) {
+            const s0 = r.at + ((r.end - r.at) * (u + off - a0)) / (a1 - a0);
+            const s1 = r.at + ((r.end - r.at) * (v + off - a0)) / (a1 - a0);
             // Through a sink that cuts so near: the flat steps of the whole fade, shared out by the run's share of the fall (one at least).
-            const e0 = endOf(u, am, s0, u === a0 ? r.from : null);
-            const e1 = endOf(v, am, s1, v === a1 ? r.to : null);
-            runs.push({ of: (wide) => sideRun(p, am, g.step / 2, u, v, e0, e1, wide[0], wide[1]), s0, s1, on: true, steps: Math.max(1, Math.round((ask.steps * (v - u)) / (a1 - a0))) });
+            const e0 = endOf(u, am, s0, Math.abs(u + off - a0) <= SAME ? r.from : null);
+            const e1 = endOf(v, am, s1, Math.abs(v + off - a1) <= SAME ? r.to : null);
+            out.push({ of: (wide) => sideRun(p, am, c.step / 2, u, v, e0, e1, wide[0], wide[1]), s0, s1, on: true, steps: Math.max(1, Math.round((ask.steps * (v - u)) / (a1 - a0))) });
           }
+        };
+        // A PIECE THE MARK'S OWN CUT PARTS (the file's head, THE GROUND'S LAY): every stroke's fade on the
+        // corners of what the ground lays of THAT stroke there (a sector of the cut's: its own; the slices
+        // the cut meets: the whole shape's, as before), inside its bare part clear of the later strokes' lines.
+        if (g && a1 - a0 > SAME && cutAt(placeOf[i]!)) {
+          for (let k = 0; k < strokes.length; k++) {
+            const wide = withinOf(k, i);
+            const layer = layerOf(k, placeOf[i]!);
+            if (!wide || !layer) continue;
+            const mine: typeof runs = [];
+            if (!layer.runs) stepRuns(layer.corners, 0, a0, a1, mine);
+            else {
+              const parts: (readonly [number, number, Corners | null, number, number])[] = [];
+              layer.runs.forEach((run, j) => {
+                for (let turn = Math.ceil((a0 - run.to) / TURN - NEAR) * TURN; run.from + turn < a1 - SAME; turn += TURN) {
+                  const lo = Math.max(a0, run.from + turn);
+                  const hi = Math.min(a1, run.to + turn);
+                  if (!(hi - lo > SAME)) continue;
+                  const own = run.sector ? roundOf(run.sector) : null;
+                  parts.push(own ? [lo, hi, own, run.from + turn - own.from, j] : [lo, hi, null, turn, j]);
+                }
+              });
+              parts.sort((x, y) => x[0] - y[0]);
+              for (const [lo, hi, c, off, j] of parts) {
+                if (c) stepRuns(c, off, lo, hi, mine);
+                // In the slices the cut meets: the cut's own pieces there, in flat steps (the file's head).
+                else layer.metFade(j, off, lo, hi, Math.round((ask.steps * (hi - lo)) / (a1 - a0)), (way) => r.at + ((r.end - r.at) * (way - a0)) / (a1 - a0));
+              }
+            }
+            for (const { of, s0, s1, steps } of mine) fadeOn(sink, of(wide), wide, strokes[k]!.colour, s0, s1, steps ?? ask.steps);
+          }
+          continue;
         }
+        if (g && a1 - a0 > SAME) stepRuns(g, 0, a0, a1, runs);
         const n = g ? 0 : Math.max(1, Math.ceil((a1 - a0) / bendOf(p.outer, ask.pad) - SAME));
         for (let j = 0; j < n; j++) {
           const s0 = r.at + ((r.end - r.at) * j) / n;
@@ -563,7 +978,6 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
   }
   // Then every stroke in its order: a piece the boxes leave whole as it came, of another its whole stretches;
   // a whole join as it came.
-  const pieceAt = new Map(placeOf.map((at, i) => [at, i]));
   for (let k = 0; k < strokes.length; k++) {
     const s = strokes[k]!;
     for (let at = 0; at < band.length; at++) {
@@ -590,12 +1004,12 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       // WHOLE STRETCH OF A CUT STRAIGHT PIECE). A straight box on a ring's own side: inside the bare part
       // of the line as it came, by the lap (`within`). Nothing of a stroke that the later ones cover whole.
       const bare = faded[k]![i];
-      const within = ask.lap > 0 ? (bare ? inside(bare, ask.lap) : null) : over;
       const stretch = ask.lap > 0 && !bare ? null : over;
       if (p.kind === 'bar' && stretch) {
         if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) boxOn(sink, 'box', barRun(p, 0, len), -far0, 0, stretch, s.colour, 1);
         if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, stretch, s.colour, 1);
       }
+      const layer = layerOf(k, at);
       for (const [a, b] of left) {
         // An end of the stretch that is no end of the piece lies at a fade's strong end.
         const out0 = a > 0 || closed;
@@ -608,50 +1022,8 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         const bend = bendOf(p.outer, ask.pad);
         const A = p.from + a / mid;
         const B = p.from + b / mid;
-        const g = roundOf(l);
-        if (g) {
-          // ON THE RING'S OWN CORNERS (the file's head): sectors of whole steps, and a straight box a step
-          // on the ring's own side for what is left, inside the bare part by the lap.
-          const sides = (u: number, v: number, at0: boolean, at1: boolean): void => {
-            if (!within) return;
-            const steps = stepsOf(g, u, v);
-            steps.forEach(([su, sv, am], j) => {
-              const run = sideRun(p, am, g.step / 2, su, sv, 'out', 'out');
-              boxOn(sink, 'box', run, run.t0 - (j > 0 || at0 ? ask.lap : 0), run.t1 + (j < steps.length - 1 || at1 ? ask.lap : 0), within, s.colour, 1);
-            });
-          };
-          const i0 = Math.max(0, Math.ceil((A - g.from) / g.step - SAME));
-          const i1 = Math.min(g.count, Math.floor((B - g.from) / g.step + SAME));
-          if (!(i1 > i0)) {
-            sides(A, B, out0, out1);
-            continue;
-          }
-          // The half angle of a sector the scene makes in just `m` steps of this ring's; null: it makes none so.
-          // As long as it is where the numbers give the steps so, else shorter by a hair (never a step more).
-          const halfOf = (m: number): number | null => {
-            const half = (m * g.step) / 2;
-            if (stepsMade(half * 2) === m) return half;
-            return stepsMade(half * (1 - SHORT) * 2) === m ? half * (1 - SHORT) : null;
-          };
-          sides(A, g.from + i0 * g.step, out0, true);
-          for (let at = i0, n = 0; at < i1 && n < MOST_STEPS; n++) {
-            // The longest sector from here that leaves no single step behind it (a single step is a box).
-            let m = i1 - at;
-            let half: number | null = null;
-            for (; m >= RING_MADE.leastSteps; m--) {
-              if (i1 - at - m === 1) continue;
-              half = halfOf(m);
-              if (half !== null) break;
-            }
-            if (half === null) {
-              sides(g.from + at * g.step, g.from + (at + 1) * g.step, true, true);
-              at += 1;
-              continue;
-            }
-            sink.add('sector', l.x, l.y, l.sx, l.sy, g.from + at * g.step + (m * g.step) / 2, s.colour, 1, half, l.shape === 'annulus' ? l.p0 : l.p1);
-            at += m;
-          }
-          sides(g.from + i1 * g.step, B, true, out1);
+        if (layer) {
+          layer.lay(A, B, out0, out1, wholeAbove(k, at, A, B, out0, out1), false);
           continue;
         }
         /** Straight boxes from the way round `u` to `v`, laid out over what lies beside at the ends that say so. */

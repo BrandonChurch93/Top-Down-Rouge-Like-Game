@@ -32,6 +32,11 @@
 // second cast, or this one moved to another file or key, is red as before. OWED, a cure of its own with this
 // test first: when a main holds WorldItem.boltGround under this head, AHEAD is emptied (red), then the cast
 // is taken out and the painter reads `it.boltGround`. To undo the pick: empty AHEAD.
+// PAID AT MARKS 208 (Dec 10, 2026): main 817cc4b7 holds WorldItem.boltGround (src/contracts/world.ts) and
+// stands under this head. AHEAD is EMPTY and `boltGround` is a fourth word of WORDS: in the contract by its
+// name, read by no cast, read as the item's own in one place. THE RED, on the painter of MARKS 207 (the cast
+// still in bolt-one.ts): out/work/marks/a15/words-red.log, 1 failed of 7 (the cast found where none is named). The law of a word read ahead stays
+// (its two clauses hold for an empty list) for the next word a painter is built ahead of.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { READ_LIMIT_MS } from './limits';
@@ -39,17 +44,15 @@ import { READ_LIMIT_MS } from './limits';
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
-const WORDS = ['path', 'cast', 'gates'] as const;
+const WORDS = ['path', 'cast', 'gates', 'boltGround'] as const;
 /** The casts allowed, each a file and the whole line as it stands (this file's head): words read ahead of a main. */
-const AHEAD: readonly { readonly file: string; readonly line: string }[] = [
-  { file: 'bolt-one.ts', line: 'const groundOf = (it: WorldItem): unknown => (it as { readonly boltGround?: unknown }).boltGround;' },
-];
+const AHEAD: readonly { readonly file: string; readonly line: string }[] = [];
 const contract = readFileSync(new URL('../../../src/contracts/world.ts', import.meta.url), 'utf8');
 const dir = new URL('../../../src/world/marks/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
 
 describe('the marks\' painters read the contract\'s own words of an item', () => {
-  it('the contract\'s WorldItem holds `path`, `cast` and `gates`, each by its name', () => {
+  it('the contract\'s WorldItem holds `path`, `cast`, `gates` and `boltGround`, each by its name', () => {
     const from = contract.indexOf('export interface WorldItem');
     expect(from).toBeGreaterThan(-1);
     const item = contract.slice(from);
