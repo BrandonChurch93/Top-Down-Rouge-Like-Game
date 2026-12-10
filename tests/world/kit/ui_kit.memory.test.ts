@@ -12,7 +12,7 @@
 //
 // Held here, of each picture this file names:
 //   - the trim names it beside the base, by the file the plan reads;
-//   - its row says `trimmed`, its size is the plan's, no smaller than its widest draw and less than a px above it;
+//   - its row says `trimmed`, its size is the plan's: no side under its widest draw, and less than a px a cut line over it;
 //   - the picture that ships has that size, and its original is untouched (the record's own sha256);
 //   - it is held as it was held (`over`): nothing of when it is loaded or let go moves;
 //   - together they are loaded at fewer bytes than as cut (the count is printed, not typed).
@@ -32,11 +32,13 @@ const READS_MS = 60_000;
 const PARTS = ['cap.trigger.wide', 'pips.square.empty', 'pips.square.filled', 'cap.small', 'flourish.rule'];
 /** The hold of each, before and after. */
 const HOLD = 'over';
+/** What a product of two numbers may be off by in the last place: no px. */
+const HAIR = 1e-9;
 /** The bytes of a decoded pixel. */
 const CHANNELS = 4;
 
 type Row = { file: string; size: [number, number]; kind: string; hold?: string; trimmed?: { from: [number, number]; of: string; scale: number } };
-type Plan = { of: string; of_sha256: string; from: [number, number]; size: [number, number]; scale: number; by: string };
+type Plan = { of: string; of_sha256: string; from: [number, number]; size: [number, number]; scale: number; by: string; x: [number, number][]; y: [number, number][] };
 type Made = { register: { parts: Record<string, Row> }; files: Map<string, Uint8Array>; sources: Map<string, string>; faults: string[] };
 
 /** The kit as it is cut (`lossless: false`): the files the plan reads. */
@@ -56,7 +58,7 @@ describe('the pictures held over a ride that the page draws far smaller than the
     for (const name of PARTS) expect(BESIDE_THE_BASE, name).toContain(made.register.parts[name]!.file);
   });
 
-  it('each row says it is trimmed, at the plan\'s size: no smaller than its widest draw and less than a px above it', () => {
+  it('each row says it is trimmed, at the plan\'s size: no side under its widest draw and less than a px a cut line over it', () => {
     for (const name of PARTS) {
       const row = made.register.parts[name]!;
       const p = plan[row.file];
@@ -64,9 +66,14 @@ describe('the pictures held over a ride that the page draws far smaller than the
       expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
       expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
       expect(row.size, name).toEqual(p!.size);
-      const [side, was] = p!.by.includes('height') ? [row.size[1], p!.from[1]] : [Math.max(...row.size), Math.max(...p!.from)];
-      expect(side, name).toBeGreaterThanOrEqual(was * p!.scale);
-      expect(side - was * p!.scale, name).toBeLessThan(1);
+      // Each side: not under its widest draw, and less than a px a cut line over it (the plan rounds every stretch
+      // between two cut lines up to a whole px by itself, and gives a whole picture's shorter side the proportion of
+      // its longer side as rounded: so a side stands under one px a stretch, and one more, over its widest draw).
+      for (const [side, was, lines] of [[row.size[0], p!.from[0], p!.x], [row.size[1], p!.from[1], p!.y]] as [number, number, [number, number][]][]) {
+        expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - HAIR);
+        expect(side - was * p!.scale, name).toBeLessThan(lines.length);
+        expect(lines[lines.length - 1], name).toEqual([was, side]);
+      }
     }
   });
 
