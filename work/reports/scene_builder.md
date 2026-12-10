@@ -4,6 +4,47 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE HANDS THE BOXES OF ONE CAST AS ONE BOARD, board, ROW O2228 (written Dec 9, 8:16 PM MT by my clock)
+
+The word: `WorldItem.board`, the contract builder's b124812eeff9a408f5f696062d98d2ece2d6b966 on agent/door-cover (not
+under this head; read here off the item by its name until the two are joined). Row O2228 of work/OWED.md.
+The head of the code is 91be8a1165b9eeddbc60aa693efaa8a2faf0a5a8, over RED 701d0d17842a5aecab1a0db0a093cff0d49c0490,
+over the record 21d90d42f1062afb97b23ccf7c8e3df6c2f34d7f (boltGround); main under it
+988badfcc1f3260a6bc346f61221a67cef699955. src/data/MANIFEST.json does not move. No ride is stored; no stored ride
+was replayed (NOT RUN); the array is no word of the rules (STATED).
+
+Files moved (MEASURED, git: 3 files):
+- tests/scenes/level/board-boxes.test.ts (new, 4 cases).
+- src/scenes/level/kinds.ts: `DrawItem.board` l.433, `BoardBox` l.511.
+- src/scenes/level/model.ts: `boardsOf` l.5465, called l.3783; the item's array l.5605.
+
+WHAT IT SAYS: on every mark (both listings) whose hazard's shape is a box and whose cast (Hazard.group) holds two
+or more such marks the picture lists: the boxes of all of them, in the order of their ids, each as the state holds
+it (x, y, hx, hy, w), told and live alike, one array for the board. Undefined on a box alone or with no group, on
+a mark that is no box, on every other item.
+
+MEASURED:
+- RED 701d0d17: board-boxes.test.ts 3 failed, 1 passed; tsc 0.
+- 91be8a11: board-boxes.test.ts 4 of 4; tests/scenes/level 237 files, 1269 passed, 0 failed, 3 skipped; tsc 0;
+  npm run parts -- --check PASS.
+- NOT RUN: the whole test list, the build, the stills (disk 1,267 MB free, under the lead's 1,600).
+
+PICKS:
+1. The shape that hurts (Hazard.shape), also on a mark drawn from a printed footprint (the word: "an item whose
+   hazard's shape is a box ... each as the state holds it"). Undo: read printedOf(h)'s shape first, model.ts
+   l.5465 and l.5605.
+2. Built now, though row O2228 said "words only, no build now" on Dec 9, 3:31 AM MT: the word stands since 7:56 PM
+   MT, the fill hangs on no look (sc44), and no card of a lord writes a group on its boxes (READ: no `group` in
+   src/sim/boss/lords/*.ts), so no picture of the game moves. Undo: revert 91be8a11.
+
+WHAT A PLAYER SEES: nothing yet; the marks' painter reads the array once a maker writes the cast's number.
+
+Open beyond this piece: `entryForm` (e8842b39) and `strikeBeat` (8e47081d) wait on the join. The bodies builder's
+two asks of 8:08 PM MT (the thaw's item; a held body's two ticks) reach the contract: src/contracts/world.ts l.385
+names the look `thaw` with `stateSince`, his painter reads `thawed` (src/world/bodies/ice.ts l.618) with other
+fields, and the scene writes neither (READ: no `thaw` in src/scenes/level/kinds.ts, model.ts). The lead's word.
+
+
 ## THE SCENE SAYS WHERE A BOLT'S LINE STILL ON THE GROUND BEGINS, boltGround (written Dec 9, 8:04 PM MT by my clock)
 
 The word: `WorldItem.boltGround`, the contract builder's 92e5f46b137f5758b937ce54fe237152f83aa8de on agent/door-cover
