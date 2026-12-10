@@ -289,6 +289,14 @@
 // tests/lands/la3/queen-call-ride.test.ts, 1; the keeper's row O2447). The owner of the cure takes mark and row
 // out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the land rules' builder, sample_mapper, at the join of round C, trial/t63-join 01ed7086,
+// by the landing builder's ask of 2:57 AM MT and the lead's rule R47): 3 places new, all `it.fails` of
+// tests/sim/enemies/land-rule-measures-by-name.test.ts, EXPECTED FAIL O2597 (the keeper's row, his mail of
+// 3:05 AM MT): the data names `lessonCap`, `fileMost` and `parallelLancers` since the data hand's 0cae80560,
+// and the hands of the two land rules still read them off the cards' raw words (src/sim/enemies/glamour.ts,
+// src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
+// the cure takes the three marks and the three rows out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -357,6 +365,9 @@ export const KEPT = [
   { file: 'tests/sim/chests/fusions.real.test.ts', how: 'it.skipIf', name: '${name}: Not now keeps every place for ranks and the recipe for a later chest; an evolved parent still counts; the choices stand in the weapons\' list order', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'the pair: the Huntsman carries the land\\\'s Fae Glamour (ENEMIES-elites.md l.437 to l.441)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'until the rule names him (src/sim/enemies/glamour.ts, its owner\\\'s list): the Spear-Vault is the plain rush', owner: 'enemies_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/enemies/land-rule-measures-by-name.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2597 (the cure is the land rules\\\' builder\\\'s, in src/sim/enemies/glamour.ts, `lessonCap`): the Fae Glamour\\\'s cap in a lesson is the one that stands in the data\\\'s place', owner: 'sample_mapper', lifts: 'O2597' },
+  { file: 'tests/sim/enemies/land-rule-measures-by-name.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2597 (the cure is the land rules\\\' builder\\\'s, in src/sim/enemies/formation.ts, `fileMost`): the most bodies of a file of the Geometric Formation is the one that stands in the data\\\'s place', owner: 'sample_mapper', lifts: 'O2597' },
+  { file: 'tests/sim/enemies/land-rule-measures-by-name.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2597 (the cure is the land rules\\\' builder\\\'s, in src/sim/enemies/formation.ts, `parallelLancers`): the most parallel Lancers of the Geometric Formation is the one that stands in the data\\\'s place', owner: 'sample_mapper', lifts: 'O2597' },
   { file: 'tests/sim/enemies/mark-none.test.ts', how: 'it.todo', name: 'ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef', owner: 'enemies_builder', lifts: 'none: no open row and no event of the contract lifts it; it turns into a test on a lead\'s order that gives a body of the form giant to the enemies\' module, spawned through enemies.spawn (the enemies builder\'s word by mail, Dec 6, 2026, 10:09 PM MT; today every giant is added and played by the boss\'s own kit)' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: by level of the first land on the real field, an open level holds every event (not held 0)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/events-held.test.ts', how: 'it.todo', name: 'when the director\'s rev has landed: on a walled level the gold runner\'s event starts 0 times and is said not held, \'walled\'', owner: 'enemies_builder', lifts: 'UNKNOWN' },
