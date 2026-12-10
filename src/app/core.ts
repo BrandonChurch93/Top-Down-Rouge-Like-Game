@@ -1963,7 +1963,10 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null && !readsOnly()) return false;
     const road = roads[menu.id];
     if (road === undefined) return false;
-    const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
+    // The asking goes to the screen's own reducer (src/app/roads.ts), on the view the page shows: the review
+    // door's press on a row of its choice CHOOSES the row in the door's memory (src/app/review-door.ts), which is
+    // a change, and a row of the door is no deed of the account, so the door's answer is never one asked for here.
+    const step = (ROADS[menu.id] ?? road).press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
     if ((Object.values(CODE_DEED) as string[]).includes(step.deed.type)) return true;
     if (saves === null) return false;

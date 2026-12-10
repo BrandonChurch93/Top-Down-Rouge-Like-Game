@@ -19,7 +19,8 @@ import { reviewDoor, zoomCaption, zoomControl } from '../../src/app/review-door'
 import { buildData, fieldZoomChoices } from '../../src/sim/contract/index';
 import { MAIN_MENU } from '../../src/ui/binders/title';
 import { widths } from '../../src/ui/own-words';
-import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { WINDOWS } from './hand-head';
+import { composed, SEED, windowOf } from './helpers';
 
 beforeAll(async () => { await widths(); });
 
@@ -28,7 +29,7 @@ const captions = (core: ReturnType<typeof createCore>, said: string): number =>
   composed(core).items.filter((item) => item.kind === 'text' && item.text === said).length;
 
 describe('the asking of `shut` leaves the review door\'s choice as it was (the play copy with no save)', () => {
-  for (const window of WINDOW_NAMES) {
+  for (const window of WINDOWS) {
     for (const onMain of [false, true]) {
       it(`${window}, ${onMain ? 'Main' : 'the Title'}: every row asked, the choice and the caption are the same`, () => {
         const door = reviewDoor();
@@ -49,7 +50,7 @@ describe('the asking of `shut` leaves the review door\'s choice as it was (the p
 
   it('a press still chooses: the asking alone is still', () => {
     const door = reviewDoor();
-    const core = createCore({ window: windowOf(WINDOW_NAMES[[].length]!), seed: SEED, review: door as never });
+    const core = createCore({ window: windowOf(WINDOWS[[].length]!), seed: SEED, review: door as never });
     const before = door.fieldZoom();
     const pressed = ROWS.map((row) => { const was = door.fieldZoom(); core.act(row); return door.fieldZoom() !== was; });
     expect(pressed.some((moved) => moved), 'a row pressed moves the choice').toBe(true);
