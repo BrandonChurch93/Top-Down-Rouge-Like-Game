@@ -2,6 +2,34 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 67: the Pack Snarl's three names asked of the data (O2449, its remainder), on a branch of its own (Dec 10, 2026, 8:52 AM MT, clock read)
+
+BRANCH: agent/elites-o2449-names, NOT my line. It stands over my line's f433a67a and, by one merge (c53c753c),
+over the data's builder's head ca08c4da099cac36029a3fb4bd047bfdd70ce2bf (views.eliteNames, the key
+rallyBodies; his mail of 8:43 AM), which is not on main and stands over his data line 2ab376fe (the enemies'
+lent line O2540/O2542 among it). MY PICK of the place: a branch of its own, so that my line (listed by the
+lead's el19 at 3655b810) lands without waiting on the data's line; it is a fast-forward of my line the hour
+the data's head lands. src/data/MANIFEST.json is moved on this branch by the merge alone (the data's move to
+acad2469..., STATED by its builder), by no hand of mine.
+
+RED FIRST, b4b47896: tests/sim/enemies/elites/names-of-the-data.test.ts (3 tests; each with its own limit of
+60,000 ms by name; the bed laid at the window itself by name, only to read the cards). MEASURED 8:45:10 to
+8:45:14 AM: 2 passed, 1 failed for its own reason ("the names of the view's lists typed in the file of the
+cards": 'Briar Thrall', 'Dire Wolf', 'Briarling', once each).
+GREEN, 177505c9: src/sim/enemies/elites/reads.ts `eliteListed(heading)` asks eliteNameList(card,
+'rallyBodies') and throws for a card the view holds no list for (a null there would link every body of the
+land); cards.ts `snarlPack(heading)` in place of the typed SNARL_PACK; summon-of-the-data.test.ts made
+tighter: its one exception for the Pack Snarl's list is gone. No rule of play moves: the same three bodies.
+
+MEASURED on the tree of 177505c9: tests/sim/enemies/elites with tests/data/elite-summons.test.ts,
+tests/engine-math.test.ts and tests/no-clock.test.ts, alone, niced, 8:46:23 to 8:50:39 AM: 69 files, 2,859
+passed, 0 failed, 1 skipped (names-of-the-data 3, summon-of-the-data 4, rallies 61, engine-math 14, no-clock
+2, elite-summons 4); tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node pipeline/data-unread.mjs
+--check exit 0, and its list now says the reading of views.eliteNames (l.31 of pipeline/data-unread.read.tsv)
+"may go": the data's builder's to take out, as he said.
+NOT RUN: the whole npm test, the build, the pipeline's tests, the stored rides, any test outside the lines above.
+PICKS: 1, the branch of its own (above). The key's name rallyBodies is the data's builder's pick; I take it.
+
 ## ELITES 66: my own folder's old rows read and tried on main for the keeper (Dec 10, 2026, 8:24 AM MT, clock read)
 
 The keeper's word (stamped 8:25 AM, received 8:21 AM by the machine's clock): "take your own folder's rows ...
