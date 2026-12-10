@@ -2,6 +2,46 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 64: row O2333's test taken into the folder; three rows of the keeper's on main (Dec 10, 2026, 8:18 AM MT, clock read)
+
+ROW O2333 (the Houndmaster's Cross-Snap beside a knight on the first lane's own line): floor reader 8 asked
+YES or NO to one new file in my tests, tests/sim/enemies/elites/cross-snap-on-line.test.ts, green on main,
+his sha f4d18e9af928e96543ecc4a9e92104d83c6eb8dc (agent/floor_reader_8-o2333, one commit over main 57b00891).
+YES: merged into this line (8db81e13), the file as handed (cmp). It rides this folder's bed
+(makeEliteBed, a veteran), which lays the view of 1 by name (bed.ts l.205 WINDOW_ITSELF, l.249), and names
+its own limit. No line of cards.ts and no file of src moved.
+MEASURED on 8db81e13, niced: his file with trims.test.ts, tests/sim/integration/cross-snap-ride.test.ts,
+tests/engine-math.test.ts and tests/no-clock.test.ts, 8:05:01 to 8:06:36 AM: 5 files, 131 passed, 0 failed
+(his 37 of 37). The folder (tests/sim/enemies/elites, tests/data/elite-summons.test.ts,
+tests/engine-math.test.ts), 8:06:53 to 8:11:29 AM: 67 files, 2,854 passed, 0 failed, 1 skipped. tsc exit 0;
+node tools/skips.mjs --check exit 0. NOT RUN: his control (the sign of `side` turned about; his measure,
+STATED: 12 red, 25 passed), the whole npm test, a build.
+
+THREE ROWS THE KEEPER NAMED AT 8:00 AM (in no reader's hand), each read on main 57b00891, each owner asked
+in one line and not waited on (the lead's el16), each answered to the keeper in one line at 8:19 AM:
+
+| row | owner | found | head, file | measured |
+|---|---|---|---|---|
+| O1771 the HUD status chip | third screens' helper | MET, with two limits: `hud_status_chip_pt` is named by src/ui/status-row.ts l.26 and src/world/marks/status.ts l.617; the row is bound under the boss's bar by src/ui/binders/boss_bar.ts l.13 | no head; tests/ui/status-row.test.ts l.64 to l.67, tests/ui/status-row-bar.test.ts l.200 | 8:12:06 to 8:12:33 AM: 23 and 24 passed, 0 failed (with three more files, 5 files 99 passed) |
+| O2423 the bosses of one bar from the data's reader | app's builder | NOT: hud-top.ts names neither sharesOneBar nor oneBarBosses; barKindOf asks twinCard(), which reads the layout boss_bar/bar_twin | 46672ffbf87eaa1884229c0233eac3263d45786e, agent/elites_builder-lent-g-o2423, tests/ui/hud-top-one-bar-reader.test.ts | 8:14:55 to 8:15:01 AM: 3 passed, 2 failed for their own reason; control with a cure of three lines, put back: 5 of 5, and bar-kinds and bar-paths-once hold (3 files, 23 passed, 8:13:50 to 8:14:15 AM) |
+| O2603 the Store's LT and RT on the sideways phone at Text 150 | second screens' helper | THE FINDING PROVED, THE WHY FOUND | 4ac6c8628bfd143c916c62949d764fcb1dd2e695, agent/elites_builder-lent-g2-o2603, tests/ui/store-turn-caps.test.ts | 8:16:09 to 8:16:12 AM: 5 of 5; two controls red (a cap laid in one legend: 3 of 5 red; the sentence struck: 1 of 5 red), both put back (cmp) |
+
+O1771, the two limits: the built page was not opened by me; and the plan's line says "status / buff chip"
+(game-plan/BALANCE-feel.md, the line the code cites as l.162): a chip of a buff of the knight is drawn by no
+file I read. UNKNOWN whether one is owed; said to the keeper as a row of its own for the lead to rule.
+O2603, what the carried files say (src/ui/layouts/store, 362 files, read by the test and counted by a probe
+of mine): 21 bear a controller's legend (the two bumper caps); 19 of them hold LT and RT as
+`cap.trigger.wide` (in the legend on the iPad and the sideways phone, outside it on the computer and the
+upright phone); the two that hold none are focus_tab_stock_buy_sideways_phone_t150 and
+preview_turned_sideways_phone_t150, which draw no turn arrow and name no turn either. The why stands in
+those two files' own `proposals`: "CURE, sideways_phone at Text size 1.5: the key legend does not name the
+two turns (its second row left the preview no room)", beside "Where the legend's second row leaves the
+preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not
+name the turns." So: the composer's give-way and no fault of a binder; the kit builder's "0 of 30 files" is
+not main's count. Whether a controller's player on that page is owed the two turns is the lead's to say; the
+test is a measure and says so in its head.
+NOT RUN for any of the three: the whole npm test, a build, the built page.
+
 ## ELITES 63: the probe of row O2550 held as a measure on the real loop (Dec 10, 2026, 8:03 AM MT, clock read)
 
 WHY: the keeper's row O2550 stood on a probe of mine, STATED ("three more named elites play one opening card
