@@ -3076,7 +3076,27 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
   restBegins(state, ctx, fight);
 }
 
-/** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
+/**
+ * What the enemies' module is told of a giant's call (callHelpers): the giant's body and the helpers born
+ * of that one call, in the order born. The land's rule may write its own word in a helper's bag then (a
+ * file's: src/sim/enemies/formation.ts, FILE_KEY, "written at the body's birth by the side that sends the
+ * file").
+ * OWED (CONTRACT, src/sim/contract/modules.ts, EnemiesModule, beside landRuleAim, landRuleStart,
+ * landRuleCarry and landRuleEnded of R89; asked of the contract's builder on Dec 9, 2026): until the
+ * contract carries it the method is read guarded, as the rider's shoveWay was (wayOutOf).
+ */
+type LandRuleCalled = (state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]) => void;
+
+/**
+ * Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108).
+ * The land's rule is told of them (LandRuleCalled; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the
+ * Giant Marble Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does: the
+ * six arrive in files of up to three"; l.220 "as do the files of the Acolytes it calls"; ENEMIES-bosses.md
+ * l.612, LR74; the Land 8 team's ask, row O2391; the lead's bb15 of Dec 9, 2026, 4:26 PM MT): once a call,
+ * on the tick the helpers are born and after the last of them is, with the giant's body and those born of
+ * this call. A call that bears none tells nothing. The frame writes no word of a rule itself and puts each
+ * helper where the card's mark lets it enter, as before: what a rule makes of them is the rule's.
+ */
 function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
@@ -3087,10 +3107,18 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
+  const born: Enemy[] = [];
   for (const mark of own.marks) {
     if (room <= 0) break;
-    if (helperOn(state, ctx, fight, behaviour, mark)) room -= 1;
+    const helper = helperOn(state, ctx, fight, behaviour, mark);
+    if (helper) {
+      born.push(helper);
+      room -= 1;
+    }
   }
+  const enemies = ctx.modules.enemies as { landRuleCalled?: LandRuleCalled };
+  const giant = enemyById(state, fight.enemyId);
+  if (enemies.landRuleCalled && giant && born.length > 0) enemies.landRuleCalled(state, ctx, giant, born);
 }
 
 /**
