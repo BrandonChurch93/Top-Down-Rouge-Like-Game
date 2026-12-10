@@ -254,7 +254,9 @@ export interface CueNumbers { cue: CueNumberCue; file: string; name: string; num
 export type EliteBodyName =${union([...views.eliteBodies.order])};
 /** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
 export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
-export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** The keys of the words a named elite's body holds: bandWhen is the plan's own word of when the elite keeps its band (the last word of "when both moves are on cooldown"); an elite whose band the plan "Holds" has none. */
+export type EliteBodyWord =${union([...views.eliteBodies.wordNames])};
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>>; words: Partial<Record<EliteBodyWord, string>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
 export interface EliteTrimMeasures { name: string; card: string; trim: string; class: string | null; numbers: Record<string, number> }
@@ -333,6 +335,12 @@ export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerNam
 export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
+/** A land rule that has carriers: a rule of the plan's land rule table (views.landRuleCarriers), by the name its row gives it. */
+export type LandRuleCarrierRule =${union([...views.landRuleCarriers.order])};
+/** The bodies that carry a land's rule (the cells of its row, in the order of the lessons), the giants that carry it, each with the body it is made large from, the named elites of its land that use it, and the fights whose helpers carry it, each with the helpers' body. */
+export interface LandRuleCarriers { rule: LandRuleCarrierRule; land: string; bodies: string[]; giants: { name: string; body: string }[]; elites: string[]; fights: LandRuleFight[] }
+/** A fight whose helpers carry a land's rule: the name of the boss's card and the helpers' body, one of the rule's bodies. */
+export interface LandRuleFight { fight: string; body: string }
 /** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
 export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
 /** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
@@ -406,7 +414,7 @@ export interface Views {
   eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
-  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; wordNames: EliteBodyWord[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
@@ -456,6 +464,7 @@ export interface Views {
     rows: { startS: number; clock: string; cells: MinuteCell[] }[];
     runs: MinuteRow[][];
   };
+  landRuleCarriers: { order: LandRuleCarrierRule[]; rules: Record<LandRuleCarrierRule, LandRuleCarriers> };
   landRuleTargets: {
     levels: { from: number; to: number; raw: string };
     lowLevels: { from: number; to: number; cap: number; raw: string };
@@ -562,6 +571,11 @@ export function eliteBodyNumber(elite: string, name: string): number {
   const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
   if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
   return v;
+}
+/** A word of a named elite's body, by the elite's name and the key (bandWhen: the plan's own word of when it keeps its band). Null where the plan gives that body no such word (a band it "Holds", a body with no band). Throws for a key the view names nowhere. */
+export function eliteBodyWord(elite: string, name: string): string | null {
+  if (!(views.eliteBodies.wordNames as string[]).includes(name)) throw new Error('the view of the named elites names no word ' + name);
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.words[name as EliteBodyWord] ?? null;
 }
 /** The two sentences of a body's Bestiary entry, by the catalogue's Bestiary id. Throws for an id the Bestiary does not hold. */
 export function bestiaryLore(id: string): string {
@@ -906,6 +920,26 @@ export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {
   const t = (views.landRuleTargets.rules as Record<string, LandRuleTarget | undefined>)[rule];
   if (!t) throw new Error('the table of the land rules holds no rule ' + rule);
   return t;
+}
+/** True when the plan's land rule table holds this rule with its carriers (views.landRuleCarriers). */
+export function landRuleCarriersHas(rule: string): rule is LandRuleCarrierRule { return Object.hasOwn(views.landRuleCarriers.rules, rule); }
+/** The bodies and the giants that carry a land's rule, by the rule's name (views.landRuleCarriers); throws on a name the table does not hold. */
+export function landRuleCarriersOf(rule: LandRuleCarrierRule): LandRuleCarriers {
+  const r = (views.landRuleCarriers.rules as Record<string, LandRuleCarriers | undefined>)[rule];
+  if (!r) throw new Error('the land rule table names no land rule ' + rule);
+  return r;
+}
+/** The giant that carries a land's rule as this body of the rule made large, by the name the plan shows for it (views.landRuleCarriers, the plan's one sentence of the giants); throws where the plan names no giant of that body for the rule. */
+export function landRuleGiantOf(rule: LandRuleCarrierRule, body: string): string {
+  const of = landRuleCarriersOf(rule).giants.filter((g) => g.body === body);
+  if (of.length !== 1) throw new Error('the plan names no giant that carries ' + rule + ' as the body ' + body);
+  return of[0]!.name;
+}
+/** The one fight whose helpers carry a land's rule, with the helpers' body (views.landRuleCarriers, the line of the boss's card that calls for the rule); throws where the plan names none, or more than one, for the rule. */
+export function landRuleFightOf(rule: LandRuleCarrierRule): LandRuleFight {
+  const of = landRuleCarriersOf(rule).fights;
+  if (of.length !== 1) throw new Error('the plan names ' + of.length + (of.length === 1 ? ' fight' : ' fights') + ' whose helpers carry ' + rule);
+  return of[0]!;
 }
 /** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
 export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {

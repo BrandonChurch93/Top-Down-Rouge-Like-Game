@@ -1,0 +1,7 @@
+rule	kind	card	read
+Briar Snags	elite	Triple Briar Lunge, Alpha Dire Wolf	Strike/attempts one exact \S+ (.+?) warned neutral/
+Sand Ridges	elite	Obsidian Lance-Charge, Obsidian Scarab-Guard	Strike/attempts one exact \S+ (.+?) crosswise/
+Sand Ridges	elite	Horn-Toss Fissure, Obsidian Scarab-Guard	Strike/Attempts one exact \S+ (.+?) crosswise/
+Fae Glamour	elite	Glamour Spear-Vault, Huntsman of the Glade	When/exact \S+ `([^`]+)` rule/
+Fae Glamour	fight	Hob Horse-Thief	Helpers and the land rule/lets loose \S+ (.+?)s \(the land's [^()]+\)\. They use the land rule, ([^,]+),/
+Geometric Formation	fight	Smoke-Chain Bearer	Helpers and the land rule/calls up to \S+ (.+?)s each loop\. On this fight they use the land rule, ([^,]+),/
