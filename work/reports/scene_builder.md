@@ -4,6 +4,48 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SCENE SAYS WHERE A BOLT'S LINE STILL ON THE GROUND BEGINS, boltGround (written Dec 9, 8:04 PM MT by my clock)
+
+The word: `WorldItem.boltGround`, the contract builder's 92e5f46b137f5758b937ce54fe237152f83aa8de on agent/door-cover
+(not under this head; read here off the item by its name until the two are joined). The ask: the marks' painter's of
+Dec 9, 6:30 PM MT. The lead's yes: sc57 of 7:58 PM MT.
+The head of the code is dec79187096617bd1cdf8e97562f5e807eec44f7, over RED 055f167dda54fc3ae4c5aea315053776a60df9de,
+over the record f0d0a1153acbc44a0b661f4f11918a3d5ab4bc48 (the ring's wall, TAKEN by sc57); main under it
+988badfcc1f3260a6bc346f61221a67cef699955. src/data/MANIFEST.json does not move. No ride is stored; no stored ride
+was replayed (NOT RUN); the number is no word of the rules (STATED).
+
+Files moved (MEASURED, git: 4 files):
+- tests/scenes/level/bolt-pieces.test.ts: 4 cases more, the describe at l.418.
+- src/scenes/level/bolt-paths.ts: `BoltPath.ground` l.51, `groundOf` l.66, read at each tick l.151.
+- src/scenes/level/kinds.ts: `DrawItem.boltGround` l.482.
+- src/scenes/level/model.ts: boltNumbers writes it l.5672.
+
+WHAT IT SAYS: on every item that carries `boltPath` (the pieces on the ground and the one shot): the count of the
+thing's pieces, from its first and with none skipped, listed on the ground no more: out of the state, spent, or
+live as the shot and no ground. Never less than `boltOver`, never more than the pieces. Undefined with no `boltPath`.
+
+MEASURED:
+- RED 055f167d: bolt-pieces.test.ts 3 failed, 11 passed (no item said the number); tsc 0.
+- dec79187: bolt-pieces.test.ts 14 of 14; tests/scenes/level and tests/sim/contract 348 files, 2098 passed, 0 failed,
+  3 skipped; tsc 0; npm run parts -- --check PASS.
+- NOT RUN: the whole test list, the build, the stills (disk 1,269 MB free, under the lead's 1,600).
+
+PICK: a piece that flies and is listed on the ground still (a printed footprint of a kind of GROUND_AND_SHOT,
+footprint.ts l.29: boltLine) is not counted: the line on the ground begins at it. The Marksman's bent bolt
+(src/sim/boss/marksman.ts l.472) lays no such footprint, so there the piece that flies is counted. Undo: `groundOf`
+(bolt-paths.ts l.66) asks isShot alone.
+
+A FAULT OF MY OWN, NAMED: the first RED commit e2103c70 was made with tsc 1 (a chain of commands let it through:
+a spread of a holed shape in the test). Never pushed; amended to 055f167d, tsc 0, before any push.
+
+WHAT A PLAYER SEES: nothing yet; the marks' painter reads the number to lay no ground line under the piece that
+flies.
+
+Open beyond this piece: `entryForm` (e8842b39) and `strikeBeat` (8e47081d) wait on the rules' words
+(`EntryMarks.form`, `Hazard.strikeBeat`) coming under this branch by the landing builder's join; `board` (b124812e)
+reads `Hazard.group` (src/sim/contract/types.ts l.1472), which stands here: next.
+
+
 ## THE STANDING WALL OF A LOCKED RING LIES OVER WHAT LIES ON THE GROUND (written Dec 9, 7:51 PM MT by my clock)
 
 The lead's yes: sc56 of Dec 9, 7:35 PM MT, by kit/REQUESTS.md R193 (l.209). The fault: the effects' painter's mail of
