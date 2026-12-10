@@ -142,7 +142,16 @@ export type SimEventBody =
    */
   | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number; pos?: Vec }
   | { type: 'riderHealed'; amount: number; source: string }
-  /** Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem. */
+  /**
+   * Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem.
+   * The lead's ruling of Dec 9, 2026, 2:35 AM MT (the scene lays the ring of a take at `pos`, src/scenes/level/model.ts;
+   * the three places are held in tests/sim/integration/take-places.test.ts):
+   * `pos` of a gem or of a line of gold taken in play is the knight's place at the take: where he stands when field.collect runs.
+   * `pos` of a pickup (a kind of PICKUP_KINDS) is where the pickup lay.
+   * `pos` of a gem or of a coin that the Clear settles (field.beginClear) is that thing's own place, where it lay.
+   * `amount` of a line of gold is the gold as credited, the land's factor and the knight's Gold gain in it, and not the
+   * raw coin (held in tests/data/first-level-defeat-in-play.test.ts, on a land whose factor is over one).
+   */
   | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec; size?: number }
   | { type: 'xpGained'; amount: number; source: string }
   | { type: 'levelEarned'; level: number }

@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DROP, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, coneShare, diskShare, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, CHEVRON, COMING, CUE, DIVE, DROP, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, dropCard, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -23,6 +23,7 @@ import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
 import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
+import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
 import { gust } from './gust';
 import { grain, trail } from './trail';
@@ -275,9 +276,18 @@ export function darkWide(w: Widths): number {
  * the lingering patch, the spent strike and the edges' listing above the weapons (edgesOf) all end in it,
  * so the lines of the last are the lines of the first.
  */
-function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, accent: boolean): void {
-  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, darkWide(w));
-  stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, accent: boolean, broken: DiveRoom | null = null): void {
+  const dark = layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1);
+  const pale = layer(sink, n.palette.bright, 1);
+  if (broken && card.kind === 'round') {
+    // A Flier's Dive (dive.ts): the two lines with the one break, and each end closed in the dark over both.
+    rimStroke(dark, card, n.outsetL, darkWide(w), broken);
+    rimStroke(pale, card, n.outsetL - w.dark, w.pale, broken, 0.5);
+    rimCaps(layer(sink, n.edge, 1), card, n.outsetL, w.dark + w.pale, broken);
+    return;
+  }
+  stroke(dark, card, n.outsetL, darkWide(w));
+  stroke(pale, card, n.outsetL - w.dark, w.pale);
 }
 
 /**
@@ -289,8 +299,10 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `sweep`: a cone's tell wears a swept edge in place of the crescent, and its strike the fill of the part
  * its blade has crossed, asked so (sweepOf; sweep.ts).
  * `teeth`: a lane's tell wears teeth over its fill, asked so (teethOf; teeth.ts).
+ * `dive`: a whole round mark's tell wears the Landing ring's one break and turning pair in place of the
+ * disk's growing head, asked so (diveOf; dive.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, shade: Shade | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -302,11 +314,49 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   // The falling block's shadow falls on the wash and under every line of the mark (numbers.ts, DROP, PICK 50).
   if (shade) blockShade(card, shade, sink);
-  front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
+  // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
+  // hold the form, the head as every disk without the word wears it.
+  const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
+  if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
-  edgeLines(card, sink, n, w, accent);
+  edgeLines(card, sink, n, w, accent, turning);
+}
+
+/** The turning pair of a Flier's Dive at a moment: the share of its one turn that is run (0 to 1; 0 and 1 are home). */
+export interface DiveAsk { readonly turn: number }
+
+/**
+ * THE LANDING RING OF A FLIER'S DIVE (numbers.ts, DIVE, PICK 77; dive.ts): what the tell of a whole round
+ * mark wears whose item says the word; null for every other item, in the strike, and on a ring that cannot
+ * hold the form (then the mark wears what it wears without the word, in all three of its listings).
+ * THE TURN: one whole turn over the TELL, home "as the dive starts" (ENEMIES-behaviours.md l.50): with the
+ * rules' tick the mark goes live on and the picture's moment, the pair is home the card's harmless descent
+ * (diveDescentTicks) before that tick and stands home through it; the tell's whole time is reckoned from
+ * the item's own share (the scene's: the time run over the time from the tell's first tick to `liveAt`).
+ * With no clock, or no descent in the data: the item's own share. Reduce Motion: the turn's share at the
+ * last of the data's three steps it has reached (chevronStep), home once it is whole. Never a throw.
+ */
+function diveOf(it: WorldItem, card: Card, sink: WorldSink): { ask: DiveAsk; room: DiveRoom } | null {
+  if (it.mark !== DIVE.word || it.form === 'live' || card.kind !== 'round') return null;
+  const n = numbersFor(sink);
+  const room = diveRoom(card, n.outsetL, widths(n, sink.pointL, true, sink.pixelL));
+  if (!room) return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  let turn = t;
+  const down = diveDescentTicks();
+  const { liveAt } = it;
+  if (down > 0 && liveAt !== undefined && Number.isFinite(liveAt) && sink.now !== undefined) {
+    const left = liveAt - sink.now;
+    // The tell's whole time with the descent, by the share that is run and the time that is left.
+    const whole = t < 1 ? left / (1 - t) : 0;
+    turn = left > down && whole > down ? (t * whole) / (whole - down) : 1;
+  }
+  if (!(turn < 1)) turn = 1;
+  else if ((it.flags & REDUCE_MOTION_BIT) !== 0) turn = chevronStep(turn);
+  return { ask: { turn }, room };
 }
 
 /**
@@ -1178,7 +1228,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it));
+    else paintDanger(card, it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), shadeOf(it, card), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null);
   };
   const cuts = share.length > 0 ? [...all, ...share] : all;
   if (cuts.length === 0) {
@@ -1242,7 +1292,10 @@ function lineOf(it: WorldItem, sink: WorldSink): void {
     const by = box || share.length > 0 ? [...cutters, ...share, ...(box ? [box] : [])] : cutters;
     return by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
   };
-  stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
+  // A Flier's Dive (dive.ts): the pale line with the break, its two ends short of the closed ends (no dark is laid here to close them over it).
+  const broken = spentAsked(it) ? null : diveOf(it, card, sink);
+  if (broken && card.kind === 'round') rimStroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale, broken.room, 1);
+  else stroke(layer(less(all), n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
   if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
@@ -1374,6 +1427,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
   const accent = !spent && strikesNow(it, sink);
+  const broken = spent ? null : (diveOf(it, card, sink)?.room ?? null);
   // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
   // cut end one `fade` along the line. The kite of a closing wedge is a JOIN of the line (the lead's word of
   // Dec 7, 2026, 8:09 AM MT: "the fade on a closing wedge as ONE part"; edge-fade.ts, the file's head): for
@@ -1384,15 +1438,22 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
-    const band = recorded((lay) => stroke(lay, card, n.outsetL, w.dark + w.pale));
+    // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
+    const line = (lay: Lay, g: number, wide: number): void => {
+      if (broken && card.kind === 'round') rimStroke(lay, card, g, wide, broken);
+      else stroke(lay, card, g, wide);
+    };
+    const band = recorded((lay) => line(lay, n.outsetL, w.dark + w.pale));
     const joined = band.some((l) => !l.piece);
     const lines = [
-      { colour: dark, laid: recorded((lay) => stroke(lay, card, n.outsetL, darkWide(w))), bare: joined ? recorded((lay) => stroke(lay, card, n.outsetL, w.dark)) : undefined },
-      { colour: n.palette.bright, laid: recorded((lay) => stroke(lay, card, n.outsetL - w.dark, w.pale)) },
+      { colour: dark, laid: recorded((lay) => line(lay, n.outsetL, darkWide(w))), bare: joined ? recorded((lay) => line(lay, n.outsetL, w.dark)) : undefined },
+      { colour: n.palette.bright, laid: recorded((lay) => line(lay, n.outsetL - w.dark, w.pale)) },
     ];
     const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
-    // Asked of both before either is laid: a mark is laid one way whole.
-    if ((!side || side.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
+    const caps = broken && card.kind === 'round' ? recorded((lay) => rimCaps(lay, card, n.outsetL, w.dark + w.pale, broken)) : null;
+    // Asked of all before any is laid: a mark is laid one way whole.
+    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(share.length > 0 ? [...all, ...share] : all), band, lines, ask)) {
+      if (caps) fadedLine(own(share.length > 0 ? [...all, ...share] : all), caps, [{ colour: n.edge, laid: caps }], ask);
       if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
       return;
     }
@@ -1403,7 +1464,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
       const cut = by.length > 0 ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
       return step.strength < 1 ? faint(cut, step.strength) : cut;
     };
-    edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, accent);
+    edgeLines(card, less(share.length > 0 ? [...all, ...share] : all), n, w, accent, broken);
     if (hole) sideLines(layer(less(walls), STRIP.line, 1), hole, card, n.outsetL, w.pale);
   }
 }
@@ -1929,19 +1990,51 @@ export function coming(it: WorldItem, sink: WorldSink): void {
   heads(it, sink, true);
 }
 
+/**
+ * The measures of the heads of an elite's cue (numbers.ts, GOING) for a body of the radius `r`, the dark
+ * line `dark` wide, all in L: one place for them, read by the painter (heads) and by the read of how high
+ * the cue stands (comingTopL), so that the two cannot part.
+ */
+function headMeasures(r: number, dark: number): { wide: number; edge: number; arm: number; turn: number; half: number } {
+  return {
+    wide: dark * GOING.lineInDarks,
+    edge: dark * GOING.edgeInDarks,
+    arm: r * GOING.armR,
+    turn: GOING.armDeg * RAD,
+    // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are
+    // laid from its middle and the first lies wholly beyond it.
+    half: (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2,
+  };
+}
+
+/**
+ * HOW FAR OVER THE PLACE A COMING CUE IS LAID FROM ITS HIGHEST PAINT STANDS, in L, 0 or more (the lead's
+ * order of Dec 9, 2026, 3:31 AM MT, (4): "THAT REACH IS YOUR NUMBER: state it ... as ONE read of your own
+ * (how far up from the place the cue's paint reaches for a radius: your lift and your heads' reach), so that
+ * the scene holds by your number and copies no figure of yours"; the name and its hands agreed with the
+ * scene builder by mail, 3:31 to 3:35 AM MT). The place is the item's second place (`x2`, `y2`), or his own
+ * where that is his own. `size`: his radius as on the item. `pointL`: one point of the screen in L at the
+ * picture (the sink's; 0 for no screen): the dark line holds a floor in points, so on a smaller screen the
+ * cue stands higher; the sink's two settings do not move this line (widths, `danger` false).
+ * It is the lift (half his painted body: the heads' line lies that far over the place) and the upper arm of
+ * a head on a level way: the far corner of its square end.
+ * HELD FOR every way level or pointing down the screen, and met on a level way; NOT for a way pointing up
+ * the screen, where the heads climb his way (tests/world/marks/marks.test.ts holds both against what
+ * `coming` lays). The scene asks it on its two level ways alone (src/scenes/level/model.ts, comingWay).
+ */
+export function comingTopL(size: number, pointL: number): number {
+  if (!(size > 0)) return 0;
+  const m = headMeasures(size, widths(paintNumbers(), pointL, false).dark);
+  return m.half + m.arm * Math.sin(m.turn) + (m.wide / 2) * Math.cos(m.turn);
+}
+
 /** The open gold arrow heads of an elite's cue (numbers.ts, GOING and COMING): ahead of him along `angle`. */
 function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   const r = it.size;
   if (!(r > 0)) return;
   const w = widths(numbersFor(sink), sink.pointL, false, sink.pixelL);
   const rim = eliteRim();
-  const wide = w.dark * GOING.lineInDarks;
-  const edge = w.dark * GOING.edgeInDarks;
-  const arm = r * GOING.armR;
-  const turn = GOING.armDeg * RAD;
-  // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are laid
-  // from its middle and the first lies wholly beyond it.
-  const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
+  const { wide, edge, arm, turn, half } = headMeasures(r, w.dark);
   const ax = Math.cos(it.angle);
   const ay = Math.sin(it.angle);
   let first = half + wide / 2 + arm * Math.cos(turn);
@@ -1959,6 +2052,8 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
     const reach = healthHalfWideL(r) || half;
     first = Math.max(first, reach * Math.abs(ax) - over * ay + inset + wide * COMING.clearInLines);
   }
+  // How far to a side of the line he comes on the heads' line lies: 0 for his own place.
+  let across = 0;
   if (edged) {
     // The edge he comes through: his place held to the view. Where it is his own place he is inside.
     // The first head's hindmost paint then lies on the edge.
@@ -1966,8 +2061,23 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
     const ey = it.y2 - it.y;
     const far = Math.hypot(ex, ey);
     // A list that hands no second place leaves it at the ground's own zero (numbers.ts, COMING).
-    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) {
+      first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+      // ACROSS HIS WAY the heads are laid from the second place as they are from his own (the lead's
+      // ruling of Dec 9, 2026, 2:52 AM MT: "the place of the cue across the line he comes on is held to
+      // the view as its place along that line is, so that the whole cue stands inside the side edge"; his
+      // order of 3:31 AM MT: "the heads laid from the held place (x2, y2) across his way"; "ONE rule of
+      // laying (from the held place, with your lift, as from his own place; no case of its own for the
+      // top)"): every head stands on the line through the second place less the lift, along his way. The
+      // scene holds the second place inside each side edge across his way (its c541b9ec: by his radius,
+      // more than a head reaches to a side), so at a corner the whole cue stands inside the side edge.
+      // Until this line the heads took their place across his way from his own place, and at a corner
+      // stood half out through the side edge. Along his way nothing is changed. To undo: `across` 0.
+      across = ey * ax - ex * ay;
+    }
   }
+  const bx = it.x - ay * across;
+  const by = it.y - half + ax * across;
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the
   // right angle of GOING.armDeg) back along its arm; the gold stops one edge short of each end.
@@ -1978,8 +2088,8 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   for (const [lay, width, short] of lines) {
     for (let i = 0; i < GOING.heads; i++) {
       const d = first + r * GOING.stepR * i;
-      const px = it.x + ax * d;
-      const py = it.y - half + ay * d;
+      const px = bx + ax * d;
+      const py = by + ay * d;
       for (const side of [-1, 1]) {
         const back = it.angle + Math.PI + side * turn;
         const from = -wide / 2 + short;
