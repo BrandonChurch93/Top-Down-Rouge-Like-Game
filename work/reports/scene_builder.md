@@ -4,6 +4,52 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE BOSS'S RUNNER RIDES ON THROUGH HIS RING'S GATE (O2632), AND THE FIREBALL'S BLAST UNDER THE KNIGHT (the floors' builder's mail of Dec 10, 4:24 AM MT, the boss roles' builder's of 4:37 AM, the lead's sc167 of 4:45 AM, points 2 and 3; written Dec 10, 2026, 5:01 AM MT by the machine's clock)
+
+Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head 99df4fe77dedc4a40b475f182e5a99118f688889.
+
+### The commits
+- RED 259eefe54bb24a62b1084d2b07b16fd122990add: tests/scenes/level/gate-leaving-game.test.ts, word for word the floors' builder's file of 762669fcf1aeb3e8a3ca6718c631ef0368c5eb38 (agent/floors_builder-lent; written on my loan of 4:12 AM MT): 1 passed, 1 expected fail (`it.fails`); tsc 0. MEASURED.
+- CURE 75d0ea63836fbe68417eadf9f2fe4b5ba68e884a: src/scenes/level/gate-leaving.ts `fresh` l.79, `startBoss` l.114, `noteBoss` l.148; src/scenes/level/model.ts the call at l.1977, the pose on the item at l.4055. The test's `it.fails` lifted to `it`; 1 test new in it; 3 new in tests/scenes/level/gate-leaving.test.ts.
+- RED 783afab4d43db5a2e32d7cdbd4f5348b30654214: tests/scenes/level/sweep-under.test.ts (the fifth pair, one test) and under-knight-shapes.test.ts: 2 failed, 6 passed; tsc 0. MEASURED.
+- CURE 1ef335534930bd434ba6756421e54e8e85a25b41: src/scenes/level/kinds.ts `FIREBALL_LOOK` l.1319, the row at l.2193.
+
+### The Runner (game-plan/ENEMIES-bosses.md l.543, "it rides through the gate and is gone")
+- The fault, MEASURED by the floors' builder and again here (LA1.3, seed 20261202, the escape at tick 2212, body enemy_la1_fox_plunder_rider, id 1): on the step of `bossEscaped` the rules take him off their list (src/sim/boss/index.ts, leave) and the scene listed him no more; no `enemyBeat` is sent. He stood 0.617 L inside the ring's line, radius 0.6 L.
+- The cure: the scene keeps the fight's own body, his pose and his ring at each tick of a ring; on `bossEscaped` he goes on from the event's place, straight out from the ring's middle, at his own speed, with FLAG.leaving, thinned by the share of his way that is spent, until his middle is one radius past the line. The rules stay; no new event (sc167, point 3).
+- MEASURED on that ride: listed 22 steps after the step he got away; pose `gate`; speed 3.2 L/s; the last listed share 0.964; his middle then 0.556 L past the ring's line.
+- O1082 as built (the enemies' Plunderer at a map's gate) is not at fault (the floors' builder's read (b), STATED by him).
+
+### PICKS (Rule 24 (1); each with its undo)
+1. The way: straight out from the ring's middle through the event's place, not his last heading. The boss roles' builder's pick is the same. Undo: gate-leaving.ts `startBoss`, the two lines of `dx`, `dy`.
+2. The speed and the end as the Plunderer's: his own speed of the tick before (the Run class where he stood still), the whole way his distance inside the line and one radius more. Undo: `startBoss`, `speed` and `far`.
+3. He keeps the pose he left in (`gate`) and the tick his act began, so that his painter draws him on as it drew him. Undo: model.ts l.4055, the three lines.
+4. None is drawn on whose rim at the event's place is farther than one step of his from the ring's line (none today). Undo: `startBoss`, the line of `inside >`.
+5. The event's place is his place of that tick: the tick he starts in steps him no farther (`fresh`). Undo: drop `fresh`; he then goes one step past the event's place on that tick.
+6. A Runner with parts (`enemyIds`) is not handled: none measured on the bed.
+
+### The Fireball (the effects' painter's mail of 4:27 AM MT; sc167, point 2)
+- `['fireball','circle']` joins SHAPES_UNDER_THE_KNIGHT: the blast, tell and live, under the knight, over every enemy and its marks. Undo: drop the row.
+
+### MEASURED
+- `npx tsc --noEmit -p .`: 0 at each RED and with both cures in the tree.
+- The wide set with both cures in the tree, before their commits (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files outside that read the scene, 4 of the dead bodies): 445 files passed, 2 skipped; 5,391 passed, 5 expected fail, 17 skipped.
+- tests/scenes/level/gate-leaving-game.test.ts and gate-leaving.test.ts: 11 of 11. sweep-under.test.ts and under-knight-shapes.test.ts: 8 of 8.
+- `npm run parts -- --check`: PASS.
+- `git diff-tree -r --name-only --no-renames 99df4fe7 1ef33553`: 7 paths: src/scenes/level/gate-leaving.ts, kinds.ts, model.ts; tests/scenes/level/gate-leaving-game.test.ts, gate-leaving.test.ts, sweep-under.test.ts, under-knight-shapes.test.ts. src/data/MANIFEST.json not moved. No stored ride moves; none stored.
+- NOT RUN: the whole test list, a build, a ride, a still. The lead's ride (rider all, seed 20261202, LA1.6 wide, step 13144) is not played here. No page seen: the Runner's leaving and the Fireball's order are SEEN by nobody on this head. A working look under the guard of sc44.
+
+### THE JOIN
+- tests/scenes/level/gate-leaving-game.test.ts stands on the floors' builder's line too (762669fc, with `it.fails`). Mine is the later form (`it`, and one test more); at the join mine stands.
+
+### What a player sees
+- A boss's Runner that reaches his gate no longer vanishes with his feet inside it: he rides on through the gap, thinning, and is gone when the whole of him is past the ring's line (22 steps on the measured ride).
+- A Fireball's blast that lands on the knight no longer hides him: he stands whole over the fire.
+
+### Open with others
+- sc167 (1) the count under the boss warning's banner, (4) O2577 the clock's place on the sideways phone, (5) O1264 the sliver's share with a sheet: next, in that order of mine: (5), (1), (4).
+- The screens' app builder's offer of 4:50 AM MT, `setCovered?(boxes)`: my answer YES (the line is the contract builder's).
+
 ## TWO DOORS FOR THE APP (O1829) AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (written Dec 10, 2026, 4:02 AM MT by the machine's clock)
 
 Stands on main 988badfcc1f3260a6bc346f61221a67cef699955 (no merge; main 817cc4b7 is not under it), over my head f3cda40c916757c70c75b24d16f1e791bc728c4e.
