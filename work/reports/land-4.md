@@ -4,6 +4,59 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 8:33 PM (clock read) MT: four levels ridden anew after the cures of D2, D3 and D5; D1's cure met on a side sha
+
+NOT HANDED IN (this head stands over D5's, which waits for the main that holds B2, the lead's pr14 of 7:35 PM).
+`src/data/MANIFEST.json` is NOT moved on this line; no stored ride is moved or made; four files of
+`tests/lands/la4/rides/` and this record alone are touched by this commit.
+
+THE RIDES. MEASURED: `nice -n 15 node bots/run.mjs --level LA4.<n> --seeds 5 --out <file>`, one process at a
+time, on e2fa37407c8bfbdb1b2cd8b4b144071facc3e38a (each table names it as its build): LA4.1 7:36:01 to 7:48:01
+PM, LA4.3 7:48:01 to 7:57:25 PM, LA4.4 7:57:25 to 8:08:33 PM, each exit 0; LA4.10 8:08:33 PM on, its exit not
+written by my script (I stopped the script's loop at 8:22 PM so that no further level began; the ride ran to
+its end): its last line "bots: PASS  15 of 15 rides reached an end without error", 1400.0 s. THE TIMES ARE NOT
+CLEAN (a trial of mine ran beside LA4.1 in another worktree, 7:39 to 7:45 PM, and one test file beside LA4.10);
+the tables are the riders' own and do not hang on the clock.
+Each table says "The tree holds main 988badfc..." and the modules' last commits: enemies c989a4703 (D3's
+cure), boss 444d64217 (D5's cure, over the boss builder's fac5da5b); bots holds the riders' loan (D2's cure).
+
+| Level | none, before | none, now | all, before | all, now |
+| --- | --- | --- | --- | --- |
+| LA4.1 | 20% | 20% | 100% | 100% |
+| LA4.3 | 20% | 0% | 100% | 100% |
+| LA4.4 | 0% | 0% | 100% | 100% |
+| LA4.10 | 0% | 0% | 100% | 100% |
+
+Five seeds a rider: 20% and 0% are one ride of five (95% 3.6 to 62.4 against 0 to 43.4); I READ NO FALL OUT
+OF IT (STATED). LA4.3's rider none now carries the lent Cinder Hatchets, as the plan asks (E1, E2, E5). The
+other rows of each table moved with the cures (the giants' ridges on LA4.1 and LA4.4; the loan on LA4.3; round
+B's boss on every one): they are in the four files, not copied here.
+NOT RIDDEN ANEW: LA4.2, LA4.5, LA4.6, LA4.7, LA4.8, LA4.9 (their tables are of 2:27 to 3:32 PM, before round B's
+boss stood under this line), and the kept-alive walk of the ten levels. The ten are owed once more over the
+head that holds D1's and D4's cures, which move LA4.4 and the Khan's fights again.
+
+D1 (O2359). The enemies builder's word of 8:21 PM: the order of level 4 is cured in
+807f9be33454ed348f599613567d8d6238c64099 (agent/enemies-level4), and the land's test was not under his sha.
+By the lead's R53 the cure is merged under the land's handed f3954fb3 on a side sha of its own, so that it
+does not wait behind D5: ac1d553664bae9b54a4c3e902d28ec972c6672fb (pushed as `agent/land-4-d1`). MEASURED on
+the merged tree before the lift: `npx vitest run tests/lands/la4/lessons-order.test.ts`, 1 failed of 6, the
+mark's "Expect test to fail" (the red of the join); then `it` for `it.fails`, the row out, both notes of
+tests/tools/skips.list.ts kept (one conflict). `src/data/MANIFEST.json` MOVES in that sha by his data head
+4e5452e1. Its measure and its hand-in are in the next record.
+- PICK P13 (the lead's "Your line: agent/land-4"; R53 "merge it under your line"; pr14 "D5 is handed over the
+  main that holds B2, not before"): the lift of D1 stands on a second name of the land's line,
+  `agent/land-4-d1`, over the last sha of the land that was taken, and not on `agent/land-4`, whose head holds
+  the red of the Courtier's stored ride until that ride is recorded anew. Reason: a join of f3954fb3 with
+  807f9be3 is red without it, whichever round takes them. To undo: none needed; `agent/land-4` takes the side
+  sha by a merge when D5 is laid over the main that holds B2.
+
+D4 (O2379), A DRAFT, NOT IN THIS LINE. The cure is written and tried in a scratch tree over the boss roles
+builder's ef37a44d (`WarlordSeams.guardAt`): STATED, a probe of mine: with it the Sand-Khan's calls read "call
+1 Outriders [Jackal Raider, Jackal Raider], guards [Sand Skitterer, Sandstone Golem]; call 2 Outriders [Jackal
+Raider, Jackal Raider], guards []", the mark of D4 reds as "Expect test to fail", and 33 other files of
+tests/sim/boss/warlord*, roles-wired, enemy-sent-paused and tests/lands/la4 pass, tsc 0. It is laid when the
+lead names D4 (his pr13).
+
 ## Dec 9, 2026, 7:20 PM (clock read) MT: O2454, why some ends of a giant tell no ridge: a measure (NOT HANDED IN, it stands over D5's head)
 
 THE ROW (the keeper's O2454, by the lead's pr13): at f3954fb3 the Giant Jackal Raider told 14 ridges of 20 ends
