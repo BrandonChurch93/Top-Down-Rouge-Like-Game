@@ -1614,7 +1614,7 @@ export class ScreenPainter {
   private wellsOn: Shaped[] = [];
   private wellsIdle = new Map<string, Container[]>();
   /** The well a kept shape is the shape of, and the picture it was made with: a picture loaded anew makes a new shape. */
-  private readonly wellOf = new WeakMap<Container, { key: string; texture: Texture }>();
+  private readonly wellKept = new WeakMap<Container, { key: string; texture: Texture }>();
   /**
    * WHAT WAS MADE AHEAD OF A SCREEN (`ahead`): every word made then, on the stage or off it (`aheadWords`);
    * those of them that lie off the stage, by their label (`aheadIdle`); the fading grounds, by their keys of
@@ -1823,7 +1823,7 @@ export class ScreenPainter {
     // The wells come out of their holders before the holders are let go with what they hold (O1664).
     for (const holder of this.wellsOn) {
       const shape = holder.release();
-      const key = this.wellOf.get(shape)!.key;
+      const key = this.wellKept.get(shape)!.key;
       const idle = this.wellsIdle.get(key) ?? [];
       idle.push(shape);
       this.wellsIdle.set(key, idle);
@@ -2253,27 +2253,9 @@ export class ScreenPainter {
     }
   }
 
-  /**
-   * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts; the kit builder's finding of
-   * Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since the tracks stand on whole
-   * pixels). The composer gives a fill the well of its track's box as the box came (./compose.ts); the track,
-   * the shape of its well and its rim are drawn on the box of whole pixels (`boxDrawn`). So the fill is laid
-   * from the one well into the other, side for side: a side on the well's wall stands on the wall as drawn (and
-   * is grown under the rim there, `fillUnder`), and a bar's own end stands at its own share of the run. The
-   * item itself where it names no track, or its track is drawn on its box as it came.
-   */
+  /** A fill in its track as the track is drawn (`fillDrawn`), by the register this painter draws by. */
   private inTrack<T extends Exclude<Item, { kind: 'text' }>>(item: T): T {
-    const track = trackOf(item);
-    if (track === undefined) return item;
-    const on = boxDrawn(this.kit.register, track.piece, track.rect);
-    if (on === track.rect) return item;
-    const from = wellOf(this.kit.register, track.piece, track.rect);
-    const to = wellOf(this.kit.register, track.piece, on);
-    if (!(from.width > 0) || !(from.height > 0)) return item;
-    const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
-    const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
-    const [x, y] = [across(item.rect.x), down(item.rect.y)];
-    return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
+    return fillDrawn(this.kit.register, item);
   }
 
   /**
@@ -2293,7 +2275,7 @@ export class ScreenPainter {
     // The well this bar had in the screen let go, made with the picture that stands, is its well again (O1664).
     const key = JSON.stringify(laid);
     const idle = this.wellsIdle.get(key);
-    const at = idle?.findIndex((one) => this.wellOf.get(one)!.texture === texture) ?? -1;
+    const at = idle?.findIndex((one) => this.wellKept.get(one)!.texture === texture) ?? -1;
     if (idle !== undefined && at !== -1) {
       const [kept] = idle.splice(at, 1);
       // The strength a fill under a rim laid on it is the laying's, not the well's (`add`).
@@ -2302,7 +2284,7 @@ export class ScreenPainter {
     }
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
-    this.wellOf.set(shape, { key, texture });
+    this.wellKept.set(shape, { key, texture });
     return shape;
   }
 
@@ -2825,6 +2807,29 @@ function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): 
   if (lay(register, piece, rect).kind !== 'slices') return rect;
   const to = wholeBox(rect);
   return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
+/**
+ * A FILL LIES IN ITS TRACK AS THE TRACK IS DRAWN (tests/ui/fill-whole-px.test.ts, tests/ui/fill-in-track-walk.test.ts;
+ * the kit builder's finding of Dec 10, 2026: one dark row of the track's floor under a full slider's fill, since
+ * the tracks stand on whole pixels). The composer gives a fill the well of its track's box as the box came
+ * (./compose.ts); the track, the shape of its well and its rim are drawn on the box of whole pixels
+ * (`boxDrawn`). So the fill is laid from the one well into the other, side for side: a side on the well's wall
+ * stands on the wall as drawn (and is grown under the rim there, `fillUnder`), and a bar's own end stands at
+ * its own share of the run. The item itself where it names no track, or its track is drawn on its box as it came.
+ */
+export function fillDrawn<T extends Exclude<Item, { kind: 'text' }>>(register: KitRegister, item: T): T {
+  const track = trackOf(item);
+  if (track === undefined) return item;
+  const on = boxDrawn(register, track.piece, track.rect);
+  if (on === track.rect) return item;
+  const from = wellOf(register, track.piece, track.rect);
+  const to = wellOf(register, track.piece, on);
+  if (!(from.width > 0) || !(from.height > 0)) return item;
+  const across = (x: number): number => to.x + ((x - from.x) / from.width) * to.width;
+  const down = (y: number): number => to.y + ((y - from.y) / from.height) * to.height;
+  const [x, y] = [across(item.rect.x), down(item.rect.y)];
+  return { ...item, rect: { x, y, width: across(item.rect.x + item.rect.width) - x, height: down(item.rect.y + item.rect.height) - y } };
 }
 
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
