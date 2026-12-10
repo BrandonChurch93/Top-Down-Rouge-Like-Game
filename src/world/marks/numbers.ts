@@ -718,6 +718,36 @@ export const TRAIL = {
   gapMostL: 1, underLeast: 0.2, underMost: 0.8, partsMost: 320,
 } as const;
 
+// THE SAND-KHAN'S ENTRY TRAILS (fork-trail.ts; MARKS 209, the lead's order mp165b of Dec 10, 2026, 2:38 AM MT;
+// game-plan/boss-cards/LA4-scorched-wastes.md l.157, Outrider Fork: "two paired neutral tan sand-ripple
+// trails race inward from the ring wall for `sandkhan.fork_trail_s` = 1.6 s to two entry marks 4.0 L left
+// and right of the Khan, forming a readable V-fork"; l.151 "never danger colour"; l.160 "never deals damage
+// from the sand trails"). A WORKING PICTURE (the GUARD of Dec 9, 2026, 1:08 PM MT: Land 4's look is judged
+// after the look sample): the Fox's dust (TRAIL above) laid along the trail's line, in the land's one dust.
+//   `look`: the word of the fight's ground (src/sim/contract/types.ts, FightGround.kind) and so the look of
+//     the scene's item of the kind `warning` (src/contracts/world.ts, "On a warning whose `look` is the kind
+//     of a fight's neutral ground"): the boss roles builder's FORK_TRAIL_KIND (src/sim/boss/warlord-la4.ts in
+//     his c8e9b512, STATED in his mail of Dec 10, 2026, 2:37 AM MT; in no main yet). The scene lists a ground
+//     only where its look has a line of its own in the register: index.ts, MARK_ROWS.
+// PICK 95 (no line of the plan gives a sand ripple a size, a spacing or a tone beyond "neutral tan"):
+//   `stepL`: how far apart the places of the trail's line lie, the first `clearL` from the wall's point:
+//     about the Fox's own stride (0.053 L: a Run's way in one step of the rules, MEASURED Dec 10, 2026), so
+//     the dust is as dense as the Fox's and a place or two come with every step of the run (a trail of 8 L
+//     in 96 steps). They are
+//     the places the Fox's dust is laid by, each wearing what its own two lengths say, so the dust LIES
+//     STILL and the trail grows at its far end alone, thin there (TRAIL.thinL): things in motion, never a
+//     line, band or edge that travels (LR328 (2), (7)).
+//   `clearL`: how far in from the wall's point the first place lies: the Fox's bound (TRAIL.offMostL), so
+//     that no dust lies behind the wall's point. The last place lies as far short of the entry mark's
+//     middle: no dust beyond it.
+// PICK 96, REDUCE MOTION (the plan's list of what it changes, GAME-PLAN-settings.md l.91 on, names danger
+//   marks and no harmless trail): no growth between steps. The trail stands to the NEXT of the data's steps
+//   of a mark (`reduce_motion_mark_step1_pct` to `3`: 0, 50, 90 of 100; the whole from the last), still
+//   until the run reaches that step (chevronStepAfter below). WHY AHEAD and not at the step reached: at the
+//   step reached nothing would lie for the first half of the run, and where the arm comes from is the thing
+//   the trail is for; the time is told by the Khan's keys and the entry mark. To undo: chevronStep.
+export const FORK_TRAIL = { look: 'forkTrail', stepL: 0.05, clearL: TRAIL.offMostL } as const;
+
 // THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
 // litter stirring at the banner's foot ... On release a neutral gust spreads from the banner, 0 to 6 L:
 // separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow
@@ -1209,6 +1239,13 @@ export function chevronStep(p: number): number {
   let at = chevronSteps[0]!;
   for (const step of chevronSteps) if (p >= step) at = step;
   return at;
+}
+
+/** The step AFTER the last the share has reached, the whole (1) after the last: where a harmless trail stands with Reduce Motion on (FORK_TRAIL, PICK 96). */
+export function chevronStepAfter(p: number): number {
+  chevronStep(0);
+  for (const step of chevronSteps!) if (step > p) return step;
+  return 1;
 }
 
 // THE BOLT'S TRACK (game-plan/GAME-PLAN-settings.md l.150 to l.159, "The Bolt's track"; the picture Brandon

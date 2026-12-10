@@ -17,6 +17,7 @@ THE OTHERS, said in their own blocks below and gathered here:
 - THE FISSURE (MARKS 196, PICK (g) YES by the lead's mp34): the slash is small as a clock beside the band it replaces; the lead: "if you see a cure inside the words of the plan (a bright fault travelling outward), bring it as a sheet in a sha of its own; else it stands for the eye of Brandon at the sample".
 - THE QUAKE'S TICKS (MARKS 197, PICK 82 YES): (1) at the first frame the 57 stand packed between 1.3 and 2.2 L from the middle and the Ogre's body covers some of them: a burst about him, not files, for the first tenth of the tell; (2) at the tell's end the first circle stands 15 degrees apart along a wall 6 L out, about 1.5 L from head to head: the threes carry it; (3) SEEN ON THE REAL RULES (MARKS 201, the Ogre of LA1.1 and the Boggart of LA7.6): the files run outward ONCE in the tell, from the boss to the rim, so in the tell's last third the ground near him carries the wash and the edge lines alone; and where he stands near the ring wall (here about 3.3 L from it) the files of that side have run into the wall by about half of the tell and that side stands without ticks to the release. MY PICK: left as it is (the circles as one say the band's one speed outward, the plan's "Short ticks run outward along the band").
 - CHILL'S PIP FROM ITS PICTURE (MARKS 199, PICK 84): (1) at the computer a 6 px pip is at the edge of what a pixel grid shows as a round, whatever draws it; (2) a sheet is sampled linear with no mipmaps (the sheets' piece), and a 16 px picture is drawn there at about 6.5 px.
+- THE SAND-KHAN'S ENTRY TRAILS (MARKS 209, PICKS 95 and 96): (1) the tone is land 1's tan, Land 4's road is not read, and on sand a tan dust may not show; (2) a puff is at most 0.19 L broad on a trail of 7 L and may read weakly at the ring's camera; (3) "sand-ripple" is read as dust, no ripple form is drawn; (4) with Reduce Motion the trail stands ahead of the ripples by up to half the way.
 - THE LURE BOLT AS ONE LINE (MARKS 200, PICK 85): (1) on the tightest arc the rules can lay the inner side of the outline shows a corner at a joint; (2) where two bolts of a burst cross, each keeps its own edge lines across the other and the washes add; (3) in the flight the line left on the ground begins with a straight cut under the bolt's head, not with a round end: THE PAINTER'S SIDE IS BUILT (MARKS 202): the line begins round where the item says `boltGround` (the contract's 92e5f46b, the scene's dec79187, neither in a main on Dec 9, 8:15 PM MT); the straight cut stands in the game until a main holds the scene's number. LEFT FOR THE EYE: the flying bolt beside that round end, which I have not seen (the sheet of MARKS 202 shows the ground alone).
 
 
@@ -39,6 +40,73 @@ Of each row the FIRST cell alone changes; every other cell stays as it stands on
 l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool's file, untouched; sha256 `3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db`): the status marks' reference ST1, the bare shapes. The drop, the flame, the flake and the spore are CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/bleed.png`, `burn.png`, `chill.png` and `rot.png` (scaled down, never up; no new generated picture): WORKING pictures before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
+
+
+## MARKS 209: THE LOOK `forkTrail` HAS A LINE AND A PAINTER (the lead's order mp165b): THE SAND-KHAN'S TWO ENTRY TRAILS ARE DUST THAT LIES STILL AND GROWS FROM THE WALL TO THE ENTRY MARK. RED FIRST (8 of 9). A WORKING PICTURE (the GUARD: Land 4). A PLAYER SEES IT ONCE THE BOSS ROLES BUILDER'S c8e9b512 IS IN A MAIN WITH THIS HEAD; TODAY NOTHING CHANGES ON ANY PAGE.
+
+THE ORDER (the lead's mp165b, 2:38 AM MT, Dec 10), STATED by him: "the entry trails of the Sand-Khan stand as grounds under the word forkTrail and a player sees nothing until you name a line for the look: name it to him. Go on."
+
+THE LINE NAMED: kind `warning`, look `forkTrail`, every form (src/world/marks/index.ts, MARK_ROWS; the word in numbers.ts, FORK_TRAIL.look). With it `lookFor('warning', 'forkTrail', '')` answers a painter of its own, so the scene lists the ground (model.ts, fightGrounds).
+
+### PICKS (rule 24 (1)), each with its reason
+
+- PICK 95, THE FOX'S DUST, LAID ALONG THE TRAIL'S LINE BEHIND A FRONT (numbers.ts, FORK_TRAIL: `stepL` 0.05, `clearL` the Fox's bound 0.26 L). WHY: the plan says "neutral tan sand-ripple trails race inward" (LA4 card l.157) and gives no size, spacing or tone beyond that; LR328 (2) and (7) forbid a line, band or edge that travels; the Fox's dust is the one harmless trail already built and held (dust that lies still, grows at its far end alone, thin there), and one dust tone a land is the lead's ruling of Dec 5. The places are about the Fox's own stride apart (0.053 L, MEASURED), so the dust is as dense as his. To undo: a painter of its own in fork-trail.ts; the line and the word stay.
+- PICK 96, REDUCE MOTION: THE TRAIL STANDS TO THE NEXT OF THE DATA'S STEPS OF A MARK (0, 50, 90 of 100; the whole from the last), with no growth between. WHY: the plan's list of what Reduce Motion changes names danger marks and no harmless trail; at the step REACHED nothing would lie for the first half of the run, and where the arm comes from is what the trail is for. THE PRICE, said: with Reduce Motion the dust stands ahead of where the ripples are, by up to half the way. To undo: `chevronStep` in place of `chevronStepAfter`.
+- PICK 97, AN ITEM WITH NO RUN OF TICKS (no `since`, no `until`, an `until` not after its `since`), OR A SINK THAT SAYS NO CLOCK, LAYS THE WHOLE TRAIL; before its `since` it lays nothing. WHY: a still made by hand shows the thing; the scene always says both ticks.
+- PICK 98, `dustAlong(it, sink, dust)` IS SPLIT OUT OF THE FOX'S `trail` (trail.ts), which hands it land 1's dust as before. WHY: the Khan's painter hands its own places and its own land's dust (LA4's once its road is read; land 1's tan until then) without a second copy of the dust. The Fox's own test (trail.test.ts) is green unchanged.
+- MY OWN TEST'S FIGURE RESTATED BEFORE ANY PUSH (said, not hidden): the clause "it grows through the whole run" first asked that the dust's REACH grow in more than a third of the ticks; a new round farther out comes about every fourth tick, so it now asks that a round comes or thickens in more than a third of the ticks and the reach grows in more than a tenth. Both are the test's own figures.
+
+### WHAT IS BUILT
+
+- NEW src/world/marks/fork-trail.ts, `forkTrail`: the item's two ends (the wall's point, the entry mark), the share of `since` to `until` that `sink.now` has spent, the places behind the front handed to the Fox's dust. No dust behind the wall's point, beyond the entry mark's middle, or ahead of the front. It never throws.
+- src/world/marks/index.ts: the row `['warning', 'forkTrail', guarded('warning', forkTrail, false)]` (no danger: where it throws nothing stands in its place).
+- src/world/marks/numbers.ts: `FORK_TRAIL`, `chevronStepAfter`.
+- src/world/marks/trail.ts: `dustAlong` (PICK 98).
+- tests/world/marks/marks.test.ts and reduce-motion.test.ts: the three clauses restated (see the measures).
+- NEW tests/world/marks/fork-trail.test.ts (9 tests): the line; WIRED on the real loop of LA4.4, the Sand-Khan's ring locked, a ground of the stated form laid by hand in the fight's list: listed once with its two ends, two ticks and side where the marks are named, not at all where they are not, and the painter lays dust of the scene's own item; things alone in the land's two tones; nothing behind the wall, beyond the mark, off the line by more than the Fox's bound, or ahead of the front; it lies still and grows; at the last tick no bare stretch over 1 L from the wall to the mark; Reduce Motion's three pictures at the data's steps; never a throw; two arms are not one picture moved; the cost.
+
+### MEASURES (all MEASURED on my machine unless said)
+
+- RED FIRST: out/work/marks/a16/fork-red.log: "8 failed | 1 passed (9)" (2:52 AM), on the tree of MARKS 208: no row of the look, the scene lists none, the plain warning's ring is laid in the dust's place. (The ninth clause, two arms and the cost, was green on that tree for no good reason: the plain ring of each arm differs by its place.)
+- THIS HEAD (out/work/marks/a16/chk/): tsc exit 0; THE LIST 254 files passed (254), 4,129 tests passed (4,129); skips PASS; build exit 0, 0 outside addresses that could be loaded; dist deleted after.
+- THREE REDS OF MY OWN GUARDS ON THE WAY (said, not hidden; out/work/marks/a16/list-first-3-red.log: 2 files failed | 252 passed (254), 3 failed | 4,126 passed (4,129)), each a guard that did its work and is restated in this head: (1) marks.test.ts, the order of the rows the seam is handed: `warning|forkTrail|*` now stands after the facing blade's; (2) marks.test.ts, "the scene names its looks, 0 cases": a fight's ground is an item of the scene's own, listed by no table of looks, and is asked for its own look as the facing blade is; it has no card, so `cardOf` is not asked of it; (3) reduce-motion.test.ts, the bit named in no file but numbers.ts and paint.ts: fork-trail.ts reads it in one place (named twice: brought in, read), and the guard now says exactly that.
+- `REDUCE_MOTION_BIT` in paint.ts: 9, as before; in fork-trail.ts: 2.
+- THE COST: a trail of 12 L, the longest a ring of 6 L holds, lays no more than the Fox's bound of 320 parts (a clause); the sheet's two arms of 6.8 L lay 182 rounds together at the last picture.
+- NOT RUN: the whole `npm test` (the rule); the game's page (no ground of the word stands in any main under this head, so no page shows it).
+
+### MANIFEST AND THE STORED RIDES
+
+NOT MOVED by this piece: files of my two folders and the record alone; no rule is touched, so no stored ride can move. UNKNOWN: whether a stored still of LA4.4 holds a moment of the Khan's W1; from the main that holds both this head and c8e9b512 such a still gains the dust.
+
+### WHAT A PLAYER SEES (the sheet: out/work/marks/a16/MARKS 209 the look forkTrail - ... - 2700x2399.png; a tool's raster of the painter's own rounds, NOT a page of the game; the wall, the Khan, the marks and the rider are the sheet's stand-ins, and where the arms begin and end is the sheet's guess)
+
+When the Khan calls his Outriders, two thin trails of pale tan dust grow from the ring wall toward the two entry marks over the 1.6 s: flecks first, then low puffs drawn out along the trail, thin at the growing end and thicker behind. Nothing slides: a puff once laid stays. With Reduce Motion the trail stands in three still pictures: half of it at once, nine tenths from 0.80 s, the whole from 1.45 s.
+
+### MY OWN LIST OF FAULTS
+
+1. A SLOW START: on an arm of 6.8 L nothing lies at 0.10 s, five flecks at 0.20 s, 19 rounds at 0.40 s (both arms together). The first eighth of the run is bare.
+2. AT ITS END THE DUST STOPS SHORT OF THE MARK'S MIDDLE: the nearest round's middle is 0.50 L from it, the nearest whole puff 0.63 L (the far end thins, and the ground is gone at `until`). On a mark of 0.5 L it meets the rim; on a smaller one a gap shows.
+3. IT IS THIN: a puff is at most 0.19 L broad and 0.42 L long on a line of 7 L. At the ring's camera on a phone it may read weakly. Not looked at on a phone.
+4. THE TONE IS LAND 1'S TAN: Land 4's road is not read (LAND_DUST holds land 1 alone). On sand a tan dust may not show. For Brandon's eye at the look sample, with the gust and the Fox's trail.
+5. NO CUT AT THE WALL: the scene says none on a ground. Dust of a trail that leaves the wall aslant can lie over the wall's foot beside its point, by no more than 0.26 L off the line. ASKED of nobody yet: whether the rules' wall point makes this show is UNKNOWN until c8e9b512 is read.
+6. "SAND-RIPPLE" IS READ AS DUST: no ripple form (crescent ridges) is drawn. A working picture.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the sheet, all three rows, at half size and the enlarged row whole. NOT LOOKED AT: the real fork's grounds (c8e9b512, not fetched at the lead's word): where the arms begin, how long they are, the stagger and the new call's lock; the game's page; a phone.
+
+### OWED OF THIS PIECE, EACH A ROW NAMED TO THE KEEPER
+
+- AT THE LANDING OF c8e9b512 IN A MAIN UNDER THIS HEAD: a wired test on the REAL fork (my word equal to the boss roles builder's FORK_TRAIL_KIND, read from his file and typed nowhere; his grounds listed and painted through W1, the stagger, the new call's lock); a look at the game's page; whether the wall's foot shows dust (fault 5). Until then the two words are held equal by nothing but both our mails: were his renamed, nothing would show and nothing of mine would go red.
+- THE TWO NOT HELD OF MARKS 208 (the lead's mp165c, 2:55 AM: "write both as rows with the keeper, one line each, yours to pick up after MARKS 209"): Reduce Motion on the Quake in the wired test; Land 7's hole under the Quake.
+- LAND 4'S DUST TONE: at the look sample (fault 4).
+
+### MAILS READ WHILE BUILDING
+
+- The lead's mp165c, 2:55 AM (high): MARKS 208 read, 0907ccde stands behind MARKS 207 and both enter the list as ONE head when his look at the sheet and clip of 207 is made; PICKS 92, 93, 94 STAND; the two NOT HELD to the keeper as rows.
+- The keeper's rev 237, 2:56 AM (low): my pick 91 is row O2593, not owed, under me; O2523 and O2570 stand under the lead; MARKS 208 laid in rev 238.
+
+Clock read 3:08 AM MT, Dec 10, 2026; 9,938 working minutes.
 
 
 ## MARKS 208: THREE OWED ROWS OF MY OWN, ONE HEAD: THE QUAKE'S TICKS HELD ON THE REAL LOOP IN ALL EIGHT LANDS (a law, green at its first whole run); ROW O2422 CURED (the faint track's strength is the DATA's for the land; numbers.ts types none); THE CAST OF `boltGround` TAKEN OUT (the word stands in main now). MAIN 817cc4b7 MERGED UNDER IT. RED FIRST FOR BOTH CURES. A PLAYER SEES NOTHING NEW.
