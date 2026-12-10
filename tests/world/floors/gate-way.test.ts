@@ -3,7 +3,7 @@
 // beyond it"; row O2668 of work/OWED.md; the lead's fb22: "taken as mended red first; the way as wide as the
 // gate and no wider stands"). tests/world/floors/walls.test.ts holds the mend on the test's own grounds, where
 // the gate's middle is the painter's own reckoning (the middle between the legal ground's corners). THIS file
-// holds it against THE RULES: a run of the real rules at the first land's first Walled Courtyard, the walls
+// holds it against THE RULES: a run of the real rules at EVERY Walled Courtyard of the first land (the plan's table of map shapes), the walls
 // and the gates as THE SCENE lists them (no item built here), the things of the land at the sizes the floor's
 // own frames have (src/world/floors/frames.json). So it is red if the rules ever stand a gate off the middle
 // of its wall, or if a frame grows broader than the way left for it.
@@ -30,15 +30,19 @@ const SIDES: readonly WallSide[] = ['y0', 'y1', 'x0', 'x1'];
 
 interface Laid { what: string; x: number; y: number; sx: number; sy: number }
 
-function firstCourtyard(): number {
+/** Every level of a land that the plan's table makes a Walled Courtyard (GAME-PLAN-systems.md, the table "Map shape"). */
+function courtyards(): number[] {
   const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'))!;
-  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === COURTYARD)!;
-  return Number(row[table.header.indexOf('Level')]);
+  return table.rows.filter((r) => r[table.header.indexOf('Map shape')] === COURTYARD).map((r) => Number(r[table.header.indexOf('Level')]));
 }
 
 describe('the gates\' ways of the real Walled Courtyard', () => {
-  it('past no wall of the Courtyard does a thing of the land reach into the way of that wall\'s gate, the gate where the RULES stand it and the walls as the SCENE lists them', { timeout: RIDE_MS }, () => {
-    const level = levelId({ land: levels[0]!.number, level: firstCourtyard() });
+  it('the plan\'s table holds a Walled Courtyard', () => {
+    expect(courtyards().length).toBeGreaterThan(0);
+  });
+
+  it.each(courtyards())('level %i of the first land: past no wall of the Courtyard does a thing of the land reach into the way of that wall\'s gate, the gate where the RULES stand it and the walls as the SCENE lists them', { timeout: RIDE_MS }, (number) => {
+    const level = levelId({ land: levels[0]!.number, level: number });
     const sim = createSim({ ...firstRideStart(), level }, SEED, 'computer', buildModules());
     const state = sim.state;
     const ground = state.field.bounds!;
