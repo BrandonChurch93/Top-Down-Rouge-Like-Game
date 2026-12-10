@@ -571,6 +571,64 @@
       "take": "original/redraw/icon.land_badge.flame.png",
       "status": "not approved",
       "why": "KIT 118. THE LAND BADGE OF STORM FALCONS, THE WEAPON FOUND AT THE THIRD LEVEL OF LA7: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/storm_falcons.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118."
+    },
+    "panel.frame": {
+      "piece": "../ui-kit-hand/panel.frame/panel.frame.second.png",
+      "take": "original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "take_from": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+      "kind": "frame",
+      "slice": {
+        "left": 120,
+        "top": 96,
+        "right": 120,
+        "bottom": 93
+      },
+      "drawn_anew_in_the_place_of_the_record": true,
+      "status": "not approved",
+      "why": "KIT 121, THE SWAP (the lead's order of Dec 9, 2026, 2:26 PM MT: \"redraw panel.frame\"; his ruling R56 of 4:53 PM MT: \"the redraw of panel.frame takes the place of the faulty picture under the ONE row panel.frame in KIT 121, and the faulty take leaves in the same sha; no second row panel.frame.anew stands in the kit\"; the look sample's lines level_up.138 and banish_confirm.79, the fault being the piece's own: its joins). A WORKING PICTURE, NOT APPROVED, made by the tools builder (the hand, his SECOND take: assets-src/ui-kit-hand/panel.frame/make.py, by script from the approved kit sheet's own pixels, no picture generated; his sha ff510755) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the approved sheet itself, UI17-1. The picture is of the size the record's picture shipped at after its trim (752 x 701) and its slices are those that one shipped with (left 120, top 96, right 120, bottom 93), so it lies in every box the row lay in; the scale of the slices, the floor, its inset, the soft dark edge and the effect are the record's row's own, read from it and typed nowhere here. The record's picture (a fault: \"The joins failed the phone-size test.\") stays untouched under original/ and ships no more; the row says what the record held (record_row). The lead's word on the hand's first take (\"reads greyer and thinner in its gold than the kept one: weigh it beside the other rims of the kit\") is why the SECOND take is the one bound; the weighing is the sheet in assets-src/ui-kit/proof/ and RECIPE.md, KIT 121."
+    },
+    "well.lined": {
+      "piece": "../ui-kit-hand/well.lined/well.lined.png",
+      "take": "original/redraw/well.art.normal.png",
+      "kind": "frame",
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "status": "not approved",
+      "why": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a piece for the lined well\"; the look sample's line settings.172, the lined wells of Settings being a fill and a line by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/well.lined/make.py, by script from the kit's own pixels, no picture generated; his sha 5d69eb42 over aee6f02c) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the kit's own well of the art (redraw/well.art.normal.png), whose shade its middle is; the size, the slices and the middle are his record's (assets-src/ui-kit-hand/well.lined/well.lined.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A frame with a middle of its own: the dark of the well is in the picture, no floor behind it. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it."
+    },
+    "ribbon.card": {
+      "piece": "../ui-ribbon-card/ribbon.card.png",
+      "take": "original/redraw/ribbon.card.png",
+      "cut_anew_of_the_record": true,
+      "kind": "plate",
+      "caps": [
+        76,
+        76
+      ],
+      "run": 403,
+      "clear_from": [
+        48,
+        48
+      ],
+      "status": "not approved",
+      "why": "KIT 121 (the lead's order of Dec 9, 2026, 2:55 PM MT, the state ribbon of a Level Up card: the look sample's line level_up.131: the cards of the Level up hand say their state on a dark pill where the approved picture UI3-1 shows a notched ribbon). The record holds ribbon.card as a FAULT (its long run is not one run; references/kit/parts/redraw/ribbon.card.png), so the kit did not take it. A WORKING PICTURE, NOT APPROVED, made anew of that picture by the floors builder (the hand: assets-src/ui-ribbon-card/make.py, by script, no picture generated; his sha 5c3ea6fb) and bound here as it lies in his folder, no copy and no hand of the kit in it. Its ends are its own (caps 76 and 76, a run of 403, the face from 48 px in at each end: his record assets-src/ui-ribbon-card/ribbon.json, held equal by tests/world/kit/ui_kit.hands.test.ts), and stand in the place of the record's (49 and 51, a run of 455). THE LEAD'S WORD (Dec 9, 2026, 3:57 PM MT): \"ribbon.card in the boxes of today lays the word over its notches; the wider boxes of its row 3 cure that and are a change of layout: yours to ask of the screens team\" - asked through him for kit/REQUESTS.md. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it."
+    },
+    "divider.plain": {
+      "piece": "../ui-kit-hand/divider.plain/divider.plain.png",
+      "take": "original/takes/divider_t1.png",
+      "kind": "plate",
+      "caps": [
+        6,
+        6
+      ],
+      "status": "not approved",
+      "why": "KIT 121 (the lead's order of Dec 9, 2026, 2:26 PM MT: \"a plain rule with no star from divider.arm\"; the look sample's lines defeat.98, victory.103 and evolve_fuse_choice.146, the rules of those screens being hair lines by code). A WORKING PICTURE, NOT APPROVED, made by the scaffold builder (the hand: assets-src/ui-kit-hand/divider.plain/make.py, by script from the arm of the kit's own divider, no picture generated; his sha 5d69eb42) and bound here as it lies in his folder, no copy and no hand of the kit in it. The take is the divider's own (takes/divider_t1.png, the take divider.arm is cut from); the size and the caps are his record's (assets-src/ui-kit-hand/divider.plain/divider.plain.json), held equal by tests/world/kit/ui_kit.hands.test.ts. A SPINDLE, thickest in its middle and thinning to both tips, laid stretched along; by his look in the four windows it reads as a rule from 2 pt of height, and the boxes of today are 1 pt high: the box is the laying rev's. NOT WIRED: the row stands on NOT_DRAWN_YET (pipeline/art/ui_kit.mjs) by the lead's word of Dec 9, 2026, 4:26 PM MT (\"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev\"), and is taken off in the rev that lays it."
     }
   }
 }

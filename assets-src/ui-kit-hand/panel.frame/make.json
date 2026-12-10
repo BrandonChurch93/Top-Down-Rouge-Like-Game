@@ -1,0 +1,84 @@
+{
+  "what": "The numbers of make.py: panel.frame of the UI kit, drawn anew by script from the approved kit sheet's own pixels. A working picture, not finished before Brandon approves the look sample.",
+  "source": {
+    "file": "references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png",
+    "sha256": "d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af",
+    "size": [1671, 941],
+    "panel": { "left": 46, "top": 48, "right": 753, "bottom": 635 },
+    "panel_why": "The big panel of the sheet: the outer edge of its four corner plates in the sheet's px, right and bottom one past the last px."
+  },
+  "register": {
+    "file": "public/assets/ui/kit/register.json",
+    "id": "panel.frame",
+    "why": "Size, slice, slice_pt and floor_inset_pt are read from the register's row, never typed here."
+  },
+  "out": { "file": "panel.frame.png" },
+  "scale": 1.2,
+  "scale_why": "One scale for the whole picture, from the sheet's px to the picture's px: chosen so that the tallest corner plate ends before its slice line with room for the fade; make.py stops where a plate does not end before its fade.",
+  "matte": {
+    "over": 4,
+    "dark_outside": 29,
+    "dark_inside": 48,
+    "grow_outside": 5,
+    "grow_inside": 9,
+    "margin": 6,
+    "clear_under": 0.02,
+    "why": "The cut of the frame from the sheet: the sheet's ground outside and the floor inside are flooded where the largest channel is under dark_outside or dark_inside, at `over` times the sheet's size; what the flood leaves and holds the frame's seed is the frame, grown by grow_outside px of that size into the ground and by grow_inside px into the floor to keep its dark lines."
+  },
+  "corners": {
+    "top_left":     { "outside": [[42, 44]],  "inside": [[120, 110], [110, 120]], "frame": [72, 77] },
+    "top_right":    { "outside": [[757, 44]], "inside": [[679, 110], [689, 120]], "frame": [727, 77] },
+    "bottom_left":  { "outside": [[42, 639]], "inside": [[120, 585], [110, 575]], "frame": [72, 601] },
+    "bottom_right": { "outside": [[757, 639]], "inside": [[679, 585], [689, 575]], "frame": [727, 601] }
+  },
+  "rails": {
+    "reach": 64,
+    "left":   { "spans": [[135, 555]], "outside": 42,  "inside": 100, "frame": 64 },
+    "right":  { "spans": [[135, 555]], "outside": 757, "inside": 700, "frame": 735 },
+    "top":    { "spans": [[142, 250], [560, 655]], "paint_spans": [[142, 275], [445, 655]], "outside": 44,  "inside": 88,  "frame": 68 },
+    "bottom": { "spans": [[142, 650]], "outside": 639, "inside": 588, "frame": 615 },
+    "why": "Each rail's cross-section is the median of the sheet's rail over the spans named (the sheet's px along the rail, clear of the seal, of the leaves and of the plates); paint_spans, where they are named, are the wider spans the paint of the run is read from. outside, inside and frame are where the flood and the frame's seed stand across the rail."
+  },
+  "paint": {
+    "gain": 1.0,
+    "blur": 2,
+    "ramp": 48,
+    "seam": 24,
+    "to": 31,
+    "to_soft": 3,
+    "step_most": 40,
+    "why": "The paint of a run: what the sheet's own rail holds over the cross-section, times gain (0 leaves every line of the run the same), blurred along the run by a Gaussian of `blur` px, nil at each slice line and whole from `ramp` px in, nil where two spans meet and whole `seam` px from there; laid on the iron alone, whole to `to` less `to_soft` px across from the picture's edge and nil from `to` on, so the gold line and its dark lines stay the cross-section. step_most: the largest change of a colour from one line of a run to the next the proof lets pass, of 255."
+  },
+  "fade": {
+    "along_top_and_bottom": [110, 118],
+    "down_top_corners": [90, 95],
+    "up_bottom_corners": [84, 92],
+    "plate_off": 1,
+    "why": "Inside each corner, px from the picture's corner along the rail: before the first the corner's own pixels, from the second on the rail's cross-section, a straight fade between. The plate ends before the first (its outline within plate_off px of the rail's from there on); the second is before the slice line."
+  },
+  "second": {
+    "file": "panel.frame.second.png",
+    "what": "A second take beside the first, for the kit builder to weigh: the first picture with its gold line widened to the kept picture's and its tone moved to the kept picture's. The cut is the first picture's.",
+    "like": {
+      "file": "public/assets/ui/kit/panel.frame.webp",
+      "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a",
+      "why": "The kept picture as main 988badfc holds it. Its figures below are what make.py --measure-kept prints from it; make.py makes the take from the figures, and measures the file again only while it is this one."
+    },
+    "tone": {
+      "at": [10, 25, 50, 75, 90],
+      "kept": [[36, 23, 4], [85, 64, 24], [108, 87, 61], [145, 110, 74], [231, 167, 104]],
+      "why": "at: shares of 100. kept: the colour of the whole px of the four runs' middle thirds at each share, on the kept picture. Each colour of the first picture is moved along the straight lines that carry its own colour at each share to the kept one's: black and white stay, the dark lines, the iron and the bright rims each move to the kept one's."
+    },
+    "gold": {
+      "bright": 140,
+      "from": 45,
+      "whole": 100,
+      "over": 4,
+      "pad": 8,
+      "line_most": 4,
+      "line_clear": 3,
+      "kept_px": { "left": 6, "right": 6, "top": 5, "bottom": 5 },
+      "why": "A px of a rail's median cross-section is of the gold line where its red is bright or over and its red less its blue is `from` or over; kept_px is the longest unbroken row of them on the kept picture, rail by rail. The gold of the first picture (whole where red less blue is `whole`, nil under `from`) is spread each way, in a disc, by half the mean of what the kept line holds more, at `over` times the picture's size; each run is spread again as if it ran `pad` px on past both slice lines, so a corner's gold changes no line of a run. Gold that is still there when it is shrunk by line_most px is a boss and not the line: it and line_clear px round it are left as they are."
+    }
+  }
+}

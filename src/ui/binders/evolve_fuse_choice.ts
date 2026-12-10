@@ -11,6 +11,7 @@ import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
+import { badgeFit } from './g2/badge-plate';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
@@ -128,6 +129,7 @@ export const bind: Binder = (elements, { state }) => {
   const changes = overlay.choices.map(changeOf);
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
+  const fitBadges = badgeFit(elements);
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
@@ -153,4 +155,6 @@ export const bind: Binder = (elements, { state }) => {
     const id = at === undefined ? undefined : overlay.choices[at];
     if (id !== undefined) card.name = `card ${id}`;
   }
+  // A badge is as wide as the file composes the badge of the word it now says (row CP2; src/ui/binders/g2/badge-plate.ts).
+  fitBadges(elements);
 };

@@ -17,6 +17,7 @@
     "section.strip.iron",
     "section.strip.iron.tall",
     "section.strip.iron.tall.bare",
+    "ribbon.card",
     "key.wide",
     "tab",
     "tab.selected",
@@ -229,6 +230,18 @@
       "inset": [
         38,
         37
+      ]
+    },
+    "ribbon.card": {
+      "file": "kit/ribbon.card.png",
+      "sha256": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
+      "size": [
+        555,
+        108
+      ],
+      "inset": [
+        23,
+        18
       ]
     },
     "key.wide": {
