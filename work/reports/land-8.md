@@ -1478,3 +1478,21 @@ levels were ridden two and three side by side.
   OVERTAKEN (the lead, 10:32 PM MT, Dec 9): "YES, your pick, the five sheets of Dec 6 are overtaken and closed;
   AND I TURN IT": the proof on the built page, the first section of this record.
 - My two flash picks ride as working picks until the lead rules them (his word of Dec 8).
+- O2194 (the screens' app builder's row, a fault of the first ten minutes: "each restart of a first ride gives
+  the teaching chest again"), lent by the keeper's mail of 12:43 PM MT, Dec 10, with the owner's yes of
+  12:46 PM MT ("the test alone, a new file tests/app/teaching-chest-once.test.ts ... no file of src"). The test
+  is NOT on this line: it is one commit straight over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c on
+  agent/land-8-o2194 = 4c48c4cec46405ab14d782f1f469908c030a0ac2, handed to the owner and the keeper by mail at
+  12:50 PM MT. It holds, on the page's core in the wide window, that the ride after a Restart from Pause and
+  after Try again from Defeat (each with no chest touched, with the teaching chest collected, and taken twice)
+  opens its first chest at the count its own draw rolled, not at `first_chest_rank_count`; a control holds the
+  first ride's chest (exact-rules l.49, D2; l.227, J21).
+  MEASURED, alone, 12:49:42 to 12:50:08 PM MT: green on main, 7 of 7; with eight files beside it 9 files, 98
+  passed, 0 failed; `tools/skips.mjs --check` PASS; tsc exit 1, 105 lines, none outside tests/world/effects.
+  The fault does not stand on main (the cure ac4191dc lies under it).
+  MEASURED, 12:48:55 to 12:49:20 PM MT, red if the fault stands, by three changes of the working tree, each
+  put back, none committed: src/app/core.ts l.2058 out (the 3 Restart clauses red); l.1146 `first = true` (the
+  3 Try again clauses red); src/sim/chests/index.ts l.246 not reading `firstRun` (all 6 red, the control
+  green). HAND-SET (the test drops the chest under the rider): each red read "expected 3 to be 1", seed
+  20261202. NOT RUN: the whole `npm test`, a build, the page check, a bot ride. `src/data/MANIFEST.json` does
+  not move.
