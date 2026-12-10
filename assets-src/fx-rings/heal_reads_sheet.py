@@ -20,12 +20,13 @@ PROVED before the leaf is written (the script stops where one fails):
      the bodies are as many (one ride);
   3. the still before the heal is equal pixel for pixel in the two; at every tick of the heal the two are NOT
      equal pixel for pixel, and every pixel that differs lies inside the cut shown;
-  4. MEASURED ON THE STILLS THEMSELVES: a heal is light added, so where one still is the brighter the other, its
-     own heal lights that pixel. The middle of the AFTER's light (the mean row, weighed by the brightness gained)
-     stands at or under his collar at every tick shown; the share of each still's gained light that stands over
-     the collar's line is said, and the highest pixel each lights. The collar's line is the rig's own
-     (src/world/rider/rig.json: the seat of a key and the collar from it, at its lowest over his gallop and his
-     halt) at the pixels a L the facts name, over the knight's place as the facts name it.
+  4. MEASURED ON THE STILLS THEMSELVES, each against a THIRD still of the same moment with the heal's ring painted
+     by nothing (`stills ... --mute`, the dev page's `--mute heal`): what differs from it is the heal alone, be it
+     light or paint. The middle of the AFTER's heal (the mean row of what differs, weighed by how far it differs)
+     stands at or under his collar at every tick shown; the share of each heal that stands over the collar's line
+     is said, and its highest pixel. The collar's line is the rig's own (src/world/rider/rig.json: the seat of a
+     key and the collar from it, at its lowest over his gallop and his halt) at the pixels a L the facts name,
+     over the knight's place as the facts name it.
 """
 import argparse
 import hashlib
@@ -89,13 +90,13 @@ def make_stills(a):
     if free < FREE_MB:
         S.die(f'{free} MB free: under {FREE_MB}, no still job')
     heal = HEALS[a.window]
-    r = subprocess.run(['node', 'src/world/effects/dev/still.mjs', '--tick', str(heal - 1), '--more', ','.join(str(heal + t) for t in SHOWN), '--windows', a.window,
+    r = subprocess.run(['node', 'src/world/effects/dev/still.mjs', '--tick', str(heal - 1), '--more', ','.join(str(heal + t) for t in SHOWN), '--windows', a.window, *(['--mute', 'heal'] if a.mute else []),
                         '--packed', 'public/assets', '--out', str(out)], cwd=ROOT, capture_output=True, text=True)
     shutil.rmtree(ROOT / out / 'assets', ignore_errors=True)
     shutil.rmtree(ROOT / out / '.vite', ignore_errors=True)
     if r.returncode != 0:
         S.die(f'still.mjs: exit {r.returncode}: {r.stderr[-400:]}')
-    (ROOT / out / 'HEAD.json').write_text(json.dumps({'commit': commit, 'srcOfTheTreeIsTheCommits': True, 'made': made_when(commit), 'window': a.window}, indent=1) + '\n')
+    (ROOT / out / 'HEAD.json').write_text(json.dumps({'commit': commit, 'srcOfTheTreeIsTheCommits': True, 'made': made_when(commit), 'window': a.window, 'healMuted': bool(a.mute)}, indent=1) + '\n')
     print(f'{out}: the stills of {commit[:8]}')
 
 
@@ -104,8 +105,10 @@ def sheet(a):
     QUIET, TICKS = heal - 1, tuple(heal + t for t in SHOWN)
     window_words, at_words, name_words = WORDS[a.window]
     heads, F = {}, {}
-    for word, folder in (('before', a.before), ('after', a.after)):
+    for word, folder in (('before', a.before), ('after', a.after), ('none', a.none)):
         heads[word] = json.load(open(ROOT / 'out/work' / folder / 'HEAD.json'))
+        if bool(heads[word].get('healMuted')) != (word == 'none'):
+            S.die(f'{folder}: the heal muted or not, against its place on the sheet')
         if not heads[word].get('srcOfTheTreeIsTheCommits'):
             S.die(f'{folder}: not made of a commit\'s src/')
         heads[word]['made'] = made_when(heads[word]['commit'])
@@ -120,10 +123,12 @@ def sheet(a):
     up_l = collar_up_l()
     pics, cells = {}, []
     for t in (QUIET, *TICKS):
-        fb, fa = F['before'].get(t), F['after'].get(t)
-        if fb is None or fa is None:
-            S.die(f'tick {t}: no still of it in both')
-        for word, f in (('before', fb), ('after', fa)):
+        fb, fa, fn = F['before'].get(t), F['after'].get(t), F['none'].get(t)
+        if fb is None or fa is None or fn is None:
+            S.die(f'tick {t}: no still of it in all three')
+        if json.dumps(fn['knight'], sort_keys=True) != json.dumps(fa['knight'], sort_keys=True) or fn['bodies'] != fa['bodies'] or fn['pxPerL'] != fa['pxPerL']:
+            S.die(f'tick {t}: the still with the heal muted is not of the same ride')
+        for word, f in (('before', fb), ('after', fa), ('none', fn)):
             path = ROOT / f['file']
             if hashlib.sha256(path.read_bytes()).hexdigest() != f['sha256']:
                 S.die(f'{path} is not the file its facts name')
@@ -134,8 +139,8 @@ def sheet(a):
             S.die(f'tick {t}: the knight or the bodies do not stand alike in the two: not one ride')
         differs = np.abs(pics['before', t] - pics['after', t]).max(axis=2) > 0
         if t == QUIET:
-            if differs.any():
-                S.die(f'the still of tick {t}, before the heal, is not equal pixel for pixel in the two')
+            if differs.any() or (pics['none', t] != pics['after', t]).any():
+                S.die(f'the still of tick {t}, before the heal, is not equal pixel for pixel in the three')
             continue
         if not differs.any():
             S.die(f'tick {t}: BEFORE and AFTER are equal pixel for pixel')
@@ -150,25 +155,26 @@ def sheet(a):
             S.die(f'tick {t}: pixels differ outside the cut: {dbox} beside {box}')
         collar_px = up_l * fa['pxPerL']
         line = ky - collar_px                 # the row of the collar's line on the still
-        gain = pics['after', t].sum(axis=2) - pics['before', t].sum(axis=2)
         cell = {'tick': t, 'pxThatDiffer': int(differs.sum()), 'knightPlacePx': [kx, ky], 'pxPerL': fa['pxPerL'], 'collarOverHisPlacePx': round(collar_px, 2), 'cut': box, 'cutPx': cut}
-        rows = np.arange(gain.shape[0])[:, None] + 0.5
-        cols = np.arange(gain.shape[1])[None, :] + 0.5
-        for word, g in (('after', np.clip(gain, 0, None)), ('before', np.clip(-gain, 0, None))):
+        rows = np.arange(differs.shape[0])[:, None] + 0.5
+        cols = np.arange(differs.shape[1])[None, :] + 0.5
+        for word in ('after', 'before'):
+            g = np.abs(pics[word, t] - pics['none', t]).sum(axis=2).astype(np.float64)   # the heal alone: what differs from the still without it
             total = float(g.sum())
             if total <= 0:
-                S.die(f'tick {t}: the {word} lights no pixel more than the other')
+                S.die(f'tick {t}: the {word} is equal pixel for pixel to the still with the heal muted')
             lit = np.nonzero((g > LIT).any(axis=1))[0]
             cell[word] = {
+                'pxOfTheHeal': int((g > 0).sum()),
                 'middleOverHisPlacePx': round(ky - float((g * rows).sum() / total), 2),
                 'middleAcrossFromHisPlacePx': round(float((g * cols).sum() / total) - kx, 2),
-                'shareOfItsLightOverTheCollar': round(float(g[:int(np.floor(line))].sum() / total), 4),
-                'highestLitPxOverHisPlace': None if len(lit) == 0 else int(ky - lit.min()),
+                'shareOfItOverTheCollar': round(float(g[:int(np.floor(line))].sum() / total), 4),
+                'highestPxOverHisPlace': None if len(lit) == 0 else int(ky - lit.min()),
             }
         if cell['after']['middleOverHisPlacePx'] > collar_px:
-            S.die(f'tick {t}: the middle of the AFTER\'s light stands {cell["after"]["middleOverHisPlacePx"]} px over his place, over the collar\'s {collar_px:.2f}')
+            S.die(f'tick {t}: the middle of the AFTER\'s heal stands {cell["after"]["middleOverHisPlacePx"]} px over his place, over the collar\'s {collar_px:.2f}')
         if cell['after']['middleOverHisPlacePx'] <= 0:
-            S.die(f'tick {t}: the middle of the AFTER\'s light stands under his place')
+            S.die(f'tick {t}: the middle of the AFTER\'s heal stands under his place')
         cells.append(cell)
     z = a.times
     CUTPX = cells[0]['cutPx']
@@ -178,8 +184,8 @@ def sheet(a):
     font, bold, small, title_font = S.label_font(15), S.label_font(15, True), S.label_font(13), S.label_font(22, True)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     c0 = cells[0]
-    over_b = ', '.join(f'{c["before"]["shareOfItsLightOverTheCollar"] * 100:.0f}' for c in cells)
-    over_a = ', '.join(f'{c["after"]["shareOfItsLightOverTheCollar"] * 100:.0f}' for c in cells)
+    over_b = ', '.join(f'{c["before"]["shareOfItOverTheCollar"] * 100:.0f}' for c in cells)
+    over_a = ', '.join(f'{c["after"]["shareOfItOverTheCollar"] * 100:.0f}' for c in cells)
     texts = [
         (title_font, S.INK, 'DUSK KNIGHT. A HEAL ON THE KNIGHT, IN THE GAME: BEFORE AND AFTER, a working look (the keeper\'s row O2735)'),
         (font, S.INK, f'WHAT IT IS: the dev page\'s own first ride of Borderland Keep level 1 (seed {seed}, {window_words}, the pack as it stands on main {a.main[:8]}; NOT a stored ride), '
@@ -188,10 +194,10 @@ def sheet(a):
                       f'(the rig\'s own, {up_l:.4f} L over his place: {c0["collarOverHisPlacePx"]} px at the still\'s {c0["pxPerL"]:.2f} px a L); the lower mark is his place. '
                       f'BEFORE: {heads["before"]["commit"][:8]} (made {heads["before"]["made"]}). AFTER: {heads["after"]["commit"][:8]} (made {heads["after"]["made"]}); of src/ the painter alone differs between the two.'),
         (font, S.DIM_INK, f'MEASURED on the stills themselves: the two are NOT equal pixel for pixel at any tick shown (the count stands under each cell, and every pixel that differs lies inside the cut); the still of tick {QUIET}, '
-                          'before the heal, IS equal pixel for pixel in the two; the knight stands at the same pixel in the two at every tick (0 px between them). A heal is light added: where one still is the '
-                          'brighter, its own heal lights that pixel. The middle of the AFTER\'s light stands under his collar at every tick shown (the figures under the cells, in px over his place). '
-                          f'Of its own gained light the share over the collar\'s line, tick by tick, in percent: BEFORE {over_b}; AFTER {over_a} (the upper points of a glint whose middle stands under the collar). '
-                          'Where the two heals light the same pixel the weaker is hidden in the stronger: the shares are of what each lights more than the other.'),
+                          'before the heal, IS equal pixel for pixel in the two; the knight stands at the same pixel in the two at every tick (0 px between them). Each heal is read against a THIRD still of the same '
+                          f'moment with the heal painted by nothing (the dev page\'s --mute heal, {heads["none"]["commit"][:8]}; not shown): what differs from it is the heal alone, light or paint. The middle of a heal is the mean row of '
+                          'what differs, weighed by how far it differs: the middle of the AFTER\'s heal stands under his collar at every tick shown (the figures under the cells, in px over his place). '
+                          f'Of each heal the share over the collar\'s line, tick by tick, in percent: BEFORE {over_b}; AFTER {over_a} (the upper points of a glint whose middle stands under the collar).'),
         (font, (236, 196, 110), 'WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults),
         (font, (236, 196, 110), S.LINE),
         (font, (236, 196, 110), GUARD),
@@ -203,8 +209,8 @@ def sheet(a):
         lines.append((font, S.INK, ''))
     head_h = sum((f.size + 7) if t else 6 for f, _, t in lines) + 16
     caps = [S.wrap(probe, f'tick {c["tick"]} · {c["pxThatDiffer"]} px differ · collar {c["collarOverHisPlacePx"]} px', small, cw)
-            + S.wrap(probe, f'middle of the light: before {c["before"]["middleOverHisPlacePx"]}, after {c["after"]["middleOverHisPlacePx"]} px; '
-                            f'highest lit: before {c["before"]["highestLitPxOverHisPlace"]}, after {c["after"]["highestLitPxOverHisPlace"]}', small, cw) for c in cells]
+            + S.wrap(probe, f'middle of the heal: before {c["before"]["middleOverHisPlacePx"]}, after {c["after"]["middleOverHisPlacePx"]} px; '
+                            f'highest: before {c["before"]["highestPxOverHisPlace"]}, after {c["after"]["highestPxOverHisPlace"]}', small, cw) for c in cells]
     im = Image.new('RGB', (W, head_h + 2 * (24 + ch) + 18 * max(len(c) for c in caps) + 8 + 16), S.BG)
     d = ImageDraw.Draw(im)
     y = 14
@@ -242,7 +248,7 @@ def sheet(a):
     if not a.look:
         (S.OUT / ('heal-reads-game.measures.json' if a.window == 'wide' else f'heal-reads-game-{a.window}.measures.json')).write_text(json.dumps({
             'window': a.window,
-            'main': a.main, 'before': heads['before'], 'after': heads['after'], 'filesOfSrcThatDiffer': moved, 'healAtTick': heal, 'equalBeforeTheHealAtTick': QUIET,
+            'main': a.main, 'before': heads['before'], 'after': heads['after'], 'withTheHealMuted': heads['none'], 'filesOfSrcThatDiffer': moved, 'healAtTick': heal, 'equalBeforeTheHealAtTick': QUIET,
             'collarOverHisPlaceL': round(up_l, 4), 'litOver': LIT, 'cells': cells, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}, indent=1) + '\n')
     print(json.dumps([{k: c[k] for k in ('tick', 'pxThatDiffer', 'collarOverHisPlacePx', 'before', 'after')} for c in cells]))
 
@@ -254,9 +260,11 @@ def main():
     s.add_argument('folder')
     s.add_argument('--as', dest='commit', required=True)
     s.add_argument('--window', default='wide', choices=sorted(HEALS))
+    s.add_argument('--mute', action='store_true', help='the heal painted by nothing (the dev page\'s --mute heal): the third still of the measure')
     t = sub.add_parser('sheet')
     t.add_argument('--before', required=True)
     t.add_argument('--after', required=True)
+    t.add_argument('--none', required=True, help='the folder of the stills with the heal muted (stills ... --mute)')
     t.add_argument('--main', required=True)
     t.add_argument('--window', default='wide', choices=sorted(HEALS))
     t.add_argument('--times', type=int, default=2, help='how many times each pixel of a cut is drawn')
