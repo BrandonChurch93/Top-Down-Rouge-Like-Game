@@ -2,40 +2,118 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 56, IN HAND, no sha of the cure yet: the second card after the first (Dec 9, 2026, 8:03 PM MT, clock read)
+## ELITES 56: the second card after the first, six cards; the Judicator's arrival is his March once made (Dec 9, 2026, 8:28 PM MT, clock read)
 
-This note is pushed alone so the measures are not lost; the test and the cure come in ONE sha after it (the
-lead's ld2h of 7:35 PM and ld2i of 7:58 PM). Nothing of src/ moves in this sha.
-THE ORDER: the Judicator of the Gate has no card for a knight who keeps at his feet (found by the team of Land
-8 at 6:50 PM). The Cross was built as "the March is on its cooldown"; the March cannot begin inside its least
-range, so its cooldown never runs again. The lead's ruling (7:35 PM): after the first card means once that card
-has been made in this fight; then the second comes by its own When and its own Cooldown; the first goes first.
-SEVEN cards were built with that word (the look's `cool` of the first card), not two: Pack Snarl (l.119), Belly
-Belch (l.185), Horn-Toss Fissure (l.251), Frost-Wake Drag (l.317), X-Cleave Finish (l.383), Chain-Snare Orbit
-(l.450), Judgement Halberd-Cross (l.518). Only l.450 and l.518 bear the words "after X or while X is on
-cooldown"; l.119, l.251, l.317 and l.383 say "while X is on cooldown" alone, l.185 "after ... Recovery or ...
-while Stampede is on cooldown".
-MEASURED so far, on a tree not pushed (the test tests/sim/enemies/elites/second-card-after-first.test.ts, 13
-tests, and the cure in cards.ts and play.ts for all seven):
-- RED FIRST, 7:56 PM, the test on a copy of the tree with cards.ts and play.ts of bcedab0e: 9 failed, 4 passed,
-  each for its own reason ("Crosses begun with the knight at his feet: expected 0 to be greater than 0"; the
-  seven cards' list of 14 wrongs; five second cards "begun with the first not on its cooldown: expected 0 to be
-  greater than 0"; "Crosses after the return, a March made before: expected 0 to be greater than 1").
-- GREEN on the cure, 7:53 PM: 13 passed. tests/sim/enemies/elites whole, 7:54 PM: 60 files, 2762 passed, 1
-  skipped, 0 failed. tsc exit 0.
-- THE MEASURE the lead asked (a knight who comes in between two axes at his own speed and keeps at half the
-  March's least range, no March made before; 8 approaches, each begun a part of a stride farther out; 2,064
-  ticks each; plain and veteran alike): 7 of 8 approaches, NO CARD AT ALL, before the cure and after it; in the
-  eighth a tick falls on the thin ring where the March's When still holds on that bearing: 1 March, then 1
-  Cross before the cure, 5 Crosses after it. Mailed to the lead 7:55 PM; ruled at 7:58 PM (ld2i: his arrival
-  is a march, so it counts as the March once made). NOT BUILT YET.
-- LAND 2 MOVES under the seven-card cure (the Alpha Dire Wolf's Pack Snarl is one of the seven), the level
-  files of tests/lands/la2 ridden 7:55 PM on: level-5-ride and level-7-ride 1 failed each ("the Hart linked a
-  wall on this ride: expected 0 to be greater than 0": the ride moved and bears no wall now); level-7-kiter 2
-  failed: the kiter reaches the cap (72,000 steps of 72,000, fight 2, the Skylord, never ended; 1,176 kills)
-  where it cleared at 71,594 steps before the cure (1,235 kills), 406 steps under the cap. The rest of the run
-  is not finished as this is written.
-NOT RUN: everything else.
+THE ORDERS: the lead's ld2h (7:35 PM MT) and ld2i (7:58 PM MT), from the finding of the team of Land 8 (6:50 PM):
+THE JUDICATOR OF THE GATE HAD NO CARD FOR A KNIGHT WHO KEEPS AT HIS FEET. The Cross was built as "the March is
+on its cooldown" (the look's `cool`); the March cannot begin inside its least range, so its cooldown never ran
+again and the Cross never came again.
+RULING 1 (7:35 PM, of game-plan/ENEMIES-elites.md l.518 and l.450): "after the first card means once that card
+has been made in this fight; from then the second card comes whenever its own When holds and its own Cooldown
+is over; where both cards hold, the first goes first, as the plan lists them"; "the same read for every card
+built with that word".
+RULING 2 (7:58 PM, on my measure): "the Judicator's arrival is a march by the plan's own words (l.502) ..., so
+it counts as the March once made for the When of the Cross (l.518). From the end of his arrival the Cross comes
+whenever its own When holds and its own Cooldown is over; where the March's When holds too, the March goes
+first. No number is invented; the March's own Cooldown is not begun by the arrival." For the other cards: "the
+same measure ...: one line each to me, no cure before my word" (mailed 8:14 PM; the lines are below).
+
+THE CURE, ONE sha, src/sim/enemies/elites/cards.ts and play.ts (no number typed; no value of the data read anew):
+- `Card.after`: the place of the card that must have been MADE once in this fight before this one may begin
+  by its own When. The hand asks it where a card would begin (play.ts, `made`: the card's cooldown was written
+  once; the hand writes a cooldown only as a recovery ends). The When of the card no longer reads the look's
+  `cool`. The start loop tries the cards in the plan's order as before: the first goes first.
+- `Card.arrives`: the body's arrival is a making of this card. True on the Judicator's Cardinal Bastion March
+  alone (l.502). The hand asks `made` only where the host lets a card begin (the grace is over), so the Cross
+  is free from the arrival's end. The March's own cooldown is not touched.
+- A body that leaves and returns (l.19): a first card never made is still never made when it is back (its
+  cooldown stays unwritten where another card waits on it); every other value as before.
+SEVEN cards were built with the word. One line each:
+- Judgement Halberd-Cross (l.518, "after Cardinal Bastion March or while March is on cooldown"): `after` the
+  March, and the March `arrives`. To undo: `after` and `arrives` out, `look.cool(0)` back into its When.
+- Chain-Snare Orbit (l.450, "after Glamour Spear-Vault or while Spear-Vault is on cooldown"): `after` the
+  Spear-Vault. To undo: `after` out, `look.cool(0)` back.
+- X-Cleave Finish (l.383, "fires standalone when rider is inside 2.20 L while Rush is on cooldown"; the card
+  the lead named, cards.ts l.1219 then): `after` the Rush; the chain from the Rush's stop asks nothing of it.
+  To undo: the same.
+- Belly Belch (l.185, "remains within 2.10 L after Acid Stampede Recovery or closes inside 1.80 L while
+  Stampede is on cooldown"): `after` the Stampede; its second clause no longer reads `cool`. To undo: the same.
+- Horn-Toss Fissure (l.251, "while Lance-Charge is on cooldown"): `after` the Lance-Charge. To undo: the same.
+- Frost-Wake Drag (l.317, "while Glacial Cleave is on cooldown"): `after` the Cleave. The Cleave names no
+  least range (l.306), so no place holds the Drag's When and not the Cleave's: where both cooldowns are over
+  the Cleave goes first, as before. To undo: the same.
+- Pack Snarl (l.119, "while Triple Briar Lunge is on cooldown"): LEFT AS BUILT. PICK (l.119), said to the
+  lead: its When names no rider (a Weald regular inside its range), so under `after` the Alpha howls every
+  time its own cooldown is over for a knight who keeps BEYOND the Lunge's reach too, which is no part of the
+  fault ruled on. MEASURED with the Snarl under `after` (the seven-card form, 7:55 to 8:10 PM, the level files
+  of tests/lands/la2, three side by side): 13 files exit 0; level-1-kiter 5 failed (the kiter reaches the cap:
+  72,000 steps, the first fight begun on tick 18180 and never ended, 3 kills, 0 hands; before the cure 55,414
+  steps to a Clear, 1,280 kills, 5 hands); level-7-kiter 2 failed (the cap, the third fight never ended, 1,176
+  kills; before the cure a Clear on step 71,594, 1,235 kills); level-5-ride and level-7-ride 1 failed each
+  ("the Hart linked a wall on this ride: expected 0 to be greater than 0"; before, one wall each). To give
+  the Snarl the read: `after: other` in `rallyCard` and `cool` out of its When (one line), and the four files
+  of Land 2 above move.
+
+THE TEST: tests/sim/enemies/elites/second-card-after-first.test.ts, 16 tests, hand set rides on the bed of one
+elite, every place and time made of the cards' own numbers by their keys; a time limit of its own (60,000 ms).
+- RED FIRST (8:13 PM MT, the test on a copy of the tree with cards.ts and play.ts of bcedab0e): 12 failed, 4
+  passed, each for its own reason: "Crosses begun with the knight at his feet: expected 0 to be greater than
+  0" (plain and veteran); the knight of the measure, 9 wrongs each of plain and veteran (seven approaches "no
+  Cross in 2064 ticks", the eighth a March first and too few Crosses); the arrival's card "expected [] to deeply equal [ Array(1) ]"; the six cards' list, 13 wrongs; four
+  second cards "begun with the first not on its cooldown: expected 0 to be greater than 0"; the two leave and
+  return tests "expected 0 to be greater than 1". The 4 that pass hold before and after: the first goes first
+  where both hold; a knight on an axis in the March's range meets the March first (4 axes, 2 places); the
+  measure of the others (no second card before the first was made); the Jarl's Cleave names no least range.
+- GREEN on the cure (8:13 PM): 16 passed.
+WHAT IT HOLDS: the Judicator, plain and veteran, one March made and the knight at his feet: no March, and a
+Cross each time its own cooldown is over to the ride's end; the knight who comes in between two axes and keeps
+at his feet, no March made (8 approaches, each a part of a stride farther out): the first card he meets is a
+Cross, and it comes again each cooldown (6 Crosses plain, 5 veteran in 2,064 ticks, 0 Marches); a knight on
+an axis in the March's range meets the March first; the arrival is a making of a card for the March alone; the
+six cards name their first card and their When asks no cooldown, the Snarl is as built; Troll, Scarab-Guard,
+Champion, Huntsman: the second card comes again at the feet with the first not on its cooldown; a body that
+leaves and returns keeps what it had made (Dread Champion: never made frees nothing; Judicator: his arrival
+still frees the Cross).
+NOT HELD: on a real loop (the bed's host lets a card begin from the first tick); the ride of LA8 by a bot (the
+team of Land 8's, to follow); the warning budget and the land's place under the more frequent second cards.
+
+THE MEASURES ASKED, the test's own log (STATED until a test holds them; the two the test holds are named):
+- The Judicator before any cure (7:53 PM, on bcedab0e's rule and on ruling 1 alone, the same): the knight who
+  comes in between two axes and keeps at half the March's least range, 8 approaches, 2,064 ticks each, plain
+  and veteran: 7 of 8, NO CARD AT ALL; the eighth (a tick on the thin ring where the March's When holds on
+  that bearing): 1 March, then 1 Cross as built, 5 Crosses under ruling 1. After ruling 2 (held by the test): 8
+  of 8 meet a Cross first, on tick 64.
+- The others (8:13 PM; (a) the knight at the feet from the first tick, (b) he comes in at his own speed from
+  twice the first card's range and keeps at the feet):
+  Dread Champion, X-Cleave Finish (l.383), feet 0.6 L: (a) no card at all in 1,824 ticks; (b) 1 Rush, 6 X-Cleaves.
+  Huntsman of the Glade, Chain-Snare Orbit (l.450), feet 0.75 L: (a) no card in 2,016 ticks; (b) 1 Vault, 5 Orbits.
+  Bile-Belly Troll, Belly Belch (l.185), feet 0.6 L: (a) no card in 2,160 ticks; (b) 1 Stampede, 5 Belches.
+  Obsidian Scarab-Guard, Horn-Toss Fissure (l.251), feet 1.15 L: (a) no card in 1,920 ticks; (b) 1 Lance-Charge, 6 Fissures.
+  Alpha Dire Wolf, Pack Snarl (l.119, as built), feet 0.55 L, a regular beside him: (a) no card in 2,568 ticks;
+  (b) 1 Lunge, 1 Snarl, then no card to the ride's end.
+  Frost Giant Jarl: no such knight (the Cleave names no least range).
+  No cure made for (a): the lead's word is awaited.
+
+MEASURED on the tree of this sha (Dec 9, 2026, each run alone, niced):
+- tsc exit 0 (8:12 PM). node tools/skips.mjs --check exit 0 (8:25 PM).
+- tests/sim/enemies/elites whole (8:14 PM): 60 files, 2765 passed, 1 skipped, 0 failed.
+- tests/sim/enemies outside elites/ (the enemies builder's; 8:19 to 8:24 PM): 140 files, 3071 passed, 1 todo,
+  0 failed.
+- Land 2 does not move: the four level files that moved under the seven-card form, ridden again (8:15 to 8:19
+  PM): level-1-kiter 13 passed, level-7-kiter 11 passed, level-5-ride 10 passed, level-7-ride 10 passed, each
+  ride to the step of before the cure (55,414; 71,594; 44,063; 45,368).
+- the other lands' tests on this head and the other readers of the elites (8:25 to 8:28 PM; tests/lands/la3,
+  la6, la7; tests/sim/integration/cross-snap-ride, director/veteran-word, field/keg-staff, contract/mark-sweep;
+  tests/tools/picks-unnamed, gate2, skips; tests/scenes/level/warning-seen, aura-clear-of-bar;
+  tests/world/bodies/big; tests/sound/links, glamour; tests/data/sound-triggers): 68 files, 1321 passed, 4
+  expected fail, 20 skipped, 0 failed.
+THE STORED RIDES: named in the next entry above this one (the 22 files are being played as this is written;
+none is recorded by me). Before the cure, on bcedab0e, 17 of the 22 already differed from their record.
+NOT RUN: the 13 other level files of tests/lands/la2 and its other tests on the final tree (ridden 7:55 to 8:10
+PM on the seven-card form: 13 files exit 0); tests/lands/la2 at a view of 1.00 of the start; the rest of
+tests/sim, tests/scenes, tests/capture, the bots; the whole npm test; npm run build.
+PICKS: 2. Pack Snarl left as built (l.119; src/sim/enemies/elites/cards.ts, `rallyCard`); the test's time
+limit, the least the rule names for a reader (no line of the plan; the test file, LIMIT_MS).
 
 ## ELITES 55, second half: D6 CURED, the glyph's site rests with the module (Dec 9, 2026, 6:55 PM MT, clock read)
 

@@ -1817,6 +1817,19 @@ function leastOf(card: Card): number | null {
   return least;
 }
 
+/**
+ * True once a cast of the body's card of that place has ended in this fight (./cards.ts, `Card.after`; the
+ * lead's ruling of Dec 9, 2026, 7:35 PM MT: "once that card has been made in this fight"). The hand writes a
+ * card's cooldown on the tick its recovery ends and at no other time (`think`, below; a chain's first card
+ * with its last), and that tick is never the clock's first: a cooldown of 0 is a card never made. A card
+ * dropped in its tell by a body that leaves was not made (`leave`). A card the body's arrival is a making of
+ * (`Card.arrives`, the Judicator's March: the lead's ruling of 7:58 PM MT the same day) is made from the
+ * arrival's end: the hand asks this only where the host lets a card begin (`mayStart`), so always.
+ */
+function made(bag: EliteBag, cards: Card[], at: number): boolean {
+  return cards[at]!.arrives || (bag.cds[at] ?? 0) > 0;
+}
+
 /** True for a card whose cooldown is over and of which nothing is in play: it starts when its "When" holds. */
 function ready(state: State, e: Enemy, bag: EliteBag, cards: Card[], at: number): boolean {
   return state.clock.tick >= (bag.cds[at] ?? 0) && !inPlay(state, e, bag, at, cards[at]!);
@@ -2008,7 +2021,10 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   // l.71): the remainders count from the first tick the host lets the body start a card again.
   if (bag.left.length > 0) {
     if (!host.mayStart(e)) return 'free';
-    bag.cds = bag.left.map((left) => tick + left);
+    // A card never made that another waits on (`Card.after`) is still never made when he is back: "in this
+    // fight" is his whole time on the field, away and back. Every other card counts as it did.
+    const was = bag.cds;
+    bag.cds = bag.left.map((left, at) => (left === 0 && (was[at] ?? 0) === 0 && cards.some((c) => c.after === at) ? 0 : tick + left));
     bag.left = [];
   }
   refresh(state, ctx, e, host, bag);
@@ -2149,6 +2165,9 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     };
     for (let at = 0; at < cards.length; at++) {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
+      // A card that comes after another waits until that one has been made once in this fight (`Card.after`).
+      const after = cards[at]!.after;
+      if (after !== null && !made(bag, cards, after)) continue;
       // The land's Fae Glamour before the card's own start (ENEMIES-elites.md l.438: "when Glamour Spear-Vault
       // comes due while his copy is fully formed, Huntsman reserves the attack place, validates a clear swept
       // body path, visible origin and legal Spear-Vault plus `EscapeGap` ... from the copy's spot ..., and
