@@ -1,5 +1,135 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## 8:18 PM MT, Dec 9, 2026 (clock read): LEVEL 4'S ORDER (row O2359), the lead's en19; and the answers to en20 and en21
+
+ONE code sha `807f9be33454ed348f599613567d8d6238c64099` on the new branch `agent/enemies-level4`, made from
+`eae692ca0285eb72ae17bb00c2297319552aa8fa` (the record over my ONE sha `2e38a8a59eec77807fd60c078df157a1c2320568`,
+handed in at 6:46 PM MT). main is not merged anew: the lead has not told me it moved. Nothing rebased, nothing forced.
+
+### What it holds, a row a line
+
+1. `ddfbfc5caf`: the merge of the data head `c473bb70` (views.firstMeetings, firstMeetingRoles of src/data/index).
+2. `b564f330e2`: the failing test first, `tests/sim/director/lesson-order.test.ts` (5 tests). MEASURED without the
+   cure: 2 failed, 3 passed; LA1.4 to LA8.4 each took its lessons in the roster's order (the second role of the
+   cell before the Flier).
+3. `f3d4ba6cb0`: the cure, `src/sim/director/plan-of-level.ts`, `lessonRoles`: the roles of the level's
+   first-meeting cell, in the cell's order (game-plan/ENEMIES-behaviours.md l.703, "the comma is order, not
+   simultaneity"; l.646), kept where the role is new on the level, has a slot of the minute pattern and is not
+   taught by the row of 0 s. No PICK added.
+4. `ee3d9277ed`: five marks and their rows of tests/tools/skips.list.ts taken out, by R47 and R53: Land 2 D2
+   (tests/lands/la2/level-4-ride.test.ts), Land 3 D3 twice (tests/lands/la3/first-meetings.test.ts, `it.each` for
+   `it.fails.each`), Land 6 D2 (tests/lands/la6/first-meetings.test.ts), Land 7 D1
+   (tests/lands/la7/first-meetings.test.ts). Words of the owners that still speak of an expected fail in the
+   heads of the la3 and la6 files are left: theirs to tidy.
+5. `807f9be334`: the merge of the data head `4e5452e1b5b97fe1ece9d000bc08cdf3eef80f18` (the lead's en19: the head
+   taken for B2).
+
+### MEASURED, alone on exactly 807f9be3, 7:04:46 PM to 8:15:14 PM MT (1.17 hours; nothing beside it on my machine)
+
+| step | outcome |
+| --- | --- |
+| tsc --noEmit | exit 0 |
+| own tests at field_zoom_start 0.75 | 241 files passed; 6,407 passed, 2 skipped, 1 todo; 0 failed |
+| own tests at field_zoom_start 1.00 | 241 files passed; 6,405 passed, 2 skipped, 1 todo; 0 failed |
+| npm run build | exit 0 (44.67 s) |
+| others (7 files that read my modules) | 7 files, 204 passed |
+| clear (boss warning, vane entrance, blight curse, tests/sim/field) | 33 files, 425 passed, 1 skipped |
+| marks (contract, world marks, flier, rookery and five more) | 238 files, 3,913 passed |
+| readers (7 files) | 7 files, 91 passed |
+| boss (giant, land rules) | 16 files passed, 1 skipped; 386 passed, 3 skipped, 2 todo |
+| lands (tests/lands, tests/tools/skips.test.ts) | 28 files, 199 passed, 1 expected fail (Land 2's D5, not mine) |
+| skips --check | PASS, 139 rows (144 before: the five lifted) |
+| the stored rides, tools/replay.mjs over replays/ and judged/ | exit 1: 0 of 21 played. Each is REFUSED by name (ReplayDataSetError): made on the data set 0147251e..., the data set here 1a474400... |
+| the ride tests (48 files) | KNOWN RED: 5 files failed, 42 passed, 1 skipped; 45 tests failed, 965 passed, 12 skipped |
+
+THE KNOWN RED, read to its cause: tests/capture/players-ride.test.ts 30, tests/ui/ride-list.test.ts 6,
+tests/ui/words-made.test.ts 6, tests/ui/hand-pictures-played.test.ts 2, tests/scenes/level/numbers-cut.test.ts 1.
+It was 4 files and 19 tests on 2e38a8a5 (16 rides moved by pieces taken before mine). It is 45 here because the
+data head moves the data set: every one of the 21 stored rides is refused before a step is played. The same
+refusal stood on ee3d9277 with c473bb70 alone under it (the record /tmp/zz126/replay-i.json of the run I threw
+away: 21 of 21 refused, same words), so it is the data head's and not the cure's, and not the newer head's alone.
+
+### MANIFEST and the stored rides
+
+- src/data/MANIFEST.json MOVES, by the merges of the data head alone (c473bb70, then 4e5452e1). No file of
+  src/data, pipeline/ or tests/data is written by my hand.
+- The stored rides: ALL 21 must be made anew under the data head, by the capture builder alone after the join. I
+  stored none.
+- Whether the cure itself moves a stored ride is NOT MEASURED by a ride: none plays on this data set. STATED,
+  from a probe of mine that no test holds (the lessons and the resolved rows of all 80 levels, written out with
+  plan-of-level.ts of ddfbfc5c and of 807f9be3, the probe file removed after): 8 levels differ, LA1.4 to LA8.4, and
+  no other. The stored rides are of LA1.1, LA1.5, LA1.8, LA1.10 and LA7.5 (read from the files), so by that probe
+  the cure moves none of them.
+
+### Marks of this cure that are not under this sha
+
+- Land 4's D1, tests/lands/la4/lessons-order.test.ts at agent/land-4 da4864a2 (its mail of 5:21 PM MT), and Land
+  8's D1: neither head is under my sha. STATED, not run: each mark goes red ("Expect test to fail") where it
+  meets this cure. MY PICK: the owner lays its head over this sha, writes `it` for `it.fails` and takes its row
+  out, as their own notes say.
+- Land 2's ONE head 516d1b57 (the elites builder's, over 2e38a8a5) still carries D2 in
+  tests/lands/la2/level-4-ride.test.ts and its row: the same lift is owed where the two meet.
+- A SLIP: the commit message of ee3d9277 says the marks of Lands 4 and 8 "go red" with the cure. That is STATED
+  and unmeasured; the message stands as it was pushed.
+
+### What a player sees
+
+On level 4 of every land (the level of "air plus one") the Flier is taught first and the land's second new role
+(the War Banner or the Summoner, by the land's cell) is taught in a later row of the minute. Before, the second
+role came first and the Flier after it. Nothing else of a level changes; no level but the fourth of each land.
+
+### NOT RUN, by name
+
+npm test whole; tests/data and pipeline/tests of the data head (its owner's measure); the heads of Lands 1, 4, 5
+and 8; any ride of a stored file (refused, above); a play in a browser.
+
+### Slips of this stretch
+
+- A first whole run on ee3d9277 (begun 6:55:12 PM MT, c473bb70 alone under it) was stopped at 7:04 PM MT for the
+  lead's en19 and is thrown away; only its refusal of the rides is read above, as a pointer.
+- My mail to the Land 8 team on src/sim/director/file.ts carried the hour "6:52 PM" unread from the clock; the
+  clock stood near 6:47 PM.
+- The session paused at about 7:50 PM MT while the run went on; I read the state of the run once (a list of
+  files, the process list, the free disk) at 7:53:48 PM MT, in its "marks" step, and nothing else beside it.
+
+### PICKS
+
+220 in 29 files of src/sim/enemies and src/sim/director (my own; the same count as on 2e38a8a5): none added.
+By RULE 24, picks of the piece: (a) O2421 (the tier's start onto the data's reader `tougherTierFromS`) is not in
+this sha: a piece of its own, a failing test first, now that 4e5452e1 holds the reader. (b) The stale words the
+data builder named in landrule.ts are not in this sha either: with O2421's piece.
+
+### en20 (7:35 PM MT): a giant's bossOpen sent twice in one stretch of open
+
+NOT MINE: the line that sends `bossOpen` is in src/sim/boss: index.ts l.671, role.ts l.269 (`setOpen`) and
+lords/frame.ts l.671, each `if (fight.open !== open) ctx.emit(...)`. Nothing of src/sim/enemies or
+src/sim/director sends it (read by a search of src/sim, not run). The lead's mail is passed word for word to
+`/root/boss_builder`.
+
+### en21 (7:58 PM MT): a foe felled by another foe's burst. No cure before the lead's word
+
+- A KILL OF THE RIDE: the plan says it of the Sapper alone ("A self-detonation is not a rider kill",
+  ENEMIES-behaviours.md l.283) and is SILENT on the bodies its blast fells; exact rules G4 count "rider kills",
+  and LR33 calls the game's own clearing "not the knight's". MY PICK, as built: no kill.
+- ITS GEM: the plan speaks: l.59, "On health reaching zero ... drop the regular's ordinary class experience gem
+  at its feet", whatever felled it; the no-drop children, summons and helpers leave none.
+- ITS GOLD: SILENT for the felled body (l.283 gives the Sapper itself "any assigned carrier gold"; LR33 leaves
+  "any coin they carried"). MY PICK, as built: it leaves its gold.
+- A FIND (I read it as the Bestiary's count and reveal): the plan speaks: G4, "one slain count per true kill ...
+  slain on a true kill, not by seeing it". No.
+- TODAY (src/sim/enemies/index.ts, `Host.hurt` l.2000 and `fall` l.2078; held by
+  tests/sim/enemies/wiring.test.ts l.155, "a body a Sapper's blast kills leaves its drop with no credit, and a
+  helper it kills leaves none", green in the run above): an `enemyHit` of source 'enemy' is told; the body plays
+  its death's cards (a Split, a Dead Fuse, Cinder Fall); it leaves its gems and its coins by field.drop with
+  credit false; NO `enemyKilled` is sent and state.stats.kills does not rise; so nothing that listens to a kill
+  (the count, the Bestiary, an on-kill effect) hears it. The two Draugr of a Drift Summon are an elite's
+  summoned adds: by ENEMIES-elites.md l.21 they pay "zero experience, zero gold, zero chest" either way (whether
+  the code marks them so is the elites' hand's and is not read by me).
+- A DIFFERENCE I FOUND WHILE READING, mine: an ELITE so felled drops its chest and its gems today (`fall`, the
+  `isElite` arm), and ENEMIES-elites.md l.21 says "Only an actual rider kill drops the elite's reward: one
+  upgrade chest ..., plus elite experience and `pouch` gold". MY PICK for the cure, at the lead's word: an elite
+  felled by another's burst leaves no chest, no elite experience and no pouch gold. Not built.
+
 ## Dec 9, 2026, 9:19 AM MT (clock read 9:17:51). en4: a body born of another body pays nothing, a ride for each way it is born; R4 and R5 named; Hazard.mark and Hazard.effect
 
 By the lead's order en4 of Dec 9, 8:42 AM MT. Code commit ffb7ecd6af9dd99dc75bdbc90f017b17894882a2, ONE
