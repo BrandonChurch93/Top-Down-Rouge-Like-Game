@@ -560,6 +560,15 @@ export function deathShares(clips: Pick<BigClips, 'times' | 'deathKeys'>): reado
 }
 
 /**
+ * The ticks from a big body's death to the tick its last death key begins to fade: the hitstop, then the fall up
+ * to that key's fade (deathShares). At that tick the key is still laid whole; it is paler from the next and gone
+ * at deathTicks. What the scene reads to list what a dead body leaves (./index.ts, bigDeathFadeTicks).
+ */
+export function deathFadeFrom(clips: Pick<BigClips, 'times' | 'deathKeys'>): number {
+  return clips.times.deathHitstop + deathShares(clips)[1];
+}
+
+/**
  * How strong a dead big body is drawn `u` ticks into its fall (the hitstop behind it): whole until its last key
  * begins to fade, nothing from the fall's end. A part that dies with its boss (./standard.ts) pales by the same.
  */

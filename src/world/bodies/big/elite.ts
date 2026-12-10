@@ -216,6 +216,14 @@ function rimIn(clips: EliteClips, at: EliteMoment, now: number): number {
   return t < 0 || t >= to ? 1 : t <= from ? 0 : easeOut((t - from) / (to - from));
 }
 
+/**
+ * The ticks from an elite's death to the tick he begins to pale: the first tick of his last death key (elitePoseAt:
+ * through that key the rim goes dark and the body goes with it). At that tick he is still laid whole.
+ */
+export function eliteDeathFadeFrom(clips: Pick<EliteClips, 'death'>): number {
+  return clips.death.starts[clips.death.starts.length - 1]!;
+}
+
 /** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): ElitePose {
   // (a held elite's rim is whole: he stands ready in his idle's key, whatever of his arrival was left)

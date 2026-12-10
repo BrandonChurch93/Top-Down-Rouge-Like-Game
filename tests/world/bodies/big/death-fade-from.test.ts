@@ -1,4 +1,4 @@
-// THE TICK A DYING BIG BODY BEGINS TO PALE, SAID BY ITS OWN FOLDER (src/world/bodies/big/index.ts,
+// THE TICK A DYING BIG BODY BEGINS TO PALE, SAID BY ITS OWN FOLDER (src/world/bodies/big/fade.ts,
 // bigDeathFadeTicks; asked by the scene's builder on Dec 10, 2026: the chest a giant leaves is listed from the
 // fade of his last death key, and the scene counted that tick itself by the plan's four keys, which is this
 // folder's count for three or four death keys alone).
@@ -7,7 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import type { FrameBook, FrameFacts } from '../../../../src/world/bodies/regular';
-import { BODIES, WAITING, bigDeathBoxL, bigDeathFadeTicks } from '../../../../src/world/bodies/big/index';
+import { bigDeathFadeTicks } from '../../../../src/world/bodies/big/fade';
+import { BODIES, LINES, WAITING, bigDeathBoxL } from '../../../../src/world/bodies/big/index';
 import keysJson from '../../../../src/world/bodies/big/keys.json';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
@@ -63,5 +64,7 @@ describe('bigDeathFadeTicks: the ticks from a big body\'s death to the first tic
     expect(bigDeathFadeTicks('enemy_of_no_land', b.form)).toBeNull();
     expect(bigDeathFadeTicks(b.look, 'no_such_form')).toBeNull();
     for (const w of WAITING) expect(bigDeathFadeTicks(w.look, w.form), w.look).toBeNull();
+    // a line this folder holds and the game does not name (it waits) is asked of no one
+    for (const l of LINES.filter((l) => !BODIES.includes(l))) expect(bigDeathFadeTicks(l.look, l.form), l.look).toBeNull();
   });
 });
