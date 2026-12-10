@@ -531,6 +531,16 @@ export function shotStrays(hazard: Hazard): boolean {
   return hazard.flown !== undefined && !(hazard.flown >= 0 && Number.isFinite(hazard.flown));
 }
 
+/**
+ * Hazard.strikeBeat (row O2229 of work/OWED.md; Dec 9, 2026): true when a mark says a beat that is no
+ * whole number of one or more. False for a hazard that says none. The bed asks it of every hazard of
+ * every ride.
+ */
+export function strikeBeatStrays(hazard: Hazard): boolean {
+  const beat: unknown = hazard.strikeBeat;
+  return beat !== undefined && !(typeof beat === 'number' && Number.isInteger(beat) && beat > 0);
+}
+
 /** T49: the entry marks of a call the fight tells now (BossFight.entryMarks), or null: no fight, or no call told. */
 export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
   return fight?.entryMarks ?? null;

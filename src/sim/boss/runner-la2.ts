@@ -129,6 +129,9 @@ function gapOf(state: State, ctx: Ctx, fight: BossFight, hart: Vec, rings: { x: 
   for (const hazard of state.hazards) {
     if (hazard.phase === 'spent') continue;
     // A reach fills a hole (the contract's wholeOf): the circle holds the whole mark, its hole with it.
+    // WHY (the keeper's row O1979, weighed Dec 9, 2026): the reach is a bound and no touch (the PICK above:
+    // "each hazard taken as the circle that holds it whole"), so a hole inside it changes nothing that is
+    // read here; a gap is never laid in a mark by it, and the fill is wrong toward no gap only.
     const mark = reachOf(wholeOf(hazard.shape));
     if (dist(gap, mark.at) - mark.r < keep) return { end: at, gap: null };
   }

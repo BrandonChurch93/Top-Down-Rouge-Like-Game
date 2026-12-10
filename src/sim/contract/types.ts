@@ -564,7 +564,7 @@ export interface Build {
  *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo: the word's sentence, and its writer takes the last step off.
  *  - `what` (the lead's order ct31 of Dec 9, 2026; kit/REQUESTS.md R208): which of its shapes a shape is, where a weapon lays two of one kind: the weapon's own word, the same on every tick the shape is listed. The Frostfire Maelstrom says `ice` and `fire`
  *    (BALANCE-weapons.md l.1115, "Each cooldown sends an ice ring, then a fire ring"); the Stormward Snares say `bolt` on a bolt's circle and nothing on a snare's (BALANCE-weapons.md l.1107, "Each snap calls a bolt on the snared spot"; the lead's yes wb28 of Dec 9, 2026, 3:52
- *    PM MT to the weapons' builder). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed
+ *    PM MT to the weapons' builder); the Wild Hunt says `mark` on the circle of a mark on a marked body and nothing on a falcon's or an arrow's (BALANCE-weapons.md l.1122, "A falcon dive marks its target"; the circle is a picture and hits nothing; the weapons' builder's word of Dec 9, 2026, 9:03 PM MT, by the lead's fx26 and fx29 to him). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed
  *    of every state of every ride. Hashed with its shape (hash.ts, rule 9). PICK (the order names "an optional string said by the weapon" and no list of words): no list in the contract; the words are the weapon's. To undo: a list beside BARRIER_WHATS, and the guard asks it.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
@@ -1270,26 +1270,26 @@ export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 /**
  * R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the footprint
  * families of a mark that hurts nobody, each a word of the plan for a neutral broken mark:
- *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at
- *    the death point", "a growing neutral spark").
- *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral
- *    aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
- *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken
- *    circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
- *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken
- *    tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
- * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its
- * word: such a hazard never hurts and is no danger mark). So a reader that meets one of these words on a
- * mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an
- * effect writes `mark` with one of these words and the shape that is drawn; a hazard with an effect and no
- * mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may
- * carry 'none', and a danger word on it is not ruled here. neutralMarkStrays of marks.ts is the rule as a
- * function, and the bed holds every hazard of every ride to it at every tick.
- * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of
- * them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters'
- * rows under them.
+ *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at the death point", "a growing neutral spark").
+ *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
+ *  - 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime' (the marks' painter's ask of Dec 9, 2026, 10:08 PM MT, row O1738): the aura of one card each, where the plan dresses it
+ *    otherwise than the Captain's "Broken warm bone-gold circle" (game-plan/ENEMIES-elites.md l.43), each by its card's Tell in that file. 'aura.howl': l.120, the Alpha Dire Wolf's
+ *    "Broken warm-ivory howl ring", "with jagged fang-notches"; 'aura.toll': l.207, the Coven Mire-Witch's "one broken bone-green aura circle"; 'aura.sun': l.273, the Sun-Priestess's
+ *    "Broken warm bone-gold sunburst ring"; 'aura.chime': l.552, the Chime Caller's "Crisp geometric octagonal broken bone-gold aura". Each says which aura it is and nothing of its look:
+ *    colour, notches, rays and corners are the painter's. Its MAKER writes it in place of 'aura', on that card alone; the plain 'aura' stays the Captain's and the War Banner's
+ *    (ENEMIES-behaviours.md l.784). Each is the aura's word, a point and one word more, as 'patch.cross' is the patch's: a reader that asks whether a mark is an aura asks markFamilyOf of marks.ts,
+ *    and a painter that knows the family alone paints the aura it painted before. No rule reads which: each hurts nobody, as 'aura' does. No maker writes one yet (src/sim/enemies/elites/cards.ts).
+ *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
+ *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
+ * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its word: such a hazard never hurts and is no danger mark). So a reader that meets one of
+ * these words on a mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an effect writes `mark` with one of these words and the shape that is drawn;
+ * a hazard with an effect and no mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may carry 'none', and a danger word on it is not ruled here.
+ * neutralMarkStrays of marks.ts is the rule as a function, and the bed holds every hazard of every ride to it at every tick.
+ * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters' rows under them.
+ * WRITER of 'aura.howl', 'aura.toll', 'aura.sun' and 'aura.chime': none yet (`'aura.`).
+ * PICK (ENEMIES-elites.md l.43, l.120, l.207, l.273, l.552: the plan dresses the five auras and names no word for any): four words of this list in the aura's family, by the painter's names, right behind 'aura' in the order of the plan's cards. To undo: take the four out; their makers write 'aura' again.
  */
-export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime', 'spot', 'bracket'] as const;
 export type NeutralMarkKind = (typeof NEUTRAL_MARK_KINDS)[number];
 
 /** R71: every word of `HazardMark.kind`: 'none', the danger families, the neutral families, in that order. */
@@ -1614,30 +1614,30 @@ export interface Hazard {
    */
   figures?: HazardFigure[];
   /**
-   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding
-   * of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the
-   * lists, so the fan of V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their
-   * strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than
-   * one patch overlaps the rider or the rider re-enters"); l.389 ("sweeps the marked angle at steady
-   * pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
+   * THE BEAT A MARK STRIKES ON (row O2229 of work/OWED.md; the lead's yes of Dec 9, 2026, 7:35 PM MT). The plan, game-plan/ENEMIES-lords.md: l.697 ("Opposite corners pair by beat"); l.698 ("one bar for the first opposite
+   * pair, two slotted bars for the second"); l.542 ("one notch on the first and two on the second"). On a mark of a card whose marks strike on more than one beat alone: which beat of the card's strike this mark strikes on,
+   * counted from one: 1 on the marks that go live first, 2 on those that go live second, and so on; a whole number, one or more. Written by its maker ONCE, on the tick it lays the mark, and never moved. It is for the
+   * picture alone, which lays the sign of the beat by it (so many bars or notches as it counts): no reader of the rules reads it, and a mark goes live when its maker moves its phase, as before the key. Absent: a card of
+   * one beat, and a maker that says none; a reader then lays no sign of a beat. A mark that strikes on more than one beat says none (the lead's ruling of Dec 9, 2026, 11:53 PM MT; l.264, B5 The Toll Returns, "both visible from lock"): the picture lays its signs by the mark's card (`Hazard.card`), not by this key. To undo: the clause. Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is strikeBeatStrays of state.ts; the bed asks it of every ride.
+   * PICK (ENEMIES-lords.md l.698 and l.542 count the sign of a beat, one and two, and name no word of a mark): a number that counts the beat, not a word, and the name `strikeBeat`, since a beat of the events is a word of
+   * an attack's course (`attackBeat`). A maker's own key (the Dawn Archon's `own.part`) stays its own. To undo: a closed list of words here and one clause of strikeBeatStrays.
+   */
+  strikeBeat?: number;
+  /**
+   * SEEN AND HURTING NO MORE (the lead's order of Dec 6, 2026, 3:30 PM MT on the lords builder's finding of 3:28 PM MT: the rider spends a `once` hazard at its landed hit and a spent hazard leaves the lists, so the fan of
+   * V1 Gate Sweep and the beam of F1 left the floor bare for the rest of their strike). The plan, game-plan/ENEMIES-lords.md: l.34 ("One damage event per card, even if more than one patch overlaps the rider or the rider
+   * re-enters"); l.389 ("sweeps the marked angle at steady pace; only the beam hurts"): the hit is one, and the strike goes on to its end before his eyes.
    * A word of HAZARD_SEENS, on a `once` hazard alone:
-   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its
-   *    strike, whether its hit lands or not. Until the hit it is a hazard as any other.
-   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on
-   *    the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase
-   *    stays what it was and goes on as its maker moves it; it keeps its id, its mark and its place in
-   *    the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt`
-   *    or when its maker ends it. The word never goes back to 'hurting'.
-   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a
-   * rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE
-   * reading; the scene and the painters read it as ground that is live still, and may show that its
-   * hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
-   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up.
-   * Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of
-   * seen.ts; the bed asks it of every ride.
-   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after
-   * it): the key says no tick of the hit; a painter that must know since when asks one key more. To
-   * undo: nothing of this key; a key beside it.
+   *  - 'hurting': written by its maker when it lays the hazard: it is to be seen to the end of its strike, whether its hit lands or not. Until the hit it is a hazard as any other.
+   *  - 'spent': written by the rider's rule, and by no other hand, in the place of the phase 'spent', on the tick its hit lands or its group is spent (H2, `group`): it is seen and hurts no more. Its phase stays what it was
+   *    and goes on as its maker moves it; it keeps its id, its mark and its place in the list; its maker goes on writing its shape; and it ends as it ended before the key, at `endAt` or when its maker ends it. The word
+   *    never goes back to 'hurting'.
+   * Who reads what: whoever asks whether a hazard can hurt (the rider's hurt, the spending of a group, a rider's way out, a bot) reads 'spent' as a hazard that is spent, by seenSpent of seen.ts, the ONE reading; the scene
+   * and the painters read it as ground that is live still, and may show that its hurt is spent. sweepStrays, frontStrays and every other guard go on being asked of it.
+   * Absent = as before: a `once` hazard is spent by its landed hit and leaves the lists at the clean-up. Hashed where given (rule 5 of hash.ts: an absent key is not hashed). The guard is seenStrays of seen.ts; the bed asks
+   * it of every ride.
+   * PICK (game-plan/ENEMIES-lords.md l.34 names the one damage event and nothing of the mark after it): the key says no tick of the hit; a painter that must know since when asks one key more. To undo: nothing of this key;
+   * a key beside it.
    */
   seen?: HazardSeen;
 }

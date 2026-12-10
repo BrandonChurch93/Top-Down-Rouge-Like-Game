@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 14 takes made, 32 keys cut of 32 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la6_giant_iron_juggernaut",
  "name": "Giant Iron Juggernaut",
  "land": 6,
@@ -560,6 +560,79 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 32,
+  "keyNames": [
+   "breaker-recovery-1",
+   "breaker-recovery-2",
+   "breaker-recovery-3",
+   "breaker-strike-1",
+   "breaker-strike-2",
+   "breaker-tell-1",
+   "breaker-tell-2",
+   "breaker-tell-3",
+   "breaker-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "ram-recovery-1",
+   "ram-recovery-2",
+   "ram-recovery-3",
+   "ram-strike-1",
+   "ram-strike-2",
+   "ram-tell-1",
+   "ram-tell-2",
+   "ram-tell-3",
+   "rest-1",
+   "rest-2"
+  ],
+  "sheets": [
+   "original/t1_breakerrecovery.png",
+   "original/t1_breakerstrike.png",
+   "original/t1_breakertella.png",
+   "original/t1_breakertellb.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_ramrecovery.png",
+   "original/t1_ramstrike.png",
+   "original/t1_ramtell.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 2,
+   "open": 2,
+   "flinch": 2,
+   "ram-tell": 3,
+   "ram-strike": 2,
+   "ram-recovery": 3,
+   "breaker-tell": 4,
+   "breaker-strike": 2,
+   "breaker-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-iron-juggernaut-crop.png",
+   "measure": "width",
+   "px": 493,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -584,6 +657,305 @@
    "sha256": "159775d8b417310b2dc6a0d00c9a78c014c1b14b1c70fd0dac65e91fb38ba250",
    "kept": true,
    "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the wedge helm with its bars, its one brow spike and the orange fire behind the bars, the pauldrons, the red-brown loincloth with its pale strip, the iron rust-brown as the approved picture wears it; new, the spiked plate gauntlets over the rock fists and the chain round the waist. STATED, my eye: the wide hunched stance asked, both gauntlets hanging beside the knees, clear of the legs; no weapon; only the fire behind the bars glows. MEASURED: the tool gave 1254x1254, 1:1 as asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1880638,
+   "sha256": "9b7df6959cb6ad3e61831140c403d3871ff37dff949060de287c81255164c1e6",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: three keys of a heavy tread, the long arms swinging low: the near leg stepped forward; standing on the near leg with the far boot brought past, both gauntlets beside the knees; the far leg forward with the near boot back, its heel lifted. The helm keeps its height. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2142,
+   "h": 734,
+   "bytes": 1696541,
+   "sha256": "5c40de4fe3cca2c40469c2b0fceb353802e98ea8cd513ee4e4f9cbb8f13c85e9",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: hunched low with the near leg lifted in a stomp, the sole of its boot toward the viewer, the gauntlets swung low; upright with both gauntlets met knuckle to knuckle before the chest and the fire bright; the boots set very wide with the gauntlets hanging by the knees. The stomping figure is smaller than the look. MEASURED: the tool gave 2142x734 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2073,
+   "h": 758,
+   "bytes": 1826476,
+   "sha256": "12b9bdfe9fe105c73a3ab49632f99ded2f5547742ea0a5f670a646d5000dc040",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of the wide hunched stance: the gauntlets hanging by the knees, the helm forward; then the pauldrons risen and the chest swelled, the helm higher and the fire brighter. MEASURED: the tool gave 2073x758 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2315355,
+   "sha256": "28c437455703a2ac339f11c965ac7eea125f1677186f3107fde74d6fe7235ed2",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys of one spent pose, dropped forward onto the knuckles of both gauntlets like an ape, the helm hung low: the back risen high, the fire dull; then the back sunk and the helm lower still, its brow spike near the ground, the fire almost out. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2383621,
+   "sha256": "998a17ac4bad87127f68ced3242639b91b8066c204b4b0eb0107ae4a8e128bcc",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: thrown back with the helm tipped up and both arms flung wide, the hands open; then the leading boot stamped forward with the pauldrons rolled over it, the gauntlets down by the knees. Seen also at its full size: the open hands of the first are bare stone fingers with iron bands at the wrist, where the look has spiked gauntlets, and the body is seen from the front. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramtell",
+   "w": 2124,
+   "h": 740,
+   "bytes": 1415232,
+   "sha256": "4154432102e24eb280573bd4abb2f225459d4d45c4a9591a0cd8feefca0ed9a8",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the helm dropped low with one boot scraped far back; both knees bent with the gauntlets clenched at the waist; crouched and coiled, leaned over the leading knee with the pauldrons pushed forward beside the helm. The three are smaller than the reference pose beside them. MEASURED: the tool gave 2124x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1436494,
+   "sha256": "3a5bd7a4b60e0add32bff2ea16914f76458147e7ac7fbc65d7bd670c153140a4",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: running pitched far forward and almost level, the helm leading with its point, the near leg out behind and the gauntlets swept back; then both boots planted and both gauntlets thrown up above the helm in a double uppercut. The second is seen nearer to the front than the look. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_ramrecovery",
+   "w": 2051,
+   "h": 767,
+   "bytes": 1557916,
+   "sha256": "851e8fe96d6cdaa29d5e4708336e01c6e805d67e7a8ca55f38ff9055f718ea5a",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the legs braced and slanted with a gauntlet dragging on the ground behind; standing upright with the chest out and the gauntlets loose; the wide hunched stance again. The helm is dropped between the pauldrons in none. MEASURED: the tool gave 2051x767 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakertella",
+   "piece": "breaker-tell-a",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakertella",
+   "w": 1942,
+   "h": 809,
+   "bytes": 1523791,
+   "sha256": "844c82ce689653a30a9d1a4122831cc9b405ab342b16f20d0b667d3aec2ef568",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: bowed forward with the rear leg straight far behind, the helm hung at the height of the leading knee, the gauntlets to the ground; then the helm still low with both arms drawn far back behind the hips, the rear gauntlet high behind the body. MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakertellb",
+   "piece": "breaker-tell-b",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakertellb",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1515297,
+   "sha256": "eda34c9e25ee33a79c6ac96beec106026b91ca59f0160ec38b90fd484fe23501",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: the leading leg lifted high and bent, the sole of its boot toward the viewer, the fire behind the bars at its brightest; then drawn taut and low, both knees bent deep, the gauntlets cocked back beside the ribs, the fire bright. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakerstrike",
+   "w": 1983,
+   "h": 793,
+   "bytes": 1406417,
+   "sha256": "3f3b928ff4bf75bcc54de19576a13ae92ddc8fae2d5c4a6052f38b6df923df68",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: two keys: running level with the helm carried low, the gauntlets back, the near leg out behind; then come down with both gauntlets slammed flat on the ground in front, the body pitched over them and a boot still in the air behind. MEASURED: the tool gave 1983x793 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_breakerrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1784076,
+   "sha256": "64eddcadb39ddd6ff10c6109c94dea8594b580b3b6714eca0be5f7c713826af6",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: both gauntlets flat on the ground ahead of the boots, the back rounded and the helm hung low, seen from the front; the body pulling up with the gauntlets lifted; squared in the wide hunched stance again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 9, 2026, 6:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2138,
+   "h": 736,
+   "bytes": 1159643,
+   "sha256": "48a467457080ef152e516d61a22f4e9ea96ddeb1416e79afda06f65a12dfd2dd",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: sagging on bent knees with both gauntlets knuckles down on the ground, the bars dark; toppled on its side with the helm on the ground and no fire; lower and smaller, crumbled into pieces of dark stone and rusted plate that lie in its shape. Nothing glows in the last two. MEASURED: the tool gave 2138x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

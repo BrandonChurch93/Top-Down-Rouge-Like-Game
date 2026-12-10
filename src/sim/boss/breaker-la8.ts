@@ -30,12 +30,24 @@
 // is a hazard and nothing of them hurts. The picture reads them from this signature's state
 // (fight.own['breaker.la8']) until the contract carries a word for a signature's neutral things.
 //
+// THE QUAKE OF FOUR GAPS, the card's own row of the kit's Quake Stomp (l.52):
+//   Mark      "Shockwave ring FX6-8 with four gaps of 40 degrees, one on each compass point from its feet (a
+//              gap is 2.1 L wide from 3.07 L from its feet, `LR471 (9) point 5`), lined up with the floor's
+//              stars"
+//   Overrides "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning
+//              gap). LR29: a place in a gap at least `boss_safe_gap_L` wide must be reachable in the tell
+//              less 0.3 s (no credit for the band's travel); if none is, the kit swaps in B1"
+// It answers the frame's seam `gaps` (breaker.ts, BreakerSeams.gaps) with the four compass points and the
+// card's width; the frame lays the fans between them, checks the way out on them (LR29) and swaps in B1.
+//
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { RIDER_PASSING, firstHit, solidCapsule, solidGap, solidsOf } from '../contract/index';
+import { bossCards, cardOverride } from '../../data/index';
+import { RIDER_PASSING, firstHit, leftOf, rightOf, solidCapsule, solidGap, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, SolidShape, State } from '../contract/index';
 import { sayMoment } from './beats';
-import type { BreakerSignature } from './breaker';
+import type { BreakerGaps, BreakerSignature } from './breaker';
+import { rad } from './kit';
 import { laySignOwn, signOwn } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -97,6 +109,55 @@ export function drumShape(ctx: Ctx, drum: { x: number; y: number; rollsX: boolea
 /** How far a point lies from the drum's middle along its roll axis and along its long axis. */
 function offsets(drum: Drum, x: number, y: number): { roll: number; long: number } {
   return drum.rollsX ? { roll: x - drum.x, long: y - drum.y } : { roll: y - drum.y, long: x - drum.x };
+}
+
+/** The Quake's card in the kit (ENEMIES-bosses.md l.277, "Card B3: Quake Stomp") and the plan's name of the Titan's cell for it (l.52): names. */
+const QUAKE_CARD = 'B3';
+const QUAKE_GAPS = 'breaker.quake.gaps';
+
+/** The aim to the north on the state's ground, where y grows down the screen (contract/ground.ts; l.11 "north being the top of the screen"). */
+const NORTH = leftOf(0);
+/**
+ * The compass points from the Titan's feet (l.52 "one on each compass point from its feet"): north, and a
+ * quarter turn with the clock for each point on. The compass's own points, no measure of the game.
+ */
+const COMPASS: readonly number[] = [NORTH, rightOf(NORTH), rightOf(rightOf(NORTH)), rightOf(rightOf(rightOf(NORTH)))];
+
+/** The count words of the plan's cards, in order from one, as far as the compass has points: words, no number of the game. */
+const COUNT_WORDS = ['one', 'two', 'three', 'four'];
+
+/** The width a body's Quake leaves its gaps, in radians, by the body's id of the Bestiary; null for a body whose card sets no gap set. Read once a body. */
+const widths = new Map<string, number | null>();
+
+/**
+ * The gap set of a body's Quake Stomp as its card's cell "Overrides" gives it (l.52 "`breaker.quake.gaps` =
+ * four, 40 degrees each, on the compass points (replaces the one turning gap)"): a gap on each compass point
+ * from its feet, each as wide as the card says; null for a body whose card sets none (the kit's one turning
+ * gap).
+ * The count is the data's word of the cell (src/data/views.ts, cardOverride: "four"), and must be the
+ * compass's own count of points: a card that asks another count is a fault and throws, at the first Quake.
+ * PICK (the rules of the work, rule 4: "ask the lead ... and go on with a stand-in on your side"; the
+ * lead's bb16 of Dec 9, 2026, 6:26 PM MT: "you type no 40: mail the pipeline builder the line
+ * (src/data/boss-cards.json l.5480)"): the data holds the width in no view today, the count's word alone,
+ * so the width is read off the raw words of the same cell in the data's table of the card (bossCards),
+ * the number before "degrees each". To undo: read the pipeline's own name of the width from src/data/ here,
+ * the day it stands in a main, and drop the reading of the raw words.
+ */
+function quakeGaps(body: string): BreakerGaps | null {
+  if (!widths.has(body)) {
+    const cell = cardOverride(body, QUAKE_CARD, QUAKE_GAPS);
+    if (cell === null) widths.set(body, null);
+    else {
+      if (COUNT_WORDS.indexOf(String(cell.value.value)) + 1 !== COMPASS.length) throw new Error(`${cell.shown}'s card sets ${QUAKE_GAPS} = ${cell.value.raw}, and the gaps lie on the ${COMPASS.length} compass points`);
+      const card = (bossCards[cell.land] ?? []).find((c) => c.name === cell.shown);
+      const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Attack']?.raw === cell.attack);
+      const said = row?.['Overrides']?.raw.match(/(\d+(?:\.\d+)?) degrees each/);
+      if (!said) throw new Error(`${cell.shown}'s card names no width of the gaps of its ${cell.attack}`);
+      widths.set(body, rad(Number(said[1])));
+    }
+  }
+  const width = widths.get(body) ?? null;
+  return width === null ? null : { mids: [...COMPASS], width };
 }
 
 /** Loose Drum, for the frame of the Breaker. */
@@ -264,6 +325,10 @@ export function looseDrum(): BreakerSignature {
         // number the field gave, of either sign.
         if (solid === undefined) return;
         own.drums.push({ solid, x, y, rollsX, until, shown: false, way: 0 });
+      },
+      // The card's own row of the Quake Stomp (l.52): four gaps on the compass points, in place of the kit's one.
+      gaps(_state, _ctx, _fight, boss) {
+        return quakeGaps(boss.body);
       },
       tick(state, ctx, fight, boss) {
         const own = looseDrumOwn(fight);

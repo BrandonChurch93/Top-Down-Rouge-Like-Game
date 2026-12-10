@@ -27,6 +27,7 @@ from solids import WAITING, build_solids, repeat  # noqa: E402 (the three solid 
 from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
 from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
 import pieces as lots_of_pieces  # noqa: E402 (the paving's groups cut into pieces and gathered into lots: pieces.py beside this file)
+import sharpen  # noqa: E402 (the step of sharpening the ground takes: sharpen.py beside this file)
 
 # THE DECK'S QUIET TWINS (the lead's ruling of Dec 4, 2026, 4:00 PM MT, on the sixteenth sheet: "MEND 2 ALONE,
 # at the share shown (each px of the six paving pieces half the way to its piece's own middle colour, alpha
@@ -224,10 +225,24 @@ def build():
     # It is laid at the sharpest window's pixels a L, so no window ever shows it larger than it was painted
     # (never stretched, LR330 point 1).
     tile, join_cols, join_rows = quilt(np.asarray(Image.open(orig('floor_base_t9.png')).convert('RGB')), BASE_OVERLAP_PX)
-    base = Image.fromarray(cast(tile, BASE_CAST_SHARES, BASE_CAST_LA1), 'RGB')
+    # THE STEP OF SHARPENING (sharpen.py; the lead's word of Dec 9, 2026, 4:37 PM MT: the mild step, a working look
+    # under the guard): laid on the tile after the cast of its colours, the blur wrapped, so the tile still repeats by
+    # itself (asserted). What was read of each picture before and after it goes into frames.json ("sharp").
+    step = sharpen.STEPS[sharpen.IN_USE]
+    # laid row by row first (cast gives it turned in memory): the sum of a px's lightness then runs as it ran for the tile of the sheets, which was read
+    # from its file; without it 7 px of the tile come out one level off (MEASURED Dec 9, 2026), and the tile would not be the one that was looked at
+    soft = np.ascontiguousarray(cast(tile, BASE_CAST_SHARES, BASE_CAST_LA1))
+    firm = sharpen.sharpened(soft, step['blur_px'], step['times'])
+    assert firm.shape == soft.shape and sharpen.repeats(soft, step['blur_px'], step['times']), 'the sharpened tile does not repeat as the tile did'
+    sharp_read = {'base': {'fine_step': {'before': round(sharpen.fine_step(soft), 3), 'after': round(sharpen.fine_step(firm), 3)},
+                           'mean_rgb': {'before': [round(float(v), 2) for v in soft.reshape(-1, 3).mean(0)], 'after': [round(float(v), 2) for v in firm.reshape(-1, 3).mean(0)]},
+                           'px_that_differ': int((firm != soft).any(-1).sum()), 'repeats_by_itself': True}}
+    base = Image.fromarray(firm, 'RGB')
     files['base.png'] = png_bytes(base)
     tile_l = base.width / px_per_l
-    mean = np.asarray(base).reshape(-1, 3).mean(0)
+    # the tile's mean colour as it was BEFORE the step (the step holds it to a hair, and not to the last place): what is told from it, the ground
+    # under the tile and the grass in the paving's joints, stays as it was to the byte
+    mean = soft.reshape(-1, 3).mean(0)
     under = '#%02x%02x%02x' % tuple(int(round(v)) for v in mean)
     # "repeat": the base joins itself (ground.py), so its sheet is read as ONE repeating picture: a pixel at a
     # tile's edge is mixed with the far edge's, as every pixel inside the tile is with its neighbour (FLOOR 11,
@@ -272,7 +287,7 @@ def build():
     window_px = {n: w for n, w in json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows'].items() if n in windows}
     slab6_px_per_l = SLAB_PX_SHEET_6 / SLAB_L
     SLAB_FACE_PX = int(math.ceil(SLAB_LOOK.get('face_l', 0.0) * slab6_px_per_l))
-    grass_mean = np.asarray(base).reshape(-1, 3).mean(0)
+    grass_mean = mean
     for name, (box, own) in zip(['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], groups):
         own = Image.fromarray(stone(np.asarray(own), SLAB_LOOK, grass_mean, slab6_px_per_l), 'RGBA')
         out = cut(own, box, px_per_l / slab6_px_per_l, pad=6 + SLAB_FACE_PX); came[name] = 'original/floor_decals_t6.png'
@@ -296,7 +311,13 @@ def build():
     # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
     for k, (name, long_l, wide_l, bend, waves, at) in enumerate(WEAR):
-        out = Image.fromarray(wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, WEAR_LOOK), 'RGBA'); came[name] = 'original/floor_earth_t7.png'
+        # the step of sharpening on the piece's COLOUR ALONE (sharpen.py): its see-through part is the same to the byte (asserted there and here)
+        soft = wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, WEAR_LOOK)
+        firm = sharpen.wear_sharpened(soft, step['blur_px'], step['times'])
+        assert firm.shape == soft.shape and (firm[..., 3] == soft[..., 3]).all(), (name, 'the see-through part of the wear was touched')
+        sharp_read[name] = {'fine_step': {'before': round(sharpen.fine_step(soft), 3), 'after': round(sharpen.fine_step(firm), 3)}, 'see_through_part_equal_to_the_byte': True,
+                            'px_seen': int((soft[..., 3] > 0).sum()), 'px_seen_whose_colour_differs': int(((firm[..., :3] != soft[..., :3]).any(-1) & (soft[..., 3] > 0)).sum())}
+        out = Image.fromarray(firm, 'RGBA'); came[name] = 'original/floor_earth_t7.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     for name in sorted(n for n in sizes if n != 'base'):
         frames.append({'name': name, 'file': name + '.png'})
@@ -339,6 +360,9 @@ def build():
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},
+        # The step of sharpening (sharpen.py): which step, what it lies on (the tile; the colour of the five pieces of wear) and what was read of each
+        # before and after it. A WORKING LOOK UNDER THE GUARD (the lead, Dec 9, 2026, 4:37 PM MT), not approved. tests/world/floors/sharp.test.ts reads the files.
+        'sharp': {'by': 'assets-src/floor-la1/sharpen.py', 'step': sharpen.IN_USE, 'blur_px': step['blur_px'], 'times': step['times'], 'on': sorted(sharp_read), 'read': sharp_read},
     }
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
