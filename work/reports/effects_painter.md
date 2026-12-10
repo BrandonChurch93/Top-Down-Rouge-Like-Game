@@ -1,5 +1,35 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 12:28 AM MT: OUT OF ROWS THAT DO NOT WAIT ON B2: A LOOK OF MY OWN AT LEVEL 1 AS THE GAME DRAWS MY PAINTERS (rule 24 (6)); NOTHING BUILT, NOTHING HANDED IN, NO SHEET
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working pictures; nothing here is called finished or judged.
+
+WHY THIS: FX38 rev 1 (5a375045, below) is handed in; main is still c0a13e39 (read 12:22 AM), so the Stormward Snares, the Frostfire Maelstrom and the game-page leaves of the mark, the shards and the barbs still wait on B2. No other open row of mine in OWED rev 232 waits on nothing. MY PICK for the time between: the lead's fx20, "if a player of level 1 still meets a stand-in, build it before any other row", read against stills of the game.
+
+WHAT WAS RUN (12:25 to 12:26 AM, two still jobs, the tree of 5a375045, the pack of public/assets, into memory, nothing committed): `node src/world/effects/dev/still.mjs --tick 900 --more 2400,4800,7200,10800,14400,18000,21600,27000,33000,36600` on the two stored dev rides of Borderland Keep level 1 (out/work/hunt/rides, seed 20261202), the wide window 1920x1080 and the upright phone 1179x2556. THE RIDE IS A DEV RIDE: its knight starts with the Wild Hunt, which no first run does; it is not the look sample's ride.
+
+MEASURED, from the stills' own facts (the page's count of what the register painted and what fell to the scene's stand-in), 22 stills, 11 a window:
+- NOT ONE ITEM UNPAINTED in any of the 22 (`unpainted` empty in each).
+- ONE stand-in id left in each: `level.weapon.trace` (known: it leaves when every weapon's look has left `WAITS_ON_A_LOOK`, the scene builder's to take out).
+- Of my kinds, painted in these stills: the bursts of the Boar Raider and the Gargoyle Hound; the sparks; the rings gem, pickup, heal and an elite's coming; the shapes of the Censer, the Greatsword and the Spiked Flail (base and evolved), the Blight Curse, the blight line, the Wild Hunt; the status marks chill, frozen, gold, rot, shock, bleed, slowed and pairs of them; a Hound's swing.
+- NOT IN THESE STILLS, so not said: the Lance, the Longbow, the Fireball, the Horn, the Bulwark, the Bell, the kegs, a boss's shots, the Smite, a guard's spark. 11 moments are not every moment.
+
+WHAT A FRESH EYE WOULD FAULT (my eye's, STATED, by the kinds of kit/FAULTS.md, no number; 7 crops looked at, at true size and enlarged):
+- the evolved Censer on the upright phone (tick 33000): the smoke is one milky disc round the knight that bleaches the floor under it and reads as a bubble or a shield (one thing reads as another; flat or plastic material). The setting and the cap are ruled to stay.
+- the Greatsword's pale cut laid over that disc is all but lost in it (one thing reads as another). Alone on the grass (tick 18000) it reads.
+- the Blight Curse's thread (wide, tick 14400) is laid from the knight's place over his own picture and his horse's to the body struck: a bright green bolt through the knight (parts pass through each other).
+- a falcon of the Wild Hunt at the end of its strike (upright phone, tick 33000) thins as a see-through bird over the grass beside its burst (one thing reads as another).
+- the Wild Hunt's bolts are soft beside the hard-edged bodies and gems (blurry where it should be sharp).
+- the evolved Flail's ball is laid over a wall it swings through (parts pass through each other; by the rules), and a pale second ball stands behind it (reads as a doubled picture in a still; not seen moving).
+- the base Censer's curls are separate pale commas in a ring, soft beside the inked bodies (flat or plastic material).
+None is new of a kind that stops a first run; none is cured here. They are for the look sample's list.
+
+FROM THE CONTRACT BUILDER (12:24 AM, no answer owed): on his head 9ebb8d3f (agent/door-cover, handed, not taken) src/contracts/world.ts gains 18 lines before THE LIGHT OF THE WING SWEEP; my comment at src/world/effects/stones.ts l.81 cites its l.775, which stands 18 lower there. No test reads it. TO TURN when his head is main, not before (the line is right on my tree).
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new.
+
 ## Dec 10, 2026, 12:22 AM MT: FX38 rev 1: NO LINE THAT IS NO WEAPON'S BORROWS A WEAPON'S PICTURE: THE TWO DEAD FALL-BACKS OF THE BLIGHT AND THE FROST ARE OUT (O2533's second thing; my row by rule 24, named to the lead in fx42 at 12:07 AM)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
