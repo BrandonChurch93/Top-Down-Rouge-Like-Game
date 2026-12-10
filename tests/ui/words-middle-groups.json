@@ -1,0 +1,39 @@
+{
+ "note": "THE GROUPS OF THE CHECK OF THE WORDS ON THEIR CONTAINERS (tests/ui/words-middle.mjs `judge`, its `together`). The lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: \"The lines and a picture that stands over them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle\"; \"a group is formed only where one binder lays the picture and the lines as one stack or one pair on ONE plate; nearness alone makes no group\"; \"the table names each group as a group, so a reader sees which words are judged so\"; \"the judge reads every group ONE way\"; \"what the group reading still leaves off stays off in the table, not set aside, no tolerance moved\". A row of `groups` names, by screen (the carried file's `screen_id`): the plate (`on`, a part the kit names a plate), the picture (`with`, the part the page draws), how the two are laid (`as`: `stack`, the picture clear over or under the lines, in their columns; `pair`, the picture on the rows of ONE line, clear of that line's ink across and of every other line, and taller than the line), who lays them as one (`laid_by`), and one carried file that shows it (`file`, under src/ui/layouts; `drawn_from`: what the file's element is known by, its `icon` or its `role`). The judge forms a group of no picture that this table does not name for the look's screen and the plate's part, however near the lines it stands, and of none that is not laid so on the plate that carries the lines; lines under a picture that no row names are read as before, in the room the picture leaves (the ruling (C) of Dec 7, 2026, 1:05 PM MT), and one line under a picture always so. Held by tests/ui/words-middle.test.ts (each row to its carried file).",
+ "reading_note": "THE ONE WAY EVERY GROUP IS READ. The body of a group runs from its head (the higher of the first line's capitals' top and the picture's top, the picture by its box as composed) to its foot (the lower of the last line's baseline and the picture's foot). The middle of that body is read against the face of the plate as the body of one word's capitals is: by the paint and by the box (and by the lit flat face where the kit's table of edges holds the part); off only where every reading says so in one direction, its figure the least; the tolerance is the rule's own. WHY BY THE BODIES AND NOT BY THE ROOMS: the rule measures what is painted (\"the middle of its capitals body\"). A line's room, as the carried files lay it, holds air over its capitals and under its baseline; a picture's box holds none over its head or under its foot. A stack or a pair set in the middle by its rooms therefore stands off the middle by its bodies, by half of the air its outer line's room holds, and a reading by the rooms would pass what the eye sees off.",
+ "groups": [
+  {
+   "screen": "stable",
+   "on": "plate.row",
+   "with": "icon.padlock",
+   "as": "stack",
+   "laid_by": "the carried file: the padlock and the two lines of a locked mount, one stack set in the middle of the detail plate by its rooms; no binder moves them",
+   "file": "stable/locked_mount_computer.json",
+   "drawn_from": {
+    "icon": "icon.padlock"
+   }
+  },
+  {
+   "screen": "settings",
+   "on": "plate.row",
+   "with": "toggle.track",
+   "as": "pair",
+   "laid_by": "the carried file: a toggle's row where its label takes a line of its own (the upright phone at Text 125 and 150): the label over the toggle's word and the toggle beside that word, one stack of two rooms set in the middle of the row; the binder sets the toggle's side and word and moves none of them",
+   "file": "settings/focus_group_tab_upright_phone_t125.json",
+   "drawn_from": {
+    "role": "toggle"
+   }
+  },
+  {
+   "screen": "save_notices",
+   "on": "plate.row",
+   "with": "toggle.track",
+   "as": "pair",
+   "laid_by": "the carried file: the rows of Settings shown under a notice, laid as Settings' own",
+   "file": "save_notices/controller_lost_menu_upright_phone_t125.json",
+   "drawn_from": {
+    "role": "toggle"
+   }
+  }
+ ]
+}

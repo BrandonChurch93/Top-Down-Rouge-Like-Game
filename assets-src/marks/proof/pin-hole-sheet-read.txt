@@ -1,0 +1,37 @@
+/tmp/m178/pin-holes.png: 1624x3762
+  the iPad (the stored ride), 2048x1536, step 58830: over a weapon's look
+      picked: 28 seen holes of the BEFORE listing in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 1156,827 of the window.
+      In it: BEFORE (main): holes of the listing 28, changed places 0, px of the still off the still with no box answered 28; AFTER (cure B): holes of the listing 0, changed places 0, px of the still off the still with no box answered
+      1; BEFORE differs from AFTER (cure B) in 29 px
+  the iPad (the stored ride), 2048x1536, step 58016: over bare ground
+      picked: 76 holes of the BEFORE listing in the true-size cut and no pixel of the BEFORE still off the still with no box answered. The enlarged cut: 48 by 36 px, the middle of the true one, at 1019,840 of the window.
+      In it: BEFORE (main): holes of the listing 22, changed places 0, px of the still off the still with no box answered 0; AFTER (cure B): holes of the listing 0, changed places 0, px of the still off the still with no box answered
+      0; BEFORE differs from AFTER (cure B) in 0 px
+  the iPad (the stored ride), 2048x1536, step 58263: where the pale and the dark line change places with the cure
+      picked: 5 such pixels in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 1181,649 of the window.
+      In it: BEFORE (main): holes of the listing 24, changed places 0, px of the still off the still with no box answered 5; AFTER (cure B): holes of the listing 0, changed places 5, px of the still off the still with no box answered
+      5; BEFORE differs from AFTER (cure B) in 9 px
+  the computer, 1920x1080, step 59619: over a weapon's look
+      picked: 33 seen holes of the BEFORE listing in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 1014,594 of the window.
+      In it: BEFORE (main): holes of the listing 33, changed places 0, px of the still off the still with no box answered 33; AFTER (cure B): holes of the listing 0, changed places 1, px of the still off the still with no box answered
+      1; BEFORE differs from AFTER (cure B) in 33 px
+  the computer, 1920x1080, step 58945: over bare ground
+      picked: 40 holes of the BEFORE listing in the true-size cut and no pixel of the BEFORE still off the still with no box answered. The enlarged cut: 48 by 36 px, the middle of the true one, at 1051,314 of the window.
+      In it: BEFORE (main): holes of the listing 28, changed places 0, px of the still off the still with no box answered 0; AFTER (cure B): holes of the listing 0, changed places 0, px of the still off the still with no box answered
+      0; BEFORE differs from AFTER (cure B) in 0 px
+  the computer, 1920x1080, step 59580: where the pale and the dark line change places with the cure
+      picked: 4 such pixels in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 1008,476 of the window.
+      In it: BEFORE (main): holes of the listing 24, changed places 0, px of the still off the still with no box answered 0; AFTER (cure B): holes of the listing 0, changed places 4, px of the still off the still with no box answered
+      8; BEFORE differs from AFTER (cure B) in 8 px
+  the upright phone, 1179x2556, step 60121: over a weapon's look
+      picked: 38 seen holes of the BEFORE listing in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 509,1328 of the window.
+      In it: BEFORE (main): holes of the listing 38, changed places 0, px of the still off the still with no box answered 38; AFTER (cure B): holes of the listing 0, changed places 0, px of the still off the still with no box answered
+      0; BEFORE differs from AFTER (cure B) in 38 px
+  the upright phone, 1179x2556, step 60156: over bare ground
+      picked: 42 holes of the BEFORE listing in the true-size cut and no pixel of the BEFORE still off the still with no box answered. The enlarged cut: 48 by 36 px, the middle of the true one, at 418,1461 of the window.
+      In it: BEFORE (main): holes of the listing 32, changed places 0, px of the still off the still with no box answered 0; AFTER (cure B): holes of the listing 0, changed places 1, px of the still off the still with no box answered
+      1; BEFORE differs from AFTER (cure B) in 1 px
+  the upright phone, 1179x2556, step 60121: where the pale and the dark line change places with the cure
+      picked: 2 such pixels in the cut. The enlarged cut: 48 by 36 px, the middle of the true one, at 186,1361 of the window.
+      In it: BEFORE (main): holes of the listing 28, changed places 0, px of the still off the still with no box answered 28; AFTER (cure B): holes of the listing 1, changed places 2, px of the still off the still with no box answered
+      3; BEFORE differs from AFTER (cure B) in 27 px
