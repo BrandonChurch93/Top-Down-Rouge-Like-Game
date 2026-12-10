@@ -1496,3 +1496,38 @@ levels were ridden two and three side by side.
   green). HAND-SET (the test drops the chest under the rider): each red read "expected 3 to be 1", seed
   20261202. NOT RUN: the whole `npm test`, a build, the page check, a bot ride. `src/data/MANIFEST.json` does
   not move.
+
+- THE FREEZE (the lead's ld8ad of Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80; the keeper's
+  rows O2778 and O2791), by loan of the enemies' builder in src/sim/enemies/index.ts. Branch
+  agent/land-8-freeze = 4dd79fda2cd7258ea62e19b0b6afab813324901b, three commits over his head
+  1b7666af00ee8c8516c09d0b4ecc9336e6264958, handed to him by mail at 3:05 PM MT; he joins it to his one
+  head and measures the whole. It does not land alone. Two files: src/sim/enemies/index.ts and the new
+  tests/sim/enemies/freeze-crowd-strike.test.ts (26 clauses).
+  WHAT IT CURES: `separate` moves no held body, the neighbour takes the whole parting under the same cap;
+  a live hazard that stands with its held body is written back to the phase `tell` on each held move and is
+  live at the thaw as old as when it was caught and one tick more, a shot already loosed left alone;
+  `holdGap` moves no held body of a ring, and a body held inside the lane leaves it at the separation's cap
+  a step, by one optional word (`thaw`) in the body's bag.
+  THE MARKED CHOICES, each with its undo in the code: a hold as a stun is read as a Freeze; the phase `tell`
+  for the held strike (the contract builder's yes, 1:59 PM MT); the word `thaw` and the cap for a thawed
+  body alone (the enemies' builder's yes, 2:29 PM MT).
+  MEASURED, each run alone: the new file red before each cure (11 of the first 20 on 1b7666af, 1:29 PM; 3 of
+  the lane's 4 on ec6494e1, 2:04 PM; the thaw's clause on 4ad6792b, 2:29 PM) and 26 of 26 after; tsc exit 1,
+  105 lines, none outside tests/world/effects (2:28 PM); tests/sim/enemies and tests/sim/director on
+  4dd79fda, 2:31 to 2:48 PM MT: 278 files, 276 passed, 2 failed, 6,703 tests passed, 2 failed, 4 expected
+  fail, 1 skipped, 1 todo; the two failed are stored-ride clauses of the enemies' builder's head (the same
+  two fail on 1b7666af with the cure out, 1:46 to 1:49 PM); six guard files 83 passed and
+  `tools/skips.mjs --check` PASS (2:30 PM).
+  THE STORED RIDES, MEASURED 2:48 to 3:04 PM MT by a scratch test now removed: each of the 23 played whole
+  on 4dd79fda and on 1b7666af's index.ts, every checkpoint's hash against the other play's. Seven move:
+  replays/la1-1-none-seed-0.json, replays/la1-5-all-seed-0.json, replays/la7-5-all-seed-0.json,
+  judged/la1-1-none-seed-20261203-wide.json, judged/la1-10-all-seed-20261203-ipad.json,
+  judged/la1-5-none-seed-20261206-phone-upright.json, judged/la1-8-none-seed-20261205-phone-sideways.json.
+  The other 16 play the same on both. No stored ride is written; `src/data/MANIFEST.json` does not move.
+  NOT CURED: a Freeze laid after the enemies' move leaves a standing strike live for the rider's step of
+  that same tick; HAND-SET (a bed, no ride): a body never held, laid in pursuit inside a ring's lane, is set
+  1.1 L to its side in one step; READ, not measured: a body frozen in a tell or a strike inside the lane
+  takes no word and is set whole when it next pursues there; packStep lets a walker stride into a frozen
+  body.
+  NOT RUN: the contract builder's judge on 4dd79fda, tests/sim/integration, rider, weapons, scenes and every
+  other folder, the whole `npm test`, a build, the page check, a bot ride.
