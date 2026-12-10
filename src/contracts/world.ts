@@ -74,9 +74,17 @@ export interface WorldFlags {
   readonly veteran?: 2048;
   /**
    * Reduce Motion is on (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md rule 7, "With Reduce Motion
-   * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): on the rider's
-   * item, in every picture drawn while the player's option is on, hit or not. Optional only until `FLAG` of
-   * src/world/index.ts carries the value too (that file is not the scene's): the scene sets the bit from this rev on.
+   * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): in every
+   * picture drawn while the player's option is on, and in none drawn while it is off, on the rider's item,
+   * hit or not (kit/REQUESTS.md R63); on every item of the kinds spark, ring and burst but the shuffle dust
+   * and the Badger's hoof dust, two rings that say no such bit (kit/REQUESTS.md R75, "every spark and ring");
+   * on every item of the kinds hazard and warning (game-plan/GAME-PLAN-settings.md l.103, "Danger mark
+   * interior motion"); on the thaw's item, the status `thawed` (kit/REQUESTS.md R211); and on a held living
+   * body's item, the one that says `heldSince` and `heldUntil` (kit/REQUESTS.md R212;
+   * kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30, "Under Reduce Motion the telling is a still
+   * change and no shake."). On no other item. A painter reads it and stills what it moves; no rule reads it.
+   * Optional only until `FLAG` of src/world/index.ts carries the value too (that file is not the scene's):
+   * the scene sets the bit from this rev on.
    */
   readonly reduceMotion?: 4096;
   /**
