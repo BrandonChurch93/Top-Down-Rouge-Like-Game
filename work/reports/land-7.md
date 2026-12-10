@@ -3,6 +3,103 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 9: THE GIANT GLOAM HOUND'S POUNCE CHAIN RIDDEN; THE ECHO FILE FOLDED ONTO THE SHARED HAND (Dec 9, 2026; written 6:52 PM MT, the clock read)
+
+Without the lead's word (rule 24). Two things in one head; no stored ride and no MANIFEST moved; no file
+outside `tests/lands/la7/` and this report touched; no boss land file edited, so no head merged under.
+
+### What the sha holds
+
+- THE FOLD (commit d2f70900): `tests/lands/la7/countess-echo.test.ts` now rides on the hand of
+  `tests/lands/la7/elite-ride.ts` in place of its own copy (the NOT DONE of LAND-7 8). `elite-ride.ts`
+  gained `earliestOf` (the earliest slot, the echo's choice), `Window` and `wholeIn`. No test changed.
+- NEW `tests/lands/la7/giant-pounce.test.ts`: 34 tests, all pass, no expected fail, no new row in
+  `tests/tools/skips.list.ts`. The plan's lines: game-plan/ENEMIES-bosses.md card G2, l.635 to l.644, l.608.
+- The fight is asked of the data: the land's first level whose list of fights holds a giant made of the Pack
+  Flanker (LA7.2, the fight at 300 s, the Giant Gloam Hound). The hand is elite-ride.ts's, put one tick
+  before the fight's second. The bed's rider steers till the ring is locked; then the knight rides one of two
+  ways, both seeds of the bed: HOLD (each tick to the middle of the When's band, 4 L, on his own side of the
+  giant) and STAND (the same, but he stands from a Chain's first lane to its recovery). A ride ends at the
+  third Chain's recovery.
+- Held, on each of the 4 rides: the fight is come to and 3 Chains are told, each to its recovery; each Chain
+  begins with the knight `from_L` to `to_L` from the giant, middle to middle (l.637); each lane is marked
+  'chevrons' with a box as wide as the card says and no longer than it says, of the card's code and class
+  (l.638); a lane's tell is the card's or the first loop's longer one, the same for a Chain's lanes, the
+  longer never after a plain one; a Chain has 1 to `lanes` lanes, each shown a lunge and a crouch after the
+  last (l.638 "0.45 s apart", l.641); the first lane runs from the giant's middle at the knight, each next
+  from the end of the last at the knight where he then is (l.638); a lunge's ticks are its lane's length at
+  the card's pace, a whole lane in the card's time (l.640), and the recovery is said on the tick the last
+  lunge ends (l.641); a hurt by the card is of its class, in a lane's lunge, once a lane, and where the told
+  shape reaches his hurt circle (l.640 "Hit each").
+- Held on STAND alone: a lunge whose told shape reaches the knight who stands hurts him once, and there is
+  such a lane in each ride.
+- No number of the game is typed: every time and length is the kit's (`kitOf(data, 7).giant.pounce`), the
+  first loop's time `firstLoopExtraTellS`, the hurt radius `rider_hurt_radius_L`.
+
+### MEASURED
+
+- 6:37 PM, the fold: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run tests/lands/la7/countess-echo.test.ts`
+  25 passed, 27.71 s; the say of its 12 rides compared with the say before the fold, `cmp`: the same bytes.
+- 6:47 PM: `nice -n 15 npx tsc --noEmit` exit 0; `LA7_SAY=1 nice -n 15 npx vitest run
+  tests/lands/la7/giant-pounce.test.ts`: 34 passed, 4.85 s.
+- 6:50 PM, alone on the machine: `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 10
+  files, 164 passed, 2 expected fail (D1, D2 as before), 0 failed, 93.62 s.
+- 6:50 PM: `node tools/skips.mjs --check` exit 0, 140 rows. 6:51 PM: `nice -n 15 npm run build` exit 0.
+- NOT RUN: the whole `npm test` (the lead's rule: no owner runs it before handing in).
+
+### What the rides read (LA7.2, seeds 20261202 and 20261203; the ring locked at tick 182 each time)
+
+| ride | Chains by lanes | lanes told | hurts by the card |
+|---|---|---|---|
+| HOLD 20261202 | 2, 1, 2 | 5 | 0 |
+| HOLD 20261203 | 3, 3, 3 | 9 | 0 |
+| STAND 20261202 | 2, 1, 2 | 5 | 2 (lane 2 of the first and of the third Chain) |
+| STAND 20261203 | 2, 2, 2 | 6 | 3 (lane 2 of each Chain) |
+
+- The card IS told to a knight who keeps the When's distance: 12 Chains, 25 lanes in the 4 rides; the first
+  lane told with him 2.92 to 3.87 L away. One Giant Cut-in was told before the first Chain in each ride. This
+  is the answer the rides give to the keeper's row O2383 (told 0 times in the ten stored rides, whose rider
+  rides nearer than the When's near end).
+- Tells: 66 ticks in the first Chain (54 and the first loop's 12), 54 after; lanes 27 ticks apart; a whole
+  lane 2.25 L in 18 ticks; cut lanes 0.67 to 1.89 L in 6 to 16 ticks. No mark slid (no hold of his met).
+- The geometry is exact: a lane's start lay within 2e-15 L of the giant's middle or the last lane's end, and
+  its line within 2e-15 of the line to the knight.
+- 12 of the 25 lanes were cut short, and 9 of the 12 Chains had fewer than three lanes. STATED of the boss's
+  code (src/sim/boss/index.ts, lungeFrom, showNextLane), not measured by a test: a lane ends at the ring's
+  wall or at a solid, and a later lane with no run, or one that leaves no way out, is cancelled with those
+  after it. Which of the two it was each time is UNKNOWN: a test of this folder cannot read it.
+- The HOLD knight was never hurt in 6 Chains, 14 lanes: he rides straight away from the giant as it lunges.
+  The plan's l.643 says "a straight line away loses to three lunges". Not a rule of the card, so no expected
+  fail; sent to the keeper as a question of the play test.
+- The STAND knight was hurt by lane 2 five times (the told shape 0.08 to 0.29 L from his middle, his hurt
+  radius 0.32 L) and never by lane 1 (2.25 L long, told with him 2.94 L or more away).
+
+### PICKS of this piece (rule 24), each easy to undo
+
+- Three Chains a ride (`TIMES`), two ways, the first level that holds the giant. To undo: the names in the file.
+- The knight holds the middle of the When's band, within an eighth of the lane's width. To undo: `HOLD_L`,
+  `SLACK_L`.
+- A lane's length and width are read off the mark's box (the lane as the plan draws it), the hurt off the
+  hazard's capsule (the boss's stand-in for the box). When the box becomes the shape, `gapOf` is the one
+  place to change.
+- That a Chain has three lanes is NOT held, only counted: the way out and the wall cannot be read here.
+- "Each lane ... toward the rider at the moment it appears" is held on the places as they stand after the
+  step in which the lane is laid (they agreed to 2e-15 L).
+- The longer tell is held as "the card's tell and the kit's first-loop time, and never after a plain Chain",
+  not as "the first Chain's": which Chain falls in the first loop is the giant's loop's matter.
+
+### NOT DONE, UNKNOWN, parked
+
+- NOT DONE: the Snap on the judged window `wide`. A third way of the Chain (a knight who turns hard after
+  each lunge, l.643). The land's other two giants' added cards, ridden this way: the Giant Redcap Cutthroat
+  (made of the Swarmer, LA7.1 at 300 s) and the Giant Blackthorn Knight (made of the Heavy, LA7.4 at 210 s),
+  both read of the data just before this was written.
+- UNKNOWN: why the standing knight drifted 0.08 L in the first lunge of two Chains (seed 20261203); what cut
+  each short lane; why no Vault was told to the plain Huntsman of LA7.1 (LAND-7 8).
+- Parked as before: the lure and runner-la7 todos (after round B); O1380 step 3; the Level Up cue (Brandon);
+  the capture builder's store ride; E3/E4; O2435 and the wide window's question (the lead rules); the D2
+  mark and row, till the lords' cure is named TAKEN for this head's round.
+
 ## LAND-7 8: THE VETERAN HUNTSMAN'S INWARD CHAIN SNAP RIDDEN; HE GOES STILL BESIDE A KNIGHT WHO STAYS NEAR (Dec 9, 2026; written 6:31 PM MT, the clock read)
 
 Without the lead's word (rule 24). A CORRECTION of the mail of LAND-7 7 first: its NEXT ("the land's cosmetics'
