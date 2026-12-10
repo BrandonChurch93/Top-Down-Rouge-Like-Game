@@ -1,25 +1,25 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_siege_breaker_ogre --what \"Siege-Breaker Ogre\" --replay judged/la1-1-none-seed-20261202-wide.json --teller boss --forms boss --self --card \"B1\" --margin 2 --moving strike --walk charge-strike --lead 50 --to 760 --clear 2",
-  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
-  "browser": "159.0.8154.6",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_siege_breaker_ogre --what \"Siege-Breaker Ogre\" --replay judged/la1-1-none-seed-20261202-wide.json --teller boss --forms boss --self --card \"B1\" --margin 2 --moving strike --walk charge-strike --lead 50 --out /tmp/sc/o/tells --to 790 --clear 2",
+  "tree": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "head": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "browser": "156.0.8078.48",
   "drawing": "software (SwiftShader)",
   "window": "wide",
   "width": 1920,
   "height": 1080,
   "seed": 20261202,
-  "tick": 43019,
-  "now": 43019.5,
+  "tick": 46521,
+  "now": 46521.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 11,
+    "actsOfTheForm": 9,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
-    "steps": 45436,
+    "sha256": "b9e77efd423c3e0a4274b0d4b7ba5f6e5840dee46d9dbd37890d3fcf2a26a1ab",
+    "steps": 48083,
     "checkpoints": {
-      "passed": 112,
-      "equal": 112,
-      "of": 117
+      "passed": 111,
+      "equal": 111,
+      "of": 114
     }
   },
   "door": {
@@ -37,17 +37,12 @@
     "ground": "LA1"
   },
   "counts": {
-    "parts": 428,
-    "pool": 1144,
-    "dynamicShapes": 68,
-    "pictures": 355,
-    "standIns": 6,
+    "parts": 1778,
+    "pool": 5005,
+    "dynamicShapes": 75,
+    "pictures": 807,
+    "standIns": 1,
     "standInIds": [
-      "level.enemy",
-      "level.enemy.form",
-      "level.enemy.flash",
-      "level.elite.going",
-      "level.shot",
       "level.weapon.trace"
     ]
   },
@@ -56,18 +51,18 @@
   "tellersInWindow": 1,
   "walkersInWindow": 0,
   "teller": {
-    "id": 2879,
+    "id": 1757,
     "form": "boss",
     "state": "tell",
-    "stateSince": 42986,
-    "until": 43052,
+    "stateSince": 46488,
+    "until": 46554,
     "card": "B1",
-    "x": -34.407899628529826,
-    "y": 52.84734614832213,
+    "x": -38.1986737652176,
+    "y": -4.8118983800936945,
     "size": 0.6,
-    "facing": 1,
-    "px": 799.1237587029102,
-    "py": 510.7211711022656,
+    "facing": -1,
+    "px": 1032.3277551104134,
+    "py": 462.48641061190233,
     "rPx": 38.950892857142854,
     "share": 0.5075757575757576,
     "frames": [
@@ -77,20 +72,20 @@
     ]
   },
   "walker": {
-    "id": 2879,
+    "id": 1757,
     "form": "boss",
     "state": "strike",
-    "stateSince": 42219,
-    "until": 42279,
+    "stateSince": 44529,
+    "until": 44567,
     "card": "B1",
-    "x": -33.03814856111062,
-    "y": 51.16452939912102,
+    "x": -40.3678749203046,
+    "y": -2.3190780493666407,
     "size": 0.6,
-    "facing": -1,
-    "px": 888.0454704829147,
-    "py": 401.47581294170254,
+    "facing": 1,
+    "px": 891.507218814773,
+    "py": 624.3157066356638,
     "rPx": 38.950892857142854,
-    "share": 0.9583333333333334,
+    "share": 0.881578947368421,
     "frames": [
       "body-common/shadow",
       "body-la1-siege-breaker-ogre/charge-strike-5",
@@ -99,58 +94,58 @@
   },
   "self": true,
   "walk": {
-    "tick": 42276,
-    "now": 42276.5,
+    "tick": 44562,
+    "now": 44562.5,
     "checkpoints": {
-      "passed": 111,
-      "equal": 111,
-      "of": 117
+      "passed": 108,
+      "equal": 108,
+      "of": 114
     },
-    "bytes": 5339731,
-    "sha256": "5d50230158920757d810976e17ba1fb2c0a6854c802b8904c14bb2df5fb70d20",
+    "bytes": 5785614,
+    "sha256": "e851289ef5c7b42d1b6693ce8df3f6e5ca262cc767201f28e3e1e464459789c9",
     "kept": false
   },
-  "file": "pipeline/art/proof/Dusk Knight - Siege-Breaker Ogre in a tell beside one walking through the door, seed 20261202 tick 43019 - 1920x1080.png",
-  "bytes": 5321996,
-  "sha256": "e8fb0064502cc69ed9fc0176704ca9b22b20eae4d3a6b10a4e108bace2e835f3",
+  "file": "/tmp/sc/o/tells/Dusk Knight - Siege-Breaker Ogre in a tell beside one walking through the door, seed 20261202 tick 46521 - 1920x1080.png",
+  "bytes": 5777199,
+  "sha256": "c91be47d7482d6e4ca2b7694e2b4438eebfff149b38c7f2347395692bd2c91bb",
   "outside": 0,
   "errors": [],
   "drawn": {
     "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
     "teller": {
       "box": [
-        739,
-        429,
-        860,
-        530
+        814,
+        359,
+        1092,
+        495
       ],
-      "pixels": 7609
+      "pixels": 7969
     },
     "walker": {
       "box": [
-        805,
-        322,
-        948,
-        421
+        831,
+        544,
+        976,
+        644
       ],
-      "pixels": 8135
+      "pixels": 8271
     },
     "cuts": [
       [
-        624,
-        304,
-        975,
-        655
+        778,
+        252,
+        1129,
+        603
       ],
       [
-        701,
-        196,
-        1052,
-        547
+        728,
+        419,
+        1079,
+        770
       ]
     ],
     "side": 351,
-    "unlike": 123100
+    "unlike": 123065
   },
-  "sheet": "pipeline/art/proof/Dusk Knight - Siege-Breaker Ogre in its tell beside itself in its charge-strike at 400 percent, seed 20261202 ticks 42276 and 43019 - 2816x1546.jpg"
+  "sheet": "/tmp/sc/o/tells/Dusk Knight - Siege-Breaker Ogre in its tell beside itself in its charge-strike at 400 percent, seed 20261202 ticks 44562 and 46521 - 2816x1546.jpg"
 }

@@ -2,6 +2,7 @@
 // A land is ONE pack.json; a part of bodies lies on sheets of its own, a group; a level loads the land's base
 // and the groups of the bodies it shows; the same level again loads nothing; a group that does not come is
 // the stand-in and is asked again on a slowing clock; the level that follows is fetched and not decoded.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -46,7 +47,7 @@ vi.mock('pixi.js', () => ({
 }));
 
 const asked: string[] = [];
-afterEach(() => { leave('la1'); leave(SHARED); holdSide(null); vi.unstubAllGlobals(); loaded.length = 0; unloaded.length = 0; asked.length = 0; broken.clear(); });
+afterEach(() => { leave('la1'); leave(SHARED); holdSide(null); vi.unstubAllGlobals(); loaded.length = 0; unloaded.length = 0; asked.length = 0; broken.clear(); sharedNow = shared; });
 
 // The bodies of the made data the doubles below are named for: a regular of Level 1 and one first met later.
 const LAND = 'LA1';
@@ -73,11 +74,19 @@ const land = {
   memoryBytes: 3 * BYTES,
 };
 const shared = { packer: 1, pack: SHARED, sheets: [sheet('common-0.webp')], frames: { 'kit/one': frame(0) }, parts: {}, looks: [], memoryBytes: BYTES };
+/** The shared pack with two groups of weapons' pictures (PACK.md, The groups of the shared pack), each on a sheet of its own. */
+const sharedOfWeapons = {
+  packer: 1, pack: SHARED, sheets: [sheet('common-0.webp'), sheet('common-1.webp', { group: 'fx-one' }), sheet('common-2.webp', { group: 'fx-two' })],
+  frames: { 'kit/one': frame(0), 'fx-one/one': frame(1), 'fx-two/one': frame(2) }, parts: {}, looks: [],
+  groups: { 'fx-one': { parts: ['fx-one'], sheets: [1], memoryBytes: BYTES, weapons: ['w_one'] }, 'fx-two': { parts: ['fx-two'], sheets: [2], memoryBytes: BYTES, weapons: ['w_one', 'w_two'] } },
+  memoryBytes: 3 * BYTES,
+};
+let sharedNow: object = shared;
 function page(): void {
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', (url: string) => {
     asked.push(url);
-    const json = url.endsWith('pack.json') ? (url.includes(`/${SHARED}/`) ? shared : land) : null;
+    const json = url.endsWith('pack.json') ? (url.includes(`/${SHARED}/`) ? sharedNow : land) : null;
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(json), arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)) });
   });
   holdSide(8);
@@ -278,6 +287,9 @@ describe('the game\'s own pack of land 1', () => {
   });
 });
 
+/** The most the table's maker may print here: a megabyte a land, far over its text. A number of this test. */
+const MAKER_OUT_MAX_BYTES = 16 * 1024 * 1024;
+
 describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
   it('is the one the packs on disk and the made data give today', () => {
     const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
@@ -285,6 +297,16 @@ describe('the table of what each level loads (pipeline/art/LEVELS.tsv)', () => {
     // with the bodies the scene says a level can show, as the door joins them (levels.mjs, shownOf)
     const shown = shownOf({ sim: { levelBodies }, contract: { buildData, parseLevelId }, kinds: { bodyLook, FURTHER_PICTURE, tougherFromLevel } });
     expect(readFileSync(join(ROOT, LEVELS_FILE), 'utf8'), 'Run: node pipeline/art/dev/levels.mjs --write').toBe(tableOf(packs, levels, groupsOf, shown));
+  });
+
+  // FOUND Dec 10, 2026: since the shared pack holds groups (the weapons') and no level of its own, the maker
+  // threw at its heaviest-level line and wrote no table. It is run here to its end; it writes nothing without --write.
+  it('is made by a maker that runs to its end on the packs on disk: it names the heaviest level of every land and stops at no pack that has groups and no level', () => {
+    const out = execFileSync(process.execPath, [join(ROOT, 'pipeline/art/dev/levels.mjs')], { cwd: ROOT, maxBuffer: MAKER_OUT_MAX_BYTES, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+    const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    const lands = list.filter((name) => /^la\d+$/.test(name) && existsSync(join(ROOT, 'public/assets', name, 'pack.json')));
+    expect(lands.length).toBeGreaterThan(0);
+    for (const land of lands) expect(out, land).toMatch(new RegExp(`^levels: ${land}: the heaviest level is ${land.toUpperCase()}\\.\\d+ `, 'm'));
   });
 
   // The lead's rulings of Dec 7, 2026, 9:40 AM and 3:07 PM MT: on a level of the tougher tier the scene's list
@@ -376,6 +398,23 @@ describe('the door: a level loads its own groups', () => {
     expect(frameInfo('first/one')).not.toBeNull();
     // a frame is known only while its sheet can be drawn
     expect(frameInfo('later/one')).toBeNull();
+  });
+
+  it('loads the shared pack WHOLE though it holds groups of weapons: every sheet of it at the first level\'s start, every frame known (the lead\'s ruling of Dec 9, 2026, 3:42 PM MT: "all groups stay held at load as today")', async () => {
+    sharedNow = sharedOfWeapons;
+    page();
+    const door = install('/d/', [SHARED, 'la1']);
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    expect(loaded.filter((src) => src.includes(`/${SHARED}/`))).toEqual(['/d/common/common-0.webp', '/d/common/common-1.webp', '/d/common/common-2.webp']);
+    expect(door.missing(FIRST_LEVEL)).toEqual([]);
+    expect(door.faults()).toEqual([]);
+    for (const name of ['kit/one', 'fx-one/one', 'fx-two/one']) expect(frameInfo(name), name).not.toBeNull();
+    // another level of the land lets no sheet of the shared pack go and asks for none anew
+    loaded.length = 0;
+    await expect(door.enter(LATER_LEVEL)).resolves.toBe(true);
+    expect(loaded.filter((src) => src.includes(`/${SHARED}/`))).toEqual([]);
+    expect(unloaded.filter((name) => name.includes(SHARED))).toEqual([]);
+    for (const name of ['kit/one', 'fx-one/one', 'fx-two/one']) expect(frameInfo(name), name).not.toBeNull();
   });
 
   it('loads at the level\'s start the group of a body its caller says the level can show, and lets it go at a level entered without it', async () => {

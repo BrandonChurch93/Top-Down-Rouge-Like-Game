@@ -83,8 +83,34 @@ export const FILTER_REACH = 1;
 export const PAD = FILTER_REACH;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
-/** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */
+/** The pack every level draws from (src/world/index.ts, SHARED): its groups are the parts its table names (SHARED_GROUPS). */
 export const SHARED_PACK = 'common';
+/**
+ * THE TABLE OF THE SHARED PACK'S GROUPS (the lead's ruling of Dec 9, 2026, 3:42 PM MT: "the weapon pictures in
+ * groups of the shared pack held from the weapon's taking"; "all groups stay held at load as today until the
+ * load in mid-run is measured"). The table is the effects painter's, beside the code that draws (his word of
+ * Dec 9, 2026, 10:53 PM MT; held by his tests/world/effects/held-by.test.ts): by a part's name either
+ * `"always"` (drawn whatever the run holds: of the base) or the ids of the weapons and fusions whose holding
+ * draws it. A part with ids lies on sheets of its own (groupOf); an `"always"` part and a part the table does
+ * not name are of the base. The packer reads the table and writes no word of it.
+ */
+export const SHARED_GROUPS = 'src/world/effects/held-by.json';
+/** The table's word for a part drawn whatever the run holds. */
+export const SHARED_ALWAYS = 'always';
+/**
+ * The table's parts that are groups (SHARED_GROUPS), each with its ids: empty where the file is not there.
+ * Throws where a part's word is neither `SHARED_ALWAYS` nor a list of ids, one at least.
+ * @returns {Record<string, string[]>}
+ */
+export function sharedGroupsOf(root = ROOT) {
+  const path = join(root, SHARED_GROUPS);
+  if (!existsSync(path)) return {};
+  const table = JSON.parse(readFileSync(path, 'utf8'));
+  const ids = (w) => Array.isArray(w) && w.length > 0 && w.every((id) => typeof id === 'string' && id.length > 0);
+  const ok = table !== null && typeof table === 'object' && !Array.isArray(table) && Object.values(table).every((w) => w === SHARED_ALWAYS || ids(w));
+  if (!ok) throw new Error(`${SHARED_GROUPS}: a part's word is "${SHARED_ALWAYS}" or the ids of the weapons that draw it, one at least`);
+  return Object.fromEntries(Object.entries(table).filter(([, w]) => w !== SHARED_ALWAYS));
+}
 const KINDS = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider', 'shot', 'trace', 'spark', 'burst', 'ring', 'number'];
 const NAME = /^[a-z0-9][a-z0-9_-]*$/;
 
@@ -422,9 +448,9 @@ export function buildPart(part, target, root = ROOT) {
 
 /**
  * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
- * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
+ * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null, pad?: number, shared?: Record<string, string[]> | null }} o
  */
-export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD }) {
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD, shared = null }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
@@ -450,6 +476,11 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
     if (sizesOfOthers.has(`${width}x${h}`)) warnings.push(`${pack}: a sheet of ${width} by ${h} has the size of a sheet of ${sizesOfOthers.get(`${width}x${h}`)}; the played check cannot tell the two by size`);
     return h;
   };
+  // the shared pack's groups (`shared`: a table given in the place of the file's, for a test)
+  let table = {};
+  try { table = shared ?? sharedGroupsOf(root); } catch (e) { faults.push(e.message); }
+  const common = parts.filter((p) => p.pack === SHARED_PACK).map((p) => p.name);
+  if (common.length > 0) for (const part of Object.keys(table)) if (!common.includes(part)) faults.push(`${SHARED_GROUPS}: ${part} is no part of the shared pack`);
   if (faults.length) return { packs, faults, warnings, parts, target };
   const encode = format === 'png' ? encodePng : encodeWebp;
   for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
@@ -467,8 +498,8 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
       Object.assign(json.originals, built.originals);
-      const group = groupOf(part);
-      if (group !== null) (groups[group] ??= { parts: [], sheets: [], memoryBytes: 0 }).parts.push(part.name);
+      const group = groupOf(part, table);
+      if (group !== null) (groups[group] ??= { parts: [], sheets: [], memoryBytes: 0, ...(part.pack === SHARED_PACK ? { weapons: [...table[part.name]] } : {}) }).parts.push(part.name);
       for (const f of built.frames) { f.group = group; (f.alone ? alone : packed).push(f); }
     }
     const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
@@ -517,13 +548,18 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
 
 /**
  * The group of a part (PACK.md, The groups): a part all of whose looks are bodies of the field (the kind
- * `enemy`) is a group of its own, by the part's name; every other part is of its pack's base. The shared
- * pack has no group: it is loaded whole at the game's start, and what it holds every level draws.
+ * `enemy`) is a group of its own, by the part's name; every other part is of its pack's base.
  * PICK (the lead's ruling of Dec 5, 2026, 3:51 AM MT: "a part's group on sheets of its own, ONE pack.json a
  * land"; every body a group of its own, the measure (b) of the same night). To undo: answer null here.
+ * THE SHARED PACK (SHARED_GROUPS): a part of it is a group of its own where the table `shared` names it (the
+ * weapons whose holding draws it), and of the base where it does not, or where no table is given. The shared
+ * pack is entered with no level (src/world/index.ts), so all its groups are loaded with it, as today.
+ * @param {any} part
+ * @param {Record<string, string[]> | null} [shared]
+ * @returns {string | null}
  */
-export function groupOf(part) {
-  if (part.pack === SHARED_PACK) return null;
+export function groupOf(part, shared = null) {
+  if (part.pack === SHARED_PACK) return shared !== null && Object.hasOwn(shared, part.name) ? part.name : null;
   // a look held back (pipeline/art/held.json) is still the part's: a body whose look waits is no part of the base
   const looks = [...part.looks, ...part.held];
   return looks.length > 0 && looks.every((l) => l.kind === 'enemy') ? part.name : null;
