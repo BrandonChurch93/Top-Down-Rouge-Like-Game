@@ -41,8 +41,13 @@ FROM NOW: a test lifted or skipped by me goes with `node tools/skips.mjs --check
 steps run over fb681c1f and put children over it; by the lead's lb12 (3) pipeline/PICTURE-MEMORY.tsv is made
 anew in his steps and the played rows (pipeline/PICTURE-MEMORY.page.json, by my check's --write) are written at
 the join BY HIM, once the capture builder has stored the rides anew. pr21 gives the same two files to me. I
-answered him at 1:43 AM: the same files, the same two tools, no other; I make nothing on the join until the
-lead rules, and yield them if he says so.
+answered him at 1:42 AM (my mail's own head says 1:43 AM: typed a minute ahead of the clock, MY SLIP): the same
+files, the same two tools, no other; I make nothing on the join until the lead rules, and yield them if he
+says so.
+THE LEAD RULED, pr22 of 1:42 AM: point (1) of pr21 is WITHDRAWN, "make nothing on the trial line". Mine in its
+place: when the landing builder names his figures, read them against my own measure (peak 297.1 MB of 300 on
+main 817cc4b7; played 253.9 of 290) and mail the lead one line: equal, or what differs, and at once if the
+peak passes 300. NOT DONE YET: no figures of his are with me.
 
 ## Dec 10, 2026, 1:22 AM (clock read) MT: the hand-paint row made again on the merged main 817cc4b7, its three OWED rows made plain (the lead's PR20: "Your offer: YES")
 
