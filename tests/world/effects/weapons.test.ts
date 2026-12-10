@@ -271,8 +271,10 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
     // the Iron Snares have left it, base and the Maw of the Pit together (my pick by the lead's Rule 24; the two parts in the shared pack since f7e6cb2c; tests/world/effects/snares.test.ts)
     // the Stormward Snares have joined it: they wait on the word `bolt` of the rules reaching the scene and on the scene's ground row (tests/world/effects/stormward.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual(['plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
+    // the Plague Mire has left it, base and the Drowned Fen together (my pick by the lead's Rule 24; the part's two frames in the shared pack since f7e6cb2c; tests/world/effects/mire.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['comet_flail', 'cathedral_of_dawn', 'stormward_snares']);
     expect(got0.has('shape|pyre_nova')).toBe(true);
+    expect(got0.has('shape|plague_mire')).toBe(true);
     expect(got0.has('shape|iron_snares')).toBe(true);
     expect(got0.has('shape|saints_ray')).toBe(true);
     expect(got0.has('shape|storm_falcons')).toBe(true);
