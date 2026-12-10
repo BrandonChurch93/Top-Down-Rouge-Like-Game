@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 7:59 AM MT: A RED OF MINE IN THE LISTED HEAD, FOUND BY ME, NOT YET CURED: TWO EXPECTED FAILS HAVE NO ROW IN THE KEPT LIST OF SKIPS; THE CURE WAITS ON THE YES OF THE LIST'S OWNER
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE FAULT, MINE: `node tools/skips.mjs --check` on 04cbc3a74ae5f26eddc9ec6afb5646bf9a28ec34 (listed by the lead's fb24) says RED, 2 new without a row: the `it.fails` of tests/scenes/level/gate-leaving-game.test.ts l.130 (my commit 762669fcf on the loan to the scene, O1082, so it stood so in FB17 and FB18 too) and the `it.fails` of tests/world/floors/runner-gate-under-bar.test.ts l.214 (O2652, today). So tests/tools/skips.test.ts is red on the head, in a whole run and in the step before a push. I had ridden single files alone on the lent line and never the step before a push: that is how it passed me.
+- THE CURE, READY AND NOT COMMITTED: two rows and a note in tests/tools/skips.list.ts (owner scene_builder, lifts O1082; owner screens_app_builder, lifts O2652). That file is not of my folders: I laid the rows in my working tree, measured, and TOOK THEM OUT AGAIN; the lines are kept as a patch outside the repo and sent to the lead and the tools' builder for the yes or for their own hand.
+- MEASURED, 7:56 to 7:58 AM MT, alone, `node tools/pre-push.mjs tests/tools tests/sim/contract` on the working tree WITH the two rows: tests/tools 40 files, 751 passed, 0 failed (build-same left to the step after a push, as the tool says); tests/sim/contract 123 files, 907 passed, 0 failed; the data set EQUAL (13368c2d699c, 23 stored rides name it); PASS; `node tools/skips.mjs --check` PASS, 151 places, 151 rows. WITHOUT the rows (the head as pushed): the check RED as above; the step not ridden so.
+- FROM NOW: the step before a push (the two folders) rides before every push of mine that adds or moves a test.
+- O2677 (the keeper's): HELD by the scene's builder (his red abfdacc4, his cure c8e1154a in his head, STATED), nothing written. O2676: floor reader 6's by the keeper's word. I hold no row; three asked of the keeper at 7:54 AM.
+- O2678 (mine, the three Courtyards alike), READ: the walls' painter is handed the wall's item alone (src/contracts/world.ts, WorldItem), which names no level, and the three Courtyards have the same legal ground: so the cure needs a word of the level on the wall's item, the scene's and the contract's to give, not a line of my folder alone. An ask for kit/REQUESTS.md.
+
 ## Dec 10, 2026, 7:28 AM MT: ROW O2652 MEASURED BY A TEST (THE RUNNER AND THE OPEN GATE UNDER THE BOSS'S BAR, FOUR WINDOWS); THE KEEPER'S ROWS, THE OWNERS' WORDS
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
