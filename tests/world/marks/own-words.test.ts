@@ -18,6 +18,20 @@
 // handed things that are no items by their tests): no cast of a WorldItem.
 //
 // Written BEFORE the cure (red first): the three casts stood when it was first run. No picture is read.
+//
+// ONE WORD READ AHEAD, BY ITS NAME (MARKS 202; AHEAD below): `boltGround`, the piece of a bent bolt's list the
+// line on the ground begins at. The word stands in the contract's own sha 92e5f46b137f5758b937ce54fe237152f83aa8de
+// (agent/door-cover; the scene writes it in dec79187 on agent/scene-dead) and in no main yet, and the lead's
+// word is that nothing of that branch goes under this one before he says so. So the painter is built ahead on
+// a stand-in (the guard of Dec 9, 1:08 PM: "build now ... parts on stand-ins"): bolt-one.ts reads the key
+// through ONE cast, in ONE named line. THE DANGER OF IT IS THE ONE WRITTEN ABOVE and stands while the cast
+// does: were the word renamed before a main holds it, the painter would read nothing and begin the line at
+// boltOver as today, with no red here.
+// PICK (mine, Dec 9; this law was found red by the cast in the round's whole list, 1 failed of 3,997): the
+// law names that one line and allows no other: the casts found must be EXACTLY the lines of AHEAD, so a
+// second cast, or this one moved to another file or key, is red as before. OWED, a cure of its own with this
+// test first: when a main holds WorldItem.boltGround under this head, AHEAD is emptied (red), then the cast
+// is taken out and the painter reads `it.boltGround`. To undo the pick: empty AHEAD.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { READ_LIMIT_MS } from './limits';
@@ -26,6 +40,10 @@ import { READ_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const WORDS = ['path', 'cast', 'gates'] as const;
+/** The casts allowed, each a file and the whole line as it stands (this file's head): words read ahead of a main. */
+const AHEAD: readonly { readonly file: string; readonly line: string }[] = [
+  { file: 'bolt-one.ts', line: 'const groundOf = (it: WorldItem): unknown => (it as { readonly boltGround?: unknown }).boltGround;' },
+];
 const contract = readFileSync(new URL('../../../src/contracts/world.ts', import.meta.url), 'utf8');
 const dir = new URL('../../../src/world/marks/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
@@ -38,16 +56,31 @@ describe('the marks\' painters read the contract\'s own words of an item', () =>
     for (const word of WORDS) expect(new RegExp(`^  readonly ${word}\\?: `, 'm').test(item), word).toBe(true);
   });
 
-  it('no painter reads a key of an item through a cast of the item', () => {
+  it('no painter reads a key of an item through a cast of the item, but the one line named as read ahead', () => {
     expect(files.length).toBeGreaterThan(3);
     const found: string[] = [];
     for (const f of files) {
       const lines = readFileSync(new URL(f, dir), 'utf8').split('\n');
-      lines.forEach((line, k) => {
-        if (/\(it as \{[^}]*\}\)/.test(line)) found.push(`${f} l.${k + 1}: ${line.trim()}`);
+      lines.forEach((line) => {
+        if (/\(it as \{[^}]*\}\)/.test(line)) found.push(`${f}: ${line.trim()}`);
       });
     }
-    expect(found).toEqual([]);
+    expect(found.sort()).toEqual(AHEAD.map((a) => `${a.file}: ${a.line}`).sort());
+  });
+
+  it('a word read ahead is read through its one cast alone, and each line named as read ahead holds one cast', () => {
+    for (const a of AHEAD) {
+      const key = /\}\)\.(\w+);$/.exec(a.line)?.[1];
+      expect(key, a.line).toBeTruthy();
+      expect((a.line.match(/\(it as \{/g) ?? []).length, a.line).toBe(1);
+      let read = 0;
+      // The painters' lines that are no comment (a line of `//`, `/**` or ` *`): the files' heads name the word freely.
+      for (const f of files) {
+        const code = readFileSync(new URL(f, dir), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
+        read += (code.match(new RegExp(`\\.${key}\\b`, 'g')) ?? []).length;
+      }
+      expect(read, key).toBe(1);
+    }
   });
 
   it.each(WORDS)('the word `%s` is read as the item\'s own in one place of the painters', (word) => {

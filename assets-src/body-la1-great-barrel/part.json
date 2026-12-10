@@ -1,0 +1,45 @@
+{
+ "part": "body-la1-great-barrel",
+ "pack": "la1",
+ "size": {
+  "px": 512,
+  "L": 1.85,
+  "pick": "assets-src/body-la1-powder-badger/part.json, size: 512 px for 1.85 L, the Powder-Badger's own scale, read from his part by make-part.py and typed nowhere. The barrel is cut at that scale (keys.json, reference: the approved sheets EN4 and EN9 are one size and draw the Badger at one scale, so the stronger Badger EN9-3, the scale figure of the barrel's sheet, keeps the factor his part keeps for EN4-3), so it stands in the game as large beside him as EN9-3 shows it on his back. tests/world/bodies/big/great-barrel.test.ts fails if this size parts from his."
+ },
+ "anchor": [
+  300,
+  640
+ ],
+ "frames": [
+  {
+   "name": "fuse-3",
+   "file": "keys/fuse-3.png",
+   "from": "original/t1_barrel.png"
+  },
+  {
+   "name": "fuse-2",
+   "file": "keys/fuse-2.png",
+   "from": "original/t1_barrel.png"
+  },
+  {
+   "name": "fuse-1",
+   "file": "keys/fuse-1.png",
+   "from": "original/t1_barrel.png"
+  },
+  {
+   "name": "edge-fuse-3",
+   "file": "edge/fuse-3.png",
+   "from": "original/t1_barrel.png"
+  },
+  {
+   "name": "edge-fuse-2",
+   "file": "edge/fuse-2.png",
+   "from": "original/t1_barrel.png"
+  },
+  {
+   "name": "edge-fuse-1",
+   "file": "edge/fuse-1.png",
+   "from": "original/t1_barrel.png"
+  }
+ ]
+}

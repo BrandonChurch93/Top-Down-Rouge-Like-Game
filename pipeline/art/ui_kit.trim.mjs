@@ -177,7 +177,10 @@ export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
  * panel.frame (KIT 65): at 256 the grain of its iron showed stretched (the sheets of KIT 64); at a 512 px middle the
  * lead looked and said "YES, it may ride" (Dec 6, 2026, 7:59 AM MT; one commit, red first, his 8:06 AM MT).
  */
-export const SHORT = { 'kit/card.frame.default.png': 64, 'kit/card.frame.gold.png': 64, 'kit/card.frame.evolved.webp': 64, 'kit/card.frame.dark.png': 64, 'kit/panel.frame.webp': 512 };
+// KIT 121 (the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT, the swap): `kit/panel.frame.webp`, the record's picture shipped with a
+// middle of 512 px, ships no more. The picture drawn anew in its place (kit/panel.frame.png, the tools builder's) is MADE at the size
+// that one shipped at, its middle those same 512 px each way, and is no trim of anything: so it has no row here, and none in the plan.
+export const SHORT = { 'kit/card.frame.default.png': 64, 'kit/card.frame.gold.png': 64, 'kit/card.frame.evolved.webp': 64, 'kit/card.frame.dark.png': 64 };
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');

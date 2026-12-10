@@ -1,0 +1,744 @@
+{
+ "main": "988badfc",
+ "head": "a4b54cdfa4206dded3c6cc0eaca5e5de0fe867aa",
+ "seen": 2,
+ "gapDegrees": 8,
+ "cap": 0.35,
+ "sheet": "Dusk Knight - The Wild Hunt's mark by the game's painter, whole and through its fade, the item a dev page stand-in - main 988badfc - 2212x3140.jpg",
+ "quality": 85,
+ "bytes": 2909245,
+ "worstOffsetPx": 0.6200692253935947,
+ "worstRadiusOffPx": 0.6556799043864032,
+ "equalToTheSheetsCap": 8,
+ "greatestDifferenceToTheSheetsCap": 0,
+ "faint": {
+  "wide": 0,
+  "phoneUpright": 0
+ },
+ "pictures": {
+  "wide": 4,
+  "phoneUpright": 4
+ },
+ "measures": [
+  {
+   "floor": "LA1.1",
+   "window": "wide",
+   "case": "alone",
+   "tick": 22490,
+   "foe": 2721,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 80,
+   "place": [
+    878.1528400611367,
+    651.3779668824261
+   ],
+   "ringPx": 23.04,
+   "edgePx": 6,
+   "near": 0,
+   "nearMarked": 0,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 398,
+    "bandPx": 398,
+    "strayPx": 0,
+    "wantPx": 552.96,
+    "read": true,
+    "dx": 0.1105716411582307,
+    "dy": -0.28947736694874493,
+    "offsetPx": 0.30987615881832997,
+    "radiusPx": 23.438434565850688,
+    "radiusOffPx": 0.3984345658506889,
+    "inGapPx": 0,
+    "step95": 31.781022363931417,
+    "stepMax": 44.25188555774399
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 22.015932420121622,
+    "f0.75": 16.659923219080657,
+    "f0.5": 10.592453740752223,
+    "f0.25": 5.43566705769133,
+    "last": 0.4888600639135404
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7567212190320042,
+    "f0.5": 0.48112673761076646,
+    "f0.25": 0.2468969723364232,
+    "last": 0.022204831236979233
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    698,
+    501,
+    1058,
+    801
+   ]
+  },
+  {
+   "floor": "LA1.1",
+   "window": "wide",
+   "case": "crowd",
+   "tick": 36550,
+   "foe": 6075,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 80,
+   "place": [
+    875.3715254098393,
+    876.329352864031
+   ],
+   "ringPx": 23.04,
+   "edgePx": 6,
+   "near": 38,
+   "nearMarked": 1,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-1-wide-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 320,
+    "bandPx": 320,
+    "strayPx": 0,
+    "wantPx": 552.96,
+    "read": true,
+    "dx": 0.060789089795548534,
+    "dy": -0.323747557837919,
+    "offsetPx": 0.3294052134441529,
+    "radiusPx": 23.45183719450419,
+    "radiusOffPx": 0.41183719450419076,
+    "inGapPx": 0,
+    "step95": 33.16524086671783,
+    "stepMax": 35.006375121117856
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 22.318736426241603,
+    "f0.75": 16.881421292724628,
+    "f0.5": 10.697783245804915,
+    "f0.25": 5.4636503989147585,
+    "last": 0.4814020815340074
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7563788993393028,
+    "f0.5": 0.47931849910763,
+    "f0.25": 0.24480106286352243,
+    "last": 0.021569414698942874
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    695,
+    726,
+    1055,
+    1026
+   ]
+  },
+  {
+   "floor": "LA1.1",
+   "window": "phoneUpright",
+   "case": "alone",
+   "tick": 26520,
+   "foe": 3618,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 96.44169222903548,
+   "place": [
+    598.9761497041052,
+    745.1737916684659
+   ],
+   "ringPx": 27.775207361962217,
+   "edgePx": 7.23312691717766,
+   "near": 0,
+   "nearMarked": 0,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 489,
+    "bandPx": 489,
+    "strayPx": 0,
+    "wantPx": 803.6064000000001,
+    "read": true,
+    "dx": 0.3295253721097424,
+    "dy": -0.20322397301322326,
+    "offsetPx": 0.38715236544717574,
+    "radiusPx": 28.296908618513662,
+    "radiusOffPx": 0.5217012565514452,
+    "inGapPx": 0,
+    "step95": 32.265954817719404,
+    "stepMax": 34.758736259300804
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 18.059444024558793,
+    "f0.75": 13.640356713943882,
+    "f0.5": 8.588880470193471,
+    "f0.25": 4.391153485659,
+    "last": 0.38184766632572664
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7553032471760784,
+    "f0.5": 0.47558941784218656,
+    "f0.25": 0.24314998178723166,
+    "last": 0.021143932548890052
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    419,
+    595,
+    779,
+    895
+   ]
+  },
+  {
+   "floor": "LA1.1",
+   "window": "phoneUpright",
+   "case": "crowd",
+   "tick": 25350,
+   "foe": 3373,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 96.44169222903548,
+   "place": [
+    331.2712944689968,
+    1212.9521617916648
+   ],
+   "ringPx": 27.775207361962217,
+   "edgePx": 7.23312691717766,
+   "near": 7,
+   "nearMarked": 1,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-1-phoneUpright-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 572,
+    "bandPx": 572,
+    "strayPx": 0,
+    "wantPx": 803.6064000000001,
+    "read": true,
+    "dx": 0.14722666845324284,
+    "dy": -0.15348564339342374,
+    "offsetPx": 0.2126817684516807,
+    "radiusPx": 28.16504166060602,
+    "radiusOffPx": 0.3898342986438017,
+    "inGapPx": 0,
+    "step95": 33.57935828128832,
+    "stepMax": 34.63804251623016
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 28.286331091728627,
+    "f0.75": 21.185870621530345,
+    "f0.5": 13.233002532234863,
+    "f0.25": 6.645371854827279,
+    "last": 0.5270413250070769
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7489790935709378,
+    "f0.5": 0.4678232213757974,
+    "f0.25": 0.23493226580984522,
+    "last": 0.018632367813908257
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    151,
+    1063,
+    511,
+    1363
+   ]
+  },
+  {
+   "floor": "LA1.5",
+   "window": "wide",
+   "case": "alone",
+   "tick": 10620,
+   "foe": 927,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 92.94871164809214,
+   "place": [
+    1091.6036681575533,
+    683.2612917317447
+   ],
+   "ringPx": 26.769228954650536,
+   "edgePx": 6.971153373606911,
+   "near": 0,
+   "nearMarked": 0,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 520,
+    "bandPx": 520,
+    "strayPx": 0,
+    "wantPx": 746.4496029442715,
+    "read": true,
+    "dx": -0.11802164858431752,
+    "dy": -0.0542525799470468,
+    "offsetPx": 0.1298940028079466,
+    "radiusPx": 27.090919394903594,
+    "radiusOffPx": 0.3216904402530574,
+    "inGapPx": 0,
+    "step95": 31.32123887593167,
+    "stepMax": 45.658944384990534
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 24.31497639370114,
+    "f0.75": 18.46121747116911,
+    "f0.5": 11.831803576825818,
+    "f0.25": 6.1090823305858875,
+    "last": 0.6085708790975236
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7592529465071386,
+    "f0.5": 0.4866055958783854,
+    "f0.25": 0.25124771793603146,
+    "last": 0.025028643632784918
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    912,
+    533,
+    1272,
+    833
+   ]
+  },
+  {
+   "floor": "LA1.5",
+   "window": "wide",
+   "case": "crowd",
+   "tick": 8940,
+   "foe": 749,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 96.3094020402804,
+   "place": [
+    1126.5935769623034,
+    487.1169489301531
+   ],
+   "ringPx": 27.737107787600753,
+   "edgePx": 7.22320515302103,
+   "near": 8,
+   "nearMarked": 1,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-5-wide-seed-20261202-none-until-27220.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 563,
+    "bandPx": 563,
+    "strayPx": 0,
+    "wantPx": 801.4032796051899,
+    "read": true,
+    "dx": -0.18845003280739547,
+    "dy": -0.1806172442247771,
+    "offsetPx": 0.26102874128429077,
+    "radiusPx": 28.15535982197746,
+    "radiusOffPx": 0.41825203437670666,
+    "inGapPx": 0,
+    "step95": 31.084450016543165,
+    "stepMax": 32.16555086786193
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 24.78977177118234,
+    "f0.75": 18.832509255440545,
+    "f0.5": 12.120222384447835,
+    "f0.25": 6.275160670373799,
+    "last": 0.6221318062948922
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.759688690532157,
+    "f0.5": 0.48892028923547304,
+    "f0.25": 0.2531350723312652,
+    "last": 0.025096310366927586
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    947,
+    337,
+    1307,
+    637
+   ]
+  },
+  {
+   "floor": "LA1.5",
+   "window": "phoneUpright",
+   "case": "alone",
+   "tick": 11460,
+   "foe": 1123,
+   "body": "enemy_la1_brigand_crossbowman",
+   "pxPerL": 110.08032172554938,
+   "place": [
+    529.6431161039972,
+    1201.1811616432774
+   ],
+   "ringPx": 31.70313265695822,
+   "edgePx": 8.256024129416204,
+   "near": 0,
+   "nearMarked": 0,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 793,
+    "bandPx": 793,
+    "strayPx": 0,
+    "wantPx": 1046.9673127757196,
+    "read": true,
+    "dx": -0.051997530018752514,
+    "dy": 0.3939398141910715,
+    "offsetPx": 0.3973566664005362,
+    "radiusPx": 31.831348372732958,
+    "radiusOffPx": 0.12821571577473634,
+    "inGapPx": 0,
+    "step95": 32.36448352399824,
+    "stepMax": 33.81995301025743
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 26.597734996284412,
+    "f0.75": 20.180852838116962,
+    "f0.5": 12.887309901943125,
+    "f0.25": 6.637045986262537,
+    "last": 0.64461075179869
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7587432855066847,
+    "f0.5": 0.4845265923486878,
+    "f0.25": 0.2495342549728277,
+    "last": 0.024235550579353442
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    350,
+    1051,
+    710,
+    1351
+   ]
+  },
+  {
+   "floor": "LA1.5",
+   "window": "phoneUpright",
+   "case": "crowd",
+   "tick": 10700,
+   "foe": 994,
+   "body": "enemy_la1_gargoyle_hound",
+   "pxPerL": 111.86151660080239,
+   "place": [
+    421.49807365586145,
+    1845.8806961450305
+   ],
+   "ringPx": 32.21611678103108,
+   "edgePx": 8.38961374506018,
+   "near": 17,
+   "nearMarked": 1,
+   "lefts": {
+    "whole": 239,
+    "fade": 30,
+    "f0.75": 23,
+    "f0.5": 15,
+    "f0.25": 8,
+    "last": 1,
+    "over": 0
+   },
+   "laid": {
+    "whole": 240,
+    "fade": 31,
+    "f0.75": 24,
+    "f0.5": 16,
+    "f0.25": 9,
+    "last": 2,
+    "over": 1
+   },
+   "drawnShareOfAStep": 1,
+   "times": {
+    "life": 240,
+    "fade": 30
+   },
+   "ride": "out/work/hunt/rides/hunt-la1-5-phoneUpright-seed-20261202-none.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "whole": {
+    "laidPx": 637,
+    "bandPx": 637,
+    "strayPx": 0,
+    "wantPx": 1081.1231046344092,
+    "read": true,
+    "dx": 0.6192317513961143,
+    "dy": -0.03221618138627491,
+    "offsetPx": 0.6200692253935947,
+    "radiusPx": 32.871796685417486,
+    "radiusOffPx": 0.6556799043864032,
+    "inGapPx": 0,
+    "step95": 33.01758659492739,
+    "stepMax": 33.962918089244724
+   },
+   "goneWhenOver": true,
+   "againstTheSheetsCap": {
+    "equal": true,
+    "greatest": 0,
+    "pixels": 0
+   },
+   "meanStep": {
+    "whole": 23.82211990367462,
+    "f0.75": 17.974816646090993,
+    "f0.5": 11.458301695487549,
+    "f0.25": 5.862864504804664,
+    "last": 0.5554478801599193
+   },
+   "shareOfWhole": {
+    "whole": 1.0,
+    "f0.75": 0.7545431186969357,
+    "f0.5": 0.4809942079806289,
+    "f0.25": 0.24611010810588285,
+    "last": 0.023316475712736217
+   },
+   "shareLaid": {
+    "whole": 1.0,
+    "f0.75": 0.7666666666666667,
+    "f0.5": 0.5,
+    "f0.25": 0.26666666666666666,
+    "last": 0.03333333333333333
+   },
+   "box": [
+    241,
+    1696,
+    601,
+    1996
+   ]
+  }
+ ]
+}

@@ -17,8 +17,8 @@ tiles and on the Loadout's plinth; and in the Loadout's tiles the same body to c
 The planning's own rule (research/round7/compose/art/art_index.json, `portrait_rule`): "no picture was drawn as a
 portrait. A portrait is the body cut-out of the same id".
 
-THE BODY, `picture.<id>.png` (not the knight's: his body is the kit's piece of the Title's rider, bodies.json
-`body_is`). A cell of a sheet (bodies.json `box`, `join`: the record's row): the box of the approved sheet with
+THE BODY, `picture.<id>.png` (not the knight's: his body is the kit's cut of the approved KN1-1, bodies.json
+`body_is`; until KIT 122 that cut was the Title's rider too, from KIT 122 it ships in no row). A cell of a sheet (bodies.json `box`, `join`: the record's row): the box of the approved sheet with
 the paint of its neighbours made clear, by the rule and the code of pieces/make.py `alone`. A whole picture
 (`box` null): the picture cut to its drawn box (alpha over DRAWN), so that no clear margin stands around it and
 the nine stand alike in a well. The knight rides the mount in every one of them, as approved.

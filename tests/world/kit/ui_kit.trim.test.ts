@@ -30,6 +30,12 @@ const HAIR = 1e-6;
 const NAMED = ['plate.row', 'card.frame.evolved', 'chest.front.open', 'card.frame.dark', 'stepper.plate', 'chest.front.closed', 'divider', 'card.frame.gold'];
 /** The four icons the lead names to be cut again from their takes (its mail of 2:18 AM MT, (a)). */
 const ICONS = ['icon.resume', 'icon.restart', 'icon.quit', 'icon.close'];
+/** KIT 121, THE SWAP (the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT): the record's picture of the page's frame, which KIT 40
+ * trimmed, ships no more; the frame drawn anew ships under the same row as `kit/panel.frame.png`, at the hand's own size, in no row
+ * of the plan. The plan and the index still hold the old file's rows (the tool makes both anew only when it is run whole, which asks
+ * other pictures another size: NOT DONE, said in the recipe); a row of a file the kit ships no more is held to be exactly that. */
+const GONE = ['kit/panel.frame.webp'];
+const ANEW = 'kit/panel.frame.png';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Numbers = { slice?: Sides; caps?: [number, number]; well?: number[] };
@@ -68,6 +74,7 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
       const m = index!.rows[file];
       expect(m, `${file} is made`).toBeDefined();
       const ships = made.files.get(file);
+      if (GONE.includes(file)) { expect(ships, `${file} ships no more`).toBeUndefined(); expect(bare.files.get(file), `${file} ships no more, trimmed or not`).toBeUndefined(); continue; }
       expect(ships, `${file} ships`).toBeDefined();
       expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.size);
       expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m!.file))), `${file} is the made file, byte for byte`).toBe(true);
@@ -163,22 +170,27 @@ describe('the pictures cut wider than any window draws them', { timeout: READS_M
     expect(rows).toBeGreaterThan(0);
   });
 
-  it('no picture is left as cut for a test of the screens any more: the page\'s frame is trimmed as the plan asks, and its rows say what it was', () => {
+  it('no picture is left as cut for a test of the screens any more; the page\'s frame, trimmed by KIT 40, ships no more, and the frame drawn anew in its place is of no plan and says no trim', () => {
     // KIT 32 left kit/panel.frame.webp as cut (1439 by 917) because tests/ui/binders/codex_bestiary.test.ts held
     // its band "in px of the picture" as cut (tests/ui/binders/codex_band.json). Since the third screens helper's
     // d669ea3e (on main 1fe21cdc) that test reads the row's own px and what the row says it was, so the line of
     // MEASURED_AS_CUT goes (his mail of Dec 5, 2026, 6:20 AM MT: "yours to drop when you like").
     expect(Object.keys(MEASURED_AS_CUT)).toEqual([]);
-    const FRAME = 'kit/panel.frame.webp';
-    const asked = JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows: Record<string, unknown>; left: { file: string; why: string }[] };
-    expect(asked.rows[FRAME], 'the plan asks the frame smaller').toBeDefined();
-    expect(asked.left.find((l) => l.file === FRAME), 'the plan leaves the frame no more').toBeUndefined();
-    const rows = Object.entries(parts).filter(([, row]) => row.file === FRAME);
+    // KIT 40 trimmed that file. KIT 121 (R56): it left with the record's faulty picture; no row of the register lays it and no build ships it.
+    for (const file of GONE) {
+      expect(Object.entries(parts).filter(([, row]) => row.file === file).map(([name]) => name), file).toEqual([]);
+      expect(made.files.get(file), file).toBeUndefined();
+      expect((asked!.left ?? []).find((l) => l.file === file), `${file}: the plan leaves it no more`).toBeUndefined();
+    }
+    // The frame drawn anew: its rows name the new file, which no row of the plan asks smaller and no row of the index made; no row says a trim.
+    const rows = Object.entries(parts).filter(([, row]) => row.file === ANEW);
     expect(rows.length).toBeGreaterThan(0);
+    expect(asked!.rows[ANEW]).toBeUndefined();
+    expect(index!.rows[ANEW]).toBeUndefined();
     for (const [name, row] of rows) {
-      expect(row.trimmed, `${name}: says what it was`).toBeDefined();
-      expect(sizeOf(made.files.get(FRAME)!, FRAME), name).toEqual(row.size);
-      expect(row.size![0]! < bare.register.parts[name]!.size![0]!, `${name}: narrower than as cut`).toBe(true);
+      expect(row.trimmed, `${name}: no trim`).toBeUndefined();
+      expect(sizeOf(made.files.get(ANEW)!, ANEW), name).toEqual(row.size);
+      expect(bare.register.parts[name]!.size, `${name}: the same with no trim`).toEqual(row.size);
     }
   }, READS_MS);
 

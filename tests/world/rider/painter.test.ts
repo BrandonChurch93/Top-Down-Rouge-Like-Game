@@ -4,7 +4,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
-import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
+import { hitPulseRgb, lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
@@ -481,7 +481,10 @@ describe('the painter of the knight on the Destrier', () => {
     const s = sink(300);
     riderPainter(every, CAPE, true, 'edge')(item({ flags: FLAG.flash, hitAt: 300, angle: 2 }), s.sink);
     const last = s.laid.slice(-10);
-    for (let i = 0; i < last.length; i += 2) expect({ ...last[i + 1]!, frame: '' }).toEqual({ ...last[i]!, frame: '' });
+    // (the edge is its own picture, laid untinted; the shape under it is laid in the hit's colour: the tint is
+    // left out of this expect since the hit's colour is the data's, and held by the tests of that colour below)
+    for (let i = 0; i < last.length; i += 2) expect({ ...last[i + 1]!, frame: '', tint: 0 }).toEqual({ ...last[i]!, frame: '', tint: 0 });
+    for (let i = 0; i < last.length; i += 2) expect([last[i]!.tint, last[i + 1]!.tint]).toEqual([hitPulseRgb(), 0xffffff]);
     // the cape without the rig's edge wears none over its white shape either
     expect(made({ flags: FLAG.flash, hitAt: 300 }, 300, 'bare').slice(-9)).toEqual(lit.flatMap((f) => (f.includes('cape') ? [f] : [f, edgeOf(f)])));
     // a flash with no outline standing (no hit, or the safety over) is the white shape whole
@@ -513,7 +516,8 @@ describe('the painter of the knight on the Destrier', () => {
     };
     const on = made(undefined, FLAG.flash), reduced = made('reduced', FLAG.flash), off = made('off', FLAG.flash);
     expect(white(on)).toHaveLength(5);
-    for (const l of white(on)) expect([l.alpha, l.tint, l.add]).toEqual([1, 0xffffff, false]);
+    // whole and not as light; its colour is the test after this one
+    for (const l of white(on)) expect([l.alpha, l.add]).toEqual([1, false]);
     // reduced: the same five shapes at the same places, at the cap's share, so his colours stand under them
     expect(white(reduced).map((l) => ({ ...l, alpha: 1 }))).toEqual(white(on));
     for (const l of white(reduced)) expect(l.alpha).toBe(rig.look.flashCap);
@@ -529,6 +533,28 @@ describe('the painter of the knight on the Destrier', () => {
     const said = paint({ flags: cap }, 300);
     expect(white(said)).toHaveLength(5);
     for (const l of white(said)) expect(l.alpha).toBe(rig.look.flashCap);
+  });
+
+  // THE COLOUR OF HIS OWN FLASH AT A HIT (kit/addenda/047-a-hits-pulse-is-warm-white.md, rule 4: `The knight is not
+  // ruled here. His own flash at a hit stays as it is built until a sheet of his shows it in this colour`; the sheet:
+  // assets-src/rider/flash-colour-look.py, Dec 7, 2026; the mapper's row O1889, its painter's by rule 24, his pick
+  // YES). The colour is the data's, read by the bodies' one reader (rule 2: read, not typed) and typed in no test.
+  const shapes = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-'));
+
+  it('lays the shape of a hit in the colour of the data\'s HitFlash_rgb, the colour every foe\'s pulse is laid in: whole with Flashing on and at the cap with reduced', () => {
+    for (const flags of [FLAG.flash, FLAG.hitTint]) {
+      const laid = shapes(paint({ flags }, 300));
+      expect(laid).toHaveLength(5);
+      expect(new Set(laid.map((l) => l.tint))).toEqual(new Set([hitPulseRgb()]));
+    }
+  });
+
+  it('lays the shape of the hit that felled him in that colour too, on the pose he was struck in', () => {
+    for (const bit of [FLAG.flash, FLAG.hitTint]) {
+      const laid = shapes(paint({ state: 'down', stateSince: 300, flags: FLAG.down | bit, hitAt: 300, endAt: 400 }, 300, every, 0));
+      expect(laid).toHaveLength(5);
+      expect(new Set(laid.map((l) => l.tint))).toEqual(new Set([hitPulseRgb()]));
+    }
   });
 
   // The golden aura of a rise: game-plan/SCREENS-run.md l.1130, l.1143; the manager's BUILD-31 (e).
@@ -654,8 +680,34 @@ describe('the painter of the knight on the Destrier', () => {
     expect(whites(paint({ flags: FLAG.flash }, 300, every, death)).length).toBe(5);
   });
 
+  // THE MAPPER'S ROW O673, MY PICK OF Dec 9, 2026, 3:28 PM MT: `the fall plays the same under Reduce Motion` (the plan
+  // names, of the rider under Reduce Motion, the hit's jolt alone). A pin of the pick as built: green when written.
+  it('plays the fall the same under Reduce Motion: on every tick of the death moment the pictures laid with the bit are those laid without it, and where a hit felled him they differ by the hit\'s own throw alone (the setting\'s jolt in the recoil\'s place), the same for every layer', () => {
+    const steadied = (over: Partial<WorldItem>): Partial<WorldItem> => ({ ...over, flags: (over.flags ?? 0) | FLAG.reduceMotion });
+    // felled by no hit the world's tick still tells (the press of Fall): the same pictures whole
+    const lone = fallen({ endAt: 400 });
+    for (let since = 0; since <= death; since++) expect(paint(steadied(lone), 300, every, since)).toEqual(paint(lone, 300, every, since));
+    expect(paint(steadied(lone), 300, every)).toEqual(paint(lone, 300, every));
+    // felled by a hit of this tick: the shadow the same, every layer the same key, size, turn and colour, and each
+    // at the same place from the knight's own (the throw moves the whole rig and nothing in it)
+    const hit = fallen({ hitAt: 300, endAt: 400 });
+    // a rounding step of this test, far under a pixel at any view: no number of the game
+    const EPS = 1e-9;
+    const fromKnight = (laid: Laid[]): Laid[] => {
+      const body = laid.filter((l) => l.frame !== SHADOW_FRAME);
+      const k = body[body.length - 1]!;
+      return body.map((l) => ({ ...l, x: Math.round((l.x - k.x) / EPS), y: Math.round((l.y - k.y) / EPS) }));
+    };
+    const ground = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame === SHADOW_FRAME);
+    for (let since = 0; since <= death; since++) {
+      const a = paint(steadied(hit), 300, every, since), b = paint(hit, 300, every, since);
+      expect(fromKnight(a)).toEqual(fromKnight(b));
+      expect(ground(a)).toEqual(ground(b));
+    }
+  });
+
   it('lays no white shape of a hit where no hit can be told by the world\'s ticks: under the revive prompt (the world stands, the bit of the hit that felled him stands with it) and through the safety of a rise (no hit lands in it; the bit is that hit\'s, left over)', () => {
-    const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === 0xffffff && !l.add);
+    const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === hitPulseRgb() && !l.add);
     for (const bit of [FLAG.flash, FLAG.hitTint]) {
       // under the prompt: no health, the run not ended; the same picture with the bit as without it
       for (const now of [300, 301, 330]) {

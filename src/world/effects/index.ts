@@ -47,7 +47,8 @@ import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons'
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
-import { huntArrow } from './hunt';
+import { huntArrow, huntMark } from './hunt';
+import { iceRing, iceShatter } from './maelstrom';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -335,14 +336,36 @@ export function shapeFacts(): ShapeFacts {
  * the shared pack since the sheets builder's f7e6cb2c (tests/world/effects/snares.test.ts holds both), and the
  * scene lists its circles on the ground (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS). The iron stays at the
  * plan's cap (game-plan/BALANCE-weapons.md l.1211 names the snares). A working look, as the others.
+ * THE PLAGUE MIRE HAS LEFT IT, base and the Drowned Fen together (RULE 24 (1) and (4), MY PICK, written in
+ * work/reports/effects_painter.md, as the Iron Snares left): its two pictures, the pool and the Fen's surface,
+ * stand in the shared pack since the sheets builder's f7e6cb2c, and the scene lists its circles among the ground
+ * looks, in the one capped layer (tests/world/effects/mire.test.ts holds both). The pool stays at the plan's cap
+ * (game-plan/BALANCE-weapons.md l.1211 names the Plague Mire's pools). A working look, as the others.
+ * THE COMET FLAIL HAS LEFT IT (RULE 24 (1) and (4), MY PICK, written in work/reports/effects_painter.md, as the
+ * Plague Mire left): its ten pictures (the ball, its wreath and the tail's eight pieces) stand in the shared pack
+ * since the sheets builder's f7e6cb2c, with the Flail's chain and the Fireball's own that it lays
+ * (tests/world/effects/comet.test.ts holds both). The comet is no ground look (game-plan/BALANCE-weapons.md
+ * l.1211 does not name it); inside a danger mark it is held down by the painter's word (l.1208). A working look,
+ * as the others.
+ * THE CATHEDRAL OF DAWN HAS LEFT IT (RULE 24 (1) and (4), MY PICK, written in work/reports/effects_painter.md, as
+ * the Comet Flail left): its one picture, the smoke, stands in the shared pack since the sheets builder's
+ * f7e6cb2c, and its beams are code alone (tests/world/effects/cathedral.test.ts holds both). The scene lists the
+ * smoke's circle on the ground, in the one capped layer, and the beams' boxes over the bodies. The smoke stays at
+ * the plan's cap (game-plan/BALANCE-weapons.md l.1211). A working look, as the others.
  * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
  * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
  * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
  * scene's row to come: until both stand, a bolt would be drawn as a sprung snare. The trap's frame stands in
  * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
  * (tests/world/effects/stormward.test.ts holds the wait).
+ * THE FROSTFIRE MAELSTROM HAS JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
+ * two rings are one kind of shape on the same steps and are told apart by the rules' words `ice` and `fire`
+ * alone (WeaponShape.what), which no shape says before the weapons builder's sha is main: until then its painter
+ * would lay nothing and the scene's stand-in would be gone with it. And the ice ring's two frames
+ * (`fx-horn/front-a`, `front-b`) stand in no pack before the sheets builder's next packing. It leaves in one
+ * sha with its test and a sheet of the game's own rings (tests/world/effects/maelstrom.test.ts holds the wait).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['plague_mire', 'comet_flail', 'cathedral_of_dawn', 'stormward_snares'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['stormward_snares', 'frostfire_maelstrom'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
@@ -411,6 +434,9 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     cathedralSmoke: (s) => cathedralSmoke(book, s, cathedralPartRadiusL(), cathedralTurnTicks(), settingNumber(CATHEDRAL_MOST_SETTING)),
     cathedralStar: (s) => cathedralStar(book, s),
     huntArrow: (s) => huntArrow(book, s, settingNumber(ARROW_PART_SETTING)),
+    huntMark: (s) => huntMark(s, settingNumber('weapon_ground_alpha_max')),
+    ice: (s) => iceRing(book, s),
+    shatter: (s) => iceShatter(book, s, proseNumber('status_icon_L')),
   }, effects, shapeFacts());
 }
 
@@ -467,7 +493,7 @@ export function trailPainter(book: FrameBook): WorldPainter {
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
-    gust: (s) => frostBreath(book, s, frostStagesOfTheData(), hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING))),
+    gust: (s) => frostBreath(book, s, frostStagesOfTheData()),
     wave: (s) => steelPulse(book, s, pulseRadiusL(), bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
