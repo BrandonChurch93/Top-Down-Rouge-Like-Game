@@ -2,6 +2,82 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 2: THE REST OF `src/sim/enemies/formation.ts` (l.84 to l.765: the measures, the aims, the giants' lanes, the file's march, its cue and its end)
+
+Written Dec 10, 2026, 7:29 AM MT (clock read). No line of a source file is changed in this piece: each mutant
+was written into `src/sim/enemies/formation.ts` by a script outside the clone, the tests run, and the file set
+back by `git checkout --` before the next (MEASURED at the end of each sweep: `git status` names no source
+file). Every sweep ran alone on the machine, nothing beside it.
+
+- THE MUTANTS: 316, made by a script, one change of one line each: a comparison moved by its edge or turned,
+  `&&` and `||` swapped, a sign turned, `*` made `/`, `+=` made `-=`, a `continue` or a `return` taken out.
+- THE FIRST PASS (MEASURED, 6:07:49 to 6:37:14 AM MT), against the five quick files of the rule
+  (`formation.test`, `formation.giant-call`, `formation.called`, `formation.giant.loop`, `formation.giant`,
+  all under `tests/sim/enemies/`): 236 killed, 80 lived.
+- THE SECOND PASS, the 80 against nine wider files (`tests/sim/enemies/formation.share`, `land-calls`,
+  `land-frame`, `land-rule-measures-by-name`, `tell-planted`; `tests/lands/la8/helper-files-ride`;
+  `tests/sim/boss/bombardier-la8-files`, `land-rule-real`; `tests/sim/director/file-budget`; MEASURED, 6:41:44
+  to 7:04:00 AM MT in two runs): 3 more killed, 77 live. NOT RUN in it: `tests/sim/boss/land-rule-stored.test.ts`
+  (66 s a mutant) and the rest of the suite.
+- WHAT THE 77 SHOWED (a hole of the tests, no fault found in the rule): the old scenes march every file WEST
+  with the knight on the floor's origin, and ask nearly every aim down the floor's x. A line wrong only on
+  the floor's y, only with the knight elsewhere, or only on a bound itself stood under them.
+- THE TESTS WRITTEN (two new files, no old test changed):
+  - `tests/sim/enemies/formation.edges.test.ts`, 12 tests, the file's march: the four bearings with the knight
+    off the origin; the release by length wherever the two stand, and the release length itself; a gone body;
+    the lower number of two new files in both list orders; a bearing that is an axis in one half only; a
+    called file under its cue; the end of a spent bracket and its guards; a blocked body's speed down x and
+    down y; level with the knight is past; a word that lacks a part (or is nothing) is no word; a file
+    numbered nought.
+  - `tests/sim/enemies/formation.aims.test.ts`, 14 tests, the aims: a giant's Ram counted on each of the four
+    axes and a lane back down the line or across it not counted; a second lane along the first for a Lancer
+    and for a giant on each axis; the giant denied with the card's count of lanes standing; a solid just
+    before the knight on x and on y, for the Lancer and the giant; the bounds themselves (the Cantor's and
+    the Lancer's sideways bound, the giant's sideways bound and far end, the PICK of the Lancer's walk); a
+    body's own shot in the air, and another's.
+- THE LAST PASS, the 75 of the 77 that are mine against the two new files (MEASURED, 7:24:28 to 7:28:08 AM
+  MT): 48 killed, 27 live.
+- SO: 287 of 316 killed; 29 live. Why each lives (STATED: my reading of the line, none run further):
+  - 2 are not mine to hold: l.118 and l.136 (`n < 0` made `n <= 0` in `fileMost` and `parallelLancers`), the
+    two reads the land rules' builder swaps by name (O1882, O2597). Left to him.
+  - 9 are the same program on the floor's axes (every axis has a 0 part, or CLOCKWISE is 1 or -1): l.234
+    `-`>`+`, l.340 `-`>`+`, l.343 `*`>`/`, l.417 `-`>`+`, l.458 `-`>`+`; l.343 `>=`>`>` and l.344 `<`>`<=`
+    (a tie of side and turn needs an axis and its opposite both legal: never); l.412 `>`>`>=` (differs only
+    for a Cantor standing on the knight); l.420 `>=`>`>` (at the near bound itself the walk's share cannot
+    pass the sideways bound).
+  - 2 are the same program by today's data: l.462 `along >= from` and `along > 0`, because
+    `giant_ram_from_L` is 0 (STATED: `src/data/views.json`, "overridden", pipeline/README.md l.97, addendum
+    010). If that number moves, the near end wants a test.
+  - 4 move only a bound of the machine's grain or a lane of no length: l.235 `<=`>`<`, `>=`>`>`, `*`>`/`;
+    l.253 the third `||` (an array that carries `id`, `x`, `y` of its own).
+  - 4 change the bag's word only, and no behaviour reads the change: l.454 (`lane` set where it was unset,
+    left where it was set, the axis given up either way), l.495 both (a gone giant and a body that is no
+    giant are looked at; what is written is read of neither), l.497 `||`>`&&` (a note with no axis is looked
+    at; its axis is given up already).
+  - 2 are the same program in the module's order: l.497 `<=`>`<` (the rule's tick runs before any aim is
+    asked on a tick, so no note is of that tick there); l.619 (`return` on no file: the loop below turns on
+    nothing and nothing stands after it, l.689 read).
+  - 3 need the world's tick 0: l.451 and l.516 (a giant's axis given on tick 0), l.673 (a body first in view
+    on tick 0).
+  - 2 are a tie of two bodies of one file level on its bearing: l.654, l.655 (the file's first and last).
+  - 1 is NOT HELD and I did not pin it: l.318, the owner's guard of `lanesInPlay` (`o.id === but ||` made
+    `&&`): it differs only for a body in a pattern that is neither the enemies' nor a giant. UNKNOWN whether
+    any hand of the game makes one; `formationInPlay`'s same guard is held.
+
+MEASURED after the tests were written, each alone: `npx tsc --noEmit` 7:28:15 to 7:28:37 AM MT, exit 1, 105
+lines, 0 outside `tests/world/effects` (as on main); the eight formation files with the scanners
+(`tests/no-clock`, `tests/engine-math`, `tests/tools/picks`, `tests/tools/picks-unnamed`, `tests/data/picks`,
+`tests/tools/skips`) 7:28:44 to 7:29:02 AM MT, exit 0, 14 files, 238 passed. NOT RUN: the whole `npm test`,
+the whole of `tests/sim/enemies/`, any ride, any build. `src/data/MANIFEST.json` does not move; no stored
+ride moves; no file outside `tests/sim/enemies/formation.*` and this report is touched. Free disk 5,061 MB.
+
+PICKS of this piece: none of the game. Two of the clock, each marked PICK in its file: the limit of a test
+of each new file (`EDGE_LIMIT_MS`, `AIMS_LIMIT_MS`: 240,000 ms, the least the lead's rule names).
+
+LENT at 7:24 AM MT to the data agent (his ask of 7:23, the keeper's row O2615): `fileOfCard()` of
+`src/sim/boss/bombardier-la8.ts` (its two reads by name, its comment, the import, COUNT_WORDS), on one head
+of his; I write no line of that file until his sha is in.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE (the lead's ld8x of 5:43 AM MT, Dec 10, 2026). PIECE 1: `called` AND `wayThrough` OF `src/sim/enemies/formation.ts`
 
 Written Dec 10, 2026, 6:06 AM MT (clock read). No line of a source file is changed in this piece: each mutant
