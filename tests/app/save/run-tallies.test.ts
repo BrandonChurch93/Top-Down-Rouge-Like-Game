@@ -138,3 +138,51 @@ describe('the ride\'s record carries the page\'s count of the ride', () => {
     }
   });
 });
+
+// OWED O2722 (game-plan/GAME-PLAN-exact-rules.md l.99, G4: "Count rider kills committed through the terminal
+// tick for the run and lifetime tallies"; the achievements' table, Slayer of Hosts: "Lifetime true rider kills
+// under G4"). The kills by body are those of the Bestiary's bodies alone; the ride's every true kill is a
+// count of its own (`kills`), kept beside them so that a ride taken up again settles with the kills of before.
+describe('OWED O2722, G4 l.99: every true kill of the ride rides in its record beside the kills by body', () => {
+  /** A count of this file's own: more true kills than kills of the Bestiary's bodies. */
+  const more = (): RideTallies => { const t = tallies(); return { ...t, kills: Object.values(t.slain).reduce((sum, n) => sum + n, 0) + 1 }; };
+  /** True kills of no body of the Bestiary alone. */
+  const alone = (): RideTallies => ({ slain: {}, kills: more().kills! });
+
+  it('told, it is written by the next checkpoint and by the hiding, and a page opened again on the store reads it', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(more());
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready(saves.run()).tallies.kills).toBe(more().kills);
+    expect(ready((await again(store)).run()).tallies).toEqual(more());
+    const other = lastingStore();
+    const hidden = await begun(other.door());
+    hidden.saves.counted(more());
+    await hidden.saves.leave(hidden.sim.saved(), 'background');
+    expect(ready((await again(other)).run()).tallies).toEqual(more());
+  });
+
+  it('true kills of no body of the Bestiary are a count too: the key is written for them alone', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(alone());
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready((await again(store)).run()).tallies).toEqual(alone());
+  });
+
+  it('a record with the kills by body and no count of every kill (a record of before) reads without one', () => {
+    const read = ready(readRun(runBody('ride', 'pause', newRide().saved(), rules, tallies()), rules)).tallies;
+    expect(read).toEqual(tallies());
+    expect('kills' in read, 'no count is made up for it').toBe(false);
+  });
+
+  it('H9 l.135: a count of every kill that is no whole count of one or more is a record that does not read whole', () => {
+    const whole = JSON.parse(runBody('ride', 'pause', newRide().saved(), rules, more())) as Record<string, unknown>;
+    expect(ready(readRun(JSON.stringify(whole), rules)).tallies).toEqual(more());
+    for (const bad of [null, [], 'many', -1, 1 / 2, 0, {}]) {
+      const read = readRun(JSON.stringify({ ...whole, tallies: { ...tallies(), kills: bad } }), rules);
+      expect(read.kind, JSON.stringify(bad)).toBe('corrupt');
+    }
+  });
+});
