@@ -26,8 +26,22 @@
 // SAID IN THE LOG, held by no expect: each named elite that came, the second of the ride it came in, how long
 // the rider stood nearer than every least range of his cards, and each card he began.
 // No number of the game is typed: the level is found, the ranges are read by their keys.
+//
+// THE THREE OTHERS OF THE KEEPER'S ROW O2550 (the second describe; "three more named elites play one opening
+// card and then none to a knight who stands on them, on the real loop: the Elder Briar Witch, the Obsidian
+// Scarab-Guard and the Armillary Countess ... a probe of the elites' builder, held by no test, STATED"; the
+// lead's rule: "a figure of a builders own probe is STATED until a test holds it"). Each of the three, as the
+// Houndmaster above: the first level of the data that sends him, the real modules (createSim, buildModules;
+// no guards of the bed: the Houndmaster's rides above are under them), kept alive, the bed's first seed, a
+// view of 1 BY NAME, THE KNIGHT AT THE FEET alone, from the level's first step to the tick the elite is
+// gone, or to a minute after he came (WATCH_S, a length of the test's own, no number of the game).
+// HELD: he comes; the knight does come nearer than every least range of his cards; no card that names a
+// least range begins with the rider nearer than it (the plan's When, with the slack named above).
+// SAID IN THE LOG, held by no expect (the lead, Dec 9, 2026, 10:52 PM MT: "No cure: the game does what the
+// plans lines say"; a count held here would hold a thing the play review may change): each card he began,
+// the askings the rider stood at his feet, and those of them on which he played no card.
 import { describe, expect, it } from 'vitest';
-import { STEER_GRID, ZOOM_NONE, levelId, ticksOf } from '../../../../src/sim/index';
+import { STEER_GRID, ZOOM_NONE, buildModules, createSim, levelId, ticksOf } from '../../../../src/sim/index';
 import type { InputBody, LevelData, RunStart, State } from '../../../../src/sim/index';
 import { loanAt } from '../../../../src/sim/cards/index';
 import { eliteSlotBodies } from '../../../../src/sim/director/index';
@@ -49,8 +63,12 @@ const FIRST = 0;
 const SECOND = 1;
 /** The seconds of a minute, to say a tick as a clock. */
 const MINUTE_S = 60;
-/** The elite of this file. */
+/** The elite of this file's first describe. */
 const HOUNDMASTER = 'Houndmaster';
+/** The three others of the row O2550, by the names the plan gives them (game-plan/ENEMIES-elites.md, their headings). */
+const THREE = ['Elder Briar Witch', 'Obsidian Scarab-Guard', 'Armillary Countess'] as const;
+/** How long one of the three is watched from the tick he came, in seconds: a length of the test's own, no number of the game. */
+const WATCH_S = MINUTE_S;
 
 /** The sixteen by the bed's plays ("<card>, <elite>"): each elite's body id and his cards' headings. */
 const HEADINGS = PLAYS.map((p) => p.heading);
@@ -118,15 +136,21 @@ function clockOf(tick: number): string {
   return `${Math.floor(s / MINUTE_S)}:${String(s % MINUTE_S).padStart(2, '0')}`;
 }
 
-/** The level he first comes on: the first of the data's levels, in their order, one of whose elite slots the director's reading of the plan gives to him as a named body. */
-function levelOfHis(): LevelData {
+/** The level an elite first comes on: the first of the data's levels, in their order, one of whose elite slots the director's reading of the plan gives to him as a named body. */
+function levelOf(elite: string): LevelData {
   for (const land of data.tables.levels) {
     for (const row of land.levels) {
       const level = data.level(levelId({ land: land.number, level: row.level }));
-      if (eliteSlotBodies(level.landCode, level.level).some((slot) => slot.named && slot.name === HOUNDMASTER)) return level;
+      if (eliteSlotBodies(level.landCode, level.level).some((slot) => slot.named && slot.name === elite)) return level;
     }
   }
-  throw new Error(`No level of the data sends the ${HOUNDMASTER}`);
+  throw new Error(`No level of the data sends the ${elite}`);
+}
+const levelOfHis = (): LevelData => levelOf(HOUNDMASTER);
+
+/** What a ride says of a named elite it saw: one line of the log, in the words of the first describe's. */
+function sayOf(s: Seen): string {
+  return `${s.elite}, seen from ${clockOf(s.from)} (tick ${s.from}) to ${clockOf(s.to)} (tick ${s.to}); the rider no nearer than ${s.nearest.toFixed(2)} L of him; nearer than every least range of his cards (${feetOf(s.elite)} L) on ${s.atFeet} askings, on ${s.idleAtFeet} of them no card of his under way; his cards: ${s.casts.length === NONE ? 'NONE' : s.casts.map((c) => `${nameOf(c.card)} at ${clockOf(c.since)} (tick ${c.since}; the rider ${c.away.toFixed(2)} L of him)`).join(', ')}`;
 }
 
 describe(`a knight at the ${HOUNDMASTER}'s feet on the real loop, on the level he first comes on (ENEMIES-elites.md l.74, l.85; ENEMIES-behaviours.md l.676 to l.684)`, () => {
@@ -152,6 +176,46 @@ describe(`a knight at the ${HOUNDMASTER}'s feet on the real loop, on the level h
         }
       }
       if (who === 'the knight at the feet') expect(his.reduce((sum, s) => sum + s.atFeet, NONE), `askings with the rider nearer than ${feetOf(HOUNDMASTER)} L of the ${HOUNDMASTER}`).toBeGreaterThan(NONE);
+    }, LIMIT_MS);
+  }
+});
+
+describe('the three others of the row O2550: a knight at the feet of the Elder Briar Witch, the Obsidian Scarab-Guard and the Armillary Countess on the real loop, each on the level he first comes on (ENEMIES-elites.md, each card\'s When)', () => {
+  for (const elite of THREE) {
+    it(`MEASURE, the knight at the feet of the ${elite}: he comes; the knight comes nearer than every least range of his cards; no card that names a least range begins with the rider nearer than it; what he played is said in the log`, () => {
+      const level = levelOf(elite);
+      const begin: RunStart = { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
+      // The loop's bound, as the bed's own cap: so many of the level's lengths, in steps.
+      const cap = CAP_LENGTHS * ticksOf(level.lengthS);
+      const watch = ticksOf(WATCH_S);
+      const watcher = new Watcher('the knight at the feet');
+      const sim = createSim(begin, SEED, 'computer', buildModules());
+      const state = sim.state;
+      const hisOf = (): Seen[] => [...watcher.seen.values()].filter((s) => s.elite === elite);
+      const onField = (): boolean => state.enemies.some((e) => e.form === 'namedElite' && !e.gone && BODY_NAMES.get(e.body as string) === elite);
+      let steps = NONE;
+      let why = 'the cap';
+      while (steps < cap) {
+        if (state.run.end !== null) { why = `the ride's end (${state.run.end.route})`; break; }
+        sim.step(watcher.inputs(state));
+        steps += 1;
+        const his = hisOf();
+        if (his.length === NONE) continue;
+        if (!onField()) { why = 'he is gone'; break; }
+        if (state.clock.tick - Math.min(...his.map((s) => s.from)) >= watch) { why = `${WATCH_S} s after he came`; break; }
+      }
+      const his = hisOf();
+      const all = [...watcher.seen.values()];
+      console.log(`MEASURE O2550, the knight at the feet on ${level.id}, seed ${SEED}, a view of 1: ${steps} steps of a cap of ${cap}, to tick ${state.clock.tick} (${clockOf(state.clock.tick)}), stopped by ${why}; ${all.length} named elites:\n  ${all.map(sayOf).join('\n  ')}`);
+      expect(his.length, `${elite}s on ${level.id}`).toBeGreaterThan(NONE);
+      const stride = data.number('knight_ride_speed_L_s') / data.stepHz;
+      for (const s of all) {
+        for (const c of s.casts) {
+          if (least(c.card) > NONE) expect(c.away, `${c.card} begun on tick ${c.since}, seen on ${c.seen}: the rider no nearer than its least range`).toBeGreaterThanOrEqual(least(c.card) - stride * (c.seen - c.since + 1));
+        }
+      }
+      expect(feetOf(elite), `the least of the least ranges the ${elite}'s cards name`).toBeGreaterThan(NONE);
+      expect(his.reduce((sum, s) => sum + s.atFeet, NONE), `askings with the rider nearer than ${feetOf(elite)} L of the ${elite}`).toBeGreaterThan(NONE);
     }, LIMIT_MS);
   }
 });

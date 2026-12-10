@@ -2,6 +2,34 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 63: the probe of row O2550 held as a measure on the real loop (Dec 10, 2026, 8:03 AM MT, clock read)
+
+WHY: the keeper's row O2550 stood on a probe of mine, STATED ("three more named elites play one opening card
+and then none to a knight who stands on them, on the real loop"); the lead's rule: a figure of a builder's
+own probe is STATED until a test holds it. No rule moves; the lead's word of Dec 9, 10:52 PM stands ("No
+cure: the game does what the plans lines say"), and the row stays under him for the play review.
+WHAT: tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts, a second describe, three tests: the
+Elder Briar Witch, the Obsidian Scarab-Guard and the Armillary Countess, each on the first level of the data
+that sends him (found by the director's own reading: LA2.2, LA4.1, LA7.2), the real modules, kept alive,
+the bed's first seed, a view of 1 by name, the knight at the feet, to the tick the elite is gone or a
+minute after he came. The Houndmaster's two tests are as they were (`levelOfHis` now asks `levelOf`).
+HELD: he comes; the knight comes nearer than every least range of his cards; no card that names a least
+range begins with the rider nearer than it. SAID IN THE LOG, held by no expect: what he played.
+WHAT A PLAYER SEES of this head: nothing; it is a measure.
+MEASURED 7:58:14 to 7:58:50 AM, the three alone (`-t O2550`): 3 passed, 2 skipped by the filter. The log:
+| elite, level | on the field | his cards | askings at his feet | of them with no card under way |
+|---|---|---|---|---|
+| Elder Briar Witch, LA2.2 | 1:30 to 1:52 (tick 5400 to 6755), then gone | 1: Crossed Hex-Wands at tick 5478, the rider 3.34 L of him | 1297 | 1220 |
+| Obsidian Scarab-Guard, LA4.1 | 1:30 to 1:55 (tick 5400 to 6905), then gone | 1: Obsidian Lance-Charge at tick 5471, the rider 2.24 L | 1436 | 1341 |
+| Armillary Countess, LA7.2 | 1:30 to 2:06 (tick 5400 to 7602), then gone | 1: Fairy Ring Snare at tick 5457, the rider 4.91 L | 2160 | 2071 |
+So each of the three plays ONE card, begun before the knight reached him, and none after it to his end, 22
+to 36 seconds later, with the knight on him: the probe's line, now MEASURED. An asking is a step of the
+ride, a step under a hand among them.
+MEASURED 7:59:01 to 8:03:17 AM, alone, niced: tests/sim/enemies/elites with tests/data/elite-summons.test.ts
+and tests/engine-math.test.ts: 66 files passed, 2,817 tests passed, 0 failed, 1 skipped (glamour-pair, its
+rows in the list). tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+NOT RUN: the whole npm test, npm run build. PICKS: 0 new (the watch of a minute is a length of the test).
+
 ## ELITES 62: nine rows lent to me by other owners, tests and readings alone (Dec 10, 2026, 7:55 AM MT, clock read)
 
 Nothing of src/ and nothing of my own folders moved in these rows; this head adds this entry alone over
