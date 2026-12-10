@@ -1,5 +1,49 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 12:12 PM MT: THE MOUNT'S FIRE TRAIL, ITS ENDS AND ITS TURNS (O2740): a working look, built on the lead's order of 11:13 AM; no take; head 8a689c71 and this entry's commit over it
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ since my last entry: the lead, 11:13 AM (fx60: 0b4180d0 in the place of d014ab7b; THE TRAIL sooner, "build it now as a working look (soft ends on the first and last stamp of a run, the notch filled, the failing test first; the piece cut from the takes original, no new take) and ask the sheets builder for the packing in one line"); the keeper, 11:35 AM (rev 254: O2740 the trail, mine, now; O2741 to O2746 after the look sample); the prober, 11:58 AM (GIT_NO_LAZY_FETCH=1 before every git call that is not a fetch, a pull, a push or a checkout I mean). SENT before this entry: one line to the landing builder and one to the keeper (by 11:15 AM).
+
+WHAT WAS BUILT, in the order of the commits (all on `agent/world-effects-looks`, over the handed 0b4180d0; main is not merged into it):
+- `253232100` RED, the failing test first: `tests/world/effects/trail-ends.test.ts` (STATED from my run of 11:36 AM, not run again: 7 of 21 red there), eleven pieces cut by `assets-src/fx-trail/cut_ends.py`, `part.json` naming them, the row of ASSETS.md, the section of RECIPE.md.
+- `bc7b0dd1` GREEN: `trailFire` (`src/world/effects/mutations.ts`) lays a soft frame at an end no stamp joins, the mend over it when a stamp joins later, and at a turn the free half, the inner triangle and the outer wedge, each only where no length lies and each at what the ground's cap leaves there.
+- `8a689c71`: the inner triangle begins 2.5 px inside its line, and the test's rounding is two 255ths as in its failing form (bc7b0dd1 had raised it to three to pass: taken back, said in the commit).
+- this entry's commit: the leaves, `assets-src/fx-trail/ends_sheet.py`, this record.
+
+MEASURED on 8a689c71 (12:10 PM): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/parts`: 74 files, 1,160 passed / 0 failed / 0 skipped, 5 expected failures; `node tools/build.mjs` exit 0. `node tools/marks.mjs` exit 0 on bc7b0dd1's tree (ASSETS.md moved there and not since). `src/data/MANIFEST.json` NOT moved. No stored ride moves: the painter reads the state and changes nothing in it; no file of src/sim, src/scenes or src/capture is touched. The whole `npm test` was not run (the lead's rule).
+
+MY PICKS, each with its reason (rule 24 (1): inside my piece; none is a number of the game):
+1. THE SOFT END LIES INSIDE THE LAST STAMP, over the end third of its length (`cut_ends.py` END_SHARE). Reason: the painter draws only where the rules list a stamp, and a piece laid past the stamp's end would be drawn where the next stamp will lie and be capped against itself. What it costs is said under the faults.
+2. A MEND, because the painter cannot look ahead: a stamp is laid soft before it can know that a next stamp joins it; the one that joins lays the mend over that end. A run is whole at its joints whichever way about the scene lists it (the test rides both orders).
+3. THE FIVE SOFT AND MEND PIECES KEEP THE TRAIL'S OWN BOX (four px kept at one or two 255ths). Reason, MEASURED: the packer trims each frame to its own paint and scales from that box; trimmed to other boxes the pieces lay a part of a px off the picture they mend.
+4. THE MEND IS LOWERED where the packer's sharpening would make soft and mend more than the trail's frame (MEASURED, `pieces/ends.json`: 6 rounds; 386 px of mend-a, the most 16 of 255; 448 px of mend-b, the most 24 of 255; 0.0008 of each mend's paint). `assets-src/fx-trail/over_on_the_pack.mjs` reads the packer's own frames; `cut_ends.py` needs node for it.
+5. THE OUTER WEDGE is laid of right triangles of 22.5 degrees in mirrored pairs (`TRAIL_ENDS.fanDeg`, read by the test from ends.json). Reason: a frame's hard edge then lies on a stamp's end line and a slant on a slant; the first form (isosceles fans of 15 degrees) left fringes over the cap. The corner of a pair reaches 8 parts in a hundred past a round end.
+6. SLOPES, NO STEPS, at every cut edge of a turn's piece, and at most 240 of 255 of alpha in them. Reason, MEASURED: the packer's filter turns a step into ripples that reach over the line.
+7. THE TEST READS A PICTURE BETWEEN ITS FOUR PX, as a screen reads a sheet. Reason: read at the nearest px it passed places a screen would draw over the cap.
+8. THE STILLS' RIDE: the Fireball as the starter on Borderland Keep level 1, the ride of my arsenal leaves (`out/work/arsenal/rides/fireball-la1-1-wide.json`), steps 393 (the fault as first seen), 1,100 (a long run with a slight turn) and 1,600 (a sharp turn). Steps 700 and 2,400 were made and read too and are not kept as leaves (the same two things again).
+
+THE LEAVES (`assets-src/fx-trail/proof/`, made by `ends_sheet.py`, which stops when the two stills of a step are equal px for px, and measures the place it shows on the stills themselves: the box of every px that differs; the facts in `proof/ends-sheet.json`):
+- `Dusk Knight - The mounts fire trail, its ends and turns, before and after, step 393, Borderland Keep level 1, the computer, true size and 3 times - main 57b00891 - 2634x1283.png` (719,370 B): MEASURED 9,799 px differ, the most by 75 of 255, box x 921 to 1304, y 448 to 659.
+- `... step 1100 ... - main 57b00891 - 2334x1762.png` (878,679 B): MEASURED 11,537 px differ, the most by 70, box x 980 to 1313, y 577 to 902.
+- `... step 1600 ... - main 57b00891 - 1626x1792.png` (663,802 B): MEASURED 11,701 px differ, the most by 70, box x 923 to 1138, y 246 to 567.
+BEFORE is the game's own page of 8a689c71 (clean) with the pack as it stands: the pack holds none of the eleven frames, so the painter lays the trail as it did. AFTER is the same head with the eleven frames laid as sheets more of the common pack by the packer's own hands (`assets-src/fx-falcon/sheet_pack.mjs`, on a local trial that was never pushed and is removed; the page is DIRTY by that scratch and the leaf says so). The game draws the cure only when the sheets builder has packed the part: asked of him in one line.
+
+WHAT A FRESH EYE WOULD FAULT ON THE AFTER, by the kinds of kit/FAULTS.md (no number is given):
+- visible seam or edge: at a turn the white-hot line of each stamp stops at the joint and the filled piece between carries none of its own; at the sharp turn of step 1,600 a short pale stroke of the free half's seam lies across the fill. The long sides of the band are still nearly straight.
+- stretched or smeared surface: the pieces of a turn are the band's own px squeezed into small places; at 3 times the fill reads softer than the bands beside it.
+- flat or plastic material, and does not match the approved picture: under the ground's cap the whole trail stays a warm stain and not the bright band with flame tongues of MU5-6 (as before this cure; the cap is ruled).
+- one thing reads as another (the cost of pick 1): the picture now ends short of the place where the rules' capsule still hurts a foe by the soft third of the last stamp and the capsule's round end (half a band), where before it ended short by the round end alone. STATED from the code; not measured on a still.
+- flicker or pop, motion: UNKNOWN. No film was made and nothing was read in motion: when the oldest stamp dies the next one's end turns soft in one tick.
+NOT SHOWN: the wider bands of Blazing Hooves and Scorched Earth (the ride does not reach them); the other three windows; `flashing` reduced and off in a still (the test rides both words: the light is not laid on an end or a mend, the paint stays).
+
+THE TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new. Working minutes: 10,660.
+
+NOT DONE (my order): the wider bands and the other three windows of the trail (after the sheets builder has packed the part); the Fireball on the iPad and the sideways phone, the Bell's other windows, the shatters in the other three windows (each after the scene builder's head lands); after the look sample: the spurts that hang in the air (first), the turn's white line and the trail's straight sides, the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim (O2590), the heal's motes (O2735), O2741 to O2746.
+
 ## Dec 10, 2026, 11:10 AM MT: THE ARSENAL AS THE GAME DRAWS IT IN THE FIRST MINUTES: each of the eighteen weapons as the starter on Borderland Keep level 1, the cell beside the rules' own shapes (two leaves and one close picture, no take, no code of the game); A FAULT OF THE FIRST SECONDS IN MY OWN PART: the mount's fire trail
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
