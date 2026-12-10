@@ -1,5 +1,59 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 2:14 AM MT: THE STORMWARD SNARES OFF THE LIST OF LOOKS THAT WAIT (the keeper's row O2557): main 817cc4b7 merged under, a failing test first, the cure, FOUR LEAVES OF THE GAME'S OWN STILLS; ONE HEAD FOR THE ROUND AFTER C
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged before Brandon has approved the look sample.
+
+WHAT THE HEAD HOLDS over the taken 5a375045 (round C), in order:
+- 784af055, 77696883 (the record alone), fa7bbea2 (one clause of tests/world/effects/shots.test.ts on the knife's point, the entry below: my pick NO CURE).
+- 4afcd510: main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 merged under (merge, no rebase, no force).
+- fa459007: RED. tests/world/effects/stormward.test.ts and weapons.test.ts ask that the look is off the list and in the game's register; 2 failed of 36 as committed (STATED: from that commit's own message, not run again).
+- f2472e64: GREEN. src/world/effects/index.ts: `WAITS_ON_A_LOOK` holds the Frostfire Maelstrom alone. parts/PARTS.json by `pipeline/parts.mjs --state` (weapon_effect:stormward_snares=built; weapon:plague_mire, fusion:cathedral_of_dawn, fusion:comet_flail, fusion:stormward_snares =built, which main's tests/tools/parts-rule.test.ts asks of the merged tree).
+- 62b45da3: assets-src/fx-falcon/falcon_ride.mjs (the scan writes a shape's `what`) and assets-src/fx-snare/stormward_moments.py. No file of the game.
+- 1439f84a: assets-src/fx-snare/stormward_sheet.py, the four leaves, the measures file, the recipe. No file of the game.
+- this entry (the record alone).
+So the code of the game in this piece is ONE line of a list and its comment; the look itself is the Iron Snares' painter for the trap and the Thunder Bell's for the bolt (weapons.ts, the line of STORMWARD_SNARES), both built before and both from the pack main holds.
+
+WHY IT COULD LEAVE THE LIST (my pick, RULE 24 (1)): both things it waited on stand on main 817cc4b7: the rules write `bolt` on the bolt's circle and the scene hands the word on and lays a waiting snare on the ground, a sprung one over the bodies. THE MAELSTROM STAYS: main's pack holds no `fx-horn/front-a` nor `front-b`; they come with the sheets' builder's 95c99a0e. So the scene's stand-in `level.weapon.trace` stays until the Maelstrom leaves too.
+
+MEASURED at 2:13 AM on 1439f84a (the head but for this entry), ONE job at a time, NOT the whole npm test:
+- the quick list with tests/world/effects (66 files): 1,076 passed / 0 failed / 0 skipped, 5 expected fail; `node tools/skips.mjs --check` exit 0.
+- 18 other files that read my folders: 206 / 0 / 0. Six readers (marks, assets-rows, rights, items, gate2, parts-rule): 198 / 0 / 0.
+- tsc exit 0; build exit 0 (1010 files, 152.40 MiB); `node tools/marks.mjs` exit 0 (1180 pictures); `node pipeline/parts.mjs --check` exit 0 (built 302, stand-in 1997, fallback 11).
+- src/data: no line differs from main 817cc4b7 (git diff, 0 lines): MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. src/world/effects/held-by.json not moved since 5a375045. parts/PARTS.json MOVES.
+- NOT RUN: the whole npm test; the real loop; any test of a folder not named above. The known red of main (tests/world/bodies/ice-phial.test.ts l.90, the bodies' builder's) is not in what I ran.
+
+THE SHEET (four leaves, each 3256x3112, JPG, under 3,000,000 B, in assets-src/fx-snare/proof/; the measures in stormward-in-game.measures.json): the darkest floor (LA1.1) and the palest paving (LA1.5), the computer (wide) and the upright phone, each window's own pixels at no other scale; three rows a leaf (alone, in a crowd, in a foe's danger mark), seven steps of one snare's life a row; under each cell the band about the bolt's foot, each pixel three times. The stills are of head 62b45da3 as committed with a clean tree, built from it; the two commits after it move no file of the game. The rides are the real rules with the fusion from the start, seed 20261202, kept choices, and clear their levels (read from the four replays' ends: route `clear`).
+MEASURED by the script on the stills themselves, before it wrote a leaf:
+- 84 cells, none equal to another pixel for pixel; each unlike its twin with no look, the fewest pixels that differ 4,018.
+- the trap, armed (12 pictures): the middle of what the snares lay in the rules' circle against the rules' place: worst 7.55 px, mean 2.84 px (0 wanted). 0 of 12 named faint or covered by the script's own bound (a third of the iron's solid paint).
+- the bolt's foot across against the rules' place of the bolt (36 pictures): worst 4.89 px, mean 1.90 px (0 wanted). The strike alone, the bolt gone (12): worst 5.64 px, mean 2.37 px (0 wanted). The bolt whole (12): its top over the place less the height the painter lays it at: +1.1 to +3.0 px (0 wanted).
+- before a snap, 24 of 24 pictures hold no pixel of a bolt.
+- armed, the mean change of a pixel in the rules' circle against the twin: 6.6 to 17.5 of 255 on the darkest floor, 7.8 to 19.4 on the palest paving.
+WHY THE OFFSETS ARE NOT 0, STATED and not measured: the middle is taken of the pixels SEEN, and a body, a gem, a number or another weapon's paint over a part of the iron or the strike moves it; the larger offsets stand where fewer pixels are seen. I did not prove it picture by picture.
+
+MY OWN LIST OF FAULTS, what a fresh eye would fault, by the kinds of kit/FAULTS.md; no number given. LOOKED AT BY EYE: the header of two leaves and 25 of the 84 cells (the darkest floor: the row alone on the computer whole, four cells in a mark on the computer, four in a crowd on the phone; the palest paving: four cells alone on the phone, four in a mark and two alone on the computer). The other 59 cells are measured and NOT looked at.
+1. ONE THING READS AS ANOTHER, or as nothing: THE WAITING SNARE IS HARD TO FIND. On the grass it is a pale grey ring low against the floor; on the palest paving inside a foe's mark I could not find it in the cell at all though the script counts its pixels; in a crowd it lies under gems and numbers. A quarter into its tell it is fainter still. Cause: the plan's cap of the ground iron (0.35; the lead's fx29: it STANDS) and, in a mark, the plan's hold (BALANCE-weapons.md l.1208). MY PICK: no cure by me; it is the Iron Snares' question already going to Brandon with the look sample (the leaf of the iron at the cap beside the offer, fx30).
+2. VISIBLE SEAM OR EDGE: the strike at the foe's feet is a round disc with a hard bright rim; once the bolt is gone it stands as a hollow ring, and reads as a glass bubble more than as a strike. It is the Thunder Bell's piece and the Bell shows the same. MY PICK: a cure in the piece's fall-off, by code, with the Bell's row; not before the look sample.
+3. BLURRY WHERE IT SHOULD BE SHARP, and DOES NOT MATCH: the bolt and its strike are smooth soft light beside pixel-sharp bodies and ground; in the enlarged band the difference is plain. The Bell's again. MY PICK: with fault 2.
+4. FLICKER OR POP (on stills alone; the look moving was NOT looked at): the bolt is turned over between the 1st and 2nd step and is gone by the 3rd; the whole strike is six ticks. On the phone, in a crowd, the turned bolt's top curls into a loop. Whether it pops or reads as lightning in motion is UNKNOWN.
+5. ONE THING READS AS ANOTHER, in a crowd: the strike stands among white puffs of the dying, hit sparks and damage numbers, and the numbers lie over it (the scene's order); what the snare did and what another weapon did is not told apart there.
+6. In a foe's danger mark the bolt is still a bright blue-white over the mark, held down as the plan says; the mark's edge and fill stayed readable to my eye in the eight cells I looked at. Not a fault found; said because the row asks it.
+NOT SHOWN, so not faulted: the bolt on the tick it is born; the strike at 0.8 of its life; the iPad and the sideways phone; motion; sound.
+
+PICKS of this piece (each also where it is built):
+- the Stormward Snares leave `WAITS_ON_A_LOOK`; the Maelstrom stays (src/world/effects/index.ts, the comment over the list).
+- the sheet's picks are in assets-src/fx-snare/RECIPE.md, its last section: the snap's 1st, 2nd, 3rd and 5th step; the cell 460 by 480; the band 100 px three times; SEEN 12; the bolt matched to its snare as the nearest bolt born on the snap's tick (STATED).
+- the knife's point: no cure (the entry below).
+
+THE MACHINE'S STOP OF 1:27 TO 1:58 AM WAS MY FAULT (read from my own log): a scratch for the second twin left `stormwardOf` unused, the build failed at tsc, my script went on, and each of two page jobs then started its own build: two builds with tsc at once. The cure, held since: the script stops at a failed build and puts the file back; ONE job at a time; no more than 300 MB in /dev/shm beside the browser. The lead's fx48 took the picks.
+
+WHAT STAYS OPEN, mine: the Maelstrom off the list when 95c99a0e is main, then a line to the scene's builder that `level.weapon.trace` can leave; the game's leaves of the Hunt's mark, the shards and the pennant's barbs when the weapons' 4fe61d6b and the scene's 0b50959b stand under one tree; the comment of src/world/effects/stones.ts l.81 turned when the contract's 9ebb8d3f is main; faults 2 and 3 with the Bell's row. Not mine: the sight glint is laid by the bodies' builder (fx46); I answer him on its arguments.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 12:55 AM MT: THE KNIFE'S POINT BEYOND ITS MARK'S END AT A WALL (the boss roles' builder's row, 12:52 AM): MY PICK, NO CURE; ONE CLAUSE THAT HOLDS WHERE THE POINT STANDS; NOT A HAND-IN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
