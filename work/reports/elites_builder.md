@@ -2,6 +2,60 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 59: the knight at the Houndmaster's feet on the real loop, measured on the level he first comes on (Dec 9, 2026, 11:19 PM MT, clock read)
+
+My own pick among my open rows (the lead, 11:04 PM MT: "NEXT by your own pick among your open rows"). It closes
+the UNKNOWN of the Houndmaster's row beside O2499: whether a first player meets him early, and what a knight
+who rides at him meets. No src in this sha; no cure (the lead, 10:52 PM MT: "No cure: the game does what the
+plans lines say").
+
+NEW: tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts, 2 tests, each with its own limit of
+480,000 ms. The level is not typed: the first level of the data one of whose elite slots the director's reading
+of the plan (eliteSlotBodies; game-plan/ENEMIES-behaviours.md l.676 to l.684) gives to the Houndmaster as a
+named body; on this data LA1.2. The ride is the bed's (start with the level's id and loan, keptAlive, a view of
+1 by name ZOOM_NONE, the bed's guards at every tick, the bed's first seed 20261202, a cap of two lengths of the
+level). Two riders: the bed's fighter as he is, and the same fighter who steers at the nearest named elite
+while one is on the field (round a solid by the bed's clearSteer).
+HELD: the ride ends by a Clear with no fault; the Houndmaster comes; no card that names a least range begins
+with the rider nearer than it (less a stride a tick seen late); of the knight at the feet, that he does come
+nearer than every least range of the Houndmaster's cards. The rest is said in the log and held by no expect.
+
+MEASURED, the file alone, niced, twice with the same log lines (11:11 to 11:14 PM MT, and after the level was
+made a found one 11:15 to 11:19 PM MT): 1 file, 2 passed, 0 failed, 0 skipped. tsc --noEmit exit 0 before each.
+- THE KNIGHT AT THE FEET, LA1.2: 40,054 steps, the end clear, faults 0. The Houndmaster is seen from 1:30
+  (tick 5400) to 1:49 (tick 6553), 19 seconds, and plays ONE card: Kennel Call at 1:30 with the rider 4.08 L
+  of him, as the knight rides in. After it the rider is nearer than 1.2 L of him (the least range of the
+  Chain-Collar Lash, the lesser of his two) on 1,076 askings, and on 1,009 of them no card of his is under
+  way. He plays no Lash and no second Call before he dies.
+- THE FIGHTER, LA1.2: 39,917 steps, the end clear, faults 0. The Houndmaster is seen from 1:30 to 2:18 (tick
+  8335), 48 seconds, and plays twelve cards (five Kennel Calls, seven Chain-Collar Lashes), each begun with
+  the rider 2.57 to 4.95 L of him. The fighter too is nearer than 1.2 L on 471 askings, 456 of them with no
+  card under way.
+- In both rides the Ironclad Captain comes second, from 6:35 or 6:36, and plays to a rider at 0.04 to 0.07 L
+  of him (Heavy Cleave, Shield-Wall Rally): no card of his names a least range.
+WHAT IT SAYS FOR THE PLAY REVIEW (my reading, not a rule): on Level 2 of the first land, a minute and a half
+in, a knight who rides onto the Houndmaster meets his opening Call and then nothing of his own; the hounds of
+that Call and the level's bodies still come. The plan's lines are done as written (ENEMIES-elites.md l.74
+Kennel Call "between 2.20 and 5.00 L", l.85 Chain-Collar Lash "within 1.20 to 3.40 L"). The same stands on the
+bed for the Alpha Dire Wolf, the Elder Briar Witch, the Obsidian Scarab-Guard and the Armillary Countess
+(knight-at-the-feet.test.ts); those four are NOT ridden on the real loop at the feet here but for the
+Scarab-Guard on LA4.1 (a probe of 10:05 to 10:28 PM MT, held by no test).
+
+ALSO MEASURED, by a first form of this file that is NOT committed (11:06 to 11:09 PM MT, log only, STATED
+until a test holds it): on LA1.1, the same seed, both riders, the one named elite that comes is the Ironclad
+Captain (from 1:30); the Houndmaster does not come on Level 1, as the plan's slot row of Level 1 says. In that
+form the knight at the feet steered straight at the body and stood at 1.79 L of the Captain from 1:39 to 2:24
+(my reading: against a solid); the committed form goes round by clearSteer and on LA1.2 reaches both bodies
+(the least distance in the log reads 0.00 L). LA1.1 was not ridden again with clearSteer.
+
+NOT RED FIRST: a measure of what the game does by the plan's lines; no cure stands under it. If the plan's
+answer becomes a card for a knight at the feet, the 1,009 idle askings are the figure to turn into a held line.
+NOT RUN on this sha: the elites folder whole (62 files green at both views on 9a5d0378; this sha adds one test
+file and this record), Land 2, the whole npm test, npm run build, the bots, the stored rides; the new file at
+the data's own view of 0.75 (it lays its bed at a view of 1 by name); any seed but the bed's first.
+PICKS: 1. The knight at the feet is the bed's fighter with his steer turned at the nearest named elite (rule 24,
+a test's rider; ENEMIES-elites.md l.74, l.85).
+
 ## ELITES 58, fourth: the folder at both views on the head; the lead's word on the knight at the feet (11:00 PM MT Dec 9, clock read)
 
 No src and no test in this sha. On the tree of 227d9aa8, each run alone, niced:
