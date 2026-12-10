@@ -2,6 +2,31 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE TWO HEADS LAID BY THE SCREENS APP BUILDER; `resume` AND `abandon` WEIGHED (Dec 10, 2026, 3:45 AM MT)
+
+STATED by the screens app builder's mail of 3:43 AM, not run by me: my heads 6121c6af and 3a339687 are laid in
+b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa (agent/screens-t62-hands): the core's lines (719edaf4), the role lines
+(c4b4bfb5), tests/app/sound-lines.test.ts in its second form; his runs green (39 files, 377 passed; the page check
+only=live, page faults 0). MEASURED by me on b3eaf5ef: `git show b3eaf5ef:src/app/core.ts` holds
+`heard.deed(step.deed);` at l.1180 after `if (!done(step.deed)) return 'none';` and
+`destructive: [DELETE_ALL]` at l.488. Nothing more was run.
+
+HIS QUESTION: the scaffold builder's `resume` and `abandon` return from take() before done(), so `heard.deed` is
+not told of them. WEIGHED, STATED (the scaffold builder's core.ts NOT seen: it is not on b3eaf5ef and I found no
+line of his by name):
+- ABANDON: a signal is owed. game-plan/SOUND.md l.2213, U020 "Destructive confirm pressed", names
+  "menu.abandon.action `ABANDON`" and "menu.resume.discard_btn `DISCARD`". The map sounds
+  `app.destructiveConfirm` in the place of the press for a deed named in `destructive` (ofDeed; held by
+  tests/app/sound-signals.test.ts l.274). Two lines of core.ts, not mine: the deed's name into `destructive`, and
+  `heard.deed(step.deed);` before the early return where the deed was taken. Without them the press sounds as a
+  plain button of its role.
+- RESUME: nothing owed of the map (ofDeed gives null; the press sounds by its role, as RIDE does). SOUND.md
+  l.2200, U007 "A run begins", names "menu.resume.resume `RESUME`; menu.title.resume `RESUME`; Abandon and ride
+  (after its confirm)": that is the session's `sounds.runBegins(start)`, sent in begin(). UNKNOWN: whether his
+  resume road and abandon-and-ride pass through begin(), and whether runBegins is right for a ride put back
+  mid-level (the sound's owner's word).
+NOT RUN: anything for this weighing. No file of the game touched.
+
 ## A CONTROL'S ROLE READ OFF WHAT THE PAGE DREW (O73, O202), LENT TO THE SCREENS APP BUILDER (Dec 10, 2026, 2:59 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. Line
