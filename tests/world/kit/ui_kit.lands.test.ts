@@ -22,10 +22,13 @@
 // place of every carried file once the binder has named the land; the folder holds what its script writes and
 // nothing else. No code, size or name of a land is typed: the lands are the data's, the sizes are read from the
 // pictures, the carried files and the window rule.
+// NOT HELD HERE: that a copy is what the script makes of its take NOW. The record's hashes hold the take and the copy
+// byte for byte; the making itself needs python3 with Pillow, and a test that rides only where they answer is a place
+// not ridden (tools/skips.mjs). `python3 assets-src/ui-kit/lands/make.py --check` says it, and stands in the list the
+// kit's builder runs before every hand-in (assets-src/ui-kit/join/checks.sh).
 // NOT HELD HERE: a look. The copy is reduced and lossy (assets-src/ui-kit/lands/make.py); nobody has judged it in
 // its place. And the painting at the size the Land view, the World Map and Mount won name: it is no row of the
 // kit and waits on a hold by screen; no code names a land's own picture on the Land view yet.
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -209,12 +212,5 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
   it('holds in the folder what the script writes and nothing else', () => {
     expect(readdirSync(dir).sort()).toEqual([RECORD, SCRIPT, ...owed.map((code) => `${WHOLE}${code}${SHIPS_AS}`)].sort());
     expect(Object.keys(said()).sort()).toEqual(owed.map((code) => `${WHOLE}${code}${SHIPS_AS}`).sort());
-  });
-
-  const pillow = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
-  it.skipIf(!pillow)('the kit\'s own script finds every copy what its take gives now, where python3 with Pillow answers', () => {
-    const ran = spawnSync('python3', [join(dir, SCRIPT), '--check'], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
-    expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
-    expect(ran.stdout).not.toContain('WRONG');
   });
 });
