@@ -3248,3 +3248,15 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - NOT HELD: what the Freeze does to the body, its marks, its thaw, the immunity after it and the slow of a hard body (the Freeze's file); a lord, a helper, a part, a warded body; the drop chances (tests/sim/field/tactical.test.ts); the touch radius.
 - GREEN (MEASURED): over the join, 11 passed, exit 0 (the times above); over main `57b00891` with the world word, where the Freeze's cure is not (3:58:59 to 4:00:58 PM MT, the file as an untracked copy in the thin worktree, deleted after), 11 passed, exit 0: the stage there 98 laid, 98 touches. `npx tsc --noEmit -p .` exit 0 (4:01 PM MT, dk-t47).
 - NOT RUN: the folder, the whole list, the whole build.
+
+### The place of the Hierarch's standard, a word of the contract (row O698; `src/sim/contract/types.ts`, `state.ts`; Dec 10, 2026, 4:09 PM MT; the lead's yes ct73)
+
+- WHERE: NOT on this branch. `agent/contract-standard` = `1a490624ece936c464c8ab42fd5cbd9bd507010d`, two commits over main `caf5e0f39584da7758476ae93e2bed3e05424660`: `b42ce42b` the failing test, then the word. This section is the journal's line of it alone.
+- WHY: kit/addenda/014-the-hierarchs-standard.md, rule 4, owes the manager one line for a Hierarch's fight with no place; the place lived in the boss module's own bag alone, and the bed's reader (`place.ts`, floor reader 8's, on loan) reads no bag.
+- THE WORD: `BossFight.standard?: Vec | null`: absent = no such rule, or not sought yet; null = sought when the ring locked and none passes; a place = the standard's place. `standardStray(fight, was?)` reads "found once ... it holds to the fight's end".
+- NOT FILLED: no file of the rules writes it. One line went to the lead for kit/REQUESTS.md. The bed asks nothing of it yet.
+- RED FIRST (MEASURED, 4:03:51 PM MT, on `b42ce42b`): 3 failed of 6 (`standardStray is not a function`).
+- GREEN (MEASURED on `1a490624`, checked out whole in dk-t47, 4:07 to 4:08 PM MT): `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, 128 files passed, 927 tests, exit 0; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the integration folder, the whole list, the whole build. No ride was run: no fight carries the key.
+
+- O1991 (the throwaway sweep over main `57b00891`, ENDED 3:54:41 PM MT; its lines counted 4:09 PM MT, MEASURED as a count of printed lines, the rides themselves STATED by them): two seeds (20261202, 20261203), Lands 1 to 8: 160 levels, 160 ended clear, 0 faults of the bed's guards, none capped, no revive. Land 6 on the second seed exited 1: the throwaway's own time limit of one test (3,000,000 ms; it ran 3,680,298 ms while the box was slow), AFTER its ten levels had printed their lines. A minus zero in the knight's speed on 156 of the 160 (seen before, not a fault). The probe is not kept.
