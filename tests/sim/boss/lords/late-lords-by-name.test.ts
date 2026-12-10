@@ -13,11 +13,16 @@
 //      is the frame's own (the open stretch of a Recovery, src/sim/boss/lords/cards.ts `timesOf`, the lords'
 //      builder's file: the name `open_s`), and every other name the view holds for their cards is asked of
 //      the data by that name.
+//   3. THE WORDS (the pipeline hand's views.lordWords, `lordWord(card, key)`, his 67f3bb8f of Dec 10, 2026,
+//      on my word of 6:54 AM MT): the code of the attack that may follow a card (`followUp`) was the last
+//      thing these hands read off a card's raw words by a pattern typed in the code. The data's word is the
+//      word the old reading finds; every word the view holds for a card of the four lords is asked of the
+//      data by its name; and the raw words of a card are read by the frame alone (cards.ts `timesOf`).
 // No number of the game is typed and no card's name: the lands are the hands' own (SOVEREIGN_LAND ...), the
 // cards are those of each lord's section, the names are the view's.
 import { describe, expect, it, vi } from 'vitest';
-import { lordNumber, lordNumbers, views } from '../../../../src/data/index';
-import type { LordNumberCard, LordNumberName } from '../../../../src/data/index';
+import { lordNumber, lordNumbers, lordWord, lordWordHas, views } from '../../../../src/data/index';
+import type { LordNumberCard, LordNumberName, LordWordCard, LordWordName } from '../../../../src/data/index';
 import provenance from '../../../../src/data/provenance/views.json';
 import { ARCHON_LAND, archon } from '../../../../src/sim/boss/lords/archon';
 import { MONARCH_LAND, monarch } from '../../../../src/sim/boss/lords/monarch';
@@ -34,8 +39,8 @@ import { lordFixture } from './helpers';
  */
 const READS_MADE_DATA_MS = 60_000;
 
-/** What was asked while the lords were built: a measure by its place (card, then field#unit place), a number by its name (card, then name). */
-const seen = vi.hoisted(() => ({ byPlace: [] as string[], byName: [] as string[] }));
+/** What was asked while the lords were built: a measure by its place (card, then field#unit place), a number by its name (card, then name), a word by its name (card, then name), the raw words of a field (card, then field; once for each asking). */
+const seen = vi.hoisted(() => ({ byPlace: [] as string[], byName: [] as string[], wordByName: [] as string[], rawWords: [] as string[] }));
 const SEP = '\t';
 
 vi.mock('../../../../src/sim/boss/lords/numbers', async (importOriginal) => {
@@ -45,6 +50,10 @@ vi.mock('../../../../src/sim/boss/lords/numbers', async (importOriginal) => {
     measure: (heading: string, field: string, unit: string, nth: number): number => {
       seen.byPlace.push([heading, `${field}#${unit}${nth}`].join(SEP));
       return real.measure(heading, field, unit, nth);
+    },
+    words: (heading: string, field: string): string => {
+      seen.rawWords.push([heading, field].join(SEP));
+      return real.words(heading, field);
     },
   };
 });
@@ -57,6 +66,10 @@ vi.mock('../../../../src/data/index', async (importOriginal) => {
     lordNumber: (card: Card, name: Key): number => {
       seen.byName.push([card, name].join(SEP));
       return real.lordNumber(card, name);
+    },
+    lordWord: (card: Parameters<typeof real.lordWord>[0], name: Parameters<typeof real.lordWord>[1]): string => {
+      seen.wordByName.push([card, name].join(SEP));
+      return real.lordWord(card, name);
     },
   };
 });
@@ -86,19 +99,28 @@ function inAWord(word: string): number {
   return countWord(word);
 }
 
-/** The cards of the four lords that the view holds, by building each lord as the frame does; what was asked meanwhile is in `seen`. */
-function builtCards(): LordNumberCard[] {
+/** Every card of the four lords by its heading, by building each lord as the frame does; what was asked meanwhile is in `seen`. */
+function builtHeadings(): string[] {
   seen.byPlace.length = 0;
   seen.byName.length = 0;
-  const cards: LordNumberCard[] = [];
+  seen.wordByName.length = 0;
+  seen.rawWords.length = 0;
+  const headings: string[] = [];
   for (const { land, build } of LORDS) {
     const f = lordFixture({ land });
     const section = lordSection(f.ctx.data, land);
     build(f.ctx, section, lordKit(f.ctx.data, land));
-    for (const heading of Object.values(section.cardHeading)) if (Object.hasOwn(views.lordNumbers.cards, heading)) cards.push(heading as LordNumberCard);
+    headings.push(...Object.values(section.cardHeading));
   }
-  return cards;
+  return headings;
 }
+/** The cards of the four lords that the view of the numbers holds. */
+const builtCards = (): LordNumberCard[] => builtHeadings().filter((heading) => Object.hasOwn(views.lordNumbers.cards, heading)) as LordNumberCard[];
+/** Of some headings, the cards that the view of the words holds. */
+const wordCardsOf = (headings: readonly string[]): LordWordCard[] => headings.filter((heading) => Object.hasOwn(views.lordWords.cards, heading)) as LordWordCard[];
+const wordsOf = (card: LordWordCard): LordWordName[] => views.lordWords.names.filter((k) => lordWordHas(card, k));
+/** The data's record of where it read a word of a card. */
+const wordRecordOf = (card: LordWordCard): Record<string, Read> => (provenance as unknown as { lordWords: { cards: Record<string, { names: Record<string, Read> }> } }).lordWords.cards[card]!.names;
 const namesOf = (card: LordNumberCard): LordNumberName[] => views.lordNumbers.names.filter((k) => lordNumbers(card).numbers[k] !== undefined);
 
 describe('the lords of lands 5 to 8 ask the data for the numbers of their cards by name (the map\'s row O375)', () => {
@@ -146,5 +168,50 @@ describe('the lords of lands 5 to 8 ask the data for the numbers of their cards 
     const held = cards.flatMap((card) => namesOf(card).filter((name) => !THE_FRAMES.includes(name)).map((name) => [card, name].join(SEP))).sort();
     expect(held.length).toBeGreaterThan(cards.length);
     expect(asked).toEqual(held);
+  }, READS_MADE_DATA_MS);
+});
+
+describe('the lords of lands 5 to 8 ask the data for the words of their cards by name (views.lordWords)', () => {
+  it('EQUALITY: every word the view holds on a card of the four lords is the word the old reading finds in the card\'s raw words', async () => {
+    const real = await vi.importActual<typeof import('../../../../src/sim/boss/lords/numbers')>('../../../../src/sim/boss/lords/numbers');
+    const cards = wordCardsOf(builtHeadings());
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(wordsOf(card).length, card).toBeGreaterThan(0);
+      for (const name of wordsOf(card)) {
+        const at = wordRecordOf(card)[name];
+        expect(at, `${card} ${name}: no record of where the data read it`).toBeDefined();
+        const word = BY_WORD.exec(at!.read);
+        expect(word, `${card} ${name}: "${at!.read}" is no pattern`).not.toBeNull();
+        expect(word![1], `${card} ${name}`).toBe(at!.field);
+        const found = new RegExp(word![2]!).exec(real.words(card, word![1]!))?.[1];
+        expect(found, `${card} ${name}`).toBeDefined();
+        expect(lordWord(card, name), `${card} ${name}`).toBe(found);
+      }
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('THE HANDS: every word the view holds for a card of the four lords is asked of the data by that name', () => {
+    const cards = wordCardsOf(builtHeadings());
+    const asked = [...new Set(seen.wordByName)].sort();
+    const held = cards.flatMap((card) => wordsOf(card).map((name) => [card, name].join(SEP))).sort();
+    expect(held.length).toBeGreaterThan(0);
+    expect(asked).toEqual(held);
+  }, READS_MADE_DATA_MS);
+
+  it('THE HANDS: the raw words of a card of the four lords are read by the frame alone: its own field and no other, and that field no oftener for a card that holds a word than for one that holds none', () => {
+    const headings = builtHeadings();
+    const read = seen.rawWords.map((s) => s.split(SEP) as [string, string]).filter(([card]) => headings.includes(card));
+    // The frame's own field: the one the data's record names for the frame's own measure (THE_FRAMES).
+    const framesFields = [...new Set(builtCards().flatMap((card) => THE_FRAMES.map((name) => recordOf(card)[name]?.field)).filter((field): field is string => field !== undefined))];
+    expect(framesFields.length).toBe(THE_FRAMES.length);
+    expect([...new Set(read.map(([, field]) => field))]).toEqual(framesFields);
+    const times = (card: string): number => read.filter(([c]) => c === card).length;
+    const withWord = wordCardsOf(headings) as string[];
+    const without = headings.filter((card) => !withWord.includes(card));
+    expect(withWord.length).toBeGreaterThan(0);
+    expect(without.length).toBeGreaterThan(0);
+    const most = Math.max(...without.map(times));
+    for (const card of withWord) expect(times(card), card).toBeLessThanOrEqual(most);
   }, READS_MADE_DATA_MS);
 });
