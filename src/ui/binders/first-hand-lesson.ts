@@ -42,6 +42,48 @@
 // PICK H3 (l.889 names the hand; the Banish prompt is a screen of its own over it, src/ui/flow.ts): under the
 // Banish prompt no plate is laid. The hand stands under the prompt, so a lesson laid before it is still marked
 // when the hand is gone, and the plate is laid again where the prompt is taken back.
+//
+// THE HAND UNDER A LESSON STARTS LOWER (row O2673 of the keeper's list; research/round7/compose/KNOWN-ITEMS.md
+// l.89: "The Level up's hand starts its first card lower when a lesson stands over it, so that the badges begin
+// no nearer to the plate than at 100% ...; the lesson's plate does not move or shrink"; the lead's ruling of
+// Dec 10, 2026, 11:08 AM MT: "the shift alone is built now, as far as the air over the tools gives it; the plate
+// neither moves nor shrinks and no picture is made smaller for it; where the two plates cannot both keep their
+// room of Text 100 the owner picks and writes the pick"). `handLessonPlan` says, from the carried files alone,
+// how far the hand is moved and which plates stand on it; the hand's binder moves the cards by it
+// (`lowerHandForLesson`) and lays those plates (`layFirstHandLesson`), and the app marks them (`handLessonLaid`).
+// WHAT IS READ, and no number typed: the room at Text 100 from the lessons' file of the same hand and family at
+// the first Text size (the room between the foot of the plate over its cards and where its cards begin); the
+// air from the hand's file (from its last card's foot to the highest tool under its cards); where a plate lies,
+// over the cards or under them, from the lessons' own hand in the plate's file.
+// WHY A SHIFT AND NO MORE (MEASURED on the carried files, Dec 10, 2026): the Level up's writer takes its room
+// "from the pictures before the air over the tools" by composing each hand anew; the build binds a hand into
+// the fixed slots of its file, where a card's picture stands beside its head's words and the words end lower,
+// so a smaller picture shortens no card. The cards are moved as one and keep their size.
+// THE OWNER'S PICKS (the screens and app builder, Dec 10, 2026, 11:09 AM MT), each with its undo:
+// PICK H4 ("where both plates cannot keep their room, THE FIRST CARD'S PLATE STANDS and the tools' goes to the
+// next hand that holds it (l.907)"): the plates are tried together, then the first named alone. To undo: the
+// loop of `handLessonPlan` over `count`.
+// PICK H5 ("\"meets\" COUNTS THE TAGS that stand over a card's edge: a plate a tag laps is not laid until the
+// shift clears it"): everything shown that lies on an element that takes a press is the element's (`pressed`).
+// To undo: `pressed` gives the element's own box alone.
+// PICK H6 ("the page holds teach_first_hand_* and teach_second_hand_* of Text 100 beside its own size's";
+// src/app/forms.ts `roomForms`, which reads `HAND_ROOM_FORMS` here): where the file of Text 100 is not on hand,
+// no plate that lies over the cards is laid (PICK H2: a file that is not held lays no plate and marks none).
+// PICK H7 ("the hand goes UP only where the lessons' own file's hand begins higher ..., else down"): a plate
+// that lies under the cards and meets their foot is cleared by moving the hand up, no higher than the lessons'
+// own hand begins in the plate's file and no nearer the plate over it than at Text 100. To undo: `shiftFor`
+// gives null where the cards end under the room.
+// PICK H8 (the lead's "as far as the air over the tools gives it"; mine, by rule 24, the reading easiest to
+// undo): the hand moves no further than the room asks. Where the air is less than the room asks, the first
+// named plate alone is tried with the whole air: it stands where that clears it of the cards and their tags,
+// nearer to them than at Text 100 (the keeper's row names those windows); where it does not, nothing moves and
+// no plate is laid. Where no tool lies under the cards (the sideways phone, whose tools stand beside them)
+// there is no air and nothing moves. To undo: the second pass of `handLessonPlan` (`whole` false).
+// PICK H9 (mine, by rule 24): what stands exactly as high as the hand, from its first card's top to its last
+// card's foot, is the hand's own (the pane beside the rows of a hand laid in rows) and moves with the cards;
+// and a moved hand may meet nothing of its file that it did not meet as carried. To undo: `spanOf` `moved`.
+// KNOWN, NOT CURED HERE: under the Banish prompt (PICK H3) the hand stands where the prompt's own file lays it;
+// through a choice in a chain the cards before are drawn by the plan of the hand that follows.
 import type { State } from '../../sim/contract/types';
 import type { Binder } from '../bind';
 import { pctOf } from '../chest-extras';
@@ -49,8 +91,10 @@ import { takesPress } from '../compose';
 import type { RunUi } from '../flow';
 import { heldLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { textScales } from '../window-rule';
 import type { Family } from '../window-rule';
-import { factsOf, lessonNow, platesOf, screens as LESSON_SCREENS, show } from './teach_captions';
+import { handCards, handTools } from './hand-parts';
+import { HAND_MOMENTS, factsOf, lessonNow, platesOf, screens as LESSON_SCREENS, show } from './teach_captions';
 import type { GivenFacts, LessonNow, LessonPlate } from './teach_captions';
 
 /**
@@ -64,6 +108,15 @@ export const bind: Binder = () => {};
 export const HAND_SCREEN = 'level_up';
 /** The screen whose files carry the lessons' plates. */
 const LESSONS = LESSON_SCREENS[0];
+
+/** The Text size the room is read at: the first of the plan's (Text 100), as the layouts are named. */
+const firstPct = (): number => pctOf(textScales()[0]!);
+/**
+ * PICK H6: the files the page holds beside those of its own Text size, each as [screen, moment], at the Text
+ * size `firstPct`: the lessons' files of the two hands, for the room they hold at Text 100.
+ */
+export const HAND_ROOM_FORMS: readonly (readonly [string, string])[] = Object.values(HAND_MOMENTS).map((moment) => [LESSONS, moment] as const);
+export const handRoomPct = firstPct;
 
 /**
  * PICK H2: every file is on hand under Node and in the dev page. In the built page none is: the two words of
@@ -98,34 +151,77 @@ export function firstHandLesson(state: State, ui: RunUi): LessonNow | null {
 }
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
+const footOf = (box: readonly number[]): number => box[Y]! + box[H]!;
+/** The place of an element's own list in its file: the element's box moved by `within`, the place of the list that holds it. */
+const placeOf = (el: LayoutElement, within?: readonly number[]): readonly number[] | undefined =>
+  el.box === undefined ? within : within === undefined ? [el.box[X]!, el.box[Y]!] : [within[X]! + el.box[X]!, within[Y]! + el.box[Y]!];
+/** The boxes of an element and of everything shown that lies on it, each where it stands in the file. */
+function* boxesOf(el: LayoutElement, within?: readonly number[]): Generator<number[]> {
+  if (el.hidden === true) return;
+  const at = placeOf(el, within);
+  if (el.box !== undefined && at !== undefined) yield [at[X]!, at[Y]!, el.box[W]!, el.box[H]!];
+  for (const kid of el.children ?? []) yield* boxesOf(kid, at);
+}
 /**
- * The boxes of the elements of a file that take a press and are not hidden, each where it stands in the file:
- * its own box, moved by the place of every box it lies in (`within`: the place of the element that holds the
- * list; none for the file's own list).
+ * The boxes of the elements of a file that take a press and are not hidden, each where it stands in the file,
+ * with everything shown that lies on it (PICK H5: a card's tags stand over its edge and are the card's).
  */
 function* pressed(elements: readonly LayoutElement[], within?: readonly number[]): Generator<number[]> {
   for (const el of elements) {
     if (el.hidden === true) continue;
-    const box = el.box;
-    const at = box === undefined ? within : within === undefined ? [box[X]!, box[Y]!] : [within[X]! + box[X]!, within[Y]! + box[Y]!];
-    if (box !== undefined && at !== undefined && takesPress(el)) yield [at[X]!, at[Y]!, box[W]!, box[H]!];
-    if (el.children !== undefined) yield* pressed(el.children, at);
+    if (el.box !== undefined && takesPress(el)) yield* boxesOf(el, within);
+    else if (el.children !== undefined) yield* pressed(el.children, placeOf(el, within));
   }
 }
 /** Whether two boxes meet: they share some room. Boxes that only touch share none. */
 const meets = (a: readonly number[], b: readonly number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
+/** A box moved down by `by`. */
+const lowered = (box: readonly number[], by: number): number[] => box.map((v, i) => (i === Y ? v + by : v));
 
 /**
- * The plates of a lesson that are laid on a hand's file, in the order the lesson names its keys: the plates of
- * the lessons' file that lie in its own list (their box is their place) and hold a lesson that is due, each
- * where it meets nothing of the hand's file, as carried, that takes a press (PICK H1). A lesson is laid beside
- * the one named before it or not at all (PICK H1 (b)): the first lesson with no plate, or with a plate that
- * meets a card or a button, ends the list. No file, no plate.
+ * The hand of a file: where its cards begin (their highest part, their tags among them) and end, the floor
+ * under them (the highest part of a tool that lies under the cards, with what stands by it; the cards' own end
+ * where none does: PICK H8), and what moves when the hand does (PICK H9: the cards of the file's own list, and
+ * what stands exactly as high as they do together). Null for a list that lays no card.
  */
-export function handLessonPlates(due: LessonNow | null, hand: Pick<LayoutFile, 'elements'> | null, lesson: Pick<LayoutFile, 'elements'> | null): LessonPlate[] {
+interface HandSpan { begin: number; end: number; floor: number; moved: LayoutElement[] }
+function spanOf(elements: readonly LayoutElement[]): HandSpan | null {
+  const cards = handCards(elements).filter((el) => elements.includes(el) && el.box !== undefined);
+  if (cards.length === 0) return null;
+  const top = Math.min(...cards.map((card) => card.box![Y]!));
+  const end = Math.max(...cards.map((card) => footOf(card.box!)));
+  const begin = Math.min(...cards.flatMap((card) => [...boxesOf(card)].map((box) => box[Y]!)));
+  const under = handTools(elements).filter((el) => elements.includes(el) && el.box !== undefined && el.box[Y]! >= end);
+  const floor = Math.min(...under.flatMap((tool) => [...boxesOf(tool)].map((box) => box[Y]!)));
+  const moved = elements.filter((el) => cards.includes(el) || (el.hidden !== true && el.box !== undefined && el.box[Y]! === top && footOf(el.box) === end));
+  return { begin, end, floor: under.length === 0 ? end : floor, moved };
+}
+/** The plates of a lessons' file that lie in its own list (their box is their place). */
+const ownPlates = (lesson: Pick<LayoutFile, 'elements'>): LessonPlate[] => platesOf(lesson.elements).filter((p) => lesson.elements.includes(p.plate) && p.plate.box !== undefined);
+/**
+ * The room a lessons' file holds between the foot of the plate that lies over its own hand's cards and where
+ * those cards begin; null where it lays no hand or no plate over one.
+ */
+export function handRoom(lesson: Pick<LayoutFile, 'elements'>): number | null {
+  const span = spanOf(lesson.elements);
+  if (span === null) return null;
+  const over = ownPlates(lesson).filter((p) => p.plate.box![Y]! < span.begin);
+  return over.length === 0 ? null : span.begin - Math.max(...over.map((p) => footOf(p.plate.box!)));
+}
+
+/**
+ * The plates of a lesson that stand clear on a hand's file, in the order the lesson names its keys: the plates
+ * of the lessons' file that lie in its own list (their box is their place) and hold a lesson that is due, each
+ * where it meets nothing of the hand's file that takes a press (PICK H1), nor what lies on it (PICK H5); the
+ * hand's own parts taken `by` lower than the file carries them (`spanOf`; not moved where `by` is not given).
+ * A lesson is laid beside the one named before it or not at all (PICK H1 (b)): the first lesson with no plate,
+ * or with a plate that meets a card or a button, ends the list. No file, no plate.
+ */
+export function handLessonPlates(due: LessonNow | null, hand: Pick<LayoutFile, 'elements'> | null, lesson: Pick<LayoutFile, 'elements'> | null, by = 0): LessonPlate[] {
   if (due === null || hand === null || lesson === null) return [];
-  const own = platesOf(lesson.elements).filter((p) => lesson.elements.includes(p.plate) && p.plate.box !== undefined);
-  const taken = [...pressed(hand.elements)];
+  const own = ownPlates(lesson);
+  const moved = by === 0 ? [] : spanOf(hand.elements)?.moved ?? [];
+  const taken = hand.elements.flatMap((el) => [...pressed([el])].map((box) => (moved.includes(el) ? lowered(box, by) : box)));
   const laid: LessonPlate[] = [];
   for (const key of due.keys) {
     const plate = own.find((p) => p.lines.some((line) => line.text_key === key));
@@ -133,6 +229,86 @@ export function handLessonPlates(due: LessonNow | null, hand: Pick<LayoutFile, '
     if (!laid.includes(plate)) laid.push(plate);
   }
   return laid;
+}
+/** The plates a lesson names, in its order, each once, up to the first lesson with no plate in the file (PICK H1 (b)). */
+function namedPlates(due: LessonNow, lesson: Pick<LayoutFile, 'elements'>): LessonPlate[] {
+  const own = ownPlates(lesson);
+  const named: LessonPlate[] = [];
+  for (const key of due.keys) {
+    const plate = own.find((p) => p.lines.some((line) => line.text_key === key));
+    if (plate === undefined) break;
+    if (!named.includes(plate)) named.push(plate);
+  }
+  return named;
+}
+/**
+ * How far a hand is moved for a list of plates, down (more than nothing) or up (less); null where it cannot be.
+ * `mark` is where the lessons' own hand begins in the plates' file: a plate that begins over it lies over the
+ * cards, any other under them. Over the cards the hand keeps the `room` of Text 100 under the plate's foot;
+ * under them it ends at the plate's top or over it, and over the floor. `whole`: the room is kept whole or the
+ * answer is null; not `whole` (PICK H8): where the air is less than the room asks, the whole air.
+ */
+function shiftFor(plates: readonly LessonPlate[], span: HandSpan, mark: number | null, room: number | null, whole: boolean): number | null {
+  const over = plates.filter((p) => p.plate.box![Y]! < (mark ?? span.begin));
+  const under = plates.filter((p) => !over.includes(p));
+  const least = over.length === 0 ? -Infinity : Math.max(...over.map((p) => footOf(p.plate.box!))) + (room ?? 0);
+  const most = Math.min(span.floor, ...under.map((p) => p.plate.box![Y]!));
+  if (span.begin >= least && span.end <= most) return 0;
+  const air = most - span.end;
+  if (span.begin < least) {
+    const asked = least - span.begin;
+    if (asked <= air) return asked;
+    return whole || air < 0 ? null : air;
+  }
+  // PICK H7: the cards end under the room. Up, no higher than the lessons' own hand begins, no nearer the plate over it.
+  return whole && mark !== null && span.begin + air >= Math.max(least, mark) ? air : null;
+}
+/** Whether a hand moved `by` meets something of its file that it did not meet as carried (PICK H9). */
+function meetsAnew(hand: Pick<LayoutFile, 'elements'>, span: HandSpan, by: number): boolean {
+  if (by === 0) return false;
+  const own = span.moved.flatMap((el) => [...boxesOf(el)]);
+  const after = own.map((box) => lowered(box, by));
+  return hand.elements.some((el) => {
+    if (span.moved.includes(el)) return false;
+    const boxes = [...boxesOf(el)];
+    const met = (mine: readonly number[][]): boolean => mine.some((box) => boxes.some((other) => meets(box, other)));
+    return met(after) && !met(own);
+  });
+}
+
+/** What the lessons due come to on a hand's file: how far the hand's own parts are moved (down: more than nothing), and the plates laid. */
+export interface HandLessonPlan { by: number; plates: LessonPlate[] }
+const NO_PLAN: HandLessonPlan = { by: 0, plates: [] };
+/**
+ * THE PLAN OF A HAND UNDER ITS LESSONS, from the carried files alone: `hand` the hand's file, `lesson` the
+ * lessons' file of this hand for its family and Text size, `atFirst` the lessons' file of the same hand and
+ * family at the first Text size (the room of Text 100 is read from it; at Text 100 it is `lesson`).
+ * The plates named are tried together, then the first alone (PICK H4), each with its room kept whole; then the
+ * first alone with the whole air (PICK H8). A list of plates stands where the hand can be moved for it
+ * (`shiftFor`), every plate of it then stands clear (`handLessonPlates`: PICK H1, H5) and the moved hand meets
+ * nothing anew (PICK H9). Nothing stands: nothing is moved and no plate laid. A file that lays no card is not
+ * moved, and its plates are the ones that stand clear. No file, no plate; no file of Text 100, no plate over
+ * the cards (PICK H6).
+ */
+export function handLessonPlan(due: LessonNow | null, hand: Pick<LayoutFile, 'elements'> | null, lesson: Pick<LayoutFile, 'elements'> | null, atFirst: Pick<LayoutFile, 'elements'> | null): HandLessonPlan {
+  if (due === null || hand === null || lesson === null) return NO_PLAN;
+  const span = spanOf(hand.elements);
+  if (span === null) return { by: 0, plates: handLessonPlates(due, hand, lesson) };
+  const named = namedPlates(due, lesson);
+  const mark = spanOf(lesson.elements)?.begin ?? null;
+  const room = atFirst === null ? null : handRoom(atFirst);
+  for (const whole of [true, false]) {
+    for (let count = whole ? named.length : Math.min(named.length, 1); count > 0; count -= 1) {
+      const plates = named.slice(0, count);
+      // PICK H6: the room cannot be read, so no plate that lies over the cards is laid.
+      if (atFirst === null && plates.some((p) => p.plate.box![Y]! < (mark ?? span.begin))) continue;
+      const by = shiftFor(plates, span, mark, room, whole);
+      if (by === null || meetsAnew(hand, span, by)) continue;
+      const clear = handLessonPlates(due, hand, lesson, by);
+      if (plates.every((p) => clear.some((stands) => stands.plate === p.plate))) return { by, plates };
+    }
+  }
+  return NO_PLAN;
 }
 /** The lessons of a list of plates that are due: the keys the app marks when the hand is gone. */
 const keysOf = (plates: readonly LessonPlate[], due: LessonNow): string[] => due.keys.filter((key) => plates.some((p) => p.lines.some((line) => line.text_key === key)));
@@ -146,22 +322,45 @@ const keysOf = (plates: readonly LessonPlate[], due: LessonNow): string[] => due
 export function handLessonLaid(state: State, ui: RunUi, screen: { id: string; moment: string | null }, family: Family, textPct: number): string[] {
   const due = firstHandLesson(state, ui);
   if (due === null || screen.id !== HAND_SCREEN || screen.moment === null) return [];
-  return keysOf(handLessonPlates(due, fileOf(HAND_SCREEN, screen.moment, family, textPct), fileOf(LESSONS, due.moment, family, textPct)), due);
+  return keysOf(planOn(due, fileOf(HAND_SCREEN, screen.moment, family, textPct), family, textPct).plates, due);
+}
+/** The plan of a lesson due on a hand's file of a family at a Text size: the lessons' two files are read as PICK H2 says. */
+function planOn(due: LessonNow, hand: Pick<LayoutFile, 'elements'> | null, family: Family, textPct: number): HandLessonPlan {
+  return handLessonPlan(due, hand, fileOf(LESSONS, due.moment, family, textPct), fileOf(LESSONS, due.moment, family, firstPct()));
+}
+
+/**
+ * Move the hand as it is bound by what the lesson due on it asks (`handLessonPlan`): the cards of the list and
+ * what stands as high as they do (PICK H9), each as one piece, its size kept. Called by the hand's binder on
+ * every frame of a hand, BEFORE a card is bound: `elements` is the list as the file lays it, `file` the hand's
+ * file as carried. Returns how far the hand was moved (down: more than nothing): nothing on a file of another
+ * screen (PICK H3), where no lesson is due, or where the plan moves nothing.
+ */
+export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): number {
+  if (file.screen_id !== HAND_SCREEN) return 0;
+  const due = firstHandLesson(state, ui);
+  if (due === null) return 0;
+  const { by } = planOn(due, file, file.shape, pctOf(file.text_scale));
+  if (by !== 0) for (const el of spanOf(elements)?.moved ?? []) el.box = lowered(el.box!, by);
+  return by;
 }
 
 /**
  * Lay the plates of the lesson due on the hand as it is bound: each a copy of the lessons' own element, at its
  * own place, after everything the list holds, with the words of the lessons due and no other (`show`). Called
  * by the hand's binder: `file` is the hand's file as carried (the binder's own, `BindContext.file`), and the
- * lessons' file is the one of its family and Text size. Returns the plates laid: none on a file of another
- * screen (PICK H3: the Banish prompt's), where no lesson is due, where the lessons' file is not on hand or
- * where a plate would meet a card or a button (PICK H1). No part is drawn that the lessons' file does not carry.
+ * lessons' file is the one of its family and Text size. Returns the plates laid, those of `handLessonPlan`:
+ * none on a file of another screen (PICK H3: the Banish prompt's), where no lesson is due, where the lessons'
+ * file is not on hand or where a plate would meet a card, its tags or a button of the hand as the plan moves
+ * it (PICK H1, H5). No part is drawn that the lessons' file does not carry.
+ * THE PLAN'S TWO HALVES GO TOGETHER: the plates of a plan that moves the hand stand clear only over a hand that
+ * `lowerHandForLesson` has moved; a binder that calls this calls that first, on the same list.
  */
 export function layFirstHandLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): LayoutElement[] {
   if (file.screen_id !== HAND_SCREEN) return [];
   const due = firstHandLesson(state, ui);
   if (due === null) return [];
-  const laid = handLessonPlates(due, file, fileOf(LESSONS, due.moment, file.shape, pctOf(file.text_scale))).map((p) => structuredClone(p.plate));
+  const laid = planOn(due, file, file.shape, pctOf(file.text_scale)).plates.map((p) => structuredClone(p.plate));
   show(laid, due);
   elements.push(...laid);
   return laid;

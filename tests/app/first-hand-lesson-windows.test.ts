@@ -21,9 +21,12 @@
 // Title ridden to its first hand and its second, the page read as it is composed (`composed(core)`):
 //  1. THE FIRST CARD'S PLATE STANDS ON THE FIRST HAND, in every window at every Text size: the plate of the
 //     lessons' file of that family and size, with the lesson's words on it, at the file's own place.
-//  2. THE TOOLS' PLATE STANDS ON THE FIRST HAND OR THE SECOND: on the first where the first hand's file of the
-//     lessons holds it, else on the second, whose file then holds it; at the file's own place.
-//  3. ON NO CARD AND NO BUTTON: no lesson plate of either hand meets the drawn box of a control.
+//  2. THE TOOLS' PLATE STANDS ON THE FIRST HAND OR THE SECOND, at its file's own place: on the first, beside
+//     the first card's, where both keep their room; else on the next hand that holds it (the owner's PICK of
+//     Dec 10, 2026, 11:09 AM MT: "where both plates cannot keep their room, THE FIRST CARD'S PLATE STANDS and
+//     the tools' goes to the next hand that holds it (l.907)"). Never on a first hand without the first card's.
+//  3. ON NO CARD AND NO BUTTON: no lesson plate of either hand meets the drawn box of a control, nor a part of
+//     it that stands over its edge (the same PICKS: "\"meets\" COUNTS THE TAGS that stand over a card's edge").
 //  4. THE HAND STARTS NO NEARER THE PLATE THAN AT TEXT 100: where a lesson plate stands over the cards of a
 //     hand, the room from the plate's foot to where the cards begin (their highest tag) is no less than the
 //     room the lessons' file of that hand holds in this window at Text 100, in the files' own unit.
@@ -33,6 +36,13 @@
 // is "taken from the pictures before the air over the tools"), the plate's place from the lessons' file, the
 // room at Text 100 from the lessons' file at the first Text size. No box, no room and no list of windows is
 // typed; no number of the game is typed here.
+// WHAT THE SHIFT CANNOT HOLD (the lead's ruling of Dec 10, 2026, 11:08 AM MT: "the shift alone is built now, as
+// far as the air over the tools gives it; the plate neither moves nor shrinks and no picture is made smaller
+// for it ... The cells where the line cannot hold by the shift ..., each with its shortfall in points, stay in
+// your test as expected fails under ONE row at the keeper that names them"): `OWED` names each cell of a
+// clause that is an expected fail (`it.fails`), with its shortfall as MEASURED on the carried files of the
+// standard hand (Dec 10, 2026) in the files' unit; each has its row in tests/tools/skips.list.ts. A cell that
+// comes to hold fails to fail, and its name is taken out of `OWED` and its row out of the list.
 // NOT HELD HERE: what the account has seen (tests/app/first-hand-lesson.test.ts; it waits on the app's lines of
 // src/app/core.ts, the scaffold builder's). Nothing in this file reads `lessonsSeen`.
 import '../ui/fit/limit-loop';
@@ -60,6 +70,44 @@ const RIDE = 'menu.title.ride';
 const PICK = 'card:0';
 /** The kit's part a lesson plate is drawn with, read from a file of the lessons (no name of it is typed here). */
 const PLATE = platesOf(layoutFile(LESSONS, HAND_MOMENTS.first, FAMILIES[0], textScales()[0]!).elements)[0]!.plate.part!;
+/**
+ * THE EXPECTED FAILS, by clause, each cell as `window scale` and what it is short of. Clause 1: the air under
+ * the cards is less than the plate laps them (the cards and their tags), so no shift clears it and nothing is
+ * laid; on the sideways phone the tools stand beside the cards and there is no air at all. Clause 4: the first
+ * card's plate stands, clear of the cards and their tags, with the whole air used and less room than at Text
+ * 100. Clause 2: the tools' plate stands on neither hand: `no plate` where the lessons' file of the second hand
+ * holds none for the window at that size (a file the planning must carry), else the points the air is short.
+ */
+const OWED: Record<number, Record<string, string>> = {
+  1: {
+    'wide 1.5': 'short by 93 of the room of Text 100 (the plate laps the tags by 57.5, the air is 25)',
+    'phoneUpright 1.5': 'short by 65.5 (the plate laps the tags by 99, the air is 39.5)',
+    'phoneSideways 1.25': 'short by 22 (the plate laps the tags by 6.5, no air)',
+    'phoneSideways 1.5': 'short by 17 (the plate laps the tags by 1.5, no air)',
+  },
+  2: {
+    'wide 1.25': 'no plate in the second hand\'s file; beside the first card\'s the room is short by 112',
+    'wide 1.5': 'on the second hand, short by 44',
+    'ipad 1': 'no plate in the second hand\'s file; beside the first card\'s short by 12',
+    'ipad 1.25': 'no plate in the second hand\'s file; beside the first card\'s short by 49.5',
+    'phoneUpright 1': 'on the second hand, short by 46',
+    'phoneUpright 1.25': 'no plate in the second hand\'s file; beside the first card\'s short by 59',
+    'phoneUpright 1.5': 'on the second hand, short by 34.5',
+    'phoneSideways 1.25': 'no plate in the second hand\'s file; on the first, one plate with the first card\'s, short by 22',
+    'phoneSideways 1.5': 'on the second hand, short by 46',
+  },
+  4: {
+    'wide 1.25': 'the room is 21.5 where Text 100 holds 60.5: short by 39',
+    'ipad 1.5': 'the room is 18 where Text 100 holds 43.5: short by 25.5',
+  },
+};
+/** A clause's test of a cell: a plain test, or an expected fail named with what it is short of. */
+function clause(no: number, cell: string, title: string, body: () => void): void {
+  const owed = OWED[no]?.[cell];
+  if (owed === undefined) it(title, body, RIDES_LOOP_MS);
+  else it.fails(`EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}`, body, RIDES_LOOP_MS);
+}
+
 /** Less than this of a file's unit is the rounding of the page's sums, not a plate that moved or a room that shrank. Not a value of the game. */
 const HAIR = 1 / 2;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -151,7 +199,9 @@ function look(core: Core): Look {
   const unit = drawn.width / tool.box![W]!;
   const [left, top] = [drawn.x - tool.box![X]! * unit, drawn.y - tool.box![Y]! * unit];
   const placed = (box: readonly number[]): Rect => ({ x: left + box[X]! * unit, y: top + box[Y]! * unit, width: box[W]! * unit, height: box[H]! * unit });
-  return { hand: handOf(core)!.handNo, plates, covers: plates.some((plate) => page.controls.some((control) => laps(plate.rect, control.drawn))), begin, placed, unit };
+  // A control is its drawn box and its own parts that stand over its edge (a card's tags).
+  const taken = page.controls.flatMap((control) => [control.drawn, ...control.over.map((item) => item.rect)]);
+  return { hand: handOf(core)!.handNo, plates, covers: plates.some((plate) => taken.some((rect) => laps(plate.rect, rect))), begin, placed, unit };
 }
 /** The plate of the page that holds a lesson's words, or null. */
 const stood = (at: Look, key: string): Stood | null => at.plates.find((plate) => plate.keys.includes(key)) ?? null;
@@ -200,32 +250,33 @@ const told2 = (room: number | null): string => (room === null ? 'none' : String(
 describe('the first hand\'s lessons stand in every window at every Text size, the hand lower under them (O2673; KNOWN-ITEMS l.89; Screen 15 (2), l.907, l.908)', () => {
   for (const window of WINDOW_NAMES) for (const scale of textScales()) {
     describe(`${window} at ${scale}`, () => {
-      it('1. the first card\'s plate stands on the first hand, with its words, at its file\'s own place', () => {
+      const cell = `${window} ${scale}`;
+      clause(1, cell, '1. the first card\'s plate stands on the first hand, with its words, at its file\'s own place', () => {
         const { files, first } = told(window, scale);
         const box = plateBox(files.first, FIRST_CARD);
         expect(box, 'the lessons\' file of the first hand holds the first card\'s plate in this window at this Text size').not.toBeNull();
         const plate = stood(first, FIRST_CARD);
         expect(plate, `"${words(FIRST_CARD)}" stands on a lesson plate of the first hand`).not.toBeNull();
         expect(off(first, plate!.rect, box!), 'the plate lies where its file lays it and is as large (in the files\' unit)').toBeLessThan(HAIR);
-      }, RIDES_LOOP_MS);
+      });
 
-      it('2. the tools\' plate stands on the first hand where the first hand\'s file holds it, else on the second, at its file\'s own place', () => {
+      clause(2, cell, '2. the tools\' plate stands on the first hand beside the first card\'s, else on the second, at its file\'s own place', () => {
         const { files, first, second } = told(window, scale);
-        const onFirst = holds(files.first, CARD_TOOLS);
-        expect(onFirst || holds(files.second, CARD_TOOLS), 'the lessons\' files of this window at this Text size hold the tools\' plate for one of the two hands').toBe(true);
-        const [at, file, name] = onFirst ? [first, files.first, 'first'] as const : [second, files.second, 'second'] as const;
+        const onFirst = stood(first, CARD_TOOLS);
+        const [at, file, name] = onFirst !== null ? [first, files.first, 'first'] as const : [second, files.second, 'second'] as const;
         const plate = stood(at, CARD_TOOLS);
-        expect(plate, `"${words(CARD_TOOLS)}" stands on a lesson plate of the ${name} hand, whose file holds it`).not.toBeNull();
+        expect(plate, `"${words(CARD_TOOLS)}" stands on a lesson plate of the first hand or of the second (the first hand's file ${holds(files.first, CARD_TOOLS) ? 'holds' : 'does not hold'} the tools' plate, the second's ${holds(files.second, CARD_TOOLS) ? 'holds' : 'does not hold'} it)`).not.toBeNull();
+        expect(holds(file, CARD_TOOLS), `the lessons' file of the ${name} hand holds the tools' plate`).toBe(true);
         expect(off(at, plate!.rect, plateBox(file, CARD_TOOLS)!), 'the plate lies where its file lays it and is as large (in the files\' unit)').toBeLessThan(HAIR);
-        if (!onFirst) expect(stood(first, CARD_TOOLS), 'the tools\' words do not stand on a first hand whose file does not hold them').toBeNull();
-      }, RIDES_LOOP_MS);
+        if (onFirst !== null) expect(stood(first, FIRST_CARD), 'the tools\' words stand on no first hand without the first card\'s').not.toBeNull();
+      });
 
-      it('3. on no card and no button: no lesson plate of either hand meets the drawn box of a control (l.908)', () => {
+      clause(3, cell, '3. on no card and no button: no lesson plate of either hand meets a control or a tag over its edge (l.908)', () => {
         const { first, second } = told(window, scale);
         expect([first.covers, second.covers], 'a lesson plate meets a control on the first hand, on the second').toEqual([false, false]);
-      }, RIDES_LOOP_MS);
+      });
 
-      it('4. the hand starts no nearer the plate over it than in this window at Text 100 (KNOWN-ITEMS l.89)', () => {
+      clause(4, cell, '4. the hand starts no nearer the plate over it than in this window at Text 100 (KNOWN-ITEMS l.89)', () => {
         const { files, first, second } = told(window, scale);
         for (const [at, atFirst, name] of [[first, files.firstAtFirst, 'first'], [second, files.secondAtFirst, 'second']] as const) {
           const [room, least] = [roomOn(at), roomIn(atFirst)];
@@ -234,18 +285,18 @@ describe('the first hand\'s lessons stand in every window at every Text size, th
           if (room === null || least === null) continue;
           expect(room, `the room from the plate's foot to where the ${name} hand's cards begin is ${told2(room)}; the lessons' file of this window at Text 100 holds ${told2(least)}`).toBeGreaterThanOrEqual(least - HAIR);
         }
-      }, RIDES_LOOP_MS);
+      });
     });
   }
 
   it('5. the table: one row a window and a Text size', () => {
     for (const window of WINDOW_NAMES) for (const scale of textScales()) {
       const { files, first, second } = told(window, scale);
-      const onFirst = holds(files.first, CARD_TOOLS);
+      const onFirst = stood(first, CARD_TOOLS) !== null;
       const tools = onFirst ? first : second;
       const row = [
         `the first card's plate ${stood(first, FIRST_CARD) === null ? 'NOT LAID' : 'laid'}`,
-        `the tools' plate due on the ${onFirst ? 'first' : 'second'} hand ${stood(tools, CARD_TOOLS) === null ? 'NOT LAID' : 'laid'}`,
+        `the tools' plate ${stood(tools, CARD_TOOLS) === null ? `NOT LAID on either hand (the first hand's file ${holds(files.first, CARD_TOOLS) ? 'holds' : 'does not hold'} it, the second's ${holds(files.second, CARD_TOOLS) ? 'holds' : 'does not hold'} it)` : `laid on the ${onFirst ? 'first' : 'second'} hand`}`,
         `meets a control: ${first.covers || second.covers ? 'YES' : 'no'}`,
         `room over the first hand ${told2(roomOn(first))} (Text 100's file ${told2(roomIn(files.firstAtFirst))})`,
         `over the second ${told2(roomOn(second))} (Text 100's file ${told2(roomIn(files.secondAtFirst))})`,

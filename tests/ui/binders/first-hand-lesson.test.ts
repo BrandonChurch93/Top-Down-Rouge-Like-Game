@@ -14,11 +14,21 @@
 //      only touch do not meet; the tools' plate is laid only beside the first card's; two lessons on one plate
 //      are laid together or not at all; no file, no plate.
 //   3. ON EVERY CARRIED FILE OF THE HAND, in the four families at the three Text sizes, for each lesson that
-//      can be due: what the binder's door lays is a copy of the lessons' own elements, each at its own place,
-//      after the hand's own elements, which it leaves as they were; every plate laid meets no element of the
-//      hand's file that takes a press (measured here by this test's own walk of the file); every lesson due
-//      that is not laid has no plate in the lessons' file, or its plate meets one, or the lesson named before
-//      it is not laid; and the app's door names the same lessons as the binder's lays.
+//      can be due: the hand's own elements stand as carried or, the cards and what stands as high as they do,
+//      all as far lower or higher and as large as they were (row O2673); nothing is moved where no plate is
+//      laid, and a moved card meets nothing it did not meet as carried; what the binder's door lays is a copy
+//      of the lessons' own elements, each at its own place, after the hand's own elements; every plate laid
+//      meets no element of the hand as moved that takes a press, nor what lies on one (measured here by this
+//      test's own walk of the file); every lesson due that is not laid has no plate in the lessons' file, or
+//      its plate meets one, or the first card's plate stands nearer the cards than at Text 100, or the lesson
+//      named before it is not laid; and the app's door names the same lessons as the binder's lays.
+//   3b. HOW FAR THE HAND IS MOVED (row O2673; KNOWN-ITEMS l.89; the lead's ruling of Dec 10, 2026, 11:08 AM
+//      MT; the owner's PICKS of 11:09 AM MT), on files made here of carried pieces: down by what the room of
+//      Text 100 asks and no further; the tags over a card's edge counted; not at all where the room is kept;
+//      with less air than the room asks, by the whole air where that clears the plate, else not at all and no
+//      plate; no air where no tool lies under the cards; the first card's plate before the tools'; up only
+//      where the lessons' own hand begins higher; no plate over the cards without the file of Text 100; what
+//      stands as high as the hand moves with it, and a moved hand meets nothing anew.
 //   4. THE BANISH PROMPT: nothing is laid on its files, and the app's door names nothing on its screen.
 //   5. WHAT THE ACCOUNT HAS SEEN WHEN A HAND IS GONE: the lessons laid on any step of that hand, on the step it
 //      stands no longer (the hand closed, or the next hand of a chain in its place), never while it stands,
@@ -31,14 +41,16 @@
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { takesPress } from '../../../src/ui/compose';
-import { HAND_SCREEN, firstHandLesson, handLessonLaid, handLessonPlates, handLessonsAfter, layFirstHandLesson } from '../../../src/ui/binders/first-hand-lesson';
+import { HAND_SCREEN, firstHandLesson, handLessonLaid, handLessonPlan, handLessonPlates, handLessonsAfter, handRoom, layFirstHandLesson, lowerHandForLesson } from '../../../src/ui/binders/first-hand-lesson';
 import type { HandLessons } from '../../../src/ui/binders/first-hand-lesson';
+import { handCards, handTools } from '../../../src/ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf, platesOf, screens as LESSON_SCREENS } from '../../../src/ui/binders/teach_captions';
 import type { LessonNow } from '../../../src/ui/binders/teach_captions';
 import { pctOf } from '../../../src/ui/chest-extras';
 import { HAND_STANDARD, freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { textScales } from '../../../src/ui/window-rule';
 import type { State } from '../../../src/sim/index';
 import { runState } from './boss_helpers';
 import { carried } from './g2-kit';
@@ -98,6 +110,25 @@ function pressBoxes(elements: readonly LayoutElement[], left?: number, top?: num
 const meet = (a: readonly number[], b: readonly number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
 /** Whether a box meets an element of a file that takes a press. */
 const covers = (box: readonly number[], file: Pick<LayoutFile, 'elements'>): boolean => pressBoxes(file.elements).some((b) => meet(box, b));
+/** The boxes of an element and of everything shown in it, each where it stands in the file. */
+function allBoxes(el: LayoutElement, left = 0, top = 0): number[][] {
+  if (el.hidden === true) return [];
+  const [x, y] = el.box === undefined ? [left, top] : [left + el.box[X]!, top + el.box[Y]!];
+  return [...(el.box === undefined ? [] : [[x, y, el.box[W]!, el.box[H]!]]), ...(el.children ?? []).flatMap((kid) => allBoxes(kid, x, y))];
+}
+/** This test's own walk, the tags counted: an element of a file's own list that takes a press, with everything shown that lies on it. */
+const takenBoxes = (elements: readonly LayoutElement[]): number[][] => elements.filter((el) => el.hidden !== true && el.box !== undefined && takesPress(el)).flatMap((el) => allBoxes(el));
+/** Whether a box meets an element of a list that takes a press, or what lies on one. */
+const laps = (box: readonly number[], elements: readonly LayoutElement[]): boolean => [...pressBoxes(elements), ...takenBoxes(elements)].some((b) => meet(box, b));
+/** Where the cards of a list begin: the highest part of a card, its tags among them. */
+const beginOf = (elements: readonly LayoutElement[]): number => Math.min(...handCards(elements).flatMap((card) => allBoxes(card).map((b) => b[Y]!)));
+/** The room between the foot of the plates given that lie over the cards of a list and where those cards begin; null with no such plate. */
+function roomOver(plates: readonly LayoutElement[], elements: readonly LayoutElement[]): number | null {
+  const over = plates.filter((plate) => plate.box![Y]! < beginOf(elements));
+  return over.length === 0 ? null : beginOf(elements) - Math.max(...over.map((plate) => plate.box![Y]! + plate.box![H]!));
+}
+/** The lessons' file of a moment for the family of another carried file at the first Text size. */
+const lessonAtFirst = (of: Carried, moment: string): Carried | undefined => TAUGHT.find((c) => c.moment === moment && c.family === of.family && c.file.text_scale === textScales()[0]);
 /** An element with every mark of hiding taken off, at every depth: what the file carries of it. */
 function carriedOf(el: LayoutElement): LayoutElement {
   const copy = structuredClone(el);
@@ -208,40 +239,84 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
   });
 
   for (const { due, state, seen } of DUE) {
-    it(`${due.keys.join(' and ')} due: what is laid is the lessons' own, at its own place, on no card and no button; what is not laid has no plate or would lie on one; the app's door names what the binder's lays`, () => {
+    it(`${due.keys.join(' and ')} due: the hand is moved as one or not at all; what is laid is the lessons' own, at its own place, on no card, no tag and no button; what is not laid has no plate, would lie on one or would leave the first card's plate short of its room; the app's door names what the binder's lays`, () => {
       for (const of of HANDS) {
         const lesson = lessonFor(of, due.moment)!.file;
         const elements = structuredClone(of.file.elements);
+        const by = lowerHandForLesson(elements, of.file, state(), given(seen));
+        const hand = structuredClone(elements);
         const laid = layFirstHandLesson(elements, of.file, state(), given(seen));
         const what = `${of.name}, ${due.moment}`;
-        // The hand's own elements stand as they were, and the plates are laid after them.
-        expect(elements.slice(0, of.file.elements.length), what).toEqual(of.file.elements);
-        expect(elements.slice(of.file.elements.length), what).toEqual(laid);
+        // The hand's own elements stand as they were or `by` lower, as large and with all that is in them; the plates are laid after them.
+        const carriedHand = of.file.elements;
+        const moved = hand.filter((el, i) => el.box !== undefined && el.box[Y] !== carriedHand[i]!.box![Y]);
+        hand.forEach((el, i) => {
+          const was = carriedHand[i]!;
+          expect(el, `${what}: "${was.name}"`).toEqual(moved.includes(el) ? { ...was, box: was.box!.map((v, at) => (at === Y ? v + by : v)) } : was);
+        });
+        // Every card of the file's own list is moved, or none; nothing is moved where no plate is laid.
+        const cards = handCards(hand);
+        expect(cards.every((card) => moved.includes(card)), `${what}: moved by ${by}, every card with it`).toBe(by !== 0);
+        if (laid.length === 0) expect(by, `${what}: nothing is laid, nothing is moved`).toBe(0);
+        // A moved card meets nothing of the hand that it did not meet as carried: no tool, no panel.
+        for (const [i, el] of hand.entries()) {
+          if (moved.includes(el)) continue;
+          const meetsNow = moved.some((m) => allBoxes(m).some((a) => allBoxes(el).some((b) => meet(a, b))));
+          const metBefore = moved.some((m) => allBoxes(carriedHand[hand.indexOf(m)]!).some((a) => allBoxes(carriedHand[i]!).some((b) => meet(a, b))));
+          expect(meetsNow && !metBefore, `${what}: the moved hand meets "${el.name}" anew`).toBe(false);
+        }
+        expect(elements.slice(0, carriedHand.length), what).toEqual(hand);
+        expect(elements.slice(carriedHand.length), what).toEqual(laid);
         // Each plate laid is a copy of an element of the lessons' own list: no part drawn that the file does not carry, and its box is the file's.
         const own = lesson.elements.map(carriedOf);
         for (const plate of laid) {
           expect(lesson.elements.includes(plate), `${what}: the plate laid is a copy, the file's own is not handed out`).toBe(false);
           expect(own, `${what}: "${plate.name}" is an element of the lessons' file`).toContainEqual(carriedOf(plate));
-          expect(covers(plate.box!, of.file), `${what}: "${plate.name}" meets a card or a button`).toBe(false);
+          expect(laps(plate.box!, hand), `${what}: "${plate.name}" meets a card, a tag or a button of the hand as moved`).toBe(false);
         }
-        // The words shown are the lessons due and laid, in their order; a lesson not laid has no plate, or its plate would lie on a card or a button, or the lesson before it is not laid.
+        // The words shown are the lessons due and laid, in their order; a lesson not laid has no plate, or its
+        // plate would lie on a card, a tag or a button, or the first card's plate stands nearer the cards than
+        // at Text 100 (the tools' plate is laid only where both keep their room), or the lesson before it is not laid.
         const keys = shown(laid);
         expect(due.keys.slice(0, keys.length), what).toEqual(keys);
         const next = due.keys[keys.length];
         if (next !== undefined) {
           const plate = platesOf(lesson.elements).find((p) => p.lines.some((l) => l.text_key === next));
-          expect(plate === undefined || covers(plate.plate.box!, of.file), `${what}: ${next} is not laid though its plate stands clear`).toBe(true);
+          const [room, least] = [roomOver(laid, hand), handRoom(lessonAtFirst(of, due.moment)!.file)];
+          const short = room !== null && least !== null && room < least;
+          expect(plate === undefined || laps(plate.plate.box!, hand) || short, `${what}: ${next} is not laid though its plate stands clear and the room is kept`).toBe(true);
         }
         // The app's door: the same lessons, read from the same files.
         expect(handLessonLaid(state(), given(seen), { id: HAND_SCREEN, moment: of.moment }, of.file.shape, pctOf(of.file.text_scale)), `${what}: the app's door`).toEqual(keys);
-        // The carried files are not changed by the laying.
+        // The carried files are not changed by the moving or the laying.
         expect(shown(lesson.elements.filter((el) => platesOf([el]).length > 0)), `${what}: the lessons' file stands as carried`).toEqual(lessonsOf(lesson.elements));
       }
     });
   }
 
+  it('the room is the files\' own: the lessons\' file of each hand at the first Text size holds a room over its cards or no plate over them, and a hand under a plate laid with a whole plan begins no nearer than that room', () => {
+    let held = 0;
+    for (const of of HANDS) for (const { due, state, seen } of DUE) {
+      const least = handRoom(lessonAtFirst(of, due.moment)!.file);
+      const elements = structuredClone(of.file.elements);
+      const by = lowerHandForLesson(elements, of.file, state(), given(seen));
+      const hand = structuredClone(elements);
+      const room = roomOver(layFirstHandLesson(elements, of.file, state(), given(seen)), hand);
+      if (room === null || least === null) continue;
+      // Nearer than at Text 100 only where the whole air is used: the cards' foot stands on the highest tool under them.
+      // (No tool under the cards: no air, and the hand stands where it is carried.)
+      const carriedEnd = Math.max(...handCards(of.file.elements).map((card) => card.box![Y]! + card.box![H]!));
+      const under = handTools(hand).filter((tool) => hand.includes(tool) && tool.box![Y]! >= carriedEnd);
+      const end = Math.max(...handCards(hand).map((card) => card.box![Y]! + card.box![H]!));
+      if (room >= least) held += 1;
+      else if (under.length === 0) expect(by, `${of.name}, ${due.moment}: the room is ${room} where Text 100 holds ${least}; no tool lies under the cards`).toBe(0);
+      else expect(end, `${of.name}, ${due.moment}: the room is ${room} where Text 100 holds ${least}, and the hand, moved by ${by}, stands on the tools`).toBe(Math.min(...under.flatMap((tool) => allBoxes(tool).map((b) => b[Y]!))));
+    }
+    expect(held, 'the room of Text 100 is kept on some carried hand').toBeGreaterThan(0);
+  });
+
   it('the helper is not empty: on some carried hand the first card\'s plate is laid, on some the tools\' beside it, on some the tools\' alone', () => {
-    const laidOn = (at: (typeof DUE)[number]): string[][] => HANDS.map((of) => shown(layFirstHandLesson(structuredClone(of.file.elements), of.file, at.state(), given(at.seen))));
+    const laidOn = (at: (typeof DUE)[number]): string[][] => HANDS.map((of) => { const elements = structuredClone(of.file.elements); lowerHandForLesson(elements, of.file, at.state(), given(at.seen)); return shown(layFirstHandLesson(elements, of.file, at.state(), given(at.seen))); });
     expect(laidOn(DUE[0]!).some((keys) => keys.includes(FIRST_CARD))).toBe(true);
     expect(laidOn(DUE[0]!).some((keys) => keys.includes(CARD_TOOLS))).toBe(true);
     expect(laidOn(DUE[1]!).some((keys) => keys.includes(CARD_TOOLS))).toBe(true);
@@ -250,6 +325,7 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
   it('no lesson facts of the app, or both lessons the account\'s: nothing is laid on any carried hand, and the app\'s door names nothing', () => {
     for (const of of HANDS) for (const ui of [bare(), given([FIRST_CARD, CARD_TOOLS])]) {
       const elements = structuredClone(of.file.elements);
+      expect(lowerHandForLesson(elements, of.file, hand(FIRST), ui), of.name).toBe(0);
       expect(layFirstHandLesson(elements, of.file, hand(FIRST), ui), of.name).toEqual([]);
       expect(elements, of.name).toEqual(of.file.elements);
       expect(handLessonLaid(hand(FIRST), ui, { id: HAND_SCREEN, moment: of.moment }, of.file.shape, pctOf(of.file.text_scale)), of.name).toEqual([]);
@@ -260,12 +336,136 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
     expect(PROMPTS.length).toBeGreaterThan(FIRST);
     for (const of of PROMPTS) {
       const elements = structuredClone(of.file.elements);
+      expect(lowerHandForLesson(elements, of.file, hand(FIRST), given()), of.name).toBe(0);
       expect(layFirstHandLesson(elements, of.file, hand(FIRST), given()), of.name).toEqual([]);
       expect(elements, of.name).toEqual(of.file.elements);
       expect(handLessonLaid(hand(FIRST), given(), { id: BANISH, moment: of.moment }, of.file.shape, pctOf(of.file.text_scale)), of.name).toEqual([]);
     }
     // No moment, no file: nothing.
     expect(handLessonLaid(hand(FIRST), given(), { id: HAND_SCREEN, moment: null }, HANDS[0]!.file.shape, pctOf(HANDS[0]!.file.text_scale))).toEqual([]);
+  });
+});
+
+describe('the first hand\'s lessons: how far the hand is moved for them (O2673; KNOWN-ITEMS l.89)', () => {
+  // The pieces are carried ones: the two plates of a lessons' file, a card, a tag of a card and a tool of a hand.
+  // The lengths are the first card's plate's own: `u` is its height, and every place here is counted from its foot.
+  const taught = twoPlates().file;
+  const [first, tools] = [plateOf(taught, FIRST_CARD), plateOf(taught, CARD_TOOLS)];
+  const u = first.box![H]!;
+  const foot = first.box![Y]! + u;
+  const HALF = FIRST / (FIRST + FIRST);
+  const cardModel = handCards(HANDS[0]!.file.elements)[0]!;
+  const tagModel = (function find(els: readonly LayoutElement[]): LayoutElement { return els.find((el) => el.box !== undefined && !takesPress(el)) ?? find(els.flatMap((el) => el.children ?? [])); })(cardModel.children ?? []);
+  const toolModel = handTools(HANDS[0]!.file.elements)[0]!;
+  const flat = (model: LayoutElement, box: number[], children: LayoutElement[] = []): LayoutElement => { const { children: _none, ...rest } = structuredClone(model); return { ...rest, box, ...(children.length > 0 ? { children } : {}) }; };
+  /** A card as wide as the plate and three plates high, its top `gap` under the plate's foot; with a tag `tag` over its edge where given. */
+  const card = (gap: number, tag = 0): LayoutElement => flat(cardModel, [first.box![X]!, foot + gap, first.box![W]!, u + u + u], tag > 0 ? [flat(tagModel, [0, -tag, u, u])] : []);
+  const cardFoot = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;
+  /** A tool `air` under a card's foot; `beside`: at the card's side, not under it. */
+  const tool = (of: LayoutElement, air: number, beside = false): LayoutElement => flat(toolModel, beside ? [of.box![X]! + of.box![W]! + u, of.box![Y]!, u, u] : [of.box![X]!, cardFoot(of) + air, of.box![W]!, u]);
+  /** The lessons' file: the first card's plate over a hand that begins `room` under its foot; `under`: the tools' plate, its top `under` over that card's foot. */
+  function lessons(room: number, under?: number): Pick<LayoutFile, 'elements'> {
+    const own = card(room);
+    const plates = [structuredClone(first), ...(under === undefined ? [] : [{ ...structuredClone(tools), box: [first.box![X]!, cardFoot(own) - under, first.box![W]!, u] }])];
+    return { elements: [...plates, own] };
+  }
+  const ONE: LessonNow = { ...BOTH, keys: [FIRST_CARD] };
+  const plan = (due: LessonNow, hand: LayoutElement[], lesson: Pick<LayoutFile, 'elements'>, atFirst: Pick<LayoutFile, 'elements'> | null = lesson): { by: number; keys: string[] } => {
+    const { by, plates } = handLessonPlan(due, handOf(...hand), lesson, atFirst);
+    return { by, keys: shown(plates.map((p) => p.plate)) };
+  };
+
+  it('the pieces: the room of a lessons\' file is read from its plate\'s foot to where its cards begin', () => {
+    expect(u).toBeGreaterThan(0);
+    expect(handRoom(lessons(u))).toBe(u);
+    expect(handRoom(lessons(u, 0))).toBe(u);
+    expect(handRoom({ elements: [card(u)] }), 'no plate over the cards').toBeNull();
+    expect(handRoom({ elements: [structuredClone(first)] }), 'no hand').toBeNull();
+  });
+
+  it('a hand that keeps the room is not moved; one nearer is moved down by what the room asks and no further; the tags over a card\'s edge are the card\'s', () => {
+    const far = card(u + u);
+    expect(plan(ONE, [far, tool(far, u)], lessons(u))).toEqual({ by: 0, keys: [FIRST_CARD] });
+    const near = card(0);
+    expect(plan(ONE, [near, tool(near, u + u)], lessons(u))).toEqual({ by: u, keys: [FIRST_CARD] });
+    const half = card(u * HALF);
+    expect(plan(ONE, [half, tool(half, u + u)], lessons(u))).toEqual({ by: u * HALF, keys: [FIRST_CARD] });
+    // A tag half a plate over the card's edge: the hand begins at the tag.
+    const tagged = card(u, u * HALF);
+    expect(plan(ONE, [tagged, tool(tagged, u + u)], lessons(u))).toEqual({ by: u * HALF, keys: [FIRST_CARD] });
+    // The air just as large as the room asks: the cards' foot comes to stand on the tool.
+    expect(plan(ONE, [near, tool(near, u)], lessons(u))).toEqual({ by: u, keys: [FIRST_CARD] });
+  });
+
+  it('less air than the room asks: the whole air where that clears the plate of the cards and their tags; else nothing moves and no plate is laid', () => {
+    const near = card(0);
+    expect(plan(ONE, [near, tool(near, u * HALF)], lessons(u))).toEqual({ by: u * HALF, keys: [FIRST_CARD] });
+    // The card's tag laps the plate by half a plate and the air is a quarter: no shift clears it.
+    const lapped = card(0, u * HALF);
+    expect(plan(ONE, [lapped, tool(lapped, u * HALF * HALF)], lessons(u))).toEqual({ by: 0, keys: [] });
+    // The air is as large as the lap: the tag comes to touch the plate and the plate stands, nearer than at Text 100.
+    expect(plan(ONE, [lapped, tool(lapped, u * HALF)], lessons(u))).toEqual({ by: u * HALF, keys: [FIRST_CARD] });
+  });
+
+  it('no tool under the cards: no air, nothing moves; the plate stands where it is clear as carried', () => {
+    const near = card(0);
+    expect(plan(ONE, [near, tool(near, 0, true)], lessons(u))).toEqual({ by: 0, keys: [FIRST_CARD] });
+    const lapped = card(0, u * HALF);
+    expect(plan(ONE, [lapped, tool(lapped, 0, true)], lessons(u))).toEqual({ by: 0, keys: [] });
+    expect(plan(ONE, [near], lessons(u))).toEqual({ by: 0, keys: [FIRST_CARD] });
+  });
+
+  it('the two plates together where both keep their room; else the first card\'s alone (the owner\'s PICK), the hand moved for it alone', () => {
+    // The tools' plate lies a plate under the foot of the lessons' own hand, which begins a plate under the first card's.
+    const lesson = lessons(u, -u);
+    const fits = card(u);
+    expect(plan(BOTH, [fits, tool(fits, u + u + u)], lesson)).toEqual({ by: 0, keys: [FIRST_CARD, CARD_TOOLS] });
+    const near = card(0);
+    expect(plan(BOTH, [near, tool(near, u + u + u + u)], lesson)).toEqual({ by: u, keys: [FIRST_CARD, CARD_TOOLS] });
+    // A hand as near and a plate and a half longer: moved by the room, its foot would lie in the tools' plate. The first card's alone.
+    const long = flat(cardModel, [near.box![X]!, near.box![Y]!, near.box![W]!, near.box![H]! + u + u * HALF]);
+    expect(plan(BOTH, [long, tool(long, u + u + u + u)], lesson)).toEqual({ by: u, keys: [FIRST_CARD] });
+  });
+
+  it('up only where the lessons\' own hand begins higher, no higher than it begins and no nearer the plate over it than at Text 100', () => {
+    // The lessons' own hand begins a plate under the first card's plate; the tools' plate touches its foot.
+    const lesson = lessons(u, 0);
+    // A hand that begins half a plate lower and is as long: its foot lies half a plate in the tools' plate. Up by the half.
+    const low = card(u + u * HALF);
+    expect(plan(BOTH, [low, tool(low, u + u)], lesson)).toEqual({ by: -u * HALF, keys: [FIRST_CARD, CARD_TOOLS] });
+    // A hand that begins where the lessons' own does and is half a plate longer: up would begin higher than the lessons' own hand. The first card's alone, nothing moved.
+    const long = flat(cardModel, [first.box![X]!, foot + u, first.box![W]!, u + u + u + u * HALF]);
+    expect(plan(BOTH, [long, tool(long, u + u)], lesson)).toEqual({ by: 0, keys: [FIRST_CARD] });
+    // The tools' plate alone (the second hand's lesson), over a hand whose foot lies in it: up, to where the lessons' own hand begins and no higher.
+    const second = { elements: [{ ...structuredClone(tools), box: [first.box![X]!, cardFoot(card(u)), first.box![W]!, u] }, card(u)] };
+    expect(plan(TOOLS, [low, tool(low, u + u)], second, null)).toEqual({ by: -u * HALF, keys: [CARD_TOOLS] });
+    const lower = card(u + u + u);
+    expect(plan(TOOLS, [lower, tool(lower, u + u)], second, null), 'a hand two plates lower comes up two plates, to where the lessons\' own begins').toEqual({ by: -(u + u), keys: [CARD_TOOLS] });
+    expect(plan(TOOLS, [long, tool(long, u + u)], second, null), 'a hand that begins where the lessons\' own does and is longer goes no higher: no plate').toEqual({ by: 0, keys: [] });
+  });
+
+  it('no file of Text 100 (the built page that does not hold it): no plate over the cards is laid and nothing moves', () => {
+    const near = card(0);
+    expect(plan(ONE, [near, tool(near, u + u)], lessons(u), null)).toEqual({ by: 0, keys: [] });
+    const far = card(u + u);
+    expect(plan(ONE, [far, tool(far, u)], lessons(u), null)).toEqual({ by: 0, keys: [] });
+  });
+
+  it('what stands as high as the hand moves with it; a moved hand meets nothing of its file anew', () => {
+    const near = card(0);
+    // A pane as high as the card, beside it: the hand's own, it bounds nothing.
+    const pane = flat(tagModel, [near.box![X]! + near.box![W]! + u, near.box![Y]!, u, near.box![H]!]);
+    expect(plan(ONE, [near, pane, tool(near, u + u)], lessons(u))).toEqual({ by: u, keys: [FIRST_CARD] });
+    // Something that takes no press, half a plate under the card: the hand would come to lie on it. Nothing moves; the plate stands as carried (it is clear), nearer than at Text 100.
+    const panel = flat(tagModel, [near.box![X]!, cardFoot(near) + u * HALF, u, u * HALF]);
+    expect(plan(ONE, [near, panel, tool(near, u + u)], lessons(u))).toEqual({ by: 0, keys: [] });
+  });
+
+  it('no lesson, no file: nothing; a file with no card is not moved and its plates are those that stand clear', () => {
+    expect(handLessonPlan(null, handOf(card(0)), lessons(u), lessons(u))).toEqual({ by: 0, plates: [] });
+    expect(handLessonPlan(ONE, null, lessons(u), lessons(u))).toEqual({ by: 0, plates: [] });
+    expect(handLessonPlan(ONE, handOf(card(0)), null, null)).toEqual({ by: 0, plates: [] });
+    expect(plan(BOTH, [], taught)).toEqual({ by: 0, keys: BOTH.keys });
   });
 });
 
