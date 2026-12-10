@@ -39,6 +39,8 @@ export interface Where {
   paused: boolean;
   /** The bindings the app holds (Remap keys). */
   bindings: remap.Bindings;
+  /** A controller is attached and no keyboard is: the one list of Remap keys is the controller's (GAME-PLAN-settings.md l.309). */
+  padAlone?: boolean;
 }
 
 /** One screen on the road. `was` is the opener's `with`, or the view the screen was left with; undefined on a first opening with nothing given. */
@@ -134,7 +136,10 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   // The later viewing (l.588: "Credits from Settings only on later viewing"). The account keeps no word of the ending seen yet.
   credits: held(() => credits.shownView(), (view, control) => credits.press(view, control), (_view, where) => credits.creditsMoment({ finale: false, paused: where.paused, endingSeen: false })),
   remap_keys: {
-    view: (_account, was, where) => remap.viewOf(where.bindings, was as remap.RemapView | undefined),
+    view: (_account, was, where) => {
+      const view = remap.viewOf(where.bindings, was as remap.RemapView | undefined);
+      return was === undefined && where.padAlone === true ? { ...view, device: remap.DEVICES[1] } : view;
+    },
     press: (view, control) => remap.press(view as remap.RemapView, control),
     // Where the family holds no file of the planning's list (the two phones), the list the build laid itself
     // (pipeline/compose/layouts/remap_keys, `list_not_approved`; src/ui/binders/remap_keys.ts, BUILT).

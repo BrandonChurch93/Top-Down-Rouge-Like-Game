@@ -51,6 +51,7 @@ import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
+import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
@@ -333,7 +334,7 @@ export interface Core {
    * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
    * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
    */
-  setAttached(now: { keyboard?: boolean; controller?: boolean }): void;
+  setAttached(now: { keyboard?: boolean; controller?: boolean; pad?: string }): void;
   /**
    * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
    * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
@@ -554,7 +555,11 @@ export function createCore(options: CoreOptions): Core {
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
-  let attached = { keyboard: false, controller: false };
+  let attached: { keyboard: boolean; controller: boolean; pad?: string } = { keyboard: false, controller: false };
+  /** The family of the controller's caps: the setting's, or with the setting on its own the attached controller's (src/app/inputs/gamepad.ts, `promptsFamily`). */
+  const capsFamily = (): string => promptsFamily(String(store.setting(GAMEPAD_PROMPTS)), attached.controller ? attached.pad : undefined);
+  /** The bindings as the app hands them: the controller's list in the family of caps that stands (`heldIn`). */
+  const handed = (): Bindings => heldIn(bindings, capsFamily());
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -1128,7 +1133,7 @@ export function createCore(options: CoreOptions): Core {
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
   function where(id: string): Where {
     const moments = layoutMoments(lay.family).filter((m) => m.startsWith(`${id}/`)).map((m) => m.slice(id.length + 1));
-    return { family: lay.family, moments, paused: aside, bindings };
+    return { family: lay.family, moments, paused: aside, bindings: handed(), padAlone: win.touch && attached.controller && !attached.keyboard };
   }
   /**
    * Stand on a screen of the road with a view: on the composed moment of the view, or on `keep` where the screen
@@ -1313,8 +1318,9 @@ export function createCore(options: CoreOptions): Core {
     if (deed.type === BIND_KEY) {
       // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
-      // NOT DONE: the controller's list (src/app/inputs/gamepad.ts hands no button to a slot yet, so no press
-      // reaches this with the controller's device); the keys set are in no save (O355).
+      // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
+      // `boundButton`). The keys set are in no save (O355).
+      if (deed.device === KEY_DEVICES[1]) { bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) }; return true; }
       if (deed.device !== KEY_DEVICES[0]) return false;
       bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
       return true;
@@ -2537,7 +2543,7 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
-    bindings: () => bindings,
+    bindings: () => handed(),
     heard(key) {
       if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
       const road = roads[menu.id];
