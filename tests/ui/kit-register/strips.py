@@ -95,3 +95,25 @@ def whole_of(path, row):
     if not is_strips(strips, row['size']):
         raise ValueError('the row carries `strips` that are no four whole lengths inside its size')
     return unpack(im, row['size'], strips)
+
+
+def reach(whole):
+    """The strips of a whole picture whose middle is clear: the largest clear box grown from the picture's middle
+    px, side by side a px at a time, and how far its four sides stand in from the picture's edges. None where
+    the middle px itself is painted. An offer to the kit's tool, which proves the middle clear on the whole in
+    assets-src; `pack` refuses whatever leaves paint in the middle."""
+    alpha = whole.convert('RGBA').getchannel('A')
+    w, h = alpha.size
+    x0, y0 = w // 2, h // 2
+    if alpha.getpixel((x0, y0)) != 0:
+        return None
+    x1, y1 = x0 + 1, y0 + 1
+    clear = lambda box: alpha.crop(box).getbbox() is None
+    grown = True
+    while grown:
+        grown = False
+        if x0 > 0 and clear((x0 - 1, y0, x0, y1)): x0, grown = x0 - 1, True
+        if x1 < w and clear((x1, y0, x1 + 1, y1)): x1, grown = x1 + 1, True
+        if y0 > 0 and clear((x0, y0 - 1, x1, y0)): y0, grown = y0 - 1, True
+        if y1 < h and clear((x0, y1, x1, y1 + 1)): y1, grown = y1 + 1, True
+    return {'left': x0, 'top': y0, 'right': w - x1, 'bottom': h - y1}
