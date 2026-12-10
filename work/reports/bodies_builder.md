@@ -8,6 +8,27 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 4:05 PM MT, ROW O1216, TWO OF ITS THREE: THE SHEET OF A PACK HALF FROZEN. 91f01f1d over 19cd8987. Working minutes 10461. Takes none (ice: 3 made, 0 kept).
+
+- OWED BY: work/manager/BUILD-53.md l.36 (point 6 (d)); work/manager/BUILD-56.md l.17 (point 2).
+- d4a135d7 RED: tests/world/bodies/ice-half.test.ts, 6 tests, 6 failed (no record).
+- 63b9e378 TOOLS: src/world/bodies/dev/dev.ts (standInHalf, packNow); src/world/bodies/dev/ice-half-still.mjs; assets-src/body-ice/half-proof.py; assets-src/body-ice/half-faults.txt.
+- 91f01f1d RECORD: assets-src/body-ice/proof/half-measures.json and 1 sheet 1291x3552, 2,131,850 B, "main 57b00891". Stills made on 63b9e378, no uncommitted file, 3:49 to 4:00 PM, alone, exit 0.
+- PICK (rule 24 (1)): the half is a stand-in of the page, every second living body by the rules' ids. Reason: no stored ride gives a pack half held; the Phial holds every ordinary body on screen (GAME-PLAN-systems.md l.127).
+- PICK: two steps a window, found by the rules alone: the ride's fullest view (the palest and the darkest floor), and the step with the most living bodies inside a round danger mark (the mark under the pack). Reason: at the fullest view of both rides no mark lies in view (0 px).
+- PICK: the palest and the darkest floor are those in view under a held body with a free one of its part within 1.5 L. Reason: the level is the real one; the land's palest and darkest places stand on the sheets of painted-proof.py.
+- MEASURED, wide, judged/la1-1-none-seed-20261202-wide.json: step 36874, 161 in view, 81 shown held; step 36942, 120 bodies inside the circle of Shield-Wall Rally (tell), 156 in view, 78 shown held.
+- MEASURED, upright phone, judged/la1-1-none-seed-20261202-phone-upright.json: step 15524, 140 in view, 70 shown held; step 33069, 87 inside the same mark, 102 in view, 51 shown held.
+- MEASURED, the held body against itself free, blue less red of 255: wide palest -78.5 to -65.4, darkest -36.2 to -20.9, mark -41.9 to -16.4; upright phone palest -62.2 to -42.5, darkest -41.2 to -26.5, mark -38.0 to -16.0.
+- MEASURED, the free body beside it, share of its square the neighbours' ice changes: wide 35, 57, 54 percent; upright phone 11, 28, 28 percent.
+- MEASURED, the mark (BUILD-56.md l.17, "IS STILL SEEN BETWEEN THEM WHEN THE PACK IS HELD"): wide 9,736 px of mark, 23 seen in the free pack, 13 still seen half held; upright phone 15,801 px, 2,855 seen, 2,643 still seen (92.6 percent). NOT WHOLE: 212 px of the seen mark are lost on the upright phone.
+- FAULTS a fresh eye would name: assets-src/body-ice/half-faults.txt (5 lines and what was not looked at). First: a free body among held ones reads as iced too.
+- A WORKING LOOK (the lead's b5): not called finished.
+- MEASURED on 91f01f1d, 4:01 to 4:04 PM: tsc 0; tests/world/bodies 114 files, 1,883 passed, 52 skipped. NOT RUN: the quick list, the build, the whole npm test.
+- LEFT of O1216: the strip of the ice coming and of a death in it; the frame's time on the thaw's tick.
+- NOTED: the lead's bod182 (3:24 PM): row O2042 is mine, nothing to build before the look sample is approved. Main is caf5e0f3 since 3:48 PM (the lead's bod183); my answer bod184: both cures come over the landing builder's cut.
+- Disk 7,278 MB free.
+
 ## Dec 10, 2026, 3:18 PM MT, ROW O1216, ONE OF ITS THREE: THE FRAME'S TIME AT EACH WINDOW'S CAP. 05c6d7ce over 8db30ee2. Working minutes 10414. Takes none (ice: 3 made, 0 kept).
 
 - PICK (rule 24 (6)): of O1216's three owed things the measure first (work/manager/BUILD-53.md point 6 (d)); it needs no look.
