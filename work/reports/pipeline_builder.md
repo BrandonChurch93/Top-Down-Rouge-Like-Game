@@ -36,6 +36,24 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 **NOT DONE.** The whole of tests/sound (its rides) not run. The stored rides not touched (no number of a ride reads the pairing; not measured).
 
+## Dec 10, 2026, 4:31 AM MT: the body that comes in files is a named word of the data (views.landRuleWords, `fileBody`), built ahead for the enemies' owner. THE DATA SET MOVES: `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5` to `a0822fdb2c3cd9ec238846e295f1f1f178343d96a88eb94386c550fc137108da`. NOT HANDED IN: it waits for its row
+
+**Why.** The enemies' owner's mail of 4:04 AM MT, on my question beside the rows O2540 and O2542 (lent to me by the lead's pb20 and pb21): "fileBody ... YES, a named word ... the body of the column budget as a word of the Formation's card in your view ... the hand reads it through your reader and the pattern on the When goes out". His `src/sim/director/file.ts` reads the name off the Formation's When by a pattern typed there. I left it out of the lent head (it moves the data set, the two reads there move nothing) and build it here, in my own files, ahead of its row.
+
+**What.** A view of its own, `views.landRuleWords` (order, names, cards: heading, file, words), by the rows of the new `pipeline/landrule-words.where.tsv` (card, key, read `Field/pattern/`) and the new reader `pipeline/lib/landrulewords.mjs`; `landRuleAttackWord(card, name)` in `src/data/views.ts`. One word today: `fileBody` of `Geometric Formation, LA8 Swarmer, Skirmisher and Charger` = the name the plan writes at `game-plan/ENEMIES-behaviours.md` l.605 ("... may use the waves' rostered column budget"). The cards of `views.landRuleAttacks` keep their shape. The build stops by name on: a card that is no card of the land rules, a key twice, a read that is no pattern, a pattern with a figure or without its one group, words that no longer read, a name that is no body of the rosters.
+
+**PICKS.** The key `fileBody` (the name the code that reads it gives it; `pipeline/landrule-words.where.tsv` l.2; to undo, rename the row). A view of its own and not a field of the cards of `landRuleAttacks` (`pipeline/lib/build.mjs`, the block after the land rules' numbers): the cards there are held whole by other tests; to undo, move `words` into them.
+
+**MEASURED** (Dec 10, 2026, 4:21 to 4:31 AM MT, on `agent/data-views` 6dfddae1, main 817cc4b7 under it):
+- Red first (415a47a6): `node --test pipeline/tests/landrulewords.test.mjs` fail 1; `tests/data/land-rule-words.test.ts` 2 failed of 2.
+- Green: `node pipeline/data.mjs` exit 0, `--check` exit 0; `node --test pipeline/tests/` 312 of 312; `tsc --noEmit` 0; `vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 140 files, 903 passed. No whole `npm test`.
+- The equality: what the director's pattern gives on the raw When today is what the name gives (`tests/data/land-rule-words.test.ts`, the first case).
+- `src/data/MANIFEST.json`: views 63 to 64; `views.json`, `provenance/views.json`, `views.ts` move; no other file of the data.
+
+**STATED.** The stored rides name main's data set and are not touched by me: the capture's owner makes them anew on the joined head, as with every data rev.
+
+**NOT DONE.** The swap in `src/sim/director/file.ts` l.31 to l.35 (the enemies' owner's file, his to do or to lend on this name). No hand-in: the row is his to give and the round the lead's.
+
 ## Dec 10, 2026, 1:32 AM MT: MEASURED, what the code reads off the raw words is what the data's new names hold (a test alone, my own pick by rule 24). THE DATA SET DOES NOT MOVE (`13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`). One finding for the boss roles' builder, met by no player today
 
 **Why.** The lead's PB15 of 1:08 AM MT: "Next: your next open row by your own pick." I read the keeper's list at rev 233 (ffe554b8): of my nine rows none waits on nothing (each is not owed, built, or waits on a landing). MY PICK: the owners' halves of pb13 move their places onto the data's names; a test that holds each owner's own reading beside the name lets him move on a measured line and shows at once if the two ever part. No file of `src/data` and no file of the pipeline changes.

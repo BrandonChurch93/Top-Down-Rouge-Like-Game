@@ -611,6 +611,13 @@ export type LandRuleAttackMeasure =
   | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A land rule's own card that holds a word the view reads by a key of pipeline/landrule-words.where.tsv. */
+export type LandRuleWordCard =
+  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger";
+/** The keys of the land rules' words: each the name of a body of the rosters, as the card writes it. */
+export type LandRuleWordName =
+  | "fileBody";
+export interface LandRuleWords { heading: LandRuleWordCard; file: string; words: Partial<Record<LandRuleWordName, string>> }
 /** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
 export type LordNumberCard =
   | "A1. Furnace Lance, The Ashen Monarch"
@@ -1071,6 +1078,7 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  landRuleWords: { order: LandRuleWordCard[]; names: LandRuleWordName[]; cards: Record<LandRuleWordCard, LandRuleWords> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
@@ -1425,6 +1433,12 @@ export function landRuleAttack(card: LandRuleAttackCard): LandRuleAttack { retur
 export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAttackMeasure): number {
   const v = views.landRuleAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** One word of a land rule's own card by its key: the name of a body of the rosters as the card writes it (views.landRuleWords). Throws when the card holds none. */
+export function landRuleAttackWord(card: LandRuleWordCard, name: LandRuleWordName): string {
+  const v = views.landRuleWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
   return v;
 }
 /** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
