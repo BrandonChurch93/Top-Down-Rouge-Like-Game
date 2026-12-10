@@ -2,12 +2,26 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
-## A LENT ROW, O2748 (LAND 1): THE LORD CUT BY THE WIDE WINDOW'S TOP EDGE IS MET ON THE GAME'S OWN CORE. A FAILING TEST ALONE
+## A LENT ROW, O2748 (LAND 1): THE LORD CUT BY THE WIDE WINDOW'S TOP EDGE IS MET ON THE GAME'S OWN CORE. RULED NO FAULT; THE MEASURE AND THE HOLD OF THE MARKERS STAY
 
 Written Dec 10, 2026, 12:17 PM MT (clock read). No line of the source is changed. The row is the keeper's, laid
 under the rider and field's builder; lent to this seat by the lead's pm192 (8) and pm184 (the keeper's mail of
 11:59 AM MT); the owner's yes of 12:04 PM MT ("the failing test alone is yours ... or in your own folder").
 
+- RULED, AND WHAT STANDS NOW (added Dec 10, 2026, 12:42 PM MT, clock read). The lead's ld8ac of 12:40 PM MT: "O2748
+  RULED: NOT A FAULT, on the ground of my ruling of Dec 5 (the camera stands as built; where a ring reaches
+  over the cap its far wall may leave the view by BALANCE-feel.md l.176, with the markers ...) ... take the
+  it.fails clause and its row of tests/tools/skips.list.ts out again, keep the READING and the HELD green
+  clauses ... The look of a lord half in the window stays a finding for Brandon's eye at a play review." DONE:
+  the clause is out; `tests/tools/skips.list.ts` is the door line's again, to the byte (no line of it differs
+  from 2b747d71); the file holds TWO tests, the READING and the HELD. ONE LINE ADDED to the HELD, mine: the
+  nine rides do meet such ticks, so the hold of the markers is no empty one. The marked pick of the first rev
+  is gone with the clause: nothing of this piece is a pick now. MEASURED alone, 12:41:29 to 12:41:59 PM MT:
+  tsc exit 1, 105 lines, none outside tests/world/effects; this file, tests/tools/skips, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks, tests/no-clock, tests/engine-math: 7 files, 85 passed, 0
+  expected fail, 0 failed, exit 0; the nine counts of cut ticks the same as before; skips check PASS. NOT RUN
+  after the ruling: the whole of tests/lands/la8, a join, the whole npm test, a build. Free disk 4,941 MB.
+  What follows is the piece as it was handed before the ruling.
 - THE FILE: `tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts` (new, in my own folder as the owner
   allowed; three tests, each under its own limit `RIDES_LOOP_MS`), and its row in `tests/tools/skips.list.ts`
   (owner `rider_field_builder`, lifted by O2748).

@@ -307,12 +307,6 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
-// ADDED (Dec 10, 2026, the cards and chests builder, a row lent by the keeper by the lead's pm192 (8) and
-// pm184, the rider and field's builder's yes of 12:04 PM MT): 1 place new, the keeper's row O2748 in
-// tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts (the lord of Land 1 cut by the wide window's top edge
-// on the game's core: a part of his picture in the window, its top over the edge, his marker laid). Nothing of
-// src/ moves; the owner of the camera takes the mark and the row out in the sha of his cure or of his word.
-//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -337,7 +331,6 @@ export const KEPT = [
   { file: 'tests/sim/boss/giant-added-in-range.test.ts', how: 'describe.runIf', name: 'MEASURE (GIANT_RANGE_RIDES=1): every fight of the data whose added move has a range, each seed of the bed, on the real loop', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_RANGE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
-  { file: 'tests/lands/la8/lent-o2748-la1-lord-head-wide.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2748 (lent by the keeper, the rider and field builder owns the cure in src/sim/rider/index.ts): on no tick of the nine rides is a part of the lord picture in the wide window while its top lies over the top edge of the window', owner: 'rider_field_builder', lifts: 'the keeper\'s row O2748: the cure of the camera at a ring over the cap in the wide window (src/sim/rider/index.ts), or the owner\'s word that a lord half in the window under his marker is no fault' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'describe.skipIf', name: 'MEASURE: a made ride of every level whose giant carries its land\\\'s rule at the door, and what the door was asked and answered', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by LAND_RULE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'it.skipIf', name: '${s.name}, which starts in a level with such a giant, played anew: nothing of the watch is broken, and where the giant\'s fight stood the door was asked in it', owner: 'boss_builder', lifts: 'none: a stored ride of another data set than the tree\\\'s is skipped by name until the capture builder records it anew (tests/sim/boss/word-watch.ts, ofThisDataSet)' },

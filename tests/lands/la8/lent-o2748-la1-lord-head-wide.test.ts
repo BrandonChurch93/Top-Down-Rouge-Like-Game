@@ -20,13 +20,13 @@
 // laid only while no part of his picture's box is inside the HUD-safe rectangle). That is held below as it
 // stands: a lord cut by the top edge is told by his marker on every such tick.
 //
-// PICK (game-plan/BALANCE-feel.md l.176 lets the far wall of a ring over the cap leave the view and names the
-// markers for what is off the screen; no line of the plan says whether a lord may stand HALF in the window, his
-// head over its top edge and his feet under it; the row O2748 calls that a fault): the test holds the row's
-// own words, that on no tick is a part of his picture in the window while its top lies over the window's top
-// edge. It is red today and is kept as an expected fail; the cure, or the word that it is no fault, is the
-// camera's owner's (src/sim/rider/index.ts). To undo: take the expected fail and its row of
-// tests/tools/skips.list.ts out.
+// RULED (the lead's ld8ac of Dec 10, 2026, 12:40 PM MT): "O2748 RULED: NOT A FAULT, on the ground of my ruling
+// of Dec 5 (the camera stands as built; where a ring reaches over the cap its far wall may leave the view by
+// BALANCE-feel.md l.176, with the markers ...). A lord cut by the top edge of the window while the knight stands
+// at the far wall is that case on the wide window." A clause that held the row's own words as a fault (on no
+// tick a part of his picture in the window while its top lies over the top edge) stood here for one rev and is
+// taken out by that ruling, with its row of tests/tools/skips.list.ts. What stays: the measure, and the hold
+// of the markers. The look of a lord half in the window stays a finding for Brandon's eye at a play review.
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { settingNumber } from '../../../src/data/index';
@@ -169,11 +169,9 @@ describe('O2748 (lent): the lord of Land 1 at the top edge of the wide window, o
   }, RIDES_LOOP_MS);
 
   it('HELD (BALANCE-feel.md l.176 and l.405, R118): on every tick on which the lord is cut by the top edge or wholly over it, his marker is laid', () => {
+    // The hold is no empty one: the rides do meet such ticks (the case the ruling names).
+    expect(sum((r) => r.cutTicks + r.goneTicks)).toBeGreaterThan(0);
     expect(sum((r) => r.cutUnmarked)).toBe(0);
     expect(sum((r) => r.goneUnmarked)).toBe(0);
-  }, RIDES_LOOP_MS);
-
-  it.fails('EXPECTED FAIL O2748 (lent by the keeper, the rider and field builder owns the cure in src/sim/rider/index.ts): on no tick of the nine rides is a part of the lord picture in the wide window while its top lies over the top edge of the window', () => {
-    expect(sum((r) => r.cutTicks)).toBe(0);
   }, RIDES_LOOP_MS);
 });
