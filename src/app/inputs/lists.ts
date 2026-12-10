@@ -156,3 +156,14 @@ export function slides(dx: number, dy: number): boolean {
 export function alongOf(groove: Rect, x: number): number {
   return groove.width > 0 ? Math.max(0, Math.min(1, (x - groove.x) / groove.width)) : 0;
 }
+
+/**
+ * A PRESS THAT ACTED AT THE PRESS ON A SLIDER (a slider of a list that is whole in its window, where a press
+ * does not wait: the lead's ruling of Dec 5, 2026, 4:14 AM MT, "Outside a scrolling list and with a mouse
+ * nothing changes"): the groove a finger carries the slider by from the press on, or null: the control is no
+ * slider, or the mouse pressed (game-plan/GAME-PLAN-settings.md l.297 names "drag a slider" in the touch
+ * column alone; with the mouse a press on the groove sets it, as it did).
+ */
+export function carriedFrom(items: readonly Item[], control: { drawn: Rect }, finger: boolean): Rect | null {
+  return finger ? sliderOf(items, control) : null;
+}

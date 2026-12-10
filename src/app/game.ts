@@ -62,7 +62,7 @@ import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, oneEach, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1694,7 +1694,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
-    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, along); e.preventDefault(); return; }
+    if (hit !== null) {
+      focus.press(core.screen(), hit.id);
+      core.act(hit.id, along);
+      // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
+      if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey() };
+      e.preventDefault();
+      return;
+    }
     if (list !== null) {
       // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
       if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
