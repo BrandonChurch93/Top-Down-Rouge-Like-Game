@@ -1,6 +1,7 @@
 """A film of a giant's added attack's recovery into its opening at play, BEFORE beside AFTER.
 
     python3 src/world/bodies/big/dev/into-film.py <before> <after> <part folder> "<body's name>" "<what the film shows>" "<main>" "<a word on the ride's tree>"
+        [before="<what the page left out for BEFORE>"] [record=<name of the record, less .json>] [sheet=<frame>,<frame>,...]
 
 Each of the two is the --out of `still.mjs --replay <ride> --fight <n> --moment recovery:<attack> --clip <s>
 --clip-box <box> --interface off --pack <pack> [--as-before on]`: the game's own frames of one stretch of one ride,
@@ -15,6 +16,14 @@ the rules' word and the key named in it. Written under <part folder>/proof/: the
 of the clip) and into-film.json (its bytes and sha256, the two sources with their facts, the count of frames by
 the key named, before and after, and the frames in which the two name another key). Reads no clock and no random
 number; types no number of the game.
+
+`before=` says in the film what the page left out for BEFORE where it is not the count of road C (O1840: the pose
+laid away from its aim, dev.ts, asBefore). `record=` names the record where the film is not of the part's own body
+(the folder of a proof is one of this painter's; the body may be another's part). Where the clips' facts say the
+side a frame was drawn to (still.mjs: `facing`, the scene's; `side`, the painter's), the line under each frame says
+it, and the record counts the frames drawn to each side and those in which the two are drawn to another side.
+`sheet=` writes beside the film one picture of those frames of the clip, BEFORE above AFTER, the same pixels at 100
+percent, JPEG q92, and names it in the record.
 """
 import hashlib, json, os, subprocess, sys
 from collections import Counter
@@ -58,8 +67,9 @@ def fit(draw, text, font, width):
 
 
 def main():
-    v = sys.argv
-    if len(v) != 8:
+    more = dict(a.split('=', 1) for a in sys.argv[8:] if '=' in a)
+    v = sys.argv[:8]
+    if len(v) != 8 or len(more) != len(sys.argv) - 8 or any(k not in ('before', 'record', 'sheet') for k in more):
         sys.exit(__doc__)
     before, after = v[1:3]
     part, body, what, main_text, ride_word = v[3:8]
@@ -67,7 +77,7 @@ def main():
     first = four[0][1]
     if not four[0][0].get('asBefore') or four[1][0].get('asBefore'):
         sys.exit('the first clip must be of --as-before on and the second not (the facts, asBefore)')
-    tree_before, tree_after = 'the same tree, no count named: dev.ts, before', 'the tree as it is'
+    tree_before, tree_after = more.get('before', 'the same tree, no count named: dev.ts, before'), 'the tree as it is'
     for (whole, clip), folder in zip(four, (before, after)):
         for name in ('fromStep', 'frames', 'perSecond', 'box', 'window', 'width', 'height', 'interface'):
             if clip[name] != first[name]:
@@ -98,7 +108,11 @@ def main():
 
     def line(clip, i):
         key = clip['keys'][i]['key']
-        return f"step {clip['fromStep'] + i + 1}: {said_at(clip, i) or 'no word'}: {key or 'not painted'}"
+        return f"step {clip['fromStep'] + i + 1}: {said_at(clip, i) or 'no word'}: {key or 'not painted'}{side_word(clip, i)}"
+
+    def side_word(clip, i):
+        k = clip['keys'][i]
+        return '' if not k or k.get('side') is None else f"; to the {'right' if k['side'] > 0 else 'left'}"
 
     # what never changes through the film
     base = Image.new('RGB', (width, height), PAPER)
@@ -140,6 +154,37 @@ def main():
     os.remove(whole_file)
     if size > MOST:
         sys.exit(f'{name}: {size} bytes at the coarsest setting tried, more than {MOST}')
+    sides = lambda clip: dict(sorted(Counter(('right' if k['side'] > 0 else 'left') if k and k.get('side') is not None else 'not said' for k in clip['keys']).items()))
+    side_of = lambda clip, i: (clip['keys'][i] or {}).get('side')
+    turned = [i for i in range(n) if side_of(four[0][1], i) != side_of(four[1][1], i)]
+    # the sheet: the frames asked, BEFORE above AFTER, each with the line the film lays under it
+    sheet = None
+    if more.get('sheet'):
+        picks = [int(x) for x in more['sheet'].split(',')]
+        if any(i < 0 or i >= n for i in picks):
+            sys.exit(f'sheet=: a frame outside the clip of {n} frames')
+        sw, sh = len(picks) * w + (len(picks) - 1) * gap, head + 2 * (label + h + label) + foot
+        im = Image.new('RGB', (sw, sh), PAPER)
+        dd = ImageDraw.Draw(im)
+        dd.text((12, 6), fit(dd, f'Dusk Knight - Work In Progress - {body}: {what}', big, sw - 24), font=big, fill=INK)
+        dd.text((12, 36), fit(dd, f"{first['window']} window, the game's own frames at 100 percent, cut to a box round him; frames {', '.join(str(i) for i in picks)} of the film's {n}; above: BEFORE ({tree_before}); below: AFTER ({tree_after})", small, sw - 24), font=small, fill=DIM)
+        for row, (folder, clip) in enumerate(((before, four[0][1]), (after, four[1][1]))):
+            y = head + row * (label + h + label)
+            for k, i in enumerate(picks):
+                x = k * (w + gap)
+                dd.text((x + 12, y + 6), fit(dd, ('BEFORE' if row == 0 else 'AFTER') + f', frame {i}', small, w - 24), font=small, fill=INK)
+                im.paste(frame_of(folder, i), (x, y + label))
+                text = line(clip, i)
+                while dd.textlength(text, font=small) > w - 24:   # the line of a frame, cut at its end where the box is narrow
+                    text = text[:-1]
+                dd.text((x + 12, y + label + h + 6), text, font=small, fill=INK)
+        for k, text in enumerate((f"the ride: {os.path.basename(four[0][0]['replay'])}: {ride['start']['level']}, {ride['steps']} steps", ride_word, pack, f'main {main_text}',
+                                  'under each frame: the step, what the rules said, the key the body\'s own code named for the item handed, the side it was drawn to')):
+            dd.text((12, sh - foot + 6 + 24 * k), fit(dd, text, small, sw - 24), font=small, fill=DIM)
+        sheet = f'Dusk Knight - Work In Progress - {body}, {what}, before above after - {sw}x{sh}.jpg'
+        im.save(os.path.join(out_dir, sheet), quality=92)
+        if os.path.getsize(os.path.join(out_dir, sheet)) > MOST:
+            sys.exit(f'{sheet}: more than {MOST} bytes')
     count = lambda clip: dict(sorted(Counter(k['key'] or 'not painted' for k in clip['keys']).items()))
     other = [i for i in range(n) if four[0][1]['keys'][i]['key'] != four[1][1]['keys'][i]['key']]
     json.dump({'film': name, 'bytes': size, 'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'width': width, 'height': height, 'frames': n, 'perSecond': per, 'coding': f'H.264, yuv420p, crf {fineness}',
@@ -148,9 +193,12 @@ def main():
                'before': {'tree': tree_before, 'clip': before, 'calm': four[0][1]['calm'], 'framesByTheKeyNamed': count(four[0][1])},
                'after': {'tree': tree_after, 'clip': after, 'calm': four[1][1]['calm'], 'framesByTheKeyNamed': count(four[1][1])},
                'framesInWhichTheTwoNameAnotherKey': {'count': len(other), 'first': other[0] if other else None, 'last': other[-1] if other else None},
+               'framesByTheSideDrawn': {'before': sides(four[0][1]), 'after': sides(four[1][1])},
+               'framesInWhichTheTwoAreDrawnToAnotherSide': {'count': len(turned), 'first': turned[0] if turned else None, 'last': turned[-1] if turned else None},
+               'sheet': None if sheet is None else {'file': sheet, 'bytes': os.path.getsize(os.path.join(out_dir, sheet)), 'sha256': hashlib.sha256(open(os.path.join(out_dir, sheet), 'rb').read()).hexdigest(), 'frames': [int(x) for x in more['sheet'].split(',')]},
                'treeOfTheFilm': tree()},
-              open(os.path.join(out_dir, f"into-film-{part.replace('body-', '')}.json"), 'w'), indent=1)
-    print(f'{name}: {size} bytes; {width}x{height}; {n} frames at {per} a second; crf {fineness}; the two name another key in {len(other)} frames ({other[0] if other else None} to {other[-1] if other else None})')
+              open(os.path.join(out_dir, f"{more.get('record') or 'into-film-' + part.replace('body-', '')}.json"), 'w'), indent=1)
+    print(f'{name}: {size} bytes; {width}x{height}; {n} frames at {per} a second; crf {fineness}; the two name another key in {len(other)} frames ({other[0] if other else None} to {other[-1] if other else None}); drawn to another side in {len(turned)} frames ({turned[0] if turned else None} to {turned[-1] if turned else None}){'' if sheet is None else '; ' + sheet}')
 
 
 if __name__ == '__main__':

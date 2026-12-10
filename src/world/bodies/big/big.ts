@@ -299,6 +299,15 @@ export interface BigPose {
    * The body stays solid: nothing of the ground shows through it (./painter.ts). Absent: one key, as every pose.
    */
   readonly ease?: { readonly frame: string; readonly squash: number; readonly tilt: number; readonly grown: number } | undefined;
+  /**
+   * True where the body is laid to the side AWAY from its aim (./painter.ts, drawnSide): a body that rides on,
+   * away from the one it aims at, through a wind-up and a strike aimed behind it. The scene turns every body to
+   * its aim on the first step of a wind-up and holds it there through the strike (src/scenes/level/bodies.ts,
+   * TURN_LOCKED_STATES; game-plan/ENEMIES-behaviours.md l.618); a body painted to throw BACKWARD from the saddle
+   * would then gallop backward and throw away from its aim (O1840 of work/OWED.md: ./fox.ts). Absent: the
+   * item's own side, as every other pose.
+   */
+  readonly away?: boolean | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----

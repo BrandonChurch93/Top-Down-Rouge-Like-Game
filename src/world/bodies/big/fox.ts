@@ -60,6 +60,19 @@ const CALTROP = 'caltrop';
 const FLICK = 'flick';
 const GORE = 'gore';
 const CODES = { [CALTROP]: 'R1', [FLICK]: 'R2', [GORE]: 'R3' } as const;
+/**
+ * The cards he aims BEHIND him while the boar runs on (game-plan/boss-cards/LA1-borderland-keep.md l.170, Knife
+ * Flick: "the fox twists round in the saddle", "Three Bolt lines backward"; l.172, the stronger form's Cart
+ * Fishtail: "Cone behind the cart"; src/sim/boss/runner.ts, startFlick and startCart: the aim is at the rider
+ * behind it, or straight behind, and "the run goes on"). In their tell and strike he is laid AWAY from his aim
+ * (./big.ts, BigPose.away; ./painter.ts, drawnSide).
+ * O1840 of work/OWED.md, READ AT PLAY on Dec 10, 2026 (land 1, level 6, rider all, seed 20261202, the wide
+ * window, the first Knife Flick of the fight): the scene turns every body to its aim through a wind-up and its
+ * strike, so the boar galloped backward for the whole tell and strike and the fox, painted twisted round, threw
+ * away from the knight. His recovery is not among them: the scene's hold ends with the strike and the card has
+ * him turn forward there.
+ */
+const BEHIND: readonly string[] = [CODES[FLICK], 'R4'];
 /** The bag's words of the Runner's own phases (runner.ts, RunnerPhase), and the three asked for (the head of this file). */
 const REST = 'rest';
 const OPENING = 'opening';
@@ -158,6 +171,10 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     return { frame, clip, key, t, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
   };
 
+  /** A ridden pose of a card aimed behind him, in its tell and its strike: laid away from the aim (BEHIND above). */
+  const back = (p: BigPose, at: BigMoment): BigPose =>
+    (at.state === 'tell' || at.state === 'strike') && at.card !== undefined && BEHIND.includes(at.card) ? { ...p, away: true } : p;
+
   /** A baked key held: breathing, so that no picture stands frozen. */
   const held = (frame: string, clip: string, key: number, t: number): BigPose => ({ frame, clip, key, t, squash: still(t), tilt: 0, alpha: 1 });
 
@@ -177,11 +194,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       if (layered) {
         // the rider's key of the card's clip, by the card's own times; the boar gallops on under it
         const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
-        return recoiled(clips, riding(at, now, p.clip, p.key, p.t, p.frame), at, now);
+        return recoiled(clips, back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
       }
       // PICK (Cart Fishtail, R4, is the stronger form's, and the stronger form is not painted): he rides on; the
       // rules' own mark tells the attack. A false tell of another card would be worse than none.
-      return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+      return recoiled(clips, back(riding(at, now, 'ride', 0, since), at), at, now);
     }
     // The opening, and its two lead-ins (the head of this file).
     if (word === OPENING || word === GORED || word === SHIED) {

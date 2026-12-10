@@ -56,6 +56,8 @@
 //   --as-before on                  a body that names a recovery into its opening (big.ts, BigClips.openInto) is drawn by the page WITH NO COUNT
 //                                      NAMED, as the painter drew it before (dev.ts, before): the stills, the strips and the clip of BEFORE, for a
 //                                      sheet or a film of before beside after from one tree; the facts say `asBefore`
+//                                      (and a pose laid away from its aim, big.ts, BigPose.away, is drawn on the item's own side as before:
+//                                      O1840, fox.ts; the clip's facts say for each frame the item's `facing` and the `side` it was drawn to)
 //   --into-all 4:la1+la6                also, of EVERY giant the page holds whose pack is entered (of the lands named alone; all where none is),
 //                                      its ADDED ATTACK'S RECOVERY INTO THE OPENING KEY BY KEY, AS BUILT (dev.ts, giants, intoKeys): a cell a key of
 //                                      the recovery, so many of the opening, one of the walk: <out>/into-all/<look>-<window>-1x.png (into-all-sheet.py)
@@ -514,7 +516,7 @@ try {
           // the key the body's code named for the item its painter was handed in this frame (dev.ts, painted); null where it was not painted
           const l0 = window.bigDev.painted();
           // with the sink's own `now` of that call: a frame in which the body was not painted carries the `now` of the frame before
-          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now } : null;
+          const key = l0 && l0.key ? { key: l0.over ? `${l0.key} + ${l0.over}` : l0.key, now: l0.now, facing: l0.facing, side: l0.side } : null;
           return { url, now: `${f ? `${f.phase} ${f.attack}` : 'no fight'}${part}`, tick: f ? f.tick : w0 ? w0.tick : -1, at, cut, key };
         }, [SAYS, clipBox, pxPerL, width, height, clipFace]);
         // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it

@@ -4,6 +4,7 @@
 // reads the item and the moment (`sink.now`) and changes nothing; it keeps no memory, so the same run gives the
 // same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
 import { FLAG } from '../../index';
 import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
@@ -34,6 +35,29 @@ export interface BigBody {
 const WHITE = 0xffffff;
 
 /**
+ * The side a body is drawn to. A pose that says `away` (BigPose.away) is laid to the side AWAY from the item's
+ * aim (src/contracts/world.ts, `angle`: "the aim of the body's act ... not mirrored by `facing`") where the aim
+ * leans to a side by the data's `enemy_mirror_deadzone_share` and more, the share by which the scene itself
+ * turns a body to its aim (src/scenes/level/bodies.ts, aimSide; game-plan/ENEMIES-behaviours.md l.618: "0.10 of
+ * horizontal travel relative to total travel; inside it retain last clear side"). Inside that share the scene
+ * turned nothing, so the item's side is the one the body had, and it is kept. Every other pose: the item's side.
+ * PICK, mine by RULE 24 (O1840, read at play Dec 10, 2026; the card names the aim "backward" and "behind the
+ * cart" and names no side of the picture): the side is read from the AIM and not from the way the body goes,
+ * which no word of the item says and no painter remembers; l.618 itself orders "Use the locked attack vector to
+ * place the weapon or spell release, not the last direction input". Where the body goes nearly straight up or
+ * down the screen with the knight behind it on the side it leans to, it is drawn leaning the other way for the
+ * wind-up and the strike: the throw is then still drawn at the knight. To undo: `away` off in ./fox.ts.
+ */
+export function drawnSide(item: { readonly angle: number; readonly facing: 1 | -1 }, away: boolean | undefined): 1 | -1 {
+  if (away !== true) return item.facing;
+  const lean = Math.cos(item.angle);
+  if (Math.abs(lean) < DEAD_SHARE()) return item.facing;
+  return lean < 0 ? 1 : -1;
+}
+let deadShare: number | undefined;
+const DEAD_SHARE = (): number => (deadShare ??= settingNumber('enemy_mirror_deadzone_share'));
+
+/**
  * What a body lays BEHIND its key, over its shadow: a thing it holds that is painted apart and drawn by code
  * (./carried.ts: the Warchief's standard in his fist). It is handed the pose as it is shown (the plain form's
  * key where the book holds no further picture), the body's scale and its strength.
@@ -47,10 +71,14 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
  */
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
-  return (item: WorldItem, sink: WorldSink): void => {
-    const at = moment(item), now = sink.now ?? 0;
+  return (given: WorldItem, sink: WorldSink): void => {
+    const at = moment(given), now = sink.now ?? 0;
     const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
     if (asked.alpha <= 0) return;
+    // the side it is drawn to (drawnSide): the item's own, but for a pose laid away from its aim; all that is
+    // laid below, the keys, their edges, the shapes of a hit and the box of a hold, is laid on that one side
+    const side = drawnSide(given, asked.away);
+    const item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
     const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);

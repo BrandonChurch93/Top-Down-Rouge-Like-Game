@@ -78,6 +78,7 @@ import { RING_WALL } from '../../../floors/look';
 import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
 import { crankWindTicks } from '../../../effects/crank';
 import { STRONGER_PICTURE } from '../big';
+import { drawnSide } from '../painter';
 import type { BigClips } from '../big';
 import type { PartName } from '../plan';
 
@@ -147,7 +148,13 @@ function info(): Record<string, unknown> {
  * every body picked is so; `info()` says it (`asBefore`).
  */
 let BEFORE = false;
-const asBefore = (b: BigBody): BigBody => (b.clips.openInto === undefined ? b : { ...b, clips: { ...b.clips, openInto: undefined } });
+// AND AS IT WAS BEFORE A POSE WAS LAID AWAY FROM ITS AIM (../big.ts, BigPose.away; O1840: ../fox.ts): the same body
+// whose poses say no `away`, which the painter draws on the item's own side as every pose before.
+const asBefore = (b: BigBody): BigBody => {
+  const own = b.poseAt;
+  const less: BigBody = own === undefined ? b : { ...b, poseAt: (at, now) => { const p = own(at, now); return p.away === undefined ? p : { ...p, away: undefined }; } };
+  return less.clips.openInto === undefined ? less : { ...less, clips: { ...less.clips, openInto: undefined } };
+};
 function before(on: boolean): Record<string, unknown> {
   BEFORE = on;
   const whole = ALL.find((b) => b.id === GIANT.id);
@@ -450,10 +457,10 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     const handed = aimed ? spinFromRules(aimFromRules(item)) : item;
     // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, or bigPoseAt where it has none: the call the painter itself makes)
     const told = mode !== 'rules' || ELITE ? null : fromRules(handed);
-    const named: { frame: string; over?: { frame: string } | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
+    const named: { frame: string; over?: { frame: string } | undefined; away?: boolean | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
     // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
     const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN };
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away) };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -471,7 +478,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1 } | null = null;
 const painted = (): typeof last => last;
 
 /** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
