@@ -25,8 +25,12 @@ const BACK: TitleView = { fresh: false, run: false };
 /** A returning profile with a ride kept of which nothing is told: the card stands as its file composes it (row O2617). */
 const KEPT: TitleView = { fresh: false, run: true };
 const REFUSED: TitleView = { ...FRESH, trouble: STORAGE };
-/** Each profile under each banner: the views the app lays where the save is in trouble. */
-const TROUBLED: TitleView[] = BANNERS.flatMap((trouble) => [FRESH, BACK].map((view) => ({ ...view, trouble })));
+/**
+ * Each profile under each banner: the views the app lays where the save is in trouble. And the ride kept under
+ * the storage banner, a moment of its own (row O2617, the pick (3): the card stays, the banner's offers beside it);
+ * under the other tab's banner a ride kept is shown the file of none (H6), so it is no view of a file here.
+ */
+const TROUBLED: TitleView[] = [...BANNERS.flatMap((trouble) => [FRESH, BACK].map((view) => ({ ...view, trouble }))), { ...KEPT, trouble: STORAGE }];
 /** The moments of the folder and the view each is composed for; the ride starting is the same fresh profile, its ride begun. */
 const VIEWS: Record<string, TitleView> = {
   first_ride: FRESH, focus_ride: FRESH, first_ride_starting: FRESH, returning_main: BACK, [momentOf(KEPT)]: KEPT,

@@ -54,22 +54,28 @@ export const HELD: Banner = 'other_tab';
 /** The moments of the Title: of a fresh profile and of a returning one with no ride kept and with one, with no trouble and under each banner. */
 export type TitleMoment =
   | 'first_ride' | 'first_ride_cannot_save' | 'first_ride_other_tab_not_approved'
-  | 'returning_main' | 'returning_resume' | 'returning_cannot_save_not_approved' | 'returning_other_tab_not_approved';
+  | 'returning_main' | 'returning_resume' | 'returning_cannot_save_not_approved' | 'returning_other_tab_not_approved'
+  | 'returning_resume_cannot_save_not_approved';
 
 /**
  * The composed moment of a view: the first ride's Title or the returning profile's, each with the banner
  * of the trouble the app lays. The planning composed the storage banner on the first launch alone; the
- * other three are the build's own composed files (pipeline/compose/layouts/title/, exact rules H6 and H7),
+ * other four are the build's own composed files (pipeline/compose/layouts/title/, exact rules H6 and H7),
  * carried as NOT APPROVED: Brandon has not seen them, and their names say so.
  * A returning profile with a ride kept and no trouble is shown the planning's own `returning_resume`: the
  * Resume card first and MAIN MENU beside it (PICK, the second screens' helper's (1) and (2), 9:03 AM MT:
  * "fresh false, run true, no trouble -> `returning_resume`"). Under the other tab's banner the file stays the
  * one of a returning profile with no ride, MAIN MENU alone (his (3); H6: "resuming ... is disabled there").
- * Under the storage banner the file is today's too, MAIN MENU alone: no moment of the card under that banner
- * is composed yet (his (3) names it a build moment; until it is laid and carried the ride is reached from Main).
+ * Under the storage banner a ride kept keeps its card (PICK, his (3): "Under the storage banner with a ride:
+ * a build moment `returning_resume_cannot_save_not_approved`"): the planning's own state of the card laid under
+ * rule BN's banner (pipeline/compose/moments/title.py), the card first, MAIN MENU after it, the banner's offers
+ * beside them. H7 takes the saving and nothing of the ride.
  */
 export function momentOf(view: TitleView): TitleMoment {
-  if (view.trouble === STORAGE) return view.fresh ? 'first_ride_cannot_save' : 'returning_cannot_save_not_approved';
+  if (view.trouble === STORAGE) {
+    if (view.fresh) return 'first_ride_cannot_save';
+    return view.run ? 'returning_resume_cannot_save_not_approved' : 'returning_cannot_save_not_approved';
+  }
   if (view.trouble === HELD) return view.fresh ? 'first_ride_other_tab_not_approved' : 'returning_other_tab_not_approved';
   if (view.fresh) return 'first_ride';
   return view.run ? 'returning_resume' : 'returning_main';
