@@ -4014,8 +4014,8 @@ export class SceneModel {
       if (d.open) it.flags |= FLAG.open;
       // What a body of a fight did as it died (bodies.ts, DeadBody.diedIn: the lead's ct46 and ct47 of Dec 10,
       // 2026; src/contracts/world.ts at the contract builder's 55453da8, l.416 to l.428): the word of state
-      // its living item said at its last living tick, in `diedIn`, and with it that item's two ticks, its
-      // card and its aim, so that its painter goes on from the picture the body showed at the blow. `state`
+      // its living item said at its last living tick, in `diedIn`, and with it that item's two ticks and
+      // its card, so that its painter goes on from the picture the body showed at the blow. `state`
       // stays 'aloft' or none (above) and `spin` is not laid: a count that runs is not kept.
       // To undo: this block.
       if (d.diedIn !== undefined) {
@@ -4023,8 +4023,11 @@ export class SceneModel {
         it.stateSince = d.didSince;
         it.until = d.didUntil;
         it.card = d.didCard;
-        it.angle = d.didAim;
       }
+      // Every dead body keeps the `angle` its living item last said (bodies.ts, DeadBody.didAim: the lead's
+      // ct48 of Dec 10, 2026, 2:57 AM MT), so that a body turned to its heading falls the way it flew and a
+      // fight's body keeps the aim it had at the blow. To undo: this line.
+      it.angle = d.didAim;
       // A part that died with its boss says how it stood (T51; bodies.ts, partsFell).
       it.stand = d.stand;
       it.picture = this.pictureOf(d.tougher, d.id, fight);

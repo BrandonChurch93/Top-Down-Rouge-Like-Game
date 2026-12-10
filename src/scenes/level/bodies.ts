@@ -428,8 +428,12 @@ export interface DeadBody {
    * scene saw it alive, and with it the state's first tick, the tick it was to end, the code of its card and
    * its aim as that item said them, so that its painter goes on from the picture the body showed at the
    * blow. `diedIn` is undefined where the living item said no state and on every other body; the three are
-   * undefined and the aim 0 without it, and each where the living item said none. A body that says `open`
-   * says `diedIn` the word of the opening (STATE_OPENING).
+   * undefined without it, and each where the living item said none. A body that says `open` says `diedIn`
+   * the word of the opening (STATE_OPENING).
+   * `didAim`, on EVERY dead body (the lead's ct48 of Dec 10, 2026, 2:57 AM MT; src/contracts/world.ts at the
+   * contract builder's 50f11079, l.144 to l.148): the `angle` its living item said at the last tick the
+   * scene saw it alive, 0 where that item said 0 (no act, or an act whose way has no length) and on a body
+   * the scene never saw alive: a body turned to its heading falls the way it flew.
    */
   diedIn: string | undefined;
   didSince: number | undefined;
@@ -602,7 +606,7 @@ export class BodyMoments {
       didSince: m ? m.didSince : undefined,
       didUntil: m ? m.didUntil : undefined,
       didCard: m ? m.didCard : undefined,
-      didAim: m && m.didIn !== undefined ? m.aim : 0,
+      didAim: m ? m.aim : 0,
       stand: undefined,
     };
     this.dead.push(dead);
@@ -650,7 +654,7 @@ export class BodyMoments {
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
         radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
-        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.didIn !== undefined ? m.aim : 0, stand: m.stand,
+        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
