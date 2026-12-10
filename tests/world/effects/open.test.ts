@@ -81,7 +81,8 @@ describe('the parts name the settings the code reads', () => {
   });
   it("the horn's pieces are bent for the angles of the data, a pair for each", () => {
     expect(hornPieces.angles).toEqual(hornAnglesOfTheData());
-    expect(hornPart.frames.map((f) => f.name).sort()).toEqual(hornAnglesOfTheData().flatMap((d) => [`after-${d}`, `gust-${d}`]).sort());
+    // and the two halves of the second cut, the Frostfire Maelstrom's ice (cut_front.py; tests/world/effects/maelstrom.test.ts holds them)
+    expect(hornPart.frames.map((f) => f.name).sort()).toEqual([...hornAnglesOfTheData().flatMap((d) => [`after-${d}`, `gust-${d}`]), 'front-a', 'front-b'].sort());
   });
   it('all six are named for the shapes the rules lay, each once', () => {
     const named: string[] = [];

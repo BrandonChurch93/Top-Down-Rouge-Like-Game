@@ -42,6 +42,14 @@ By the kinds of `kit/FAULTS.md`, on the sheet of `proof/` (the piece on the data
 - Not yet seen in the level: the proof is a page of this folder's own on a flat ground, the rider a dark disc.
 - Size against the approved pictures: the bodies and the knight of FX4-6 and FX7-1 are several times larger on the screen than the plan's 0.55 L body the proof is drawn at (LR230, open with Brandon); the effect is sized to the shape of the rules, not to the picture.
 
+## A second cut of the same kept picture, NO TAKE: the frost of the Frostfire Maelstrom's ice ring (Dec 9, 2026, 8:05 PM MT)
+
+- `cut_front.py` (its head says each step; it reads the gust of `original/t1_horn.png`, sha256 `21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685`, as `cut.py` reads and measures it): the far part of the gust, from 0.6 of the fan's measured length to its farthest paint, over the middle 0.8 of its measured angle, laid out straight (a row one circle about the fan's point, a column one ray from it) and cut into its two halves. Every pixel keeps its distance from the point; no colour is repainted and nothing is painted in. On each half the alpha alone is multiplied by a ramp up from the foot (48 rows) and in from each end (28 columns).
+- `pieces/front-a.png` (216x190, sha256 `ff1293ba533b2614cfbc7370ad647ffbfbbd11eb738aa97a0bd6259752930b16`) and `pieces/front-b.png` (216x190, sha256 `4cb1552e6d100207fe2910c5822e777a5aea854e72747e36f4bf030635a18096`): the two halves of a band of 430x190. `pieces/front.json`: what the cut measured (the rows that hold paint, how far over the foot the frost is a body in BOTH halves: from 0.0947 to 0.8947 of the frame's height, the foot's row).
+- `part.json`: the frames `front-a` and `front-b`, the anchor on the foot's row at the middle, at the part's own size (440 px stand for `w_horn_length_L_evolved`). Packed by /root/sheets_builder alone; until then the pack holds neither and the look waits.
+- The code that lays them: `iceRing` of `src/world/effects/maelstrom.ts` (many short chords round the knight, the foot toward him); its tests: `tests/world/effects/maelstrom.test.ts`. The sheet of the game's own stills: `assets-src/fx-maelstrom/`.
+- Make it again: `python3 assets-src/fx-horn/cut_front.py` (Python 3 with numpy, Pillow), then the pack.
+
 ## The prompt, whole
 
 ### `t1_horn.png`

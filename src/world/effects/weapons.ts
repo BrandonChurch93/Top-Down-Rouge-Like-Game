@@ -87,6 +87,8 @@ export interface ShapePainters {
   cathedralStar(settings: SettingsOf): WorldPainter;
   /** The Wild Hunt's arrow (hunt.ts): the Longbow's arrow, its storm trace and the crackle on its shaft. */
   huntArrow(settings: SettingsOf): WorldPainter;
+  /** The Frostfire Maelstrom's ice ring (maelstrom.ts): it reads what is left of its shape's light itself. */
+  ice(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -161,6 +163,20 @@ function stormwardOf(snare: WorldPainter, bolt: WorldPainter): WorldPainter {
     if (item.shape !== 'circle') return;
     if (item.what === undefined) snare(item, sink);
     else if (item.what === STORMWARD_BOLT) bolt(item, sink);
+  };
+}
+
+/**
+ * The Frostfire Maelstrom's two rings, one kind of shape on the same steps (src/sim/weapons/frostfire_maelstrom.ts),
+ * each to its own painter BY THE RULES' WORD ALONE (WorldItem.what, as the Stormward Snares' above): a ring that
+ * says MAELSTROM_ICE is the ice ring, one that says MAELSTROM_FIRE the fire ring. A ring that says no word, or a
+ * word the look does not know, lays nothing: by no guess from a size or a time. No other shape is drawn.
+ */
+function maelstromOf(ice: WorldPainter, fire: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'ring') return;
+    if (item.what === MAELSTROM_ICE) ice(item, sink);
+    else if (item.what === MAELSTROM_FIRE) fire(item, sink);
   };
 }
 
@@ -312,12 +328,11 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * (the smoke lies with the scene's ground looks, which the scene holds down inside a mark as they lie).
  * AND THE WILD HUNT, the fourth, since the same day (hunt.ts): WHOLE, the falcons' dives and the arrows (the base
  * Falcons' bird is not on the plan's list; the fusion's is, by "all six fusions").
- * OF THE PLAN'S LIST NOT HERE TODAY: one of the six fusions
- * (Frostfire Maelstrom): this folder names no line
- * of the register for its look yet (shapeLines, below), and the list holds only looks it paints; it joins on
- * the day its painter is named.
+ * AND THE STORMWARD SNARES, the fifth, since the same day: WHOLE, the snares and the bolt.
+ * AND THE FROSTFIRE MAELSTROM, the sixth and last, since the same day (maelstrom.ts): WHOLE, the ice ring and the
+ * fire ring. All six fusions of the plan's list are here.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt', 'stormward_snares'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn', 'the_wild_hunt', 'stormward_snares', 'frostfire_maelstrom'];
 
 /**
  * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
@@ -338,6 +353,11 @@ export const COMET_FLAIL = 'comet_flail';
 export const STORMWARD_SNARES = 'stormward_snares';
 /** The word the fusion's bolt says for which of its shapes it is (stormward_snares.ts, `bolt<n>`; the weapons builder's, Dec 9, 2026, 3:20 PM MT); its snares say none. */
 export const STORMWARD_BOLT = 'bolt';
+/** The fusion of the Pyre Nova and the Frost Horn (src/sim/weapons/frostfire_maelstrom.ts): its id of the data. */
+export const FROSTFIRE_MAELSTROM = 'frostfire_maelstrom';
+/** The words the fusion's rings say for which of its rings they are (frostfire_maelstrom.ts, `what`; the weapons builder's, Dec 9, 2026). */
+export const MAELSTROM_ICE = 'ice';
+export const MAELSTROM_FIRE = 'fire';
 /** The fusion of the Storm Falcons and the Longbow (src/sim/weapons/the_wild_hunt.ts): its id of the data. */
 export const THE_WILD_HUNT = 'the_wild_hunt';
 
@@ -451,6 +471,14 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // Bell's. No picture of its own. The jumps of the bolt are listed by no shape of the rules and are laid by
     // nothing here.
     { look: STORMWARD_SNARES, painter: stormwardOf(of.snare(settings), fading(settings, of.bell)) },
+    // THE FROSTFIRE MAELSTROM (the fusion of the Pyre Nova and the Frost Horn; game-plan/BALANCE-weapons.md l.1112:
+    // "Keeps from the Pyre: the ring round the knight ... From the Horn: Freeze outright. Each cooldown sends an
+    // ice ring, then a fire ring"; the lead's order of Dec 9, 2026, 3:57 AM MT): the fire ring is the Pyre's own
+    // ring, the ice ring the Horn's own frost laid round the knight (maelstrom.ts); each grows with the rules'
+    // band and then goes out where it ended. The circle the rules lay before the ice ring, in the phase `tell`,
+    // is not drawn by these (notTell): its rim is the scene's (reach.ts, ROUND_ABOUT_HIM). The shatter of a
+    // Frozen foe (l.1116) has no shape of the rules and is laid by nothing here.
+    { look: FROSTFIRE_MAELSTROM, painter: notTell(maelstromOf(of.ice(settings), of.pyre(settings))) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

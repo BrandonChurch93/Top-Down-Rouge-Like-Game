@@ -1,0 +1,57 @@
+{
+  "pieces": [
+    "front-a",
+    "front-b"
+  ],
+  "from": "original/t1_horn.png",
+  "fromSha256": "21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685",
+  "band": [
+    430,
+    190
+  ],
+  "frame": [
+    216,
+    190
+  ],
+  "footRow": 190,
+  "fromOfLength": 0.6,
+  "spanOfAngle": 0.8,
+  "fade": 48,
+  "featherColumns": 28,
+  "measured": {
+    "pointRow": 410.0,
+    "lengthPainted": 787,
+    "angleDegPainted": 70,
+    "middleDeg": 0.5,
+    "farthestPaintInTheKeptAngle": 811.9,
+    "scale": 0.559085
+  },
+  "footOfLength": 0.6,
+  "topOfLength": 1.0317,
+  "bodyTopOfFrame": 0.8947,
+  "bodyFootOfFrame": 0.0947,
+  "halves": {
+    "front-a": {
+      "piece": "pieces/front-a.png",
+      "fromColumn": 0,
+      "paintedRows": [
+        0,
+        190
+      ],
+      "bodyTopOfFrame": 0.8947,
+      "bodyFootOfFrame": 0.0947,
+      "meanAlphaOfTheBody": 0.8257
+    },
+    "front-b": {
+      "piece": "pieces/front-b.png",
+      "fromColumn": 214,
+      "paintedRows": [
+        0,
+        190
+      ],
+      "bodyTopOfFrame": 0.8947,
+      "bodyFootOfFrame": 0.0895,
+      "meanAlphaOfTheBody": 0.8211
+    }
+  }
+}
