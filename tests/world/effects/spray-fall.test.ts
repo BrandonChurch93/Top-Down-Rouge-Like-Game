@@ -163,6 +163,32 @@ describe('the spurts of a big body\'s death fall', () => {
     }
   });
 
+  it('no spurt is stronger than the first to rise, at any step: the late ones thin with the whole spray, none stands at full strength over a wreck that is nearly gone', () => {
+    // the strength of a spurt: its pieces' together (blood on, the whole one gives way to the parted one)
+    const strengths = (p: typeof paint, t: number, id: number): Map<number, number> => {
+      const m = new Map<number, number>();
+      for (const l of run(p, giant({ t, id }))) if (l.frame === WHOLE || LOOSE.has(l.frame)) m.set(l.x, (m.get(l.x) ?? 0) + l.alpha);
+      return m;
+    };
+    for (const p of [paint, dry]) for (const id of IDS) {
+      const first = [...strengths(p, 1 / STEPS, id).keys()];
+      expect(first.length, `id ${id}: one spurt rises first`).toBe(1);
+      let thinned = 0, late = 0;
+      for (let i = 1; i < STEPS; i++) {
+        const now = strengths(p, i / STEPS, id);
+        const lead = now.get(first[0]!)!;
+        if (lead < 1) thinned++;
+        for (const [x, s] of now) {
+          if (x === first[0]) continue;
+          late++;
+          expect(s, `step ${i} of ${STEPS}, id ${id}`).toBeLessThanOrEqual(lead + 1e-9);
+        }
+      }
+      expect(thinned, `id ${id}: the first spurt thins`).toBeGreaterThan(0);
+      expect(late, `id ${id}: later spurts rise`).toBeGreaterThan(0);
+    }
+  });
+
   it('the WHOLE spurt (blood on) stands where it rose: the fall begins when it has flown apart', () => {
     for (const id of IDS) {
       const size = giant({}).size;
