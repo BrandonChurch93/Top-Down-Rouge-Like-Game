@@ -19,7 +19,7 @@ import { bossOwn } from '../../../src/sim/boss/index';
 import type { BossOwn } from '../../../src/sim/boss/index';
 import { laneAway, laneOfMark } from '../../../src/sim/boss/lane';
 import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Enemy, Hazard, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import type { BossFight, Ctx, Enemy, Hazard, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { EveryTickRider, data, start } from '../integration/bed';
 import { inside } from './helpers';
@@ -46,9 +46,40 @@ export function steerTo(x: number, y: number): InputBody[] {
 }
 export const STAND = steerTo(0, 0);
 
+/**
+ * The steering from a place to another round a body in the way: straight where the straight ride keeps
+ * `keep` off the body's middle; else along the tangent to the circle of `keep` round it, on the side the
+ * end lies; from inside that circle, round it and out. A knight's own sense, no rule of the game: the first
+ * rides of land 4 stood him against the Scorpion's body, on the straight line to his wedge.
+ */
+export function steerRound(p: Vec, to: Vec, body: Vec, keep: number): InputBody[] {
+  const dx = to.x - p.x;
+  const dy = to.y - p.y;
+  const len2 = dx * dx + dy * dy;
+  if (!(len2 > 0)) return STAND;
+  const t = Math.min(1, Math.max(0, ((body.x - p.x) * dx + (body.y - p.y) * dy) / len2));
+  if (Math.hypot(body.x - (p.x + dx * t), body.y - (p.y + dy * t)) >= keep) return steerTo(dx, dy);
+  const ox = p.x - body.x;
+  const oy = p.y - body.y;
+  const d = Math.hypot(ox, oy);
+  if (!(d > 0)) return steerTo(dx, dy);
+  const sense = Math.sign(ox * (to.y - body.y) - oy * (to.x - body.x)) || 1;
+  const u = { x: ox / d, y: oy / d };
+  const along = { x: -u.y * sense, y: u.x * sense };
+  if (d > keep) {
+    const sin = keep / d;
+    const cos = Math.sqrt(1 - sin * sin);
+    return steerTo(-u.x * cos + along.x * sin, -u.y * cos + along.y * sin);
+  }
+  const out = Math.min(1, (keep - d) / keep);
+  return steerTo(along.x + u.x * out, along.y + u.y * out);
+}
+
 /** A step of the fight, as the test's knight meets it. */
 export interface Step {
   state: State;
+  /** The rules' own context (the data, the ticks), for a signature's helper that asks it. */
+  ctx: Ctx;
   fight: BossFight;
   boss: Enemy;
   frame: BossOwn;
@@ -153,7 +184,7 @@ export function rideFight(where: Where, seed: number, loops: number, each: (step
         return inside(h.shape, q) || ROUND.some((r) => inside(h.shape, { x: q.x + r.x * body, y: q.y + r.y * body }));
       });
     };
-    const step: Step = { state, fight, boss, frame, events, marks, body, p, clear };
+    const step: Step = { state, ctx: sim.ctx, fight, boss, frame, events, marks, body, p, clear };
     const asked = each(step);
     if (frame.loop >= loops && busy?.(step) !== true) {
       out.ended = endedBy(loops);
