@@ -4,12 +4,16 @@
 // WHY IT NEEDS A RIDE OF ITS OWN (READ in the rules, nothing of them touched): his order in Phase III is the Banner,
 // the thrust, the Last Gate (src/sim/boss/lords/vane.ts, the head of the file), and a card opens him only in the
 // loop's last slot or as his signature (src/sim/boss/lords/frame.ts, the step `strike`). The thrust stands in the
-// last slot only as the fallback for a Last Gate that has no run: `fits` of the run's card
-// (src/sim/boss/lords/cards.ts, runCard) is false where the wall cuts his run to no tick, which is where he stands
-// at the ring's wall and the rider stands on its far side of him. The bodies' dev page rides at him ('meet'), so he
-// shuttles in the ring's middle and never stands at the wall: clip-stills.mjs never met the key (MEASURED Dec 10,
-// 2026, a probe of mine, STATED until a test holds it: 'meet' eight loops to his death and the page's round 27
-// loops, the key never laid).
+// last slot only as the fallback for the Last Gate. THE RULES' ROADS TO IT (frame.ts, startTell and the steps
+// `approach` and `wait`): a Last Gate that has no run, `fits` of the run's card (src/sim/boss/lords/cards.ts,
+// runCard) being false where the wall cuts his run to no tick, which is where he stands at the ring's wall and the
+// rider stands on its far side of him; a Last Gate that leaves the rider no room to answer (`answerable`, at once or
+// after the wait on held marks); an approach that fails. THIS SCRIPT STEERS TO THE FIRST. SET RIGHT Dec 10, 2026:
+// I had read the first alone and written that a player meets the key only at the wall; the tools' builder's
+// tools/keys-laid.mjs (his rides under Node) counts it laid often for a rider who goes at him always. On the bodies'
+// dev page clip-stills.mjs never met the key (a probe of mine, STATED: the page's 'meet' eight loops to his death
+// and the page's round 27 loops, the key never laid). WHY the page's 'meet' did not lay it where his rider at him
+// does, and which road his rider takes: UNKNOWN, not traced.
 //
 // HOW (the page is read and not changed: src/world/bodies/dev/dev.ts): the page's rider has two ways of riding that
 // this script may choose between at every tick, 'meet' (at him) and 'round' (the page's slow round, a bearing that

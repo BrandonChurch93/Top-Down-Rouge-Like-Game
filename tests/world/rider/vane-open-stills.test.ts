@@ -2,9 +2,9 @@
 // (assets-src/body-la1-castellan-vane; the lead's kp26 of Dec 10, 2026, 9:50 AM MT: "the still of the open
 // recovery"; his rule of the sheets: a sheet setting two states side by side is made by a script that PROVES the
 // stills differ).
-// The game lays this key only where the thrust stands in his loop's last slot as the fallback for a Last Gate that
-// has no run (src/sim/boss/lords/vane.ts, frame.ts, cards.ts: READ, not held here; the lords' own tests hold the
-// rules). open-stills.mjs steers the dev page's rider to the ring's wall by that page's own two ways of riding and
+// The game lays this key only where the thrust stands in his loop's last slot as the fallback for the Last Gate: a
+// Last Gate that has no run at the wall, one that leaves no room to answer, or a failed approach (src/sim/boss/lords/vane.ts,
+// frame.ts, cards.ts: READ, not held here; the lords' own tests hold the rules). open-stills.mjs steers the dev page's rider to the ring's wall by that page's own two ways of riding and
 // stills the key there; look-stills-sheet.py open proves the two rides and lays the sheet.
 // What is held: the record beside the sheets (proof/open-stills-sheet.json), the clip (open-stills.json) and the
 // script say one thing, so that a sheet of two rides of ONE state, a still under a hit's flash or a still with the

@@ -295,8 +295,10 @@ def main(which='look'):
         "The guard of the phase stands first in each clip and is the same key in both rows. This script lays no figure: each cell is the same rectangle of the two stills, about the place the page gives for his feet.",
     ]
     if gasp:
-        says.append("WHERE THE GAME LAYS THIS KEY (READ in the rules: src/sim/boss/lords/vane.ts, frame.ts, cards.ts): only where the thrust stands in the last slot of his loop as the fallback for a Last Gate that has no run, "
-                    "which is where he stands at the ring's wall and the knight on its far side of him. A player meets it where he fights Vane with his own back to the wall. The page's own riding never laid it "
+        says.append("WHERE THE GAME LAYS THIS KEY (READ in the rules: src/sim/boss/lords/vane.ts, frame.ts, cards.ts): where the thrust takes the last slot of his loop as the fallback for the Last Gate. The rules' roads to that fallback (frame.ts): "
+                    "a run the wall cuts to nothing (he stands at the ring's wall, the knight on its far side of him: the way these stills were ridden), a Last Gate that leaves the rider no room to answer, and an approach that fails. "
+                    "IT IS A KEY OF THE ORDINARY FIGHT FOR A RIDER WHO GOES AT HIM ALWAYS, and is laid to none who rides round him or stays away (the tools' builder's count of Dec 10, 2026 with his tools/keys-laid.mjs, "
+                    "one fight under Node, not landed as this sheet was made; the ticks stand in RECIPE.md). The dev page's own riding never laid it "
                     "(a probe of mine, STATED: eight loops ridden at him to his death, 27 loops of the page's round); open-stills.mjs steers the page's rider to the south wall by the page's own two ways of riding and stills the key there.")
     says += [
         f"THE SAME RIDE TWICE, proven before writing: the same tick, key, place of his feet, px a L, facing and state in every pair of stills; the two stills of each guard are one picture but for one level of 255; THE TWO STILLS OF EACH CURED KEY DIFFER inside their cell (by {min(cells_px)} to {max(cells_px)} px of the cell). "

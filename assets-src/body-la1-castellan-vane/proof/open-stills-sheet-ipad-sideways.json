@@ -1,0 +1,228 @@
+{
+ "made_by": "look-stills-sheet.py open-ipad-sideways",
+ "stillsBy": "open-stills.mjs",
+ "clipsOf": "open-stills.json",
+ "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "tree": "87bdf056",
+ "cured": [
+  "p3-v2-recopen-1"
+ ],
+ "notStilled": {
+  "ipad": [],
+  "phoneSideways": []
+ },
+ "windows": {
+  "ipad": {
+   "width": 2048,
+   "height": 1536,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase III, the thrust's open recovery",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "flash": false,
+       "riderOffL": 5.718,
+       "tick": 76013,
+       "keyFirstTick": 76011,
+       "ticksPassedForAFlash": 2,
+       "feetPx": [
+        1029.59,
+        1437.33
+       ],
+       "pxPerL": 88.073,
+       "zoom": 1.1187765216296748,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        933,
+        1279,
+        1110,
+        1477
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 35046,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/open/was-ipad/clip-ipad-1-1-p3-guard-1.png",
+        "out/work/bodies-q4/open/cut-ipad/clip-ipad-1-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-recopen-1",
+       "cured": true,
+       "flash": false,
+       "riderOffL": 2.52,
+       "tick": 75964,
+       "keyFirstTick": 75937,
+       "ticksPassedForAFlash": 27,
+       "feetPx": [
+        1029.59,
+        1437.33
+       ],
+       "pxPerL": 88.073,
+       "zoom": 1.1187765216296748,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        931,
+        1242,
+        1099,
+        1477
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 12600,
+       "pxOfTheCell": 39480,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 222,
+       "files": [
+        "out/work/bodies-q4/open/was-ipad/clip-ipad-1-2-p3-v2-recopen-1.png",
+        "out/work/bodies-q4/open/cut-ipad/clip-ipad-1-2-p3-v2-recopen-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "phoneSideways": {
+   "width": 2556,
+   "height": 1179,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase III, the thrust's open recovery",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "flash": false,
+       "riderOffL": 8.812,
+       "tick": 77199,
+       "keyFirstTick": 77199,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        1026.06,
+        1205.44
+       ],
+       "pxPerL": 77.153,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        956,
+        1067,
+        1111,
+        1179
+       ],
+       "cellMeetsTheWindowsEdge": true,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 17360,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/open/was-phoneSideways/clip-phoneSideways-1-1-p3-guard-1.png",
+        "out/work/bodies-q4/open/cut-phoneSideways/clip-phoneSideways-1-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-recopen-1",
+       "cured": true,
+       "flash": false,
+       "riderOffL": 5.526,
+       "tick": 77125,
+       "keyFirstTick": 77125,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        1026.06,
+        1034.58
+       ],
+       "pxPerL": 77.153,
+       "zoom": 1.25,
+       "facing": -1,
+       "state": "recovery",
+       "cell": [
+        940,
+        863,
+        1087,
+        1069
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 9968,
+       "pxOfTheCell": 30282,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 216,
+       "files": [
+        "out/work/bodies-q4/open/was-phoneSideways/clip-phoneSideways-1-2-p3-v2-recopen-1.png",
+        "out/work/bodies-q4/open/cut-phoneSideways/clip-phoneSideways-1-2-p3-v2-recopen-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, iPad and sideways phone at 100 percent - 1500x1924.jpg",
+   "bytes": 615703,
+   "percent": 100,
+   "holds": [
+    [
+     "ipad",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ],
+    [
+     "phoneSideways",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the thrust's open recovery of Phase III as it was and as cut, the game's own stills, iPad and sideways phone at 300 percent - 1500x3688.jpg",
+   "bytes": 1306372,
+   "percent": 300,
+   "holds": [
+    [
+     "ipad",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ],
+    [
+     "phoneSideways",
+     "Phase III, the thrust's open recovery",
+     [
+      "p3-guard-1",
+      "p3-v2-recopen-1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "covered": [],
+ "cutOff": [
+  {
+   "window": "phoneSideways",
+   "key": "p3-guard-1",
+   "say": "THE GUARD IS CUT OFF BELOW THE KNEE BY THE WINDOW'S BOTTOM EDGE in both rows: the view follows the rider, who rides off from the wall while the open recovery plays. The key itself stands whole"
+  }
+ ]
+}
