@@ -1,5 +1,145 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE QUICK LIST ON 3f875a44 GREEN, THE STRIKE OF THE FOURTEEN TIMED, O1934 PRINTED, THE THIRD PACK CURE STOPS (Dec 10, 5:10 to 7:20 AM MT)
+
+Why: the screens app builder's two asks of 5:29 AM (the quick list again; how the fourteen kept lines of the
+guard are struck), the lead's tb171 (5:43 AM: O1934 is due, print and ride nothing) and tb172 (6:44 AM: the
+third making of the pack cure is open on its terms). No commit of code is in this entry: it lies on
+agent/tools-record over 4a5beacb, the report file alone. src/data/MANIFEST.json and the stored rides did not
+move. No file of src/, tests/ or tools/ was changed in a commit.
+
+### 1. His quick list on 3f875a4449a3b908a581333e37f536a81ac1723f (holds main 57b00891)
+
+MEASURED, alone on my machine (no test, no build, no git beside it; a watcher read `df -m /` every 20 s), the
+tree clean at its start and its end, 5:49:21 to 7:11:53 AM, 4,922.59 s, exit 0: `nice -n 15 npx vitest run
+tests/*.test.ts tests/ui tests/app tests/sim/integration tests/scenes tests/bots/bar-view.test.ts
+tests/world/rider/page-view.test.ts --exclude tests/app/level-up-show.test.ts`.
+- Test files 886: 885 passed, 1 skipped (tests/ui/boxed-plates.test.ts). Tests 8,636: 8,580 passed, 5 expected
+  fail, 46 skipped, 5 todo. No red.
+- Against b3eaf5ef (section 4 of the entry below): 60 files and 382 tests more, 646 s longer.
+- The three reds of his line are green in it: tests/ui/hud-over, tests/app/hand-title-seal in company (STATED by
+  him: a true fault, the rank row wrapped under the card; RED 72d0d2a0, GREEN dc49fd79), tests/ui/plate-cut-foot.
+- Free disk: 1,656 MB at the start, 1,649 MB the lowest and at the end.
+- NOT IN THE LIST, so NOT RUN: tests/doorways, tests/tools, tests/data, tests/world but one file. The tests that
+  read pipeline/parts and pipeline/PICTURE-MEMORY.tsv, which he named red ahead on that tree, stand there.
+- NOT RUN: tsc, the build, hostcheck, the page check, the whole npm test; anything on his later 9f53e5b0.
+
+### 2. A slip of mine: the whole list started in place of his, and what it showed of the disk
+
+- At 5:38:02 AM I started `nice -n 10 npx vitest run` whole on 3f875a44. His command was not in my notes any
+  more and I did not read it back from this record (it stands in section 4 of the entry below) before I
+  started. Stopped by hand at 5:46:50 AM; THROWN AWAY, nothing of it is in section 1.
+- MEASURED: free fell from 1,679 MB to 1,169 MB in those 8 min 48 s. Cause: tests/world/kit/ui_kit.lay.test.ts
+  writes its stills under out/work/tests/lay and removes them in its afterAll alone: 419 PNG, 484 MB when it
+  was killed, and 114 MB more written by workers that outlived the first removal. I removed that folder alone
+  (twice). A whole npm test needs that room over the line.
+- MEASURED: the checkout of 3f875a44 by its full sha cost 486 MB (2,165 to 1,679 MB), the fetch 10 MB.
+- The cure on my side: a command of another's order is read from the mail or the record at the start of the
+  run and written into the run's start file.
+
+### 3. The fourteen kept lines of the guard: how the strike is timed (his YES, 5:36 AM)
+
+- The second screens helper's 62385046e212649b33ac6569e299288673edfafc (in his head 77e0e595, handed to the
+  lead) lays a limit import into fourteen files of the kept list of tests/ui/patience.test.ts: twelve of
+  tests/ui/binders and tests/ui/chest-show-edge, chest-show-look. STATED by him; and a fifteenth file new on
+  his line, tests/ui/binders/choice-many-ready.test.ts.
+- The guard is exact both ways (l.160, `expect(under).toEqual(KEPT)`): with his cure and no strike it is red on
+  the fourteen, with a strike and no cure it is red on the same. So no strike sha is handed ahead.
+- MEASURED: main 57b00891 holds no guard (the host answers 404 for tests/ui/patience.test.ts there); his line
+  is 17 ahead of and 580 behind main (the host's compare).
+- THE ORDER: the app builder names the first head of his that holds 62385046 (red on the guard by exactly the
+  fourteen, said ahead); I merge it into agent/tools_builder-lent, strike the fourteen in the one commit after
+  the merge, the guard's file alone, run the guard alone and tsc, hand ONE sha. After it the list keeps 3 files,
+  10 tests: tests/app/tap 5, tests/ui/carried-blanks 4, part-edges-size 1.
+- MEASURED IN SCRATCH, nothing committed, all put back (status 0 lines): on b3eaf5ef, twelve of his files as at
+  62385046, his import line laid into my copies of evolution and evolve_fuse_choice, fourteen lines struck:
+  `npx vitest run tests/ui/patience.test.ts`, alone, 5:31:53 to 5:33:53 AM, 120 s: 5 passed of 5; "484 test
+  files, 5708 tests asked; 17 tests in 5 files hold less than 60000 ms; the kept list names 5 files" (b3eaf5ef
+  did not hold hand-in 5 yet, so the two hand-ahead lines still stood there).
+- FOR THAT JOIN, told to both: his evolution.test.ts and evolve_fuse_choice.test.ts differ from b3eaf5ef's by
+  more than the import (6 and 16 lines): b3eaf5ef's take `ruled`, `plainRuled`, `sampleDressed` from
+  './g3-rules', a file 62385046 does not hold; his takes `RUN_TELLS` from src/ui/binders/g2/card-run, a file
+  b3eaf5ef does not hold. How a merge takes them: NOT MEASURED. His fifteenth file could not load on b3eaf5ef
+  for the same file, so its limit is STATED by him.
+- Hand-in 5 (1f680f2c) IS under 3f875a44: STATED by him at 6:06 AM (merge-base --is-ancestor); it was not under
+  b3eaf5ef (MEASURED by the host's compare at 5:30 AM: 2 ahead).
+
+### 4. O1934: the step after a push, PRINTED ALONE on the landed main; nothing ridden
+
+MEASURED, on a clean checkout of main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, 5:48 AM:
+`node tools/after-push.mjs 817cc4b7e9933ebde92fd85ac76a8306f95982e7`, exit 0, 36 lines.
+- 1,125 paths moved: 114 of src, 277 of tests, 734 other (assets-src 609, work 36, pipeline 23, judged 19,
+  public 16, tools 10, references 8, replays 7, parts 3, ASSETS.md 1, bots 1, config 1).
+- TO RIDE: 29 folders, 2,443 test files; and 1 file the quick check leaves (tests/tools/build-same.test.ts);
+  and the proof build of the packs.
+
+| Folder | Test files | Moved of src | Moved of tests |
+|---|---|---|---|
+| tests/sim/boss | 331 | 19 | 27 |
+| tests/ui | 320 | 17 | 32 |
+| tests/scenes/level | 251 | 9 | 24 |
+| tests/sim/enemies | 212 | 9 | 11 |
+| tests/data | 136 | 9 | 5 |
+| tests/sim/weapons | 136 | 10 | 9 |
+| tests/app | 132 | 8 | 11 |
+| tests/world/marks | 130 | 6 | 8 |
+| tests/sim/integration | 105 | 0 | 9 |
+| tests/world/bodies | 105 | 5 | 6 |
+| tests/sim/rider | 87 | 0 | 4 |
+| tests/world/effects | 61 | 10 | 15 |
+| tests/world/kit | 52 | 0 | 10 |
+| tests/sim/director | 45 | 2 | 2 |
+| tests/sim/field | 41 | 2 | 5 |
+| tests/world/rider | 41 | 3 | 5 |
+| tests/bots | 40 | 0 | 1 |
+| tests/capture | 40 | 0 | 1 |
+| tests/doorways | 27 | 0 | 18 |
+| tests/world/sheets | 24 | 0 | 3 |
+| tests/sound | 23 | 0 | 1 |
+| tests/lands/la2 | 22 | 0 | 5 |
+| tests/world/floors | 20 | 1 | 8 |
+| tests/lands/la7 | 16 | 0 | 10 |
+| tests/lands/la5 | 15 | 0 | 12 |
+| tests/lands/la3 | 14 | 0 | 5 |
+| tests/lands/la8 | 8 | 0 | 5 |
+| tests/lands/la4 | 6 | 0 | 7 |
+| tests/lands/la6 | 3 | 0 | 1 |
+
+- Not again, the quick check rode them: tests/sim/contract 123 (3 of src, 12 of tests); tests/tools 41 (0, 5)
+  but for the 1 file. Of src with no folder of tests of its own: src/contracts/world.ts.
+- THE COST AS FAR AS I HOLD IT: the list is 2,443 of main's 2,670 test files (`find tests -name '*.test.ts'`,
+  MEASURED), so nearly the whole npm test. The time of the ride is UNKNOWN; the 886 files of section 1 took
+  82 minutes alone on four cores.
+- NOT DONE: the ride. It is the lead's to start (tb171: "RIDE NOTHING before my word").
+
+### 5. The pack cure, third making (the prober's script in rounds; the lead's tb172)
+
+- MEASURED, 7:13:11 to 7:14:05 AM, after the whole run had ended, every local line equal to its line on origin
+  (ls-remote), status 0 lines, no git and no test running, one worktree; the script read from the prober's
+  record at d4cd7523 by the host's raw read, sha256 dc921cbd7ef157b840a5078d55a93851d85c3b2965e0e601d44640dcbd5908e4,
+  90 lines; `CURE_FLOOR_MB=600 sh /tmp/k1-pack-cure-3.sh`, whole, in the foreground: "STOP: the win of this
+  round would be 2 MB (285 MB of packs would go, the new pack is 282 MB): nothing is changed."
+- Why: 15 packs, one of 6,393 MB (the content of the checked-out files, fetched by the plain commit of 3:33 AM;
+  it keeps 6,349 MB and fits no room of mine) and fourteen of 290 MB together. count-objects alike before and
+  after: count 725, in-pack 132,573, packs 15, size-pack 6,851,516 KB, prune-packable 170.
+- git prune-packed: NOT RUN (170 is under the prober's "some hundreds").
+- df -m: 1,649 MB before and after (1,608 MB while .git/cure-lists stood; removed with the empty new-pack).
+- What did win room: 303 MB of my own old scratch under /tmp/g, removed. Free 1,952 MB at 7:14 AM.
+
+### 6. Rows
+
+- O1934: the print is done (section 4); the ride waits on the lead's word.
+- O387: the pick is written (the entry below, section 1: the gate does not run the hidden-page check).
+- O459: round three has landed, so the landing builder is asked for a machine with room (mail of this hour).
+- O1096: no test of main named yet; it stays open. O1932: waits on the owners.
+
+### 7. NOT DONE, NOT RUN
+
+- The strike of the fourteen (waits on the head that holds 62385046). The ride of O1934. The walk of O459.
+- tsc, the build, the gate, the whole npm test on any tree of this entry.
+- A merge, a stash or a switch on a cured clone: still NOT MEASURED by me (my clone is not cured: the third
+  making stopped and the first was undone).
+
 ## AFTER THE NODE_ENV CURE: THE READERS' PROOF RIDE DROPPED, LENT TO THE SCREENS APP BUILDER (THE GUARD OF THE TESTS' TIME LIMITS, TEN ROWS READ, HIS QUICK LIST), AND A FAULT OF THE PACK CURE FOUND (Dec 10, 2026; written 5:09 AM MT)
 
 Why: the lead's tl16 to tl21 (1:08 to 1:54 AM MT), then rule 24: lent to the screens app builder, who gave the
