@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 2:43 PM MT: THE BOUND IN MOTION, A SHEET ALONE: the bounded grass moves no more than the mild grass did (about nine tenths), at both views, computer and upright phone; no file of the game moves
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- By the lead's fb36 (2:14 PM MT: "take that up, or the keepers next row of your own piece, and name it to me as you take it") and the keeper's word of 2:24 PM MT (no free row of the floors on my line; "your own pick stands by RULE 24 (6): the bound in MOTION, a sheet alone"). Named to the keeper at 2:27 PM; to the lead with this block's head.
+- WHAT WAS RUN: four runs of the dev page's ride step by step (2:24 to 2:41 PM, niced, one at a time; the packer twice), `proof_motion.py cut` four times, `proof_motion_bound.py` (new). The whole of it, the commands, the figures and the two pages' sha256: assets-src/floor-la1/RECIPE.md, the top section.
+- MEASURED, asserted by the script on the cuts: in every pair of steps the bound's mean change of a px is no greater than the mild step's; over all pairs 0.904 to 0.913 times the mild step's in the four (view, window); its spread over the steps no greater. The boxes followed are those of the sheet of Dec 9.
+- LOOKED AT by me in crops, both pages (headings whole after two mends; the last line whole). My reading, not a ruling: the verdict of Dec 9 on the mild step carries to the bound.
+- TESTS: `npx vitest run tests/world/floors/status-line.test.ts`: 1 file, 3 passed, 0 failed (MEASURED 2:43 PM). No test added; no file of src, of a test or of a picture of the game moves. No whole npm test, no build.
+- PICK: KEEPS (proof_motion_bound.py). Takes made 0, kept 0.
+- NOT DONE: Brandon's own eye on a ride; the iPad and the sideways phone; the worn earth in motion.
+
 ## Dec 10, 2026, 2:23 PM MT: O2763: THE JUDGE HOLDS OVER 56612ec5 (the bodies' builder's run); A CORRECTION OF MY OWN LINE ON THE PACK; the try of the pale side begun and stopped. A record only: no file but this one moves
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
