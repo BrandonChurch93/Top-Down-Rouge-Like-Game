@@ -32,11 +32,23 @@
 //    which rides in the ride's record so that a ride taken up again keeps it: src/app/save/run-save.ts); a
 //    body the Bestiary does not record is counted nowhere.
 //
-// NOT DONE here, each owed with the screens that show it: the Runner's escape record (G4), the lord's best of
-// a lost fight (l.105, G7), the deeds' progress and their grants (G5), the NEW badge of a mount won (`fresh`:
-// no screen takes a mount out of it yet). The doors of Main earned are the core's (`earnDoors`).
-import { stepHz } from '../sim/contract/index';
+//  - THE LORD'S BEST OF A LOST FIGHT (l.105, G7: "Update the level's lord record only if the remaining health
+//    share is lower than the saved best, or there was no previous lord loss. A tie keeps the previous record";
+//    "Nothing is paid for this fight record"): the fight of the loss is the rules' (src/sim/field/index.ts,
+//    `Receipt.fight`: a loss inside a formed ring, never a Clear, never the warning), so a ride saved inside
+//    the ring and abandoned has it too (G6; the "paused checkpoint" of G7). It is a lord's where the level's
+//    row says so of that fight. The save keeps it by LAND (src/app/save/account.ts, `records.lord_best`: a
+//    land has one lord, on one level).
+//    PICK (the plan says "remaining health share" and no unit): the record is the SHARE, the health left over
+//    the health whole, from 0 to 1, as the receipt's own bar reads it (src/ui/binders/results.ts). To undo:
+//    one line here and the map's reader.
+//
+// NOT DONE here, each owed with the screens that show it: the Runner's escape record (G4), the deeds' progress
+// and their grants (G5), the NEW badge of a mount won (`fresh`: no screen takes a mount out of it yet). The
+// doors of Main earned are the core's (`earnDoors`).
+import { buildData, stepHz } from '../sim/contract/index';
 import type { RunEnd, State } from '../sim/contract/index';
+import { receiptOf } from '../sim/field/index';
 import { knownIds, landCode } from './save/index';
 import type { Json, RideTallies, Settlement } from './save/index';
 
@@ -53,6 +65,7 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
   const level = state.meta.level.level;
   const won = lordWon(state, end);
   const ending = endingOwed(state, end);
+  const lost = lordLost(state);
   return {
     level: String(start.level),
     route: end.route,
@@ -67,6 +80,8 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
       for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
         if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
       }
+      // The lord's best of a lost fight: the lesser share alone, a tie keeps (G7).
+      if (lost !== null && land !== null && knownIds().lands.has(land) && lost < (draft.records.lord_best[land] ?? Infinity)) draft.records.lord_best[land] = lost;
       // A level won is a level cleared, once (the save refuses a level named twice).
       if (end.route !== CLEAR || land === null) return;
       const done = draft.clears[land] ?? [];
@@ -77,6 +92,20 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
       if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
     },
   };
+}
+
+let data: ReturnType<typeof buildData> | null = null;
+
+/**
+ * The share of a lord's health left where the ride was lost inside his ring (l.105, G7; the head of this file);
+ * null where the rules name no fight of the loss, or the fight is no lord's by the level's row.
+ */
+export function lordLost(state: State): number | null {
+  const fight = receiptOf(state)?.fight ?? null;
+  if (fight === null || !(fight.maxHp > 0)) return null;
+  data ??= buildData();
+  if (data.level(state.meta.start.level).fights[fight.fight]?.row.lord !== true) return null;
+  return fight.hp / fight.maxHp;
 }
 
 /**
