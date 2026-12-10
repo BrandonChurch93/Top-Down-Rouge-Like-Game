@@ -1469,8 +1469,8 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  /** The Settings' view: every value the store holds, and what the device asks of motion. */
-  const settingsView = (): SettingsView => settingsViewOf(store.settings(), { values: {}, calm: deviceCalm });
+  /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
+  const settingsView = (): SettingsView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow() });
   /**
    * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
    * `off`)" (game-plan/GAME-PLAN-settings.md l.94).

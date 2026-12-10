@@ -28,7 +28,8 @@
 // row: `save_cannot_save`, `save_read_only`), which no line of src opens (READ, Dec 10, 2026). There the longer
 // word takes a taller row where it must (7 of the 24 files: the upright phone, and Text 150 on the computer and
 // the iPad), and every row under it stands lower. So in each of the 12 files of the plain Save group, told each
-// trouble, the list's parts stand in the boxes, with the lines and the height of rows, of that composed moment:
+// trouble, the list's parts stand in the boxes, with the lines, of that composed moment, and the list (which
+// keeps its own box: no banner stands over it) moves by that moment's height of rows where it is over its own:
 // the word is never laid in a box composed for a shorter one.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
@@ -132,8 +133,10 @@ function listOf(elements: LayoutElement[], ...keys: string[]): Placed[] | null {
   for (const el of each(elements)) if ((el as Placed).content_h !== undefined && [...each([el])].some((k) => k.text_key !== undefined && keys.includes(k.text_key))) list = el;
   return list === null ? null : [...each([list])];
 }
-/** Where a list's parts stand: each part's box but the list's own (its screen's), the lines of each, and the height of the rows. */
-const placesOf = (list: Placed[]): unknown => [list[0]!.content_h, list.map((el, i) => [el.name, i === 0 ? null : el.box, el.lines ?? null])];
+/** Where a list's parts stand: each part's box but the list's own (its screen's), and the lines of each. */
+const placesOf = (list: Placed[]): unknown => list.map((el, i) => [el.name, i === 0 ? null : el.box, el.lines ?? null]);
+/** How tall a list is, and the height of all its rows. */
+const tallOf = (list: Placed[]): { own: number; rows: number } => ({ own: list[0]!.box![3]!, rows: list[0]!.content_h! });
 
 describe("the Settings' Save status row holds its line (O2771): told a trouble, the Save group's list stands as the moment composed for that trouble", () => {
   const FILES = carried(screens[0]);
@@ -165,6 +168,9 @@ describe("the Settings' Save status row holds its line (O2771): told a trouble, 
         const got = listOf(shown(of, view), key);
         expect(got, `${of.name}: the list says ${key}`).not.toBeNull();
         expect(placesOf(got!), of.name).toEqual(placesOf(want));
+        // The list keeps its own box (no banner stands over it here), and moves by the composed height of rows where that is over its own.
+        const own = tallOf(listOf(of.file.elements, ...SAVED_KEYS)!).own;
+        expect(tallOf(got!), of.name).toEqual({ own, rows: Math.max(own, tallOf(want).rows) });
         if (JSON.stringify(placesOf(want)) !== JSON.stringify(placesOf(listOf(of.file.elements, ...SAVED_KEYS)!))) taller++;
       }
       // The clause is not empty: the composed moment differs from the plain one in some file.
