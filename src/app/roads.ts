@@ -99,12 +99,13 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   mount_won: row(won, (view, where) => won.momentOf(view, where.moments)),
   // THE KEPT RIDE (OWED O1360; game-plan/SCREENS-menus.md l.578, l.579; GAME-PLAN-exact-rules.md l.197, I7).
   // The saved ride is the account's `run` as the core hands it (src/app/core.ts, `account`): the ride whole,
-  // or the panel's own word for a ride this build cannot read (l.135, H9). The views are read off the account
-  // at every standing, so a way back shows the ride as the save then holds it. With no ride to show there is
-  // no view, no moment and no press: the screen is not opened.
+  // or, for a ride this build cannot read (l.135, H9), the panel's own word handed by the core at the opening
+  // (the account tells the menus no ride then: src/app/core.ts, `unread`). The view of a ride that reads is
+  // read off the account at every standing, so a way back shows the ride as the save then holds it. With no
+  // ride to show there is no view, no moment and no press: the screen is not opened.
   resume_panel: {
-    view: (account): resume.ResumeView | null => {
-      const run = rideOf(account) ?? (account.run === resume.UNREADABLE ? resume.UNREADABLE : null);
+    view: (account, was): resume.ResumeView | null => {
+      const run = rideOf(account) ?? ((was as Partial<resume.ResumeView> | null | undefined)?.run === resume.UNREADABLE ? resume.UNREADABLE : null);
       return run === null ? null : { wallet: account.gold, open: openLevel(account), run };
     },
     press: (view, control) => (view === null ? null : resume.press(view as resume.ResumeView, control)),

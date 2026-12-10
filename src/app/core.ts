@@ -1077,6 +1077,17 @@ export function createCore(options: CoreOptions): Core {
     return toldAt.run;
   }
   /**
+   * THE RIDE THE BUILD CANNOT READ (exact-rules l.135, H9: "a deliberate discard with no invented run value";
+   * SCREENS-menus.md l.578, LR390: its card kept on Main, drawn dark, with its reason and no value). NOT BUILT:
+   * no file of Main composes the dark card, and Main's file of a saved ride shows the ride of its own
+   * composing where it is told a ride and no value of it (src/ui/binders/main_menu.ts `show`): a ride that is
+   * not the player's (SEEN on the built page, Dec 10, 2026). PICK, until the card is composed: the menus are
+   * told no ride (`account`), and the panel with the reason and DISCARD RUN opens at the press that would
+   * replace the ride (l.103, G6: "Any saved-run discard needs that confirmation instead of silently
+   * overwriting"), its way back the screen of that press. Undone by handing `toldRun()` whole in `account`.
+   */
+  const unread = (): boolean => toldRun() === UNREADABLE;
+  /**
    * The account as the screens read it. With a save: the save's own, with the ride the save offers (`toldRun`).
    * Without: what is kept in memory, the rides begun (a returning profile has begun one at the least), no ride saved.
    */
@@ -1084,7 +1095,9 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null) {
       // A Title shown as a returning profile's from outside (openScreen, openLive) reads as one that has ridden.
       const own = saves.account();
-      return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: toldRun() };
+      // A ride the build cannot read is told on its panel alone (`unread`): the menus read no ride here.
+      const told = toldRun();
+      return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: told === UNREADABLE ? null : told };
     }
     return { ...kept, rides: store.hasSave() ? Math.max(kept.rides, store.runsStarted(), ONE_RIDE) : emptyKept().rides, run: null };
   }
@@ -1318,6 +1331,8 @@ export function createCore(options: CoreOptions): Core {
         // A page that reads only starts no ride (exact-rules l.129, H6).
         if (step.deed.type === DEED.ride) {
           if (readsOnly()) return 'none';
+          // Over a ride the build cannot read no ride begins: its panel, with the reason and DISCARD RUN (`unread`).
+          if (unread()) return openTo('resume_panel', { run: UNREADABLE }, true, step.view);
           const deed = step.deed, first = id === 'title';
           atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
           return 'screen';
