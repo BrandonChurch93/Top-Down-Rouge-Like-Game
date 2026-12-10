@@ -144,7 +144,7 @@ function heldAside(where: string, b: Bed, laid: LayoutElement | null, starts: re
 }
 
 describe('O1811: the boss\'s marker stands aside from the start of his own mark (markerAside)', () => {
-  it('the four judged windows of the showcase', () => { expect(WINDOWS.length).toBe(QUARTERS); });
+  it('the four judged windows of the showcase', () => { expect(WINDOWS.length).toBe(QUARTERS); }, READS_FILES_MS);
 
   for (const window of WINDOWS) {
     it(`${window}: one lane's start under the marker, nearer its low end, at its middle and nearer its high end, at every bearing: it stands where the rule puts it, and each branch of the rule is met`, () => {

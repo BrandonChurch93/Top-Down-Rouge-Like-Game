@@ -1680,7 +1680,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerDown = (e: PointerEvent): void => {
     soundDoor.tap();
-    if (!core.pressed()) return;
+    // A finger says where it landed: the first landing in the stick's zone after a Pause the player did not ask for is dropped (src/app/deaf-moment.ts, O1365).
+    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
     // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
