@@ -1,0 +1,264 @@
+// THE FIRE TRAIL'S ENDS AND TURNS (the lead's order of Dec 10, 2026, 11:13 AM MT: "soft ends on the first and
+// last stamp of a run, the notch filled, the failing test first; the piece cut from the takes original, no new
+// take"). What a fresh eye faulted on the leaves of assets-src/fx-arsenal/proof: with a fire starter the trail
+// the horse leaves in the first seconds is two flat patches with straight hard edges and a notch where the way
+// turns.
+//
+// THE READING is made on the pack's own px: every frame as the packer cuts, trims and scales it of
+// assets-src/fx-trail/part.json (pipeline/art/pack.mjs, readPart, buildPart, at the pack's own px a L), and
+// the opacity drawn at a place is each laid picture's own alpha THERE times the opacity it was laid at, the
+// paints laid over each other as the screen lays them and the lights added on top. THE CONTROL is the same
+// painter with a book that holds the trail's frame alone: what the game drew before this cure.
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { trailBandL, trailStampTicks } from '../../../src/world/effects/index';
+import { MUTATION_FIRE, TRAIL, TRAIL_ENDS, TRAIL_PART, trailFire } from '../../../src/world/effects/mutations';
+import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import trailPart from '../../../assets-src/fx-trail/part.json';
+import ends from '../../../assets-src/fx-trail/pieces/ends.json';
+import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
+import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+
+// Every test of this file reads a carried file and the packer's own frames: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
+
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number };
+type Packed = { wL: number; hL: number; ax: number; ay: number; width: number; height: number; data: Uint8Array };
+
+const FRAMES = new Map<string, Packed>((() => {
+  const read = readPart(join(ROOT, 'assets-src', TRAIL_PART)) as { part: unknown; faults: string[] };
+  if (read.faults.length) throw new Error(read.faults.join('; '));
+  const built = buildPart(read.part, (sharpest() as { pxPerL: number }).pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number; img: { width: number; height: number; data: Uint8Array } }[] };
+  return built.frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay, width: f.img.width, height: f.img.height, data: f.img.data }] as [string, Packed]);
+})());
+const NEW = ['soft-a', 'soft-b', 'soft-ab', 'mend-a', 'mend-b', 'side-a', 'side-b', 'tri-a', 'tri-b', 'fan-a', 'fan-b'];
+const SOFT = NEW.slice(0, 5), TURNS = NEW.slice(5);
+/** The whole book: every frame of the part as the pack will hold it. */
+const book: FrameBook = (name) => FRAMES.get(name) ?? null;
+/** THE CONTROL's book: the trail's frame alone, as main's pack holds it today. */
+const old: FrameBook = (name) => (name === `${TRAIL_PART}/trail` ? FRAMES.get(name)! : null);
+/** A book that holds the trail and the frames named. */
+const bookOf = (names: readonly string[]): FrameBook => (name) => (name === `${TRAIL_PART}/trail` || names.some((n) => name === `${TRAIL_PART}/${n}`) ? FRAMES.get(name) ?? null : null);
+
+const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
+const CAP = settingNumber('weapon_ground_alpha_max');
+const STAMP = trailStampTicks();
+const BAND = trailBandL();
+const W = settingNumbers('mutation_fire_ember_hooves')[0]!;
+/** A stamp as long as the picture is at its own scale: one and a half bands. */
+const LONG = (ends.frame[0]! / trailPieces.bandPx) * W;
+
+function picture(painter: WorldPainter, items: readonly WorldItem[], now = 100, flashing?: string): Laid[] {
+  const laid: Laid[] = [];
+  const sink = {
+    now,
+    ...(flashing === undefined ? {} : { flashing }),
+    add: () => { throw new Error('a painted piece lays no stand-in shape'); },
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { laid.push({ frame, x, y, sx, sy, rot, alpha, add: add === true, ax: ax ?? 0.5, ay: ay ?? 0.5 }); },
+  };
+  for (const it of items) painter(it, sink as unknown as WorldSink);
+  return laid;
+}
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: MUTATION_FIRE, form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+/** The stamps of a run through the places given, the oldest first, each laid a stamp's ticks after the one before it; `t` the share of life of each. */
+function run(places: readonly (readonly [number, number])[], t: (i: number) => number = () => 0): WorldItem[] {
+  const out: WorldItem[] = [];
+  for (let i = 0; i + 1 < places.length; i++) out.push(item({ shape: 'capsule', x: places[i]![0], y: places[i]![1], x2: places[i + 1]![0], y2: places[i + 1]![1], size: W / 2, stateSince: 100, until: 100 + STAMP * (4 + i) - 1, t: t(i) } as Partial<WorldItem>));
+  return out;
+}
+
+/** The alpha of a laid picture at a place of the ground, from the pack's own px: 0 outside its frame. */
+function alphaAt(p: Laid, px: number, py: number): number {
+  const f = FRAMES.get(p.frame);
+  if (!f) throw new Error(`the part holds no frame ${p.frame}`);
+  const c = Math.cos(p.rot), s = Math.sin(p.rot);
+  const u = ((px - p.x) * c + (py - p.y) * s) / p.sx + p.ax, v = (-(px - p.x) * s + (py - p.y) * c) / p.sy + p.ay;
+  if (!(u >= 0 && u < 1 && v >= 0 && v < 1)) return 0;
+  return f.data[(Math.floor(v * f.height) * f.width + Math.floor(u * f.width)) * 4 + 3]! / 255;
+}
+/** THE READING: the opacity drawn at a place, of everything laid in a picture. */
+function drawnAt(laid: readonly Laid[], px: number, py: number): number {
+  let clear = 1, light = 0;
+  for (const p of laid) {
+    const a = p.alpha * alphaAt(p, px, py);
+    if (p.add) light += a; else clear *= 1 - a;
+  }
+  return 1 - clear + light;
+}
+/** The mean of the reading over the places given. */
+const meanAt = (laid: readonly Laid[], places: readonly (readonly [number, number])[]): number => places.reduce((sum, [x, y]) => sum + drawnAt(laid, x, y), 0) / places.length;
+/** The places of a grid over a box, a sixteenth of the band apart, off every line a picture's edge could lie on. */
+function grid(x0: number, y0: number, x1: number, y1: number, step = W / 16): [number, number][] {
+  const out: [number, number][] = [];
+  for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) out.push([x + step / 3, y + step / 7]);
+  return out;
+}
+/** A soft end laid, then mended: the two paints lie over each other and lose their product; a px of the pack is a 255th. */
+const MEND_LOSS = (CAP * TRAIL.body) ** 2 / 4 + (2 * CAP) / 255;
+/** The cap, with the 255ths two pictures of one place may round up by. */
+const CAP_AND_ROUNDING = CAP * (1 + 2 / 255);
+
+const cured = trailFire(book, bright, CAP, STAMP, BAND);
+const before = trailFire(old, bright, CAP, STAMP, BAND);
+
+describe('the pieces of the ends and the turns', () => {
+  it('are cut of the trail by a script, a soft end and its mend the whole picture px for px, and the part names them', () => {
+    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front', ...NEW]);
+    for (const f of trailPart.frames) expect(f.from).toBe('original/t1_trail.png');
+    expect(ends.softAndMendAreTheTrail).toBe(true);
+    expect(ends.endPx * ends.endShare).toBe(ends.frame[0]);
+    expect(TRAIL_ENDS.fanDeg).toBe(ends.fanDeg);
+    for (const n of NEW) expect(FRAMES.has(`${TRAIL_PART}/${n}`), n).toBe(true);
+    // a soft end keeps the picture's own place: its anchor is the trail's, on the seam
+    for (const n of SOFT) expect(trailPart.frames.find((f) => f.name === n)!.anchor).toEqual(trailPart.frames[0]!.anchor);
+    // the squares of the halves are painted from end to end (the painter draws them as long as their place is)
+    for (const n of ['side-a', 'side-b', 'tri-a', 'tri-b'] as const) expect(ends.pieces[n].paintedColumns).toEqual([0, ends.pieces[n].size[0]]);
+  });
+});
+
+describe('the ends of a run are soft', () => {
+  const seam = W / 200; // a place on the white-hot seam, off the anchor's own line
+  it('a stamp alone falls to nothing at both its ends and is whole in its middle; THE CONTROL is as strong at its ends as in its middle', () => {
+    const one = run([[0, 0], [LONG, 0]]);
+    const laid = picture(cured, one), was = picture(before, one);
+    const mid = drawnAt(laid, LONG / 2, seam);
+    expect(mid).toBeGreaterThan(0.9 * CAP);
+    expect(mid).toBeCloseTo(drawnAt(was, LONG / 2, seam), 12);
+    for (const x of [0.02 * LONG, 0.98 * LONG]) {
+      expect(drawnAt(laid, x, seam)).toBeLessThan(0.1 * mid);
+      expect(drawnAt(was, x, seam)).toBeGreaterThan(0.9 * mid);
+    }
+    // the end is round: off the seam the fall begins sooner than on it
+    const off = 0.3 * W, at = 0.8 * LONG;
+    expect(drawnAt(laid, at, off) / Math.max(drawnAt(was, at, off), 1e-9)).toBeLessThan(drawnAt(laid, at, seam) / drawnAt(was, at, seam));
+    expect(laid.map((p) => p.frame)).toEqual([`${TRAIL_PART}/soft-ab`, `${TRAIL_PART}/soft-ab`]);
+  });
+  it('a run of three is whole at its joints, as THE CONTROL is, and soft at its two ends alone', () => {
+    const three = run([[0, 0], [LONG, 0], [2 * LONG, 0], [3 * LONG, 0]]);
+    const laid = picture(cured, three), was = picture(before, three);
+    const third = LONG / ends.endShare;
+    for (const [x, y] of grid(third, -0.7 * W, 3 * LONG - third, 0.7 * W)) expect(Math.abs(drawnAt(laid, x, y) - drawnAt(was, x, y))).toBeLessThanOrEqual(MEND_LOSS);
+    const mid = drawnAt(laid, 1.5 * LONG, seam);
+    for (const x of [0.02 * LONG, 2.98 * LONG]) {
+      expect(drawnAt(laid, x, seam)).toBeLessThan(0.1 * mid);
+      expect(drawnAt(was, x, seam)).toBeGreaterThan(0.9 * mid);
+    }
+    // each joint was mended once, paint and light
+    expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/mend-`)).length).toBe(4);
+  });
+  it('the same run listed the newest first is the same picture', () => {
+    const three = run([[0, 0], [LONG, 0], [2 * LONG, 0], [3 * LONG, 0]]);
+    const laid = picture(cured, three), back = picture(cured, [...three].reverse());
+    for (const [x, y] of grid(0, -0.7 * W, 3 * LONG, 0.7 * W)) expect(Math.abs(drawnAt(laid, x, y) - drawnAt(back, x, y))).toBeLessThanOrEqual(MEND_LOSS);
+  });
+  it('a stop breaks the run: the stamp before it and the stamp after it both end softly where they do not meet', () => {
+    const two = [...run([[0, 0], [LONG, 0]]), ...run([[LONG + W, 0], [2 * LONG + W, 0]]).map((s) => ({ ...s, id: 2 }))];
+    const laid = picture(cured, two);
+    expect(laid.filter((p) => !p.add).map((p) => p.frame)).toEqual([`${TRAIL_PART}/soft-ab`, `${TRAIL_PART}/soft-ab`]);
+  });
+  it('under reduced flashing and off the light is not laid on an end or a mend either, and the paint stays', () => {
+    const three = run([[0, 0], [LONG, 0], [2 * LONG, 0], [3 * LONG, 0]]);
+    const on = picture(cured, three);
+    for (const word of ['reduced', 'off']) {
+      const laid = picture(cured, three, 100, word);
+      expect(laid.some((p) => p.add)).toBe(false);
+      expect(laid).toEqual(on.filter((p) => !p.add));
+    }
+  });
+  it('where the pack holds none of the new frames the trail is laid as before, and with the ends alone a turn is left as it was', () => {
+    const bent = run([[0, 0], [LONG, 0], [LONG, LONG]]);
+    for (const p of picture(before, bent)) expect(p.frame).toBe(`${TRAIL_PART}/trail`);
+    const endsAlone = picture(trailFire(bookOf(SOFT), bright, CAP, STAMP, BAND), bent);
+    for (const p of endsAlone) expect(TURNS.some((n) => p.frame === `${TRAIL_PART}/${n}`)).toBe(false);
+    const turnsAlone = picture(trailFire(bookOf(TURNS), bright, CAP, STAMP, BAND), bent);
+    for (const p of turnsAlone) expect(SOFT.some((n) => p.frame === `${TRAIL_PART}/${n}`)).toBe(false);
+  });
+});
+
+describe('the notch of a turn is filled', () => {
+  const half = W / 2;
+  /** Two stamps that meet at the middle of the ground, the second turned by `deg` to the right of the first (down the screen). */
+  const bent = (deg: number): WorldItem[] => run([[-LONG, 0], [0, 0], [LONG * Math.cos((deg * Math.PI) / 180), LONG * Math.sin((deg * Math.PI) / 180)]]);
+  /** The places of the three bare pieces of a turn to the right by `deg`: the outer wedge, the outer half of the second stamp's head, the inner triangle. */
+  function bare(deg: number): { wedge: [number, number][]; head: [number, number][]; inner: [number, number][] } {
+    const th = (deg * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th);
+    const wedge: [number, number][] = [], head: [number, number][] = [], inner: [number, number][] = [];
+    // the outer side of a turn to the right is the left of both ways: up the screen of the first stamp
+    for (let k = 1; k <= 5; k++) for (let j = 1; j <= 5; j++) {
+      const r = (0.1 + 0.08 * k) * half, a = -Math.PI / 2 + (th * j) / 6;
+      wedge.push([r * Math.cos(a), r * Math.sin(a)]);
+      // along the second stamp's way from the joint, on its outer half: across (s, -c)
+      const u = (half * s * j) / 6, v = (0.1 + 0.08 * k) * half;
+      head.push([u * c + v * s, u * s - v * c]);
+      // the inner triangle: from the joint, along the second way to half * sin, across the inner side to the first stamp's end line
+      const ui = (half * s * (j + 1)) / 7, vi = ((ui * c) / s) * (k / 7);
+      inner.push([ui * c - vi * s, ui * s + vi * c]);
+    }
+    return { wedge, head, inner };
+  }
+  for (const deg of [30, 45, 90]) {
+    it(`a turn of ${deg} degrees: its outer wedge, the outer half of the stamp that turns and the inner triangle carry fire; in THE CONTROL they are bare`, () => {
+      const laid = picture(cured, bent(deg)), was = picture(before, bent(deg));
+      const at = bare(deg);
+      expect(meanAt(was, at.wedge)).toBe(0);
+      expect(meanAt(laid, at.wedge)).toBeGreaterThan(0.5 * CAP);
+      expect(meanAt(was, at.head)).toBe(0);
+      expect(meanAt(laid, at.head)).toBeGreaterThan(0.5 * CAP);
+      if (deg < 90) {
+        expect(meanAt(was, at.inner)).toBe(0);
+        expect(meanAt(laid, at.inner)).toBeGreaterThan(0.5 * CAP);
+      }
+    });
+  }
+  it('a turn to the left is filled as a turn to the right is, and so is a turn listed the newest first', () => {
+    const flip = (its: WorldItem[]): WorldItem[] => its.map((s) => ({ ...s, y: -s.y, y2: -s.y2 }));
+    const at = bare(45);
+    const up = (ps: [number, number][]): [number, number][] => ps.map(([x, y]) => [x, -y]);
+    const left = picture(cured, flip(bent(45)));
+    for (const ps of [at.wedge, at.head, at.inner]) expect(meanAt(left, up(ps))).toBeGreaterThan(0.5 * CAP);
+    const back = picture(cured, [...bent(45)].reverse());
+    // listed the newest first it is the OLDER stamp that is laid second and gives way: the wedge is filled all the same
+    expect(meanAt(back, at.wedge)).toBeGreaterThan(0.5 * CAP);
+  });
+  it('a straight run lays no piece of a turn', () => {
+    const laid = picture(cured, run([[0, 0], [LONG, 0], [2 * LONG, 0]]));
+    for (const p of laid) expect(TURNS.some((n) => p.frame === `${TRAIL_PART}/${n}`)).toBe(false);
+  });
+});
+
+// game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere". The ends and the
+// turns lay more pictures at one place than a stamp did: read on the pack's own px, nothing of them passes the cap.
+describe('the ends and the turns hold the cap', () => {
+  const ways = (degs: readonly number[]): [number, number][] => {
+    const out: [number, number][] = [[0, 0]];
+    let a = 0;
+    for (const d of [0, ...degs]) { a += (d * Math.PI) / 180; const [x, y] = out[out.length - 1]!; out.push([x + LONG * Math.cos(a), y + LONG * Math.sin(a)]); }
+    return out;
+  };
+  const rides: [string, readonly number[]][] = [
+    ['straight', [0, 0]], ['a slow curve', [10, 10, 10]], ['45 and back', [45, -45]], ['two right angles', [90, 90]], ['a square, back onto itself', [90, 90, 90, 90]],
+    ['135', [135]], ['about turn', [180]], ['a zigzag', [60, -120, 120, -60]], ['a tight ring', [72, 72, 72, 72, 72, 72]],
+  ];
+  for (const [name, degs] of rides) {
+    it(`${name}: at no place of a fine grid is more drawn than the cap, old stamps and new, listed either way`, () => {
+      const places = ways(degs);
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const [x, y] of places) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const n = places.length - 1;
+      for (const age of [() => 0, (i: number) => 1 - (i + 0.5) / n]) {
+        const its = run(places, age);
+        for (const list of [its, [...its].reverse()]) {
+          const laid = picture(cured, list);
+          let most = 0;
+          for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) most = Math.max(most, drawnAt(laid, x, y));
+          expect(most).toBeLessThanOrEqual(CAP_AND_ROUNDING);
+          expect(most).toBeGreaterThan(0.5 * CAP);
+        }
+      }
+    });
+  }
+});

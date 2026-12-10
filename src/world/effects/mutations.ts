@@ -73,6 +73,16 @@ export const TRAIL = {
   endTo: 0.6,
 } as const;
 
+/**
+ * PICKS of the trail's ends and turns (the lead's order of Dec 10, 2026, 11:13 AM MT; assets-src/fx-trail/
+ * cut_ends.py, which cuts the pieces, and pieces/ends.json, which says them; tests/world/effects/
+ * trail-ends.test.ts reads both): an angle of the picture, no number of the game.
+ */
+export const TRAIL_ENDS = {
+  /** The wedge a `fan` frame is cut to, in degrees: a turn's outer wedge is laid of as many as it takes, each drawn as wide as its share. */
+  fanDeg: 15,
+} as const;
+
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
 const SLACK = 1e-9;
 

@@ -80,6 +80,24 @@ No picture was generated: the frame is cut again by script from the kept origina
 
 `python3 assets-src/fx-trail/cut_front.py` reads `pieces/trail.png` as `cut.py` wrote it and multiplies its ALPHA by a ramp down the rows: whole from the top to 6 rows under the seam's row, then a half cosine to nothing over 12 rows more (both PICKS of the script, of the picture and none a number of the game). No colour is touched, nothing is scaled, nothing is painted in. What is left is the white-hot seam and ONE side of its flame: the piece of a fire that travels, the Pyre Nova's ring (`src/world/effects/pyre.ts`; the lead's cure (d) of Dec 6, 2026, 1:53 AM MT, "the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam toward the inner side ... Try it by laying the piece off its middle or by a second piece"). The frame `front` of `part.json` has the same anchor as `trail`, the seam. MEASURED by the script (`pieces/front.json`): paint on rows 28 to 188 of 340, 0.4176 of the frame's height over the seam and 0.0529 under it; the flame's body (the rows on which at least half of the columns hold paint of over a quarter of full alpha) 0.3294 over the seam. FIRST CUT, SET ASIDE on the first stills of the ring: 10 rows and a fade of 24; the roots of the other side's tongues stood under the seam as a red patch on every chord. Held by `tests/world/effects/pyre.test.ts` (the piece's file against the frame the pack makes of it) and by `tests/world/effects/mutations.test.ts` (the part's frames).
 
+## The third cut, the ends and the turns (Dec 10, 2026; NO TAKE)
+
+The lead's order of Dec 10, 2026, 11:13 AM MT, on the fault a fresh eye named on the arsenal's leaves (`assets-src/fx-arsenal/proof/`, the close picture of the Fireball): with a fire starter the trail the horse leaves in the first seconds on Borderland Keep level 1 is two flat patches with straight hard edges and a notch where the way turns. "Soft ends on the first and last stamp of a run, the notch filled, the failing test first; the piece cut from the takes original, no new take."
+
+`python3 assets-src/fx-trail/cut_ends.py` reads `pieces/trail.png` as `cut.py` wrote it and writes eleven pieces and `pieces/ends.json` (what was made, each piece's size, painted rows and columns and sha256). No colour is touched, nothing is scaled, nothing is painted in: every piece is the trail's own px with its ALPHA multiplied by a share, or a crop of them.
+
+- `soft-a`, `soft-b`, `soft-ab`: the whole picture, its alpha falling to nothing toward its right end, its left end, or both, over the END third of its length (85 of 255 px: half the band's 170 px, the round end of the rules' capsule at the picture's own scale; a PICK), by a half cosine along a ROUND end: on a row v off the seam the fall is over 85 * sqrt(1 - (v/V)^2) px, V the painted half height on that side. The end is a half ellipse; no straight cut is left.
+- `mend-a`, `mend-b`: what `soft-a` and `soft-b` took off, trail minus soft, px for px a whole number (MEASURED by the script on the files it wrote: soft + mend = trail on every px). A stamp is laid with a soft end before the painter can know that a next stamp will join it; when one does, the mend is laid over the soft end and the two are the whole picture again.
+- `side-a`, `side-b`: a square of the picture's middle over the seam (142 px) and under it (125 px): one half of the band alone, for the half of a stamp that is free at a turn.
+- `tri-a`, `tri-b`: the same squares cut to a right triangle, its point on the seam at the square's left end: the piece of the inner half a turn leaves bare.
+- `fan-a`, `fan-b`: a wedge of the same halves 15 degrees wide (a PICK: drawn narrower, its far edge parts from a round one by under one part in a hundred), its point on the seam: laid side by side, each drawn as wide as its share of the turn, they fill the outer wedge.
+
+Every number above is a PICK of the picture; none is a number of the game. `part.json` names the eleven frames; the pack holds them when the sheets' builder has packed the part (asked of him by one line), and until then the painter lays the trail as before (`src/world/effects/mutations.ts`, `trailFire`: a frame the book does not hold is not asked for).
+
+What a fresh eye would fault, said before any still: a soft end lies INSIDE the last stamp, so the trail's picture ends a third of a stamp short of the place the rules' capsule still hurts a foe (it was half a band short before, where the capsule's round end was never drawn); the pieces of a turn are the band's own px squeezed into small places and may read as smeared at 3 times; under the ground's cap the whole trail stays a warm stain and not the bright band of MU5-6.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
 ## The prompt, whole
 
 ### `t1_trail.png`
