@@ -55,6 +55,18 @@
 //   the clearance from him (the frame's reading of l.108 with l.630, the lead's word of Dec 2, 2026,
 //   7:58 PM MT, written at entryOf of src/sim/boss/index.ts): held as that, a told mark of its call left
 //   empty that the rider stood so near, and counted apart in the ride's line.
+//   A FOURTH PLACE, the enemies builder's by the owner's yes (asked by his mail of Dec 10, 2026, 2:08 AM
+//   MT; lent by name at 2:10 AM MT): a helper of a wall fight whose wall point is not free comes the
+//   nearest free place to it (game-plan/ENEMIES-behaviours.md l.29, "Skip blocked or unsafe points":
+//   src/sim/enemies/index.ts, spawn, bears every ground body at the field's freePlace of the place asked,
+//   contract 2, FieldModule.freePlace). It is taken only where both hold: the body's own place is free
+//   (the field's freePlace of it is itself) and its radial wall point, the point of the wall on the line
+//   from the ring's middle through the body, is not free. A body moved inward with a free wall point
+//   behind it stays wrong. Counted apart in the ride's line ("N moved off a solid of the field on the
+//   wall"). The field is asked on the ride's last state: the level's solids are made from the place alone
+//   (src/sim/field/solids.ts, solidsWindow), so the end's ground is the birth's; where it is not (a live
+//   barrier, a solid a lord's ring cleared) the wall point reads free and the helper stays wrong: the
+//   reading on the ride's last state errs only to red.
 // A clause that the ride shows broken is a DIFFERENCE: it is carried as an expected fail named in the form
 // of RULE R47 with its row in tests/tools/skips.list.ts, and its owner takes mark and row out in the sha
 // of the cure. This file carries none today.
@@ -66,7 +78,8 @@ import { data } from '../../sim/integration/bed';
 import { chestEnds, fightEnds } from '../../sim/integration/level-ride';
 import { BED_MS } from '../../sim/integration/limits';
 import { bossHelperCap, eliteAttackNumber, enemyCardNumber, enemyCards, kitCardNumber, rosterChild } from '../../../src/data/index';
-import { NO_TICK, ticksOf } from '../../../src/sim/index';
+import { NO_TICK, buildModules, makeFixture, ticksOf } from '../../../src/sim/index';
+import type { State, Vec } from '../../../src/sim/index';
 import { cellsOf } from './cells';
 import { elitesHeld } from './elites';
 import { LAND_CODE, SEED, land, landRide, levelAt } from './ride';
@@ -146,6 +159,26 @@ export function capOf(level: number): number {
 }
 
 /**
+ * Whether a helper first seen off the wall of a wall fight was moved off a solid of the field that stands on
+ * the wall (ENEMIES-behaviours.md l.29; the head words above, the fourth place): its own place is free and
+ * its radial wall point is not, by the field's own freePlace on the ride's last state. False where the ride
+ * kept no ring for it, where it stood at the ring's middle, or where the ride left no state: such a helper
+ * stays wrong.
+ */
+export function movedOffSolid(b: Pick<SeenBody, 'x' | 'y' | 'radius' | 'ringX' | 'ringY' | 'ringR'>, ended: State | null): boolean {
+  if (ended === null || b.ringX === null || b.ringY === null || b.ringR === null) return false;
+  const fromMid = Math.sqrt((b.x - b.ringX) ** 2 + (b.y - b.ringY) ** 2);
+  if (fromMid === NONE) return false;
+  const fixture = makeFixture({ modules: buildModules(), init: false });
+  const freeAt = (p: Vec): boolean => {
+    const to = fixture.modules.field.freePlace?.(ended, fixture.ctx, p, b.radius);
+    return to !== undefined && to.x === p.x && to.y === p.y;
+  };
+  const wall = { x: b.ringX + ((b.x - b.ringX) / fromMid) * b.ringR, y: b.ringY + ((b.y - b.ringY) / fromMid) * b.ringR };
+  return freeAt({ x: b.x, y: b.y }) && !freeAt(wall);
+}
+
+/**
  * THE HELPERS OF THE FIGHTS OF A RIDE, held (ENEMIES-bosses.md l.105 to l.108; the head of this file says the
  * clause whole): what is wrong, a line a fault, and what was seen, a line a fight. Asked by every level's
  * ride of the fighter and by a ride of another rider of this folder (queen-call-ride.test.ts).
@@ -163,6 +196,7 @@ export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[] }
     let onMark = NONE;
     let onWall = NONE;
     let moved = NONE;
+    let offSolid = NONE;
     if (most > cap) wrong.push(`${fight.card}: ${most} helpers alive at once, the cap ${cap}`);
     for (const b of born) {
       const who = `${fight.card}: ${b.body} first seen on tick ${b.tick}`;
@@ -181,9 +215,10 @@ export function helpersHeld(ride: LandRide): { wrong: string[]; said: string[] }
       if (marked) onMark += ONE;
       else if (walled && tooNear) moved += ONE;
       else if (walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role)) onWall += ONE;
+      else if (!walled && call === undefined && fight.row.role !== undefined && THROUGH_THE_WALL.includes(fight.row.role) && movedOffSolid(b, ride.ended)) offSolid += ONE;
       else wrong.push(`${who} stands on no told mark (the nearest ${b.markOff} L off, told ${b.markToldBefore} ticks before)${walled ? ', on the wall, with no told mark of its call that the rider stood too near and no word of the wall in its kit' : ` and ${String(b.wallOff)} L off the wall`}`);
     }
-    said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word), the most at once ${most} of a cap of ${cap}`);
+    said.push(`${fight.card} ${born.length} helpers (${onMark} on a told mark, ${moved} moved to the wall from a mark the rider stood too near, ${onWall} through the wall by the kit's word, ${offSolid} moved off a solid of the field on the wall), the most at once ${most} of a cap of ${cap}`);
   });
   return { wrong, said };
 }
