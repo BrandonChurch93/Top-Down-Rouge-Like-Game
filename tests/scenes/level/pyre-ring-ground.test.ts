@@ -11,7 +11,7 @@ import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { pyreNova } from '../../../src/sim/weapons/pyre_nova';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, PYRE_LOOK, SHAPES_UNDER_THE_KNIGHT, SHAPES_UNDER_THE_MARKS, isKnight, isShapeUnderTheKnight, isShapeUnderTheMarks, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, MAELSTROM_LOOK, PYRE_LOOK, SHAPES_UNDER_THE_KNIGHT, SHAPES_UNDER_THE_MARKS, isKnight, isShapeUnderTheKnight, isShapeUnderTheMarks, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -74,9 +74,10 @@ function held(list: DrawItem[], where: string): void {
 }
 
 describe('the Pyre Nova\'s ring is listed on the ground under the danger marks', () => {
-  it('names the one row, the Nova\'s look by the rules\' own id with the kind of a ring, and no look of another list', () => {
+  it('names its row first, the Nova\'s look by the rules\' own id with the kind of a ring, and no look of another list', () => {
     expect(PYRE_LOOK).toBe(pyreNova.id);
-    expect(SHAPES_UNDER_THE_MARKS.map(([look, shape]) => `${look} ${shape}`)).toEqual([`${pyreNova.id} ring`]);
+    // The second row is the Frostfire Maelstrom's (the keeper's row O2692; maelstrom-ring-ground.test.ts).
+    expect(SHAPES_UNDER_THE_MARKS.map(([look, shape]) => `${look} ${shape}`)).toEqual([`${pyreNova.id} ring`, `${MAELSTROM_LOOK} ring`]);
     expect(isShapeUnderTheMarks(pyreNova.id, 'ring')).toBe(true);
     // The look with another kind is not of the row, nor another look's ring.
     expect(isShapeUnderTheMarks(pyreNova.id, 'circle')).toBe(false);
