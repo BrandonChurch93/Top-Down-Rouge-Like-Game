@@ -13,7 +13,7 @@ import { classOf, nameOf, stampCard, timesOf } from './cards';
 import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
-import { PLACE, measure, named } from './numbers';
+import { keyed, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const BARON_LAND = 3;
@@ -100,13 +100,13 @@ function bogGates(code: string, heading: string): LordCard {
  */
 function mireBreath(code: string, heading: string): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
-  const farL = measure(heading, 'When', 'L', PLACE.FIRST);
+  const farL = keyed(heading, 'far_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "S1, 0.00 to 0.25 s: fist snaps up as near mud jets and hits; S2, 0.25 to 0.40 s: near mud falls
   // harmlessly ...; S3, 0.40 to 0.52 s: ... the far ring as it jets and hits; S4 ...: the far geyser stays
-  // active to cutoff" (THE SEAM OF THE DATA: the near geyser's end has no name; the far one's start is the
+  // active to cutoff" (the near geyser's end is the card's key `nearEnd_s`; the far one's start is the
   // Keys' named time, "At 0.00 and 0.40 s: paired geysers").
-  const nearEndS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  const nearEndS = keyed(heading, 'nearEnd_s');
   const farAtS = named(heading, 'Keys', 'time_s');
   return {
     ...base(code, heading),
@@ -162,15 +162,15 @@ type Piece = { shape: Shape & { kind: 'capsule' }; at: Vec; dir: number };
  */
 function undertowMooring(code: string, heading: string): LordCard {
   // "Lock two 1.15 L constant-curvature wake lanes starting at the flukes on the locked rider bearing: the
-  // left arc changes heading by 55 degrees over 5 L and the right by 35 degrees" (THE SEAM OF THE DATA: none
-  // of the four has a name).
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const over = measure(heading, 'When', 'L', PLACE.SECOND);
-  const turns = [rad(measure(heading, 'When', 'degree', PLACE.FIRST)), rad(measure(heading, 'When', 'degree', PLACE.SECOND))];
+  // left arc changes heading by 55 degrees over 5 L and the right by 35 degrees" (the card's keys
+  // `laneWide_L`, `over_L`, `turn1_deg` and `turn2_deg`).
+  const wide = keyed(heading, 'laneWide_L');
+  const over = keyed(heading, 'over_L');
+  const turns = [rad(keyed(heading, 'turn1_deg')), rad(keyed(heading, 'turn2_deg'))];
   const depth = named(heading, 'Strike', 'deep_L');
-  // "both 0.65 L deep fronts break from the flukes at 5 L per 0.90 s": the Strike's second length over its
-  // third time (its first time is the longest strike and its second the launch's instant).
-  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.THIRD);
+  // "both 0.65 L deep fronts break from the flukes at 5 L per 0.90 s": the card's keys `pace_L` and
+  // `pace_s` (the Strike's first time is the longest strike and its second the launch's instant).
+  const pace = keyed(heading, 'pace_L') / keyed(heading, 'pace_s');
   // PICK (l.252 "constant-curvature wake lanes"; the contract's shapes hold no arc): a wake's mark is laid in
   // straight pieces, none longer than its front is deep (l.255), so that the count is the plan's own two
   // measures and no number of this file. To undo: one shape a wake once the contract holds a curved lane.
@@ -319,10 +319,9 @@ function tollReturns(code: string, heading: string): LordCard {
   const from = named(heading, 'When', 'from_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "S1 at 0.00 s: ... ending at radius 3.0 L at 0.35 s. S2, 0.35 to 0.62 s: ... the surface drops harmlessly.
-  // S3 at 0.62 s: ... an equally deep crest starts inward" (THE SEAM OF THE DATA: neither time has a name;
-  // they are the Strike's third and fourth times in the plan's words).
-  const outEndS = measure(heading, 'Strike', 's', PLACE.THIRD);
-  const backAtS = measure(heading, 'Strike', 's', PLACE.FOURTH);
+  // S3 at 0.62 s: ... an equally deep crest starts inward" (the card's keys `outEnd_s` and `backAt_s`).
+  const outEndS = keyed(heading, 'outEnd_s');
+  const backAtS = keyed(heading, 'backAt_s');
   const whole = (c: CardCtx, dir: number): Shape => gapped(c.fight.ring!, 0, reach, dir, notch);
   return {
     ...base(code, heading),
@@ -375,12 +374,12 @@ function tollReturns(code: string, heading: string): LordCard {
  */
 function emptyBasin(code: string, heading: string): LordCard {
   // "One 1.0 L wide stem extends up to 5 L along the nearest legal floor axis; a 1.0 L crossbar, centred on
-  // the stem's far end, spans up to 3 L on either side of it" (THE SEAM OF THE DATA: the stem's width alone
-  // has a name).
+  // the stem's far end, spans up to 3 L on either side of it" (the stem's width is a named
+  // measure of When; the rest are the card's keys `stemLong_L`, `barWide_L` and `span_L`).
   const stemWide = named(heading, 'When', 'wide_L');
-  const stemLong = measure(heading, 'When', 'L', PLACE.SECOND);
-  const barWide = measure(heading, 'When', 'L', PLACE.THIRD);
-  const span = measure(heading, 'When', 'L', PLACE.FOURTH);
+  const stemLong = keyed(heading, 'stemLong_L');
+  const barWide = keyed(heading, 'barWide_L');
+  const span = keyed(heading, 'span_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   return {
     ...base(code, heading),
@@ -430,9 +429,9 @@ export function baron(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const b1 = h['B1']!;
   const within = named(b1, 'When', 'within_L');
-  // "Locks impact 1.9 L ahead of his planted boot along the rider direction" (THE SEAM OF THE DATA: the
-  // length has no name; it is When's second).
-  const ahead = measure(b1, 'When', 'L', PLACE.SECOND);
+  // "Locks impact 1.9 L ahead of his planted boot along the rider direction" (the card's key
+  // `ahead_L`).
+  const ahead = keyed(b1, 'ahead_L');
   return {
     section,
     helpers: null,

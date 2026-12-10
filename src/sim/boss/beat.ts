@@ -278,8 +278,13 @@ export interface BeatSeams {
    * Every hit on the role's own body that leaves it alive; `now` is the beat under way, or null. A BeatEnd
    * ends the beat under way; with none under way the role stands open as it says. A Beat is played at once.
    * Either waits for the end of an attack of the kit that is under way (its tell and its strike).
+   * `hit` is the hit itself, the very words the frame handed the role (role.ts, Role.hit): where it comes
+   * from (`from`, the contract's word), its weapon, its kind. Absent where the frame hands none. A
+   * signature whose card asks where the BLOW fell reads it there (LA5-frostpeak-pass.md l.107, l.133; the
+   * keeper's row O2432); one that reads none of it rides as before. Read only: the signature writes no
+   * word of it.
    */
-  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, now: BeatNow | null): BeatEnd | Beat | null;
+  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, now: BeatNow | null, hit?: EnemyHit): BeatEnd | Beat | null;
 }
 
 /** A beat or a stand under way. */
@@ -947,7 +952,7 @@ export function beats(host: BeatHost) {
        */
       if (isTick(hit)) return;
       const own = host.bag(fight);
-      const answer = seam(state, ctx, fight, body, dealt, nowOf(own));
+      const answer = seam(state, ctx, fight, body, dealt, nowOf(own), hit);
       if (!answer) return;
       const it = own.inter;
       if (it && it.part !== 'come' && it.part !== 'stand') {

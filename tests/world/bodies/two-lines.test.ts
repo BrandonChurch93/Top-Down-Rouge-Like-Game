@@ -19,6 +19,7 @@ import { PAINTED, bodyLines, deathBoxL } from '../../../src/world/bodies/index';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHADOW_FRAME, regularBody, regularPainter } from '../../../src/world/bodies/regular';
+import { sightOf } from '../../../src/world/bodies/sight';
 import { BODY_TEST_LIMIT_MS } from './limit';
 import { flashNameOf, withWord } from './made';
 
@@ -29,6 +30,16 @@ const TWO = [
   { id: 'enemy_la1_brigand_crossbowman', part: 'body-la1-brigand-crossbowman', elite: 'body-la1-brigand-crossbowman-elite', name: 'Brigand Crossbowman', role: 'Skirmisher', className: 'Light', card: 'Single Bolt, Skirmisher' },
   { id: 'enemy_la1_warhorn_herald', part: 'body-la1-warhorn-herald', elite: '', name: 'Warhorn Herald', role: 'War Banner', className: 'Medium', card: 'Rally, War Banner' },
 ] as const;
+
+/**
+ * A painted body lays no stand-in shape. The one thing of code over a key is the sight's glint of a part that names a
+ * sight (src/world/bodies/sight.ts; the Crossbowman's W3: the lead's ruling bod166 of Dec 10, 2026): its shapes are the
+ * effects' painter's and are let by here; where and when they are laid is held by tests/world/bodies/sight-glint.test.ts.
+ */
+const GLINT_SHAPES: readonly string[] = ['diamond', 'disc'];
+const noStandIn = (part: string) => (shape: string): void => {
+  if (sightOf(part) === null || !GLINT_SHAPES.includes(shape)) throw new Error('a painted body lays no stand-in shape');
+};
 
 /** The lead's own word for a weak tell (Dec 5, 2026, 2:15 AM MT: "a tell that passes in 4 steps is weak whatever is painted"): the test's, no number of the game. */
 const WEAK_STEPS = 4;
@@ -110,7 +121,7 @@ for (const B of TWO) {
       };
       const paint = regularPainter(body, book);
       const laid: string[] = [];
-      const sinkAt = (now: number): WorldSink => withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame) => { laid.push(frame); } });
+      const sinkAt = (now: number): WorldSink => withWord({ now, add: noStandIn(B.part), picture: (frame) => { laid.push(frame); } });
       const a = body.clips.attacks.get(B.card)!;
       const c = body.clips;
       // the walk and the idle, each through its whole loop
@@ -149,7 +160,7 @@ for (const B of TWO) {
       const steps: number[] = [];
       for (let now = 0; now < a.times.tell; now++) {
         const laid: string[] = [];
-        paint(item(B.id, { state: 'tell', until: a.times.tell, card: B.card }), withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame) => { laid.push(frame); } }));
+        paint(item(B.id, { state: 'tell', until: a.times.tell, card: B.card }), withWord({ now, add: noStandIn(B.part), picture: (frame) => { laid.push(frame); } }));
         const whole = laid.filter((f) => /\/[a-z]+-\d+$/.test(f) && !f.includes('/edge-') && !f.includes('/flash-'));
         // one whole key a step, and it is a key of the wind-up: the walk is gone at the tell's first step
         expect(whole.map((f) => f.replace(/-\d+$/, ''))).toEqual([`${B.part}/windup`]);
