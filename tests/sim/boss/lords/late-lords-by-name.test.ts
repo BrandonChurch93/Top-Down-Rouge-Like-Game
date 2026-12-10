@@ -9,15 +9,19 @@
 //      the old reading gives: by place, the frame's own `measure` at the field, the unit and the place the
 //      data's record names; by a word, the word the record's pattern finds in the field, read as a count, as
 //      a phase's numeral or as a place in a row. So the turn of the hands moves no number.
-//   2. THE HANDS: while the four lords are built, the only measure of a card of theirs still read by its place
-//      is the frame's own (the open stretch of a Recovery, src/sim/boss/lords/cards.ts `timesOf`, the lords'
-//      builder's file: the name `open_s`), and every other name the view holds for their cards is asked of
-//      the data by that name.
+//   2. THE HANDS: while the four lords are built, no measure of a card of theirs is read by its place, and
+//      every name the view holds for their cards is asked of the data by that name. Since the lords' builder's
+//      O397 (5acc37a8, under this head by one merge; the lead's order of Dec 10, 2026, 7:54 AM MT: "cure the
+//      test so that it holds by name") that is true of the frame too: src/sim/boss/lords/cards.ts `timesOf`
+//      asks the open stretch of a Recovery by its name `open_s`, where this test once left the frame its one
+//      read by place. What is asked of cards that are not these lords' (the frame's two shared cards) is not
+//      held here; that is his tests/sim/boss/lords/reads-by-name.test.ts.
 //   3. THE WORDS (the pipeline hand's views.lordWords, `lordWord(card, key)`, his 67f3bb8f of Dec 10, 2026,
 //      on my word of 6:54 AM MT): the code of the attack that may follow a card (`followUp`) was the last
 //      thing these hands read off a card's raw words by a pattern typed in the code. The data's word is the
 //      word the old reading finds; every word the view holds for a card of the four lords is asked of the
-//      data by its name; and the raw words of a card are read by the frame alone (cards.ts `timesOf`).
+//      data by its name; and the raw words of a card of theirs are read by no one while the lords are built
+//      (the frame read a Recovery's until O397).
 // No number of the game is typed and no card's name: the lands are the hands' own (SOVEREIGN_LAND ...), the
 // cards are those of each lord's section, the names are the view's.
 import { describe, expect, it, vi } from 'vitest';
@@ -81,9 +85,6 @@ const LORDS = [
   { land: QUEEN_LAND, build: queen },
   { land: ARCHON_LAND, build: archon },
 ];
-/** The name of the one measure the frame reads by its place for every card that lists an open recovery (cards.ts `timesOf`): not these hands'. */
-const THE_FRAMES: readonly LordNumberName[] = ['open_s'];
-
 /** The data's record of where it read a name of a card. */
 interface Read { field: string; read: string; how: string }
 const recordOf = (card: LordNumberCard): Record<string, Read> => (provenance as unknown as { lordNumbers: { cards: Record<string, { names: Record<string, Read> }> } }).lordNumbers.cards[card]!.names;
@@ -152,27 +153,19 @@ describe('the lords of lands 5 to 8 ask the data for the numbers of their cards 
     expect(byWord).toBeGreaterThan(0);
   }, READS_MADE_DATA_MS);
 
-  it('THE HANDS: no measure of a card of the four lords is read by its place but the frame\'s own', () => {
+  it('THE HANDS: no measure of a card of the four lords is read by its place, by a hand or by the frame', () => {
     const cards = builtCards();
+    expect(cards.length).toBeGreaterThan(LORDS.length);
     const left = [...new Set(seen.byPlace)].filter((s) => (cards as string[]).includes(s.split(SEP)[0]!));
-    const notTheFrames = left.filter((s) => {
-      const [card, read] = s.split(SEP) as [LordNumberCard, string];
-      return !THE_FRAMES.some((name) => recordOf(card)[name]?.read === read);
-    });
-    expect(notTheFrames).toEqual([]);
+    expect(left).toEqual([]);
   }, READS_MADE_DATA_MS);
 
-  it('THE HANDS: every name the view holds for the cards of the four lords, but the frame\'s own, is asked of the data by that name', () => {
+  it('THE HANDS: every name the view holds for the cards of the four lords is asked of the data by that name, by a hand or by the frame', () => {
     const cards = builtCards();
-    // Of what was asked, the four lords' own cards and not the frame's own name. THE FRAME IS NOT THESE HANDS'
-    // and is left free (the pipeline hand's measure of Dec 10, 2026, 7:46 AM MT: the lords' builder's O397,
-    // 5acc37a8, turns the frame to the name too, and this test was red over it): the frame may read `open_s`
-    // by its place or ask it by its name, and may ask what it likes of cards that are not these lords'.
-    const asked = [...new Set(seen.byName)].filter((s) => {
-      const [card, name] = s.split(SEP) as [LordNumberCard, LordNumberName];
-      return cards.includes(card) && !THE_FRAMES.includes(name);
-    }).sort();
-    const held = cards.flatMap((card) => namesOf(card).filter((name) => !THE_FRAMES.includes(name)).map((name) => [card, name].join(SEP))).sort();
+    // Of what was asked, the four lords' own cards: the frame asks the data of its two shared cards too
+    // (numbers.ts `lordKit`), and those are held by the lords' builder's own test, not here.
+    const asked = [...new Set(seen.byName)].filter((s) => cards.includes(s.split(SEP)[0] as LordNumberCard)).sort();
+    const held = cards.flatMap((card) => namesOf(card).map((name) => [card, name].join(SEP))).sort();
     expect(held.length).toBeGreaterThan(cards.length);
     expect(asked).toEqual(held);
   }, READS_MADE_DATA_MS);
@@ -206,20 +199,12 @@ describe('the lords of lands 5 to 8 ask the data for the words of their cards by
     expect(asked).toEqual(held);
   }, READS_MADE_DATA_MS);
 
-  it('THE HANDS: the raw words of a card of the four lords are read by the frame alone: its own field and no other, and that field no oftener for a card that holds a word than for one that holds none', () => {
+  it('THE HANDS: the raw words of a card of the four lords are read by no one while the lords are built, of a card that holds a word and of one that holds none', () => {
     const headings = builtHeadings();
-    const read = seen.rawWords.map((s) => s.split(SEP) as [string, string]).filter(([card]) => headings.includes(card));
-    // The frame's own field: the one the data's record names for the frame's own measure (THE_FRAMES).
-    const framesFields = [...new Set(builtCards().flatMap((card) => THE_FRAMES.map((name) => recordOf(card)[name]?.field)).filter((field): field is string => field !== undefined))];
-    expect(framesFields.length).toBe(THE_FRAMES.length);
-    // No field but the frame's own; the frame may read it or not (the lords' builder's O397 asks the data by name instead).
-    expect([...new Set(read.map(([, field]) => field))].filter((field) => !framesFields.includes(field))).toEqual([]);
-    const times = (card: string): number => read.filter(([c]) => c === card).length;
     const withWord = wordCardsOf(headings) as string[];
-    const without = headings.filter((card) => !withWord.includes(card));
     expect(withWord.length).toBeGreaterThan(0);
-    expect(without.length).toBeGreaterThan(0);
-    const most = Math.max(...without.map(times));
-    for (const card of withWord) expect(times(card), card).toBeLessThanOrEqual(most);
+    expect(headings.length).toBeGreaterThan(withWord.length);
+    const read = [...new Set(seen.rawWords)].filter((s) => headings.includes(s.split(SEP)[0]!));
+    expect(read).toEqual([]);
   }, READS_MADE_DATA_MS);
 });
