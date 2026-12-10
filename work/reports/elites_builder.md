@@ -2,6 +2,19 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 56, the stored rides: none moves (Dec 9, 2026, 8:41 PM MT, clock read)
+
+Of the cure's ONE sha 5aeb729c8a1c97b6c9da82b0e2e17e5bc0f2c597 (the entry below). No src in this sha.
+MEASURED: the 22 stored rides (replays/*.json 6, judged/*.json 15, src/world/bodies/dev/rides/*.json 1), each
+played by `node tools/replay.mjs <file> --json <out>`, one after the other, niced: before the cure on bcedab0e
+(7:39 to 7:52 PM MT) and after it on 5aeb729c (8:28 to 8:41 PM MT). Every one of the 22 gives the same result
+before and after, the time it was made aside: the same pass or fail, the same first checkpoint that differs
+with the same played hash, and the same played end hash. 5 pass and 17 fail, before and after alike: the 17
+already differed from their record on bcedab0e, before this cure (not this piece's; the capture builder's to
+record). The one stored ride of a land with a card of the six is replays/la7-5-all-seed-0.json (the Huntsman's
+land): played end hash 38300b6d4c32bd41 before and after.
+NONE RECORDED by me. NOT LOOKED FOR: a stored ride outside those three folders.
+
 ## ELITES 56: the second card after the first, six cards; the Judicator's arrival is his March once made (Dec 9, 2026, 8:28 PM MT, clock read)
 
 THE ORDERS: the lead's ld2h (7:35 PM MT) and ld2i (7:58 PM MT), from the finding of the team of Land 8 (6:50 PM):
