@@ -1,5 +1,69 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE THREE SAVE STATES ON THE BUILT PAGE OF MAIN, BY THE BROWSER'S OWN MEANS (the lead's tb180): SECOND TAB FAULT, STORE REFUSED OR FULL FAULT, CHANGED WHILE BLOCKED FAULT; each holds what is MET beside it. Dec 10, 2026, 1:59 to 2:15 PM MT
+
+No rev: nothing committed but this report, no file of the repo changed. Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, a detached checkout, `npm run build` (start 1:59:53 PM, exit 0); dist/ removed after, back on agent/tools-keys-laid 25dae110, tree clean (MEASURED: `git status --porcelain | wc -l` 0). Plan read at main: game-plan/GAME-PLAN-exact-rules.md l.129 (H6), l.131 (H7); game-plan/GAME-PLAN-settings.md l.67.
+
+### What was pressed, and what was not measured twice
+
+The scaffold builder's answer (2:00 PM, STATED by him): his `node tests/app/save/page-check.mjs` calls the save itself on a small page and presses no control of a screen; the app builder's `node tests/app/page-check.mjs only=save` reads the banner on Title and Main and "presses NONE of Take over, Retry save or Export, and it looks at no Settings, no Pause and no Results"; the changed-while-blocked case is pressed on the built page by no check. So every press below is new. He adds: Export on a read-only page (O2531) and import through the save (O355) are on his 1f623985 (listed, not landed) and the Settings' save moments are opened by floor reader 6's c0565e72 (not landed): "Main's page will show neither."
+
+A scratch of mine, `/tmp/g/save/save-states.mjs` (503 lines, sha256 74d188356e1f99cf..., NOT in the repo; sent to the lead beside the sheet). It opens dist/ by tools/browser.mjs at `?mode=live&window=wide`, clicks with the mouse on the middle of a control's box, and after each press reads the screen and moment, the controls and whether each is dead, the shown texts, the clipboard, and the game's keys in localStorage (each by its length and the head of its sha256). Three runs, each alone (0 other node, vite or chrome; start lines in /tmp/g/save/run-start.txt): 2:04:00 to 2:08:43 PM (tab, refused, full, changed), 2:10:56 to 2:12:34 PM (tab2, changed2), 2:13:23 to 2:15:08 PM (tab3, changed3, tab3 again); every state exit 0; the pages threw 0 in all nine.
+
+PICKS (mine, the easiest to undo, none in the repo):
+- "The store refused": a profile whose Preferences hold `profile.default_content_setting_values.cookies = 2`, the browser's own "block all cookies" (MEASURED: `localStorage` throws `SecurityError ... Access is denied for this document`). "The store full": the origin's localStorage filled to its last letter from a same-origin text page before the game opens (MEASURED: a write of one letter throws `QuotaExceededError`), and once more in the session of a page that saves. "Changed while blocked": tab A launched on the full store wins two rides in memory, the junk is removed, tab B opens, wins one ride and writes, then A presses.
+- A ride is ended by Victory through the state (`run.phase = 'settling'`), as tests/app/way-back-check.mjs: the settlement is the game's own, the win is not played.
+- One browser (headless chromium 1255), one window (wide), mouse only.
+
+### STATE 1, a second tab open on the game (H6): FAULT in two places; the rest MET
+
+MET, MEASURED:
+- The second tab shows `Dusk Knight is open in another tab` with `Take over` on Title (moment returning_other_tab_not_approved) and on Main (other_tab_not_approved). On Main, LEVEL SELECT, UPGRADES and STORE are dead; STABLE and CODEX open. In Settings every row of Sound and Gameplay is dead, and EXPORT, IMPORT and DELETE SAVE are dead; a press on each changes no screen, leaves the clipboard and the store as they were.
+- Take over (pressed while the first tab rides LA1.2): the notice is gone in 370 ms, the taker's menu is live and its start rides; the store moves from `account.0-<token>` to `account.1-<new token>` with one run record. The old tab stands on Pause within 300 ms (`saveStands()` elsewhere).
+- No second settlement: the old tab's later Victory and its way to Main leave the store letter for letter as it was after the take over. The old tab's Main then shows the notice and Take over; it can take the profile back (store to `account.2-...`), and the other tab shows the notice in turn.
+
+FAULT 1a, MEASURED: the Settings' Save group on the tab that reads only says `Save status: Saved on this device` and shows no notice. settings l.67 asks there the "`Dusk Knight is open in another tab` read-only notice". (STATED by the scaffold builder: c0565e72, not landed, opens these moments.)
+
+FAULT 1b, MEASURED: the old tab is told nothing until it reaches a menu. Its Pause carries no notice; RESUME pressed there rides on (three measures of four: tick 31 to 103, 26 to 98, 61 to 104; in one the press left it paused), live play with no word; its Victory then says `+350` and `Already in your purse` with NEXT LEVEL lit, while nothing is written and its Main after shows the stored 350. H6: "Other tabs show `Dusk Knight is open in another tab`"; "Losing the claim pauses the run and prevents any later change to its shared profile": the pause and the kept store are MET, the showing is not. Whether Resume may ride on at all on a tab that lost the claim is the lead's read: I name only what shows.
+
+NOT REACHED: "reread storage before offering Resume": main offers no Resume of a saved ride anywhere (STATED, src/app/core.ts l.911: "NOT DONE: Resume is on no road yet"). "View the last saved menu": Level Select, Upgrades and Store cannot be opened to be viewed on the reading tab (dead), Stable and Codex can. A frozen or crashed old tab: not ridden (the scaffold builder's frozen-tab-check.mjs is the neighbour).
+
+### STATE 2, the store refused or full (H7): FAULT in one place, one read for the lead; the rest MET
+
+MET, MEASURED, the same for refused and for full:
+- First launch: Title shows `Progress cannot be saved` with `Retry save` and `Export code` (moment first_ride_cannot_save), no X among its controls, and RIDE starts with no sign-in. After a ride won in memory, Main shows the same banner (cannot_save_not_approved) with 350 gold and Level 2.
+- Not over live play: no banner and no save word during the ride.
+- Retry save while the condition holds: the banner stays, the store unchanged. Export code: a `DK1.` code on the clipboard (1,093 letters at first launch, 1,392 after one ride).
+- Settings can export the in-memory snapshot: EXPORT SAVE CODE lays the code and says `Save code copied.`; from Pause, Import and Delete are dead and Export works.
+- Refused, two tabs: each rides on its own, each shows its own banner. Loaded again: first launch again (the temporary progress is gone, as H7 allows).
+- Full, then freed: with nothing pressed the banner stays; Retry save writes the account (the store from 0 keys to three), the banner goes, and the page loaded again is a returning Title (MAIN MENU). In the session of a page that saves, filled again: banner on Main after the ride, Retry while full stays, freed and Retry writes the second record.
+
+FAULT 2a, MEASURED: the Settings' Save group says `Save status: Saved on this device` while the store is refused, full, or changed under it, and offers no Retry save. settings l.67: "`Progress cannot be saved` with `Retry save`"; H7: "avoid a saved check mark", "Settings says what is available". A player whose browser blocks storage meets it in the first minutes.
+
+READ FOR THE LEAD 2b, MEASURED: the banner is drawn on Title and Main only: not on Pause, not on Victory, not on the world map, the Store or Settings (STATED: src/app/trouble.ts lays it on title and main_menu alone). H7 says "persistent" and "stays while the condition holds", and names only live play as kept clear.
+
+Smaller, MEASURED: the banner's Export code says nothing after the press (Settings' Export says `Save code copied.`).
+
+NOT RUN: Import and Delete pressed on a page that cannot save; a store that fails in the middle of a ride with Pause looked at; I7's "never steals focus" (no keyboard walk).
+
+### STATE 3, the stored progress changed while the page could not save (H7): FAULT in one place; the rest MET
+
+MET, MEASURED:
+- Not overwritten: A's Retry save leaves the store letter for letter as B wrote it: twice with B closed, once with B still open, and again on a second press.
+- Export of the temporary progress: the banner's Export code and the Settings' Export hand a code that reads gold 700, rides 2, clears of LA1.1 and LA1.2 (decoded), while the store holds B's gold 350, rides 1.
+
+FAULT 3a, MEASURED: nothing offers "return to the existing saved profile" and nothing says the progress changed. After Retry the banner is the same `Progress cannot be saved` with Retry save and Export code, Main still reads 700 and Level 3, a press of Retry does nothing a player can see; with B open no Take over is offered to A and A never shows the other-tab notice. Only loading the page again returns to the saved profile (Main then 350, Level 2), and the 700 are gone without a word. H7: "offer export of temporary progress or return to the existing saved profile".
+
+### The sheet
+
+`out/work/sheets/save-states-tb180/save-states-main.png` (3,920 x 1,750, twelve stills, sha256 8792ef0c32ed847f...; `node tools/sheet.mjs <12 stills> --cols 4 --cell 960x540`), looked at by me: 1 to 5 the second tab and the old tab, 6 to 9 the store refused and freed, 10 to 12 changed while blocked. Not in the repo (out/ is not committed).
+
+### NOT DONE, NOT RUN
+
+- No `npm test` and no whole page check: no file of the repo changed, and the disk stood at 1,529 to 1,663 MB free with dist/ in place (1,830 MB after its removal).
+- Another browser, a private window, the narrow windows, touch and the keyboard: not run.
+- Every figure above is of my probe: STATED until a test holds it, but for what `page-check.mjs only=save` already holds (the banner's moments and offers on Title and Main).
+
 ## THE TWO LOADS OF ONE LAND, RIDDEN ON THE BUILT PAGE (the lead's tb179): ON MAIN THE RIDE STOPS ON THE FAULT'S PLATE; WITH THE SHEETS BUILDER'S load.ts THE LAND STANDS PAINTED. Dec 10, 2026, 1:19 to 1:47 PM MT. NO FILE OF THE REPO CHANGED.
 
 No rev: nothing committed but this report. Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, a detached checkout; back on agent/tools-keys-laid 25dae110 after, tree clean (MEASURED: `git status --porcelain` 0 lines).
