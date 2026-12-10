@@ -294,6 +294,12 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
 const LANE = { look: 'knight_lance', shape: 'capsule', x: 1, y: 2, x2: 1 + 3.2, y2: 2 + 2.4, size: 0.3, stateSince: 200, until: 211 } as const;
 const laneLength = Math.hypot(LANE.x2 - LANE.x, LANE.y2 - LANE.y);
 const laneRot = Math.atan2(LANE.y2 - LANE.y, LANE.x2 - LANE.x);
+/** Where a layer of the band begins and ends along the lane, from the lane's near end, and how far its middle lies off the lane's line (0 wanted). */
+const ends = (s: Shape): { near: number; far: number; off: number } => {
+  const ux = Math.cos(laneRot), uy = Math.sin(laneRot), dx = s.x - LANE.x, dy = s.y - LANE.y;
+  const mid = dx * ux + dy * uy;
+  return { near: mid - s.sx / 2, far: mid + s.sx / 2, off: Math.abs(dx * uy - dy * ux) };
+};
 
 describe("the Lance's held light: a pale band of the lane's own width", () => {
   const band = lanceBand(() => true);
@@ -311,15 +317,16 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
         expect(s.rot).toBeCloseTo(laneRot, 12);
         expect(s.sy).toBeLessThanOrEqual(LANE.size * 2 + 1e-12);
         expect(s.sx).toBeLessThanOrEqual(out + 1e-12);
-        // its near end stands on the lane's near end, its middle on the lane's middle line
-        const nearX = s.x - (Math.cos(laneRot) * s.sx) / 2, nearY = s.y - (Math.sin(laneRot) * s.sx) / 2;
-        expect(nearX).toBeCloseTo(LANE.x, 9);
-        expect(nearY).toBeCloseTo(LANE.y, 9);
+        // its middle on the lane's middle line; its near end on the lane's near end or after it, never before
+        expect(ends(s).off).toBeLessThan(1e-9);
+        expect(ends(s).near).toBeGreaterThanOrEqual(-1e-9);
       }
       expect(Math.max(...l.map((s) => s.sy))).toBeCloseTo(LANE.size * 2, 12);
+      // the widest layer begins on the lane's near end itself: the band is as long as the thrust
+      expect(Math.min(...l.map((s) => ends(s).near))).toBeCloseTo(0, 9);
       // the longest layer goes as far as the point has gone while the point is on the lane; past the lane's far end the layers stand inside the round end (the test below)
-      if (out <= laneLength) expect(Math.max(...l.map((s) => s.sx))).toBeCloseTo(out, 12);
-      else expect(Math.max(...l.map((s) => s.sx))).toBeGreaterThan(laneLength);
+      if (out <= laneLength) expect(Math.max(...l.map((s) => ends(s).far))).toBeCloseTo(out, 9);
+      else expect(Math.max(...l.map((s) => ends(s).far))).toBeGreaterThan(laneLength);
     }
     // once the point is out, the band is as long as the hit: the lane and its round end
     expect(lanceOutL(item({ ...LANE, t: 1 }))).toBeCloseTo(laneLength + LANE.size * LANCE.cap, 12);
@@ -343,8 +350,36 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
         // as long as it may be: either as far as its share of the soft far end allows, or with its far corners ON the round end
         const less = 1 - s.sy / (LANE.size * 2);
         const round = laneLength + Math.sqrt(Math.max(0, LANE.size * LANE.size - (s.sy / 2) * (s.sy / 2)));
-        expect(s.sx).toBeCloseTo(Math.min(out - LANE.size * less, round), 9);
+        expect(ends(s).far).toBeCloseTo(Math.min(out - LANE.size * less, round), 9);
       }
+    }
+  });
+  // SEEN on the game's own stills of Dec 10, 2026 (assets-src/fx-curse/proof, the iPad and the sideways phone, the Knight's Lance, plain): "a pale square
+  // patch with a hard upright edge lies about the start of the thrust at the hooves" (visible seam or edge). Every layer began on ONE line, the lane's
+  // near end, at his place: the band's two sides and its far end were soft and its near end was a ruled line under the horse. And a kept band lies where
+  // the thrust was while he rides on: its near end then stands in the open.
+  it('NO RULED LINE AT HIS HOOVES: no two layers begin on one line; each begins after the lane\'s near end by its own share of the soft band of the half width, as it ends before the far end: all four sides soft alike', () => {
+    for (const t of [LANCE.outBy / 2, LANCE.outBy, 1]) {
+      const l = run(band, item({ ...LANE, state: 'live', t }), 200 + t * 11).shapes;
+      expect(l.length).toBe(REACH.bandLayers);
+      const byWide = [...l].sort((p, q) => q.sy - p.sy);
+      byWide.forEach((s, i) => expect(ends(s).near).toBeCloseTo((LANE.size * REACH.bandSoft * i) / (REACH.bandLayers - 1), 9));
+      const nears = byWide.map((s) => ends(s).near);
+      expect(new Set(nears.map((v) => v.toFixed(9))).size).toBe(REACH.bandLayers);
+      // no stretch of a twentieth of the half width holds the beginnings of more than a quarter of the layers
+      for (const from of nears) expect(nears.filter((e) => e >= from && e < from + LANE.size / 20).length).toBeLessThanOrEqual(REACH.bandLayers / 4);
+      // the near end is as soft as a side: the narrowest layer begins as far in from the near end as its side lies in from the lane's side
+      const last = byWide[byWide.length - 1]!;
+      expect(ends(last).near).toBeCloseTo(LANE.size - last.sy / 2, 9);
+    }
+  });
+  it('the strength where every layer lies is the same as before: the near end is softened, the band is not weakened', () => {
+    const l = run(band, item({ ...LANE, state: 'live', t: 1 }), 211).shapes;
+    expect(stacked(l)).toBeCloseTo(REACH.alpha * REACH.band, 6);
+    // and every layer still lies over the lane's middle: from the soft band's end at the near end to the soft band's start at the far end
+    for (const s of l) {
+      expect(ends(s).near).toBeLessThanOrEqual(LANE.size * REACH.bandSoft + 1e-9);
+      expect(ends(s).far).toBeGreaterThanOrEqual(laneLength - 1e-9);
     }
   });
   it('stands at the fill\'s own strength (the lead\'s ruling of Dec 6, 2026, 12:03 PM MT: on the palest paving the band at three quarters is "NOT found by my eye ... SO ... REACH.band 1 (the fill s own strength), one setting, inside the bound")', () => {
@@ -420,10 +455,10 @@ describe("the Lance's held light: a pale band of the lane's own width", () => {
     const byWide = [...l].sort((a, b) => b.sy - a.sy);
     byWide.forEach((s, i) => {
       const less = (REACH.bandSoft * i) / (REACH.bandLayers - 1);
-      expect(s.sx).toBeCloseTo(Math.min(out - LANE.size * less, laneLength + LANE.size * Math.sqrt(1 - (1 - less) * (1 - less))), 9);
+      expect(ends(s).far).toBeCloseTo(Math.min(out - LANE.size * less, laneLength + LANE.size * Math.sqrt(1 - (1 - less) * (1 - less))), 9);
     });
-    const ends = byWide.map((s) => s.sx);
-    for (const from of ends) expect(ends.filter((e) => e >= from && e < from + LANE.size / 20).length).toBeLessThanOrEqual(REACH.bandLayers / 4);
+    const fars = byWide.map((s) => ends(s).far);
+    for (const from of fars) expect(fars.filter((e) => e >= from && e < from + LANE.size / 20).length).toBeLessThanOrEqual(REACH.bandLayers / 4);
     expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));
   });
   // The scene builder's row of Dec 6, 2026, 1:15 PM MT (agent/scene-t54 e4a4f23a, the lead's row of 12:16 PM for the short round): the Lance's
