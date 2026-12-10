@@ -221,7 +221,7 @@ The lead's rulings of Dec 5, 2026, 2:05 and 3:51 AM MT: "a part's group on sheet
 
 | What | How | Where |
 | --- | --- | --- |
-| A group | a part all of whose looks are bodies of the field (the kind `enemy`; a look held back counts) is a group of its own, by the part's name. Every other part (the floor, the walls, the props) is the pack's base. The shared pack has no group. PICK: every body a group of its own. | `groupOf` of `pipeline/art/pack.mjs` |
+| A group | a part all of whose looks are bodies of the field (the kind `enemy`; a look held back counts) is a group of its own, by the part's name. Every other part (the floor, the walls, the props) is the pack's base. The shared pack's groups are named by a table of their own (The groups of the shared pack, below). PICK: every body a group of its own. | `groupOf` of `pipeline/art/pack.mjs` |
 | The lay | the base is laid first, as before; then each group on sheets of its own, the groups by name. No frame of a group shares a sheet with the base or with another group. A painter's line still says `pack: 'la1'`; a frame's name does not change. | `buildAll` |
 | What a level shows | read from the made data: the roster's regulars first met on that level or an earlier one; the body of each elite slot of the level, a named one in every form and a regular one as `elite`; the level's fights by their card, and the lord where a fight is his. | `needsOf`, `groupsOf` of `src/world/sheets/levels.ts` |
 | A body's form | the list names a body by three words: the look, the form, and the picture of its Bestiary entry (`Need` of `levels.ts`; the picture is the one the scene hands a painter, `picture` of src/contracts/world.ts). A regular's TOUGHER FORM (the lead's line of Dec 5, 2026, 4:20 AM MT; game-plan/GAME-PLAN-systems.md l.453) is the form `regular` in the picture 2, on a level from the setting `tier2_from_level` on. Its painter makes it a part of its own, so a group of its own, whose look in `part.json` says `"picture": 2`; the pack carries the word. From that level on the level loads BOTH groups, the plain form's and the tougher form's (the lead's ruling of Dec 7, 2026, 9:40 AM MT: the tougher forms arrive one role at a time beside plain ones, game-plan/ENEMIES-behaviours.md l.717 to l.719); where no tougher form is painted it loads the plain one's alone, which the painter draws. Two are painted today, the Brigand Crossbowman's and the Warhorn Herald's. | `needsOf`, `pictured`; `picture` of a row of `looks` |
@@ -241,6 +241,20 @@ T48's PACKING (Dec 5, 2026, written 10:23 AM MT; the lead's rulings of 9:17, 9:5
 NOT DONE: a painter's line is named by kind, look and form, with no picture, so the door finds ONE group for a line (`groupOfLine`: the first row of that look and form). When the first tougher form is painted its painter's line needs the picture in its name, or the two groups of one look stand and fall together: the bodies' builder's word.
 
 NOT DONE: the app leaves a level before it enters the next (`WorldBoot.begin` of src/app/world.ts), so between two levels of one land the base and the shared groups are decoded again, as before the groups; `bring` keeps them where the app enters the next level without leaving.
+
+
+## The groups of the shared pack: a weapon's pictures
+
+The lead's ruling of Dec 9, 2026, 3:42 PM MT on the sheets builder's pick: "the weapon pictures in groups of the shared pack held from the weapon's taking"; "all groups stay held at load as today until the load in mid-run is measured". Why: every weapon's look lands in the shared pack, which is loaded whole for the whole game, and a run holds a few weapons of them.
+
+| What | How | Where |
+| --- | --- | --- |
+| The table | `src/world/effects/held-by.json`, the effects painter's, beside the code that draws (his word of Dec 9, 2026, 10:53 PM MT; held by his `tests/world/effects/held-by.test.ts`): by a part's name either `"always"` or the ids of the weapons and fusions whose holding draws it (an evolved weapon keeps its id; a fusion is an id of its own). The packer reads it and writes no word of it; it moves in the commit that moves a painter. | `SHARED_GROUPS`, `SHARED_ALWAYS`, `sharedGroupsOf` of `pipeline/art/pack.mjs` |
+| A group | a part of the shared pack the table names is a group of its own, by the part's name; its `weapons` ride in `groups{}` of the pack's JSON. An `"always"` part and a part the table does not name are of the base: drawn whatever the run holds (the rider, a status, a number, a part a painter falls back to). An `"always"` part is never put in a group: the painter's fall-backs are true only while it is held at load. A name that is no part of the shared pack is a fault of the pack. | `groupOf(part, shared)`, `buildAll` |
+| The lay | as a land's: the base first, then each group on sheets of its own. No frame's name, size, anchor or pixel moves; only the sheet it lies on and its place. | `buildAll` |
+| The load, today | the shared pack is entered with no level, so every sheet of it is loaded with it, the groups' too: ALL HELD AT LOAD, as before the groups. Nothing is loaded in mid-run. | `enter(SHARED)` of `src/world/index.ts`; `loadPack` with no `pick` |
+| What a weapon's taking will ask | the groups whose `weapons` name the weapon. NOT CALLED by the game yet: it waits for the measure of a load in mid-run and for the scene's call. | `groupsOfWeapon` of `src/world/sheets/pack.ts` |
+| Held by | `tests/world/sheets/shared-groups.test.ts`: the group of a named part, the lay, the frames unmoved, the table on disk against the pack on disk and the made data's weapons. | |
 
 ## The stages: LA1.10 never holds its middle fights and its lord together
 
