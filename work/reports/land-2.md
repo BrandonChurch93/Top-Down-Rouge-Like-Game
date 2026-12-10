@@ -3,6 +3,52 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## Broken Hunt Count: the wolf's lane is its card's rectangle, the contract's box; the cure of the bosses' builder's failing test (1:13 PM MT Dec 10, clock read)
+
+THE ASK (the bosses' builder's mail of 12:36 PM, by the lead's bb37 (3); the lead's el26 of 12:46 PM: "the cure
+of the lane of the box in warlord-la2.ts l.114 is yours as the owner of Land 2, over his failing test
+8685181da6cd801e07639fd43033541073d81edf"). The plan: game-plan/boss-cards/LA2-blackwood-weald.md l.141 "use
+regular Cut-in lane 1.50 L by 0.52 L"; game-plan/ENEMIES-behaviours.md l.135 "clipping its feet-side edge at
+the locked origin"; the manager's BUILD-36, "nothing of a lane hurts beyond its card's rectangle".
+THE HEAD: agent/land-2-hunt-lane-box 86f48c7f1ca1fdd194ed85c3c5b654adcfcaa3dd, three commits of mine over his
+red 8685181d, which stands over his 3408e828 (listed by the lead for the round after, not in main). No merge.
+It rides behind his head. THIS RECORD IS NOT ON THAT HEAD: it was (f5375427), and there it met my head
+8d66f8d4 in one conflict in this file alone (MEASURED by git merge-tree: both wrote at its top); 86f48c7f
+puts the file back as it lies under that head, and the record stands here, on my own line. With it out the
+head joins 8d66f8d4, 229bcb38 and main 57b00891 with no conflict (MEASURED by git merge-tree, three times).
+THE RED, MEASURED by me on 8685181d, 12:53:08 to 12:53:13 PM: tests/sim/boss/warlord-la2-lane-box.test.ts
+and tests/sim/boss/warlord-la2.test.ts: 3 failed (his three, each for its own reason: "expected 'capsule' to
+be 'box'", twice; a place behind the wolf's feet inside the mark), 24 passed.
+THE CURE, 0325d80c: src/sim/boss/warlord-la2.ts l.114 lays `laneTold` of src/sim/boss/lane.ts (the box) in
+the place of the capsule. No number moves: the lane's length and half width are the Cut-in card's, by name,
+as before. The ring test of l.113 stays as it was. Three pins of tests/sim/boss/warlord-la2.test.ts read a
+capsule's two ends (STATED by the bosses' builder, from his trial cure: they go red with the box; not run
+red by me): the file's helper now reads the ends from the box, and the kind pinned is 'box'. No expect is
+looser. Those two files are the bosses' builder's folder, written by his word ("the cure is yours").
+A PIN OF MY OWN THAT MOVED WITH IT, f5375427: tests/lands/la2/level-6-kiter.test.ts held "every lane is
+told by a capsule" on the kiter's ride of the sixth level; it holds the box now, its length and its width
+against the Cut-in's card as before. signs.ts is not touched (it differs on my other heads; the box's type
+is in the test's own file).
+A WRONG WORD OF MINE, set right by the bosses' builder (12:39 PM): I wrote him that the box reaches farther
+than the capsule and the ring test would want the box's corners. It is the other way: the box's far corners
+lie on the capsule's round end, the box wholly inside the capsule, so the test of l.113 is the stricter and
+never lets a box be clipped.
+WHAT A PLAYER MEETS: the wolf's lunge of the Thane's count no longer hurts half a lane's width behind the
+wolf's feet or past the lane's end, and the told ground has square ends.
+MEASURED:
+- on 0325d80c, 12:54:08 to 12:54:13 PM: the two files of tests/sim/boss, 27 passed, 0 failed.
+- on 0325d80c, 12:54:51 PM to 1:09:20 PM, one run: tests/lands/la2, tests/sim/boss/warlord-la2.test.ts,
+  warlord-la2-lane-box.test.ts, roles-wired.test.ts, warlord.test.ts, tests/engine-math.test.ts: 27 files,
+  26 passed, 1 failed; 300 tests passed, 1 failed, 2 todo (the todo are of warlord.test.ts, not mine). The
+  one red: my own pin above ("every lane is told by a capsule: expected false to be true").
+- with the pin moved, tests/lands/la2/level-6-kiter.test.ts alone, 1:10:15 to 1:13:26 PM: 7 passed, 0
+  failed; the ride drew 9 lanes in 9 counts (the second wolf of a count: NOT RIDDEN, as before).
+- tsc 0; tools/skips.mjs --check 0.
+STORED RIDES: replays/ and judged/ hold no ride of Land 2 (by ls), so none can move by this lane.
+NOT RUN: the whole npm test, npm run build; the whole of tests/sim/boss (251 files) but the four named; the
+whole folder again after the pin moved (one test file changed, run alone). The Owl's six quills
+(skylord-la2.ts l.122): read by the bosses' builder as Bolt lines, no test; I hold the same reading, not run.
+
 ## The new main under the Land 2 tests: the call of Bramble Cutoff back on level 3; rides 3, 5 and 7 (Dec 10, 2026, 5:55 AM MT, clock read)
 
 Main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (the lead's el12) merged once into agent/elites-o2449 over
