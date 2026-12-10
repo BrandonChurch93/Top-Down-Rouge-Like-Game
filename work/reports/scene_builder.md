@@ -4,6 +4,47 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE SLIVER'S NUMBER 0.45 (O1264), THE FIGURES HELD UNDER THE BANNER (O893), THE EDGE THIN UNDER THE CLOCK (O2577), THE THUNDER BELL UNDER THE KNIGHT (O2656), MAIN 57b00891 MERGED UNDER (written Dec 10, 2026, 6:44 AM MT by the machine's clock)
+
+Asked: the lead's sc168 of Dec 10, 5:43 AM MT (point 1: "MY WORD ON THE NUMBER: 0.45"; "Your next ONE head stands over this main by ONE merge of main"); his sc167 of 4:45 AM MT, points 1 and 4; the effects' painter's mail of 6:08 AM MT (the lead's fx54); the contract builder's mail of 5:58 AM MT.
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, merged under once (96718c1c9881a9025881f34eb2f35e2f8701ab68, no clash). Over 00c8ec36c089e5b0c7d5480a1a7e9ae507a2df2c and 892919b99b00823d08d7eb3b15bf86f69badb878.
+
+Commits:
+- O893, the figures' hold. RED 9f0624f4e6e9db1b09547515ce17cc71aae1661d: tests/scenes/level/figure-under-banner.test.ts, 4 failed, 1 passed. CURE 6ca6f18784d2bd2bbff80efaea3f2f38dc7bae37: src/scenes/level/model.ts l.1362 `setCovered`, l.1407 `edgeUnder`; src/scenes/level/view.ts l.594 the door.
+- O2577, the edge under the clock. RED d7ea17f32181ab20e72cdfe956072b621c05e2b2: tests/scenes/level/standing-under-clock.test.ts, 2 failed, 2 passed. CURE e537cc21ccd4073db02f81d0992b64f19513efee: src/scenes/level/kinds.ts l.208 `thinIn`; model.ts l.1385 `thinUnder`; src/scenes/level/table.ts l.1426 `thinInBox`.
+- O1264, the number. RED b4bcffe47824fd1ce8152311bcf6747aaa3509df: tests/scenes/level/sliver-hidden.test.ts, 1 failed, 6 passed. CURE 22dd8b06f811554a5b62f4d18b9c97d59bec404e: src/scenes/level/give-way.ts l.49 `BODY_SLIVER_SHARE = 0.45`; tests/scenes/level/frame-stand.test.ts l.142 (its bed sets the share 0 on its own model: it proves the reading of the tops by the letter).
+- The door's box as the contract names it. RED 05d0f53fd2cecfe1f71990bcbd715d79342fdc99: the two tests of the door, 5 failed, 5 passed. CURE 1739a3b9075aea3914aaec8053ca68084190ea5d: model.ts l.190 `WindowBox { x, y, w, h }` (the contract builder's head 296899abd8ba6e8cb11fad37e8da148caa8fc830, src/contracts/level-scene.ts l.160 to l.163). 10 of 10 passed.
+- O2656, the Thunder Bell. RED c97e4de9a177e08518f0bc81af5b238a2b3a38ce: tests/scenes/level/sweep-under.test.ts, tests/scenes/level/under-knight-shapes.test.ts, 2 failed, 7 passed. CURE d9768ad1e95afde2ec87a5692c4f466ad9c66d9f: kinds.ts l.1329 `BELL_LOOK`, l.2210 the row. The 39 test files that name the row, the Bell or what lies under the knight: 836 passed, 1 todo.
+
+MEASURED on d9768ad1 (the merged tree):
+- The wide set (tests/scenes/level, tests/world/effects, tests/world/marks, the 18 files of the earlier entries, the 4 of the dead in the opening): 470 files passed, 2 skipped; 5,776 passed, 5 expected fail, 17 skipped; exit 0.
+- tsc 0. `npm run parts -- --check`: exit 0, PASS (run on 96718c1c).
+- src/data/MANIFEST.json, replays/, public/ and parts/ stand as on main 57b00891 (read on the merge's index). MANIFEST not moved. No stored ride moves: the four changes are of the draw side. No ride stored.
+
+THE COUNT OF O1264 (the lead's sc168, point 1: "how often a solid gives way at 0.45 against 0 on the stored rides"). STATED: run once on the merged tree by a probe that is not kept (out/work/scene/o1264/RIDES-count.json); no test holds it.
+- The six files of replays/, each played whole as stored (every checkpoint's hash the file's: 125 of 125, 46 of 46, 41 of 41, 115 of 115, 143 of 143, 129 of 129), at the view it was recorded at, the floors' own solids painted, one picture a step: 198,545 steps.
+- A "start" is a standing solid that gives way in a picture and did not in the one before. At 0: 125 starts; a solid gives way on 6,233 steps. At 0.45: 156 starts; on 6,868 steps (6,899 pairs of a step and a solid).
+- By file, starts at 0 then at 0.45: la1-1-all-seed-0 40, 47; la1-1-death-revive 5, 7; la1-1-death 5, 7; la1-1-none-seed-0 36, 50; la1-5-all-seed-0 2, 2; la7-5-all-seed-0 37, 43.
+- A first count on the tree before the merge is void: the weapons' helper found (his mail of 6:08 AM MT) that the stored rides do not play as stored there.
+
+O893, THE COUNT (the weapons' helper's head 83899a8fb6d8066488e56c102cf6991eea5b2b25, his file tests/scenes/level/banner-under-ride.test.ts; STATED by him, not run here): the knight under the banner on 0 steps of the warnings of the four rides; a danger mark under it on 0. His second point: on 18, 31, 16, 16 steps of the warnings the rules hold a live hazard of a regular's Cut-in and the list holds no danger mark. READ: a regular's close strike lays no ground mark (src/sim/enemies/bodies.ts l.82 to l.85; src/scenes/level/kinds.ts l.1082 to l.1083); the scene lists it as the kind `swing` (model.ts l.4696). His file is not in this head.
+
+NOT SEEN on a page: the figures' hold and the edge's thinning. No caller stands: the app calls the door once the contract's line (296899ab) is on main. NOT RUN: the whole test list, a build, a ride of the page, a still.
+
+Picks, each with its undo:
+1. O893: a figure that does not meet the box is left. Undo: hold every figure under the lowest foot.
+2. O2577: the edge of a walled map alone is thinned (MAP_WALL, MAP_GATE). Undo: the look test in thinUnder.
+3. O2577: one box about all named boxes. Undo: a list on the item.
+4. O2577: the box is laid at `solidSeenThroughShare()`, with a ramp of `FOOT_RAMP_STEPS` steps, each an eighth of the box's height; flat frames, turned pictures and pictures away from the box stay whole. Undo: the plain cut.
+5. O1264: the share is of the body's box, not of its painted px (as in the entry of 5:28 AM MT). Undo: an outline from the body's painter.
+6. O2656: the pair thunder_bell and circle alone; the Stormward Snares' bolt (look stormward_snares, src/sim/weapons/stormward_snares.ts l.152) is not of the row until the effects' painter names it. Undo: drop the row.
+7. THE DISK: the merge of main drew 980 MB (1,869 to 889 MB free). The pictures (png, jpg) of the 57 folders of assets-src that no file of the wide set names are out of this machine's working tree by sparse checkout (889 to 3,751 MB free); json and every other file stay. No commit moves by it. Undo: out/work/scene/sparse-checkout.before over .git/info/sparse-checkout, then `git sparse-checkout reapply` (about 2,840 MB).
+
+What a player sees:
+- A foe of whom less than 0.45 of his box shows beside or over a standing solid is seen through it (the standing stone: straight behind and a quarter radius aside; not the broken pillar).
+- The Thunder Bell's lightning lies under the horse and the rider, over every foe.
+- Nothing yet of the figures' hold and of the thin edge under the clock: the app does not call the door.
+
 ## A BODY OF WHICH A SLIVER SHOWS COUNTS AS HIDDEN (O1264): THE MEANS AND THE SHEET, THE NUMBER NOT FIXED (written Dec 10, 2026, 5:28 AM MT by the machine's clock)
 
 Asked: the lead's sc167 of Dec 10, 4:45 AM MT, point 5; the floors' builder's sheet of 4:41 AM MT (STATED: the standing stone hides all but 18 of 2,737 px of a body and stands whole).
