@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 11:03 AM MT: THE SEAT LENT TO THE LANDING BUILDER (fb29, fb30): THREE SINGLE TESTS ON TWO TREES OF THE CUT OF TRIAL t64, ALL GREEN; A DISK EVENT AT THE FETCH, SAID AND CURED IN PART
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- ASKED by the landing builder (10:35 and 10:38 AM): to find the head that brings three reds of trial/t64-join 932aadc7, ride tests/lands/la3/level-10-ride.test.ts, tests/sim/enemies/elites/second-card-real-loop.test.ts and tests/lands/la2/level-3-kiter.test.ts on (a) 6c3f2c1758c3c01363468ed0754a6dfdcddbe16c (after merge 13 of 39) and (b) c222b7a64dd0e0efef1198302355517ebe416bb9 (after merge 31).
+- THE TREE, said plainly: not a whole checkout. My worktree detached on b16d7899, with src, tests and tools of the trial tree laid whole (`git restore --source=<sha> --staged --worktree -- src tests tools`; the diff of those three folders against the sha: 0 paths). NOT laid: assets-src, public, pipeline, parts, work, ASSETS.md (a whole checkout would have fetched some 235 pictures of other painters). replays, config and package.json do not differ.
+- MEASURED, each test alone, niced, one after another, nothing else running. (a) 10:39 to 10:49 AM: level-10-ride exit 0, 17 passed, 277 s; second-card-real-loop exit 0, 2 passed, 182 s; level-3-kiter exit 0, 10 passed, 136 s. (b) 10:51 to 11:01 AM: exit 0, 17 passed, 269 s; exit 0, 2 passed, 184 s; exit 0, 10 passed, 131 s. No failure on either.
+- WHAT IT SAYS, and what it does not: with src and tests as after merge 13 and as after merge 31 the three are green, so the reds come in merges 32 to 39 OR from a folder I did not lay. UNKNOWN: what src reads beneath the tests outside the three folders (the four test files name none by path).
+- My tree put back (`git restore --source=HEAD`, `git switch agent/floors_builder-lent`), status clean, head b16d7899. No file of mine changed by these rides.
+- THE DISK EVENT, MEASURED: `git fetch -q --depth 1 origin <a> <b>` took 445 MB (df 2,599 to 2,154) and brought no blob from the net: git 2.53 copied 721 objects I already held (715 of my own head's tree: assets-src/walls-la1 345, assets-src/floor-la1 258, tests/world, src/world) into a new pack of 465,656,320 B, because the fetched trees name them. READ by K1 in git's pages (index-pack --promisor, since 2.48): the rule of a partial clone, paid once an object. Said to the lead (FB27) and to K1 at 10:40 AM; the lead's pr38 now warns every seat that holds pictures. MY SLIP in the letter of the rule (a fetch over 200 MB is told BEFORE): I could not know it; told at once after.
+- `git prune-packed` on the five terms of pr36 (K1's and the lead's yes), 11:01 AM, machine quiet, both heads read back by ls-remote first: BEFORE count 2109, size 274,500 KB, prune-packable 234; AFTER count 1875, size 180,124 KB, prune-packable 0; packs 731 and size-pack 11,399,113 KB unchanged; df 2,122 to 2,215 MB. Given back 93 MB of the 445. Nothing else typed (no gc, no repack).
+- BY THE LEAD (fb30): the turn 2aa55013 stands in the round's list in place of 938cbaaf, only with the scene builder's 9d46a69b; I fetch no third tree of the cut.
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 2,215 MB free.
+
 ## Dec 10, 2026, 10:31 AM MT: THE LEAD'S fb29 (10:14 AM), THE NEXT OPEN THING: BOTH STORED RIDES OF LAND 1 SWEPT FOR THE FLOORS' THINGS; NO FAULT FOUND; ONE NEW TEST HOLDS IT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
