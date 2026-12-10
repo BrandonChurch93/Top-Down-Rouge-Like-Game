@@ -46,8 +46,9 @@ MEASURED:
 
 THROWN AWAY, both times named: a whole `npm test` on 90616cd1, started 5:33:26 PM, stopped by me 7:48 PM at
 674 of 2303 test files. Why: (a) this machine stands still while I am not at it (three rides of other owners
-show a time of about 34 minutes each: tests/sim/weapons/rune_stones_box, tests/sim/weapons/steel_pulse_loop,
-tests/scenes/level/coming, each one test "failed" by its limit), so the run was neither alone in time nor
+show one test each marked failed with a time of 34 to 46 minutes: tests/sim/weapons/rune_stones_box,
+tests/sim/weapons/steel_pulse_loop, tests/scenes/level/coming; the reason of each is not printed before a
+run's end and is UNKNOWN, a limit run out is my reading), so the run was neither alone in time nor
 near its end; (b) 101 files were marked not green by then (674 files reported), none of tests/sim/rider or
 tests/sim/field: 84 with failed tests (80 under tests/world, tests/ui/paint-title, the three rides above), 15
 under tests/world that held "(0 test)" (the file did not load), 2 under tests/ui/binders marked with skipped
