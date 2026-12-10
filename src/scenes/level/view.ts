@@ -26,7 +26,7 @@ import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
 import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
-import { FlatPicture } from './flat-picture';
+import { FlatPicture, contextsTold } from './flat-picture';
 import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
@@ -114,8 +114,9 @@ function holdsMark(list: readonly DrawItem[]): boolean {
 
 function isGroundLook(it: DrawItem): boolean {
   // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
-  // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke).
-  return it.kind === 'shape' && isGroundShape(it.look, it.shape) && it.noCap !== true;
+  // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke),
+  // or by the look where the shape says no word (GROUND_LOOKS_WHERE_NO_WORD: the Stormward Snares' snare).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape, it.what) && it.noCap !== true;
 }
 
 /** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */
@@ -158,10 +159,38 @@ export function setInMarkDim(on: boolean): void {
 
 /**
  * Whether a thing of the list is a listed look (src/contracts/world.ts, WorldPainter.dimInMark; R88): its
- * painter says the word. A stand-in (no painter) is never listed.
+ * painter says the word. A stand-in (no painter) carries no word: whether it thins is the scene's rule
+ * (STAND_INS_THIN, below).
  */
 export function isListed(it: DrawItem): boolean {
   return lookFor(it.kind, it.look, it.form)?.dimInMark === true;
+}
+
+/**
+ * THE STAND-IN INSIDE A MARK (the keeper's row O2162; the lead's rulings of Dec 8, 2026, 9:43 PM and 11:51 PM
+ * MT, the second widening the first: "Every shape of a weapon that has no painter thins inside the paint of a
+ * danger mark and within the clear radius of a drawn missile, as a listed look does, the lines over the bodies
+ * too"; game-plan/BALANCE-weapons.md l.1208 names the weapons that "must hold their brightness down inside a
+ * mark" and all six fusions, weapons, not painters, and l.1210 the share): the scene's stand-in of a weapon's
+ * shape (table.ts, weaponShape) is laid twice about the dim's bit, as a listed painter's look is, in the layer
+ * where it lay: the fill of a ground look in the ground looks' layer, the line of every other shape in the
+ * picture's own, over the bodies. A look with a painter is ruled by its painter's word alone, as before.
+ * A WORKING PICK OF THE LEAD BEYOND THE PLAN'S LIST (the ruling of 9:43 PM, standing with the second: "no
+ * second list of names; a weapon outside the plan's list that has no painter thins too; a stand-in stands only
+ * until its painter is named, whose word then rules"): the plan's list is prose and the painters' list
+ * (src/world/effects/weapons.ts, DIM_IN_MARK) holds painted looks alone, so the scene could know the listed
+ * weapons by a second list of names only; it thins every stand-in of a weapon's shape, the unlisted ones with
+ * them. To undo the pick: one list read from one place, asked here in place of the constant.
+ * To undo the clause: false.
+ * NOT REACHED: the trace of a hit (the kind `trace`), which is no shape of a weapon.
+ */
+export const STAND_INS_THIN = true;
+
+/** Whether a thing of the list is laid twice about the dim's bit: a listed look, or the stand-in of a weapon's shape. */
+function thins(it: DrawItem): boolean {
+  const painter = lookFor(it.kind, it.look, it.form);
+  if (painter) return painter.dimInMark === true;
+  return STAND_INS_THIN && it.kind === 'shape';
 }
 
 /** The name of a dim turn's node: `DIM_TURN`, a space, and the turn's word (dim.ts, DIM_MODES). */
@@ -182,6 +211,8 @@ interface Kept {
   p0: number; p1: number;
   ax: number | undefined; ay: number | undefined; add: boolean; flat: boolean;
   x0: number; y0: number; x1: number; y1: number;
+  /** Whether a painter laid it (onPainter): its second laying wears the flag of the `standins` view as its first did. */
+  painted: boolean;
 }
 
 /** What the dim did in the last picture laid, for a dev page's measure and a test: nothing of the game reads it. */
@@ -482,10 +513,17 @@ export class LevelView implements LevelScene {
    * at all, so this one lies on the canvas's first pixel and changes it by nothing). It stands in the
    * pictures drawn before a ride's first step alone (reset shows it, tick hides it): a filter is a pass of
    * its own in every picture it stands in, so it is not left standing as the flat picture is.
-   * NOT CURED BY IT (a row of the report): after a lost drawing context inside a ride the cap's program is
-   * made again at the next ground look.
+   * AFTER A LOST DRAWING CONTEXT (row O1452; it was "NOT CURED" here: the cap's program was made again at
+   * the next ground look of a picture before a cut, inside the ride): the card forgets the program with its
+   * context, and the engine tells the scene's pipe of every context made or made again (flat-picture.ts,
+   * contextsTold). Where the count grew since the last picture laid, the pixel is shown again, until the
+   * next step. The game holds its steps after a lost context until a press (src/app/game.ts, loop), so the
+   * pictures it draws meanwhile make the program before the ride goes on; a drive that is not told and
+   * steps on (the driven drive) has it made in the one picture of its next step.
    */
   private readonly warmCap = new Container();
+  /** The count of contexts the pipe was told of when the last picture was laid (contextsTold). */
+  private contextsSeen = contextsTold();
   /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
   private readonly groundCap = new GroundCap();
   /** The second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). */
@@ -832,6 +870,12 @@ export class LevelView implements LevelScene {
 
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
+    // A context made again since the last picture: the cap's program is gone with the old one (warmCap).
+    const contexts = contextsTold();
+    if (contexts !== this.contextsSeen) {
+      this.contextsSeen = contexts;
+      this.warmCap.visible = true;
+    }
     // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
     // the ones the last picture did not ask for.
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
@@ -984,9 +1028,10 @@ export class LevelView implements LevelScene {
       const it = list[i]!;
       // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
       const ground = isGroundLook(it);
-      const listed = dims && isListed(it);
-      // A listed smoke of the Censer has its own layer; every other ground look the ground looks' one.
-      const where: Where = !ground ? 0 : smokes && isSmoke(it) && (listed || isListed(it)) ? 2 : 1;
+      const listed = dims && thins(it);
+      // A listed smoke of the Censer has its own layer (its painter says the word); every other ground look,
+      // and the smoke's stand-in, the ground looks' one.
+      const where: Where = !ground ? 0 : smokes && isSmoke(it) && isListed(it) ? 2 : 1;
       if (this.run && (!listed || this.runWhere !== where)) this.endRun();
       this.item = i;
       this.bodyLaying = it.kind === 'enemy';
@@ -1050,10 +1095,17 @@ export class LevelView implements LevelScene {
       // The scene's one texture: sized to the layer's rectangle on the screen and aimed where a ground look
       // stands in this picture; destroyed where none does (ground-cap.ts). Laid plainly (a dev page's
       // control), the layer is drawn into the picture's own target and no texture stands.
+      // WHERE THE CAP FINDS NO RECTANGLE THE BOX IS NOT SHOWN (the keeper's row O2138; the lead's ruling of
+      // Dec 8, 2026, 4:11 PM MT): the layer lays no part on a pixel of the canvas (a kept look whose painter
+      // lays nothing past its end, a look off the view), so nothing of it could be seen; shown, it was drawn
+      // into the picture's OWN target under no cap, and its dim turns wrote and cleared the bit the picture
+      // had written for a listed look laid before it, so that every listed look after it stood whole inside
+      // a danger mark. To undo: show the box whatever the cap answers.
       const own = ground.own;
       if (own) {
-        if (ground.box.visible && groundCapped) own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt());
-        else own.drop();
+        if (ground.box.visible && groundCapped) {
+          if (!own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt())) ground.box.visible = false;
+        } else own.drop();
       }
     }
     // The smoke's own layer and the scene's second texture (SMOKE_LAYER): sized to the smoke's rectangle and
@@ -1069,7 +1121,12 @@ export class LevelView implements LevelScene {
       const under = ground!.own!;
       if (smoke.box.visible && groundCapped && own.aim(smoke.box, layer.box, this.root, this.width, this.height, smokeShownAt(), under.at)) {
         if (under.at) under.shown.alpha = groundUnderSmokeAt();
-      } else own.drop();
+      } else {
+        own.drop();
+        // The smoke's box the same (row O2138, named to the lead on Dec 8, 2026, 5:27 PM MT): where its cap
+        // is asked and finds no rectangle it is not shown. MY PICK, with the ground looks' line; to undo: this line.
+        if (groundCapped) smoke.box.visible = false;
+      }
     }
     return k;
   }
@@ -1391,11 +1448,12 @@ export class LevelView implements LevelScene {
   private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number): void {
     let k = this.keptPool[this.keptUsed];
     if (!k) {
-      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1 };
+      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1, painted: this.painting };
       this.keptPool.push(k);
     } else {
       k.how = how; k.name = name; k.x = x; k.y = y; k.sx = sx; k.sy = sy; k.rot = rot; k.colour = colour; k.alpha = alpha;
       k.p0 = p0; k.p1 = p1; k.ax = ax; k.ay = ay; k.add = add; k.flat = flat; k.x0 = x0; k.y0 = y0; k.x1 = x1; k.y1 = y1;
+      k.painted = this.painting;
     }
     this.keptUsed++;
     this.run!.push(k);
@@ -1509,12 +1567,17 @@ export class LevelView implements LevelScene {
     const smoke = this.runWhere === 2;
     const share = smoke ? this.smokeShare : this.dimShare;
     const most = smoke ? this.smokeMost : 1;
+    // Each part is laid again as the one who laid it first: a painter's coded shape is no stand-in the
+    // second time either, and wears no flag in the `standins` view (row O2188).
+    const painting = this.painting;
     for (const k of run) {
       const alpha = Math.min(k.alpha, most) * share;
+      this.painting = k.painted;
       if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.p0, k.p1, 0);
       else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat);
       else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
     }
+    this.painting = painting;
     dimFacts.relaid += run.length;
     this.dimTurn('off');
     this.bodyLaying = body;
@@ -1825,13 +1888,14 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * The stand-ins the scene can still lay, true to what is drawn in the land in hand: an id leaves when
-   * every look of its kind that the land can show has a painter of src/world/ (table.ts, standInIdsLeft; the
-   * lead's ruling of Dec 3, 2026, 9:02 AM MT). Before the first level is listed there is no land in hand:
-   * then every land's. With nothing registered and no land: all of them.
+   * The stand-ins the scene can still lay, true to what is drawn in the level in hand: an id leaves when
+   * every look of its kind that the level can show has a painter of src/world/ (table.ts, standInIdsLeft; the
+   * lead's ruling of Dec 9, 2026, 3:57 AM MT, (1), which changes his words of Dec 3, 2026, 9:02 AM MT: the
+   * level in hand, where it was the land). Before the first level is listed there is no level in hand: then
+   * every land's. With nothing registered and no level: all of them. To undo: `landInHand()` here.
    */
   standIns(): readonly SceneStandIn[] {
-    const left = standInIdsLeft(this.model.landInHand() || undefined);
+    const left = standInIdsLeft(this.model.levelInHand() || undefined);
     return left.size === STAND_INS.length ? STAND_INS : STAND_INS.filter((s) => left.has(s.id));
   }
 

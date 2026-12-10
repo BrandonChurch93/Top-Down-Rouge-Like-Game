@@ -112,7 +112,18 @@
  "keys": {
   "rider-rest-1": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -195.4,
+     -383.5
+    ],
+    [
+     -187.7,
+     -349.0
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -133,7 +144,18 @@
   "rider-rest-2": {
    "rescaledByTheRuler": 0.95,
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -187.5,
+     -371.8
+    ],
+    [
+     -178.9,
+     -338.3
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -153,7 +175,14 @@
   },
   "rider-caltrop-tell-1": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -184.6,
+     -352.0
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_sack.png",
    "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
@@ -173,7 +202,14 @@
   },
   "rider-caltrop-tell-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -187.3,
+     -357.2
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_sack.png",
    "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
@@ -193,7 +229,14 @@
   },
   "rider-caltrop-tell-3": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -185.8,
+     -350.6
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_sack.png",
    "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
@@ -213,7 +256,14 @@
   },
   "rider-caltrop-strike-1": {
    "dustTakenOut": 0,
-   "loose": 8,
+   "coins": [
+    [
+     -184.3,
+     -355.1
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 7,
    "sheet": "original/t1_sack.png",
    "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
@@ -233,7 +283,14 @@
   },
   "rider-caltrop-recovery-1": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -184.1,
+     -353.5
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_sack.png",
    "sheetSha256": "5e909f39afb3b54535090957b1759f98bf32c5bc43f96c456b001f3baf3fd286",
    "sheetBox": [
@@ -254,7 +311,18 @@
   "rider-knife-tell-1": {
    "rescaledByTheRuler": 1.045,
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -194.5,
+     -398.0
+    ],
+    [
+     -187.6,
+     -362.1
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_knife.png",
    "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
    "sheetBox": [
@@ -274,7 +342,18 @@
   },
   "rider-knife-strike-1": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -188.3,
+     -388.3
+    ],
+    [
+     -178.5,
+     -355.2
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_knife.png",
    "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
    "sheetBox": [
@@ -294,7 +373,18 @@
   },
   "rider-knife-recovery-1": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -189.3,
+     -385.7
+    ],
+    [
+     -180.0,
+     -352.0
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_knife.png",
    "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
    "sheetBox": [
@@ -314,7 +404,14 @@
   },
   "rider-caltrop-recovery-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -179.7,
+     -352.3
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_recover.png",
    "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
    "sheetBox": [
@@ -334,7 +431,18 @@
   },
   "rider-caltrop-recovery-3": {
    "dustTakenOut": 2,
-   "loose": 2,
+   "coins": [
+    [
+     -188.2,
+     -386.1
+    ],
+    [
+     -183.0,
+     -355.7
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_recover.png",
    "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
    "sheetBox": [
@@ -354,7 +462,18 @@
   },
   "rider-knife-recovery-2": {
    "dustTakenOut": 1,
-   "loose": 2,
+   "coins": [
+    [
+     -189.6,
+     -383.1
+    ],
+    [
+     -182.6,
+     -351.8
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_recover.png",
    "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
    "sheetBox": [
@@ -374,7 +493,14 @@
   },
   "rider-knife-recovery-3": {
    "dustTakenOut": 1,
-   "loose": 1,
+   "coins": [
+    [
+     -183.1,
+     -356.3
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_recover.png",
    "sheetSha256": "441bada2604efc6a6e3af0816e51e80dbe0da96dc820ee1bee7b0171ffe56d10",
    "sheetBox": [
@@ -394,6 +520,8 @@
   },
   "rider-knife-tell-2": {
    "dustTakenOut": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "loose": 0,
    "sheet": "original/t1_threeknives.png",
    "sheetSha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d",
@@ -414,6 +542,8 @@
   },
   "rider-knife-tell-3": {
    "dustTakenOut": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "loose": 0,
    "sheet": "original/t1_threeknives.png",
    "sheetSha256": "193c23ecdf1c1a9f3fa641b00caacb90efb4f0c91d03219db060657e81f3096d",
@@ -434,7 +564,14 @@
   },
   "rider-ride-1": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -187.4,
+     -360.0
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_ride.png",
    "sheetSha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0",
    "sheetBox": [
@@ -454,7 +591,14 @@
   },
   "rider-ride-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -186.2,
+     -359.0
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_ride.png",
    "sheetSha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0",
    "sheetBox": [
@@ -474,6 +618,7 @@
   },
   "move-1": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -494,6 +639,7 @@
   },
   "move-2": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_between.png",
    "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
    "sheetBox": [
@@ -514,6 +660,7 @@
   },
   "move-3": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -534,6 +681,7 @@
   },
   "move-4": {
    "dustTakenOut": 1,
+   "coins": [],
    "sheet": "original/t1_between.png",
    "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
    "sheetBox": [
@@ -554,6 +702,7 @@
   },
   "move-5": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -574,6 +723,7 @@
   },
   "move-6": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_between.png",
    "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
    "sheetBox": [
@@ -594,6 +744,7 @@
   },
   "move-7": {
    "dustTakenOut": 0,
+   "coins": [],
    "sheet": "original/t1_boar.png",
    "sheetSha256": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
    "sheetBox": [
@@ -614,6 +765,7 @@
   },
   "move-8": {
    "dustTakenOut": 2,
+   "coins": [],
    "sheet": "original/t1_between.png",
    "sheetSha256": "427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4",
    "sheetBox": [
@@ -632,9 +784,42 @@
    "layer": "under",
    "overLine": 0
   },
+  "coin-1": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_ride.png",
+   "sheetSha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0",
+   "sheetBox": [
+    895,
+    145,
+    1265,
+    572
+   ],
+   "factor": 0.867,
+   "box": [
+    399,
+    528,
+    27,
+    26
+   ],
+   "layer": "coin",
+   "cutFrom": "rider-ride-1",
+   "anchor": [
+    412.6,
+    540.0
+   ]
+  },
   "gore-tell-1": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -211.4,
+     -328.6
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_gore.png",
    "sheetSha256": "31e95af67ae0652eb7deb8e1bbfd6a0732cade5617a580af1d4c80d756c76092",
    "sheetBox": [
@@ -655,7 +840,14 @@
   },
   "gore-tell-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -196.4,
+     -327.9
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_gore.png",
    "sheetSha256": "31e95af67ae0652eb7deb8e1bbfd6a0732cade5617a580af1d4c80d756c76092",
    "sheetBox": [
@@ -676,7 +868,14 @@
   },
   "gore-tell-3": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -197.4,
+     -297.8
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_gore.png",
    "sheetSha256": "31e95af67ae0652eb7deb8e1bbfd6a0732cade5617a580af1d4c80d756c76092",
    "sheetBox": [
@@ -699,6 +898,8 @@
   "gore-strike-1": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_gore.png",
    "sheetSha256": "31e95af67ae0652eb7deb8e1bbfd6a0732cade5617a580af1d4c80d756c76092",
    "sheetBox": [
@@ -721,6 +922,8 @@
   "gore-strike-2": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_gorehit.png",
    "sheetSha256": "935ad45eda92cf159fd63f67039682c58a6350dd0b5c03feb564051206cc74d8",
    "sheetBox": [
@@ -741,7 +944,14 @@
   },
   "gore-recovery-1": {
    "dustTakenOut": 1,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -197.2,
+     -335.5
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_gorehit.png",
    "sheetSha256": "935ad45eda92cf159fd63f67039682c58a6350dd0b5c03feb564051206cc74d8",
    "sheetBox": [
@@ -762,7 +972,18 @@
   },
   "gore-recovery-2": {
    "dustTakenOut": 1,
-   "loose": 2,
+   "loose": 0,
+   "coins": [
+    [
+     -192.3,
+     -374.7
+    ],
+    [
+     -189.4,
+     -345.2
+    ]
+   ],
+   "coinsTakenOut": 2,
    "sheet": "original/t1_gorehit.png",
    "sheetSha256": "935ad45eda92cf159fd63f67039682c58a6350dd0b5c03feb564051206cc74d8",
    "sheetBox": [
@@ -783,7 +1004,14 @@
   },
   "gore-recovery-3": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -182.5,
+     -333.6
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_gorehit.png",
    "sheetSha256": "935ad45eda92cf159fd63f67039682c58a6350dd0b5c03feb564051206cc74d8",
    "sheetBox": [
@@ -804,7 +1032,22 @@
   },
   "headoff-1": {
    "dustTakenOut": 0,
-   "loose": 3,
+   "loose": 0,
+   "coins": [
+    [
+     -215.5,
+     -438.9
+    ],
+    [
+     -215.4,
+     -394.8
+    ],
+    [
+     -196.2,
+     -367.4
+    ]
+   ],
+   "coinsTakenOut": 3,
    "sheet": "original/t1_shy.png",
    "sheetSha256": "76445a2d287ad5c83e218a2283efb03df7a318a37de3bff13e61b2a0eb02946e",
    "sheetBox": [
@@ -825,7 +1068,22 @@
   },
   "headoff-2": {
    "dustTakenOut": 0,
-   "loose": 3,
+   "loose": 0,
+   "coins": [
+    [
+     -174.4,
+     -457.2
+    ],
+    [
+     -180.2,
+     -418.6
+    ],
+    [
+     -151.7,
+     -391.3
+    ]
+   ],
+   "coinsTakenOut": 3,
    "sheet": "original/t1_shy.png",
    "sheetSha256": "76445a2d287ad5c83e218a2283efb03df7a318a37de3bff13e61b2a0eb02946e",
    "sheetBox": [
@@ -848,6 +1106,8 @@
   "headoff-3": {
    "dustTakenOut": 0,
    "loose": 5,
+   "coins": [],
+   "paintedSpray": true,
    "sheet": "original/t1_shy.png",
    "sheetSha256": "76445a2d287ad5c83e218a2283efb03df7a318a37de3bff13e61b2a0eb02946e",
    "sheetBox": [
@@ -868,7 +1128,18 @@
   },
   "headoff-4": {
    "dustTakenOut": 1,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -157.8,
+     -481.4
+    ],
+    [
+     -168.8,
+     -449.8
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_shy.png",
    "sheetSha256": "76445a2d287ad5c83e218a2283efb03df7a318a37de3bff13e61b2a0eb02946e",
    "sheetBox": [
@@ -890,6 +1161,8 @@
   "flinch-1": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_open.png",
    "sheetSha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30",
    "sheetBox": [
@@ -912,6 +1185,8 @@
   "flinch-2": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_open.png",
    "sheetSha256": "14b46ec34e8fbaae78462db107d1700124ba6852fce6dd98978bb07b4a49bc30",
    "sheetBox": [
@@ -934,6 +1209,8 @@
   "open-2": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_breath.png",
    "sheetSha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59",
    "sheetBox": [
@@ -956,6 +1233,8 @@
   "open-1": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_breath.png",
    "sheetSha256": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59",
    "sheetBox": [
@@ -977,6 +1256,8 @@
   "entry-1": {
    "dustTakenOut": 0,
    "loose": 6,
+   "coins": [],
+   "paintedSpray": true,
    "sheet": "original/t1_enter.png",
    "sheetSha256": "34612e305a778883ae908abf15c5cf8b012b36fe3dfbaadd8363af54c2ab3132",
    "sheetBox": [
@@ -998,7 +1279,18 @@
   },
   "entry-2": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "loose": 0,
+   "coins": [
+    [
+     -220.0,
+     -393.9
+    ],
+    [
+     -227.0,
+     -361.0
+    ]
+   ],
+   "coinsTakenOut": 2,
    "sheet": "original/t1_enter.png",
    "sheetSha256": "34612e305a778883ae908abf15c5cf8b012b36fe3dfbaadd8363af54c2ab3132",
    "sheetBox": [
@@ -1020,6 +1312,8 @@
   "entry-3": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_enter.png",
    "sheetSha256": "34612e305a778883ae908abf15c5cf8b012b36fe3dfbaadd8363af54c2ab3132",
    "sheetBox": [
@@ -1040,7 +1334,14 @@
   },
   "entry-4": {
    "dustTakenOut": 2,
-   "loose": 1,
+   "loose": 0,
+   "coins": [
+    [
+     -195.2,
+     -332.0
+    ]
+   ],
+   "coinsTakenOut": 1,
    "sheet": "original/t1_enter.png",
    "sheetSha256": "34612e305a778883ae908abf15c5cf8b012b36fe3dfbaadd8363af54c2ab3132",
    "sheetBox": [
@@ -1062,6 +1363,8 @@
   "flinch-3": {
    "dustTakenOut": 0,
    "loose": 4,
+   "coins": [],
+   "paintedSpray": true,
    "sheet": "original/t1_flee.png",
    "sheetSha256": "ae89d8a24a5f28c6cf8e5e5e4bb6046cc17c4ad64dff610b37511ee3626bf03e",
    "sheetBox": [
@@ -1084,6 +1387,8 @@
   "escape-1": {
    "dustTakenOut": 4,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_flee.png",
    "sheetSha256": "ae89d8a24a5f28c6cf8e5e5e4bb6046cc17c4ad64dff610b37511ee3626bf03e",
    "sheetBox": [
@@ -1106,6 +1411,8 @@
   "escape-2": {
    "dustTakenOut": 1,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_flee.png",
    "sheetSha256": "ae89d8a24a5f28c6cf8e5e5e4bb6046cc17c4ad64dff610b37511ee3626bf03e",
    "sheetBox": [
@@ -1128,6 +1435,8 @@
   "escape-3": {
    "dustTakenOut": 0,
    "loose": 0,
+   "coins": [],
+   "coinsTakenOut": 0,
    "sheet": "original/t1_flee.png",
    "sheetSha256": "ae89d8a24a5f28c6cf8e5e5e4bb6046cc17c4ad64dff610b37511ee3626bf03e",
    "sheetBox": [
@@ -1149,7 +1458,18 @@
   },
   "death-1": {
    "dustTakenOut": 1,
-   "loose": 2,
+   "loose": 0,
+   "coins": [
+    [
+     -205.0,
+     -368.5
+    ],
+    [
+     -224.3,
+     -321.8
+    ]
+   ],
+   "coinsTakenOut": 2,
    "sheet": "original/t1_fall.png",
    "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
    "sheetBox": [
@@ -1171,6 +1491,8 @@
   "death-2": {
    "dustTakenOut": 1,
    "loose": 5,
+   "coins": [],
+   "paintedSpray": true,
    "sheet": "original/t1_fall.png",
    "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
    "sheetBox": [
@@ -1192,6 +1514,8 @@
   "death-3": {
    "dustTakenOut": 0,
    "loose": 16,
+   "coins": [],
+   "paintedSpray": true,
    "sheet": "original/t1_fall.png",
    "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
    "sheetBox": [
@@ -1212,7 +1536,10 @@
   },
   "death-4": {
    "dustTakenOut": 0,
-   "loose": 3,
+   "loose": 0,
+   "looseTakenOut": 3,
+   "hazeTakenOutPx": 1465,
+   "coins": [],
    "sheet": "original/t1_fall.png",
    "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
    "sheetBox": [
@@ -1236,7 +1563,18 @@
  "beside": {
   "beside-ride-low": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -191.3,
+     -386.9
+    ],
+    [
+     -184.5,
+     -351.2
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -1256,7 +1594,18 @@
   },
   "beside-ride-high": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -191.7,
+     -390.3
+    ],
+    [
+     -190.3,
+     -357.1
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_rider.png",
    "sheetSha256": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
    "sheetBox": [
@@ -1276,7 +1625,14 @@
   },
   "beside-knife-tell-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -183.9,
+     -360.1
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_knife.png",
    "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
    "sheetBox": [
@@ -1296,7 +1652,18 @@
   },
   "beside-knife-tell-3": {
    "dustTakenOut": 0,
-   "loose": 2,
+   "coins": [
+    [
+     -189.9,
+     -388.1
+    ],
+    [
+     -181.2,
+     -354.4
+    ]
+   ],
+   "coinsTakenOut": 2,
+   "loose": 0,
    "sheet": "original/t1_knife.png",
    "sheetSha256": "f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017",
    "sheetBox": [
@@ -1316,7 +1683,14 @@
   },
   "beside-one-tell-2": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -183.5,
+     -358.4
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_oneknife.png",
    "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
    "sheetBox": [
@@ -1336,7 +1710,14 @@
   },
   "beside-one-tell-3": {
    "dustTakenOut": 0,
-   "loose": 1,
+   "coins": [
+    [
+     -180.2,
+     -356.1
+    ]
+   ],
+   "coinsTakenOut": 1,
+   "loose": 0,
    "sheet": "original/t1_oneknife.png",
    "sheetSha256": "2eff609e5f3160865e42000dd7e0fb1214ac01b2ffc7b84720d9e08c7446d372",
    "sheetBox": [
@@ -1354,5 +1735,24 @@
    ],
    "layer": "over"
   }
+ },
+ "coins": {
+  "set": "coin",
+  "frame": "coin-1",
+  "edge": "edge-coin-1",
+  "anchor": [
+   412.6,
+   540.0
+  ],
+  "cutFrom": "rider-ride-1",
+  "keptPainted": [
+   "entry-1",
+   "flinch-3",
+   "headoff-3",
+   "death-2",
+   "death-3"
+  ],
+  "side": "behind: the keys face right and every coin hangs to the left of the part's anchor (x below 0), behind the chest; mirrored, they go with the fox's layer",
+  "how": "Made by cut-keys.py from keys.json (layers.coins). `set`: the clip of ONE key that holds the coin; `frame`, `edge`: that key's frame of part.json and its edge, a layer cut on the body's canvas and hung by `anchor` (canvas px: the middle of the coin's paint where it hung in `cutFrom`), as the Brigand Quarrelmaster's crossbow is. Each key's `coins` lists where its coins hung as painted: the coin's middle in canvas px from the part's anchor, x to the right, y down the screen; a key with an empty list hangs none. `keptPainted`: the keys that keep their painted spray (`paintedSpray` on the key); nothing is hung over them."
  }
 }

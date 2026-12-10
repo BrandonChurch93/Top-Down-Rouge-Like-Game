@@ -49,6 +49,21 @@ WHAT IS MEASURED, AND HOW (written to keys/fit.json; made again only when a shee
                        a pixel or two`). `back` (beside it, for the reader): the trunk's whole rise and fall.
 It stops (exit 1) when a sheet does not hold the figures named, when a key leaves the canvas, when a rider key
 holds more loose coins than keys.json allows, or when a planted key's hoof is not on the line.
+
+THE LOOSE PIECES TAKEN OUT (keys.json, layers.baked.looseTakenOut; Dec 10, 2026): a baked key named there is written
+with its body alone. Every other piece of paint is cleared with its own faint rim, and the count is written into
+keys/index.json (`looseTakenOut`; `loose` is then 0). It stops when a loose piece's rim runs into the body's, or when
+more than one piece is left. With them goes the haze: every pixel of the faintest cover that hangs together with no
+paint (`hazeTakenOutPx`), so that the key ends in no cover the pack clears. Held by tests/world/rider/fox-last-key.test.ts
+and tests/world/rider/fox-reach-kept.test.ts.
+
+THE COINS TAKEN OUT AND NAMED FOR THE LAYING (keys.json, layers.coins; Dec 10, 2026): every loose gold piece of every
+key but the kept sprays is cleared with its faint rim, and keys/index.json says of each key where its coins hung
+(`coins`, canvas px from the part's anchor) and how many pieces went (`coinsTakenOut`); a kept spray says
+`paintedSpray` and hangs none. The one coin of the layer is a key of its own, keys/coin-1.png, on the body's canvas, and
+named at the index's top (`coins`: the frame, its anchor, the kept keys, the side). It stops when a loose piece is
+left that no act of the key throws, when the coin's key holds no single coin, or when a coin hangs before the anchor.
+Held by tests/world/rider/fox-coins.test.ts.
 """
 import hashlib, json, os, sys
 import numpy as np
@@ -147,6 +162,44 @@ def lay_sized(ref, mov, region, sizes, reach, step):
 
 def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def take_coins(px, rule, foot):
+    """THE COINS OF A KEY (keys.json, layers.coins): every piece of paint but the largest, the body, that is gold
+    (its mean red `gold` over its mean blue) is cleared with its own faint rim: the pixels of any cover that hang
+    together with it and lie nearer to it than to any other paint, so a rim that runs into the body's is parted
+    where the two are as near. A piece may be two coins that touch, or a coin with a faint smear beside it: its coins
+    are its HEARTS, the pieces of its solid paint (cover of `solid` or more) that lie at least half as deep inside it
+    as its deepest pixel; a coin's place is the middle of its heart.
+    Returns the picture without them; the places, canvas px from `foot`; the pieces gone; the loose pieces left
+    (not gold); and each gone piece's cleared pixels."""
+    paint = px[..., 3] > ALPHA_MIN
+    lab, k = ndimage.label(paint)
+    if k < 2:
+        return px, [], 0, 0, []
+    body = 1 + int(np.argmax(ndimage.sum(paint, lab, range(1, k + 1))))
+    near = lab[tuple(ndimage.distance_transform_edt(~paint, return_indices=True)[1])]
+    out, places, gone, left, cleared = px.copy(), [], 0, 0, []
+    for i in range(1, k + 1):
+        if i == body:
+            continue
+        piece = lab == i
+        red, _, blue = px[piece][:, :3].astype(float).mean(0)
+        if red - blue < rule['gold']:
+            left += 1
+            continue
+        own, _ = ndimage.label((px[..., 3] > 0) & (near == i))
+        rim = np.isin(own, np.unique(own[piece]))
+        box = ndimage.find_objects(piece.astype(np.uint8))[0]
+        deep = ndimage.distance_transform_edt(np.pad(piece[box] & (px[box][..., 3] >= rule['solid']), 1))[1:-1, 1:-1]
+        hearts, count = ndimage.label(deep >= deep.max() / 2)
+        for j in range(1, count + 1):
+            ys, xs = np.where(hearts == j)
+            places.append([round(float(xs.mean()) + box[1].start - foot[0], 1), round(float(ys.mean()) + box[0].start - foot[1], 1)])
+        out[rim] = 0
+        cleared.append(rim)
+        gone += 1
+    return out, places, gone, left, cleared
 
 
 def measure(spec, takes):
@@ -478,6 +531,9 @@ def main():
         riders_named.add(name)
         factor_of[name], sheet_of[name], boxes[name] = f_, sheet, box
 
+    coins = lay_.get('coins')                                           # the coins taken out of the keys and named for the laying
+    foot = (cv['footX'], cv['footY'])
+    coin = None
     canv, beside = {}, {}                                                # `beside-<name>`: a figure cut as a key is, written to beside/ and no key of the part: a choice shown beside a key on a sheet
     for old in os.listdir(os.path.join(HERE, 'beside')) if os.path.isdir(os.path.join(HERE, 'beside')) else []:
         os.remove(os.path.join(HERE, 'beside', old))
@@ -497,13 +553,40 @@ def main():
             px[np.isin(lab, small)] = 0
             c = Image.fromarray(px, 'RGBA')
         idx.setdefault(n, {})['dustTakenOut'] = len(small)
+        c0 = c                                                           # the key with its coins, as the take holds it
         if n in riders_named:
             # the loose pieces are counted on the WRITTEN key (the pieces of paint less the body), not on the take:
             # the take's count joins a coin that hangs near the chest to the body
             loose = k - len(small) - 1
             if loose > lay_['over']['coinsAtMost'] + spill.get(n, 0):
                 stop(f"{n}: {loose} loose pieces, keys.json allows {lay_['over']['coinsAtMost']} coins and {spill.get(n, 0)} beside them")
+            if coins and n in coins['keptPainted']:
+                idx[n].update({'coins': [], 'paintedSpray': True})
+            elif coins:
+                px, places, gone, loose, cleared = take_coins(px, coins, foot)
+                if loose > spill.get(n, 0):
+                    stop(f"{n}: {loose} loose pieces are left that are not gold, and keys.json names {spill.get(n, 0)} beside its coins")
+                c = Image.fromarray(px, 'RGBA')
+                idx[n].update({'coins': places, 'coinsTakenOut': gone})
+                if n == coins['cutFrom']:
+                    # THE ONE COIN OF THE LAYER: this key's own loose coin, with its rim, where it hung on the canvas: a key
+                    # of its own (the set `set` of keys.json), laid by its own anchor, the middle of its paint
+                    if gone != 1 or len(places) != 1:
+                        stop(f"{n}: the coin's key is cut from a key of ONE loose coin; this one holds {len(places)} in {gone} pieces")
+                    alone = np.asarray(c0).copy()
+                    alone[~cleared[0]] = 0
+                    ys, xs = np.where(cleared[0])
+                    coin = f"{coins['set']}-1"
+                    if coin in index:
+                        stop(f'{coin} is named twice')
+                    Image.fromarray(alone, 'RGBA').save(os.path.join(HERE, 'keys', coin + '.png'), optimize=True)
+                    index[coin] = {'dustTakenOut': 0, 'loose': 0, 'coins': [], 'sheet': 'original/' + sheet_of[n],
+                                   'sheetSha256': sha(os.path.join(HERE, 'original', sheet_of[n])), 'sheetBox': list(boxes[n]), 'factor': factor_of[n],
+                                   'box': [int(xs.min()), int(ys.min()), int(xs.max() - xs.min()) + 1, int(ys.max() - ys.min()) + 1],
+                                   'layer': 'coin', 'cutFrom': n, 'anchor': [round(places[0][0] + foot[0], 1), round(places[0][1] + foot[1], 1)]}
             idx[n]['loose'] = loose
+        elif coins and idx is index:
+            idx[n]['coins'] = []                                         # the boar's layer hangs none
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
         c.save(os.path.join(HERE, sub, n + '.png'), optimize=True)
         canv[n] = np.asarray(c)[..., 3] > ALPHA_MIN
@@ -517,6 +600,7 @@ def main():
     baked_report = {}
     if lay_.get('baked'):
         allow = lay_['baked'].get('looseAtMost', {})
+        taken_out = lay_['baked'].get('looseTakenOut', [])               # the baked keys that keep no loose piece at all
 
         def write(n, im, corner, sheet, box, f_, extra):
             ox, oy = corner
@@ -536,15 +620,64 @@ def main():
             most = allow.get(n, lay_['over']['coinsAtMost'])
             if loose > most:
                 stop(f'{n}: {loose} loose pieces, keys.json allows {most}')
+            taken, hazed = 0, 0
+            if n in taken_out and loose:
+                # THE LOOSE PIECES TAKEN OUT (keys.json, `looseTakenOut`): every piece of paint but the largest, the
+                # body, with its own faint rim (the pixels of any cover that hang together with it and not with the body)
+                paint = px[..., 3] > ALPHA_MIN
+                lab, k = ndimage.label(paint)
+                body = 1 + int(np.argmax(ndimage.sum(paint, lab, range(1, k + 1))))
+                rims, _ = ndimage.label(px[..., 3] > 0)
+                gone = np.isin(rims, np.unique(rims[paint & (lab != body)]))
+                if (gone & (lab == body)).any():
+                    stop(f"{n}: a loose piece's faint rim runs into the body's; it is not taken out by this rule")
+                # THE HAZE: the flecks of the faintest cover that hang together with no paint at all (the take's own
+                # leavings in the air). While the coins were the key's farthest paint no reader met them; with the
+                # coins gone they are the key's farthest pixels, of a cover the pack clears, and the reader of the
+                # tops stops on such a key (src/world/bodies/big/tops.mjs, `read`). They go with the coins.
+                haze = (px[..., 3] > 0) & ~np.isin(rims, np.unique(rims[paint]))
+                px[gone | haze] = 0
+                c = Image.fromarray(px, 'RGBA')
+                taken, loose, hazed = loose, 0, int(haze.sum())
+                if ndimage.label(px[..., 3] > ALPHA_MIN)[1] != 1:
+                    stop(f'{n}: more than the body is left after its loose pieces were taken out')
+            said = {'coins': []}
+            if coins and n in coins['keptPainted']:
+                said['paintedSpray'] = True
+            elif coins and n not in taken_out:
+                px, places, gone, loose, _ = take_coins(px, coins, foot)
+                if loose:
+                    stop(f'{n}: {loose} loose pieces are left that are not gold')
+                c = Image.fromarray(px, 'RGBA')
+                said = {'coins': places, 'coinsTakenOut': gone}
             c.save(os.path.join(HERE, 'keys', n + '.png'), optimize=True)
-            index[n] = {'dustTakenOut': len(small), 'loose': loose, 'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
+            index[n] = {'dustTakenOut': len(small), 'loose': loose, **({'looseTakenOut': taken, 'hazeTakenOutPx': hazed} if n in taken_out else {}), **(said if coins else {}),
+                        'sheet': 'original/' + sheet, 'sheetSha256': sha(os.path.join(HERE, 'original', sheet)),
                         'sheetBox': list(box), 'factor': f_, 'box': [ox, oy, im.width, im.height], **extra}
 
         baked_report = baked(spec, index, write)
     for old in os.listdir(os.path.join(HERE, 'keys')):                   # a key of an earlier cut that keys.json names no more
         if old.endswith('.png') and old[:-4] not in index:
             os.remove(os.path.join(HERE, 'keys', old))
-    json.dump({'canvas': cv, 'riderSheetsUnevenByTheChestFit': spread, 'bakedSheets': baked_report, 'keys': index, 'beside': beside}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
+    said = {}
+    if coins:
+        if coin is None:
+            stop(f"keys.json cuts the coin from {coins['cutFrom']}, which is no key of the rider's layer")
+        before = [n for n, e in index.items() if any(x >= 0 for x, _ in e.get('coins', []))]
+        if before:
+            stop(f'a coin hangs before the anchor in {before}: the word of the side would be false')
+        said = {'coins': {
+            'set': coins['set'], 'frame': coin, 'edge': 'edge-' + coin, 'anchor': index[coin]['anchor'],
+            'cutFrom': coins['cutFrom'], 'keptPainted': coins['keptPainted'],
+            'side': ('behind: the keys face right and every coin hangs to the left of the part\'s anchor (x below 0), behind the chest; '
+                     'mirrored, they go with the fox\'s layer'),
+            'how': ("Made by cut-keys.py from keys.json (layers.coins). `set`: the clip of ONE key that holds the coin; `frame`, `edge`: that key's "
+                    "frame of part.json and its edge, a layer cut on the body's canvas and hung by `anchor` (canvas px: the middle of the coin's "
+                    "paint where it hung in `cutFrom`), as the Brigand Quarrelmaster's crossbow is. Each key's `coins` lists where its coins hung as painted: "
+                    "the coin's middle in canvas px from the part's anchor, x to the right, y down the screen; a key with an empty list hangs none. "
+                    "`keptPainted`: the keys that keep their painted spray (`paintedSpray` on the key); nothing is hung over them."),
+        }}
+    json.dump({'canvas': cv, 'riderSheetsUnevenByTheChestFit': spread, 'bakedSheets': baked_report, 'keys': index, 'beside': beside, **said}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
 
     # layers.json: the seat and where it rides
     r_first = next(n for n in names_r if n != 'unused')

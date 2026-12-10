@@ -1,0 +1,170 @@
+{
+  "what": "The sheet of the Title's painted rider beside today's layer (kp1; the lead's order of Dec 9, 2026, 2:55 PM MT: \"A SHEET FIRST, nothing bound: the new rider beside todays layer on the title painting, computer and upright phone at true size\"). Nothing is bound and no file of the kit is written.",
+  "quality": 92,
+  "windows": {
+    "computer": {
+      "sheet": "assets-src/rider/proof/Dusk Knight - Title rider today left painted right computer - 3860x1170.jpg",
+      "bytes": 1226192,
+      "window_px": [
+        1920,
+        1080
+      ],
+      "box_px": [
+        938.0,
+        251.0,
+        908.0,
+        622.5
+      ],
+      "today": {
+        "drawn_at": 1.1464,
+        "changed_px": 247825,
+        "changed_box": [
+          938,
+          251,
+          1846,
+          873
+        ]
+      },
+      "painted": {
+        "drawn_at": 0.657,
+        "changed_px": 287055,
+        "changed_box": [
+          938,
+          270,
+          1846,
+          940
+        ]
+      },
+      "the_two_differ_by_px": 330836,
+      "the_two_differ_in_box": [
+        938,
+        251,
+        1846,
+        940
+      ]
+    },
+    "upright_phone": {
+      "sheet": "assets-src/rider/proof/Dusk Knight - Title rider today left painted right upright phone - 2378x2718.jpg",
+      "bytes": 1089563,
+      "window_px": [
+        1179,
+        2556
+      ],
+      "box_px": [
+        141.0,
+        1116.0,
+        895.5,
+        613.5
+      ],
+      "today": {
+        "drawn_at": 1.1298,
+        "changed_px": 240383,
+        "changed_box": [
+          141,
+          1116,
+          1036,
+          1730
+        ]
+      },
+      "painted": {
+        "drawn_at": 0.6478,
+        "changed_px": 277903,
+        "changed_box": [
+          141,
+          1134,
+          1036,
+          1795
+        ]
+      },
+      "the_two_differ_by_px": 320694,
+      "the_two_differ_in_box": [
+        141,
+        1116,
+        1036,
+        1795
+      ]
+    },
+    "ipad": {
+      "sheet": "assets-src/rider/proof/Dusk Knight - Title rider today left painted right iPad - 4116x1626.jpg",
+      "bytes": 1235226,
+      "window_px": [
+        2048,
+        1536
+      ],
+      "box_px": [
+        1062.0,
+        662.0,
+        912.0,
+        625.0
+      ],
+      "today": {
+        "drawn_at": 1.151,
+        "changed_px": 249983,
+        "changed_box": [
+          1062,
+          662,
+          1974,
+          1287
+        ]
+      },
+      "painted": {
+        "drawn_at": 0.6599,
+        "changed_px": 289191,
+        "changed_box": [
+          1062,
+          681,
+          1974,
+          1355
+        ]
+      },
+      "the_two_differ_by_px": 333995,
+      "the_two_differ_in_box": [
+        1062,
+        662,
+        1974,
+        1355
+      ]
+    },
+    "sideways_phone": {
+      "sheet": "assets-src/rider/proof/Dusk Knight - Title rider today left painted right sideways phone - 5132x1269.jpg",
+      "bytes": 1351950,
+      "window_px": [
+        2556,
+        1179
+      ],
+      "box_px": [
+        1225.5,
+        204.0,
+        1230.0,
+        843.0
+      ],
+      "today": {
+        "drawn_at": 1.5525,
+        "changed_px": 454181,
+        "changed_box": [
+          1226,
+          204,
+          2456,
+          1047
+        ]
+      },
+      "painted": {
+        "drawn_at": 0.89,
+        "changed_px": 527090,
+        "changed_box": [
+          1226,
+          230,
+          2456,
+          1138
+        ]
+      },
+      "the_two_differ_by_px": 608642,
+      "the_two_differ_in_box": [
+        1226,
+        204,
+        2456,
+        1138
+      ]
+    }
+  }
+}

@@ -14,6 +14,13 @@
 // the wide window of config/showcase.json under the boss's block as composed (the window of
 // run-wide-block.test.ts), at the data's own start of the field's zoom, by the seed below, found among
 // twenty. The rules and the data are as they stand; the seed is a count of the bed and no number of the game.
+// THE SEED WAS READ AGAIN on Dec 9, 2026, 3:05 to 3:22 PM MT, over the three cures of the enemies' builder
+// under this head (rows O2307, O2270, O2306 of work/OWED.md: a body sent off the field pays nothing, a
+// summoned body carries no coin, the director's half second after an elite's return): the ride of the seed
+// named till then, 20261204, ends in the second fight with one boss of two down, and of the same twenty
+// seeds ONE ends by a Clear, the seed below (work/INTEGRATION.md holds the table). The rules and the data
+// were not touched to get it. It ends 290 calls short of the bed's cap: the next rule that moves the
+// gatherer's ride may unseat it, and this test then says so.
 // This test is about the view: the start is the data's own and the look is read from the state.
 import { expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -28,7 +35,7 @@ rideLimit();
 
 const PER_CENT = 100;
 /** The seed of the ride that ends by a Clear: the first of the twenty tried from the bed's first seed on that does. */
-const CLEAR_SEED = 20261204;
+const CLEAR_SEED = 20261216;
 /** The name of the wide window in config/showcase.json. */
 const NAME = 'wide';
 /** The rider of this ride gathers: the bed's other rides keep the kiter who seeks no gem. */

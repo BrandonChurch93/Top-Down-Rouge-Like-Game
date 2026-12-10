@@ -77,6 +77,49 @@ scene.setReduceMotion(reduceScene);
 const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null, gallop: false, lost: 0, halt: false, facing: null as 1 | -1 | null, way: null as number | null, bladeAt: null as { x: number; y: number } | null, holy: null as number | null, swept: null as number | null, hit: null as 'flash' | 'hurt' | null };
 /** The rider's own item as the painter was last given it, and the sink's tick then: what `show` asks the lance's point with. */
 let given: { item: WorldItem; now: number } | null = null;
+/** The page's own line for the blade on the ground, once it is named (`holdBlade`). */
+let bladeHeld: Parameters<typeof register>[3] | null = null;
+/**
+ * The blade's painter taken into the page's hand, where one answers and the page's line is not the one that answers
+ * already: at the world's entering and again at every `way`, since a pack's group that stands later names its
+ * lines anew over the page's. Answers whether the page's line answers for the look now.
+ */
+function holdBlade(): boolean {
+  const blade = lookFor('warning', 'facing', '');
+  if (blade === null || blade === lookFor('warning', '', '')) return false;
+  if (blade === bladeHeld) return true;
+  bladeHeld = (it, sink) => {
+    const at = moment.bladeAt ?? moment.at;
+    blade(moment.way === null ? it : { ...it, x: at === null ? it.x : at.x, y: at === null ? it.y : at.y, angle: moment.way }, sink);
+  };
+  register('warning', 'facing', '', bladeHeld);
+  return true;
+}
+/** The names of the pictures `show` does not render (`without`): none, the game's own picture. */
+let notDrawn: readonly string[] = [];
+/**
+ * A picture found on the canvas by its name (`toLaid`): its box and the point it is laid at (its own origin), in
+ * pixels of the canvas; that point on the ground of the rules, by the state's view; whether it is laid mirrored;
+ * the foe of the rules nearest that point, the way he faces by the rules, and how far his place lies from it.
+ */
+interface Found { x: number; y: number; w: number; h: number; ox: number; oy: number; gx: number; gy: number; mirrored: boolean; foe: { id: number; body: string; fx: number; fy: number; offPx: number } | null }
+/** A drawn thing of the scene's tree that has no child: a picture or a shape. */
+interface Leaf { node: Container; name: string; path: string }
+/**
+ * The scene's drawn tree read leaf by leaf in the order it is rendered: the name of a picture is its texture's (a
+ * pack's frame is named by the pack: src/world/sheets/load.ts), of a shape its own label; `path`, the labels of
+ * what holds it, from the scene's root down. Read, nothing changed.
+ */
+function leaves(node: Container, path: string, into: Leaf[]): Leaf[] {
+  if (!node.visible) return into;
+  if (node.children.length === 0) {
+    const texture = (node as unknown as { texture?: { label?: string } }).texture;
+    into.push({ node, name: texture?.label ?? node.label, path });
+    return into;
+  }
+  for (const child of node.children) leaves(child as Container, `${path}/${node.label}`, into);
+  return into;
+}
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
 // Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
 // the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
@@ -128,11 +171,13 @@ function altered(from: WorldItem, now: number): WorldItem {
   // `gallop`: A SHEET'S POSE BY THE PAGE'S HAND: his item made to say the whole riding speed, so the painter lays the
   // gallop of this tick where the rules have him stand. The rules are not touched. `lost`: the share of that speed
   // the item is made to have lost (a stop step by step on a sheet: the painter's own fall of the cape and the tail
-  // and its turn of the Holy line's wings between the gaits)
-  if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed * (1 - moment.lost) };
+  // and its turn of the Holy line's wings between the gaits). A POSE BY THE PAGE'S HAND TELLS NO `gaitFrom`: the
+  // scene's word of when he last set off or stood is of the rules' own speed, not of the hand's, so it is dropped and
+  // the painter lays the wings by the speed the hand tells, as it does for an item that was told none.
+  if (moment.gallop) item = { ...item, speed: riderPlan().rideSpeed * (1 - moment.lost), gaitFrom: undefined };
   // `halt`, `facing`: A SHEET'S POSE BY THE PAGE'S HAND (the lance's point on every key and side, proof.mjs --lance): his
   // item made to say no speed (the halt's key of this tick) or that facing. The rules are not touched.
-  if (moment.halt) item = { ...item, speed: 0 };
+  if (moment.halt) item = { ...item, speed: 0, gaitFrom: undefined };
   if (moment.facing !== null) item = { ...item, facing: moment.facing };
   if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
   const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
@@ -322,13 +367,7 @@ const riderLevel = {
     // `warning`, look `facing`: src/scenes/level/kinds.ts, FACING_MARK_LOOK) is handed to its own painter (the marks
     // painter's) at the place and with the angle the page says. Nothing is drawn here; in a tree with no such painter
     // the kind's own answers for the look and nothing is wrapped.
-    const blade = lookFor('warning', 'facing', '');
-    if (blade !== null && blade !== lookFor('warning', '', '')) {
-      register('warning', 'facing', '', (it, sink) => {
-        const at = moment.bladeAt ?? moment.at;
-        blade(moment.way === null ? it : { ...it, x: at === null ? it.x : at.x, y: at === null ? it.y : at.y, angle: moment.way }, sink);
-      });
-    }
+    holdBlade();
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
   },
   /**
@@ -430,10 +469,11 @@ const riderLevel = {
    * A sheet's pose by the page's hand: the blade on the ground laid along `angle` (radians on the state's ground, y down
    * the screen; null: what the scene says) at a place said from the rider's own in L (none said: where his picture is).
    */
-  way(angle: number | null, dx?: number, dy?: number): void {
+  way(angle: number | null, dx?: number, dy?: number): boolean {
     const r = need().state.rider.pos;
     moment.way = angle;
     moment.bladeAt = angle === null || dx === undefined || dy === undefined ? null : { x: r.x + dx, y: r.y + dy };
+    return holdBlade();
   },
   /** His picture alone laid `widths` widths of the view off to the side: no part of him on the picture, the field as it is. */
   away(widths: number): void {
@@ -467,8 +507,8 @@ const riderLevel = {
    * THE GOLD AFTER A RISE ON A SHEET (work/manager/BUILD-43.md, 5; index.ts, `Proof`). `look`: levers of rig.json's
    * `look` changed for this picture (all four strengths at nothing: no aura at the same tick). `ring`: the ring laid
    * in his own item by the page's hand, the scene's item of the form `safetyRing` not being listed yet (R85).
-   * `across`: the ring's width in L where this tree's data holds no `revive_aura_across_L` yet; the sheet's script
-   * reads it from the plan's own line. null: the game's.
+   * `across`: a width of the ring in L in the place of the data's `revive_aura_across_L`, as a sheet's script read
+   * it from the plan's own line before the data held the name. null: the game's.
    */
   gold(how: { look?: Partial<Look>; ring?: boolean; across?: number } | null): void {
     delete proof.look; delete proof.ring; delete proof.plan;
@@ -482,12 +522,25 @@ const riderLevel = {
     const r = need().state.rider.pos;
     return { x: r.x, y: r.y };
   },
+  /**
+   * THE WORDS OF THE WINGS' SWING AS THE PAINTER WAS LAST GIVEN THEM (index.ts, `wingRaised`): his item's `speed` and
+   * `gaitFrom` (null: none told) and the sink's tick of that draw. null: nothing drawn yet. Read, nothing changed.
+   */
+  gait(): { speed: number | null; gaitFrom: number | null; now: number } | null {
+    if (given === null) return null;
+    return { speed: given.item.speed ?? null, gaitFrom: given.item.gaitFrom ?? null, now: given.now };
+  },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels (where he is placed, if he is). */
   show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number }; lance: { x: number; y: number; side: number; key: string } | null; pose: { state: string; mane: string; tail: string; cape: string; tailRot: number; capeRot: number; slack: number } | null } {
     const sim = need();
     scene.setDiagnostic('none');
     scene.draw(sim.state, alpha);
+    // `without`: the named pictures are held back for this one render and given back after it; the scene's own
+    // draw is whole and nothing of its state is touched
+    const held = notDrawn.length === 0 ? [] : leaves(scene.root, '', []).filter((l) => l.node.renderable && notDrawn.some((n) => (n.endsWith('*') ? l.name.startsWith(n.slice(0, -1)) : n === l.name)));
+    for (const l of held) l.node.renderable = false;
     stage.renderer.render(top);
+    for (const l of held) l.node.renderable = true;
     finish(stage);
     const counts = (scene as LevelView).counts();
     const v = sim.state.view;
@@ -543,6 +596,83 @@ const riderLevel = {
     const open = (): boolean => riderLevel.marks(reach).marks.some((m) => m.endAt >= sim.state.clock.tick + lasts && m.r <= widest);
     while (!open() && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
     return { step: played, found: open(), end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended') };
+  },
+  /**
+   * WHOSE PICTURE IS THAT (the mapper's row O2552; the lead's KP14 of Dec 10, 2026, 1:08 AM MT: `name by a still
+   * with the layers turned off whose picture it is`). Every picture and shape of the scene's drawn tree, as `show`
+   * last left it, whose box on the canvas meets the box `box` (in L from where his picture stands, as `cut`), in
+   * the order they are rendered: its name (see `leaves`), what holds it, its box in pixels of the canvas, its
+   * opacity on the picture. Read off the tree after one `show`; nothing is changed.
+   */
+  laid(alpha: number, box: number[]): { n: number; name: string; path: string; x: number; y: number; w: number; h: number; alpha: number }[] {
+    const r = riderLevel.show(alpha).rider;
+    const x0 = r.x + box[0]! * r.pxPerL, y0 = r.y + box[1]! * r.pxPerL, x1 = r.x + box[2]! * r.pxPerL, y1 = r.y + box[3]! * r.pxPerL;
+    const out: { n: number; name: string; path: string; x: number; y: number; w: number; h: number; alpha: number }[] = [];
+    leaves(scene.root, '', []).forEach((l, n) => {
+      const b = l.node.getBounds();
+      if (!l.node.renderable || b.maxX <= x0 || b.minX >= x1 || b.maxY <= y0 || b.minY >= y1) return;
+      out.push({ n, name: l.name, path: l.path, x: Math.round(b.minX), y: Math.round(b.minY), w: Math.round(b.maxX - b.minX), h: Math.round(b.maxY - b.minY), alpha: l.node.getGlobalAlpha(false) });
+    });
+    return out;
+  },
+  /**
+   * THE RIDE STEPPED ON UNTIL A PICTURE OF THAT NAME IS LAID WHOLE ON THE CANVAS (row O1551, the lead's KP14 of
+   * Dec 10, 2026: a still of a foe's own key from the game's own picture, so the key is named by the pack and
+   * never by a tick typed here), `edge` pixels or more inside every side, or `limit` steps are played. The scene
+   * draws each step (nothing is rendered). Told: the picture's box on the canvas, the point it is laid at, on the
+   * canvas and on the ground of the rules (by the state's view), whether it is laid mirrored; the foe of the
+   * rules who stands nearest that point and the way he faces by the rules; and where the rider stands, so a cut
+   * can be laid round it in L from him (`cut`). With `by`: the picture of that name laid nearest that place of
+   * the ground alone counts, and only within `by.within` L of it (the same picture followed from step to step).
+   */
+  toLaid(name: string, limit: number, edge: number, by?: { x: number; y: number; within: number }): { step: number; found: boolean; end: string | null; at: Found | null; rider: { x: number; y: number; pxPerL: number } } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    const px = (): { x: (wx: number) => number; y: (wy: number) => number; pxPerL: number } => {
+      const v = sim.state.view;
+      const pxPerL = Math.max(width / v.w, height / v.h);
+      return { x: (wx) => width / 2 + (wx - v.x) * pxPerL, y: (wy) => height / 2 + (wy - v.y) * pxPerL, pxPerL };
+    };
+    const seek = (): Found | null => {
+      scene.setDiagnostic('none');
+      scene.draw(sim.state, 0);
+      const to = px();
+      const v = sim.state.view;
+      let best: Found | null = null, bestOff = Infinity;
+      for (const l of leaves(scene.root, '', [])) {
+        if (l.name !== name || !l.node.renderable) continue;
+        const b = l.node.getBounds();
+        if (b.minX < edge || b.minY < edge || b.maxX > width - edge || b.maxY > height - edge) continue;
+        const g = l.node.getGlobalPosition();
+        const gx = v.x + (g.x - width / 2) / to.pxPerL, gy = v.y + (g.y - height / 2) / to.pxPerL;
+        let who: Found['foe'] = null;
+        for (const e of sim.state.enemies) {
+          const off = Math.hypot(to.x(e.pos.x) - g.x, to.y(e.pos.y) - g.y);
+          if (who === null || off < who.offPx) who = { id: e.id, body: String(e.body), fx: e.facing?.x ?? 0, fy: e.facing?.y ?? 0, offPx: off };
+        }
+        const here: Found = { x: b.minX, y: b.minY, w: b.maxX - b.minX, h: b.maxY - b.minY, ox: g.x, oy: g.y, gx, gy, mirrored: l.node.scale.x < 0, foe: who };
+        if (by === undefined) return here;
+        const off = Math.hypot(gx - by.x, gy - by.y);
+        if (off <= by.within && off < bestOff) { best = here; bestOff = off; }
+      }
+      return best;
+    };
+    let at = seek();
+    while (at === null && played < stopAt && sim.state.run.end === null) {
+      riderLevel.stepTo(played + 1);
+      at = seek();
+    }
+    const to = px();
+    return { step: played, found: at !== null, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), at, rider: { x: to.x((moment.at ?? sim.state.rider.pos).x), y: to.y((moment.at ?? sim.state.rider.pos).y), pxPerL: to.pxPerL } };
+  },
+  /**
+   * THE LAYERS TURNED OFF, for a still that names a picture (`laid`): the pictures of these names are not rendered
+   * by `show`, `png`, `cut` and `jpeg` until this is called anew; none: the game's own picture. A name that ends
+   * in `*` stands for every name that begins so (a pack's every frame). The scene draws all it draws; the render
+   * alone leaves them out.
+   */
+  without(names: readonly string[]): void {
+    notDrawn = [...names];
   },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {
