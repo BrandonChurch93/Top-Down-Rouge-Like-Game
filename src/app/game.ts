@@ -62,7 +62,7 @@ import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, oneEach, takeIntent } from './inputs/intents';
-import { barDragged, barPressed, dragged, placesFor, wheeled } from './inputs/lists';
+import { barDragged, barPressed, dragged, openedAt, placesFor, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -439,6 +439,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
+  let openedOn = '';
   let scrollOf = '';
   /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
@@ -1287,6 +1289,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!stage) return;
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
+    // A SCREEN'S BEGINNING, whichever device leads: a window that moves by its file's own word (the map of the
+    // phones) is stood where the control picked in it is whole, once, as the screen is first composed (row O1566:
+    // under a finger the map opened on its first land whatever land was picked). The keys' focus moves it after, to itself.
+    if (composed !== null && core.screen().id !== openedOn && laidAs.slice(0, laidAs.indexOf('/')) === core.screen().id) {
+      openedOn = core.screen().id;
+      const opened = openedAt(composed.controls, composed.scrolls, scrollAt);
+      if (opened !== null) { scrollAt = opened; refresh(); }
+    }
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as

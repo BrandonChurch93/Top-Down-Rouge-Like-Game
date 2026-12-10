@@ -148,6 +148,13 @@ export interface Control {
   /** The list that scrolls and holds the control (a Scroll's name), where one does. */
   list?: string;
   /**
+   * The control is the one PICKED of its kind: it, or a part laid straight in it, carries the state `selected`
+   * (research/round7/compose/SCHEMA.md l.104; the plate of the land picked on the World Map, the tab and the
+   * chip that are open). A window that moves by its file's own word is stood, as its screen opens, where the
+   * control picked in it is whole (src/app/inputs/lists.ts `openedAt`; row O1566 of work/OWED.md).
+   */
+  picked?: true;
+  /**
    * Where a window cuts the control: that window's edge on each side it cuts. The hit rectangle ends there
    * (game-plan/rulings/LR515.md l.17 (f): "A row that the window cuts is pressed only on the part of it that
    * shows, and its hit rectangle ends at the window's edge"), so on that axis it may be less than a touch side.
@@ -879,6 +886,11 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   // picture has come and where the kit has let it go. The track stays by code, by the same entry.
   return { items: [pill(track, trackPaint), pill(thumb, thumbPaint, held ? { part: BAR_THUMB, pt: scale, upright: true } : undefined)], track, thumb };
 }
+
+/** The state of the thing picked of its kind (research/round7/compose/SCHEMA.md l.104: `selected`). */
+const PICKED_STATE = 'selected';
+/** True of a control that is the one picked: it, or a part laid straight in it, carries the state (`Control.picked`). */
+const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
 const BAR_TRACK = 'scroll.track';
@@ -1723,6 +1735,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   };
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    ...(isPicked(f.el) ? { picked: true as const } : {}),
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(f.across === undefined ? {} : { across: f.across }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

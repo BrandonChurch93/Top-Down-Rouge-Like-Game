@@ -71,3 +71,27 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
   const first = listsFor(on, at);
   return on?.across === undefined ? first : { ...(first ?? at), [on.across.list]: on.across.reach };
 }
+
+/**
+ * WHERE THE PLACES STAND AS A SCREEN OPENS, whichever device leads: each window that moves by its file's own
+ * word (a map: `Scroll.place`) is stood where the control PICKED in it is whole (`Control.picked`: the plaque of
+ * the land the knight stands on, as the World Map opens), each way it moves; null where nothing moves: no
+ * control is picked in such a window, or it stands whole at rest. A list of rows is not a place: it begins at
+ * its top (src/app/game.ts). The keys' focus moves the map after it, to itself (`placesFor`); a finger has no
+ * focus, and without this the map of a phone opened on its first land whatever land was picked (row O1566).
+ * src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`: "the map moves only to bring a focused
+ * or newly opened land into view": this is the map's opening and no more; a land picked after it moves nothing.
+ */
+export function openedAt(
+  controls: readonly { picked?: true; list?: string; reach?: number; across?: { list: string; reach: number } }[],
+  scrolls: readonly Scroll[],
+  at: Readonly<Record<string, number>>,
+): Record<string, number> | null {
+  const isPlace = (name: string | undefined): boolean => name !== undefined && scrolls.some((sc) => sc.place === true && (sc.lead ?? sc.name) === name);
+  let places: Record<string, number> | null = null;
+  for (const control of controls) {
+    if (control.picked !== true || !isPlace(control.list)) continue;
+    places = placesFor(control, places ?? at) ?? places;
+  }
+  return places;
+}

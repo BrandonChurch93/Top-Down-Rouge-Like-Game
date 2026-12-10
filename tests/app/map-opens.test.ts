@@ -13,12 +13,15 @@
 //      and nothing else;
 //   2. the place that control asks (its `reach`, its `across`: src/app/inputs/lists.ts `placesFor`) shows the
 //      plaque WHOLE in its window: in sight, cut at no side;
-//   3. some map of a phone opens with its picked plaque cut or out of sight at rest: the row is of something.
+//   3. some map of a phone opens with its picked plaque cut or out of sight at rest: the row is of something;
+//   4. the page's road as a screen opens (src/app/inputs/lists.ts `openedAt`, which src/app/game.ts calls once a
+//      screen, whichever device leads) stands the map at that place, and moves nothing where the plaque is whole
+//      at rest; a control picked in a list of rows (an open tab) moves no list.
 // What was walked is printed, not typed. No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
-import { placesFor } from '../../src/app/inputs/lists';
+import { openedAt, placesFor } from '../../src/app/inputs/lists';
 import type { Control } from '../../src/ui/compose';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
@@ -100,5 +103,39 @@ describe('the World Map opens showing the land picked (O1566)', () => {
     expect(unnamed).toEqual([]);
     // 3. The row is of something: a phone's map opens with its picked plaque not whole at rest.
     expect(Object.keys(cutAtRest).length).toBeGreaterThan(0);
+  }, MAP_OPENS_MS);
+
+  it('the page\'s road as the map opens stands it where the picked plaque is whole, and moves nothing where it is whole at rest; a control picked in a list of rows moves no list', () => {
+    let moved = 0;
+    let still = 0;
+    for (const window of WINDOWS) for (const scale of textScales()) for (const land of LANDS) {
+      const core = atMap(window, lastRode(land), pctOf(scale));
+      const at = `${window}, Text size ${pctOf(scale)}, last ride on ${land.code}`;
+      const rest = composed(core);
+      const opened = openedAt(rest.controls, rest.scrolls, {});
+      const plaque = (rest.controls as Picked[]).find((c) => c.picked === true)!;
+      expect(opened, at).toEqual(placesFor(plaque, {}));
+      if (opened === null) { still += 1; expect(whole(plaque), at).toBe(true); continue; }
+      moved += 1;
+      // Stood there, the map asks no more: the road is taken once and is at rest after it.
+      const shown = composed(core, opened);
+      expect((shown.controls as Picked[]).filter((c) => c.picked === true).every(whole), at).toBe(true);
+      expect(openedAt(shown.controls, shown.scrolls, opened), `${at}: again`).toBeNull();
+      // The places kept are the map's own windows, each within its way.
+      for (const [name, place] of Object.entries(opened)) {
+        const sc = rest.scrolls.find((other) => other.name === name);
+        expect(sc?.place, `${at}: ${name}`).toBe(true);
+        expect(place, `${at}: ${name}`).toBeGreaterThan(0);
+        expect(place, `${at}: ${name}`).toBeLessThanOrEqual(sc!.over);
+      }
+    }
+    console.log(`map-opens: the page's road moves ${moved} maps as they open and leaves ${still} at rest`);
+    expect(moved).toBeGreaterThan(0);
+    expect(still).toBeGreaterThan(0);
+    // A list of rows is no place: a control picked in it, out of sight, moves nothing as its screen opens.
+    const rows = [{ name: 'rows', rect: { x: 0, y: 0, width: 1, height: 1 }, over: 1, at: 0 }];
+    expect(openedAt([{ picked: true, list: 'rows', reach: 1 }], rows, {})).toBeNull();
+    expect(openedAt([{ picked: true, list: 'rows', reach: 1 }], [{ ...rows[0]!, place: true }], {})).toEqual({ rows: 1 });
+    expect(openedAt([{ list: 'rows', reach: 1 }], [{ ...rows[0]!, place: true }], {})).toBeNull();
   }, MAP_OPENS_MS);
 });
