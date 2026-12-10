@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12521257,
-  "bytes": 8923328,
+  "from_bytes": 12521187,
+  "bytes": 8923278,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -494,10 +494,10 @@
     "kit/icon.land_badge.glaive.png": {
       "ships": "kit/icon.land_badge.glaive.webp",
       "file": "lossless/kit/icon.land_badge.glaive.webp",
-      "from_sha256": "49c92b6e7d87d4cf1b7cb4af09db7e8c76d0e148bc6b06d46481958b758ad55f",
-      "from_bytes": 9786,
-      "sha256": "62c55aa4ae0e99d9cc9c705ee3d47ede297b970f48136cef87e16cee6bdfc84b",
-      "bytes": 7454,
+      "from_sha256": "6e3e9f3fa8ab9ea0ed2bb276202c9aaaac258cb2517541e710d3eaa2827c0f5e",
+      "from_bytes": 9716,
+      "sha256": "1ad71f9157ddf167c038478b31db5131c7c157c7786b2c00a530e7bdbe62aeb7",
+      "bytes": 7404,
       "size": [
         71,
         72

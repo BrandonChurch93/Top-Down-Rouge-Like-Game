@@ -27,6 +27,13 @@ HOW EACH IS MADE, all of it from two pictures of this tree and no other:
     stands as far from the coin's centre as the flame's own glyph reaches, the middle of its box on the coin's centre,
     and is laid in the flame's own dark (the median colour of the flame's glyph where it is darkest, `DARKEST`).
     Each piece is the flame's size px for px (the tower's is one px narrower: the record's cut).
+(4) ONE IS LAID MIRRORED (KIT 139, Dec 10, 2026; the keeper's row O2050, the lead's line of Dec 8, 2026, 6:27 AM MT:
+    "the hatchet and the glaive badges alike at a glance on the phones"). The two icons are painted in one pose, a
+    shaft from the lower left to a head at the upper right, so their dark shapes were the most alike of the fifteen
+    pairs by far (tests/world/kit/ui_kit.land_badges.test.ts: 8.97 % against 20.43 % for the next pair). The glaive's
+    shape is laid left for right (`MIRRORED`): the same px, none redrawn, thickened, thinned or turned, its head now at
+    the upper left. A PICK of the kit's builder; what it costs is said in the index: on the coin the glaive leans the
+    other way than its icon does in the hand.
 
 --check holds: the flame's file and the six icons by sha256 (so a badge never stands on an old icon: when the items'
 painter moves an icon, this turns red and the badge is made anew and said); each piece px for px what this script
@@ -58,6 +65,8 @@ OF = {
     'ray': ('LA6', 'saints_ray', '4e60402ff08a415623e68b77153ef1ecdbe13911cb98c562513606e6c0a0aa6f'),
     'falcon': ('LA7', 'storm_falcons', '8d3f03b27e188df26ece6e9ca44714379fe585ca88363be434e5c9e923b81a34'),
 }
+# The badges whose dark shape is laid left for right (KIT 139, O2050; (4) above).
+MIRRORED = ('glaive',)
 # OF THE FLAME'S PICTURE, not of the game. The yellow field ends short of this many px from the coin's centre: the
 # median brightness by distance is 182 to 192 from 22 to 29 px and falls to 130 at 30 and 30 at 31, the dark ring
 # (measured on the file, Dec 8, 2026). Nothing farther than this is touched.
@@ -117,9 +126,11 @@ def coin():
     return a, bare, field, ink, (float(cx), float(cy)), reach, int(glyph.sum())
 
 
-def badge(weapon, bare, field, ink, centre, reach):
+def badge(weapon, bare, field, ink, centre, reach, mirrored=False):
     """A piece (uint8 RGBA) and what was measured of it."""
     icon = Image.open(ROOT / ICONS / f'{weapon}.webp').convert('RGBA')
+    if mirrored:
+        icon = icon.transpose(Image.FLIP_LEFT_RIGHT)
     shape = icon.getchannel('A').point(lambda v: 255 if v >= HALF else 0)
     pts = np.argwhere(np.asarray(shape) > 0)
     (y0, x0), (y1, x1) = pts.min(0), pts.max(0)
@@ -146,6 +157,7 @@ def badge(weapon, bare, field, ink, centre, reach):
         'ink_px': int(inked.sum()),
         'ink_share_of_field': round(float(inked.sum()) / float(field.sum()), 4),
         'ink_past_field_px': int((inked & ~field).sum()),
+        'mirrored': bool(mirrored),
     }
     return px, said
 
@@ -189,7 +201,7 @@ def main(argv):
         if sha256(icon.read_bytes()) != sha:
             faults.append(f'{ICONS}/{weapon}.webp is not the icon the badge {name} was made of (sha256): the items\' painter moved it; make the badge anew (run this script, hold the new sha256 here) and say so')
             continue
-        px, said = badge(weapon, bare, field, ink, centre, reach)
+        px, said = badge(weapon, bare, field, ink, centre, reach, name in MIRRORED)
         if not np.array_equal(px[outside], np.clip(np.round(flame), 0, 255).astype(np.uint8)[outside]):
             faults.append(f'{name}: a px farther than {FIELD} px from the coin\'s centre is not the flame badge\'s')
         if said['ink_past_field_px']:
