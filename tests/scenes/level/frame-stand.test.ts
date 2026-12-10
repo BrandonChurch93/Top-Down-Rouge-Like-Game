@@ -131,6 +131,11 @@ function bed(window: string, painter: WorldPainter, long = false): Bed {
     ? { id: 1, class: 'long', shape: solidCapsule(v.x, v.y + v.h / 4, LONG * r, 2 * r, 0) }
     : { id: 1, class: 'small', shape: solidCircle(v.x + v.w / 4, v.y + v.h / 8, r) };
   state.field.solids = [solid];
+  // The knight south of a long solid, in front of it: the demo stands him north of its middle, behind it.
+  if (long) {
+    state.rider.pos = { x: solid.shape.x, y: solid.shape.y + HIGH * r };
+    state.rider.prev = { ...state.rider.pos };
+  }
   const model = new SceneModel();
   model.tick(state, []);
   return { state, model, solid, r };
