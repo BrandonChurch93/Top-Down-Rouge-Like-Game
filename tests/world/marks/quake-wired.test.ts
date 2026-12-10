@@ -33,17 +33,47 @@
 //     painter keeps it, the ticks too; and the cut is no empty word (without it paint lies beyond).
 //
 // A HELD LAW, not a cure: green the day it was written (2:34 AM MT Dec 10, 2026; with the word unhooked in numbers.ts: 24 failed of 33), on the scene and the
-// painter as they stand. NOT held here: Reduce Motion and the hole of Land 7's strip (shock-ticks.test.ts,
-// by hand: the fixture of a Breaker's fight lays no stone); the look (no picture is read).
+// painter as they stand. NOT held by MARKS 208: Reduce Motion and the hole of Land 7's strip (then on hand-made
+// items alone, shock-ticks.test.ts and hole.test.ts). Its reason given then, "the fixture of a Breaker's fight
+// lays no stone", was WRONG and is withdrawn (MEASURED at MARKS 210: the fixture's Boggart plants its stone in
+// the Smash, and the rules lay the strip once the rider stands behind it as the Quake locks; the rider of this
+// file's first rides stood on the ring's middle, where no strip is laid). The look: no picture is read.
+//
+// MARKS 210 (the lead's mp165c: "NOT HELD (Reduce Motion on the Quake; Land 7s hole under it): ... yours to
+// pick up after MARKS 209"). TWO MORE HELD LAWS, in rides of the same loop:
+//   - REDUCE MOTION (game-plan/GAME-PLAN-settings.md l.103, "a steady positional step at 0%, 50% and 90% of
+//     the authored tell can replace smooth travel, with the endpoint reached at the same release event"; the
+//     lead's ruling of Dec 5, 2026, 4:02 PM MT: "the lead point stands at tell 0, 50 and 90 of 100, no slide,
+//     no strength change"), on every land's Breaker with the SCENE's option on (SceneModel.setReduceMotion):
+//     every listing of the Quake's hazard says the contract's bit at every tick and is else the listing of
+//     the ride with the option off (which says the bit nowhere), and the rules' hazard is the same; in the
+//     tell the painter's ticks stand at three places and no more, each the place the ticks have without the
+//     bit at the data's step the tell has last reached, never inward; in the strike the painter lays what
+//     it lays without the bit (the band is painted where it hurts on that tick).
+//   - LAND 7'S HOLE (game-plan/boss-cards/LA7-gloaming-glade.md l.53: "left unfilled behind it, in a strip
+//     ... The strip's edges are drawn with a thin ivory line, never the danger colour"; l.56: "drawn from the
+//     first frame of the Quake's tell"), on the Boggart's fight with the rider put behind the stone on the
+//     last tick of the rest before the Quake (the rules show the strip only where the knight can reach it):
+//     at every tick of the tell and the strike the rules' shape has its hole and every listing of the
+//     hazard says it, the rules' box, unmoved; the painter lays NOTHING in the hole but the ivory line (a
+//     hair in from its sides: no wash, no tick, no fill, no edge), and nothing at all along its middle; no
+//     tick of the mark stands in the hole, those away from it stand as on the mark without the hole, and the
+//     hole is no empty word (ticks of the mark whole lie in it); in the strike the core lies where the
+//     rules' holed band hurts; and each long side of the hole wears the ivory line, inside the hole and
+//     beside the side, wherever that side lies in the grown band of the tick, and none beyond its grown rim.
+//   Both green the day they were written (see the record, MARKS 210, for the teeth). NOT held: the ivory
+//   line's breadth (hole.test.ts, by hand); the line where the ring's wall cuts it (on this ride the band
+//   ends short of the wall along the strip); the stronger Boggart; Reduce Motion and the hole together.
 // No number of the game is typed: the band is read off the rules' hazard, the ticks' sizes off numbers.ts.
 import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { levels } from '../../../src/data/index';
 import type { Hazard, HazardShape, LevelId } from '../../../src/sim/contract/index';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { SHOCK_TICKS, paintNumbers } from '../../../src/world/marks/numbers';
+import { REDUCE_MOTION_BIT, SHOCK_TICKS, STRIP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
-import { bossFixture, hazard as hazardOf, inside, own, tick, warn } from '../../sim/boss/helpers';
+import { standingStone } from '../../../src/sim/boss/breaker-la7';
+import { bossBody, bossFixture, hazard as hazardOf, inside, own, rideTo, tick, warn } from '../../sim/boss/helpers';
 import { reader, recorder, type Part } from './raster';
 import { RIDE_LIMIT_MS } from './limits';
 
@@ -78,6 +108,8 @@ interface Seen {
   /** The scene's ground items of that hazard at each alpha, copied; and how many `shot` items it listed for it. */
   items: WorldItem[][];
   shots: number;
+  /** Every listing of that hazard of the kind `hazard` on the tick itself, copied: the ground item, its pale line, its edges. */
+  every: WorldItem[];
   /** The ring's wall as the rules hold it on the tick. */
   ring: { x: number; y: number; r: number; locked: boolean };
 }
@@ -87,13 +119,17 @@ function bandOf(s: HazardShape | undefined, what: string): Band {
   return s;
 }
 
+/** How a ride is asked: with the scene's Reduce Motion on; with the rider put behind the Boggart's stone as the Quake locks. */
+interface Ask { reduce?: boolean; shelter?: boolean }
+
 /** A land's Breaker in its ring (the first such fight of the land), from the Quake's first tick of the tell to its strike's last; the scene's model ticked beside the rules' loop. */
-function ride(land: number): Seen[] {
+function ride(land: number, ask: Ask = {}): Seen[] {
   for (const lv of levels.find((l) => l.number === land)!.levels) {
     const fight = lv.fights.findIndex((x) => x.role === 'Breaker');
     if (fight < 0) continue;
     const f = bossFixture({ level: `LA${land}.${lv.level}` as LevelId });
     const model = new SceneModel();
+    if (ask.reduce) model.setReduceMotion(true);
     const step = (): void => {
       tick(f);
       model.tick(f.state, []);
@@ -106,6 +142,25 @@ function ride(land: number): Seen[] {
     }
     expect(own(f).kind).toBe('breaker');
     const quake = (): boolean => own(f).attack === 'quake' && (own(f).phase === 'tell' || own(f).phase === 'strike');
+    if (ask.shelter) {
+      // The last tick of a rest with a round stone standing: the rider is put behind the stone on the line
+      // from the Breaker through it, half the strip's width beyond its far side, and the next attack locks.
+      const stone = (): { x: number; y: number; r: number } | undefined => {
+        const b = (f.state.field.barriers ?? []).find((x) => x.shape.kind === 'circle');
+        return b && b.shape.kind === 'circle' ? b.shape : undefined;
+      };
+      for (let i = 0; !(stone() && own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1); i++) {
+        if (i > WAIT_LIMIT) throw new Error('no stone stood at the end of a rest');
+        step();
+      }
+      const st = stone()!;
+      const from = bossBody(f).pos;
+      const away = Math.hypot(st.x - from.x, st.y - from.y);
+      const beyond = st.r + f.data.number('boggart.lee_width_L') / 2;
+      rideTo(f, { x: st.x + ((st.x - from.x) / away) * beyond, y: st.y + ((st.y - from.y) / away) * beyond });
+      step();
+      if (!quake()) throw new Error(`the attack after the stone's is no Quake but ${own(f).attack}`);
+    }
     for (let i = 0; !quake(); i++) {
       if (i > WAIT_LIMIT) throw new Error('the Breaker never began a Quake');
       step();
@@ -125,6 +180,7 @@ function ride(land: number): Seen[] {
         step: phase, k: counts[phase]++, rule: structuredClone(rule),
         items: all.map((list) => list.filter((it) => it.kind === 'hazard' && it.edges !== true && it.line !== true)),
         shots: all.reduce((sum, list) => sum + list.filter((it) => it.kind === 'shot').length, 0),
+        every: all[0]!.filter((it) => it.kind === 'hazard'),
         ring: { x: ring.x, y: ring.y, r: ring.r, locked: ring.locked },
       });
       step();
@@ -134,10 +190,11 @@ function ride(land: number): Seen[] {
   throw new Error(`land ${land} has no Breaker`);
 }
 
-const rides = new Map<number, Seen[]>();
-function rideOf(land: number): Seen[] {
-  let r = rides.get(land);
-  if (!r) rides.set(land, (r = ride(land)));
+const rides = new Map<string, Seen[]>();
+function rideOf(land: number, ask: Ask = {}): Seen[] {
+  const key = `${land} ${ask.reduce === true} ${ask.shelter === true}`;
+  let r = rides.get(key);
+  if (!r) rides.set(key, (r = ride(land, ask)));
   return r;
 }
 
@@ -321,4 +378,257 @@ describe('MARKS 208: the Quake Stomp of the rules, listed by the scene, wears th
       expect(beyondWhole).toBeGreaterThan(0);
     });
   }
+});
+
+/** A part as one word, for a list of parts to be held equal to another. */
+const wordOf = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colour, p.alpha, p.p0, p.p1].map((v) => (typeof v === 'number' ? v.toFixed(9) : v)).join(' ');
+
+/** The same item less the bit of Reduce Motion, at another share of its tell. */
+function unreduced(it: WorldItem, t: number): WorldItem {
+  return { ...it, flags: it.flags & ~REDUCE_MOTION_BIT, t };
+}
+
+describe('MARKS 210: the Quake Stomp under the scene\'s Reduce Motion (GAME-PLAN-settings.md l.103; the lead\'s ruling of Dec 5, 2026, 4:02 PM MT)', () => {
+  for (const land of LANDS) {
+    it(`land ${land}: with the option on every listing of the Quake's hazard says the bit at every tick and is else the listing of the ride with it off, which says it nowhere; the rules' hazard is the same`, () => {
+      const plain = rideOf(land);
+      const reduced = rideOf(land, { reduce: true });
+      expect(reduced.length).toBe(plain.length);
+      const less = (it: WorldItem): WorldItem => ({ ...it, flags: it.flags & ~REDUCE_MOTION_BIT });
+      for (const [i, s] of reduced.entries()) {
+        const at = `${s.step} ${s.k}`;
+        const p = plain[i]!;
+        expect([s.step, s.k], at).toEqual([p.step, p.k]);
+        expect(s.rule, `${at}: the rules' hazard`).toEqual(p.rule);
+        // The ground item, its pale line and its edges: more than one listing, each with the bit.
+        expect(s.every.length, `${at}: the listings`).toBeGreaterThan(1);
+        for (const it of s.every) expect(it.flags & REDUCE_MOTION_BIT, `${at}: the bit on a listing`).toBe(REDUCE_MOTION_BIT);
+        for (const it of p.every) expect(it.flags & REDUCE_MOTION_BIT, `${at}: the bit with the option off`).toBe(0);
+        expect(s.every.map(less), `${at}: the listings less the bit`).toEqual(p.every);
+        expect(s.items.map((list) => list.map(less)), `${at}: the ground items less the bit`).toEqual(p.items);
+      }
+    });
+
+    it(`land ${land}: in the tell the painter's ticks stand at three places and no more, each the place of the ticks without the bit at the data's step the tell has last reached, never inward; in the strike the painter lays what it lays without the bit`, () => {
+      const reduced = rideOf(land, { reduce: true });
+      const tell = reduced.filter((s) => s.step === 'tell');
+      const band = bandOf(tell[0]!.rule.mark?.shape, 'the mark of the first tick');
+      const number = ticksOf(laid(whole(rideOf(land)[0]!.items[0]![0]!)), band).length;
+      expect(number).toBeGreaterThanOrEqual(ROWS);
+      const stood: number[] = [];
+      for (const s of tell) {
+        const at = `tell ${s.k}`;
+        const item = whole(s.items[0]![0]!);
+        const ticks = ticksOf(laid(item), band);
+        expect(ticks.length, `${at}: as many as with the option off`).toBe(number);
+        // The same ticks as the item wears without the bit at the step its share has reached.
+        const step = chevronStep(item.t);
+        expect(step, `${at}: the step`).toBeLessThanOrEqual(item.t);
+        expect(ticks.map((k) => wordOf(k.p)), `${at}: the ticks at the step ${step}`).toEqual(ticksOf(laid(unreduced(item, step)), band).map((k) => wordOf(k.p)));
+        const out = Math.max(...ticks.map((k) => k.r));
+        if (stood.length === 0 || Math.abs(out - stood[stood.length - 1]!) > EPS) {
+          if (stood.length > 0) expect(out, `${at}: a step inward`).toBeGreaterThan(stood[stood.length - 1]!);
+          stood.push(out);
+        }
+      }
+      expect(stood.length, 'the places the first circle stands at through the tell').toBe(3);
+      // A guard against a green for nothing: without the bit the same items' ticks stand at more places than three.
+      const free = new Set(tell.map((s) => Math.max(...ticksOf(laid(unreduced(whole(s.items[0]![0]!), s.items[0]![0]!.t)), band).map((k) => k.r)).toFixed(6)));
+      expect(free.size).toBe(tell.length);
+      const strike = reduced.filter((s) => s.step === 'strike');
+      expect(strike.length).toBeGreaterThan(0);
+      for (const s of strike) {
+        const item = s.items[0]![0]!;
+        expect(item.flags & REDUCE_MOTION_BIT, `strike ${s.k}`).toBe(REDUCE_MOTION_BIT);
+        expect(laid(item).map(wordOf), `strike ${s.k}: the paint with the bit and without`).toEqual(laid(unreduced(item, item.t)).map(wordOf));
+      }
+    });
+  }
+});
+
+/** The land whose Breaker plants the stone the strip lies behind (src/sim/boss/breaker-la7.ts): read, not typed. */
+const STONE_LAND = standingStone().land;
+
+type HoleSaid = NonNullable<WorldItem['hole']>;
+
+/** A place by a said hole's own measures: along its length from its middle, across it; and how deep it lies in the rectangle (under nought: outside). */
+function byHole(h: HoleSaid, x: number, y: number): { u: number; v: number; deep: number } {
+  const mx = (h.x + h.x2) / 2;
+  const my = (h.y + h.y2) / 2;
+  const u = (x - mx) * Math.cos(h.angle) + (y - my) * Math.sin(h.angle);
+  const v = -(x - mx) * Math.sin(h.angle) + (y - my) * Math.cos(h.angle);
+  return { u, v, deep: Math.min(h.size2 - Math.abs(u), h.size - Math.abs(v)) };
+}
+
+/** The place of a said hole at so far along its length from its middle and so far across. */
+function inHole(h: HoleSaid, u: number, v: number): { x: number; y: number } {
+  return { x: (h.x + h.x2) / 2 + Math.cos(h.angle) * u - Math.sin(h.angle) * v, y: (h.y + h.y2) / 2 + Math.sin(h.angle) * u + Math.cos(h.angle) * v };
+}
+
+/** The same item with no word of a hole. */
+function unholed(it: WorldItem): WorldItem {
+  const { hole: _hole, ...rest } = it as WorldItem & { hole?: unknown };
+  return rest as WorldItem;
+}
+
+describe('MARKS 210: the strip behind the Boggart\'s stone, the hole of the Quake\'s mark, in the rules\' ride (LA7-gloaming-glade.md l.53, l.56)', () => {
+  /** The steps of the grid a hole is looked at by, along and across: the test's own. */
+  const ALONG = 48;
+  const CROSS = 24;
+  const sheltered = (): Seen[] => rideOf(STONE_LAND, { shelter: true });
+  const holeOf = (s: Seen): HoleSaid => {
+    const h = s.items[0]![0]!.hole;
+    if (!h) throw new Error(`${s.step} ${s.k}: the ground item says no hole`);
+    return h;
+  };
+
+  it('the land of the stone holds a Breaker, and its ride with the rider behind the stone has a tell and a strike', () => {
+    expect(LANDS).toContain(STONE_LAND);
+    const all = sheltered();
+    expect(all.filter((s) => s.step === 'tell').length).toBeGreaterThan(0);
+    expect(all.filter((s) => s.step === 'strike').length).toBeGreaterThan(0);
+  });
+
+  it('at every tick of the tell and the strike the rules\' shape has its hole, and every listing of the hazard says it: the rules\' box, the same from the first tick to the last', () => {
+    const all = sheltered();
+    const first = holeOf(all[0]!);
+    expect(first.size).toBeGreaterThan(0);
+    expect(first.size2).toBeGreaterThan(first.size);
+    for (const s of all) {
+      const at = `${s.step} ${s.k}`;
+      const shape = s.rule.shape;
+      if (shape.kind !== 'holed') throw new Error(`${at}: the rules' shape is a ${shape.kind}, no shape with a hole`);
+      expect(s.every.length, `${at}: the listings`).toBeGreaterThan(1);
+      for (const it of [...s.every, ...s.items.flat()]) expect(it.hole, `${at}: the hole said`).toEqual(first);
+      const box = shape.hole;
+      expect([(first.x + first.x2) / 2, (first.y + first.y2) / 2], `${at}: the middle`).toEqual([expect.closeTo(box.x, 9), expect.closeTo(box.y, 9)]);
+      expect(first.size, `${at}: half the breadth`).toBeCloseTo(box.w, 9);
+      expect(first.size2, `${at}: half the length`).toBeCloseTo(Math.hypot(box.hx, box.hy), 9);
+      expect(Math.cos(first.angle) * box.hx + Math.sin(first.angle) * box.hy, `${at}: the way of its length`).toBeCloseTo(first.size2, 9);
+    }
+  });
+
+  it('the painter lays nothing in the hole but the ivory line: a hair in from its sides no wash, no tick, no fill and no edge, in the tell and in the strike; and along its middle nothing at all', () => {
+    let asked = 0;
+    let washedWhole = 0;
+    for (const s of sheltered()) {
+      const at = `${s.step} ${s.k}`;
+      const h = holeOf(s);
+      const item = s.items[0]![0]!;
+      const parts = laid(item);
+      const danger = reader(parts.filter((p) => p.colour !== STRIP.line));
+      const ivory = reader(parts.filter((p) => p.colour === STRIP.line));
+      const uncut = reader(laid(unholed(item)));
+      for (let i = 0; i <= ALONG; i++) {
+        const u = (h.size2 - HAIR) * ((2 * i) / ALONG - 1);
+        for (let j = 0; j <= CROSS; j++) {
+          const v = (h.size - HAIR) * ((2 * j) / CROSS - 1);
+          const p = inHole(h, u, v);
+          asked++;
+          expect(danger(p.x, p.y), `${at}: paint of the mark in the hole, ${u.toFixed(3)} L along and ${v.toFixed(3)} L across`).toBe(0);
+          if (uncut(p.x, p.y) > 0) washedWhole++;
+        }
+        const mid = inHole(h, u, 0);
+        expect(ivory(mid.x, mid.y), `${at}: the line on the hole's middle, ${u.toFixed(3)} L along`).toBe(0);
+      }
+    }
+    // The hole is no empty word: the mark without it paints there.
+    expect(asked).toBeGreaterThan(0);
+    expect(washedWhole).toBeGreaterThan(0);
+  });
+
+  it('in the tell no tick of the mark stands in the hole, the ticks away from it stand as on the mark without the hole, and ticks of the mark without the hole lie in it', () => {
+    const all = sheltered();
+    const tell = all.filter((s) => s.step === 'tell');
+    const band = bandOf(tell[0]!.rule.mark?.shape, 'the mark of the first tick');
+    let met = 0;
+    let kept = 0;
+    for (const s of tell) {
+      const at = `tell ${s.k}`;
+      const h = holeOf(s);
+      const item = whole(s.items[0]![0]!);
+      const cut = laid(item);
+      const laidCut = reader(cut.filter((p) => p.colour !== STRIP.line));
+      const words = new Set(cut.map(wordOf));
+      for (const k of ticksOf(laid(unholed(item)), band)) {
+        const deep = byHole(h, k.p.x, k.p.y).deep;
+        if (deep > HAIR) {
+          met++;
+          expect(laidCut(k.p.x, k.p.y), `${at}: a tick in the hole`).toBe(0);
+        } else if (deep < -LONG) {
+          kept++;
+          expect(words.has(wordOf(k.p)), `${at}: a tick away from the hole, ${(-deep).toFixed(3)} L off it`).toBe(true);
+        }
+      }
+      for (const k of ticksOf(cut, band)) expect(byHole(h, k.p.x, k.p.y).deep, `${at}: the middle of a whole tick`).toBeLessThan(HAIR);
+    }
+    expect(met, 'ticks of the mark without the hole that lie in it').toBeGreaterThan(0);
+    expect(kept, 'ticks away from the hole').toBeGreaterThan(0);
+  });
+
+  it('in the strike the core lies where the rules\' holed band hurts on that tick, beside the hole too', () => {
+    const all = sheltered();
+    const told = bandOf(all[0]!.rule.mark?.shape, 'the mark of the first tick');
+    let beside = 0;
+    for (const s of all.filter((x) => x.step === 'strike')) {
+      const at = `strike ${s.k}`;
+      const h = holeOf(s);
+      const shape = s.rule.shape;
+      if (shape.kind !== 'holed') throw new Error(`${at}: no shape with a hole`);
+      const band = bandOf(shape.of, at);
+      const core = reader(laid(s.items[0]![0]!).filter((p) => p.colour === n.palette.core));
+      for (const p of about(told, told.rInner - 0.5, told.rOuter + 0.5, 60, 96)) {
+        if (Math.hypot(p.x - s.ring.x, p.y - s.ring.y) > s.ring.r - HAIR) continue;
+        if (outsideBand(band, p.d, p.a) !== 0) continue;
+        if (p.d - band.rInner < HAIR || band.rOuter - p.d < HAIR || (band.halfAngle - Math.abs(near(p.a - band.dir))) * p.d < HAIR) continue;
+        const deep = byHole(h, p.x, p.y).deep;
+        if (Math.abs(deep) < HAIR) continue;
+        expect(inside(shape, p), `${at}: the rules' own reading`).toBe(deep < 0);
+        if (deep > 0) expect(core(p.x, p.y), `${at}: core in the hole`).toBe(0);
+        else {
+          expect(core(p.x, p.y), `${at}: no core where the band hurts, at ${p.d.toFixed(3)} L and ${p.a.toFixed(3)}`).toBeGreaterThan(0);
+          if (deep > -h.size) beside++;
+        }
+      }
+    }
+    expect(beside, 'places of the band within the hole\'s half breadth of it').toBeGreaterThan(0);
+  });
+
+  it('each long side of the hole wears the ivory line, inside the hole and beside the side, where the side lies in the grown band of the tick; none beyond the band\'s grown rim; and the line is ivory, no colour of the mark', () => {
+    for (const c of [n.palette.rim, n.palette.core, n.palette.fill, n.palette.bright]) expect(STRIP.line).not.toBe(c);
+    let lined = 0;
+    let bare = 0;
+    for (const s of sheltered()) {
+      const at = `${s.step} ${s.k}`;
+      const h = holeOf(s);
+      const shape = s.rule.shape;
+      if (shape.kind !== 'holed') throw new Error(`${at}: no shape with a hole`);
+      // The band the paint is grown from: the printed band whole in the tell, the band of the tick in the strike.
+      const band = bandOf(s.step === 'tell' ? s.rule.mark?.shape : shape.of, at);
+      const ivory = reader(laid(s.items[0]![0]!).filter((p) => p.colour === STRIP.line));
+      for (const side of [-1, 1]) {
+        for (let i = 0; i <= ALONG * 4; i++) {
+          const u = (h.size2 - HAIR) * ((2 * i) / (ALONG * 4) - 1);
+          // On the side itself, and half a hair inside it.
+          const on = inHole(h, u, side * h.size);
+          const p = inHole(h, u, side * (h.size - HAIR / 2));
+          if (Math.hypot(on.x - s.ring.x, on.y - s.ring.y) > s.ring.r - HAIR) continue;
+          const d = Math.hypot(on.x - band.x, on.y - band.y);
+          const a = Math.atan2(on.y - band.y, on.x - band.x);
+          // Asked where the side lies in the band's own angle (there the way to the band is along the radius alone), a hair from its two sides.
+          if ((band.halfAngle - Math.abs(near(a - band.dir))) * d < n.outsetL + HAIR) continue;
+          const off = Math.max(0, band.rInner - d, d - band.rOuter);
+          if (off < n.outsetL - HAIR) {
+            lined++;
+            expect(ivory(p.x, p.y), `${at}: no ivory line on a side in the mark, ${u.toFixed(3)} L along, ${off.toFixed(3)} L off the band`).toBeGreaterThan(0);
+          } else if (off > n.outsetL + HAIR) {
+            bare++;
+            expect(ivory(p.x, p.y), `${at}: an ivory line ${off.toFixed(3)} L off the band, ${u.toFixed(3)} L along`).toBe(0);
+          }
+        }
+      }
+    }
+    expect(lined, 'places of a side in the mark').toBeGreaterThan(0);
+    expect(bare, 'places of a side beyond the grown rim').toBeGreaterThan(0);
+  });
 });

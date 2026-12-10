@@ -42,6 +42,61 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 210: THE TWO THINGS MARKS 208 DID NOT HOLD (the lead's mp165c) ARE HELD ON THE RULES' OWN LOOP: REDUCE MOTION ON THE QUAKE IN ALL EIGHT LANDS, AND LAND 7'S STRIP BEHIND THE STONE AS THE HOLE OF THE QUAKE'S MARK. TWO HELD LAWS, GREEN AT THEIR FIRST RUN, TEETH PROVEN BY UNHOOKING (8, 4 and 1 red). ONE WRONG SENTENCE OF MY OWN WITHDRAWN. NO FILE OF src CHANGED. A PLAYER SEES NOTHING NEW. ONE SHEET, WORKING PICTURES.
+
+THE ORDER (the lead's mp165c, 2:55 AM MT, Dec 10), STATED by him: "NOT HELD (Reduce Motion on the Quake; Land 7s hole under it): write both as rows with the keeper, one line each, yours to pick up after MARKS 209." Both rows were named to the keeper at 3:09 AM; picked up here by my own pick (rule 24 (6)).
+
+### A SENTENCE OF MINE WITHDRAWN (said, not hidden)
+
+The header of tests/world/marks/quake-wired.test.ts (MARKS 208) and that block gave as the reason the hole was not held: "the fixture of a Breaker's fight lays no stone". WRONG. MEASURED now: the fixture's Boggart (LA7.2, fight 1) plants its stone in the Smash (a round barrier of radius 0.75 L at 1.44, 0 with the Boggart at -0.96, 0), and the rules lay the strip as soon as the rider stands behind the stone on the tick the Quake locks. The rider of MARKS 208's rides stood on the ring's middle, where the rules lay no strip; I read "no hole in my ride" as "no stone in the fixture" without looking. The header says so now. Nothing MARKS 208 held is touched by it.
+
+### PICKS (rule 24 (1)), each with its reason
+
+- PICK 99, THE STRIP IS BROUGHT ABOUT THE FIXTURE'S OWN WAY: the rider is put behind the stone, on the line from the Boggart through it, half the strip's width (`boggart.lee_width_L`, read from the data) beyond its far side, on the last tick of the rest before the Quake; nothing else is made by hand. WHY: it is how the rules' own test lays the strip (tests/sim/boss/breaker-la7.test.ts, `sheltered`); the scene's side is already held on a PLAYED ride of the real loop by the scene's own test (tests/scenes/level/quake-hole.test.ts, a limit of 240 s); what was owed is the painter on the scene's item, and the fixture gives that in a fraction of a second.
+- PICK 100, WHAT "REDUCE MOTION IS KEPT" MEANS IN THE TEST: with the bit the ticks are, part for part, the ticks the same item wears without the bit at the data's step its share has last reached (`chevronStep`); the first circle stands at three places through the tell and no more, never inward; without the bit the same items stand at as many places as the tell has ticks (the guard against a green for nothing). The WASH is not held equal between the two: its strength rises evenly with the tell under Reduce Motion as without, on this mark as on every mark (MEASURED 0.306 at tick 40 of 72; a standing thing, not of this piece).
+- PICK 101, TWO FAULTS SEEN ON THE SHEET ARE NOT MENDED IN THIS PIECE (faults 1 and 2 below): both are the look of Land 7's strip, under the GUARD; this piece is two held laws and changes no paint. Each is a row named to the keeper.
+
+### WHAT IS BUILT
+
+- tests/world/marks/quake-wired.test.ts alone (33 tests before, 55 now). `ride(land, ask)` takes two asks: `reduce` (SceneModel.setReduceMotion(true) before the first tick) and `shelter` (PICK 99); every listing of the hazard on the tick is kept beside the ground items.
+- REDUCE MOTION, 16 tests (two a land, all eight lands): (1) with the option on every listing of the Quake's hazard (the ground item, its pale line, its edges) says the contract's bit at every tick of the tell and the strike and is else, word for word, the listing of the ride with the option off, which says the bit nowhere; the rules' hazard is the same; (2) PICK 100, and in the strike the painter lays, part for part, what it lays without the bit.
+- LAND 7'S HOLE, 6 tests on the Boggart's fight with the strip: (1) the ride has a tell and a strike; (2) at every tick the rules' shape is `holed` and every listing says `hole`: the rules' box (its middle, half breadth, half length and way), the same from the first tick to the last; (3) the painter lays NOTHING in the hole but the ivory line: on a grid of 49 by 25 places a hair in from its sides no wash, no tick, no fill, no edge, and no ivory on its middle line; the mark without the word paints there (no empty word); (4) in the tell no tick stands in the hole, the ticks farther from it than a tick's length stand part for part as on the mark without the hole, and ticks of the mark without the hole lie in it; (5) in the strike the core lies where the rules' holed band hurts on that tick (the rules' own reading asked beside mine) and nowhere in the hole; (6) each long side wears the ivory line, half a hair inside the hole, wherever the side lies in the grown band of the tick (the printed band in the tell, the travelling band in the strike), none more than a hair beyond the grown rim; and the ivory is no colour of the mark's palette.
+- The land of the stone is read from the rules (`standingStone().land`), the strip's width from the data, the ivory from numbers.ts (`STRIP.line`); no number of the game is typed.
+
+### MEASURES (all MEASURED on my machine unless said)
+
+- FIRST RUN, GREEN (out/work/marks/a17/first-run.log, 3:16 AM): "Tests 55 passed (55)", 31.7 s. Both are HELD LAWS, not cures: no red came first, and none is claimed.
+- THE TEETH, by unhooking in my own files, each restored by git checkout before the next (out/work/marks/a17/teeth.sh; `git status` after: the test file alone): (A) paint.ts `ticksOf` reads no bit: 8 failed | 47 passed (the eight lands' second clause; teeth-A-no-bit-read.log); (B) hole.ts `holeOf` answers null: 4 failed | 51 passed (clauses 3 to 6 of the hole; teeth-B-no-hole-read.log); (C) hole.ts `sideLines` lays nothing: 1 failed | 54 passed (clause 6; teeth-C-no-ivory-line.log).
+- NO TEETH PROVEN for the two clauses that hold the SCENE's side (the bit on every listing; the hole on every listing): the scene's files are not mine and I unhook nothing in them. The first has its own contrast in the test (the ride with the option off says the bit nowhere); the second is held on a played ride by the scene's own test.
+- THE RIDE (MEASURED, the probe): LA7.2, fight 1, the plain Boggart; the tell 72 ticks (1.20 s, the first loop's), the strike 60; the strip's box from 2.19 to 6.00 L on the line through the stone, 1.05 L to each side; the ivory line 0.03 L broad, inside the hole flush with the side.
+- THIS HEAD (out/work/marks/a17/chk/): tsc exit 0; THE LIST 254 files passed (254), 4,151 tests passed (4,151) (4,129 before, 22 new), 274 s; skips PASS; build exit 0, 0 outside addresses that could be loaded; dist deleted after.
+- NOT RUN: the whole `npm test` (the rule); the game's page; a played ride of the real loop (PICK 99); the stronger Boggart.
+
+### MANIFEST AND THE STORED RIDES
+
+NOT MOVED: one test file of my folder and the record alone; no file of src, no rule, so no stored ride and no stored still can move.
+
+### WHAT A PLAYER SEES
+
+NOTHING NEW: no paint is changed. The sheet shows what the game already lays, seen for the first time on the SCENE's own item of Land 7's Quake with the strip (out/work/marks/a17/MARKS 210 the Quake on Land 7 with the strip - ... - 2700x3341.png; a tool's raster of the painter's parts on one flat green, NOT a page of the game; the wall's line, the Boggart, the stone and the rider are the sheet's stand-ins). In the warning the whole band is marked about the Boggart with its gap; behind the stone a straight strip 2.1 L broad is left bare to the ring wall, a thin ivory line along each of its two long sides; the pale arrowheads run outward on both sides of it and none stands in it. In the strike the red band travels outward and passes the strip on both sides; the ivory line shows only where the band crosses the strip's sides. With Reduce Motion the arrowheads stand in three still places through the warning (from the first tick, from 0.60 s, from 1.08 s of 1.20 s) and the strike is the same.
+
+### MY OWN LIST OF FAULTS (seen on the sheet; working pictures)
+
+1. THE STRIP'S NEAR END WEARS NO LINE: the wash in the warning and the red band in the strike end bare on the straight line across the stone's far side, 2.1 L broad behind a stone 1.5 L across, so about 0.3 L of bare straight end shows at each side of the stone, with neither the mark's two edge lines nor the ivory. The plan (LA7 card l.53) names "the strip's edges"; hole.ts lays the two LONG sides alone. Whether the stone's picture hides it is UNKNOWN (no picture of the stone stands on the sheet).
+2. AN ARROWHEAD THAT THE STRIP'S SIDE CUTS STANDS AS A PIECE: on the sheet, at 0.80 s, halves of arrowheads lie against the ivory line at both sides of the strip's near end. Held as built by shock-ticks.test.ts ("a hole cut out of the mark cuts the ticks as it cuts the rest"); whether a cut arrowhead should rather be left out whole is a look, not judged.
+3. WITH REDUCE MOTION THE ARROWHEADS STAND PACKED ABOUT THE BOGGART FOR THE FIRST HALF OF THE WARNING (0.60 s of 1.20 s): the lead's ruling of Dec 5 as built; said here because the sheet shows it plainly.
+4. WHERE THE BOGGART STANDS OFF THE RING'S MIDDLE THE BAND'S RIM LIES INSIDE THE WALL ON THE FAR SIDE (here 0.96 L of bare floor by the wall beyond the strip's side): the rules' band is 1 to 6 L about the Boggart, as the plan's strike says ("grows from 1 L to 6 L"). Not mine and no fault of the paint; said because the strip's ivory line ends at the band's grown rim, short of the wall, and the strip itself runs on bare to the wall.
+
+### LOOKED AT / NOT
+
+LOOKED AT: the sheet, all four rows at half size (the three enlarged cuts among them). NOT LOOKED AT: the game's page; a phone; the edges' listing above the weapons' looks (not laid on the sheet); the stronger Boggart; a strip that the wall cuts aslant (the rules lay none there, LA7 card l.56).
+
+### OWED OF THIS PIECE, EACH A ROW NAMED TO THE KEEPER
+
+- THE STRIP'S NEAR END WITHOUT A LINE (fault 1): a look of Land 7, at the look sample or at Brandon's word; under nobody now.
+- A CUT ARROWHEAD AT THE STRIP'S SIDE (fault 2): the same.
+- NOT HELD, said in the test's header: the ivory line where the ring's wall cuts it (on this ride the band ends short of the wall along the strip); the stronger Boggart's strip; Reduce Motion and the strip in one ride.
+
 ## MARKS 209: THE LOOK `forkTrail` HAS A LINE AND A PAINTER (the lead's order mp165b): THE SAND-KHAN'S TWO ENTRY TRAILS ARE DUST THAT LIES STILL AND GROWS FROM THE WALL TO THE ENTRY MARK. RED FIRST (8 of 9). A WORKING PICTURE (the GUARD: Land 4). A PLAYER SEES IT ONCE THE BOSS ROLES BUILDER'S c8e9b512 IS IN A MAIN WITH THIS HEAD; TODAY NOTHING CHANGES ON ANY PAGE.
 
 THE ORDER (the lead's mp165b, 2:38 AM MT, Dec 10), STATED by him: "the entry trails of the Sand-Khan stand as grounds under the word forkTrail and a player sees nothing until you name a line for the look: name it to him. Go on."
