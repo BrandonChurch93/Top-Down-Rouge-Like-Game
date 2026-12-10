@@ -27,23 +27,25 @@
 // ONE element of each of its 12 files (the status row's value: its key, in the same box), and no line of src
 // opens it or names the key. The plain group says "Saved on this device".
 //
-// A RED, written before its cure: of the three clauses of each window the first fails; the other two hold what
-// the cure must keep (the app's builder's word: "a page with a trouble or a paused ride keeps the form it has
-// now").
+// A RED, written before its cure: of the five clauses of each window the first, the fourth and the fifth fail;
+// the second and the third hold what the cure must keep (the app's builder's word: "a page with a trouble or a
+// paused ride keeps the form it has now").
 // EVERY CLAUSE ASKS WHAT A PLAYER MEETS: the words composed on the Settings with the Save group open and the
 // controls that take a press. No moment is named by hand, so the cure is free in how it reaches the composed look.
-// NOT ASKED HERE, and no pick made (each named to the app's builder):
-// - which of the two words the Save group says OVER A PAUSED RIDE. The carried `save_from_pause` says "Saved on
-//   this device", and so the Settings of one page would say one word from the Title and the other from Pause.
-//   The third clause holds the form (the two rows that are not a run's take no press, with their reason where
-//   the carried form of the window says it) and that the row says where the save is kept, by either word.
+// THE FOURTH AND THE FIFTH CLAUSE (the app's builder's two PICKS of Dec 10, 2026, 3:43 PM MT, each the easiest to
+// undo; asked by floor reader 1, who met them writing the first three):
+// - OVER A PAUSED RIDE "the page says the same word as from the Title": the carried `save_from_pause` says
+//   "Saved on this device", and so the Settings of one page would say one word from the Title and the other
+//   from Pause. To undo: strike the fourth clause; the third still holds the form and that one word is said.
+// - ONCE THE CODE IS COPIED, "the same word": the carried `save_export_done` says "Saved on this device" too,
+//   and so the word would change under the player's hand at his press of Export. To undo: strike the fifth.
+// NOT ASKED HERE (named to the app's builder, who said yes to a failing test of its own; it stands in
+// tests/app/paused-save-reason.test.ts on the head agent/fr1-paused-reason):
 // - the reason line on the SIDEWAYS PHONE. Its three carried files of the paused Save group hold no reason
 //   line (MEASURED by this file's third clause: the line is said in the other three windows and not there);
 //   the line stands in two more composed moments of that phone alone (a note over Import, a line beside
 //   Delete), which no line of src/app or src/ui opens (READ). GAME-PLAN-settings.md l.70 asks "one reason line
-//   under it": a finding of its own, named to the keeper; no clause here is red by it.
-// - which word stands once the page says the code was copied (the carried `save_export_done` says "Saved on
-//   this device" too).
+//   under it". No clause here is red by it.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -74,6 +76,8 @@ const DELETE = 'menu.settings.delete';
 /** The line under the rows that are not a run's, over a paused ride (GAME-PLAN-settings.md l.70). */
 const NOT_NOW_KEY = 'menu.settings.not_in_run';
 const NOT_NOW = words(NOT_NOW_KEY);
+/** The line the Save group says once the page has laid the code on the clipboard (GAME-PLAN-text.md l.383, "After Export"). */
+const COPIED = words('menu.save.export_done');
 /** Every offer of a trouble's banner: a page that saves is offered none. */
 const OFFERED = [...new Set(Object.values(OFFERS).flat())];
 /** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same). */
@@ -112,6 +116,17 @@ function toSave(core: Core): void {
     core.act(tab);
   }
   expect(composed(core).controls.some((c) => c.id === EXPORT), 'the group that holds Export').toBe(true);
+}
+/** The Settings' Save group over a paused ride of this page. */
+function pausedSave(core: Core): void {
+  core.act('menu.title.ride');
+  core.step();
+  core.act('pause');
+  core.step();
+  expect(core.screen().id).toBe('pause');
+  expect(core.act(PAUSE_SETTINGS)).toBe('screen');
+  toSave(core);
+  expect(core.state(), 'the ride is held under the Settings').not.toBeNull();
 }
 /** The Settings with the Save group open, reached from the gear of the screen that stands. */
 function openSave(core: Core): void {
@@ -163,14 +178,7 @@ describe("on today's build, the browser's, the Settings' Save status says where 
 
     it(`${window}: over a paused ride the Save group keeps the form it has: Import and Delete stand and take no press, "${NOT_NOW}" stands where the carried form says it, Export takes a press, and the row says where the save is kept`, async () => {
       const at = await page(window);
-      at.core.act('menu.title.ride');
-      at.core.step();
-      at.core.act('pause');
-      at.core.step();
-      expect(at.core.screen().id).toBe('pause');
-      expect(at.core.act(PAUSE_SETTINGS)).toBe('screen');
-      toSave(at.core);
-      expect(at.core.state(), 'the ride is held under the Settings').not.toBeNull();
+      pausedSave(at.core);
       expect(among(shown(at.core), [EXPORT, IMPORT, DELETE])).toEqual([EXPORT, IMPORT, DELETE]);
       expect(among(live(at.core), [IMPORT, DELETE])).toEqual([]);
       for (const id of NOT_IN_RUN) expect(at.core.act(id), id).toBe('none');
@@ -180,9 +188,32 @@ describe("on today's build, the browser's, the Settings' Save status says where 
       const carries = [...each(layoutFile(stands.id, stands.moment!, at.core.layout().family).elements)].some((el) => el.text_key === NOT_NOW_KEY);
       expect(texts(at.core).includes(NOT_NOW), `${stands.moment}: the reason line`).toBe(carries);
       console.log(`settings-save-browser: ${window}, over a paused ride: the form ${stands.moment} ${carries ? 'says' : 'does not say'} the reason line`);
-      // Which of the two words: not asked (the head of this file).
+      // Which of the two words: the fourth clause's.
       expect(among(texts(at.core), [IN_BROWSER, ON_DEVICE])).toHaveLength(1);
       expect(among(shown(at.core), OFFERED)).toEqual([]);
+    }, TEST_MS);
+
+    it(`${window}: over a paused ride the row says the same word as from the Title: "${IN_BROWSER}", once, and not "${ON_DEVICE}"`, async () => {
+      const at = await page(window);
+      pausedSave(at.core);
+      expect(among(texts(at.core), [IN_BROWSER, ON_DEVICE])).toEqual([IN_BROWSER]);
+      expect(texts(at.core).filter((text) => text === IN_BROWSER)).toHaveLength(1);
+    }, TEST_MS);
+
+    it(`${window}: once the code is copied the group says "${COPIED}" and the row says the same word still: "${IN_BROWSER}", once, and not "${ON_DEVICE}"; Export, Import and Delete take a press`, async () => {
+      const at = await page(window);
+      openSave(at.core);
+      const handed: string[] = [];
+      at.core.onExport = (code) => { handed.push(code); };
+      expect(at.core.act(EXPORT), 'the press is taken').toBe('screen');
+      expect(handed, 'the code is given to the page once').toHaveLength(1);
+      expect(texts(at.core), 'before the page answers').not.toContain(COPIED);
+      at.core.exported(true);
+      expect(texts(at.core).filter((text) => text === COPIED)).toHaveLength(1);
+      expect(among(live(at.core), [EXPORT, IMPORT, DELETE])).toEqual([EXPORT, IMPORT, DELETE]);
+      expect(among(shown(at.core), OFFERED)).toEqual([]);
+      expect(among(texts(at.core), [IN_BROWSER, ON_DEVICE])).toEqual([IN_BROWSER]);
+      expect(texts(at.core).filter((text) => text === IN_BROWSER)).toHaveLength(1);
     }, TEST_MS);
   }
 });
