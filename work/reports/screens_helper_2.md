@@ -4,6 +4,91 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE RESULTS' FOLD (O1820, O1821): the thing the foot cuts by a little stands whole (Dec 9, 2026, 5:19 PM MT, clock read)
+
+Rows O1820 and O1821 of the list of what is owed (rev 220), mine by the lead's rule 24 (6) of Dec 9, 1:08 PM MT
+and the mapper's word of the same day ("waits on nothing": my pick stands, build and write it here). One head
+over ee0d10a9 (the receipt, TAKEN for B2): bcdd4134 (red: 1 failed of 1, 6 faults in 6 windows of 65),
+2dbde3fe (the cure), this record after them. Files of mine: `src/ui/binders/results.ts`, the new
+`tests/ui/binders/results-near-fold.test.ts`. No stored ride moved; MANIFEST not moved; no carried layout
+touched; no state of parts/PARTS.json moved; no new skipIf.
+
+### What was there
+
+- STATED (my still of the built game, the upright phone at Text 100, a level 1 Defeat with one weapon): the
+  head "Damage by weapon" stood alone at the window's foot and no row of the damage showed before a scroll. A
+  new player on a phone meets it at the first death: a sight of the first ten minutes.
+- MEASURED (the red test, on the carried files bound as the page binds them): in 6 windows of 65 the foot cut a
+  thing by 1 to 3 units of 28 to 82.5, and the binder grew the things over it till the foot stood on the one
+  before, so the thing went out of sight whole: `defeat_standard` upright phone (the first row lacked 3 of 28),
+  `defeat_standard` iPad Text 150 (the third row lacked 1 of 82.5: two rows showed for three, each frame half
+  as high again, O1821), `victory_weapon_revealed` iPad Text 150, `defeat_weapon_revealed` computer Text 125
+  and 150, iPad Text 125.
+- THE CAUSE: `restWhole` (the lead's rule of Dec 6, 8:51 AM MT, (2): what scrolls rests on whole rows) knew one
+  way to rest, the growing of LR494 (2)(h), however little the cut thing lacked.
+
+### What is built
+
+- `closer(things, cut, room)`: where the foot cuts a thing by no more than `LAST_ROW_SHOWS` of it (the share a
+  foot may show, src/ui/binders/chest.ts, LR494 (2)(h)), the things over it give what it lacks, in half units,
+  alike from the top down: a room between two things at most half of itself; a row of the damage half a unit of
+  its own frame (`shorterRow`), the cut row too, and only where its words and its picture stay whole inside the
+  lower row (`givesOf`: the words keep their box, the picture its size). Then the window's foot is that thing's
+  foot. Where they cannot give so much, or the cut is deeper, `closer` says no and the things grow as before.
+- `restWhole` asks `closer` first; `growThings` takes a share less than nothing (a thing that is no row has that
+  much less room under it; a row is that much lower).
+
+### PICKS (rule 24, mine inside my piece; each for the lead to turn)
+
+1. THE CLOSING ITSELF. LR494 (2)(h) names the growing and no closing; it bends that letter in the one case
+   where the growing hides a thing that lacked a unit or three. Reason: the rule's aim is whole rows at rest
+   and as much of the list as the window holds; a head alone at the fold and two rows for three serve neither.
+2. THE SHARE is `LAST_ROW_SHOWS`, the plan's own figure for what a foot may show of a row, read by name: no new
+   number.
+3. A ROOM KEEPS HALF OF ITSELF, a row gives half a unit and no more: no type is smaller, no thing meets
+   another (held by the test).
+4. A RING'S ROWS and the sideways phone's two columns are laid anew by the binder before the rest and have no
+   witness in a carried file: the test counts them (13 and 10 windows) and judges the 6 it can witness. The
+   rule is the same code for all.
+5. O1822 ("two lines of gold a line apart") STAYS AS BUILT. STATED (my stills): on the sideways phone at Text
+   100 the lines stand close, no fault seen; on the iPad at Text 150 the gold's window holds two lines and four
+   fifths of a third, which is two lines of type high there, so 56.5 units of 131.5 are to share and the two
+   lines stand a line apart. The third lacks more than the rooms can give, so the new rule does not reach it.
+   The other way to rest (the two lines close and a bare band a line and a half high under them) reads worse.
+   The cure at its root is the composer's window for the gold at that size: a change of carried files, not
+   taken here; offered as a row.
+6. O2337 (the HUD's level, health, clock and gold read dim under the chest) IS NOT OF THE CHEST'S FILES. STATED
+   (my still of the Pause over a ride): the same four read dim there too; it is the page's dim over a ride
+   under every modal. No change in my piece; it reaches beyond it (the page's road), so it is the lead's and
+   the screens app builder's to rule.
+
+### Measured (on 2dbde3fe, my list of gates and tests; no whole `npm test`, by the disk rule)
+
+- MEASURED, the list of 5:18 PM MT (tsc, plan-values --check, `npm run build`, carry-layouts --check,
+  panel_rules --check, frame-faces --check, skips --check: each 0; then vitest over tests/ui, tests/world/kit,
+  tests/tools/git-reads and parts-screens, and the app tests of my screens and of Main): 429 files, 428 passed,
+  0 failed, 1 skipped; 5,169 tests, 5,144 passed, 20 expected fail, 5 skipped. One file and one test more than
+  on a9616092 (the new test). Disk after it: 3,038 MB free.
+- MEASURED on bcdd4134 (the red): tests/ui/binders/results-near-fold.test.ts 1 failed of 1; tsc 0.
+- MEASURED on 2dbde3fe: the 20 test files of the results (tests/ui/binders/results*, tests/app/results*,
+  tests/ui/results*): 20 passed, 77 tests passed, 2 expected fail.
+
+### A look (scratch stills of the built game, not committed; every figure of them STATED)
+
+One sheet, four stills, each proved unlike every other by the script: the upright phone at Text 100, a level 1
+Defeat, before (ee0d10a9: the head alone at the fold) and after (the first row whole under its head); the iPad
+at Text 150 with six weapons laid on the ride by the probe's hand, before (two rows, frames grown) and after
+(three rows). The sideways phone at Text 100 reads the same before and after (no near cut there).
+
+### Not done, and what waits
+
+- chest.282 (the bare ribbon on the five-view): the lead's yes of 4:26 PM MT; on the kit's 31f07c9c, a pair
+  with the kit builder's KIT 121. Next.
+- The plain rule (defeat.98, victory.103) after KIT 121; settings.172 (the lined well) is laid by the scaffold
+  builder under my word (the lead's R55 of 4:42 PM MT): the paths and the test's form went to him at 4:44 PM MT.
+- parts/struck/screens_helper_2.tsv: after the lead's word that B1 is in main.
+- O2283, O2284, O2115, O2215, O2218, O2295, O2373, the looks owed of s2j, the Pause's Build rows on `laySlot`.
+
 ## THE RECEIPT ON MAIN (LR385): an abandoned ride's line in the room the Resume card left (Dec 9, 2026, 4:15 PM MT, clock read)
 
 The lead's s2n of Dec 9, 1:51 PM MT ("the receipt line on Main: your picks, build them") and s2p of 3:17 PM MT
