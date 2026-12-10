@@ -151,6 +151,24 @@ export function sortOf(rows) {
   return { before, inside, after };
 }
 
+/** The folder of the page that holds the packs (the world's ASSETS, src/world/sheets/load.ts, without its leading dot). */
+export const ASSETS_DIR = 'assets';
+
+/** The pack's folder of a level, as the world's door names it (src/world/index.ts, packOf): the land's code in small letters. */
+export function packOfLevel(level) {
+  return level.toLowerCase();
+}
+
+/** The files fetched ahead of the next level: not yet told apart (every sheet of the pack). */
+export function aheadFiles(pack, sheets, own, next) {
+  return sheets.map((s) => `${ASSETS_DIR}/${pack}/${s.file}`);
+}
+
+/** The files asked inside the ride, the ones fetched ahead apart from the faults: not yet told apart (every file is let by). */
+export function aheadOf(rows, allowed) {
+  return { ahead: [...rows], faults: [] };
+}
+
 /** Bytes as megabytes, to two places. */
 export function megabytes(bytes) {
   return `${(bytes / MEGABYTE).toFixed(2)} MB`;

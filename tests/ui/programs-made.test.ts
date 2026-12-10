@@ -9,7 +9,15 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { layoutWindow, referenceSize, TOUCH_FAMILIES } from '../../src/ui/window-rule';
+import { levels } from '../../src/data/index';
+import { packOf } from '../../src/world/index';
+import { ASSETS } from '../../src/world/sheets/load';
+import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
+import type { PackJson } from '../../src/world/sheets/pack';
+import * as guard from './programs-made.mjs';
 import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
@@ -517,5 +525,87 @@ describe('the card\'s own notes and its name', () => {
     expect(softwareCard('Mesa llvmpipe (LLVM 15.0.7, 256 bits)')).toBe(true);
     expect(softwareCard('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)')).toBe(false);
     expect(softwareCard(null)).toBe(false);
+  });
+});
+
+// THE FETCH AHEAD (the lead's ruling of Dec 10, 2026, 9:53 AM MT, on the seven sheets floor reader 10 met inside
+// the first level's ride under the judged net: "no fault, it is the fetch ahead ordered Dec 5 ... the files of
+// the next levels groups (levelAfter) are allowed inside a ride; your file, yours to write, failing first on a
+// file that is of neither level"). The door asks the net, inside a level, for the sheets of the groups the next
+// level shows and this one does not (src/world/index.ts, `ahead`; src/world/sheets/load.ts, `fetchAhead`: asked
+// and left to the browser's store, nothing decoded, nothing for the card). Those files are told; every other
+// file asked inside the ride is the fault it was. The packs, sheets and groups below are made up.
+describe('the files fetched ahead of the next level, inside a ride', () => {
+  const sheets = [{ file: 'p9-0.webp' }, { file: 'p9-1.webp', group: 'one' }, { file: 'p9-2.webp', group: 'two' }, { file: 'p9-3.webp', group: 'two' }, { file: 'p9-4.webp', group: 'three' }];
+  const at = (path: string): string => `http://127.0.0.1:4000/${path}`;
+  const dir = `${guard.ASSETS_DIR}/p9/`;
+
+  it('the files allowed are the sheets of the groups the next level shows and this one does not, under the pack\'s folder', () => {
+    expect(guard.aheadFiles('p9', sheets, ['one'], ['one', 'two'])).toEqual([`${dir}p9-2.webp`, `${dir}p9-3.webp`]);
+  });
+
+  it('a sheet of no group (the pack\'s base) is never one of them', () => {
+    expect(guard.aheadFiles('p9', sheets, [], ['one', 'two', 'three'])).not.toContain(`${dir}p9-0.webp`);
+  });
+
+  it('a level with no level after it (null), or a pack with no groups (null), allows none', () => {
+    expect(guard.aheadFiles('p9', sheets, ['one'], null)).toEqual([]);
+    expect(guard.aheadFiles('p9', sheets, null, null)).toEqual([]);
+  });
+
+  it('a file of the next level\'s groups asked inside the ride is fetched ahead: told, no fault', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-2.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, ['one'], ['two']))).toEqual({ ahead: [row], faults: [] });
+  });
+
+  it('a file that is of neither level asked inside the ride is a fault: another group\'s sheet, another pack\'s, a layout', () => {
+    const rows = [asked(FIRST_STEP + 3, at(`${dir}p9-4.webp`)), asked(FIRST_STEP + 4, at(`${guard.ASSETS_DIR}/q1/p9-2.webp`)), asked(FIRST_STEP + 5, at('layouts/one.json'))];
+    expect(guard.aheadOf(rows, guard.aheadFiles('p9', sheets, ['one'], ['two']))).toEqual({ ahead: [], faults: rows });
+  });
+
+  it('a file of the ride\'s own level asked inside the ride is a fault still, where the next level shows its group too', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-1.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, ['one'], ['one', 'two']))).toEqual({ ahead: [], faults: [row] });
+  });
+
+  it('the pack\'s base asked inside the ride is a fault still', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-0.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, [], ['one', 'two', 'three']))).toEqual({ ahead: [], faults: [row] });
+  });
+
+  it('a file is known by its whole path under the page\'s address: the same name in another folder is no file fetched ahead', () => {
+    const row = asked(FIRST_STEP + 3, at(`other/${dir}p9-2.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, [], ['two'])).faults).toEqual([row]);
+  });
+
+  it('the pack\'s folder of a level is the one the world\'s door names, for every level of the data', () => {
+    const all = levels.flatMap((land) => land.levels.map((l) => `${land.code}.${l.level}`));
+    expect(all.length).toBeGreaterThan(0);
+    for (const level of all) expect(guard.packOfLevel(level)).toBe(packOf(level));
+  });
+
+  it('the folder of the packs is the world\'s own', () => {
+    expect(`./${guard.ASSETS_DIR}/`).toBe(ASSETS);
+  });
+
+  it('by the data and the first land\'s pack: every level with a level after it allows sheets of the pack that carry a group, and none of its own groups', () => {
+    const code = levels[0].code as string;
+    const pack = guard.packOfLevel(code);
+    const json = JSON.parse(readFileSync(resolve(process.cwd(), 'public', guard.ASSETS_DIR, pack, 'pack.json'), 'utf8')) as PackJson;
+    let some = 0;
+    for (const l of levels[0].levels) {
+      const level = `${code}.${l.level}`;
+      const next = levelAfter(level);
+      const own = groupsOf(json, level);
+      const allowed = guard.aheadFiles(pack, json.sheets, own, next === null ? null : groupsOf(json, next));
+      if (next === null) { expect(allowed).toEqual([]); continue; }
+      some += allowed.length;
+      for (const path of allowed) {
+        const sheet = json.sheets.find((s) => `${guard.ASSETS_DIR}/${pack}/${s.file}` === path);
+        expect(sheet?.group, path).toBeDefined();
+        expect(own ?? [], path).not.toContain(sheet?.group);
+      }
+    }
+    expect(some).toBeGreaterThan(0);
   });
 });
