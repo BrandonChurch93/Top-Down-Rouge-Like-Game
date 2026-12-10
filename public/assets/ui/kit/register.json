@@ -5750,6 +5750,7 @@
         ],
         "fault": "The joins failed the phone-size test."
       },
+      "repeat": "mirror",
       "band_pt": [
         13.29,
         12.39,

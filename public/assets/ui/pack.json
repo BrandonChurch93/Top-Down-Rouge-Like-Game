@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "462444011f179574a8f99883e4ad2e30e3a25d506a4eea49d57a69725a867cbe"
+    "assets-src/ui-kit/kit.json": "aca7927aa81ccb1794744e36683811d2011469c940bbd95ce1ca0585895fa594"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
@@ -1566,8 +1566,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 345322,
-      "sha256": "4a5ea79ec83619de4bf84943a74104b8b2aae62168d1f4e70af125e47521a046"
+      "bytes": 345348,
+      "sha256": "e68c6e9b7b2bfa73c1a2825ddbc5996e2f73c87e5a8eb7dbca45ca4b479b7630"
     },
     {
       "file": "kit/ribbon.card.webp",
