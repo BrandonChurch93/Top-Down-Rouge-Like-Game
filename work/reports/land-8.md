@@ -90,7 +90,8 @@ Written Dec 10, 2026, 8:04 AM MT (clock read).
   named them, the files not read by him yet; a thing to mend would come as one line and does not hold the
   hand-in).
 - THE ONE NOT HELD of piece 2 (l.318 of formation.ts) is named to the keeper as a row (7:57 AM MT), by ld8y:
-  his O2696, mine. The enemies' builder read the door's lines at 8:04 AM MT: nothing to mend, his yes
+  his O2696, mine. CLOSED at 8:33 AM MT: the mutant is the same program (see piece 2, mended), no test owed;
+  the keeper and the floors builder are told. The enemies' builder read the door's lines at 8:04 AM MT: nothing to mend, his yes
   stands unqualified (STATED by him; my tests not run by him).
 
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
@@ -211,9 +212,13 @@ file). Every sweep ran alone on the machine, nothing beside it.
   - 3 need the world's tick 0: l.451 and l.516 (a giant's axis given on tick 0), l.673 (a body first in view
     on tick 0).
   - 2 are a tie of two bodies of one file level on its bearing: l.654, l.655 (the file's first and last).
-  - 1 is NOT HELD and I did not pin it: l.318, the owner's guard of `lanesInPlay` (`o.id === but ||` made
-    `&&`): it differs only for a body in a pattern that is neither the enemies' nor a giant. UNKNOWN whether
-    any hand of the game makes one; `formationInPlay`'s same guard is held.
+  - 1 is the same program in the module's own order (MENDED Dec 10, 2026, 8:40 AM MT: I first wrote it NOT
+    HELD with an UNKNOWN, and that was wrong; the keeper's O2696, read by the floors builder at 8:32 AM MT
+    and by me): l.318, the guard of `lanesInPlay` (`o.id === but ||` made `&&`). It could differ in two
+    places and does in neither. A body neither the enemies' nor a giant: `gridPart` answers null for it
+    (l.154), so the line's last word skips it. The asker itself: both callers set `note.at = -1` before
+    they ask (l.404 before l.415, l.453 before l.456) and `inPattern` is false for `note.at < 0` (l.291).
+    No test is owed. `formationInPlay`'s same guard is held.
 
 MEASURED after the tests were written, each alone: `npx tsc --noEmit` 7:28:15 to 7:28:37 AM MT, exit 1, 105
 lines, 0 outside `tests/world/effects` (as on main); the eight formation files with the scanners
