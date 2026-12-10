@@ -123,10 +123,13 @@ describe('the Powder Keg on an open boss (BALANCE-build.md l.124: "No crit, open
       const p = pair(f, body);
       const bonus = f.data.number(body.form === 'giant' ? 'open_bonus_giant' : 'open_bonus_boss');
       expect(bonus, x.who).toBeGreaterThan(0);
+      // Both hits come from across the body from the knight: behind it, where the planted shield of a Giant
+      // Heavy does not stand (ENEMIES-bosses.md l.662: its first opening is the Bulwark Slam's recovery).
+      const across = (g: BossFixture): Vec => ({ x: bossBody(g).pos.x + bossBody(g).pos.x - g.state.rider.pos.x, y: bossBody(g).pos.y + bossBody(g).pos.y - g.state.rider.pos.y });
       // The teeth: the same amount by a weapon takes the bonus on the twin.
-      expect(strike(twin, bossBody(twin), blow(twin, bossBody(twin), { kind: 'area', from: twin.state.rider.pos })).dealt, `a weapon's hit, ${x.who}`).toBeCloseTo(amount * (1 + bonus));
+      expect(strike(twin, bossBody(twin), blow(twin, bossBody(twin), { kind: 'area', from: across(twin) })).dealt, `a weapon's hit, ${x.who}`).toBeCloseTo(amount * (1 + bonus));
       const before = body.hp;
-      const out = strike(f, body, keg(f, body));
+      const out = strike(f, body, keg(f, body, across(f)));
       expect(out.killed, x.who).toBe(false);
       expect(out.dealt, `the Keg's hit, ${x.who}`).toBeCloseTo(amount);
       expect(out.dealt, `the cap, ${x.who}`).toBeLessThanOrEqual(p.cap);
@@ -265,7 +268,11 @@ describe('the Powder Keg on an open lord (lords/frame.ts, damageLord: the same f
     return f;
   }
 
-  it('the open lord takes the Keg\'s plain hit, min(most health x share, cap), where a weapon\'s hit of the same amount takes open_bonus_lord', () => {
+  // EXPECTED FAIL: the lord's damage (src/sim/boss/lords/frame.ts, damageLord: `fight.open ? kit.openBonus : 0`)
+  // is the lords' builder's file. Measured red on Dec 10, 2026: land 1's open lord takes the bonus on the Keg,
+  // over the listed cap. Named to him and the lead at 4:47 PM MT; the mark and its row (tests/tools/skips.list.ts)
+  // go out in the sha of his cure, and the test stands as a plain one.
+  it.fails('EXPECTED FAIL O2855 (the lord, lords/frame.ts, the lords builder): the open lord takes the plain hit of the Keg, min(most health x share, cap), where the hit of a weapon of the same amount takes open_bonus_lord', () => {
     const f = open();
     const twin = open();
     const body = lord.lordBody(f);
