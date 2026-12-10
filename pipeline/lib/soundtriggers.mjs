@@ -75,7 +75,7 @@ function readCoverage(coverage) {
 
 /**
  * made: { cues, cueOrder, cueProv, musicOrder, catalogue (groups), weapons, fusions, kitCards ({cards, order}),
- *         lands (levels.json), firstRun }
+ *         lands (levels.json), firstRun, ..., unlocks (views.unlocks: what gives each mount) }
  */
 export function readSoundTriggers(made, coverage, where) {
   const { cues, cueOrder } = made;
@@ -115,6 +115,9 @@ export function readSoundTriggers(made, coverage, where) {
   const stable = made.catalogue[STABLE], armoury = made.catalogue[ARMOURY];
   if (!stable || !armoury) throw new SoundTriggerError(`The catalogue holds no group "${STABLE}" or "${ARMOURY}"`);
   const mountOf = (shown) => stable.order.find((id) => plain(stable.items[id]['Shown name'].raw) === plain(shown));
+  // What gives each mount (views.unlocks): a land's lord, or nothing (the mount of the start).
+  const locks = made.unlocks?.locks;
+  if (!locks) throw new SoundTriggerError('The unlocks (views.unlocks) were not handed to the reader: which mounts a land gives is read from them');
   const weaponIds = new Set([...Object.keys(made.weapons), ...Object.values(made.weapons).map((w) => w.armoury['Evolved ID']).filter(Boolean), ...Object.keys(made.fusions)]);
 
   // Each weapon's element and evolved id, from the weapon table of the systems file.
@@ -350,7 +353,13 @@ export function readSoundTriggers(made, coverage, where) {
       if (voice) {
         const mount = mountOf(voice[1]);
         if (!mount) throw new SoundTriggerError(`${id}: "${voice[1]}" is no mount of the Stable`);
-        say('the voice of a mount: its death moment, its reveal and its pick in the Stable', 'plays_when', [pair('runEnded.mount', key('death', mount)), pair('app.mountWon', mount), pair('app.stablePick', mount)]);
+        // O2601 (the lead's ruling pm179, Dec 10, 2026): the reveal is paired only for a mount a land gives. The
+        // mount of the start is given by no land (views.unlocks, its row of pipeline/unlocks.where.tsv), the
+        // screen of the mount won is never shown for it, and a pair of it could never be sent.
+        const lock = locks[mount];
+        if (!lock) throw new SoundTriggerError(`${id}: the unlocks (views.unlocks) hold no row of ${mount}`);
+        if (lock.land === null) say('the voice of a mount no land gives: its death moment and its pick in the Stable (it has no reveal)', 'plays_when', [pair('runEnded.mount', key('death', mount)), pair('app.stablePick', mount)]);
+        else say('the voice of a mount: its death moment, its reveal and its pick in the Stable', 'plays_when', [pair('runEnded.mount', key('death', mount)), pair('app.mountWon', mount), pair('app.stablePick', mount)]);
       } else {
         const mounts = mine().map((m) => mountOf(m.thing)).filter(Boolean);
         if (mounts.length > 0) say('a gait loop: the mounts the plan\'s map names for the row', 'name', each('riderMoved.mount', mounts));

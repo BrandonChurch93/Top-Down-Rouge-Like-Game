@@ -11,7 +11,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { BACK, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
-import { REVIEW_LINE, REVIEW_LINE_STAND_IN, REVIEW_MAIN, REVIEW_NAME, reviewDoor, zoomControl } from '../../src/app/review-door';
+import { REVIEW_LINE, REVIEW_MAIN, REVIEW_NAME, reviewDoor, zoomControl } from '../../src/app/review-door';
 import type { ReviewDoor } from '../../src/app/review-door';
 import { ROADS } from '../../src/app/roads';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
@@ -28,7 +28,7 @@ import { LAND_REFUSED } from '../../src/ui/land-refused';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
 import { designBox, textScales } from '../../src/ui/window-rule';
-import { hasWords, words } from '../../src/ui/words';
+import { words } from '../../src/ui/words';
 import { packOf } from '../../src/world/index';
 import { PACKS } from '../../src/world/sheets/load';
 import rules from '../../src/data/ui/rules.json';
@@ -243,7 +243,7 @@ const hits = (a: Box, b: Box): boolean => a[X] < b[X] + b[W] && b[X] < a[X] + a[
 const FLOATS = rules.floating_parts as readonly string[];
 const floats = (el: LayoutElement): boolean => (el.part !== undefined && FLOATS.includes(el.part)) || (el.children ?? []).some(floats);
 const shapes = rules.shapes as unknown as Record<string, { gap_min: number; label_min: number }>;
-const said = hasWords(REVIEW_LINE) ? words(REVIEW_LINE) : REVIEW_LINE_STAND_IN;
+const said = words(REVIEW_LINE);
 /** Every box of a file that holds words or takes a press, in the file's own units, with the name that leads to it; but the two the door laid. */
 function worded(file: LayoutFile): { who: string; box: Box }[] {
   const out: { who: string; box: Box }[] = [];

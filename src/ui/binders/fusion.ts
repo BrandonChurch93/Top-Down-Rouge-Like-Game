@@ -18,6 +18,7 @@ import { chestOf } from './chest';
 import { madeChange } from './evolution';
 import { bindChange, changeName } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['fusion'] as const;
 
@@ -131,6 +132,10 @@ function bindSlots(card: LayoutElement, after: readonly Carried[]): void {
 }
 
 export const bind: Binder = (elements, { state }) => {
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), before all else, so that a file shown with no
+  // run on hand wears it too.
+  layPointedRules(elements);
   if (state === null) return;
   bindHud(elements, state);
   const change = fusionOf(state);

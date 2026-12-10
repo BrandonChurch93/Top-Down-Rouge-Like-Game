@@ -71,9 +71,10 @@ export const REACH = {
   /** The band's layers (none stronger than a thirtieth, as the fill's; 12 before the fill stood at 0.5). */
   bandLayers: 24,
   /**
-   * The band's two sides and its far end: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the
+   * The band's two sides and its two ends: the layers go evenly from the lane's whole width down to this share less of it, and each is shorter at the
    * far end by the same share of the lane's half width, and no longer than the lane's round end allows at its width (MEASURED on the drawn stills of
-   * Dec 6, 2026, 2:40 PM MT: 378 and 335 px of the band lay outside the rules' lane at the two corners of its far end; 0 since).
+   * Dec 6, 2026, 2:40 PM MT: 378 and 335 px of the band lay outside the rules' lane at the two corners of its far end; 0 since). Since Dec 10, 2026
+   * each begins after the near end by the same share too (layBand): no ruled line at his hooves.
    */
   bandSoft: 0.5,
   /**
@@ -227,7 +228,12 @@ export function lanceBand(ready: () => boolean): WorldPainter {
   };
 }
 
-/** The lane of `item` (its two ends, its half width) as a pale band of the strength `whole`, from its near end as far as `out` along it: the layers of lanceBand. */
+/**
+ * The lane of `item` (its two ends, its half width) as a pale band of the strength `whole`, from its near end as far as `out` along it: the layers of
+ * lanceBand. Each layer is narrower by its share of REACH.bandSoft and shorter by the same length AT BOTH ENDS: the widest begins on the lane's near
+ * end, the others after it, evenly (SEEN on the game's stills of Dec 10, 2026, the Lance's plain thrust: with every layer begun on the near end "a
+ * pale square patch with a hard upright edge" stood at the hooves, and a kept band's near end stands in the open once he has ridden on).
+ */
 function layBand(item: WorldItem, sink: WorldSink, whole: number, out: number): void {
   const dx = item.x2 - item.x, dy = item.y2 - item.y;
   const lane = Math.hypot(dx, dy);
@@ -240,9 +246,13 @@ function layBand(item: WorldItem, sink: WorldSink, whole: number, out: number): 
     const less = n > 1 ? (REACH.bandSoft * i) / (n - 1) : 0;
     // no paint outside the rules' lane: the lane ends round, so a layer's far corners stand on the round end or before it
     const wide = 1 - less;
-    const long = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
+    const far = Math.min(out - item.size * less, lane + item.size * Math.sqrt(Math.max(0, 1 - wide * wide)));
+    // no ruled line at his hooves: a layer begins as far after the lane's near end as its side lies in from the lane's side, so no two begin on one line
+    const near = item.size * less;
+    const long = far - near;
     if (!(long > 0)) continue;
-    sink.add('box', item.x + (ux * long) / 2, item.y + (uy * long) / 2, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
+    const mid = near + long / 2;
+    sink.add('box', item.x + ux * mid, item.y + uy * mid, long, item.size * 2 * (1 - less), rot, REACH.colour, a);
   }
 }
 
