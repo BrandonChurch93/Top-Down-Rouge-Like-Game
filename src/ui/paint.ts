@@ -579,10 +579,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (queue === null) { begin(); next(); }
     return round;
   };
+  /** The rows `bring` asks for now (`Kit.toBring`): those skipped by the cut that are neither held, on their way nor failed. */
+  const toBring = (): string[] => io === null || io.keep === undefined ? [] : skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
   const bring = (): Promise<void> => {
     if (io === null || io.keep === undefined) return Promise.resolve();
     const keep = (address: string): Promise<void> => io.keep!(address).catch(() => undefined);
-    const list = skipped.filter((address) => !textures.has(address) && !coming.has(address) && !faults.includes(address));
+    const list = toBring();
     return new Promise<void>((done) => {
       let flying = 0;
       let reachedOf = 0;
@@ -756,7 +758,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**

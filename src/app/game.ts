@@ -623,7 +623,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     calmTold = on;
   };
   // Every step of a ride is told to the door to the painted world: at a level's first the next level is fetched ahead (src/app/world.ts `stepped`).
-  // WHEN the menus' bytes and the level after are asked of the net is said by src/app/ride-fetch.ts (`fetches`).
+  // WHEN the menus' bytes and the level after are asked of the net is said by src/app/ride-fetch.ts (`fetches`):
+  // the bytes at the first step, the level after at the first step after they have come (O1666); with no row
+  // to bring, both at the first step.
   const fetches = rideFetch(kit);
   core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
