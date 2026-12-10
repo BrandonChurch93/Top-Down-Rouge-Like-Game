@@ -1,0 +1,91 @@
+KIT 120 (B), THE RED BEFORE THE CURE. Run at 2:30 PM MT Dec 9, 2026 (the machine's clock), on 604fd172bb (KIT 120 (A) over main 988badfcc1f3260a6bc346f61221a67cef699955) with the new test file alone over it: no script, no picture and no row of the bare ribbon in the tree.
+Command: npx vitest run tests/world/kit/ui_kit.bare.test.ts . The output word for word, the colour codes taken out:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.bare.test.ts (5 tests | 5 failed) 47ms
+   ❯ the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) (5)
+     × builds with no fault; the row is a plate of the tall ribbon's size, caps and take, a working picture, not approved 17ms
+     × ships the script's picture byte for byte 1ms
+     × NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, it is of the menus, and the table of a ride's base does not name it 1ms
+     × its face is measured on its own picture: nearer the rim than the tall ribbon's at both ends, the tall ribbon's up and down 0ms
+     × the kit's own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > builds with no fault; the row is a plate of the tall ribbon's size, caps and take, a working picture, not approved
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bare.test.ts:43:17
+     41|     const tall = parts[TALL]!;
+     42|     expect(tall).toBeDefined();
+     43|     expect(row).toBeDefined();
+       |                 ^
+     44|     expect(row.kind).toBe('plate');
+     45|     expect(row.status).toBe('not approved');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > ships the script's picture byte for byte
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bare.test.ts:54:17
+     52|   it('ships the script\'s picture byte for byte', () => {
+     53|     const row = parts[BARE]!;
+     54|     expect(row).toBeDefined();
+       |                 ^
+     55|     expect(binds[BARE]!.piece).toBe(`${FOLDER}/${BARE}.webp`);
+     56|     expect(Buffer.from(made.files.get(row.file)!).equals(readFileSync(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, it is of the menus, and the table of a ride's base does not name it
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bare.test.ts:63:17
+     61|   it('NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, i…
+     62|     const row = parts[BARE]!;
+     63|     expect(row).toBeDefined();
+       |                 ^
+     64|     expect((LAID_BY_CODE as Record<string, { screens: string[]; what?:…
+     65|     expect(row.awaited_by).toEqual(['chest']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > its face is measured on its own picture: nearer the rim than the tall ribbon's at both ends, the tall ribbon's up and down
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bare.test.ts:77:17
+     75|     const row = parts[BARE]!;
+     76|     const tall = parts[TALL]!;
+     77|     expect(row).toBeDefined();
+       |                 ^
+     78|     expect(row.face).toBeDefined();
+     79|     const [left, top, right, bottom] = row.face!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.bare.test.ts > the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) > the kit's own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers
+AssertionError: python3: can't open file '/home/user/workspace/dusk-knight/assets-src/ui-kit/bare/make.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/world/kit/ui_kit.bare.test.ts:90:54
+     88|   it.skipIf(!pillow)('the kit\'s own script finds the picture what the…
+     89|     const ran = spawnSync('python3', [join(ROOT, SRC, FOLDER, 'make.py…
+     90|     expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+       |                                                      ^
+     91|     expect(ran.stdout).toContain('free studs left: 0');
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  21:29:54
+   Duration  13.35s (import 98%, transform 1%)
+
+exit 1

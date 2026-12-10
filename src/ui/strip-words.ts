@@ -1486,6 +1486,8 @@ export interface PlateWords {
   ends(item: Item): { left: number; right: number } | null;
   /** A frame of the kit as laid, up and down: its painted face inside its band (src/ui/frame-faces.json); null where the table does not tell it. */
   frame?(item: Item): { top: number; foot: number } | null;
+  /** A switch's track (the piece a toggle is drawn on, its knob lying in it). */
+  toggle?(item: Item): boolean;
   /** A picture of the kit as laid, up and down: the rows its whole picture is drawn on in its box; null where it is not laid whole. */
   rows?(item: Item): { top: number; foot: number } | null;
   /** How wide a word stands on one line, its letters with the picture beside it and their gap (the breaker's measure); null where the measure is not told. */
@@ -1823,7 +1825,25 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       const high = (by: number): number => (lit.last - (last + by - 1) - (first + by - Math.round(caps) - lit.first)) / HALF;
       let up = dy;
       while (short(up) && first + up - unit - Math.round(caps) >= lit.first && high(up - unit) < TOO_HIGH_ROWS) up -= unit;
-      if (!short(up)) dy = up;
+      // THE LIFT FOR A TAIL IS CAPPED AT 2 PX (`TAIL_LIFT_MOST_PX`; ruling (B) of the words rule, the lead, Dec 7, 2026): the block rises for its tail only where the
+      // middle of its ink, the upper word's capitals' top to the lower word's line, then stands no more than that over the middle of the face. On a plate tall enough for
+      // two lines and a tail by the bound above, where the rise is farther (a point of the sideways phone is 3 px: the menu's gold button of two lines stood 2.1 px over
+      // the middle by this sum, 2.5 on the built page; row O2130, the third piece), THE BLOCK CLOSES FROM BELOW INSTEAD: the lower word alone comes up a point at a time
+      // until its tail keeps its rows, half as far over the middle, as long as the lines keep between them the room of the upper line's deepest tail and 2 rows (the
+      // room the block of a stat keeps, above). Where neither is had the block keeps the middle (listed by the test).
+      const over = (by: number): number => (face.top + face.foot) / HALF - (first - caps + last) / HALF - by;
+      if (!short(up) && over(up) <= TAIL_LIFT_MOST_PX + FILL_HAIR_PX) dy = up;
+      else if (!short(up)) {
+        const under = capsOf(lower.sizePx, lower.weight);
+        const least = (deepTail(upper.sizePx, upper.weight) ?? 0) + TAIL_CLEAR_PX;
+        let close = 0;
+        while (under !== null && short(dy - close) && last - close - unit - under - first >= least && over(dy - (close + unit) / HALF) <= TAIL_LIFT_MOST_PX + FILL_HAIR_PX) close += unit;
+        if (close > 0 && !short(dy - close)) {
+          if (dy !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy };
+          lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+          continue;
+        }
+      }
     }
     if (dy === 0) continue;
     upper.rect = { ...upper.rect, y: upper.rect.y + dy };
@@ -2105,6 +2125,46 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     if (!told || base > knobTop + TAIL_CLEAR_PX || knobTop - face.top < base - top) continue;
     const dy = (face.top + knobTop) / HALF - (top + base) / HALF;
     if (dy !== 0) for (const word of words) shift(word, dy);
+  }
+  // THE LABEL OF A ROW OVER ITS SWITCH STANDS SO THAT THE GROUP, THE LABEL WITH THE SWITCH, IS IN THE MIDDLE OF THE ROW'S PAINTED FACE (the lead's ruling of Dec 9, 2026,
+  // 6:47 AM MT: "The lines and a picture that stands over them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; row O2130,
+  // piece 1). MEASURED on the built page of 230a272bf over main 988badfcc, Dec 9, 2026, 11:44 AM MT (upright phone, Settings, Text 125 and 150): a toggle's row whose
+  // label takes a line of its own over its value and its switch stood 2.2 to 2.7 px HIGH, read as the check reads a group (tests/ui/words-middle.mjs: the body from the
+  // first line's capitals' top to the picture's foot by its box, or to the last baseline where that is lower). THE ROW: a frame whose painted face the kit tells
+  // (`frame`), no plate. THE SWITCH: the one track of a toggle on the row (`toggle`), every other piece of the row lying in it (its knob). THE LABEL: every word of the
+  // row that stands wholly over the switch's top, each laid by its capitals or a block laid by its ink; every other word of the row stands on the switch's own rows
+  // (its value, beside it). Only the label is moved, as far as sets the middle of the body on the middle of the face: the switch and its value stay, so no control
+  // moves under a finger. Left as laid: a row with another piece on it, a word neither over the switch nor on its rows, a label the move would bring onto the
+  // switch's rows or over the face's top.
+  for (const on of count.keys()) {
+    const row = items[on]!;
+    if (row.kind === 'text' || isPlate(row)) continue;
+    const face = kit.frame?.(row) ?? null;
+    if (face === null) continue;
+    const onRow = (r: Rect): boolean => { const at = midOf(r); return at.x >= row.rect.x && at.x <= row.rect.x + row.rect.width && at.y >= row.rect.y && at.y <= row.rect.y + row.rect.height; };
+    const pieces = items.filter((p, i) => i > on && p.kind !== 'text' && p.piece !== undefined && p.alpha > 0 && onRow(p.rect));
+    const tracks = pieces.filter((p) => kit.toggle?.(p) === true);
+    const track = tracks[0];
+    if (track === undefined || tracks.length !== 1 || !pieces.every((p) => p === track || inside(p.rect, track.rect))) continue;
+    const [trackTop, trackFoot] = [track.rect.y, track.rect.y + track.rect.height];
+    const words = items.filter((it, i): it is Text => it.kind === 'text' && it.alpha > 0 && stands[i] === on);
+    const over: Text[] = [];
+    let [head, base, foot] = [Infinity, -Infinity, trackFoot];
+    let told = true;
+    for (const word of words) {
+      const block = blocks.get(word);
+      const high = block?.ink ?? (word.caps === true || back.has(word) ? capsOf(word.sizePx, word.weight) : null);
+      if (high === null || asLaid.has(word) || (block === undefined && (word.told?.length ?? 1) > 1)) { told = false; break; }
+      const mid = midOf(word.rect).y - (block?.over ?? 0);
+      const [top, line] = [mid - high / HALF, mid + high / HALF];
+      if (line <= trackTop + TAIL_CLEAR_PX) { over.push(word); [head, base] = [Math.min(head, top), Math.max(base, line)]; }
+      else if (top >= trackTop - TAIL_CLEAR_PX && line <= trackFoot + TAIL_CLEAR_PX) foot = Math.max(foot, line);
+      else { told = false; break; }
+    }
+    if (!told || over.length === 0) continue;
+    const dy = face.top + face.foot - (head + foot);
+    if (dy === 0 || base + dy > trackTop + TAIL_CLEAR_PX || head + dy < face.top) continue;
+    for (const word of over) shift(word, dy);
   }
   // THE LIFT FOR A TAIL, OF A WORD GIVEN ITS MARK BACK (the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT: "the lift for a tail is capped at 2 px. One plate one line stays ... A tail
   // that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as a row of the kit ..., not lifted further"): such a word of one line that holds a tail, the

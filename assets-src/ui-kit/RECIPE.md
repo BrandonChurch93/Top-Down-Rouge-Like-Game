@@ -2,6 +2,52 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 120: THE MENU LANDSCAPE BEHIND SETTINGS AND THE SAVE'S SCREENS, AND THE CHEST'S RIBBON WITH NO RIVETS (written 2:43 PM MT by the clock, Dec 9, 2026); nothing generated, no take made, no model called, no call of a picture tool, no pixel painted by hand; (B) IS A WORKING PICTURE, NOT APPROVED
+
+The lead, Dec 9, 2026, 2:15 PM MT, on the look sample's lines settings.170 and chest.282 (the second screens helper's ask of 2:09 PM MT): "(A) settings.170: YES as you pick it, the painting held for the moments opened from a menu alone, so that the holds of a ride do not grow ... over a ride no painting is laid and none is loaded. For the save notices you apply the same by the plans rows ... A failing test first, and in the same sha the proof that the base table of a ride has not moved (128 files, 57,450,572 B by your count). (B) chest.282: YES, a working picture by script, marked not approved, no generated take ... the sheet rides in your piece, you and the screens helper who lays the ribbon decide between you ... It stays a working look under the guard until Brandon approves the look sample."
+
+### (A) The ground of the menu landscape stands for the Title's painting of its file's family
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120 the kit knows no ground of the menu landscape behind Settings and the save's screens, 5 failed of 7 on 988badfc, before the cure.txt` (tests/world/kit/ui_kit.landscape.test.ts as it stands).
+
+WHAT THE FILES HOLD (read on main 988badfc): the placeholder `PLACEHOLDER ART OWED: the kept menu landscape, W x H px` on settings, delete_save, import_save and save_notices, the size the px of the family's reference window, and the same words with no size on remap_keys. The plan makes it the Title's painting (game-plan/SCREENS-menus.md l.496: "Title, Settings and save states | Use the kept menu landscape").
+
+WHAT IS MADE, by code alone: `pipeline/art/ui_kit.mjs` gains `LANDSCAPE_AT`, `landscapeAt(family)`, `LANDSCAPE_STOOD_FOR` (the four sized names, each to `art.title.<family>`; no size typed: `pt` times `px_per_pt` of src/data/ui/rules.json `shapes`), `isLandscape(e)` and `stoodFor(e, shape)`, which the register's two walks and `holdsOf` read with the file's own `shape` (the name with no size stands for the painting of that family). IT IS A LIST OF ITS OWN: tests/app/title-art.test.ts holds the app's list equal to `TITLE_STOOD_FOR`, so the ground is in neither that list nor `EVERY_STOOD_FOR`.
+
+THE RULE OF THE HOLD (`holdsOf`): the ground is ASKED (the rows `art.title.<family>` gain delete_save, import_save, remap_keys and settings in `asked_by`; save_notices asked them already by the Title's placeholder) and NEVER HELD BY A RIDE. The plan's rows: game-plan/rulings/LR508.md (2)(a), "Opened from a menu it stands on the menu landscape under black 60%; opened from Pause on the stopped run under black 75%, Pause not drawn" (Settings, and Remap keys and Credits opened from it); for the save's notices game-plan/GAME-PLAN-exact-rules.md l.131, H7, "it is not drawn over live play (LR408)", and over a prompt of a ride the ride stands under it. So the four paintings stay `menus`. `pipeline/art/ui_kit.base_table.mjs` reads no ground, by the same rule, and says so.
+
+THE PROOF THAT A RIDE'S BASE HAS NOT MOVED (MEASURED): after (A) alone, `node pipeline/art/ui_kit.base_table.mjs` wrote BASE-TABLE.md byte for byte as main 988badfc holds it (sha256 `a3e162c5403484e0fc198e1676fa717943e8bfe26f909c8aca642373c80a6cc8`; 128 files, 57,450,572 B loaded). The pack after (A): 253 parts on 251 pictures, 256 files, 28,315,498 B (352 B more, all of the register). THE TRIAL BEFORE (thrown away): the same names set plainly into `TITLE_STOOD_FOR` moved the four paintings to `run` and the base to 132 files, 93,810,764 B.
+
+WHAT THE APP MUST HOLD ON ITS SIDE, said to the screens app builder at 2:40 PM MT: over a ride no painter asks the row; one that did would show the plate of a missing piece.
+
+### (B) `section.strip.iron.tall.bare`, the chest's ribbon with no rivets
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 120 the kit holds no ribbon with no rivets for the chest, 5 failed of 5 on 604fd172, before the cure.txt` (tests/world/kit/ui_kit.bare.test.ts; one line of it was turned in the cure and is said in the commit: the table of a ride's base names the file on its list of what is let go, and nowhere else).
+
+WHAT IS MADE, by code alone, in this order:
+
+1. `python3 assets-src/ui-kit/bare/make.py` (numbers: `bare/bare.json`, each the tall ribbon's own word of tall/ribbon.json): the tall chest ribbon (`tall/section.strip.iron.tall.webp`, sha256 `0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63`, the kind the composer draws on the chest: src/ui/tail-plates.json `tall`) with the field 400 columns nearer the middle, in its own rows, laid over each stud and its shade, joined along the cut on which the two differ least (tall/ribbon.py `cut`, `laid`: the tall ribbon's own first step). MEASURED by the make: 14,473 px moved, 13,116 px of another colour than they were, none outside the two ends, no alpha; the cuts part 752 pairs of neighbours, mean step 4.88 levels (the field's own neighbours: 4.51); free studs left: 0.
+2. `assets-src/ui-kit/binds.json`: the row, piece `bare/section.strip.iron.tall.bare.webp`, the tall ribbon's take and caps, kind plate, `not approved`. `pipeline/art/ui_kit.mjs`: a row of `LAID_BY_CODE` (screen chest) and a row of `NOT_DRAWN_YET` (no code lays it; it is of the menus until the rev that lays it, and is taken off the list IN THAT REV).
+3. `faces/faces.json` and `faces/insets.json`: the name under `asked`, then `python3 assets-src/ui-kit/faces/make.py` and `faces/inset.py`: face [49, 22, 49, 24] (the tall ribbon's: [97, 22, 97, 24]; with no stud the face begins at the rim's shade), flat face inset [38, 37] (the tall ribbon's own).
+4. `node pipeline/art/ui_kit.mjs --take`, then THE PACK, a commit of its own: 254 parts on 252 pictures, 257 files, 28,781,775 B.
+5. `node pipeline/art/ui_kit.base_table.mjs`: 128 files, 57,450,572 B loaded, AS BEFORE; two lines of BASE-TABLE.md move and one is new (the list of what is let go: 6 files, 4,837,852 B to 7 files, 6,582,172 B; 123 to 124 pictures not of a run). `python3 assets-src/ui-kit/owed/make.py`; `python3 tests/ui/fit/part-edges.py` (233 parts; no hand in src/ui/part-edges.json).
+6. `python3 assets-src/ui-kit/proof_bare_ribbon.py <main>`: the sheet under proof/. It proves, before it writes, that the two pictures differ (13,116 px; 6,416 at the left end, 6,700 at the right), that none differs outside the ends it shows at 300 percent, and that no alpha differs.
+
+| File | sha256 | B |
+|---|---|---|
+| `assets-src/ui-kit/bare/section.strip.iron.tall.bare.webp` (shipped byte for byte as `public/assets/ui/kit/section.strip.iron.tall.bare.webp`) | `6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9` | 463,688 |
+| `assets-src/ui-kit/bare/make.py` | `2b99cf33b879478ab7062150d34c001dbd621fe3b09adb5aa36bf4dacc720503` | 8,209 |
+| `assets-src/ui-kit/bare/bare.json` | `f190c9b0c5ab778c47d433b384d36d92489f49e3022af9685a2020af89c13731` | 1,220 |
+| `assets-src/ui-kit/proof/Dusk Knight - the chest ribbon with no rivets beside the tall ribbon, each whole and both ends at 300 percent, not approved, no still of the game, main 988badfc - 1976x2280.png` | `715719d5498c89716f3fed55e045879783767b1dc303052a1bb9d0cecf113075` | 1,923,904 |
+
+THE COST: as a file 463,688 B; loaded 1896 x 230 x 4 = 1,744,320 B, in no ride today (hold `menus`). WHEN IT IS LAID a ride's base grows by that file, and the tall ribbon with its rivets stays held as long as teach_captions draws it (STATED: worked out from the table, no ride measured with it).
+
+NOT A STILL OF THE GAME: no code lays the ribbon, so no window of the game shows it and the sheet shows the two pictures alone. The four windows come with the rev that lays it.
+
+NO TEST OF npm test holds that the picture is what the tall ribbon gives now where python3 has no Pillow: `python3 assets-src/ui-kit/bare/make.py --check` does, and it is in my list before every hand-in.
+
+NOT WRITTEN BY ME: a row of ASSETS.md (the lead's pen); the files and their sha256 are the table above.
+
 ## KIT 118: THE SIX LAND BADGES OF THE FOUND WEAPONS OF LA2 TO LA7 (written 5:49 AM MT by the clock, Dec 8, 2026); nothing generated, no take made, no model called, no call of a picture tool, no pixel painted by hand; WORKING PICTURES, NOT APPROVED
 
 The lead, Dec 8, 2026, 4:39 AM MT: "SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... he mends the lane by the schedule and builds against THESE NAMES, ruled now: icon.land_badge.snare (LA2), icon.land_badge.mire (LA3), icon.land_badge.hatchet (LA4), icon.land_badge.glaive (LA5), icon.land_badge.ray (LA6), icon.land_badge.falcon (LA7). YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved; a sheet of the eight side by side at true size on a seal, with your own faults under it; rows in kit/ASSETS.md asked of me by one line."
