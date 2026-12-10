@@ -1,3 +1,82 @@
+## Dec 10, 2026, 7:42 AM MT: ROW O2452 OF THE KEEPER'S LIST (THE IDLE RULE): A LORD'S HELD HELPER AGAINST THE MOUNT: WEIGHED, LEFT AS BUILT BY MY PICK, HELD BY A TEST
+
+Branch `agent/rider-field-rows`, over 9f86f7b4b763490da99099ba95f6a913683e403e (RiderFieldSweep, taken by the lead
+6:46 AM), main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The order: the lead's 6:46 AM, "the
+next row of the list of the keeper ... that waits on nothing". The list read: rev 243 at c93e035e.
+Paths of mine since 9f86f7b4 (MEASURED, `git diff --cached --name-status` before the commit):
+M src/sim/rider/stand.ts (ten lines of a comment at `standOf`, no rule moved); A tests/sim/rider/lord-helper-stand.test.ts
+(11 tests); this report. Code and test: c7d2c3b9565387e54a2d06e070b49adbb7dd3b25.
+WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+My own 13 rows wait each on another (Brandon, the lead, a land, an owner) or are closed by a pick. Of the other
+units: O1988 asked of the second boss' builder and taken back by me, it is held on main already
+(tests/sim/boss/warlord-guards-way-out.test.ts; his word by mail this morning: the stale todo goes out in his next head);
+O2653 offered and answered NO by him (cured on his line). O2452 stands under no owner, names my file
+(`src/sim/rider/stand.ts`, `standOf`), and its finder, the lords' builder, calls it the rider's: mine by rule 24 (1).
+
+### The row and the plan
+
+`game-plan/ENEMIES-lords.md` l.41: "Helpers: All are the land's base regulars ... Outside that window helpers never
+attack, deal contact damage or block the rider's escape." The finder (his mails of Dec 9, 6:11 and 6:59 PM MT):
+"standOf reads the body's form and health class and no helper's window, so a held helper slows or turns the mount as
+any regular of its class." True as read: the first two verbs are the lords' frame's (`Enemy.holdAttackUntil`,
+`Enemy.harmlessUntil`), the third is read by nothing.
+
+### MEASURED on the real loop (lordRide of tests/sim/boss/lords/union-ride.ts, one gate struck, to the call)
+
+- The lords who call helpers, by the data: lands 1, 2 and 7. Their helpers as the loop makes them: land 1 the
+  Battering Rammer, class Medium; land 2 the Dire Wolf, Light; land 7 the Gloam Hound, Light. Each steps out held
+  back and harmless (`harmlessAt` true), and `standOf` answers `small` for each. NO lord calls a Heavy: none is slid
+  round, so "turns the mount" does not come about on the data as it stands. HELD by the new test.
+- A knight ridden at a held helper: over it his step is his full speed times `rider_small_crowd_mult`, his heading
+  whole. STATED of the real loop (a throwaway probe, not kept: the lord's own marks and body bear on him there);
+  HELD on the bed with the loop's own body and the loop's own fight laid in.
+
+### THE PICK, with its reason
+
+PICK (`src/sim/rider/stand.ts` at `standOf`; l.41 names no measure of "block"): LEFT AS BUILT. A held helper stands
+against the mount as the regular it is. Reasons: (1) l.41 itself calls them "the land's base regulars"; (2) every
+helper of the data is a small body, and the plan's own word for a small body's friction is that it can "never pin
+the rider" (`game-plan/BALANCE-feel.md` l.249): a share of his speed is no block; (3) the way-out probe reads the
+same `standOf`, so a way out is counted at the speed he truly has (way-out.ts); (4) it is the reading easiest to
+undo: nothing moves. TO UNDO (the other reading: no friction either): `standOf` answers `none` for a body of form
+`helper` while `harmlessAt` holds it and the fight's body is a Lord's; one line.
+The same pick is named twice (the code, and the head of the test that holds it): 1 pick, 2 marks.
+
+### The test: tests/sim/rider/lord-helper-stand.test.ts (11 tests)
+
+One for the data (the callers are more than one); for each calling land three: the real loop (each helper the data's
+body, no more than the cap, held back, harmless, `small`); the bed, over ONE held helper (speed and its part along
+his line equal to full speed times the crowd share on every tick until he is through it, nothing across his line, the
+way ridden equal to the sum, full speed on the tick after); the bed, over his lord's whole CAP at once (the crowd
+rule's share, never under `rider_small_crowd_floor`, not turned). One control: the same circle with the class word
+Heavy is slid round. No number of the game is typed.
+MEASURED that it holds the pick: with the other reading laid in `standOf` for a trial (not committed), 10 of the
+11 are red. MEASURED beside it, the same trial, 7:00:10 to 7:05:11 AM: 13 files of other owners green under the
+other reading (tests/sim/boss/lords/ ride-la1-10, ride-la2-10, ride-la7-10, lord-ride-by-play, helpers-pace,
+helpers-removed, helper-told-cut, helper-child, over-loop, way-out; tests/lands/la2/level-10-ride,
+tests/lands/la7/queen-helpers, fights-ride): so to undo the pick costs none of these. The whole list under the
+other reading: NOT RUN.
+
+### The gate, MEASURED alone (nothing beside it on this machine), on c7d2c3b9, tree 3456f75c, 7:06:20 to 7:41:39 AM MT
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 135 files passed,
+  2,568 tests passed and 1 expected fail, 0 failed, 0 skipped, 764.40 s.
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 rows of 149.
+- `node tools/replay.mjs`: 23 of 23 equal, exit 0; every end hash equal to the run on 9f86f7b4 (compared by script).
+- Disk: 12,585 MB free at the start, 12,583 MB at the end.
+NOT RUN: the whole list of every owner (`npm test`); `npm run bots`; the play proof.
+
+### NOT DONE and UNKNOWN
+
+- UNKNOWN: whether Brandon means by "block" that a held helper takes no speed at all. If so, the undo above.
+- NOT WEIGHED: the helpers of the role bosses (`game-plan/ENEMIES-bosses.md`); the row names the lords' line alone.
+- The count of the picks' tool on this tree (`node tools/picks.mjs --check`, read only): 3 marks not in the lead's
+  file: src/sim/field/solids.ts l.655 (of 86085590), src/sim/rider/stand.ts l.63 and the test's l.13 (this piece).
+
 ## Dec 10, 2026, 6:44 AM MT: THE SWEEP OF THE REST (batch X, the parts of my files no sweep had ridden), TESTS ALONE, ON MAIN 57b00891
 
 Branch `agent/rider-field-rows`, ONE head over 86085590550962257d7eba553d0691a3278d4cff (taken by the lead 4:53 AM
