@@ -121,6 +121,40 @@ describe('the touch stick as the page begins it today (the bed: kept by the cure
   });
 });
 
+describe('a finger that lands on the ride itself, after the screen and before the next step (the bed: kept by the cure)', () => {
+  it('is the stick as `begin` made it: its middle stays its landing and its slide leans, with a finger that waited or with none', () => {
+    for (const mode of [FLOATING, FIXED]) {
+      for (const waited of [false, true]) {
+        const stick = stickIn({ now: mode });
+        rideStep(stick, REST);
+        screenStep(stick);
+        if (waited) told(stick).waits?.(SECOND, OTHER.x, OTHER.y);
+        // The screen is gone; no step of the ride has run yet.
+        stick.begin(THUMB, LAND.x, LAND.y, REST);
+        stick.move(SLID.x, SLID.y);
+        rideStep(stick, REST);
+        expect(says(stick), `${mode}, a finger waited: ${waited}`).toEqual(landedAnew(mode, THUMB, LAND, REST, SLID));
+        rideStep(stick, REST);
+        expect(says(stick), `${mode}, a finger waited: ${waited}`).toEqual(landedAnew(mode, THUMB, LAND, REST, SLID));
+      }
+    }
+  });
+
+  it('and a thumb that held the stick through one screen, lifted on the ride and landed anew before a second screen is gone, is so too', () => {
+    const stick = stickIn({ now: FLOATING });
+    rideStep(stick, REST);
+    stick.begin(THUMB, LAND.x, LAND.y, REST);
+    screenStep(stick);
+    rideStep(stick, REST);
+    stick.end();
+    screenStep(stick);
+    stick.begin(THUMB, LAND.x, LAND.y, REST);
+    stick.move(SLID.x, SLID.y);
+    rideStep(stick, REST);
+    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, LAND, REST, SLID));
+  });
+});
+
 describe('A (O1874): a thumb that held the stick and still rests when the ride goes on', () => {
   it('floating: the middle is anew where the thumb rests, it leans nothing until it moves, and then leans from there', () => {
     const stick = stickIn({ now: FLOATING });
