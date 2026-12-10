@@ -100,6 +100,45 @@ the beat names its places in `at`, or the beat throws on its first tick. The sig
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
 
+
+## J2: ROW O2632, THE RUNNER GONE INSIDE THE RING'S LINE: READ, NOT A FAULT OF THE RULES AS THEY STAND; PASSED TO THE SCENE (written Dec 10, 2026, 4:36 AM MT)
+
+The keeper's row O2632 (his mail of 4:33 AM MT, Dec 10; OWED rev 240): on LA1.6 the Runner is gone while his
+middle is still inside the ring's line. Found by the floors' builder, `assets-src/walls-la1/proof/fifty-second-sheet.json`
+at dc113642 on `agent/floors_builder-lent` (read by me by the contents API, no fetch): ride A, the wide
+window, the Fox Plunder-Rider's fight: "his_middle_inside_the_rings_line_L" 0.604 on the last tick before he
+was gone, "the_radius_of_his_body_L" 0.8. STATED by him; no test of his holds it.
+
+WHAT I READ, on c780d347 (no test run, no code moved):
+- The rules take the Runner out on the tick his body stands at the ring's wall in his gate: `src/sim/boss/runner.ts`
+  l.264 (`gateStand`: the gate's point drawn in by the body's radius), l.1308 to l.1340 (the ride for the
+  gate; `through` sets `escaped`), `src/sim/boss/index.ts` l.3707 (`gotAway`, `leave`), which removes the body
+  as `faded` and sends `bossEscaped` with `pos`, "where the body left the ring". Held since 11311504 by
+  `tests/sim/boss/runner-gate-prop.test.ts` l.285 ("the gate's point drawn in by the body, and the ride ends on it").
+- The radius he stands by is the body's, `enemy_boss_body_radius_L` (BALANCE-feel.md l.499), not the hurt
+  radius `enemy_boss_hurt_radius_L` (l.500) that the sheet names: so the sheet's figure agrees with the rules
+  to a stride: his middle is one body radius inside the line when he is gone. It is the rule, not a slip of it.
+- It was my pick, said to the manager with the lock's questions (this file, "May a gate face a prop?": "the
+  Runner is gone on the tick it stands in its gate ... the frame takes the body out there, so a prop behind
+  the gate stops nothing; the scene fades it in the gate"), and BUILD-57 (c) ruled the lock on it. The reason
+  stands: the ground behind a gate may be a map's wall or a prop (the Bridge's gates face its walls, by that
+  same record, STATED there), so the rules cannot ride him on beyond the ring's line on every ground.
+
+WHAT A PLAYER SEES: the boar fades with his feet on the inside of the gate; the plan says "it rides through
+the gate and is gone" (ENEMIES-bosses.md l.543), and Land 4's card "darts through the gate" (game-plan/boss-cards/LA4-scorched-wastes.md l.193).
+
+PICK (ENEMIES-bosses.md l.543; rule 24): the rules stay; the cure is the look of the leaving, the scene's: a
+body removed `faded` on the tick of `bossEscaped` is carried on through the gap as it fades, along the line
+from the ring's middle through `bossEscaped.pos` (which is the gate's own line on a ground with no prop
+there), not along his last heading, which may lie aslant to the gap. No stored ride moves by it. The other
+way, the rules riding him on by his own length where the ground is free, is not built: it moves every stored
+ride in which a Runner gets away, gives two rules for one gate (free ground and the Bridge), and a moved
+stored ride is the lead's row. To undo the pick: the lead's word.
+Passed on: one line to the keeper, one to the scene's builder. If the scene needs a word of the contract for
+it (the way out said by the rules in place of reckoned), that is the contract's builder's and the lead's.
+NOT DONE by me: no ride of LA1.3 or LA1.6 made; whether LA1.3's Runner shows the same is not measured, but
+the rule is one for every Runner.
+
 ## J2: THE THREE ROWS AFTER THE HIT: the Queen's helpers keep out of her Feeding Reach (D4 of Land 3, row O2447); the Sand-Khan's trails stand among the fight's grounds (row O2238, asked by the marks' painter); a cluster with no solid says none (row O1987) (the lead's ld3r of 1:48 AM MT, Dec 10, 2026: "NEXT by your own order: D4 (O2447), the trails as grounds (O2238), O1987"; written 2:36 AM MT, Dec 10, 2026)
 
 ONE HEAD, THREE PIECES, each with its red first. The head is `f9012560ffa38d3b6acfb592380f0c7f59423473` over
