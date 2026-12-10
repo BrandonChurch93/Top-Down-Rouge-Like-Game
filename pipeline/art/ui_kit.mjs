@@ -772,11 +772,14 @@ export const NOT_DRAWN_YET = {
   // KIT 121: the pieces of the hands, working pictures no code lays yet (the lead's word of Dec 9, 2026, 4:26 PM MT: "each a NEW ROW
   // beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev"). Each is of the menus until the
   // rev that lays it, and is taken off IN THAT REV (or in a child before it): the base of a ride does not grow by a picture no ride draws.
-  // TWO of the three new rows: `well.lined` waits on screens of the menus alone (Settings and the save's screens), so it is let go at a
+  // ONE of the three new rows: `well.lined` waits on screens of the menus alone (Settings and the save's screens), so it is let go at a
   // land's load by its own waiters and this list, which is of the pictures a RIDE's screen waits for, has no word on it. (The panel's
   // frame drawn anew is no new row: R56, under the one row panel.frame.) tests/world/kit/ui_kit.hands.test.ts.
   'ribbon.card': { by: KIT_121_RULED, proof: 'a card of the Level up hand says its state on pill.dark.plain (the carried layouts of level_up); no row of the register names this one and no file of code under src does', until: 'the composer lays a card\'s state tag as this picture' },
-  'divider.plain': { by: KIT_121_RULED, proof: 'the rules of Defeat, of Victory and of the Evolve or Fuse choice are hair lines by code (the carried layouts); no row of the register names this one and no file of code under src does', until: 'the composer lays a rule as this picture' },
+  // (`divider.plain`, the plain rule: no row of this list from the rev that brings it. It is taken off BEFORE the composer's piece
+  // joins, by the third screens helper's ask of Dec 9, 2026, 5:14 PM MT for evolve_fuse_choice.146, a screen of a ride: "Have
+  // `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first". It is held for
+  // a run as its waiter holds it; the base of a ride grows by it, and assets-src/ui-kit/BASE-TABLE.md counts it.)
   // KIT 110 held the cut of a chosen tile for the chest's locks (well.art.chosen.lock) here, "not drawn yet". KIT 111 took it off
   // BEFORE the binder's piece joins (the lead, Dec 7, 2026, 8:07 PM MT: "YES, the child first, the lock held for a ride"): that
   // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
