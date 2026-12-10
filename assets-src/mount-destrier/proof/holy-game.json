@@ -72,7 +72,7 @@
         0.516,
         -0.334
        ],
-       "pixelsTheWholeBeatChanges": 4840
+       "pixelsTheWholeBeatChanges": 4091
       },
       "gallop-2": {
        "pixelsChanged": 3549,
@@ -82,7 +82,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 4839
+       "pixelsTheWholeBeatChanges": 4070
       },
       "gallop-3": {
        "pixelsChanged": 3771,
@@ -92,7 +92,7 @@
         0.516,
         -0.231
        ],
-       "pixelsTheWholeBeatChanges": 4821
+       "pixelsTheWholeBeatChanges": 4104
       },
       "gallop-4": {
        "pixelsChanged": 3660,
@@ -102,7 +102,7 @@
         0.516,
         -0.288
        ],
-       "pixelsTheWholeBeatChanges": 4846
+       "pixelsTheWholeBeatChanges": 4111
       },
       "gallop-5": {
        "pixelsChanged": 3582,
@@ -112,7 +112,7 @@
         0.516,
         -0.316
        ],
-       "pixelsTheWholeBeatChanges": 4840
+       "pixelsTheWholeBeatChanges": 4105
       },
       "gallop-6": {
        "pixelsChanged": 3613,
@@ -122,7 +122,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 4825
+       "pixelsTheWholeBeatChanges": 4083
       },
       "halt-1": {
        "pixelsChanged": 2107,
@@ -132,7 +132,7 @@
         0.45,
         -0.522
        ],
-       "pixelsTheWholeBeatChanges": 2830
+       "pixelsTheWholeBeatChanges": 2117
       },
       "halt-2": {
        "pixelsChanged": 2614,
@@ -142,7 +142,7 @@
         0.45,
         -0.466
        ],
-       "pixelsTheWholeBeatChanges": 3306
+       "pixelsTheWholeBeatChanges": 2495
       }
      },
      "sides": {
@@ -215,79 +215,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 3001,
-        "pixelsFromTheStepBefore": 3001
+        "pixelsFromRest": 2886,
+        "pixelsFromTheStepBefore": 2886
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 3613,
-        "pixelsFromTheStepBefore": 3397
+        "pixelsFromRest": 3207,
+        "pixelsFromTheStepBefore": 3094
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 4258,
-        "pixelsFromTheStepBefore": 3555
+        "pixelsFromRest": 3590,
+        "pixelsFromTheStepBefore": 3184
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 4661,
-        "pixelsFromTheStepBefore": 3516
+        "pixelsFromRest": 3925,
+        "pixelsFromTheStepBefore": 3154
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 4811,
-        "pixelsFromTheStepBefore": 3250
+        "pixelsFromRest": 4075,
+        "pixelsFromTheStepBefore": 3004
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 4825,
-        "pixelsFromTheStepBefore": 2804
+        "pixelsFromRest": 4083,
+        "pixelsFromTheStepBefore": 2594
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 4825
+        "pixelsFromRest": 4083
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 4811,
-        "pixelsFromTheStepBefore": 2804
+        "pixelsFromRest": 4075,
+        "pixelsFromTheStepBefore": 2594
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 4661,
-        "pixelsFromTheStepBefore": 3250
+        "pixelsFromRest": 3925,
+        "pixelsFromTheStepBefore": 3004
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 4258,
-        "pixelsFromTheStepBefore": 3516
+        "pixelsFromRest": 3590,
+        "pixelsFromTheStepBefore": 3154
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 3613,
-        "pixelsFromTheStepBefore": 3555
+        "pixelsFromRest": 3207,
+        "pixelsFromTheStepBefore": 3184
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 3001,
-        "pixelsFromTheStepBefore": 3397
+        "pixelsFromRest": 2886,
+        "pixelsFromTheStepBefore": 3094
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3001
+        "pixelsFromTheStepBefore": 2886
        }
       ],
       "halt": [
@@ -299,79 +299,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 2188,
-        "pixelsFromTheStepBefore": 2188
+        "pixelsFromRest": 1575,
+        "pixelsFromTheStepBefore": 1575
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 2464,
-        "pixelsFromTheStepBefore": 2294
+        "pixelsFromRest": 1858,
+        "pixelsFromTheStepBefore": 1779
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 2762,
-        "pixelsFromTheStepBefore": 2192
+        "pixelsFromRest": 2144,
+        "pixelsFromTheStepBefore": 1855
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 3105,
-        "pixelsFromTheStepBefore": 2173
+        "pixelsFromRest": 2385,
+        "pixelsFromTheStepBefore": 1894
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 3285,
-        "pixelsFromTheStepBefore": 2084
+        "pixelsFromRest": 2485,
+        "pixelsFromTheStepBefore": 1811
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 3295,
-        "pixelsFromTheStepBefore": 1745
+        "pixelsFromRest": 2492,
+        "pixelsFromTheStepBefore": 1502
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 3295
+        "pixelsFromRest": 2492
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 3285,
-        "pixelsFromTheStepBefore": 1745
+        "pixelsFromRest": 2485,
+        "pixelsFromTheStepBefore": 1502
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 3105,
-        "pixelsFromTheStepBefore": 2084
+        "pixelsFromRest": 2385,
+        "pixelsFromTheStepBefore": 1811
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 2762,
-        "pixelsFromTheStepBefore": 2173
+        "pixelsFromRest": 2144,
+        "pixelsFromTheStepBefore": 1894
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 2464,
-        "pixelsFromTheStepBefore": 2192
+        "pixelsFromRest": 1858,
+        "pixelsFromTheStepBefore": 1855
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 2188,
-        "pixelsFromTheStepBefore": 2294
+        "pixelsFromRest": 1575,
+        "pixelsFromTheStepBefore": 1779
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 2188
+        "pixelsFromTheStepBefore": 1575
        }
       ]
      }
@@ -386,7 +386,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 4834
+       "pixelsTheWholeBeatChanges": 4096
       },
       "gallop-2": {
        "pixelsChanged": 3505,
@@ -396,7 +396,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 4818
+       "pixelsTheWholeBeatChanges": 4068
       },
       "gallop-3": {
        "pixelsChanged": 3708,
@@ -406,7 +406,7 @@
         0.516,
         -0.231
        ],
-       "pixelsTheWholeBeatChanges": 4800
+       "pixelsTheWholeBeatChanges": 4100
       },
       "gallop-4": {
        "pixelsChanged": 3660,
@@ -416,7 +416,7 @@
         0.516,
         -0.278
        ],
-       "pixelsTheWholeBeatChanges": 4840
+       "pixelsTheWholeBeatChanges": 4096
       },
       "gallop-5": {
        "pixelsChanged": 3590,
@@ -426,7 +426,7 @@
         0.516,
         -0.306
        ],
-       "pixelsTheWholeBeatChanges": 4838
+       "pixelsTheWholeBeatChanges": 4091
       },
       "gallop-6": {
        "pixelsChanged": 3590,
@@ -436,7 +436,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 4807
+       "pixelsTheWholeBeatChanges": 4088
       },
       "halt-1": {
        "pixelsChanged": 2159,
@@ -446,7 +446,7 @@
         0.45,
         -0.522
        ],
-       "pixelsTheWholeBeatChanges": 2808
+       "pixelsTheWholeBeatChanges": 2108
       },
       "halt-2": {
        "pixelsChanged": 2648,
@@ -456,7 +456,7 @@
         0.45,
         -0.456
        ],
-       "pixelsTheWholeBeatChanges": 3319
+       "pixelsTheWholeBeatChanges": 2495
       }
      },
      "sides": {
@@ -529,79 +529,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 3005,
-        "pixelsFromTheStepBefore": 3005
+        "pixelsFromRest": 2880,
+        "pixelsFromTheStepBefore": 2880
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 3621,
-        "pixelsFromTheStepBefore": 3386
+        "pixelsFromRest": 3207,
+        "pixelsFromTheStepBefore": 3092
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 4265,
-        "pixelsFromTheStepBefore": 3550
+        "pixelsFromRest": 3600,
+        "pixelsFromTheStepBefore": 3189
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 4650,
-        "pixelsFromTheStepBefore": 3495
+        "pixelsFromRest": 3906,
+        "pixelsFromTheStepBefore": 3140
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 4798,
-        "pixelsFromTheStepBefore": 3219
+        "pixelsFromRest": 4071,
+        "pixelsFromTheStepBefore": 2988
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 4807,
-        "pixelsFromTheStepBefore": 2821
+        "pixelsFromRest": 4088,
+        "pixelsFromTheStepBefore": 2655
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 4807
+        "pixelsFromRest": 4088
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 4798,
-        "pixelsFromTheStepBefore": 2821
+        "pixelsFromRest": 4071,
+        "pixelsFromTheStepBefore": 2655
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 4650,
-        "pixelsFromTheStepBefore": 3219
+        "pixelsFromRest": 3906,
+        "pixelsFromTheStepBefore": 2988
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 4265,
-        "pixelsFromTheStepBefore": 3495
+        "pixelsFromRest": 3600,
+        "pixelsFromTheStepBefore": 3140
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 3621,
-        "pixelsFromTheStepBefore": 3550
+        "pixelsFromRest": 3207,
+        "pixelsFromTheStepBefore": 3189
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 3005,
-        "pixelsFromTheStepBefore": 3386
+        "pixelsFromRest": 2880,
+        "pixelsFromTheStepBefore": 3092
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3005
+        "pixelsFromTheStepBefore": 2880
        }
       ],
       "halt": [
@@ -613,79 +613,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 2210,
-        "pixelsFromTheStepBefore": 2210
+        "pixelsFromRest": 1587,
+        "pixelsFromTheStepBefore": 1587
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 2483,
-        "pixelsFromTheStepBefore": 2309
+        "pixelsFromRest": 1865,
+        "pixelsFromTheStepBefore": 1788
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 2784,
-        "pixelsFromTheStepBefore": 2200
+        "pixelsFromRest": 2152,
+        "pixelsFromTheStepBefore": 1877
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 3099,
-        "pixelsFromTheStepBefore": 2146
+        "pixelsFromRest": 2363,
+        "pixelsFromTheStepBefore": 1871
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 3277,
-        "pixelsFromTheStepBefore": 2092
+        "pixelsFromRest": 2465,
+        "pixelsFromTheStepBefore": 1820
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 3287,
-        "pixelsFromTheStepBefore": 1731
+        "pixelsFromRest": 2471,
+        "pixelsFromTheStepBefore": 1495
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 3287
+        "pixelsFromRest": 2471
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 3277,
-        "pixelsFromTheStepBefore": 1731
+        "pixelsFromRest": 2465,
+        "pixelsFromTheStepBefore": 1495
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 3099,
-        "pixelsFromTheStepBefore": 2092
+        "pixelsFromRest": 2363,
+        "pixelsFromTheStepBefore": 1820
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 2784,
-        "pixelsFromTheStepBefore": 2146
+        "pixelsFromRest": 2152,
+        "pixelsFromTheStepBefore": 1871
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 2483,
-        "pixelsFromTheStepBefore": 2200
+        "pixelsFromRest": 1865,
+        "pixelsFromTheStepBefore": 1877
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 2210,
-        "pixelsFromTheStepBefore": 2309
+        "pixelsFromRest": 1587,
+        "pixelsFromTheStepBefore": 1788
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 2210
+        "pixelsFromTheStepBefore": 1587
        }
       ]
      }
@@ -724,7 +724,7 @@
         0.522,
         -0.329
        ],
-       "pixelsTheWholeBeatChanges": 7339
+       "pixelsTheWholeBeatChanges": 6213
       },
       "gallop-2": {
        "pixelsChanged": 5377,
@@ -734,7 +734,7 @@
         0.522,
         -0.329
        ],
-       "pixelsTheWholeBeatChanges": 7334
+       "pixelsTheWholeBeatChanges": 6194
       },
       "gallop-3": {
        "pixelsChanged": 5729,
@@ -744,7 +744,7 @@
         0.522,
         -0.23
        ],
-       "pixelsTheWholeBeatChanges": 7322
+       "pixelsTheWholeBeatChanges": 6233
       },
       "gallop-4": {
        "pixelsChanged": 5532,
@@ -754,7 +754,7 @@
         0.522,
         -0.283
        ],
-       "pixelsTheWholeBeatChanges": 7353
+       "pixelsTheWholeBeatChanges": 6223
       },
       "gallop-5": {
        "pixelsChanged": 5452,
@@ -764,7 +764,7 @@
         0.522,
         -0.314
        ],
-       "pixelsTheWholeBeatChanges": 7356
+       "pixelsTheWholeBeatChanges": 6221
       },
       "gallop-6": {
        "pixelsChanged": 5465,
@@ -774,7 +774,7 @@
         0.522,
         -0.321
        ],
-       "pixelsTheWholeBeatChanges": 7324
+       "pixelsTheWholeBeatChanges": 6199
       },
       "halt-1": {
        "pixelsChanged": 3286,
@@ -784,7 +784,7 @@
         0.454,
         -0.519
        ],
-       "pixelsTheWholeBeatChanges": 4308
+       "pixelsTheWholeBeatChanges": 3222
       },
       "halt-2": {
        "pixelsChanged": 3985,
@@ -794,7 +794,7 @@
         0.454,
         -0.458
        ],
-       "pixelsTheWholeBeatChanges": 5039
+       "pixelsTheWholeBeatChanges": 3804
       }
      },
      "sides": {
@@ -867,79 +867,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4558,
-        "pixelsFromTheStepBefore": 4558
+        "pixelsFromRest": 4372,
+        "pixelsFromTheStepBefore": 4372
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5493,
-        "pixelsFromTheStepBefore": 5158
+        "pixelsFromRest": 4863,
+        "pixelsFromTheStepBefore": 4677
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6496,
-        "pixelsFromTheStepBefore": 5405
+        "pixelsFromRest": 5450,
+        "pixelsFromTheStepBefore": 4823
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 7083,
-        "pixelsFromTheStepBefore": 5317
+        "pixelsFromRest": 5945,
+        "pixelsFromTheStepBefore": 4769
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 7317,
-        "pixelsFromTheStepBefore": 4921
+        "pixelsFromRest": 6191,
+        "pixelsFromTheStepBefore": 4558
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 7324,
-        "pixelsFromTheStepBefore": 4291
+        "pixelsFromRest": 6199,
+        "pixelsFromTheStepBefore": 4041
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 7324
+        "pixelsFromRest": 6199
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 7317,
-        "pixelsFromTheStepBefore": 4291
+        "pixelsFromRest": 6191,
+        "pixelsFromTheStepBefore": 4041
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 7083,
-        "pixelsFromTheStepBefore": 4921
+        "pixelsFromRest": 5945,
+        "pixelsFromTheStepBefore": 4558
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6496,
-        "pixelsFromTheStepBefore": 5317
+        "pixelsFromRest": 5450,
+        "pixelsFromTheStepBefore": 4769
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5493,
-        "pixelsFromTheStepBefore": 5405
+        "pixelsFromRest": 4863,
+        "pixelsFromTheStepBefore": 4823
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4558,
-        "pixelsFromTheStepBefore": 5158
+        "pixelsFromRest": 4372,
+        "pixelsFromTheStepBefore": 4677
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4558
+        "pixelsFromTheStepBefore": 4372
        }
       ],
       "halt": [
@@ -951,79 +951,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3328,
-        "pixelsFromTheStepBefore": 3328
+        "pixelsFromRest": 2390,
+        "pixelsFromTheStepBefore": 2390
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3747,
-        "pixelsFromTheStepBefore": 3502
+        "pixelsFromRest": 2821,
+        "pixelsFromTheStepBefore": 2707
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4214,
-        "pixelsFromTheStepBefore": 3344
+        "pixelsFromRest": 3267,
+        "pixelsFromTheStepBefore": 2842
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4693,
-        "pixelsFromTheStepBefore": 3284
+        "pixelsFromRest": 3602,
+        "pixelsFromTheStepBefore": 2872
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 4971,
-        "pixelsFromTheStepBefore": 3185
+        "pixelsFromRest": 3759,
+        "pixelsFromTheStepBefore": 2756
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 4994,
-        "pixelsFromTheStepBefore": 2609
+        "pixelsFromRest": 3773,
+        "pixelsFromTheStepBefore": 2234
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 4994
+        "pixelsFromRest": 3773
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 4971,
-        "pixelsFromTheStepBefore": 2609
+        "pixelsFromRest": 3759,
+        "pixelsFromTheStepBefore": 2234
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4693,
-        "pixelsFromTheStepBefore": 3185
+        "pixelsFromRest": 3602,
+        "pixelsFromTheStepBefore": 2756
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4214,
-        "pixelsFromTheStepBefore": 3284
+        "pixelsFromRest": 3267,
+        "pixelsFromTheStepBefore": 2872
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3747,
-        "pixelsFromTheStepBefore": 3344
+        "pixelsFromRest": 2821,
+        "pixelsFromTheStepBefore": 2842
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3328,
-        "pixelsFromTheStepBefore": 3502
+        "pixelsFromRest": 2390,
+        "pixelsFromTheStepBefore": 2707
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3328
+        "pixelsFromTheStepBefore": 2390
        }
       ]
      }
@@ -1038,7 +1038,7 @@
         0.522,
         -0.329
        ],
-       "pixelsTheWholeBeatChanges": 7325
+       "pixelsTheWholeBeatChanges": 6200
       },
       "gallop-2": {
        "pixelsChanged": 5371,
@@ -1048,7 +1048,7 @@
         0.522,
         -0.329
        ],
-       "pixelsTheWholeBeatChanges": 7304
+       "pixelsTheWholeBeatChanges": 6167
       },
       "gallop-3": {
        "pixelsChanged": 5665,
@@ -1058,7 +1058,7 @@
         0.522,
         -0.23
        ],
-       "pixelsTheWholeBeatChanges": 7295
+       "pixelsTheWholeBeatChanges": 6222
       },
       "gallop-4": {
        "pixelsChanged": 5487,
@@ -1068,7 +1068,7 @@
         0.522,
         -0.283
        ],
-       "pixelsTheWholeBeatChanges": 7317
+       "pixelsTheWholeBeatChanges": 6205
       },
       "gallop-5": {
        "pixelsChanged": 5441,
@@ -1078,7 +1078,7 @@
         0.522,
         -0.314
        ],
-       "pixelsTheWholeBeatChanges": 7338
+       "pixelsTheWholeBeatChanges": 6212
       },
       "gallop-6": {
        "pixelsChanged": 5477,
@@ -1088,7 +1088,7 @@
         0.522,
         -0.329
        ],
-       "pixelsTheWholeBeatChanges": 7310
+       "pixelsTheWholeBeatChanges": 6182
       },
       "halt-1": {
        "pixelsChanged": 3241,
@@ -1098,7 +1098,7 @@
         0.454,
         -0.527
        ],
-       "pixelsTheWholeBeatChanges": 4262
+       "pixelsTheWholeBeatChanges": 3186
       },
       "halt-2": {
        "pixelsChanged": 3979,
@@ -1108,7 +1108,7 @@
         0.454,
         -0.466
        ],
-       "pixelsTheWholeBeatChanges": 5034
+       "pixelsTheWholeBeatChanges": 3806
       }
      },
      "sides": {
@@ -1181,79 +1181,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4550,
-        "pixelsFromTheStepBefore": 4550
+        "pixelsFromRest": 4365,
+        "pixelsFromTheStepBefore": 4365
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5479,
-        "pixelsFromTheStepBefore": 5143
+        "pixelsFromRest": 4846,
+        "pixelsFromTheStepBefore": 4665
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6465,
-        "pixelsFromTheStepBefore": 5376
+        "pixelsFromRest": 5449,
+        "pixelsFromTheStepBefore": 4829
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 7075,
-        "pixelsFromTheStepBefore": 5351
+        "pixelsFromRest": 5940,
+        "pixelsFromTheStepBefore": 4769
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 7299,
-        "pixelsFromTheStepBefore": 4920
+        "pixelsFromRest": 6172,
+        "pixelsFromTheStepBefore": 4537
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 7310,
-        "pixelsFromTheStepBefore": 4231
+        "pixelsFromRest": 6182,
+        "pixelsFromTheStepBefore": 3988
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 7310
+        "pixelsFromRest": 6182
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 7299,
-        "pixelsFromTheStepBefore": 4231
+        "pixelsFromRest": 6172,
+        "pixelsFromTheStepBefore": 3988
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 7075,
-        "pixelsFromTheStepBefore": 4920
+        "pixelsFromRest": 5940,
+        "pixelsFromTheStepBefore": 4537
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6465,
-        "pixelsFromTheStepBefore": 5351
+        "pixelsFromRest": 5449,
+        "pixelsFromTheStepBefore": 4769
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5479,
-        "pixelsFromTheStepBefore": 5376
+        "pixelsFromRest": 4846,
+        "pixelsFromTheStepBefore": 4829
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4550,
-        "pixelsFromTheStepBefore": 5143
+        "pixelsFromRest": 4365,
+        "pixelsFromTheStepBefore": 4665
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4550
+        "pixelsFromTheStepBefore": 4365
        }
       ],
       "halt": [
@@ -1265,79 +1265,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3359,
-        "pixelsFromTheStepBefore": 3359
+        "pixelsFromRest": 2420,
+        "pixelsFromTheStepBefore": 2420
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3779,
-        "pixelsFromTheStepBefore": 3528
+        "pixelsFromRest": 2849,
+        "pixelsFromTheStepBefore": 2727
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4245,
-        "pixelsFromTheStepBefore": 3349
+        "pixelsFromRest": 3290,
+        "pixelsFromTheStepBefore": 2863
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4727,
-        "pixelsFromTheStepBefore": 3296
+        "pixelsFromRest": 3629,
+        "pixelsFromTheStepBefore": 2885
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 5003,
-        "pixelsFromTheStepBefore": 3175
+        "pixelsFromRest": 3789,
+        "pixelsFromTheStepBefore": 2769
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 5023,
-        "pixelsFromTheStepBefore": 2592
+        "pixelsFromRest": 3800,
+        "pixelsFromTheStepBefore": 2246
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 5023
+        "pixelsFromRest": 3800
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 5003,
-        "pixelsFromTheStepBefore": 2592
+        "pixelsFromRest": 3789,
+        "pixelsFromTheStepBefore": 2246
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4727,
-        "pixelsFromTheStepBefore": 3175
+        "pixelsFromRest": 3629,
+        "pixelsFromTheStepBefore": 2769
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4245,
-        "pixelsFromTheStepBefore": 3296
+        "pixelsFromRest": 3290,
+        "pixelsFromTheStepBefore": 2885
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3779,
-        "pixelsFromTheStepBefore": 3349
+        "pixelsFromRest": 2849,
+        "pixelsFromTheStepBefore": 2863
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3359,
-        "pixelsFromTheStepBefore": 3528
+        "pixelsFromRest": 2420,
+        "pixelsFromTheStepBefore": 2727
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3359
+        "pixelsFromTheStepBefore": 2420
        }
       ]
      }
@@ -1376,7 +1376,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7015
+       "pixelsTheWholeBeatChanges": 5946
       },
       "gallop-2": {
        "pixelsChanged": 5100,
@@ -1386,7 +1386,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 6994
+       "pixelsTheWholeBeatChanges": 5901
       },
       "gallop-3": {
        "pixelsChanged": 5428,
@@ -1396,7 +1396,7 @@
         0.516,
         -0.224
        ],
-       "pixelsTheWholeBeatChanges": 7004
+       "pixelsTheWholeBeatChanges": 5983
       },
       "gallop-4": {
        "pixelsChanged": 5286,
@@ -1406,7 +1406,7 @@
         0.516,
         -0.278
        ],
-       "pixelsTheWholeBeatChanges": 7035
+       "pixelsTheWholeBeatChanges": 5967
       },
       "gallop-5": {
        "pixelsChanged": 5195,
@@ -1416,7 +1416,7 @@
         0.516,
         -0.309
        ],
-       "pixelsTheWholeBeatChanges": 7025
+       "pixelsTheWholeBeatChanges": 5958
       },
       "gallop-6": {
        "pixelsChanged": 5219,
@@ -1426,7 +1426,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7001
+       "pixelsTheWholeBeatChanges": 5936
       },
       "halt-1": {
        "pixelsChanged": 3137,
@@ -1436,7 +1436,7 @@
         0.454,
         -0.519
        ],
-       "pixelsTheWholeBeatChanges": 4119
+       "pixelsTheWholeBeatChanges": 3104
       },
       "halt-2": {
        "pixelsChanged": 3834,
@@ -1446,7 +1446,7 @@
         0.454,
         -0.457
        ],
-       "pixelsTheWholeBeatChanges": 4817
+       "pixelsTheWholeBeatChanges": 3646
       }
      },
      "sides": {
@@ -1519,79 +1519,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4369,
-        "pixelsFromTheStepBefore": 4369
+        "pixelsFromRest": 4190,
+        "pixelsFromTheStepBefore": 4190
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5258,
-        "pixelsFromTheStepBefore": 4929
+        "pixelsFromRest": 4653,
+        "pixelsFromTheStepBefore": 4475
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6183,
-        "pixelsFromTheStepBefore": 5143
+        "pixelsFromRest": 5212,
+        "pixelsFromTheStepBefore": 4606
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 6773,
-        "pixelsFromTheStepBefore": 5089
+        "pixelsFromRest": 5696,
+        "pixelsFromTheStepBefore": 4562
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 6988,
-        "pixelsFromTheStepBefore": 4696
+        "pixelsFromRest": 5935,
+        "pixelsFromTheStepBefore": 4356
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 7001,
-        "pixelsFromTheStepBefore": 4091
+        "pixelsFromRest": 5936,
+        "pixelsFromTheStepBefore": 3736
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 7001
+        "pixelsFromRest": 5936
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 6988,
-        "pixelsFromTheStepBefore": 4091
+        "pixelsFromRest": 5935,
+        "pixelsFromTheStepBefore": 3736
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 6773,
-        "pixelsFromTheStepBefore": 4696
+        "pixelsFromRest": 5696,
+        "pixelsFromTheStepBefore": 4356
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6183,
-        "pixelsFromTheStepBefore": 5089
+        "pixelsFromRest": 5212,
+        "pixelsFromTheStepBefore": 4562
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5258,
-        "pixelsFromTheStepBefore": 5143
+        "pixelsFromRest": 4653,
+        "pixelsFromTheStepBefore": 4606
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4369,
-        "pixelsFromTheStepBefore": 4929
+        "pixelsFromRest": 4190,
+        "pixelsFromTheStepBefore": 4475
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4369
+        "pixelsFromTheStepBefore": 4190
        }
       ],
       "halt": [
@@ -1603,79 +1603,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3201,
-        "pixelsFromTheStepBefore": 3201
+        "pixelsFromRest": 2306,
+        "pixelsFromTheStepBefore": 2306
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3596,
-        "pixelsFromTheStepBefore": 3357
+        "pixelsFromRest": 2704,
+        "pixelsFromTheStepBefore": 2594
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4026,
-        "pixelsFromTheStepBefore": 3208
+        "pixelsFromRest": 3113,
+        "pixelsFromTheStepBefore": 2721
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4507,
-        "pixelsFromTheStepBefore": 3138
+        "pixelsFromRest": 3453,
+        "pixelsFromTheStepBefore": 2730
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 4785,
-        "pixelsFromTheStepBefore": 3035
+        "pixelsFromRest": 3618,
+        "pixelsFromTheStepBefore": 2633
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 4785,
-        "pixelsFromTheStepBefore": 2523
+        "pixelsFromRest": 3621,
+        "pixelsFromTheStepBefore": 2190
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 4785
+        "pixelsFromRest": 3621
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 4785,
-        "pixelsFromTheStepBefore": 2523
+        "pixelsFromRest": 3618,
+        "pixelsFromTheStepBefore": 2190
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4507,
-        "pixelsFromTheStepBefore": 3035
+        "pixelsFromRest": 3453,
+        "pixelsFromTheStepBefore": 2633
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4026,
-        "pixelsFromTheStepBefore": 3138
+        "pixelsFromRest": 3113,
+        "pixelsFromTheStepBefore": 2730
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3596,
-        "pixelsFromTheStepBefore": 3208
+        "pixelsFromRest": 2704,
+        "pixelsFromTheStepBefore": 2721
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3201,
-        "pixelsFromTheStepBefore": 3357
+        "pixelsFromRest": 2306,
+        "pixelsFromTheStepBefore": 2594
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3201
+        "pixelsFromTheStepBefore": 2306
        }
       ]
      }
@@ -1690,7 +1690,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7014
+       "pixelsTheWholeBeatChanges": 5945
       },
       "gallop-2": {
        "pixelsChanged": 5118,
@@ -1700,7 +1700,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7008
+       "pixelsTheWholeBeatChanges": 5916
       },
       "gallop-3": {
        "pixelsChanged": 5428,
@@ -1710,7 +1710,7 @@
         0.516,
         -0.231
        ],
-       "pixelsTheWholeBeatChanges": 6979
+       "pixelsTheWholeBeatChanges": 5934
       },
       "gallop-4": {
        "pixelsChanged": 5294,
@@ -1720,7 +1720,7 @@
         0.516,
         -0.286
        ],
-       "pixelsTheWholeBeatChanges": 7003
+       "pixelsTheWholeBeatChanges": 5935
       },
       "gallop-5": {
        "pixelsChanged": 5201,
@@ -1730,7 +1730,7 @@
         0.516,
         -0.317
        ],
-       "pixelsTheWholeBeatChanges": 7013
+       "pixelsTheWholeBeatChanges": 5952
       },
       "gallop-6": {
        "pixelsChanged": 5238,
@@ -1740,7 +1740,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 6991
+       "pixelsTheWholeBeatChanges": 5939
       },
       "halt-1": {
        "pixelsChanged": 3057,
@@ -1750,7 +1750,7 @@
         0.454,
         -0.527
        ],
-       "pixelsTheWholeBeatChanges": 4089
+       "pixelsTheWholeBeatChanges": 3054
       },
       "halt-2": {
        "pixelsChanged": 3764,
@@ -1760,7 +1760,7 @@
         0.454,
         -0.465
        ],
-       "pixelsTheWholeBeatChanges": 4788
+       "pixelsTheWholeBeatChanges": 3630
       }
      },
      "sides": {
@@ -1833,79 +1833,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4372,
-        "pixelsFromTheStepBefore": 4372
+        "pixelsFromRest": 4188,
+        "pixelsFromTheStepBefore": 4188
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5258,
-        "pixelsFromTheStepBefore": 4927
+        "pixelsFromRest": 4657,
+        "pixelsFromTheStepBefore": 4483
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6182,
-        "pixelsFromTheStepBefore": 5152
+        "pixelsFromRest": 5213,
+        "pixelsFromTheStepBefore": 4614
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 6770,
-        "pixelsFromTheStepBefore": 5077
+        "pixelsFromRest": 5681,
+        "pixelsFromTheStepBefore": 4560
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 6985,
-        "pixelsFromTheStepBefore": 4708
+        "pixelsFromRest": 5924,
+        "pixelsFromTheStepBefore": 4363
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 6991,
-        "pixelsFromTheStepBefore": 4085
+        "pixelsFromRest": 5939,
+        "pixelsFromTheStepBefore": 3810
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 6991
+        "pixelsFromRest": 5939
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 6985,
-        "pixelsFromTheStepBefore": 4085
+        "pixelsFromRest": 5924,
+        "pixelsFromTheStepBefore": 3810
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 6770,
-        "pixelsFromTheStepBefore": 4708
+        "pixelsFromRest": 5681,
+        "pixelsFromTheStepBefore": 4363
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6182,
-        "pixelsFromTheStepBefore": 5077
+        "pixelsFromRest": 5213,
+        "pixelsFromTheStepBefore": 4560
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5258,
-        "pixelsFromTheStepBefore": 5152
+        "pixelsFromRest": 4657,
+        "pixelsFromTheStepBefore": 4614
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4372,
-        "pixelsFromTheStepBefore": 4927
+        "pixelsFromRest": 4188,
+        "pixelsFromTheStepBefore": 4483
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4372
+        "pixelsFromTheStepBefore": 4188
        }
       ],
       "halt": [
@@ -1917,79 +1917,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3165,
-        "pixelsFromTheStepBefore": 3165
+        "pixelsFromRest": 2271,
+        "pixelsFromTheStepBefore": 2271
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3565,
-        "pixelsFromTheStepBefore": 3343
+        "pixelsFromRest": 2684,
+        "pixelsFromTheStepBefore": 2588
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4013,
-        "pixelsFromTheStepBefore": 3170
+        "pixelsFromRest": 3106,
+        "pixelsFromTheStepBefore": 2692
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4489,
-        "pixelsFromTheStepBefore": 3122
+        "pixelsFromRest": 3439,
+        "pixelsFromTheStepBefore": 2722
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 4757,
-        "pixelsFromTheStepBefore": 3003
+        "pixelsFromRest": 3598,
+        "pixelsFromTheStepBefore": 2609
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 4775,
-        "pixelsFromTheStepBefore": 2494
+        "pixelsFromRest": 3619,
+        "pixelsFromTheStepBefore": 2166
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 4775
+        "pixelsFromRest": 3619
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 4757,
-        "pixelsFromTheStepBefore": 2494
+        "pixelsFromRest": 3598,
+        "pixelsFromTheStepBefore": 2166
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4489,
-        "pixelsFromTheStepBefore": 3003
+        "pixelsFromRest": 3439,
+        "pixelsFromTheStepBefore": 2609
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4013,
-        "pixelsFromTheStepBefore": 3122
+        "pixelsFromRest": 3106,
+        "pixelsFromTheStepBefore": 2722
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3565,
-        "pixelsFromTheStepBefore": 3170
+        "pixelsFromRest": 2684,
+        "pixelsFromTheStepBefore": 2692
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3165,
-        "pixelsFromTheStepBefore": 3343
+        "pixelsFromRest": 2271,
+        "pixelsFromTheStepBefore": 2588
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3165
+        "pixelsFromTheStepBefore": 2271
        }
       ]
      }
@@ -2028,7 +2028,7 @@
         0.524,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7043
+       "pixelsTheWholeBeatChanges": 5960
       },
       "gallop-2": {
        "pixelsChanged": 5132,
@@ -2038,7 +2038,7 @@
         0.524,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7018
+       "pixelsTheWholeBeatChanges": 5926
       },
       "gallop-3": {
        "pixelsChanged": 5477,
@@ -2048,7 +2048,7 @@
         0.524,
         -0.231
        ],
-       "pixelsTheWholeBeatChanges": 7008
+       "pixelsTheWholeBeatChanges": 5962
       },
       "gallop-4": {
        "pixelsChanged": 5320,
@@ -2058,7 +2058,7 @@
         0.524,
         -0.286
        ],
-       "pixelsTheWholeBeatChanges": 7047
+       "pixelsTheWholeBeatChanges": 5957
       },
       "gallop-5": {
        "pixelsChanged": 5219,
@@ -2068,7 +2068,7 @@
         0.524,
         -0.317
        ],
-       "pixelsTheWholeBeatChanges": 7052
+       "pixelsTheWholeBeatChanges": 5976
       },
       "gallop-6": {
        "pixelsChanged": 5270,
@@ -2078,7 +2078,7 @@
         0.524,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7017
+       "pixelsTheWholeBeatChanges": 5942
       },
       "halt-1": {
        "pixelsChanged": 3081,
@@ -2088,7 +2088,7 @@
         0.454,
         -0.527
        ],
-       "pixelsTheWholeBeatChanges": 4085
+       "pixelsTheWholeBeatChanges": 3058
       },
       "halt-2": {
        "pixelsChanged": 3802,
@@ -2098,7 +2098,7 @@
         0.454,
         -0.457
        ],
-       "pixelsTheWholeBeatChanges": 4811
+       "pixelsTheWholeBeatChanges": 3633
       }
      },
      "sides": {
@@ -2171,79 +2171,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4386,
-        "pixelsFromTheStepBefore": 4386
+        "pixelsFromRest": 4197,
+        "pixelsFromTheStepBefore": 4197
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5264,
-        "pixelsFromTheStepBefore": 4937
+        "pixelsFromRest": 4666,
+        "pixelsFromTheStepBefore": 4491
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6195,
-        "pixelsFromTheStepBefore": 5155
+        "pixelsFromRest": 5234,
+        "pixelsFromTheStepBefore": 4636
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 6792,
-        "pixelsFromTheStepBefore": 5107
+        "pixelsFromRest": 5694,
+        "pixelsFromTheStepBefore": 4577
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 7005,
-        "pixelsFromTheStepBefore": 4730
+        "pixelsFromRest": 5935,
+        "pixelsFromTheStepBefore": 4362
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 7017,
-        "pixelsFromTheStepBefore": 4131
+        "pixelsFromRest": 5942,
+        "pixelsFromTheStepBefore": 3805
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 7017
+        "pixelsFromRest": 5942
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 7005,
-        "pixelsFromTheStepBefore": 4131
+        "pixelsFromRest": 5935,
+        "pixelsFromTheStepBefore": 3805
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 6792,
-        "pixelsFromTheStepBefore": 4730
+        "pixelsFromRest": 5694,
+        "pixelsFromTheStepBefore": 4362
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6195,
-        "pixelsFromTheStepBefore": 5107
+        "pixelsFromRest": 5234,
+        "pixelsFromTheStepBefore": 4577
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5264,
-        "pixelsFromTheStepBefore": 5155
+        "pixelsFromRest": 4666,
+        "pixelsFromTheStepBefore": 4636
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4386,
-        "pixelsFromTheStepBefore": 4937
+        "pixelsFromRest": 4197,
+        "pixelsFromTheStepBefore": 4491
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4386
+        "pixelsFromTheStepBefore": 4197
        }
       ],
       "halt": [
@@ -2255,79 +2255,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3217,
-        "pixelsFromTheStepBefore": 3217
+        "pixelsFromRest": 2324,
+        "pixelsFromTheStepBefore": 2324
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3609,
-        "pixelsFromTheStepBefore": 3363
+        "pixelsFromRest": 2731,
+        "pixelsFromTheStepBefore": 2605
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4042,
-        "pixelsFromTheStepBefore": 3203
+        "pixelsFromRest": 3138,
+        "pixelsFromTheStepBefore": 2723
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4511,
-        "pixelsFromTheStepBefore": 3154
+        "pixelsFromRest": 3455,
+        "pixelsFromTheStepBefore": 2746
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 4793,
-        "pixelsFromTheStepBefore": 3037
+        "pixelsFromRest": 3626,
+        "pixelsFromTheStepBefore": 2633
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 4805,
-        "pixelsFromTheStepBefore": 2452
+        "pixelsFromRest": 3636,
+        "pixelsFromTheStepBefore": 2110
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 4805
+        "pixelsFromRest": 3636
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 4793,
-        "pixelsFromTheStepBefore": 2452
+        "pixelsFromRest": 3626,
+        "pixelsFromTheStepBefore": 2110
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4511,
-        "pixelsFromTheStepBefore": 3037
+        "pixelsFromRest": 3455,
+        "pixelsFromTheStepBefore": 2633
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4042,
-        "pixelsFromTheStepBefore": 3154
+        "pixelsFromRest": 3138,
+        "pixelsFromTheStepBefore": 2746
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3609,
-        "pixelsFromTheStepBefore": 3203
+        "pixelsFromRest": 2731,
+        "pixelsFromTheStepBefore": 2723
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3217,
-        "pixelsFromTheStepBefore": 3363
+        "pixelsFromRest": 2324,
+        "pixelsFromTheStepBefore": 2605
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3217
+        "pixelsFromTheStepBefore": 2324
        }
       ]
      }
@@ -2342,7 +2342,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7025
+       "pixelsTheWholeBeatChanges": 5938
       },
       "gallop-2": {
        "pixelsChanged": 5128,
@@ -2352,7 +2352,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7017
+       "pixelsTheWholeBeatChanges": 5909
       },
       "gallop-3": {
        "pixelsChanged": 5396,
@@ -2362,7 +2362,7 @@
         0.516,
         -0.231
        ],
-       "pixelsTheWholeBeatChanges": 6968
+       "pixelsTheWholeBeatChanges": 5951
       },
       "gallop-4": {
        "pixelsChanged": 5286,
@@ -2372,7 +2372,7 @@
         0.516,
         -0.286
        ],
-       "pixelsTheWholeBeatChanges": 7023
+       "pixelsTheWholeBeatChanges": 5955
       },
       "gallop-5": {
        "pixelsChanged": 5185,
@@ -2382,7 +2382,7 @@
         0.516,
         -0.309
        ],
-       "pixelsTheWholeBeatChanges": 7025
+       "pixelsTheWholeBeatChanges": 5943
       },
       "gallop-6": {
        "pixelsChanged": 5256,
@@ -2392,7 +2392,7 @@
         0.516,
         -0.325
        ],
-       "pixelsTheWholeBeatChanges": 7003
+       "pixelsTheWholeBeatChanges": 5929
       },
       "halt-1": {
        "pixelsChanged": 3120,
@@ -2402,7 +2402,7 @@
         0.454,
         -0.519
        ],
-       "pixelsTheWholeBeatChanges": 4095
+       "pixelsTheWholeBeatChanges": 3062
       },
       "halt-2": {
        "pixelsChanged": 3800,
@@ -2412,7 +2412,7 @@
         0.454,
         -0.457
        ],
-       "pixelsTheWholeBeatChanges": 4802
+       "pixelsTheWholeBeatChanges": 3622
       }
      },
      "sides": {
@@ -2485,79 +2485,79 @@
        {
         "ticksSince": 2,
         "key": "gallop-6",
-        "pixelsFromRest": 4364,
-        "pixelsFromTheStepBefore": 4364
+        "pixelsFromRest": 4193,
+        "pixelsFromTheStepBefore": 4193
        },
        {
         "ticksSince": 4,
         "key": "gallop-6",
-        "pixelsFromRest": 5257,
-        "pixelsFromTheStepBefore": 4916
+        "pixelsFromRest": 4660,
+        "pixelsFromTheStepBefore": 4492
        },
        {
         "ticksSince": 6,
         "key": "gallop-6",
-        "pixelsFromRest": 6212,
-        "pixelsFromTheStepBefore": 5163
+        "pixelsFromRest": 5215,
+        "pixelsFromTheStepBefore": 4625
        },
        {
         "ticksSince": 8,
         "key": "gallop-6",
-        "pixelsFromRest": 6766,
-        "pixelsFromTheStepBefore": 5087
+        "pixelsFromRest": 5698,
+        "pixelsFromTheStepBefore": 4567
        },
        {
         "ticksSince": 10,
         "key": "gallop-6",
-        "pixelsFromRest": 6987,
-        "pixelsFromTheStepBefore": 4695
+        "pixelsFromRest": 5927,
+        "pixelsFromTheStepBefore": 4355
        },
        {
         "ticksSince": 11,
         "key": "gallop-6",
-        "pixelsFromRest": 7003,
-        "pixelsFromTheStepBefore": 4092
+        "pixelsFromRest": 5929,
+        "pixelsFromTheStepBefore": 3763
        },
        {
         "ticksSince": 31,
         "key": "gallop-6",
-        "pixelsFromRest": 7003
+        "pixelsFromRest": 5929
        },
        {
         "ticksSince": 32,
         "key": "gallop-6",
-        "pixelsFromRest": 6987,
-        "pixelsFromTheStepBefore": 4092
+        "pixelsFromRest": 5927,
+        "pixelsFromTheStepBefore": 3763
        },
        {
         "ticksSince": 34,
         "key": "gallop-6",
-        "pixelsFromRest": 6766,
-        "pixelsFromTheStepBefore": 4695
+        "pixelsFromRest": 5698,
+        "pixelsFromTheStepBefore": 4355
        },
        {
         "ticksSince": 36,
         "key": "gallop-6",
-        "pixelsFromRest": 6212,
-        "pixelsFromTheStepBefore": 5087
+        "pixelsFromRest": 5215,
+        "pixelsFromTheStepBefore": 4567
        },
        {
         "ticksSince": 38,
         "key": "gallop-6",
-        "pixelsFromRest": 5257,
-        "pixelsFromTheStepBefore": 5163
+        "pixelsFromRest": 4660,
+        "pixelsFromTheStepBefore": 4625
        },
        {
         "ticksSince": 40,
         "key": "gallop-6",
-        "pixelsFromRest": 4364,
-        "pixelsFromTheStepBefore": 4916
+        "pixelsFromRest": 4193,
+        "pixelsFromTheStepBefore": 4492
        },
        {
         "ticksSince": 42,
         "key": "gallop-6",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 4364
+        "pixelsFromTheStepBefore": 4193
        }
       ],
       "halt": [
@@ -2569,79 +2569,79 @@
        {
         "ticksSince": 2,
         "key": "halt-2",
-        "pixelsFromRest": 3183,
-        "pixelsFromTheStepBefore": 3183
+        "pixelsFromRest": 2276,
+        "pixelsFromTheStepBefore": 2276
        },
        {
         "ticksSince": 4,
         "key": "halt-2",
-        "pixelsFromRest": 3589,
-        "pixelsFromTheStepBefore": 3325
+        "pixelsFromRest": 2687,
+        "pixelsFromTheStepBefore": 2566
        },
        {
         "ticksSince": 6,
         "key": "halt-2",
-        "pixelsFromRest": 4029,
-        "pixelsFromTheStepBefore": 3196
+        "pixelsFromRest": 3108,
+        "pixelsFromTheStepBefore": 2714
        },
        {
         "ticksSince": 8,
         "key": "halt-2",
-        "pixelsFromRest": 4514,
-        "pixelsFromTheStepBefore": 3128
+        "pixelsFromRest": 3447,
+        "pixelsFromTheStepBefore": 2721
        },
        {
         "ticksSince": 10,
         "key": "halt-2",
-        "pixelsFromRest": 4777,
-        "pixelsFromTheStepBefore": 3017
+        "pixelsFromRest": 3608,
+        "pixelsFromTheStepBefore": 2626
        },
        {
         "ticksSince": 11,
         "key": "halt-2",
-        "pixelsFromRest": 4795,
-        "pixelsFromTheStepBefore": 2450
+        "pixelsFromRest": 3614,
+        "pixelsFromTheStepBefore": 2123
        },
        {
         "ticksSince": 31,
         "key": "halt-2",
-        "pixelsFromRest": 4795
+        "pixelsFromRest": 3614
        },
        {
         "ticksSince": 32,
         "key": "halt-2",
-        "pixelsFromRest": 4777,
-        "pixelsFromTheStepBefore": 2450
+        "pixelsFromRest": 3608,
+        "pixelsFromTheStepBefore": 2123
        },
        {
         "ticksSince": 34,
         "key": "halt-2",
-        "pixelsFromRest": 4514,
-        "pixelsFromTheStepBefore": 3017
+        "pixelsFromRest": 3447,
+        "pixelsFromTheStepBefore": 2626
        },
        {
         "ticksSince": 36,
         "key": "halt-2",
-        "pixelsFromRest": 4029,
-        "pixelsFromTheStepBefore": 3128
+        "pixelsFromRest": 3108,
+        "pixelsFromTheStepBefore": 2721
        },
        {
         "ticksSince": 38,
         "key": "halt-2",
-        "pixelsFromRest": 3589,
-        "pixelsFromTheStepBefore": 3196
+        "pixelsFromRest": 2687,
+        "pixelsFromTheStepBefore": 2714
        },
        {
         "ticksSince": 40,
         "key": "halt-2",
-        "pixelsFromRest": 3183,
-        "pixelsFromTheStepBefore": 3325
+        "pixelsFromRest": 2276,
+        "pixelsFromTheStepBefore": 2566
        },
        {
         "ticksSince": 42,
         "key": "halt-2",
         "pixelsFromRest": 0,
-        "pixelsFromTheStepBefore": 3183
+        "pixelsFromTheStepBefore": 2276
        }
       ]
      }

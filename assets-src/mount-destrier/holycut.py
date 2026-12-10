@@ -22,13 +22,18 @@ the draw by the sink: the lead's ruling of Dec 4, 2026, 11:03 PM MT; no `flash-`
   rayed-ring    the ring of the picked rays; its anchor is the middle of the ring's hole
 WHERE THE RIG LAYS THEM (`game`, into src/world/rider/rig.json `wing.raised`): `at`, a key of the horse: each
 picture's place in L from his place on the ground and its turn in radians, clockwise; `stop`: what is added to a
-key of the gallop by the share of his riding speed he has lost (the look's strip: the wing rises as the cape
-falls). The rearing keys are laid as the halt (ruled), their places and the two wings' turns turned with the body.
+key of the gallop by the share the wings are raised (the look's strip: the wing rises as the cape falls; whole,
+it is the place and turn of the halt's keys); `swingS`: how long the three take from laid to raised and back (the
+marks' `swing`, the lead's order of Dec 9, 2026, 4:26 PM MT: the painter lets them follow his speed no faster). The rearing keys are laid as the halt (ruled), their places and the two wings' turns turned with the body.
 THE SWEEP'S BEAT (the lead, Dec 7, 2026, 7:25 AM MT: `the ONE picture turned further by the rig through the beat, no
 new picture`; 8:50 AM MT on the film: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED`): `sweep`, a key of the
 horse: what is added to each picture's place and turn where the wing is whole in its beat; `sweepStop`: what the
 speed lost adds to that on a key of the gallop. Its picks are holy-three-rig-marks.json `sweep`, `beat` (a wing and
-a gait: how far it is moved and turned about its root); the ring is not moved.
+a gait: how far it is moved and turned about its root); the ring is not moved. THE FAR WING is moved by no beat, at
+the gallop as the offer had it and at the halt by the lead's ruling of Dec 7, 2026, 9:58 AM MT (`the far wing is not
+moved by the beat at the halt, as at the gallop, tone as built`): on the standing keys and on the rearing keys alike.
+THE NEAR WING AT THE GALLOP has the arc shorter, by the lead's ruling of Dec 7, 2026, 10:43 AM MT (`YOUR PICK (2) YES,
+the arc shorter, as the working trade`): turned half as far as the offer turned it, on every key of the gallop.
 """
 import json, math, os
 
@@ -141,8 +146,14 @@ def cut(here, line, px, rig):
             FAR: [round(wx + f[0], 4), round(wy + f[1], 4), round(math.radians(way['turnDeg'][g]) + own_turn, 4)],
             RING: [round(wx + r[0], 4), round(wy + r[1], 4), 0],
         }
+    # THE NEAR WING'S STOP IS THE WAY BETWEEN ITS TWO GAITS AS THE RIG LAYS THEM: the look's turn of the gait AND the
+    # cut's own turn of that gait (`at` above adds both), so that a whole stop on a key of the gallop is the wing's
+    # turn on the keys of the halt and the swing between them joins where the key changes (the lead's order of Dec 9,
+    # 2026, 4:26 PM MT on the snap; before, the look's turns alone: 4 degrees past the halt's at the whole stop,
+    # which no draw reached while the wing followed his speed alone).
+    gait_turn = lambda g: (cutmarks['gait'][cutmarks['gait'][g]['as']] if 'as' in cutmarks['gait'][g] else cutmarks['gait'][g])['turnDeg'] + M1['near']['turnDeg'][g]
     stop = {
-        NEAR: [0, 0, round(math.radians(M1['near']['turnDeg']['halt'] - M1['near']['turnDeg']['gallop']), 4)],
+        NEAR: [0, 0, round(math.radians(gait_turn('halt') - gait_turn('gallop')), 4)],
         FAR: [round(far_from['halt'][0] - far_from['gallop'][0], 4), round(far_from['halt'][1] - far_from['gallop'][1], 4), round(math.radians(way['turnDeg']['halt'] - way['turnDeg']['gallop']), 4)],
         RING: [round(ring_at['halt'][0] - ring_at['gallop'][0], 4), round(ring_at['halt'][1] - ring_at['gallop'][1], 4), 0],
     }
@@ -153,5 +164,6 @@ def cut(here, line, px, rig):
     beat = {g: {NEAR: laid(told['near'][g]), FAR: laid(told['far'][g]), RING: [0, 0, 0]} for g in ('halt', 'gallop')}
     sweep = {key: beat['gallop' if wingcut.gait_of(key, rig) == 'gallop' else 'halt'] for key in rig['states']}
     sweep_stop = {n: [round(beat['halt'][n][i] - beat['gallop'][n][i], 4) for i in range(3)] for n in (NEAR, FAR, RING)}
-    game = dict(fromStage=cutmarks['game']['fromStage'] + 1, near=NEAR, far=FAR, ring=RING, at=at, stop=stop, sweep=sweep, sweepStop=sweep_stop)
+    # THE SWING BETWEEN THE GAITS: how long the three take from raised to laid and back, the marks' pick (`swing`)
+    game = dict(fromStage=cutmarks['game']['fromStage'] + 1, near=NEAR, far=FAR, ring=RING, swingS=M['swing']['seconds'], at=at, stop=stop, sweep=sweep, sweepStop=sweep_stop)
     return pictures, game, measures
