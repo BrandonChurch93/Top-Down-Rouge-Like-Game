@@ -4,6 +4,94 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2495: THE STABLE'S OWED GROUND UNDER THE STALL'S FRAME (Dec 9, 2026, 11:33 PM MT, clock read)
+
+The lead's s2z of 8:59 PM MT (the kit builder's KIT 123): "on the Stable the lilac outline of the mounts field
+lies over the chamfered corner plates; stable.ts is yours by the record: one line to the keeper for a row, the
+cure in your own order." The keeper's row is O2495. The lead's s2aa of 10:52 PM MT: 5780f404 "TAKEN in the
+place of 49f415af for the round after B2"; my three picks of the chest stand; "the s2j looks before O2115".
+This part holds a NEW head over 5780f404, because files of mine changed.
+
+### What was there (MEASURED by a reading of the files; the look STATED, my stills)
+
+- Every carried file of the Stable (156: 117 with the ground 15 in from the frame's edge, 39 with 16) lays, at
+  the top of the page, "stall" (`panel.frame`, with its floor) and AFTER it "PLACEHOLDER stall backdrop": no
+  part of the kit, a fill and a stroke of one unit, square corners; its note: "STAND-IN: the stall's painted
+  backdrop is owed (K)". The register's row `panel.frame`: kind frame, `slice_pt` 29. A thing laid later is
+  drawn over: the square's corners stood on the frame's corner plates, top left and bottom right the plainest.
+- The same stood on the built page of main's take of the frame (my still of `openLive('stable',
+  'earned_mount')`, the sideways phone, Text 100), not only on the kit builder's third take.
+
+### The cure (red first)
+
+- RED, commit 7d3d0d5860: `tests/ui/binders/stable-ground-under-frame.test.ts` (new). Every carried file of the
+  Stable, bound as the page binds it and composed: a ground whose painting is owed and which stands nearer the
+  edge of a frame of the kit than that frame's corner slice is deep is handed to the painter BEFORE the frame's
+  item, and the frame's piece is hollow. MEASURED red: 156 grounds on 156 files, 312 faults.
+- CURE, commit a356c41a62: `src/ui/binders/g2/ground-under-frame.ts` (new; `groundUnderFrame(elements)`), one call
+  at the foot of `show` in `src/ui/binders/stable.ts`. The ground moves to its frame's place in the list and the
+  frame is laid with `floor: false`. No box moves. MEASURED green: 156 grounds, 0 faults.
+- `tests/ui/binders/stable.test.ts` (mine): the two tests "the binder says what the file says" compared the
+  shown page with the file in the file's ORDER. They now read the shown page through `asFiled` (new, in the
+  test: the ground put back after a frame that lies hollow right over it, written as its own undoing with no
+  call of the binder's helper) and compare as before. What that loosens, said plainly: those two tests no longer
+  tell where the ground stands; the new test does, on every file.
+
+### PICKS (rule 24 (1): inside my piece; game-plan names no order for a stand-in)
+
+1. THE GROUND UNDER THE FRAME, THE FRAME HOLLOW. Reasons: the painted backdrop the stand-in keeps the place of
+   will lie under the frame's ring ("it paints the floor the mount turns on", the file's own note, P2C-65 (f));
+   ring and plates lie over the ground whatever a take of the frame draws, so no measure of a plate's chamfer is
+   typed or guessed and the cure holds through the kit's third take; `floor: false` is the record's own word
+   for a frame over a painting (351 of the planning's files lay a frame so). Rejected: rounding the stand-in by
+   the slice less its inset (no table holds a plate's chamfer; tight on the third take); drawing the ring twice.
+   What it costs: while the stand-in stands, under it lies the page's ground and not the frame's own floor with
+   its soft inner edge (the same `floor.iron`).
+2. THE RULE READS THE FILE, NOT A NAME OF THE STABLE: any top-level thing whose name begins with the layouts'
+   word for a thing owed, with no part and no picture, inside an earlier frame of the kit and nearer its edge
+   than its corner slice. So a file of the Stable that lays a second such ground is held by the same test.
+3. THE FIXED LOOKS STAY. The 108 files of the planning (research/, not mine, never changed) and the kit
+   builder's proof are laid by no binder: they keep the file's order. Only the page a player meets changes.
+
+### Looked at (STATED: my stills of the built page, outside the repo; working pictures, none judged)
+
+The Stable at `earned_mount`, the four windows, Text 100 and 150, before (the build of d4bdb318) and after: the
+only pixels that differ lie in the stall's box (wide 61,199 to 1148,593; iPad 73,324 to 958,853; upright
+86,492 to 1096,1090; sideways 215,252 to 1332,937 at Text 100). After: the lilac line runs under the corner
+plates and under the ring's inner bead; the name plate, the two arrows and the stall's art stand as before.
+One sheet, made by a script that proves each still unlike every other: 12 stills, 2690x2388, 928,572 bytes,
+sent with the mail, not committed.
+
+### Found beside it
+
+- `mount_won` (not mine): 24 files lay "PLACEHOLDER reveal painting owed: <mount> ..." after a `panel.frame`,
+  15 in where the slice is 29: the same order, so likely the same look. Named to the keeper; not touched.
+- The Outfitter (mine): 12 files of the build's own moment of a turned figure lay "PLACEHOLDER TURNED", the
+  stand-in of the turned figure's owed picture, in 8 of them as large as the preview's `card.frame.dark` (0 to
+  3 in). It
+  stands in for a PICTURE and not for a ground, and `groundUnderFrame` is called by the Stable alone: left
+  as it is. A row of my own to look at when the turned pictures come.
+- The keeper's rows of 11:19 PM MT, under me: O2520 (the sideways-150 Victory list), O2521 (row-lines.ts'
+  reading of one line), O2522 (the third helper's reading: the price on the selected row under buy_confirm at
+  Text 150 on the upright phone, 5 px low on his judge; STATED by him, not looked at by me yet).
+
+### MEASURED on a356c41a621e8ea673c0e269466e6fbcb64a3de3 (the code; this record is the commit over it) (my list: the gates, then vitest over tests/ui, the tools' and the app's tests I touch)
+
+- Test Files 2 failed, 445 passed, 1 skipped (448); Tests 3 failed, 5,292 passed, 20 expected fail, 6 skipped
+  (5,321); 2,093 s. The three reds are the third helper's, as on 5780f404 and before it: tests/ui/frame-faces
+  (1), tests/ui/binders/codex_bestiary (2). Not the whole `npm test`: my list.
+- tsc 0, plan-values --check 0, build 0, carry --check 0, panel_rules --check 0, skips --check 0, parts
+  --check 0; `tests/ui/frame-faces.py --check` 1 (the third helper's, as before).
+- tests/ui/binders/stable*: 2 files, 30 passed.
+
+MANIFEST not moved. No stored ride moved. No carry and no asked_by moved (tests/world/kit and
+tests/tools/parts-screens.test.ts ran green before the list: 60 files, 436 passed, 15 expected fail, 1 skipped).
+
+### NOT DONE, in my order
+
+O2520; O2521; O2522; O2115, O2215, O2218; O2283, O2284; O2373; the
+well with V1's and G's shas; Pause's Build rows on `laySlot` when it is on main.
+
 ## THE CUT LINE ON THE CHEST'S LIST (a fault of the first ten minutes), AND THE s2j LOOKS: Victory of rides truly won, the chest's summaries (Dec 9, 2026, 10:34 PM MT, clock read)
 
 The lead's s2z of 8:59 PM MT: my ONE head 49f415af "TAKEN for the round after B2 in the place of d7fe042b,
