@@ -13,7 +13,7 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar, takesPress } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar, takesPress } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
@@ -62,7 +62,7 @@ import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, oneEach, takeIntent } from './inputs/intents';
-import { dragged, placesFor, wheeled } from './inputs/lists';
+import { barDragged, barPressed, dragged, placesFor, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1681,7 +1681,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, along); e.preventDefault(); return; }
     if (list !== null) {
-      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
+      // A press on the track beside the thumb brings the thumb there; along the bar's own way (the pan bar lies sideways: row O766).
+      const to = bar ? barPressed(list, p) : null;
+      if (to !== null) scrollTo(list, to);
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
       e.preventDefault();
       return;
@@ -1738,7 +1740,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
       // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156),
       // and one that moves both ways follows it both ways (src/app/inputs/lists.ts `dragged`).
-      if (list !== undefined && drag.bar) scrollBy(list, barDrag(list, p.y - drag.y));
+      if (list !== undefined && drag.bar) scrollBy(list, barDragged(list, p.x - drag.x, p.y - drag.y));
       else if (list !== undefined) for (const m of dragged(composed!.scrolls, list, p.x - drag.x, p.y - drag.y)) scrollBy(m.list, m.by);
       drag.x = p.x;
       drag.y = p.y;

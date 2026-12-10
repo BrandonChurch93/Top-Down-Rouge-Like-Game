@@ -2,7 +2,7 @@
 // windows a drag and a wheel move and by how much, and where the lists stand once the one that holds a control
 // has been moved to show it whole. A window moves one way (a list up and down, a row sideways) or both (a map
 // that names `content_h` and `content_w`: src/ui/compose.ts `ACROSS`, row O68). No number of the game is here.
-import { ACROSS } from '../../ui/compose';
+import { ACROSS, barDrag, barOf, barTo } from '../../ui/compose';
 import type { Scroll } from '../../ui/compose';
 import { listsFor } from './intents';
 
@@ -40,6 +40,25 @@ export function wheeled(scrolls: readonly Scroll[], sc: Scroll, dx: number, dy: 
   if (other === undefined) return [{ list: sc, by: sc.axis === 'x' && dx !== 0 ? dx : dy }];
   const [down, across] = sc.axis === 'x' ? [other, sc] : [sc, other];
   return [{ list: down, by: dy }, { list: across, by: dx }].filter((m) => m.by !== 0);
+}
+
+/**
+ * A press of the mouse on a window's bar (game-plan/LEAD-RULINGS.md l.391, LR304: "with a mouse the bar itself
+ * is dragged"): where the window stands after it, in its own pixels, or null where it stays: a press on the
+ * thumb itself takes hold of it and moves nothing; a press on the track beside it brings the thumb's middle
+ * under the pointer (src/ui/compose.ts `barTo`). Along the bar's way: a bar that stands is read down, the bar a
+ * file draws under a window that pans is read sideways (row O766).
+ */
+export function barPressed(sc: Scroll, p: { x: number; y: number }): number | null {
+  const bar = barOf(sc);
+  if (bar === null) return null;
+  const [at, start, length] = bar.sideways ? [p.x, bar.thumb.x, bar.thumb.width] : [p.y, bar.thumb.y, bar.thumb.height];
+  return at < start || at >= start + length ? barTo(sc, at) : null;
+}
+/** A bar held and dragged: how far its window moves, in its own pixels, for a pointer that went `dx` right and `dy` down. */
+export function barDragged(sc: Scroll, dx: number, dy: number): number {
+  const bar = barOf(sc);
+  return bar === null ? 0 : barDrag(sc, bar.sideways ? dx : dy);
 }
 
 /**

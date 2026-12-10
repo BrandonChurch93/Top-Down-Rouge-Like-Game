@@ -179,6 +179,13 @@ export interface Scroll {
    * The place is kept under that name, in that window's pixels; `over` and `at` here are this window's own.
    */
   lead?: string;
+  /**
+   * The bar the FILE draws for this window itself (the pan bar of the World Map: its `scroll.track` and its
+   * `scroll.thumb`), as laid: a bar to `onBar`, `barDrag` and `barTo`, along the window's own way (row O766 of
+   * work/OWED.md). Not `bar` and `thumb`, which are the bar the composer lays by rule: a window that pans has
+   * none (research/round7/compose/SCHEMA.md l.156, "no bar is drawn sideways").
+   */
+  own?: { bar: Rect; thumb: Rect };
 }
 /**
  * A WINDOW THAT MOVES BOTH WAYS (a file that names `content_h` and `content_w` on one window: the iPad's World
@@ -877,28 +884,52 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
 const BAR_TRACK = 'scroll.track';
 const BAR_THUMB = 'scroll.thumb';
 
-/** True where a point lies on a list's scroll bar (its track). */
-export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
-  sc.bar !== undefined && p.x >= sc.bar.x && p.y >= sc.bar.y && p.x < sc.bar.x + sc.bar.width && p.y < sc.bar.y + sc.bar.height;
+/**
+ * The bar of a window and the way it runs: the bar the composer lays by rule (up and down, at a list's right
+ * edge), or the one the window's file draws itself (`Scroll.own`: along the window's way, sideways under a
+ * window that pans); null where the window has neither.
+ * PICK (game-plan/LEAD-RULINGS.md l.391, LR304: "with a mouse the bar itself is dragged, so it is the wider
+ * there", which gives a bar by rule its width by family; research/round7/compose/SCHEMA.md l.156 gives a window
+ * that pans no bar by rule, and the World Map's file draws its own, 6 units high): the bar a file draws takes
+ * the pointer on its track AS DRAWN, no wider.
+ */
+export function barOf(sc: Scroll): { track: Rect; thumb: Rect; sideways: boolean } | null {
+  const track = sc.bar ?? sc.own?.bar;
+  const thumb = sc.thumb ?? sc.own?.thumb;
+  return track === undefined || thumb === undefined ? null : { track, thumb, sideways: sc.bar === undefined && sc.axis === 'x' };
+}
+/** A bar's start, its thumb's way and its thumb's length, along the way the bar runs. */
+function runOf(sc: Scroll): { start: number; way: number; thumb: number } | null {
+  const bar = barOf(sc);
+  if (bar === null) return null;
+  return bar.sideways
+    ? { start: bar.track.x, way: bar.track.width - bar.thumb.width, thumb: bar.thumb.width }
+    : { start: bar.track.y, way: bar.track.height - bar.thumb.height, thumb: bar.thumb.height };
+}
+/** True where a point lies on a window's bar (its track): the one by rule, or the one its file draws. */
+export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean => {
+  const bar = sc.bar ?? sc.own?.bar;
+  return bar !== undefined && p.x >= bar.x && p.y >= bar.y && p.x < bar.x + bar.width && p.y < bar.y + bar.height;
+};
 /**
  * The bar itself dragged (LR304: "with a mouse the bar itself is dragged"): how far the list moves, in pixels,
- * for a pointer that moved `dy` down the track: the thumb follows the pointer, so the list moves as much more as
- * its rows are longer than the thumb's way. Nothing where the list has no bar or the thumb fills its track.
+ * for a pointer that moved `by` along the track (down a bar that stands, to the right along one that lies): the
+ * thumb follows the pointer, so the list moves as much more as its rows are longer than the thumb's way.
+ * Nothing where the list has no bar or the thumb fills its track.
  */
-export function barDrag(sc: Scroll, dy: number): number {
-  if (sc.bar === undefined || sc.thumb === undefined) return 0;
-  const way = sc.bar.height - sc.thumb.height;
-  return way > 0 ? dy * sc.over / way : 0;
+export function barDrag(sc: Scroll, by: number): number {
+  const run = runOf(sc);
+  return run !== null && run.way > 0 ? by * sc.over / run.way : 0;
 }
 /**
- * Where the list stands when the thumb's middle is brought to `y` on the track, never past an end.
+ * Where the list stands when the thumb's middle is brought to `to` on the track (a `y` of a bar that stands,
+ * an `x` of one that lies), never past an end.
  * PICK (LEAD-RULINGS.md l.391, LR304 says the bar is dragged and no more): a press on the track off the thumb
  * brings the thumb under the pointer and the drag goes on from there; no paging by presses.
  */
-export function barTo(sc: Scroll, y: number): number {
-  if (sc.bar === undefined || sc.thumb === undefined) return sc.at;
-  const way = sc.bar.height - sc.thumb.height;
-  return way > 0 ? Math.min(sc.over, Math.max(0, (y - sc.bar.y - sc.thumb.height / 2) / way * sc.over)) : sc.at;
+export function barTo(sc: Scroll, to: number): number {
+  const run = runOf(sc);
+  return run !== null && run.way > 0 ? Math.min(sc.over, Math.max(0, (to - run.start - run.thumb / 2) / run.way * sc.over)) : sc.at;
 }
 /** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
 function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
@@ -1269,7 +1300,11 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (top && el.part === BAR_TRACK) panTrack = rect;
     if (top && el.part === BAR_THUMB && panTrack !== null) {
       const pan = scrolls.find((sc) => sc.axis === 'x' && sc.place === true);
-      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: panTrack.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+      if (pan !== undefined && pan.over > 0) {
+        rect = { ...rect, x: panTrack.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+        // The window's own bar from here on: the page drags it with a mouse as it drags a bar by rule (Scroll.own).
+        pan.own = { bar: panTrack, thumb: rect };
+      }
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
