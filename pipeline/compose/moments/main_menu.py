@@ -94,6 +94,7 @@ MARK = '_not_approved'
 # The early menu with a thing of the Store not yet seen: the module's view `early`, told `new` (its own key, read at
 # `doors()` for the badge and at `badge_room` for the room over the doors' row). Handed to the module in build().
 NEW_VIEW = 'early_new'
+BADGE = 'NEW badge'           # the name the module gives the badge (screens/main_menu.py, docks())
 # (the banner's part of the id, the tip's, the entry, the state beside the view, the twin that lays it without NEW)
 NEW_ON = (
     ('early', '', 'The early menu', {}, 'early_locked'),
@@ -104,14 +105,49 @@ NEW_ON = (
 )
 
 
+def _plate(mod, tip):
+    """The plate of a tooltip, as the module's lock_tip() reads it: the first child's box, in the page."""
+    c = tip['children'][0]['box']; return mod.Box(tip.b.x + c[0], tip.b.y + c[1], c[2], c[3])
+
+
+def _laps(a, b):
+    """Whether two boxes lie on one another, by the module's own measure (lock_tip(), `hits`)."""
+    return min(a.x1, b.x1) > max(a.x, b.x) + 0.01 and min(a.y1, b.y1) > max(a.y, b.y) + 0.01
+
+
 def build(mod, S, m):
     """mod.build; where the page is read-only, LEVEL SELECT is laid by the module's own level_select with its iron
     face (no planning moment lays the gold face disabled, and the composer's own measure tells it a MISS), and View
-    victory by the library's own button in rule DR's state: the module hands that button no state."""
+    victory by the library's own button in rule DR's state: the module hands that button no state.
+    The view of NEW_VIEW: the module's lock tooltip is told the NEW badge with the controls it may not cover (the
+    module lays no tooltip beside a NEW, so its lock_tip() knows the column's pressed rows alone, and on the
+    sideways phone the tooltip over Stable lay on the badge: MEASURED by tests/ui/binders/main_menu.test.ts, the
+    lock notice's case). Where the module's own tooltip lies on no badge it stands as the module lays it. PICK
+    (rule 24) where it lies on one: the tooltip is asked for in the page's room beside the badge, S.gap clear of
+    it, so that it stays by its door; where the library holds none there, the module's own answer follows: the
+    other side, else the notice of P2C-147 (g)."""
     if m['state']['view'] == NEW_VIEW and NEW_VIEW not in mod.VIEWS:      # the module's own `early`, told `new`, for this build alone
         mod.VIEWS[NEW_VIEW] = dict(mod.VIEWS['early'], new=True)
+        docks, lock_tip = mod.docks, mod.lock_tip; badge = []
+
+        def docks_(*a, **k):
+            made, dc = docks(*a, **k); found = mod._find(made, BADGE)
+            badge[:] = [found.b] if found is not None else []
+            return made, dc
+
+        def lock_tip_(S_, door, words, lap=0, over=(), page=None):
+            pg = page or S_.box; kept = list(over) + badge
+            tip = lock_tip(S_, door, words, lap, over=over, page=page)       # the module's own, where it lies on no badge
+            if tip is None or not any(_laps(_plate(mod, tip), b) for b in badge): return tip
+            for b in badge:           # else beside the badge: the page's room from the badge's far side, S.gap clear of it
+                side = mod.Box(b.x1 + S_.gap, pg.y, pg.x1 - b.x1 - S_.gap, pg.h) if b.cx < door.cx else mod.Box(pg.x, pg.y, b.x - S_.gap - pg.x, pg.h)
+                tip = lock_tip(S_, door, words, lap, over=kept, page=side)
+                if tip is not None: return tip
+            return lock_tip(S_, door, words, lap, over=kept, page=pg)
+        mod.docks, mod.lock_tip = docks_, lock_tip_
         try: return build(mod, S, m)
-        finally: del mod.VIEWS[NEW_VIEW]
+        finally:
+            del mod.VIEWS[NEW_VIEW]; mod.docks, mod.lock_tip = docks, lock_tip
     if not m['state'].get('read_only'): return mod.build(S, m)
     real = mod.level_select; lib = mod.w; button = lib.button
 
