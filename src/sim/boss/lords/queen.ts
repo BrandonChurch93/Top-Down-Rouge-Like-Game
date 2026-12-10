@@ -17,14 +17,14 @@ import { cos } from '../../../core/math';
 import { attackCard, proseNumber } from '../../../data/index';
 import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
-import { byName } from './by-name';
+import { byName, wordByName } from './by-name';
 import { callCard, classOf, nameOf } from './cards';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
 import { QUARTER, base, curveOf, say, tellSeconds } from './late';
-import { lordHelpers, named, words } from './numbers';
+import { lordHelpers, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const QUEEN_LAND = 7;
@@ -365,9 +365,9 @@ function silverFootfall(code: string, heading: string): LordCard {
   const aside = byName(heading, 'aside_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   const holdS = byName(heading, 'hold_s');
-  // "If followed by G1": the follow-up's code is the Strike's own word.
-  const followUp = /If followed by (\w+) /.exec(words(heading, 'Strike'))?.[1];
-  if (!followUp) throw new Error(`${code}'s Strike names no follow-up for its disk that lingers`);
+  // "If followed by G1": the follow-up's code is the Strike's own word, asked of the data by its name
+  // (views.lordWords, `followUp`); the door stops by name where the card holds none.
+  const followUp = wordByName(heading, 'followUp');
   // "Ease movement between the second and fourth keys over the actual marked distance" (Wind-up) of "Five
   // wind-up keys" (Keys).
   // The data names the three (windupKeys; stepFromKey and stepToKey, each a key's place in the row, from one).

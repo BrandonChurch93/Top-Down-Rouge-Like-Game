@@ -13,12 +13,11 @@
 import { atan2 } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { byName } from './by-name';
+import { byName, wordByName } from './by-name';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { QUARTER, base, crossing, firstLegal, steerOf } from './late';
-import { words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const MONARCH_LAND = 6;
@@ -259,9 +258,9 @@ function rake(code: string, heading: string): LordCard {
  */
 function emberLitany(code: string, heading: string): LordCard {
   // "If followed by A4 the dotted ring stays live until 1.32 s after strike end" (l.523): the follow-up's code
-  // is the Recovery's own word.
-  const followUp = /If followed by (\w+) /.exec(words(heading, 'Recovery'))?.[1];
-  if (!followUp) throw new Error(`${code}'s Recovery names no follow-up for its ring that lingers`);
+  // is the Recovery's own word, asked of the data by its name (views.lordWords, `followUp`); the door stops
+  // by name where the card holds none.
+  const followUp = wordByName(heading, 'followUp');
   const r = byName(heading, 'radius_L');
   const step = byName(heading, 'step_L');
   const strikeS = byName(heading, 'strike_s');

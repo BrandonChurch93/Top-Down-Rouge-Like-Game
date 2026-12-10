@@ -11,12 +11,12 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, asked there by its name (numbers.ts `named`; by-name.ts, the data's view of the lords' numbers: O375).
 import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { byName } from './by-name';
+import { byName, wordByName } from './by-name';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, laneBox, rad, toWall, unitOf, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
-import { named, words } from './numbers';
+import { named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const ARCHON_LAND = 8;
@@ -531,9 +531,9 @@ function hingeLine(code: string, heading: string, inlayR: number): LordCard {
  * live for another 1.24 s if followed by R7 ... Same one-hit cap".
  */
 function terraceApart(code: string, heading: string): LordCard {
-  // "stays live for another 1.24 s if followed by R7": the follow-up's code is the Strike's own word.
-  const followUp = /if followed by (\w+)/.exec(words(heading, 'Strike'))?.[1];
-  if (!followUp) throw new Error(`${code}'s Strike names no follow-up for its sector that lingers`);
+  // "stays live for another 1.24 s if followed by R7": the follow-up's code is the Strike's own word, asked
+  // of the data by its name (views.lordWords, `followUp`); the door stops by name where the card holds none.
+  const followUp = wordByName(heading, 'followUp');
   const full = rad(byName(heading, 'full_deg'));
   const reach = named(heading, 'When', 'to_L');
   const inner = byName(heading, 'inner_L');
