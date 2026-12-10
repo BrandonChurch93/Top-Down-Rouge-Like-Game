@@ -4,6 +4,49 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A SHAPE'S WORD RIDES THE ITEM; THE STORMWARD SNARES' SNARE ON THE GROUND; THE NUMBERS' CUT READS TWO RIDES (the lead's sc47 of Dec 9, 2:33 PM MT, and sc52 of 4:55 PM) (written Dec 9, 5:40 PM MT by my clock)
+
+The head of the code is fa063272b122e162146dc32205648f1e77611e48, over the taken
+1303b6ab33486a3f34d62f83775443b38804642c. Merged under it (2ae40cdd0fd, a merge): the weapons builder's
+1a524e0273a44e2d25c1cf797e0949036e409bd6, which holds the contract builder's
+25420c13c1a546c34822640d2a5e7615770cd56f; main 988badfcc1f3260a6bc346f61221a67cef699955 under all.
+src/data/MANIFEST.json does not move. No ride is stored; no file of replays/ moves.
+
+1. THE WORD (sc47). RED ca66cf06036: tests/scenes/level/shape-what.test.ts, 2 of 3 fail (the item carries no
+   word; the bolt of the Stormward Snares lies under the bodies with the snares). CURE 24e90b37696: 3 of 3.
+   - src/scenes/level/kinds.ts: DrawItem.what (kind shape: WeaponShape.what as the rules said it);
+     GROUND_LOOKS_WHERE_NO_WORD = stormward_snares; isGroundShape(look, kind, what).
+   - src/scenes/level/model.ts: the word on the listed shape and on its kept item; the layer read with it.
+   - src/scenes/level/view.ts, table.ts, dev/dev.ts: the word passed where the ground look is asked.
+   The words the weapons say (his mail of 5:17 PM): 'ice' and 'fire' (frostfire_maelstrom.ts l.61), 'bolt'
+   (stormward_snares.ts l.152); a snare says none.
+   PICK: ANY word keeps a shape of the look over the bodies. To undo: the look off GROUND_LOOKS_WHERE_NO_WORD.
+2. THE NUMBERS' CUT (sc52). Red before it on 24e90b37696: tests/scenes/level/numbers-cut.test.ts 1 of 2
+   (l.133, chest choice 0 steps). fa063272b12: 2 of 2. The test reads RIDES in turn, each screen from the first
+   ride that holds one: replays/la1-1-none-seed-0.json as stored gives hand 2,902 steps, chest reveal 41,
+   chest summary 9,188; replays/la1-1-all-seed-0.json as stored gives the chest choice (9,653 steps). No number
+   under any of them.
+   MEASURED in scratch (none stored, the folder removed): the 6 rides recorded anew on 865b9338ce3 (25420c13
+   under it) by `node bots/run.mjs --record`, exit 0; steps of a chest choice: la1-1-none-seed-0 63,
+   la1-1-all-seed-0 63, la1-5-all-seed-0 84, la7-5-all-seed-0 21; the two death rides meet no chest. So with
+   the rides stored anew the first file alone gives all four screens.
+   PICK: the two rides of LA1.1 that run to its clear, in the order of replays/README.md. To undo: RIDES back
+   to its first file.
+
+STORED RIDES THAT MOVE: by my commits none (no rule moves). By what is merged under: the contract builder's
+measure of 4:55 PM names 16 of 21 moved by the enemies' d4f13ee6 (STATED, his); MEASURED by me of those:
+replays/la1-1-none-seed-0.json plays another ride (above). The weapons builder: no stored ride holds either
+weapon (STATED, his).
+
+MEASURED on fa063272b12: tests/scenes/level, tests/world/marks, tests/world/sheets, tests/world/effects,
+tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards: 479 files, 6,508 passed, 0 failed, 5
+expected fail, 4 skipped, exit 0. `npx tsc --noEmit -p .`: exit 0 (also on ca66cf06036). `npm run build`:
+exit 0. `npm run parts -- --check`: PASS.
+NOT RUN: the whole npm test; tests/sim/weapons (the weapons builder's measure); a ride on this head; a still.
+
+WHAT A PLAYER SEES: with the Stormward Snares, a waiting snare lies on the ground under the bodies as the Iron
+Snares' does (a stand-in look still); its bolt stays over the bodies. Nothing else moves.
+
 ## THE STAND-INS THAT ARE FALLBACKS IN ONE LAND: LA1, 9 IDS (the keeper's ask of Dec 9, 4:06 PM MT, his row O2369) (written Dec 9, 5:00 PM MT by my clock)
 
 The head of the code is b34a66a3b7d: the red test 45371e482d6 and the cure, over
