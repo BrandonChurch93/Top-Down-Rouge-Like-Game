@@ -2754,3 +2754,9 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract`, the two guards of the quick list and `tests/tools/picks.test.ts`: 123 files, 924 passed (9:18:50 to 9:19:08 PM MT); the filtered tsc: no error.
 - RED BY THROWAWAY: `heldUntil` typed as a word: 1 failed of 5 and tsc red on 3 lines; put back.
 - NOT HELD here: that the scene writes them (the scene builder's, next by the kit's row); the bit `reduceMotion` on a held body's item and on the thaw's item (the sentence of that bit says the rider's item alone: not lent, not written; said to the lead); the painted telling, no finished look.
+
+### The kiter's sweep again on the present head, both seeds (row O1991; throwaway rides, no file in the tree)
+
+- WHAT WAS RIDDEN (MEASURED by a probe on `8e47081d`, dk-pair, niced, two runs side by side and nothing else, Dec 9, 2026; STATED until a test holds it): the bed's guards with the kiter (`EveryTickRider`), kept alive, at a view of 1, to 40 s past the first fight. Seed 20261202: levels 1 to 10 of lands 2 to 8, 70 rides (8:31:26 to 9:14:58 PM MT). Seed 20261203: levels 2 to 9 of lands 2 to 8, 56 rides (8:31:26 to 9:05:17 PM MT). Every ride to its cap; faults of the bed's guards: 0 in all 126.
+- With the section of the second seed's first and last levels above (on `f3ebe472`): levels 1 to 10 of lands 2 to 8 on both seeds, 140 rides, 0 faults, all on heads that hold the enemies' cures of main `988badfc`.
+- NOT HELD: past 40 s after the first fight; a ride that is not kept alive; the lands' units not yet under this head; main `c0a13e39` (not merged, the lead's word).
