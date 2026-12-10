@@ -14,6 +14,12 @@
 // Fireballs own blast (fireball, circle) is listed in SHAPES_UNDER_THE_KNIGHT as the Comets is; yours to build"):
 //   5. the Fireball's circle: its blast, tell and live (fireball.ts, burst), laid by the same painters as the
 //      Comet's; where it lands on the knight it hid him.
+// AND ONE MORE (his mail of Dec 10, 2026, 6:08 AM MT, by the lead's order fx54 of 6:07 AM MT, in the lead's
+// words as he gives them: "the pair thunder_bell and circle is listed in SHAPES_UNDER_THE_KNIGHT of
+// src/scenes/level/kinds.ts, under the knight and over every enemy and its marks; owner the scene builder,
+// the failing test first, one head over main"):
+//   6. the Thunder Bell's circle: the bolt's strike at the struck place (thunder_bell.ts l.105, `bolt<n>`);
+//      where the foe it strikes stands at the knight it was drawn over him.
 // The state is the scene's demo state with the shapes laid by hand as the weapons lay them
 // (src/sim/weapons/frame.ts, show and flash). No number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -54,6 +60,7 @@ const PAIRS: readonly { look: string; kind: Kind; what: string }[] = [
   { look: 'spiked_flail', kind: 'circle', what: 'the Spiked Flail\'s ball' },
   { look: 'comet_flail', kind: 'circle', what: 'the Comet Flail\'s ball' },
   { look: 'fireball', kind: 'circle', what: 'the Fireball\'s blast' },
+  { look: 'thunder_bell', kind: 'circle', what: 'the Thunder Bell\'s bolt' },
 ];
 
 /** A shape of the pair as the rules lay it about the knight: a beam from his place up the screen, a ball up the screen from him. */
