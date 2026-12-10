@@ -12,6 +12,38 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WHAT THE WEAPON GROUPS WOULD GIVE, AND A LOAD IN MID-RUN MEASURED, Dec 10 (the lead's sh18 of 2:04 AM MT: "tell him in one mail what your groups would give ... your next pick (that measure, on scratch) stands and goes first") (written 2:19 AM MT Dec 10, clock read)
+
+THE HEAD 0058f723 IS TAKEN for the round after the third (the lead, 2:04 AM). This block and its two probes lie over it; no code of the game, no pack and no test is moved.
+
+WHAT THE GROUPS WOULD GIVE (`node pipeline/art/dev/weapon-groups.mjs`, new; STATED, a builder's probe; mailed to the prober at 2:06 AM for his list of the peak's largest lines)
+- The shared pack in the ledger: 23,626,624 B, one base sheet of 12,471,424 B and 18 groups of 11,155,200 B.
+- HELD FROM A WEAPON'S TAKING: the heaviest build the rules' `slot_counts` allow (a fusion takes one slot and closes its two parents, `src/sim/weapons/recipes.ts` l.129-136) holds 10,822,912 B of groups. THE LEDGER'S WORST FALLS BY 332,288 B AND NO MORE. The build: cathedral_of_dawn, comet_flail, the_wild_hunt, knight_lance, frost_horn, plague_mire. Whether a fusion's parents' groups are let go changes nothing in it.
+- HELD BY THE POOL FIXED AT RIDE (`poolOf`, `src/sim/cards/hand.ts` l.36-41; no load in mid-run at all): every weapon unlocked, 0 B less. Nothing unlocked: 6,648,000 to 6,754,368 B less by the level's loan, and 1,912,128 B less at the level that lends plague_mire.
+- WHY: fx-mire is 4,842,240 B (plague_mire alone: two frames, 777x777 and 772x768) and fx-horn 1,957,504 B (frost_horn, always open); the two are 6.8 of the 11.2 MB. A ride as played holds little (the stored la1-5 at step 22000: 555,840 B of groups), but the ledger counts what a ride CAN hold.
+
+A LOAD IN MID-RUN, MEASURED ON SCRATCH (`pipeline/art/dev/mid-run.mjs`, new; STATED; Chromium 156.0.8078.48, software drawing; a build with two hooks typed in and taken out again, written in the probe's head; the tree was clean after)
+- How: the stored ride la1-5 at its step 22000, at rest (the page's picture clock there: 16.7 ms a picture). A group's files kept as bytes, its sheets let go, asked again (decoded from the kept bytes: nothing over the net), sent to the card by the page's own call and told `carded`. Five times a group, three windows. The still after equals the still before in each window (0 px of wide 1920x1080, iPad 2048x1536, upright 1179x2556).
+
+| group, its one sheet | decode, ms (wide; iPad; upright) | sent to the card, ms | the longest picture while it decodes, ms |
+|---|---|---|---|
+| fx-mire 780x1552, the heaviest | 33.6 to 43.1; 35.3 to 42.9; 32.7 to 56.4 | 4.4 to 8.6; 5.4 to 11.3; 4.3 to 9.4 | 16.7 to 30.5; 16.7 to 33.4; 16.7 to 25.6 |
+| fx-horn 328x1492 | 13.1 to 28.6; 13.6 to 17.6; 13.1 to 20.0 | 2.1 to 2.8; 3.1 to 4.0; 2.0 to 2.9 | 16.8 to 20.5; 16.8 to 19.0; 16.3 to 19.8 |
+| fx-cathedral 524x520 | 5.1 to 5.6; 6.1 to 7.7; 4.9 to 6.0 | 1.3 to 2.4; 1.6 to 2.5; 1.1 to 1.4 | 16.5 to 16.7; 16.6 to 17.6; 16.6 to 16.8 |
+| fx-comet 248x964 | 6.0 to 7.3; 6.3 to 16.2; 5.8 to 6.6 | 0.8 to 1.7; 0.9 to 3.7; 0.8 to 1.3 | 16.5 to 16.7; 16.5 to 21.2; 16.5 to 16.7 |
+| fx-curse 248x168 | 2.7 to 4.9; 2.9 to 4.0; 2.4 to 4.9 | 0.3 to 0.6; 0.4 to 0.6; 0.3 to 0.7 | 16.0 to 16.9; 16.6 to 16.8; 16.5 to 16.7 |
+
+- The first keeping of a group's file took 5.5 to 64.3 ms (the browser's own store answered; the page had loaded the file at the start).
+- READ: the decode runs beside the pictures (at the most one picture of twice its length, and only for the heaviest sheet); the sending is on the pictures' own thread and was 11.3 ms at the most. A weapon is taken under a hand or a chest, where the field stands.
+- WHAT IT DOES NOT SAY: nothing of a real card (no agent holds one); nothing of a running field (the ride stood); nothing of a slow phone's decode. And the tree has no road for it: the shared pack has no `looks`, its frames are laid by name (`lay`, `src/world/sheets/pack.ts` l.219), so a group that is gone is asked for by nobody at a first sight, and a sheet that comes late to a pack with no stages is sent by nobody (`tend` is the staged packs'). Both would have to be built, with the scene's call.
+
+PICKS (mine, inside my piece)
+1. THE GROUPS STAY HELD AT LOAD, and the hold from a weapon's taking is NOT built now. Why: by the rules it gives the ledger's worst 332,288 B; its price is a road in the door, a call of the scene's, and a mark that is not drawn until its sheet stands. The measure says the load itself is cheap, so it can be built the day the ledger is ruled to count otherwise. To undo: the groups and `groupsOfWeapon` are there.
+2. The two probes are kept in `pipeline/art/dev/` (the hooks are not): the measure can be made again.
+3. NEXT, row of my own pick (Rule 24 (6)): THE EMPTY OF THE SHEETS. READ in the packs on disk (STATED, scratch): beyond each frame's border of 1 px, la1's 34 sheets hold 14,326,016 B of nothing (of 186,786,128 B; its fourteen sheets with the most of it are 6.2 to 13.9% empty each, after the lay of fifteen ways), the shared pack 608,112 B. The peak's land is LA1 (LA1.10, 127.5 MB by the ledger). A lay that fills better makes no picture smaller and moves no pixel of any frame. First a trial on scratch of what a better lay gives on LA1.10's sheets; nothing packed before it is measured.
+
+NOT RUN for this block: the played check; `npm run marks` (it cannot run in my clone); `npm test` whole; a real card; a running field.
+
 ## THE WEAPONS' PICTURES IN GROUPS OF THE SHARED PACK, ALL HELD AT LOAD, Dec 9 NIGHT TO Dec 10 (the lead's ruling of Dec 9, 3:42 PM MT; his sh15a of 11:04 PM: "SECOND, over the first") (written 1:54 AM MT Dec 10, clock read)
 
 THE HEAD: 192bedfa (TAKEN) -> dec95700 (the merge of the effects painter's 681ac293bd2aeb8d4d568235112d48d08c6568c0, by the lead's YES of 11:04 PM "for the one packing") -> 76673ba8 (the pack) -> this record and its proof. It is taken only when the effects painter has handed 681ac293 in (the lead's sh16a). Main 817cc4b7 is NOT under it (988badfc is).
