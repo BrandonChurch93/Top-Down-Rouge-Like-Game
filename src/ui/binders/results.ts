@@ -12,7 +12,7 @@ import type { RunUi } from '../flow';
 import { ITEM_IDS, showItem, shownItem } from '../item-art';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
-import { layPointedRules } from '../pointed-rule';
+import { layPlainRule, layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { hasWords as hasKey, nameOf, words } from '../words';
 import { LAST_ROW_SHOWS } from './chest';
@@ -1293,7 +1293,20 @@ const bindEnded: Binder = (elements, { state, ui, file, sibling }) => {
 export const bind: Binder = (elements, ctx) => {
   bindEnded(elements, ctx);
   layPointedRules(elements);
+  layPlainRules(elements);
 };
+/**
+ * THE PLAIN RULE OVER THE GOLD BLOCK (the look sample's lines defeat 98 and victory 103; src/ui/pointed-rule.ts
+ * `layPlainRule`): the hairline by code over the gold's sum is the kit's plain rule with no star, in the band
+ * its file gives it. The hairlines over the rows of the damage and under its head are not of those lines and
+ * stay by code.
+ */
+function layPlainRules(elements: LayoutElement[]): void {
+  for (const holder of each(elements)) {
+    if (!SUM_BLOCK.test(holder.name)) continue;
+    for (const rule of kids(holder)) if (SUM_RULE.test(rule.name)) layPlainRule(holder, rule);
+  }
+}
 
 /**
  * A RESULTS SCREEN RISES (the lead's ruling of Dec 6, 2026, 9:32 AM MT: "a results screen rises: by the plan's
