@@ -2,6 +2,25 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 1:47 AM MT: O2549, MOUNT WON'S STAND-IN OF THE REVEAL'S PAINTING AFTER THE PANEL'S FRAME: A PROOF, NO FAULT OF THE LOOK; MAIN 817cc4b7e MERGED UNDER (over c2ce29c35, piece 7)
+
+THE ORDER: the screens' app builder's mail of 1:24 AM ("BY THE LEAD'S sa39 OF 1:08 AM", "O2549 IS YOURS", "A failing test first, one head, to the lead. If it lies outside your reach (a carried file, the second helper's), say whose in one line to me."). The row, the keeper's rev 234: "the placeholder of the reveal's painting is laid after a panel.frame, the same order as the Stable's (row O2495): likely the same look of square corners on the corner plates"; "the look is not seen".
+
+WHAT I FOUND
+- THE ORDER IS THE STABLE'S AND THE LOOK IS NOT. MEASURED by tests/ui/binders/mount-won-painting.test.ts (new; commit ae72d28c0; 3 passed): of the 96 carried files of mount_won the 24 of the upright phone lay the stand-in after the kit's frame it stands in ("reveal panel", panel.frame); on each it stands clear of that frame's band on every side and meets none of its four corner plates. By a probe of that test (STATED, deleted after): the stand-in lies 15 in from the frame's left and right edge, 75.5 to 78.5 below its top and 154.5 above its foot; the band reaches 13.29 at its widest (the register's `band_pt`, read by `frameIn` of src/ui/kit-register.ts); a corner plate is 36.25 wide and 29 high at the top, 28.09 at the foot. It is a picture hung on the panel's floor, not a ground under the frame.
+- THE CONTROL, a clause of the same file: the same reading finds the Stable's owed ground on a corner plate in every carried file of the Stable (15 or 16 in from the frame's corner both ways), so the reading can see the fault where it is. It reads the carried files, which the second helper's cure in his binder does not move.
+- A MUTANT of the test (the opening taken at the corner's depth in the place of the band's): the clause red; put back.
+- SEEN BY ME on a live still of my own (the upright phone, Text 100, the build of 0e792cc71 over main c0a13e39f, at 4 times the size, the top left and the foot right of the stand-in): floor shows between the frame's gold edge and the stand-in's lilac line; no corner near a plate.
+- NO CURE AND NO FILE OF ANOTHER OWNER TOUCHED. src/ui/binders/mount_won.ts and the 96 files are the second helper's by the record (f7b3a79f8, "G2 mount_won: the layouts as composed, the binder and its test"); nothing is asked of him.
+
+PICK (rule 24 (1)): the row is answered by a proof test and not by a move of the stand-in under the frame. Reason: moving it would change nothing a player sees (no px of the frame lies under it), and the binder is not mine.
+
+SEEN BESIDE IT, NOT MINE, for a row if the keeper judges so: on the same stills (the upright phone and the computer, `white_hart` and `aurochs_not_approved`) Mount won shows the lilac stand-in alone: neither the land's painting ("scene: land painting ...", `art/cache/LA7_2560.webp`) nor the mount's picture ("mount art ...", `art/cache/mount_ninth_1280.webp`) the files name is drawn. STATED cause, not held by a test: no single picture of a land or of a mount is under public/assets (the items' and the mutations' are), so the painter has no file for either address. Whether a row holds it is UNKNOWN to me.
+
+THE MERGE: main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 (round B2 of T62; the lead's g3p14) merged under at 7d10dc295, for the page measure at Text 100 and 125 (the keeper's O2487), which says nothing of main unless main is under it. ONE CLASH, parts/PARTS.json, not my file (my line holds it by the kit child 5600b358b alone): the two counts of `by_state`. Taken as main has them (294 built, 2,005 stand-in), which the merged rows count to by a script of mine; tests/tools/parts.test.ts is in my whole run. Fetched by the full sha; free disk 1,873 MB before, 1,642 MB after the merge.
+
+NOT DONE: the page measure at Text 100 and 125 on this head (next, after the whole run); the banish prompt's proof test; the strips' cause.
+
 ## Dec 10, 2026, 12:39 AM MT: PIECE 7: THE POINTED RULE FROM THE KIT ON THIRTEEN SCREENS OF MINE, AND THE CHOICE'S SAMPLE CARDS WITH NO RUN ON HAND (over c5b866531; main c0a13e39f under it)
 
 THE ORDER: the lead's g3p12 (9:12 PM Dec 9), "Piece 7 goes on beside it as you judge", and rule 24 (6). The rows are the keeper's O2488 (the choice's cards shown with no run: no light, and on the sideways phone a bare plate) and the look sample's line 145 on the screens of mine that still drew the pointed rule by code (two hair lines and a diamond) where the second helper's four screens and my choice wear the kit's arm, star and arm.
