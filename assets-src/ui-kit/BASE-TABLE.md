@@ -81,7 +81,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load 58,963,752 B more than now; each of the 29 that a judged window draws larger, cut at its widest draw in a judged window, 35,134,836 B more.
+The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 58,963,752 B more than now; each of the 29 that a judged window draws larger, cut at its widest draw in a judged window, 35,134,836 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
@@ -99,7 +99,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.groove.track.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.rim.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.well.under.png` | 148 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | YES |
-| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | YES |
+| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
 | `kit/floor.parchment.webp` | 1530 x 969 | 1.65 (1290 x 2796; chest/chest_overflow_upright_phone) | 1.51 (2556 x 1179) | `original/floor.parchment.floor.webp` | 1530 x 969 | no |
 | `kit/floor.iron.webp` | 1536 x 1024 | 1.64 (1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 1.50 (2556 x 1179) | `original/floor.iron.floor.webp` | 1536 x 1024 | no |
 | `kit/icon.gate.png` | 66 x 66 | 1.63 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 1.21 (2048 x 1536) | `original/redraw/icon.portcullis.png` | 66 x 66 | no |

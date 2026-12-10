@@ -23,6 +23,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { HOLDS, LAID_AS, LAYOUTS, NOT_DRAWN_YET, OVER_A_RUN, RIDE_OVER, ROOT, SRC, TALL_TABLE, EVERY_STOOD_FOR, asksOver, build, iconName, picturesOf, roledOf, sizeOf } from './ui_kit.mjs';
 import { HOW, KINDS, drawsOf } from './ui_kit.base_draws.mjs';
+import { ASKED } from './ui_kit.trim.mjs';
 
 const OUT_FILE = 'BASE-TABLE.md';
 const BYTES_A_PIXEL = 4;
@@ -102,6 +103,8 @@ async function table(root = ROOT) {
   if (made.faults.length > 0) throw new Error(`the kit has faults: ${made.faults[0]}`);
   const parts = made.register.parts;
   const ids = new Set(Object.keys(parts));
+  /** The plan of the trim, by the file each row ships as (pipeline/art/ui_kit.trim.mjs writes it; KIT 138). */
+  const plan = existsSync(join(root, SRC, ASKED)) ? JSON.parse(readFileSync(join(root, SRC, ASKED), 'utf8')).rows : {};
   /** file to { rows, hold, why (built_into, awaited_by) } */
   const of = new Map();
   for (const [name, row] of Object.entries(parts)) {
@@ -190,7 +193,18 @@ async function table(root = ROOT) {
     const from = of.get(r.file)?.from;
     if (r.over < 0 && typeof from === 'string' && existsSync(join(root, from))) {
       const [ow, oh] = sizeOf(readFileSync(join(root, from)), from);
-      r.original = { from, w: ow, h: oh, holds: ow >= r.draw.px && oh >= Math.ceil(r.h * d.all.scale - HAIR) };
+      // KIT 138 (Dec 10, 2026; the red: tests/world/kit/ui_kit.trim.test.ts). A picture shipped with a short run (the
+      // plan of the trim, `short`) is narrower and lower than its original by its RUN alone, which no drawing shows
+      // at its painted length: what is drawn of it is its ends. Its original holds the px of the widest draw only
+      // where each of its four ends is as many times longer there than in the made file as the file is drawn over
+      // its cut (the plan's own cut lines: the first and the last stretch, across and down). card.frame.default,
+      // its ends the original's px for px, read YES here before.
+      const planned = plan[r.file];
+      const ends = (lines) => [[lines[0], lines[1]], [lines[lines.length - 2], lines[lines.length - 1]]].map(([a, b]) => (b[0] - a[0]) / (b[1] - a[1]));
+      const holds = planned?.short !== undefined
+        ? Math.min(...ends(planned.x), ...ends(planned.y)) >= d.all.scale - HAIR
+        : ow >= r.draw.px && oh >= Math.ceil(r.h * d.all.scale - HAIR);
+      r.original = { from, w: ow, h: oh, holds };
     }
     r.judgedScale = d.judged?.scale ?? null;
     r.judgedWindow = d.judged?.window ?? null;
@@ -312,7 +326,7 @@ function text(rows, windows, undrawn, letGo, willStand) {
   L.push('');
   L.push('## Drawn larger than cut');
   L.push('');
-  L.push(`The ${tighter.length} files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's \`from\`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more. REASONED, nothing made: every one cut at its widest draw would load ${n(tighter.reduce((s, r) => s + at(r, r.draw.scale), 0) - sum(tighter))} B more than now; each of the ${tighter.filter((r) => r.judgedScale > 1 + HAIR).length} that a judged window draws larger, cut at its widest draw in a judged window, ${n(tighter.filter((r) => r.judgedScale > 1 + HAIR).reduce((s, r) => s + at(r, r.judgedScale) - r.loaded, 0))} B more.`);
+  L.push(`The ${tighter.length} files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's \`from\`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load ${n(tighter.reduce((s, r) => s + at(r, r.draw.scale), 0) - sum(tighter))} B more than now; each of the ${tighter.filter((r) => r.judgedScale > 1 + HAIR).length} that a judged window draws larger, cut at its widest draw in a judged window, ${n(tighter.filter((r) => r.judgedScale > 1 + HAIR).reduce((s, r) => s + at(r, r.judgedScale) - r.loaded, 0))} B more.`);
   L.push('');
   L.push('| File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |');
   L.push('|---|---|---|---|---|---|---|');
