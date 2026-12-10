@@ -686,7 +686,8 @@ describe('what the rules say and the sound has no name for, as two lists that on
       for (const line of old.words) expect(out.words).toContain(line);
       for (const card of old.cards) expect(out.cards).toContain(card);
       writeFileSync(DEAF_FILE, `${JSON.stringify({ note: NOTE, ...out }, null, 2)}\n`);
-      expect(readLists()).toEqual(out);
+      // The file read back is what was written: the note, then the two lists.
+      expect(readLists()).toEqual({ note: NOTE, ...out });
     });
     return;
   }
