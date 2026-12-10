@@ -11,8 +11,9 @@
 //      each side's middle, the view's middle): the composed prompt holds ONE ground that is clear at its middle,
 //      and that middle is the place's own on the window, by the rule the edge marks lay ground on the window by
 //      ("Ground to window: the view's rectangle fills the window");
-//   2. the patch's size and its fade are the carried file's: the composed radii and stops are those of the file
-//      composed as carried;
+//   2. the patch's fade is the carried file's and its size the carried one on the ground the view shows: the
+//      composed stops are those of the file composed as carried, and each radius the carried one by the base's
+//      side over the side shown (the reach's own file: tests/ui/revive-patch-reach.test.ts);
 //   3. nothing else moves: every other item of the composed prompt is as the carried file composes it, every
 //      other element comes back the same, the moved ground differs in its fill alone, and what was given is not
 //      written on;
@@ -107,9 +108,10 @@ describe("the FALLEN prompt's clear patch, moved onto the rider's ground pivot (
           { across: Math.abs(glow.centre.x - want.x) <= SLACK, down: Math.abs(glow.centre.y - want.y) <= SLACK },
           `the patch's middle at (${glow.centre.x}, ${glow.centre.y}); the place at (${want.x}, ${want.y}) of the window`,
         ).toEqual({ across: true, down: true });
-        // 2. Its size and its fade are the carried file's.
-        expect(Math.abs(glow.radii.x - was[0]!.glow.radii.x)).toBeLessThanOrEqual(SLACK);
-        expect(Math.abs(glow.radii.y - was[0]!.glow.radii.y)).toBeLessThanOrEqual(SLACK);
+        // 2. Its fade is the carried file's, and its size the carried one on the ground the view shows: each
+        // radius by the view's own measure, the base's side over the side shown (tests/ui/revive-patch-reach.test.ts).
+        expect(Math.abs(glow.radii.x - was[0]!.glow.radii.x * (state.view.base.w / state.view.w))).toBeLessThanOrEqual(SLACK);
+        expect(Math.abs(glow.radii.y - was[0]!.glow.radii.y * (state.view.base.h / state.view.h))).toBeLessThanOrEqual(SLACK);
         expect(glow.stops).toEqual(was[0]!.glow.stops);
         // 3. Nothing else moves.
         expect(moved.items.length).toBe(carried.items.length);
