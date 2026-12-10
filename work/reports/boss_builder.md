@@ -1,5 +1,186 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 104: O2430 (A GIANT'S ADDED MOVE IS TOLD AT A RIDER IN ITS RANGE: HELD, NO FAULT OF THE BOSS), THE HOUNDS COPY READ (bb12), THE GOLD-SEAM TITAN'S FOUR GAPS ANSWERED (O2389, THE LAND'S HALF; A STAND-IN READ OF THE WIDTH)
+
+WRITTEN 7:38 PM, Dec 9, 2026 MT (the clock read: 19:38:49). THE HEAD: agent/boss-39, this report's commit over
+e30821102 (the last commit with code, measured), over 742e171d9 (J 103, TAKEN for B2 by the lead's bb16).
+Ordered by the keeper's row O2430 (5:08 PM), the lead's bb12 (the Hounds copy) and bb16 (6:26 PM: "the seam
+file breaker-la8.ts is YOURS to answer"; "you type no 40"). `src/data/MANIFEST.json` does NOT move. Files moved
+over 742e171d9 (`git diff --stat 742e171d9 e30821102`, MEASURED: 7 files, +738, -27): `src/sim/boss/breaker-la8.ts`
+(69 lines), `src/sim/boss/index.ts` (4 lines, a constant moved, nothing that runs),
+`tests/sim/boss/breaker-la8-gaps.test.ts` (new), `tests/sim/boss/giant-added-in-range.test.ts` (new), `tests/sim/boss/land-rule-stored.test.ts`,
+`tests/sim/boss/quake-ticks.test.ts`, `tests/tools/skips.list.ts` (one row).
+
+### WHAT THE HEAD HOLDS OVER 742e171d9 (four commits and this report)
+
+- be6de779f, O2430: `tests/sim/boss/giant-added-in-range.test.ts`, NEW, with its row in tests/tools/skips.list.ts
+  (the gated measure GIANT_RANGE_RIDES=1). `index.ts`: the constant NO_FANS moved above `layTell`'s own
+  comment (J 103's NOT DONE; nothing that runs changes).
+- f74eac9e9, THE HOUNDS READ: `tests/sim/boss/land-rule-stored.test.ts` follows each mark of the enemies' for
+  the giant (when laid, how long seen, how it ended, the health the body lost while it stood, the rider's
+  distance) and prints it. Read, not held: the one thing held is that every mark seen was followed.
+- 4e3cb64f7, THE FAILING TEST FIRST: `tests/sim/boss/breaker-la8-gaps.test.ts`, NEW. MEASURED RED on that
+  commit: `nice npx vitest run tests/sim/boss/breaker-la8-gaps.test.ts`, 3 failed of 12.
+- e30821102, THE CURE: `src/sim/boss/breaker-la8.ts` (`quakeGaps` l.146 and the seam `gaps` l.330 of the
+  signature Loose Drum). The test grew in this commit to every Titan's fight of the data and one ride on the
+  real loop (17 clauses). `tests/sim/boss/quake-ticks.test.ts` (mine, J 102) was turned WITH the cure, not in
+  its place: its two clauses of land 8 read the Quake as ONE hazard, and the Titan's is now a cast of four;
+  they hold the same things of every fan of the cast (each with the word `ticks`, one group, two casts told
+  and no other attack).
+
+### O2430: A GIANT'S ADDED MOVE AT A RIDER IN ITS RANGE (tests/sim/boss/giant-added-in-range.test.ts)
+
+- THE QUESTION (Land 5 4:15 PM, Land 8 4:39 PM, the keeper 5:08 PM): in the kept-alive rides no giant's added
+  move was told; the cause read then: the rider stands nearer than the move's range.
+- THE RESULT: NO FAULT IN THE BOSS. A rider held in the range of the card's When is told the added move, once
+  a loop, by every giant of the data; on the real loop with the bed's own kiter the move is told with the rider
+  in range. The kept-alive riders stand too near: that is a rider's way (the riders builder's), not the frame's.
+- ALWAYS RUN (in the list below, on e30821102): (1) the data holds giants of every kind that is built; (2) all
+  24 giant fights of the data, the test's fixture, the rider held at each asked distance of the card's When
+  (read from the data: `kitCardNumber('G2','When','from_L'|'to_L')`, `kitNumber('G3','When','from_L')`,
+  `kitCardNumber('G4','When','within_L')`): the added move is told once in loop 0 and once in loop 1; (3) ONE
+  RIDE on the real loop: LA1.2 fight 0, the Giant Gargoyle Hound, seed 20261202, the bed's start: pounce first
+  told at tick 18601, 421 ticks into the fight, the rider 3.79 L away (When: 2 to 6 L).
+- THE GATED MEASURE (`GIANT_RANGE_RIDES=1 nice npx vitest run tests/sim/boss/giant-added-in-range.test.ts`,
+  /tmp/q16/gr-measure-3.log): 1 file, 83 passed, 0 failed, 1011.99 s. Every fight of the data whose added
+  move has a range (16) on each seed of the bed (2): 32 rides asked, 31 came to their fight and told the added
+  move with the rider in the range of its When, 1 NOT RIDDEN (LA1.4 fight 1, seed 20261203: the rider died
+  before the fight from both starts). Where the bed's start died before the fight (LA1.4 both seeds, LA7.2
+  seed 20261202, LA8.1 seed 20261202) the ride was ridden again from the all-upgrades start, and the line says
+  which start. The last clause holds that every such fight was come to on one seed at least.
+  ON WHICH TREE: the test file was last written at 6:20:44 PM and the run began at 6:21:03 PM (the file's
+  mtime and the log's "Start at", both read), so it ran the committed test. Over that tree the head moves
+  `index.ts` (the constant moved, written 6:21:12 PM, 9 s into the run: UNKNOWN which of the two orders the run
+  loaded; they run the same) and `breaker-la8.ts` (asked in a Titan's fight alone; no ride of the measure is
+  in a level with a Titan: its LA8 rides are LA8.1 and LA8.2, read from the log). NOT RUN AGAIN on e30821102.
+- PICK OF THE TEST (no number of the game): a ride whose rider dies before the fight is ridden again from the
+  all-upgrades start and, dead there too, said NOT RIDDEN and not failed: a death before the fight says
+  nothing of the giant's move.
+
+### THE HOUNDS COPY THAT ENDED WITH NO STEP (bb12; J 101's NOT DONE): READ
+
+- MEASURED (`LAND_RULE_RIDES=1 nice npx vitest run tests/sim/boss/land-rule-stored.test.ts`,
+  /tmp/q16/lrs-1.log; the test file last written 6:22:09 PM, the run begun 6:38:14 PM): 7 passed, 158.35 s.
+  LA7.2 (the Giant Gloam Hound, the all-upgrades start, seed 20261202): ONE mark of the enemies' for the giant,
+  "Fae Glamour: laid at tick 18235, seen 45 ticks, popped; the body lost 15.11999999999989 health while it
+  stood; the rider 5.717566399010271 L from it"; steps begun 0. LA8.2 and LA8.4: 0 marks. The other figures
+  are J 101's (steps 32072, fought 13872, carry 10415, start 3974, aim 51, ended 15). The same line is printed
+  by the always-run clause in the list on e30821102 (read from /tmp/q16/list-1.log).
+- THE READING: the copy was popped by the first hit landed on the giant, 45 ticks after it was laid, the rider
+  5.7 L away: not a touch of the rider's. The plan's own rule: game-plan/ENEMIES-behaviours.md l.597, "A landed
+  rider-weapon hit on the real carrier also pops its copy". STATED from the code (the enemies' glamour.ts,
+  `look`, checks the carrier's health first; not my file, not run by me beyond this ride).
+- NO FAULT OF THE BOSS, NO CURE OF MINE. A THING A PLAYER WOULD FEEL, FOR THE LEAD AND THE ENEMIES BUILDER: a
+  knight whose weapons hit the giant (any build that fights it) pops the copy within a second of its
+  appearing, so the copy's own step is in practice never seen in a giant's fight. That is the plan's sentence
+  as it stands; whether a giant's copy should outlast a hit is a rule of the game, not mine to pick.
+
+### THE GOLD-SEAM TITAN'S FOUR GAPS (O2389, the land's answer; src/sim/boss/breaker-la8.ts)
+
+- THE PLAN: game-plan/boss-cards/LA8-dawnreach-terrace.md l.52, the Titan's Quake Stomp, Overrides:
+  "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning gap)"; its
+  Mark "four gaps of 40 degrees", "one on each compass point from its feet"; l.11 "north being the top of the
+  screen".
+- WHAT STANDS: the signature Loose Drum answers J 103's seam `gaps` for a body whose card sets
+  `breaker.quake.gaps`: `mids` the four compass points from its feet (north by the state's ground, y growing
+  down the screen, then a quarter turn with the clock each), `width` the card's width in radians. A body whose
+  card sets none answers null (the kit's one turning gap, untouched). All five Titan fights of the data (LA8.3
+  fight 2, LA8.6 fight 1, LA8.8 fight 0, LA8.9 fight 1, LA8.10 fight 1) are held.
+- THE COUNT is the data's word of the cell (`cardOverride(body, 'B3', 'breaker.quake.gaps')`, "four") and must
+  be the compass's own count of points; another count throws at the first Quake.
+- THE WIDTH, A STAND-IN (PICK, breaker-la8.ts l.139; rule 4, bb16): no view of the data named the width, so it
+  is read off the raw words of the same cell in the data's own table of the card (`bossCards`), the number
+  before "degrees each". No 40 is typed in code or test. THE PIPELINE BUILDER ANSWERED AT 7:00 PM:
+  `proseNumber('titan.quake_gap_deg')` and `proseNumber('titan.quake_gaps')`, b40708ff on agent/data-views,
+  handed for the round after B2, in no main yet, and it moves the data set. TO UNDO: read those two names
+  here the day they stand in a main and drop the reading of the raw words (NOT DONE, below).
+- THE TEST (tests/sim/boss/breaker-la8-gaps.test.ts, 17 clauses): the data holds the cell for the Titan's own
+  body and the card's Mark names the same width; every Titan fight tells its Quake as ONE cast of four fans
+  under one group, the four compass points unfilled across the card's width; a gap of that width is
+  `boss_safe_gap_L` wide inside the band's path (LR29 can be met); the points stay unfilled on every tick of
+  the strike and the cast ends together; a knight on a compass point in the band's path is not hurt, one
+  midway between two is; ONE RIDE on the real loop (LA8.8 fight 0, the all-upgrades start, the bed's kiter,
+  seed 20261202): the fight ended at tick 21048, the Titan killed; tells by kit card B1 17, B2 1, B3 6, B4 13;
+  the Quake's hits on the kiter 2; every Quake told was the cast of four fans, the compass points unfilled.
+- FOR LAND 8's TEST (D4): the cast is found by `group === e.hazard` of the tell's event (the first fan's id).
+
+### MEASURED on e30821102 (the tree of this head less this report)
+
+- THE LIST, niced, alone, 6:50:34 PM to 7:19:46 PM: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts
+  tests/sim/contract tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts
+  tests/tools/skips.test.ts tests/world/marks tests/scenes/level` (the whole of tests/scenes/level this time):
+  781 files, 774 passed, 2 failed, 5 skipped; 10504 passed, 17 failed, 134 skipped, 10 todo; 1750.05 s; it
+  ended whole (ENDED 1; no ENOSPC in the log). THE 17 REDS ARE THE BASE'S: the 16 stored rides of
+  tests/capture/players-ride.test.ts that moved with the contract's 25420c13 (J 102), their 16 parting lines
+  identical in full to J 103's list (`diff` of the two logs' failure blocks, 145 lines each: equal), and
+  tests/scenes/level/numbers-cut.test.ts ("on the stored ride of land 1 ...", the base's, as on J 102).
+  No other red.
+- STORED RIDES: 0 move by this head over J 103 (the measure above).
+- tests/bots AND tests/capture, WHOLE, niced, alone, 7:20 PM to 7:36 PM (added after Land 4's mail of 7:15 PM):
+  `nice npx vitest run tests/bots tests/capture`: 67 files, 65 passed, 2 failed; 981 passed, 17 failed;
+  986.11 s; it ended whole (ENDED 1; no ENOSPC). The reds: the same 16 stored rides of players-ride (their
+  failure blocks equal to the list's, `diff`), and tests/bots/courtier-ride.test.ts l.139 (the next
+  section). No other red.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0 (dist 1008 files, 156953864 bytes).
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 145 rows (one row added, the gated
+  measure of O2430; boss_builder 16). `node tools/picks.mjs
+  --check`: exit 1, the branch's own picks (normal on a branch): of src/sim/boss it names breaker-la8.ts 1 (l.139) and
+  index.ts 14 in the code and not in the file, 2 gone (l.992, l.1004); work/PICKS.md is the lead's.
+- NOT RUN: the whole `npm test` (the lead's rule of Dec 6).
+- Free disk at the end: 4,715 MB.
+
+### A RED OF MY LINE NOT NAMED IN MY LISTS TILL NOW (Land 4's mail of 7:15 PM)
+
+- MEASURED on e30821102: `tests/bots/courtier-ride.test.ts`, 1 failed of 4, l.139 "is the ride this tree's
+  rider rides: his inputs to the end of her fight are the file's": this tree's rider parts from
+  replays/la7-5-all-seed-0.json at the input of tick 14906 (the file steers (-383, -924) there, the rider of
+  this tree (1000, 0)). Land 4 MEASURED the same on fac5da5b (J 99) alone and the whole of tests/bots green
+  on a tree without my line (his mail; STATED by me).
+- THE CAUSE IS NOT NEW AND NOT OF THIS HEAD: it is the stored ride J 92 named moved by the way-out check
+  (this file, J 92's title: "ONE MORE STORED RIDE MOVES (la7-5-all-seed-0)"), and J 93's table says of it "A
+  LOCK TURNED (lock at step 14893: the first asking refused, the second passed)" and "it wants a new ride,
+  not the old inputs played again". The same file is one of the 16 of players-ride above.
+- MY FAULT OF NAMING: the lists of J 99 and of J 103 (read in this file) ran
+  tests/capture/players-ride.test.ts and not tests/bots, so this second test of the same file was never
+  named red by me. From this head on the list holds tests/bots and
+  tests/capture whole.
+- THE CURE IS NOT MINE: the file is recorded anew (the capture builder's, in the round's recording pass;
+  Land 4's pick to the lead, and J 93's word).
+
+### PICKS (1 new in src/, named to the keeper; J 103's two stand)
+
+1. NEW: `src/sim/boss/breaker-la8.ts` l.139, the width of the Titan's gaps read off the raw words of the
+   card's cell until the pipeline's name stands in a main (above).
+2. J 103's: `src/sim/boss/index.ts` l.2749 (no strip of land 7 asked of a Quake whose gaps were answered) and
+   l.2815 (no fan says `Hazard.pieceOf`): the lines as they stand on this head, read.
+
+Decided inside my piece (rule 24), with the reason: north is a quarter turn against the clock from the aim 0
+on the state's ground (`leftOf(0)`), because the contract's ground has y growing down the screen and the plan
+says "north being the top of the screen" (l.11); the count's word is checked against the compass and not turned
+into a number, because the plan lays the gaps "on the compass points" and a compass has no fifth.
+
+### NOT DONE
+
+- Turn `quakeGaps` to the pipeline's names (`titan.quake_gap_deg`, `titan.quake_gaps`) once b40708ff stands
+  in a main: a failing test first (the stand-in gone), one head.
+- Drop the guarded read of `landRuleCalled` in `callHelpers` (index.ts) once the contract's 3b201c97 stands
+  in a main (the contract builder's word of 6:15 PM: "Keep your guarded read until I mail you the full sha").
+- The module that answers `landRuleCalled` (the Giant Marble Acolyte's helpers' file word): the enemies
+  builder's.
+- The stills of the Titan's four fans: the marks painter's, once this head stands in a main.
+
+### WHAT A PLAYER SEES
+
+- DAWNREACH TERRACE, THE GOLD-SEAM TITAN: its Quake Stomp is now warned as a ring broken by FOUR gaps, one to
+  the north, east, south and west of its feet, each as wide as the card says, in the place of the kit's one
+  gap that turns. They do not turn. A knight who stands on a compass point in the band's path is not hurt;
+  one between two points is. Where no gap can be reached in the tell, the Titan swings its plain attack in
+  the Quake's place, as every Breaker does. Seen before this head: the Titan's Quake had the kit's one gap.
+- EVERY OTHER BREAKER'S QUAKE: as it was.
+- GIANTS: nothing changes. A giant's added move (the pounce, the wallbreaker and their like) is told when the
+  knight stands in the range its card names; a knight outside that range does not see it, by the card's When.
+- THE GIANT GLOAM HOUND: nothing changes. Its copy goes at the first hit that lands on the giant.
+
 ## J 103: TWO SEAMS FOR A LAND'S CARD: A QUAKE'S OWN GAP SET (O2389) AND A GIANT'S CALLED HELPERS (O2391)
 
 WRITTEN 5:54 PM, Dec 9, 2026 MT (the clock read: 17:54:56). THE HEAD: agent/boss-39, this report's commit over
