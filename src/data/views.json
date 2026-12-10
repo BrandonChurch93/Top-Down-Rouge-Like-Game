@@ -8932,6 +8932,23 @@
       }
     }
   },
+  "landRuleWords": {
+    "cards": {
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+        "words": {
+          "fileBody": "Marble Acolyte"
+        }
+      }
+    },
+    "names": [
+      "fileBody"
+    ],
+    "order": [
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
+    ]
+  },
   "lineBreakRules": {
     "little": [
       "a",
@@ -10101,6 +10118,47 @@
         }
       }
     }
+  },
+  "lordWords": {
+    "cards": {
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A5. Ember Litany, The Ashen Monarch",
+        "words": {
+          "followUp": "A4"
+        }
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D6. The Two Sand Glasses, Pharaoh of Dust",
+        "words": {
+          "followUp": "D4"
+        }
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G7. Silver Footfall, The Gloaming Queen",
+        "words": {
+          "followUp": "G1"
+        }
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R8. A Terrace Apart, The Dawn Archon",
+        "words": {
+          "followUp": "R7"
+        }
+      }
+    },
+    "names": [
+      "followUp"
+    ],
+    "order": [
+      "D6. The Two Sand Glasses, Pharaoh of Dust",
+      "A5. Ember Litany, The Ashen Monarch",
+      "G7. Silver Footfall, The Gloaming Queen",
+      "R8. A Terrace Apart, The Dawn Archon"
+    ]
   },
   "minutePattern": {
     "clauses": [
