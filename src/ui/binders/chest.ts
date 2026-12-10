@@ -19,6 +19,7 @@ import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { linesTold } from '../line-break';
 import { lineCount, needOf, wordWidth } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
@@ -301,6 +302,26 @@ function evenFields(cards: LayoutElement[], gave: Map<LayoutElement, number>): M
   return evened;
 }
 
+/**
+ * The lines the page draws of a line's words in a box `width` wide, a line of it `pitch` high. At a Text size
+ * over the first the composer asks the record's breaker for the lines of every word that grows, whatever lines
+ * its element has, and the painter draws the lines it is told (src/ui/line-break.ts `linesTold`; compose.ts
+ * `told`): the breaker pairs the last two words, and can so tell two lines of words whose one line measures
+ * less than the box (`lineCount` says one: the fault of Dec 9, 2026, a tag of the list on two lines in a row of
+ * one). So the count is the breaker's wherever it tells one, asked again with the lines it told until it tells
+ * no more than it is given; the measure's own count where the breaker tells nothing.
+ */
+function linesDrawn(el: LayoutElement, file: LayoutFile, text: string, width: number, pitch: number): number {
+  let takes = lineCount(text, el.style, sizeAt(el, file), width) ?? 1;
+  for (;;) {
+    const asked: LayoutElement = { ...el, box: [0, 0, width, pitch * takes] };
+    if (takes > 1) asked.lines = takes; else delete asked.lines;
+    const told = linesTold(asked, file, text);
+    if (told === null || told.length <= takes) return takes;
+    takes = told.length;
+  }
+}
+
 /** A line of the rank as an element set as the file sets a stat line. */
 function lineAs(pattern: LayoutElement, line: Line, name: string): LayoutElement {
   const copy = structuredClone(pattern);
@@ -339,7 +360,7 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     let y = bottom(words);
     const made = lines.map((line, i) => {
       const copy = lineAs(form.pattern, line, `${stem}${first + i}`);
-      const takes = lineCount(said(line.key, line.vars), copy.style, sizeAt(copy, file), width) ?? 1;
+      const takes = linesDrawn(copy, file, said(line.key, line.vars), width, pitch);
       copy.box = [x, y, width, pitch * takes];
       if (takes > 1) copy.lines = takes;
       y += pitch * takes;
@@ -417,25 +438,34 @@ function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
   const room = (pill === undefined || top >= bottom(pill) - HAIR ? boxOf(row)[W]! : boxOf(pill)[X]!) - form.left;
   const made: LayoutElement[] = [];
   let [x, y] = [form.left, top];
+  // The height of the tags' row being laid: its highest tag's.
+  let rowTall = 0;
   lines.forEach((line, i) => {
     const copy = lineAs(form.pattern, line, `${row.name} ${line.key}`);
-    const wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
+    const text = said(line.key, line.vars);
+    // As wide as its words on one line, and wider by the layout's half unit until the page draws them on one
+    // (`linesDrawn`); a tag whose words do not hold one line in the whole room takes the lines they take there.
+    let wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
+    while (wide < room - HAIR && linesDrawn(copy, file, text, wide, tall) > 1) wide = Math.min(room, wide + 1 / HALF);
+    const takes = linesDrawn(copy, file, text, wide, tall);
+    if (takes > 1) copy.lines = takes;
     if (i > 0) {
       const lead = form.mark === null ? Infinity : form.mark.before + boxOf(form.mark.el)[W]! + form.mark.after;
-      if (x + lead + wide > form.left + room + HAIR) { x = form.left; y += tall; }
+      if (x + lead + wide > form.left + room + HAIR) { x = form.left; y += rowTall; rowTall = 0; }
       else {
         const mark = form.mark!;
         made.push({ ...structuredClone(mark.el), name: `${row.name} tag line`, box: [x + mark.before, y + mark.down, boxOf(mark.el)[W]!, boxOf(mark.el)[H]!] });
         x += lead;
       }
     }
-    copy.box = [x, y, wide, tall];
+    copy.box = [x, y, wide, tall * takes];
+    rowTall = Math.max(rowTall, tall * takes);
     x += wide;
     made.push(copy);
   });
   row.children = [...rest, ...made];
-  const said = saidIn(row);
-  const high = Math.max(form.least, said.length === 0 ? 0 : Math.max(...said.map(bottom)) - Math.min(...said.map((k) => boxOf(k)[Y]!)));
+  const spoken = saidIn(row);
+  const high = Math.max(form.least, spoken.length === 0 ? 0 : Math.max(...spoken.map(bottom)) - Math.min(...spoken.map((k) => boxOf(k)[Y]!)));
   const grew = high - boxOf(row)[H]!;
   if (Math.abs(grew) >= HAIR) lineHigh(row, high); else wordsMid(row);
   return grew;
