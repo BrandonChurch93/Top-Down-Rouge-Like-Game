@@ -86,7 +86,7 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
   beforeAll(async () => { await widths(); });
 
   it('(1) to (3) on every file of Main that is no lock tip\'s, and under a receipt where the file holds the Resume card: the words once on a plate inside the page, over no control and no word, the controls as they stood; over the title\'s lettering and (5) on the rider\'s picture only where the page holds no free room', () => {
-    let seen = NONE, cases = NONE; const faults: string[] = []; const onRider = new Set<string>(); const onLogo = new Set<string>();
+    let seen = NONE, cases = NONE; const faults: string[] = []; const onRider = new Set<string>(); const onLogo = new Set<string>(); let [ridden, lettered] = [NONE, NONE];
     for (const c of FILES) {
       const held = bound(c, REST).page.controls.map((control) => control.id);
       const views: MainView[] = [REST, ...(held.includes(RESUME_CARD) ? [{ ...REST, receipt: RECEIPT }] : [])];
@@ -94,7 +94,7 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
         const { page: before, elements } = bound(c, view);
         const pageBox = before.items[NONE]!.rect;
         const unit = pageBox.width / elements[NONE]!.box![W]!;
-        const tops = elements.filter((el, i) => i > NONE && el.box !== undefined && el.hidden !== true);
+        const tops = [...(elements[NONE]!.children ?? []), ...elements.slice(ONE)].filter((el) => el.box !== undefined && el.hidden !== true);
         const pictures = tops.filter((el) => el.picture !== undefined).map((el) => onPage(el.box!, unit));
         const things = [...tops.filter((el) => el.picture === undefined).map((el) => onPage(el.box!, unit)), ...before.controls.map((control) => control.drawn)];
         const controls = before.controls.map((control) => control.drawn);
@@ -131,10 +131,10 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
             if (other.kind !== 'text' || !laps(other.rect, box)) continue;
             if (other.text !== LOGO) faults.push(`${at}: over a word of the page`);
             else if (free()) faults.push(`${at}: over the title's lettering where a room stands free`);
-            else onLogo.add(kind);
+            else { onLogo.add(kind); lettered += ONE; }
           }
           // (5) The rider's picture, in the page's own measure: only where no room is free.
-          if (pictures.some((rider) => laps(rider, box))) { if (free()) faults.push(`${at}: on the rider's picture where a room stands free`); else onRider.add(kind); }
+          if (pictures.some((rider) => laps(rider, box))) { if (free()) faults.push(`${at}: on the rider's picture where a room stands free`); else { onRider.add(kind); ridden += ONE; } }
           seen += ONE;
         }
       }
@@ -142,7 +142,7 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
     expect(seen).toBe(cases * NOTICES.length);
     expect(cases).toBeGreaterThan(FILES.length);
     expect(faults.length, faults.slice(NONE, NOTICES.length).join('; ')).toBe(NONE);
-    console.info(`O206: ${seen} notices laid on ${cases} bound files; with no room free: over the title's lettering in ${onLogo.size} kinds of file (${[...onLogo].join('; ')}), on the rider's picture in ${onRider.size} (${[...onRider].join('; ')})`);
+    console.info(`O206: ${seen} notices laid on ${cases} bound files; with no room free: ${lettered} over the title's lettering in ${onLogo.size} kinds of file (${[...onLogo].join('; ')}), ${ridden} on the rider's picture in ${onRider.size} (${[...onRider].join('; ')})`);
   });
 
   it('(4) a press on Main puts it away; it stays while Main stands unpressed; it goes as Main is left', () => {

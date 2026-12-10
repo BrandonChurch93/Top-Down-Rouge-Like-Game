@@ -340,6 +340,8 @@ function linePlate(model: Notice, told: Said, room: number[], file: Pick<LayoutF
   return out;
 }
 
+/** The title's lettering, by its word's key in the data's text. */
+const LOGO = 'menu.title.logo';
 /** The name of the packs' notice's plate on the page (no word a player reads). */
 const PACK_NOTICE = 'pack notice';
 /** An element's box on the page, wherever it is held (a held element's box is told from its holder's corner); null where none is such. */
@@ -377,28 +379,37 @@ function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] 
  * receipt, it is laid from what the files do compose:
  *  - PICK (no plan line names what the notice wears on Main; the receipt's pick above): MAIN'S OWN NOTICE of
  *    the same window and Text size, the plate of the lock tip (the sibling `locked_row_tooltip`), fitted to
- *    its words by the receipt's own hand (`linePlate`): as wide as its words, never wider than the tip's
- *    plate, on as many lines as it needs at its full size, and without the tip's pointer (it points at nothing);
- *  - PICK (the composed proposal of the lock tip on the upright phone: "over the stack of controls, its foot
- *    S.gap above the stack's top, centred on the column"): where Main's notice is a plate of the kit over the
- *    column, the notice stands so over the top of THIS file's column (the Resume card, VIEW VICTORY or LEVEL
- *    SELECT, whichever is highest, or the receipt's plate), by the tip's own gap, and grows up; where a plate
- *    as wide as the tip's would stand on a control (the Resume card under a banner at a large Text size), it
- *    is as wide as the column, then as the page's widest thing, on fewer lines; a notice never stands on a
- *    control, so where none of the three holds it nothing is laid (MEASURED by tests/ui/binders/main-pack-notice.test.ts: no file of Main is such);
- *  - PICK (rule 24, mine over the patch; no plan line. Beside the column the plate lay on the rider in the
- *    sideways phone at the large Text sizes, seen in the page's own stills): in the other windows it stands
- *    UNDER the column, where Main's lock tip stands under its door: on the column's middle, under the lowest
- *    control that stands over or under the column, by the step the column keeps between LEVEL SELECT and
- *    UPGRADES, growing down, never wider than the column, wherever its foot keeps from the page's foot what
- *    the page's highest control keeps from the page's top;
- *  - PICK (mine): where the column leaves no such room and the room over its top stands empty (the receipt's
- *    plate in the room the Resume card has left), it stands OVER the column's top by the same step, on the
- *    column's middle, growing up, over nothing of the page but the painting;
- *  - PICK (the patch's; where neither room is free, on a Main that holds the Resume card): there it
- *    stands on the painting BESIDE the top of the column, past the column's end by the same step, its foot on
- *    the foot of the column's highest control, and grows up. There it may lie on the rider's picture (the
- *    planning's lock notice may cover "art or lettering and never a control");
+ *    its words by the receipt's own hand (`linePlate`): as wide as its words, never wider than the room of
+ *    its place, on as many lines as it needs at its full size, and without the tip's pointer (it points at nothing);
+ *  - WHAT IT MAY COVER (the lead's notice of Dec 10, 2026, 9:50 AM MT: it lay over the title's lettering and
+ *    over the rider's picture under a taller column; the planning lets Main's lock notice cover "art or
+ *    lettering and never a control"). PICK (rule 24, mine): it stands on the painting alone wherever the page
+ *    holds a room for it: over no control ever, over no word, not on the lettering, not on the rider's picture.
+ *    Three steps, the first that holds: (a) the first of the NAMED PLACES below that covers nothing; (b) the
+ *    FREE ROOM of the page nearest the column: a place for a plate of a named place's size inside the page's
+ *    margins, the column's step from every thing of the page; (c) where the page holds no such room (the
+ *    phones under the Resume card, MEASURED by tests/ui/binders/main-pack-notice.test.ts with a judge of its
+ *    own), the named place that covers least: the rider's picture before the lettering, the lettering before
+ *    any other thing, and the least of it;
+ *  - THE NAMED PLACES, UPRIGHT PHONE. PICK (the composed proposal of the lock tip there: "over the stack of
+ *    controls, its foot S.gap above the stack's top, centred on the column"): where Main's notice is a plate
+ *    of the kit over the column, over the top of THIS file's column (the Resume card, VIEW VICTORY or LEVEL
+ *    SELECT, whichever is highest, or the receipt's plate), by the tip's own gap, growing up: as wide as the
+ *    tip's plate, then as the column, then as the page's widest thing (fewer lines, a lower plate); then, at
+ *    each of those widths, at the middle of the room between the column and the thing next over it;
+ *  - THE NAMED PLACES, THE OTHER WINDOWS, in their order, each as wide as the tip's plate and then wider
+ *    (PICK, rule 24, mine; no plan line): UNDER the column, where Main's lock tip stands under its door, on
+ *    the column's middle, under the lowest control that stands over or under the column, by the step the
+ *    column keeps between LEVEL SELECT and UPGRADES, growing down, never wider than the column; OVER the
+ *    column's top by the same step, on the column's middle, growing up (over the receipt's plate, in the room
+ *    the Resume card has left); BESIDE THE COLUMN'S FOOT, past its end by the same step, its foot on the foot
+ *    of that lowest control, growing up (under the rider on the computer and the iPad), then as wide as the
+ *    page leaves there; BESIDE THE TOP of the column (the patch's place), its foot on the foot of the column's
+ *    highest control, growing up, then as wide as the page leaves there;
+ *  - THE PAGE'S MARGINS (PICK, mine): what the page's highest thing keeps from its top, kept from its foot
+ *    alike, or what its lowest control keeps from the foot where that is less; its two ends are the ends of
+ *    its things. The painting's own words (the stand-in's "ART OWED", until the art has come: the page takes
+ *    them out after this hand, src/app/title-art.ts) are held as a thing of the page;
  *  - PICK (LR243 lets one tip stand at a time): a press on Main puts the notice away, so a lock tip and the
  *    notice never stand together.
  * Where the model has not come, or the file holds no such column, nothing is laid.
@@ -410,42 +421,98 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
   if (model === null || tip === null || from === undefined) return;
   const overColumn = model.plate !== model.word;
   const selectIn = (of: LayoutElement[]): number[] | null => boxOnPage(of, (el) => controlled(el, LEVEL_SELECT));
-  const [top, select, controls] = [columnTop(elements), selectIn(elements), controlBoxes(elements)];
-  if (top === null || select === null) return;
+  const [top, select, controls, page] = [columnTop(elements), selectIn(elements), controlBoxes(elements), elements[0]?.box];
+  if (top === null || select === null || page === undefined) return;
   const on = (a: number[], b: number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
+  // What the page holds over its painting, each by its own box: the title's lettering, the pictures (the rider's), and every other thing (a word, a plate, a banner).
+  // The painting's own words (the stand-in's, until its art has come) are held as things too: the page reads the file after this hand.
+  const held = [...(elements[0]?.children ?? []), ...elements.slice(1)].filter((el) => el.box !== undefined && el.hidden !== true);
+  const boxesOf = (is: (el: LayoutElement) => boolean): number[][] => held.filter(is).map((el) => el.box!);
+  const [lettering, pictures, others] = [boxesOf((el) => el.text_key === LOGO), boxesOf((el) => el.picture !== undefined), boxesOf((el) => el.text_key !== LOGO && el.picture === undefined)];
+  // The page's own margins: what its highest thing keeps from its top, kept from its foot alike (or what its lowest control keeps, where that is less); its two ends are the ends of its things.
+  const ends = [...controls, ...lettering, ...others];
+  const kept = Math.min(...ends.map((box) => box[Y]!));
+  const [left, right, floor] = [Math.min(...ends.map((box) => box[X]!)), Math.max(...ends.map((box) => box[X]! + box[W]!)), Math.max(page[H]! - kept, ...controls.map((box) => box[Y]! + box[H]!))];
+  /** What a plate would cover there, [the kind (nothing, the rider's picture, the lettering, another thing), how much of it]; null on a control or past a margin. */
+  const covers = (box: number[]): [number, number] | null => {
+    if (controls.some((c) => on(c, box)) || box[X]! < left - HAIR || box[X]! + box[W]! > right + HAIR || box[Y]! < kept - HAIR || box[Y]! + box[H]! > floor + HAIR) return null;
+    const lapped = (b: number[]): number => Math.max(0, Math.min(b[X]! + b[W]!, box[X]! + box[W]!) - Math.max(b[X]!, box[X]!)) * Math.max(0, Math.min(b[Y]! + b[H]!, box[Y]! + box[H]!) - Math.max(b[Y]!, box[Y]!));
+    return [pictures, lettering, others].reduce<[number, number]>((most, boxes, kind) => { const much = boxes.reduce((sum, b) => sum + lapped(b), 0); return much > 0 ? [kind + 1, much] : most; }, [0, 0]);
+  };
+  /** A plate in a room `wide` from `x`, on the room's middle or at its near end, its foot on `edge` (growing up) or its top (growing down). */
+  const lay = (x: number, wide: number, edge: number, down = false, near = false): LayoutElement | null => {
+    const made = linePlate(model, said, [x, edge - tip[H]!, wide, tip[H]!], from.file, PACK_NOTICE);
+    if (made === null || made.box === undefined) return null;
+    if (down) made.box[Y] = edge;
+    if (near) made.box[X] = x;
+    return made;
+  };
+  /**
+   * The place of the notice: the first of the named places that covers nothing; else the free room of the page
+   * nearest the column, a `gap` from every thing; else the named place that covers least.
+   */
+  const stand = (places: (LayoutElement | null)[], column: number[], gap: number): void => {
+    const named = places.filter((plate): plate is LayoutElement => plate !== null).map((plate) => ({ plate, covered: covers(plate.box!) })).filter((place): place is { plate: LayoutElement; covered: [number, number] } => place.covered !== null);
+    const free = named.find((place) => place.covered[0] === 0);
+    if (free !== undefined) { elements.push(free.plate); return; }
+    const solid = [...controls, ...pictures, ...lettering, ...others];
+    const near = (box: number[]): boolean => solid.some((b) => on([b[X]! - gap + HAIR, b[Y]! - gap + HAIR, b[W]! + (gap - HAIR) * HALF, b[H]! + (gap - HAIR) * HALF], box));
+    const far = (box: number[]): number => Math.max(0, column[X]! - box[X]! - box[W]!, box[X]! - column[X]! - column[W]!) + Math.max(0, column[Y]! - box[Y]! - box[H]!, box[Y]! - column[Y]! - column[H]!);
+    let best: { plate: LayoutElement; at: number[]; far: number } | null = null;
+    const sized = new Set<string>();
+    for (const plate of places) {
+      if (plate === null) continue;
+      const [wide, high] = [plate.box![W]!, plate.box![H]!];
+      if (sized.has(`${wide} ${high}`)) continue;
+      sized.add(`${wide} ${high}`);
+      const xs = [left, right - wide, ...solid.flatMap((b) => [b[X]! + b[W]! + gap, b[X]! - gap - wide])];
+      const ys = [kept, floor - high, ...solid.flatMap((b) => [b[Y]! + b[H]! + gap, b[Y]! - gap - high])];
+      for (const y of ys) for (const x of xs) {
+        const at = [x, y, wide, high];
+        if (covers(at) === null || near(at)) continue;
+        if (best === null || far(at) < best.far - HAIR) best = { plate, at, far: far(at) };
+      }
+    }
+    if (best !== null) { best.plate.box = best.at; elements.push(best.plate); return; }
+    const least = named.reduce<(typeof named)[number] | null>((low, place) => (low === null || place.covered[0] < low.covered[0] || (place.covered[0] === low.covered[0] && place.covered[1] < low.covered[1] - HAIR) ? place : low), null);
+    if (least !== null) elements.push(least.plate);
+  };
+  const next = boxOnPage(elements, (el) => controlled(el, UPGRADES));
+  if (next === null) return;
+  const step = next[Y]! - select[Y]! - select[H]!;
+  const across = (box: number[]): boolean => box[X]! < select[X]! + select[W]! && select[X]! < box[X]! + box[W]!;
+  const low = Math.max(...controls.filter(across).map((box) => box[Y]! + box[H]!));
+  const column = [select[X]!, top[Y]!, select[W]!, low - top[Y]!];
   if (overColumn) {
     const [by, was] = [columnTop(tipped), selectIn(tipped)];
     if (by === null || was === null) return;
-    // As wide as the tip's plate; where that stands on a control, as wide as the column, then as the page between
-    // the ends of its widest thing (fewer lines, a lower plate).
+    // As wide as the tip's plate; then as wide as the column, then as the page between the ends of its widest thing (fewer lines, a lower plate).
     const widest = elements.slice(1).map((el) => el.box).filter((box): box is number[] => box !== undefined).reduce((most, box) => (box[W]! > most[W]! ? box : most), select);
-    const rooms = [[tip[X]! + select[X]! - was[X]!, tip[W]!], [select[X]!, select[W]!], [widest[X]!, widest[W]!]].map(([x, w]) => [x!, tip[Y]! + top[Y]! - by[Y]!, w!, tip[H]!]);
-    const plate = rooms.map((room) => linePlate(model, said, room, from.file, PACK_NOTICE)).find((made) => made !== null && made.box !== undefined && !controls.some((box) => on(box, made.box!)));
-    if (plate !== null && plate !== undefined) elements.push(plate);
+    const rooms = [[tip[X]! + select[X]! - was[X]!, tip[W]!], [select[X]!, select[W]!], [widest[X]!, widest[W]!]];
+    const foot = tip[Y]! + tip[H]! + top[Y]! - by[Y]!;
+    // Over the column's top by the tip's own gap; then at the middle of the room between the column and the thing next over it.
+    const over = Math.max(...[...lettering, ...others, ...controls].map((box) => box[Y]! + box[H]!).filter((end) => end <= top[Y]!), kept);
+    const middle = (made: LayoutElement | null): LayoutElement | null => {
+      if (made?.box === undefined) return null;
+      made.box[Y] = halfNear(over + (top[Y]! - over - made.box[H]!) / HALF);
+      return made.box[Y]! < over ? null : made;
+    };
+    stand([...rooms.map(([x, wide]) => lay(x!, wide!, foot)), ...rooms.map(([x, wide]) => middle(lay(x!, wide!, foot)))], column, step);
     return;
   }
-  const [next, page] = [boxOnPage(elements, (el) => controlled(el, UPGRADES)), elements[0]?.box];
-  if (next === null || page === undefined) return;
-  const step = next[Y]! - select[Y]! - select[H]!;
-  // Under the column: under the lowest control that stands over or under it, on its middle, growing down.
-  const across = (box: number[]): boolean => box[X]! < select[X]! + select[W]! && select[X]! < box[X]! + box[W]!;
-  const foot = Math.max(...controls.filter(across).map((box) => box[Y]! + box[H]!)) + step;
-  const wide = Math.min(tip[W]!, select[W]!);
-  const under = linePlate(model, said, [select[X]! + (select[W]! - wide) / HALF, foot, wide, tip[H]!], from.file, PACK_NOTICE);
-  if (under === null || under.box === undefined) return;
-  under.box[Y] = foot;
-  const kept = Math.min(...controls.map((box) => box[Y]!));
-  if (under.box[Y]! + under.box[H]! <= page[H]! - kept) { elements.push(under); return; }
-  // Over the column's top, where the room there stands empty (over the receipt's plate, in the card's room): growing up.
-  const over = linePlate(model, said, [select[X]! + (select[W]! - wide) / HALF, top[Y]! - step - tip[H]!, wide, tip[H]!], from.file, PACK_NOTICE);
-  const things = elements.filter((el, i) => i > 0 && el.picture === undefined).map((el) => el.box).filter((box): box is number[] => box !== undefined);
-  if (over !== null && over.box !== undefined && over.box[Y]! >= kept && !things.some((box) => on(box, over.box!))) { elements.push(over); return; }
-  // Beside the top of the column: its foot on the foot of the column's highest control, growing up.
-  const room = [top[X]! + top[W]! + step, top[Y]! + top[H]! - tip[H]!, tip[W]!, tip[H]!];
-  const beside = linePlate(model, said, room, from.file, PACK_NOTICE);
-  if (beside === null || beside.box === undefined) return;
-  beside.box[X] = room[X]!;
-  elements.push(beside);
+  const widths = [...new Set([Math.min(tip[W]!, select[W]!), select[W]!])];
+  const mid = (wide: number): number => select[X]! + (select[W]! - wide) / HALF;
+  const past = select[X]! + select[W]! + step;
+  stand([
+    // Under the column: under the lowest control that stands over or under it, on its middle, growing down.
+    ...widths.map((wide) => lay(mid(wide), wide, low + step, true)),
+    // Over the column's top (over the receipt's plate, in the card's room): growing up.
+    ...widths.map((wide) => lay(mid(wide), wide, top[Y]! - step)),
+    // Beside the column's foot, past its end: its foot on the foot of that lowest control, growing up; then as wide as the page leaves past the column.
+    ...[tip[W]!, right - past].map((wide) => lay(past, wide, low, false, true)),
+    // Beside the top of the column: its foot on the foot of the column's highest control, growing up; then as wide as the page leaves there.
+    ...[tip[W]!, right - top[X]! - top[W]! - step].map((wide) => lay(top[X]! + top[W]! + step, wide, top[Y]! + top[H]!, false, true)),
+  ], column, step);
 }
 
 const laid: Binder = (elements, ctx) => {
