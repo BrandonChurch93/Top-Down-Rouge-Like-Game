@@ -52,6 +52,24 @@ describe('a lord\'s Victory: the roads out of the land\'s heaviest level', () =>
     expect(leaveFaults({ from, samples: left, peakBytes: 586, grainBytes: 5 })).toHaveLength(1);
   }, READ_MS);
 
+  it('by Continue, read at every texture made: a Victory that makes its own things before it gives back the ride\'s inside one picture holds no list twice; a land loaded again between two pictures is a fault by name', () => {
+    // The trial of T64 (Dec 10, 2026; tests/doorways/level-row.test.ts tells it): the lord's Victory shows 440
+    // where the ride held 500, and the page's whole peak stood at 530 inside its first picture.
+    const swap = [{ at: 'victory', heldBytes: 440, landBytes: 260 }, { at: 'pressed', heldBytes: 440, landBytes: 260 }, { at: 'map 1', heldBytes: 190, landBytes: 0 }, { at: 'map 2', heldBytes: 190, landBytes: 0 }];
+    // The clause as it stood, the whole peak against the pictures: a fault that names a list held twice.
+    expect(leaveFaults({ from, samples: swap, peakBytes: 530, grainBytes: 0 })[0]).toMatch(/the list was held twice between two pictures/);
+    // ONE END: the land's own sheets, read at every texture made, never weighed more than the list.
+    expect(leaveFaults({ from, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 260, landLeastBytes: 0, landPeakAt: 'the ride left' })).toEqual([]);
+    // THE OTHER END: loaded again before it is let go, between the press and the map's first picture.
+    const twice = leaveFaults({ from, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 520, landLeastBytes: 0, landPeakAt: 'pressed' });
+    expect(twice).toHaveLength(1);
+    expect(twice[0]).toMatch(new RegExp(`^from ${first}\\.3 out of its land: between two pictures \\(after pressed\\) the land's own sheets held 520 bytes, more than the level's list \\(260\\): the list was held twice`));
+    // The land not let go is still the last picture's fault, with the reading or without it.
+    expect(leaveFaults({ from, samples: [swap[0]!, swap[1]!, { at: 'map 1', heldBytes: 450, landBytes: 260 }], peakBytes: 530, grainBytes: 0, landPeakBytes: 260, landLeastBytes: 260, landPeakAt: 'the ride left' })[0]).toMatch(/the land is not let go/);
+    // What is not read is no pass.
+    expect(leaveFaults({ from, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 260, landLeastBytes: 260, landPeakAt: 'the ride left' })[0]).toMatch(/the reading at every texture made saw at the least 260 bytes of the land's own sheets, more than a picture shows \(0\): nothing is judged/);
+  }, READ_MS);
+
   it('what was not ridden or cannot be told is no pass', () => {
     expect(leaveFaults({ from, samples: [], peakBytes: 580, grainBytes: 0 })[0]).toMatch(/no picture/);
     expect(leaveFaults({ from: { ...from, landBytes: 0 }, samples: left, peakBytes: 580, grainBytes: 0 })[0]).toMatch(/holds nothing of its land/);
