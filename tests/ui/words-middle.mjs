@@ -29,6 +29,8 @@ const ONE_PX = 1;
 export const CUT_SAID = 'read by the paint alone on a container whose head or foot a thing drawn over it hides';
 const SMALL_TIMES = 3;
 const ONE_ROW_SHARE = 0.5;
+/** The share of a capital's height that the foot of a word's ink stands under its line as read before the line is said to be read at a bar (`lineOf`). */
+const THIN_FROM = 0.25;
 const PICTURE_SHARE = 0.6;
 const GROUND_SHARE = 0.5;
 const SEEN_ALPHA = 0.2;
@@ -74,13 +76,27 @@ export function toldFace(piece, rect, register, frames) {
  * the picture that are laid as one stack or one pair on one plate, read as one group; a row so read carries `group`, how it is laid and with which parts).
  * `frames`: the parts of src/ui/frame-faces.json (the faces of the frames as the kit's pictures tell them; row O2349).
  */
-export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([]), frames = /** @type {Record<string, { top: number, foot: number }> | null} */ (null)) {
+export function judge(look, register, edges, faces = /** @type {Record<string, { caps: number, hangs?: Record<string, number>, tails?: Record<string, number> }> | null} */ (null), grouped = /** @type {readonly string[]} */ ([]), together = /** @type {readonly { on: string, with: string, as: string }[]} */ ([]), frames = /** @type {Record<string, { top: number, foot: number }> | null} */ (null)) {
+  // THE LINE THE LETTERS STAND ON: as read (the last row with the measure's share of the fullest row's ink). A letter with a thin foot under a bar (7) has no row
+  // at its foot with that share of its bar's ink, and its line was read at the foot of the bar: the lone "7" of the HUD's dark pill stood 7.5 px high by that
+  // reading. Of a word of one line whose FOOT is read (the last row with the share of ink the capitals' top is read by: a few px of another thing under the word
+  // are not its foot), the line is the foot less what the face's table says the word's letters hang under the line (src/ui/face-ink.json `hangs`, `tails`), where
+  // that stands more than THIN_FROM of a capital's height under the line as read. Nearer than that the line stands as read (a round letter runs a row or two under
+  // the line of its word); so does that of a word on several lines, of a face with no table, and of a look measured with no foot.
+  const lineOf = (k, t) => {
+    const face = faces?.[String(t.weight)];
+    if (face === undefined || face === null || face.hangs === undefined || k.foot === undefined || (t.told?.length ?? 1) > 1) return k.base;
+    const scale = t.sizePx * (t.fit ?? 1);
+    const hang = Math.max(0, ...[...String(t.text)].map((c) => face.hangs[c] ?? face.tails?.[c] ?? 0));
+    const told = k.foot - Math.round(hang * scale);
+    return told - k.base > THIN_FROM * Math.round(face.caps * scale) ? told : k.base;
+  };
   // THE BODY OF THE CAPITALS: of a word on one line, no more rows over its line than a capital of its size and weight stands on (src/ui/face-ink.json `caps`, and the row
   // over them that holds their ink too). A stem of a small letter, the flag of a figure and an accent stand over the capitals and are not counted, as a tail under the line is not.
   // A word the composer tells on several lines is a block: its body runs from its first capitals to its last line, as read.
   const capOf = (k, t) => {
     const face = faces?.[String(t.weight)];
-    return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
+    return face === undefined || face === null || (t.told?.length ?? 1) > 1 ? k.cap : Math.max(k.cap, lineOf(k, t) - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1));
   };
   const { items, inks, w: W, h: H } = look;
   /** The words of this look that the screen shown between its two pictures holds too (`look.between`: that screen's composed items), and those of them left unread. */
@@ -148,7 +164,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     // Where the word stands: its ink as read, and over it the rows up to where a capital of its size and weight begins over its line (what hides the head of a word
     // leaves its ink read from under it: the ink as read does not meet what hides it). A word on several lines, or of a face with no table, by its ink alone.
     const face = faces?.[String(t.weight)];
-    const head = k.ink && face !== undefined && face !== null && (t.told?.length ?? 1) <= 1 ? Math.min(k.ink[1], k.base - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1)) : k.ink?.[1];
+    const head = k.ink && face !== undefined && face !== null && (t.told?.length ?? 1) <= 1 ? Math.min(k.ink[1], lineOf(k, t) - (Math.round(face.caps * t.sizePx * (t.fit ?? 1)) + 1)) : k.ink?.[1];
     const ir = k.ink ? { x: k.ink[0], y: head, width: k.ink[2] - k.ink[0], height: k.ink[3] - head } : tr;
     const covers = items.slice(n + 1).filter((c) => seen(c) && area(c.rect) >= base && (holds(c.rect, mx, my) || meets(c.rect, ir)));
     const shade = (c) => !c.piece && (c.fill?.alpha ?? 0) * (c.alpha ?? 1) < 1 && within(tr, c.rect);
@@ -298,7 +314,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const cap = Math.min(...ws.filter(([k]) => k.ink[1] - y0 <= OFF_PX).map(([k, t]) => capOf(k, t)));
       // THE LINE is the lowest line the words stand on, whichever word's ink ends lowest (row O2349: beside a larger word, a smaller one with a tail under its
       // line, a bracket or a comma, ended lowest, and its higher line was read as the row's: "a tail or a comma under the line is not counted").
-      const line = Math.max(...ws.map(([k]) => k.base));
+      const line = Math.max(...ws.map(([k, t]) => lineOf(k, t)));
       const shift = (cap + line) / HALF - (y0 + y1) / HALF;
       // THE LINES AND THEIR PICTURE AS ONE GROUP (the lead's ruling of Dec 9, 2026, 6:47 AM MT on QUESTION 1 of row O2142: "The lines and a picture that stands over
       // them, or beside one of them and taller, are ONE GROUP, and the group is what stands in the middle"; "a group is formed only where one binder lays the picture

@@ -116,6 +116,10 @@
       let last = fullest;
       if (several) { last = 0; for (let y = iy1; y >= iy0 && y > iy1 - it.sizePx; y -= 1) last = Math.max(last, perRow.get(y)); }
       for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * BASE_SHARE) { base = y; break; }
+      // THE FOOT of the ink: the last row with CAP_SHARE of that line's fullest row, as the capitals' top is the first (a figure with a thin foot under a bar, 7,
+      // has no row at its foot with BASE_SHARE of its bar's ink: tests/ui/words-middle.mjs `lineOf`; a few px of another thing under the word are no foot).
+      let foot = iy1;
+      for (let y = iy1; y >= iy0; y -= 1) if (perRow.get(y) >= last * CAP_SHARE) { foot = y; break; }
       // THE AIR about the ink on the picture with no word (the same file's `reach` and `faceOf`): how far the ground runs from the ink up, down, left and right
       // before the paint steps (a rim, a stud, a seal, an icon, another plate) or the picture ends.
       const smooth = (x, y, dx, dy) => { let s0 = 0, s1 = 0, s2 = 0, c = 0; for (let j = -SMOOTH; j <= SMOOTH; j += 1) { const px = x + (dy !== 0 ? j : 0), py = y + (dx !== 0 ? j : 0); if (px < 0 || py < 0 || px >= W || py >= H) continue; const p = (py * W + px) * 4; s0 += b[p]; s1 += b[p + 1]; s2 += b[p + 2]; c += 1; } return [s0 / c, s1 / c, s2 / c]; };
@@ -182,7 +186,7 @@
         const least = STUD_SHARE * ends.length;
         for (let y = Math.max(top, cap); y <= Math.min(foot, base); y += 1) { const i = y - top; if (Math.min(above[i], below[i]) - ends[i] > least && (stud === undefined || ends[i] < stud)) stud = ends[i]; }
       }
-      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
+      inks.push({ n, ink: [ix0, iy0, ix1 + 1, iy1 + 1], cap, base: base + 1, foot: foot + 1, px, light: k === 0, lit: light, overl, edge: ix0 === x0 || iy0 === y0 || ix1 + 1 === x1 || iy1 + 1 === y1, face, icon, stud });
     }
     return { inks, W, H };
   };
