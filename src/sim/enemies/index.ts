@@ -29,7 +29,7 @@ import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
-import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
+import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
@@ -2374,7 +2374,14 @@ export const enemies: EnemiesModule = {
       // has the Plunderer leave a field with walls by a gate alone, "never through a wall or merely out of
       // view ... no disappearance short of it", and his gate may lie farther off than that margin): a
       // Plunderer between walls is not taken by the far removal. To undo: `gateRunner(state, e)` here.
-      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || pastEdge(state, e.pos, e.radius) <= margin) {
+      // And on any field (l.29, "Do not cull ... a Plunderer in its own escape sequence"; row O2466): a
+      // runner whose escape has begun (plunderer.ts, escaping) is not culled: on the Open Field it leaves
+      // by its escape alone, off the camera when its clock is over (l.488, "no disappearance short of it").
+      // PICK (ENEMIES-behaviours.md l.29 goes on, "Never discard a chest elite: ... re-enter it", which is
+      // no cull): an elite's coming back to the spawn edge stands as it was for an elite of that role in
+      // its escape on the Open Field. To undo: `!isElite(e)` here.
+      const spared = escaping(e) && !isElite(e);
+      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || spared || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }
