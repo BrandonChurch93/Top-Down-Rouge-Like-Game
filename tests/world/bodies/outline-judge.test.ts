@@ -70,7 +70,9 @@ interface Judge {
 // BY THE BAR'S READING IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT): MEASURED by the judge, 0 (a body, a window) under the
 // gate on the whole floor; by the old reading of 2 px: body-la1-gargoyle-hound.regular, phoneSideways (1.98, now 2.19), body-la1-boar-raider-elite.elite, ipad (1.99, now 2.45).
 // ON THE CUT OF T64 (MEASURED by the judge on 932aadc73663e2912df2035289db7c95cc6d1c49, Dec 10, 2026, 11:25 to 11:55 AM MT; named to the
-// lead and to the landing builder by the mails of noon, NOT YET RULED): the Carrion Crow-Swarm on the computer holds ONE place of
+// lead and to the landing builder by the mails of noon; RULED BY THE LEAD Dec 10, 2026, 12:15 PM MT: "the round goes with the
+// Crow-Swarms 1.97 named in NAMED_WHOLE and held by the test ... the cure leads the round after", the keeper's row O2763,
+// owners the bodies' builder and the floors' builder): the Carrion Crow-Swarm on the computer holds ONE place of
 // 555 of the whole floor under the gate, 1.97 at (901, 901) of the still, plain grass; on main 57b00891's floor it held the gate
 // there (the lowest of the whole floor was 2.18, another body). Its source did not move in the round; src/world/floors did.
 const NAMED_WHOLE: string[] = [

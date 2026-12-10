@@ -354,6 +354,11 @@
 // the scene builder's (src/scenes/level/model.ts). The owner of the cure takes the mark and the row out in the
 // sha of the cure.
 //
+// ROUND T64 (Dec 10, 2026, by the bodies' builder on the lead's order of 12:15 PM MT, lb69 (5)): 1 place new, an
+// `it.fails` of tests/world/bodies/big/tops-every-part.test.ts, the Fox Plunder-Rider's clause (the keeper's row
+// O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
+// as its tool writes it, leads the round after and takes the mark and the row out.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -468,6 +473,7 @@ export const KEPT = [
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'holds every frame of the committed sheet, and the sheet reaches it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'is the frames\\\' reach with the code\\\'s stretch and lean, key by key, and no pose of the painter draws above it', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/big/top.test.ts', how: 'it.skipIf', name: 'answers by look and form, read at the asking, and grows with a body the rules made larger', owner: 'bodies_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/world/bodies/big/tops-every-part.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2764 ${name}: the mark of its files is the line\'s, and the line holds the count of its frames', owner: 'giants_painter', lifts: 'O2764' },
   { file: 'tests/world/bodies/crest-stays.test.ts', how: 'it.skipIf', name: 'names a place for the leg in each key where a foreleg passes under the jaw (O421)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', owner: 'bodies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/bodies/keys.test.ts', how: 'it.skipIf', name: 'holds, as an elite, its regular\\\'s keys and the tool\\\'s files byte for byte, but for the clips of its own', owner: 'bodies_builder', lifts: 'UNKNOWN' },
