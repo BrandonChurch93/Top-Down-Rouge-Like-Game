@@ -98,7 +98,7 @@ export interface Game {
   soundCounts(): Record<string, number>;
   /** Every stand-in showing or loaded: the level scene's own list (LevelScene.standIns()) and the screens' parts. info() of the frame interface lists them. */
   standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
-  /** `driven` only: the next run started from a screen (Ride pressed on the real Title) takes this seed, once. */
+  /** The next run started from a screen (Ride pressed on the real Title) takes this seed, once. */
   seedNextRun(seed: number): void;
   /**
    * R83 (the capture's ask; the lead's ruling of Dec 4, 2026, 3:35 AM MT): a replay is playing (the

@@ -786,7 +786,6 @@ export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.som
  */
 export const TALL_TABLE = 'src/ui/tail-plates.json';
 const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
-const KIT_121_RULED = 'the rule of this list (' + A_RULED + '), kept for rows that came after it: the lead\'s word of Dec 9, 2026, 4:26 PM MT, "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET"';
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
@@ -806,7 +805,11 @@ export const NOT_DRAWN_YET = {
   // ONE of the three new rows: `well.lined` waits on screens of the menus alone (Settings and the save's screens), so it is let go at a
   // land's load by its own waiters and this list, which is of the pictures a RIDE's screen waits for, has no word on it. (The panel's
   // frame drawn anew is no new row: R56, under the one row panel.frame.) tests/world/kit/ui_kit.hands.test.ts.
-  'ribbon.card': { by: KIT_121_RULED, proof: 'a card of the Level up hand says its state on pill.dark.plain (the carried layouts of level_up); no row of the register names this one and no file of code under src does', until: 'the composer lays a card\'s state tag as this picture' },
+  // (KIT 127: `ribbon.card`, the state tag of a Level up card, set here by KIT 121, is taken off BEFORE the binder's piece joins: the
+  // screens app builder's ask of Dec 9, 2026, 10:18 PM MT, for level_up.131, "`ribbon.card` off NOT_DRAWN_YET, THE CHILD FIRST": his
+  // src/ui/binders/level_up.ts will name the row, and the Level up hand opens in a ride. The lead's precedent of KIT 111, 120c and 121:
+  // "YES, the child first". It is held for a run as its waiter holds it; the base of a ride grows by it, and
+  // assets-src/ui-kit/BASE-TABLE.md counts it. No row of the hands stands on this list now.)
   // (`divider.plain`, the plain rule: no row of this list from the rev that brings it. It is taken off BEFORE the composer's piece
   // joins, by the third screens helper's ask of Dec 9, 2026, 5:14 PM MT for evolve_fuse_choice.146, a screen of a ride: "Have
   // `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first". It is held for
@@ -1147,6 +1150,28 @@ const RECORD_ROW_KEEPS = ['kind', 'status', 'caps', 'size', 'source', 'original'
 export const CUT_ANEW = 'cut_anew_of_the_record';
 const CUT_ANEW_KEEPS = ['run', 'clear_from'];
 /**
+ * KIT 128, THE WORD OF A FRAME WHOSE RUNS ARE LAID IN REPEATED LENGTHS (`repeat`). R210 (2) of kit/REQUESTS.md: where
+ * a box is longer than a frame's painted run, the composer lays the run in whole lengths in place of one stretch.
+ * The third screens helper's half (src/ui/kit-register.ts `REPEATS`, agent/screens-3-rows 22c3526a; his mail of Dec 9,
+ * 2026, 10:41 PM MT): "The word on a row of kind frame: \"mirror\" (an odd count of lengths, 2 * floor(times / 2) +
+ * 1, every other one turned over, evenly shared, none cut) or \"tile\" (... max(1, round(length / (run * scale))),
+ * each stretched alike, none cut). No word = today. An ill word is said in the faults and left unread."
+ * The lead's ruling of Dec 9, 2026, 11:44 PM MT (kt25): "I ruled MIRROR on panel.frame ..., a working look under the
+ * guard; ... the word on the row of register.json is yours, or his with your written yes."
+ * The word is a bind's (assets-src/ui-kit/binds.json), carried to the row of kit.json and of the register as it is
+ * said; this script types no row's word. It refuses the word on a row that is no frame and a word that is none of
+ * REPEATS, where the composer would only say a fault and draw the one stretch. tests/world/kit/ui_kit.repeat.test.ts
+ * holds the list against the composer's own where his file exports it.
+ */
+export const REPEAT_KEY = 'repeat';
+export const REPEATS = ['mirror', 'tile'];
+export function repeatOf(name, kind, said) {
+  if (kind !== 'frame') throw new Error(`${BINDS}: ${name} says ${REPEAT_KEY} and is no frame (a ${kind})`);
+  if (!REPEATS.includes(said)) throw new Error(`${BINDS}: ${name} says the ${REPEAT_KEY} ${JSON.stringify(said)}, none of ${REPEATS.join(', ')}`);
+  return said;
+}
+
+/**
  * KIT 121. TWO WORDS MORE OF A BIND, for the pieces the hands made (the lead's order of Dec 9, 2026, 2:26 PM MT).
  * (1) A piece MADE ANEW of the record's picture WITH ENDS OF ITS OWN (the card's ribbon: the record's `ribbon.card`, a
  * fault of its long run, made again by assets-src/ui-ribbon-card/make.py with wider ends) says CUT_ANEW and says its
@@ -1238,6 +1263,27 @@ export const KEPT_BY_CODE = {
   ruled: 'the lead, Dec 9, 2026, 2:53 PM MT, on his look of the look sample keeper\'s sheet (his mail kt5 of 3:00 PM MT): "the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent"',
   names: ['bar.fill.red', 'bar.fill.cyan', 'bar.fill.gold', 'bar.fill.steel', 'button.tool.spent'],
 };
+/**
+ * KIT 131, THE TWO GLYPHS THE LEAD KEEPS AS DRAWN BY CODE: a ruling of its own, with its own hour, in the same kept
+ * word and the same form as KEPT_BY_CODE (the five's words are not laid on the two). On the sheet of KIT 130
+ * (assets-src/ui-kit/proof_glyphs.py), looked at by the lead whole.
+ *
+ * NOT SAID BY IT, in the ruling's own words: that the two are finished. "a working pick under the guard, not called
+ * finished before the look sample is approved". The record's own word of the two stays in the row as `record_status`.
+ */
+export const KEPT_GLYPHS = {
+  status: KEPT_BY_CODE.status,
+  ruled: 'the lead, Dec 10, 2026, 2:04 AM MT (his mail kt29), on the sheet of KIT 130: "icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved"',
+  names: ['icon.arrow', 'icon.plus'],
+};
+/** Every ruling by which the lead keeps rows by code, the oldest first. */
+export const KEPT_RULINGS = [KEPT_BY_CODE, KEPT_GLYPHS];
+/**
+ * The ruling that keeps a row by code, or null where none names it.
+ * @param {string} name the row's name
+ * @returns {{ status: string, ruled: string, names: string[] } | null}
+ */
+export const keptBy = (name) => KEPT_RULINGS.find((r) => r.names.includes(name)) ?? null;
 /** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
 export const COMPOSE = 'research/round7/compose/compose.py';
 /** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
@@ -1656,6 +1702,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     else for (const k of CUT_ANEW_KEEPS) if (b[k] !== undefined) throw new Error(`${BINDS}: ${bound} says a ${k} of its own, and is no piece made anew of the record's picture (${CUT_ANEW})`);
     for (const key of BOUND_KINDS[boundKind]) { const said = b[key] ?? (drawnAnew && DRAWN_ANEW_KEEPS.includes(key) ? rows[bound][key] : undefined); if (said === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = said; }
     if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
+    // KIT 128. How the runs of a frame are laid where its box is longer than the painted run (REPEAT_KEY), as the bind says it.
+    if (b[REPEAT_KEY] !== undefined) row[REPEAT_KEY] = repeatOf(bound, boundKind, b[REPEAT_KEY]);
     // KIT 121. How a picture drawn anew in the record's place is laid, where that is not of its picture: the record's row's own.
     if (drawnAnew) for (const k of DRAWN_ANEW_KEEPS) if (rows[bound][k] !== undefined) row[k] = rows[bound][k];
     // The words the painter lays a seat by (`seatOf`): its numbers as the bind writes them, the plates as the script names them.
@@ -2151,6 +2199,7 @@ export function build(root = ROOT, given = {}) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    if (row[REPEAT_KEY] !== undefined) out[REPEAT_KEY] = row[REPEAT_KEY]; // KIT 128, see REPEAT_KEY
     // `seat` is ONE kind in the register, the painter's (a bind's, its words by `seatOf`). The record's own
     // `seat` of a plate (four numbers of its drawing: button.gold, button.iron, button.warn) is no word of the
     // register: carried beside the painter's it read as an ill-made seat and the painter's reader dropped the row
@@ -2273,7 +2322,8 @@ export function build(root = ROOT, given = {}) {
     // A row the lead keeps by code (KEPT_BY_CODE) says so: the kept word, his ruling, and the record's word before it.
     if (BY_CODE.includes(row.kind)) {
       const { status, by_code: _b, ...rest } = row;
-      if (KEPT_BY_CODE.names.includes(name)) byCode[name] = { ...rest, status: KEPT_BY_CODE.status, ruled: KEPT_BY_CODE.ruled, record_status: status };
+      const kept = keptBy(name);
+      if (kept) byCode[name] = { ...rest, status: kept.status, ruled: kept.ruled, record_status: status };
       else byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest;
       return true;
     }
@@ -2453,7 +2503,7 @@ export function build(root = ROOT, given = {}) {
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
-  for (const name of KEPT_BY_CODE.names) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_BY_CODE), and the register holds no row by code of it`);
+  for (const name of KEPT_RULINGS.flatMap((r) => r.names)) if (!byCode[name]) faults.push(`${name}: kept by code by the lead's ruling (KEPT_RULINGS), and the register holds no row by code of it`);
   // The soft end of a cut list is the one this script names, in kit.json as here.
   { const fault = listFadeFault(kit.rules); if (fault) faults.push(fault); }
   // The height of a plate that holds a word is the one this script names, in kit.json as here, on a row the kit holds.

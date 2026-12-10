@@ -14,6 +14,7 @@ import { bossStands } from './bind';
 import { DIMMED_STATE } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { TOP_PINS } from './hud-top';
+import { bossLaneEntry } from './lane-entry';
 import { designBox, pinnedRect } from './window-rule';
 import type { Pin, WindowLayout } from './window-rule';
 
@@ -56,6 +57,22 @@ export function pinOnBorder(safe: SafeRect, p: { x: number; y: number }): { x: n
 }
 
 type Pinned = { x: number; y: number; side: Side };
+
+/**
+ * The two ends of a side of the rectangle along that side, in the design's units of a marker's own box (pin
+ * top_left), as `place` below lays one: the ground's rectangle as the view fills the window. What is asked by
+ * one who moves a laid marker along its border and must keep it between the border's ends (src/ui/border-danger.ts).
+ */
+export function borderSpan(safe: SafeRect, side: Side, view: State['view'], lay: WindowLayout): { low: number; high: number } {
+  const HALF = 2; // the middle of a rectangle: half its side
+  const design = designBox(lay.family);
+  const k = lay.pxPerUnit;
+  const lying = side === 'top' || side === 'bottom';
+  const at = (ground: number): number => (lying
+    ? design.x + (((ground - (view.x - view.w / HALF)) / view.w) * lay.widthPx - lay.safe.x) / k
+    : design.y + (((ground - (view.y - view.h / HALF)) / view.h) * lay.heightPx - lay.safe.y) / k);
+  return lying ? { low: at(safe.left), high: at(safe.right) } : { low: at(safe.top), high: at(safe.bottom) };
+}
 const SIDES = Object.keys(TURNS).length;
 export const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
 
@@ -295,10 +312,10 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
       // PICK (BALANCE-feel.md l.127, "where any off-screen telegraphed lane enters the screen"; the lead's order
       // of Dec 3, 2026, 8:49 PM MT, "whose origin lies off the screen"): off the screen is outside the view's
       // own rectangle, so a lane begun on the screen under the HUD's inset has none. To undo: drop the one line.
-      const [from, to] = laneEnds(h.shape, num(h, 'dir'));
-      const HALF = 2;
-      if (Math.abs(from.x - view.x) <= view.w / HALF && Math.abs(from.y - view.y) <= view.h / HALF) continue;
-      const pin = entryOf(safe, from, to);
+      // The lane is its card's rectangle where its mark carries it (src/ui/lane-entry.ts, bossLaneEntry; row
+      // O877: what is told is a stand-in drawn in by the lane's half width, so read from the shape a lane
+      // begun off the screen by less had no chevron).
+      const pin = bossLaneEntry(h, view, safe);
       if (pin !== null) add(pin);
     } else {
       // A lane marked as a stampede's that is neither the director's nor a boss's (one chevron a hazard, never
