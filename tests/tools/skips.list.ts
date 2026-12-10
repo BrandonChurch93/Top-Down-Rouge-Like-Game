@@ -138,6 +138,32 @@
 // new, the fails EXPECTED FAIL D2 of tests/lands/la7/queen-helpers.test.ts (a lord's helper that is not let go
 // stands still, where the plan says it paces). The lords builder takes the mark and this row out in the sha of
 // the cure.
+// ADDED (Dec 9, 2026, the Land 5 team, by the lead's rule R47 in his mail ld5a of 3:42 PM MT: "each difference
+// is an expected fail (it.fails) named EXPECTED FAIL Dn ...; each place has its row in tests/tools/skips.list.ts
+// in the same sha (owner: the owner of the cure; lifts: the row of the keeper)"): 3 places new, 0 gone, the
+// three differences of tests/lands/la5 (D1 the giant's shards, D2 the riders' loan of the find, one place of
+// three riders, D3 the chevrons of F4). The owner of each cure takes mark and row out in the sha of the cure.
+//
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D1 in src/sim/enemies/shards.ts): the fails of
+// tests/lands/la5/giant-shards is gone: the Giant Snow Stalker casts the shards, and its row is out of this list.
+//
+// ADDED (Dec 9, 2026, the Land 5 team, the lead's R47): 1 place new, D4 of tests/lands/la5, the spike cluster
+// of Ice-Spike Box-In that says no `what` (tests/lands/la5/spike-cluster-what); the cure is that team's own.
+//
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D3 in src/sim/boss/lords/sovereign.ts over the boss
+// builder's head of round B; the keeper's row O2260, its half of Land 5): the fails of
+// tests/lands/la5/low-diamonds-chevrons is gone, and its row is out. No place of tests/lands/la5 is left here.
+//
+// LIFTED (Dec 9, 2026, the Land 5 team, with the cure of D4 in src/sim/boss/bombardier-la5.ts over the boss
+// builder's head of round B): the fails of tests/lands/la5/spike-cluster-what is gone, and its row is out.
+//
+// LIFTED (Dec 9, 2026, the Land 5 team, over the riders' builder's cure of D2, 6b83ebfc, merged under its line):
+// the fails of tests/lands/la5/find is gone: a rider of the tables starts the level of the find with its loan.
+//
+// ADDED (Dec 9, 2026, the Land 5 team, the lead's R47): 1 place new, D5 of tests/lands/la5, one place of two
+// roles: a signature's seam `hit` is not told the place a blow comes from (tests/lands/la5/sign-hit-place);
+// the cure is the boss roles' builder's (his yes of 4:25 PM MT), who takes mark and row out in its sha.
+// The keeper's number for it: O2432 (his mail of 5:09 PM MT), written into the row.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -161,6 +187,7 @@ export const KEPT = [
   { file: 'tests/lands/la2/relic-stag-purse.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488; the cure is in the folder of rider_field_builder, src/sim/field/index.ts drop): killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data', owner: 'rider_field_builder', lifts: 'O2465 (the keeper\'s row of Land 2\'s D8, phase1_mapper rev 224, Dec 9, 2026)' },
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\"): the director\'s lessons are the cell\'s, in the cell\'s order', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
   { file: 'tests/lands/la3/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder\'s, the director): level %i (\\"%s\\") in the real loop: the first role of the cell arrives before the second', owner: 'enemies_builder', lifts: 'the enemies builder\'s cure of the order of a level\'s two lessons (src/sim/director/plan-of-level.ts, lessonRoles; game-plan/ENEMIES-behaviours.md l.703, l.709): Land 3\'s difference D3, work/reports/land-3.md; the keeper\'s row of it (mailed to /root/phase1_mapper Dec 9, 2026; its number is not in OWED rev 219, the newest pushed)' },
+  { file: 'tests/lands/la5/sign-hit-place.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\\\'s): the seam hit of the signature of the %s is told the hit with its place', owner: 'boss_roles_builder', lifts: 'O2432' },
   { file: 'tests/lands/la6/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D2 (game-plan/ENEMIES-behaviours.md l.703, l.711, l.646; the cure is enemies_builder\'s, the director): ${holds}', owner: 'enemies_builder', lifts: 'O2359 (work/OWED.md): level 4 of a land meets its two new roles in the order of the plan\'s cell' },
   { file: 'tests/lands/la7/first-meetings.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.703, l.713, l.646; the cure is enemies_builder\\\'s, the director): on every level of the table the lessons come in the cell\\\'s order', owner: 'enemies_builder', lifts: 'O2359, the keeper\'s row of the order of a level\'s two lessons (the Land 7 team\'s ROW A; the number is the keeper\'s word of Dec 9, 2026, 3:48 PM MT): the cure of src/sim/director/plan-of-level.ts, lessonRoles; the same difference as Land 2\'s D2' },
   { file: 'tests/lands/la8/card-overrides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.52; the cure is the land\\\'s team\\\'s, in src/sim/boss/breaker-la8.ts, on a seam of boss_builder\\\'s that is not built yet): every Quake of the Titan leaves each of the four compass points from its feet unfilled (l.52, "four gaps ..., one on each compass point")', owner: 'cards_chests_builder', lifts: 'O2389 (the keeper\'s row of Land 8\'s D4, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },

@@ -12,6 +12,7 @@ import { measure, radians } from './bodies';
 import type { Host, LandRule, RuleEnd } from './frame';
 import { carries, inView, layRule } from './landrule';
 import { cardOf, classOf } from './reads';
+import { giantName, isGiant } from './ruleland';
 
 const SHARDS = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
 /** The rule's name, as its hazards carry it in `attack` and in `own.rule`. */
@@ -27,8 +28,27 @@ export const SHARD_CARRIERS: readonly string[] = ['Snow Stalker', 'Rime Javeline
  */
 const SIDES: readonly number[] = [0, -1, 1];
 
-/** True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579). */
-export const carriesShards = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SHARD_CARRIERS);
+/**
+ * THE GIANT OF LA5 that carries the rule (R89; game-plan/ENEMIES-bosses.md l.612, LR74: "a giant ... is a
+ * regular made large, so in lands 2 to 8 it also carries its land's rule wherever its regular carries it ...
+ * These giants carry it: ... Giant Snow Stalker (Shatter Shards) ... The others carry none. Its size, caps and
+ * timing are as the behaviours file's shared giant cards set them; no card rescales them."; boss-cards/
+ * LA5-frostpeak-pass.md, Giant Snow Stalker: "carries Shatter Shards under LR74, using the sizes, caps and
+ * timing in `game-plan/ENEMIES-behaviours.md`"; Giant Frost Draugr and Giant Glacial Ram: "no Shatter
+ * Shards"). It carries it as the body of a fight: the boss says the end of its inherited Giant Cut-in once
+ * through the contract's seam (EnemiesModule.landRuleEnded), the module's door hands it on to `ended` below,
+ * and the cast is the regular's own: the same three rays, the same cap, site, place and way out.
+ * What the rule reads of a giant: its name by the catalogue (ruleland.ts, giantName) and nothing of its bag.
+ * The Pounce Chain (card G2) is no inherited move and the boss says no end for it: it casts none.
+ */
+export const SHARD_GIANTS: readonly string[] = ['Giant Snow Stalker'];
+
+/**
+ * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579); of the
+ * boss's bodies, the giant that carries it (SHARD_GIANTS), by the name the catalogue shows for its id.
+ */
+export const carriesShards = (ctx: Ctx, e: Enemy): boolean =>
+  isGiant(e) ? SHARD_GIANTS.includes(giantName(ctx, e)) : carries(ctx, e, SHARD_CARRIERS);
 
 /** The nth measure of a unit in a field of the card. */
 function read(field: string, unit: string, n: number): number {
