@@ -4,6 +4,130 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2640: REMAP KEYS BY WHAT IS ATTACHED, OVER MAIN 57b00891 (Dec 10, 2026, 6:54 AM MT, clock read)
+
+The lead's s2ah of 5:43 AM MT Dec 10: "Your next ONE head stands over this main by ONE merge of main". This
+part holds one head over 77e0e595 and main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (the full sha is in the mail:
+this file is in the head it names). My pick of the row (rule 24 (1), (6)): O2640 first, since a player with a
+keyboard and a controller cannot reach the controller's list by any press (the app builder's line of 4:06 AM MT,
+the keeper's O2640 and, in his rev 243, O2660, the same thing; floor reader 9's played proof 3c6ed3e4 of 5:37 AM MT).
+
+### What was wrong (READ and MEASURED before a line was written)
+
+- The planning's `list` (the keyboard's list) bears no tab in any family; its controller lists all bear the two.
+  GAME-PLAN-settings.md l.309: "with one of the two the view holds that one list and no tabs, with both the two
+  tabs". So with both attached the view opened on a list with no way to the other; with a controller alone the
+  list showed a tab KEYBOARD that led to a list with no way back.
+- The view was told nothing of what is attached (`Bindings` held the keys and the family of caps alone).
+- A SECOND FAULT, mine, found while the red was written: on the sideways phone at 125% the read-only row
+  `Button prompts` of the four controller files (`capture_pad`, `controller_caps`, `_playstation`, `_nintendo`
+  `_not_approved_sideways_phone_t125`) lapped the well. CAUSE: the library builds a 125% file's 100% twin inside
+  the same run (dk.widgets `_seen100`), and `sideways_pad()` kept ONE plan of the tabs' line for both, so the
+  100% plan was read at 125%.
+
+### The reds first
+
+- ec88eb5df4: tests/ui/binders/remap-tabs.test.ts, clauses (1)-(3) red (3 of 4 cases), with the optional
+  `Bindings.attached` the test needs to compile.
+- d0ef18e022: clause (4) red: the read-only row laps a part of the view that does not hold it whole, in the
+  files named above.
+
+### The cure
+
+- 8864900a99 composer (`pipeline/compose/moments/remap_keys.py`; pipeline/compose is lent to me): four moments
+  more on the four shapes at the three Text sizes, 48 files: `list_tabs_not_approved` (the keyboard's list with
+  the two tabs) and `controller_caps[_playstation|_nintendo]_alone_not_approved` (a controller's list with no
+  tab, its legend without the two tab-turn caps). The tabs' line's plan is kept by Text size, which moves the 4
+  files of the second fault. MEASURED: `lay.py remap_keys` 102 files, lint PASS, exit 0; `--prove` 54 equal,
+  exit 0. Nothing laid under research/. README row added.
+- 05776575d7 carry: `node src/ui/carry-screen.mjs remap_keys`: 22 moments, 156 layouts (48 new, 4 moved). No hand
+  in a carried file.
+- 190c85dd03 binder (`src/ui/binders/remap_keys.ts`): `RemapView.attached`; `viewOf` keeps the open device while
+  it is attached, else takes the first attached; a device that leaves takes its list, its prompt and its marks;
+  `press` answers a tab with nothing where one alone is attached; `show` lays `list_tabs` / `<controller
+  list>_alone` where the carry holds them, else the planning's moment. `attached` untold: the view is as before
+  (every older test of the view stands unchanged but one line, below).
+- tests/ui/binders/remap_keys.test.ts: one line. Its suite of "the build's files" took every file marked not
+  approved for a twin of a planning's moment on the phones; it now takes the twins alone, and the moments by
+  what is attached are held by remap-tabs.test.ts in all four families.
+
+### The join with main 57b00891 (8cbcf39596) and the made files
+
+- Five knots. tests/tools/skips.list.ts: my side held no line of its own in either place; the file is main's.
+  The four made files stand as main's in the merge commit, and the makers ran on the joined tree in the next
+  commit, alone (the lead's s2ae: "the makers run where the head is").
+- parts/PARTS.json: READ: `npm run parts` keeps a row's `state` from the file that stands; over my side six
+  rows of the arsenal that main calls built came out stand-in, so my old lesson ("take my side") is wrong where
+  main moved a state. Taken: main's, then `npm run parts`, which writes main's file byte for byte.
+- 323feb5b1a made files, by the kit builder's order with PYTHONDONTWRITEBYTECODE=1: `node pipeline/art/ui_kit.mjs
+  --take`; `python3 assets-src/ui-kit/owed/make.py`; `node pipeline/art/ui_kit.base_table.mjs`; `python3
+  tests/ui/fit/part-edges.py`; `python3 assets-src/ui-kit-hand/well.lined/make.py`. Four files moved:
+  public/assets/ui/pack.json, assets-src/ui-kit/BASE-TABLE.md, assets-src/ui-kit/owed/ICONS-OWED.md,
+  assets-src/ui-kit-hand/well.lined/well.lined.json (ONE figure: `wells_held_to_it`, the carry's new lists hold
+  more lined wells; the scaffold builder's piece, his own maker's run, said to him). No picture moved.
+  MEASURED after, each exit 0: `ui_kit.mjs --check` ("257 parts on 255 pictures, 7 by code, 0 lacking, 260
+  files, 29667820 bytes, whole"), `make.py --check`, `ui_kit.base_table.mjs --check`, well.lined `make.py --check`.
+- 39a6cfda69 parts/SCREENS.md by its own tool (`PARTS_SCREENS_WRITE=1 npx vitest run
+  tests/tools/parts-screens.test.ts`): remap_keys 108 -> 156 carried files; `npm run parts -- --check` exit 0.
+
+### What the app owes for a player to see it (not my file)
+
+- `where()` of src/app/core.ts (the scaffold builder's; the app builder's yes of 5:30 AM MT): the bindings told
+  with what is attached, e.g. `bindings: { ...bindings, attached: [...] }` in DEVICES' names: the keyboard where
+  the window has no touch or a keyboard is told, the controller where one is told.
+- STATED (a probe, held by no test of mine): with that one line in a scratch tree, reverted, floor reader 9's
+  proof file tests/app/remap-tabs-attached.test.ts (his 3c6ed3e4) ran 11 passed of 11 on this head, once its
+  tabs were read by their ids: `Control.role` is on the scaffold builder's line, not in main 57b00891. His
+  `padAlone` (his 1a337548) is then not needed: a controller alone told as attached opens the controller's list.
+
+### PICKS
+
+- P1 (l.309, which names no first list): with both attached the view opens on the keyboard's list, as it opened
+  before; the tab last chosen stays while its device stays.
+- P2 (l.309): a device that leaves while its list is open takes its list with it, and a prompt that listened on
+  it closes with nothing set.
+- P3: the keyboard's list keeps the planning's legend (Enter, Esc) with the tabs; a controller's list alone
+  drops the two tab-turn caps of its legend (LB, RB and the families' names) and keeps CONFIRM and BACK.
+- P4 (the window rule LR515; the sideways phone has 114 pt for the list): with both, the tabs stand on the
+  column heads' line (KEYBOARD, CONTROLLER at the left, Primary and Secondary at the right), as wide as the
+  controller's list lays them (394, 342, 291 pt at the three Text sizes); the list keeps 2 rows in sight.
+- P5: `attached` untold (an app that has not laid its line): the view is as it was before this head.
+
+### NOT DONE, and seen
+
+- With both attached and a controller last used, the keyboard's list still shows the key legend.
+- The controller's list with the tabs on the sideways phone at 150% shows 1.1 rows (the list 77 pt, a row 70:
+  the legend of four caps takes its line), as before this head; alone it shows 1.98 (111 pt, a row 56).
+- The looks of the 48 new files are not approved; nothing here is called finished.
+
+### MEASURED on this head's tree
+
+- On 39a6cfda69 (this head less the commit of plain-rule.test.ts and this file), each exit 0: `npx tsc --noEmit
+  -p .`; `node tools/plan-values.mjs --check`; `npm run build`; `node src/ui/carry-layouts.mjs --check`;
+  `panel_rules.py --check`; `tests/ui/frame-faces.py --check`; `npm run parts -- --check`.
+- The list on 39a6cfda69 (tests/app, tests/ui, tests/tools/git-reads, tests/tools/parts*, tests/world/kit,
+  tests/doorways/mount-won-hold, tests/sim/cards, tests/sim/chests, tests/data/land-rule-names,
+  tests/capture/walk-braces, tests/tools/skips, tests/capture/game-interface): 567 files: 565 passed, 1 failed,
+  1 skipped; tests 6867: 6839 passed, 1 failed, 20 expected fail, 6 skipped, 1 todo. THE ONE RED was G3's
+  tests/ui/binders/plain-rule.test.ts, its third case, on the join of my 63ca3eb3 (three changes ready, in the
+  listed 77e0e595) with main: cured in 385b4c51e0 by his YES (below).
+- On this head's tree (385b4c51e0 and this file): tsc exit 0; tests/ui/binders whole: 136 files passed; 953
+  passed, 5 expected fail; none failed.
+- NOT RUN: the whole `npm test` beyond the list above (tests/sim and tests/data whole, tests/pipeline).
+- src/data/MANIFEST.json not moved; no stored ride moved; `src/ui/item-ink.json` not touched. The carry's lists
+  moved (src/ui/carry/remap_keys.json, src/ui/layouts/remap_keys/).
+
+### G3's test, one case, by his YES (385b4c51e0)
+
+tests/ui/binders/plain-rule.test.ts bound every carried file of the choice of a change with THREE ready changes
+and asked as many rules as the file carries. My 63ca3eb3 grows a file's run by a card a change (LR360), so a
+file of two cards showed three rules. G3's YES of 6:51 AM MT Dec 10: "Lay it in your head as you say: a commit
+of its own, that one case alone". The case now binds each file with as many changes as it holds cards. The
+landing helper would have met the same red the day main is laid under 77e0e595; this head holds both.
+
+The sheet (scratch, not committed): /tmp/one/tabs/g2-remap-attached.jpg, 13 stills of the game's own page, each
+unlike every other (sheet.py), with the one asked line of core.ts in a scratch tree, reverted.
+
 ## O1750 (a), O2628, O2629 AND THE BINDERS' LIMITS (Dec 10, 2026, 5:12 AM MT, clock read)
 
 The lead's s2af of 4:10 AM MT Dec 10: 9cb0e4ed "enters the list for the round after the third as ONE head";
