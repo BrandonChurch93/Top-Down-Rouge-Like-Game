@@ -13,6 +13,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { lay, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
+import { wholeBox } from '../../src/ui/whole-px';
 import type { Rect } from '../../src/ui/window-rule';
 
 type Pixi = typeof import('pixi.js');
@@ -168,5 +169,38 @@ describe('a picture laid by its slices', () => {
       expect(kid.constructor).toBe(pixi.Sprite);
       expect({ x: kid.x, y: kid.y }).toEqual({ x: (laid as { x: number }).x, y: (laid as { y: number }).y });
     }
+  });
+});
+
+describe('the box of whole pixels', () => {
+  it('a box on whole pixels is given back itself; one with a number that is none too', () => {
+    expect(wholeBox(WHOLE)).toBe(WHOLE);
+    for (const none of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      for (const key of ['x', 'y', 'width', 'height'] as const) {
+        const box: Rect = { ...BETWEEN[0]!, [key]: none };
+        expect(wholeBox(box)).toBe(box);
+      }
+    }
+  });
+
+  it('each of the four edges is rounded by itself, a half upward', () => {
+    for (const box of BETWEEN) {
+      expect(wholeBox(box)).toEqual(wholeOf(box));
+      expect(isWhole(wholeBox(box))).toBe(true);
+    }
+    // A corner left of the canvas, above it: rounded as any other, and never the minus nought.
+    const before = wholeBox({ x: -0.25, y: -0.5, width: 10.5, height: 10.25 });
+    expect(Object.is(before.x, 0)).toBe(true);
+    expect(Object.is(before.y, 0)).toBe(true);
+    expect([before.width, before.height]).toEqual([Math.round(-0.25 + 10.5), Math.round(-0.5 + 10.25)]);
+    expect(wholeBox({ x: -1.75, y: -2.5, width: 4, height: 4 })).toEqual(wholeOf({ x: -1.75, y: -2.5, width: 4, height: 4 }));
+  });
+
+  it('no box is laid on nothing: a box whose two edges round to one pixel\'s edge is one pixel', () => {
+    const thin = wholeBox({ x: 3.1, y: 4.1, width: 0.25, height: 0.3 });
+    expect(thin.width).toBe(thin.height);
+    expect(thin.width).toBeGreaterThan(0);
+    expect(Number.isInteger(thin.width)).toBe(true);
+    expect(thin.width).toBeLessThan(wholeBox({ x: 3, y: 4, width: 1.6, height: 1.6 }).width);
   });
 });

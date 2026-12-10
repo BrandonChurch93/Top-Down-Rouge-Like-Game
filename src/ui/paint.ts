@@ -40,6 +40,7 @@ import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed,
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -1830,7 +1831,7 @@ export class ScreenPainter {
    */
   private painted(item: Item): Container[] | null {
     const piece = pieceOf(item);
-    const laid = lay(this.kit.register, piece, item.rect);
+    const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
     if (texture === undefined) return null;
@@ -2065,9 +2066,11 @@ export class ScreenPainter {
   private wellOver(item: Item): Container | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const laid = wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its shape and its rim lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const laid = wellShape(this.kit.register, track.piece, on);
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
-    const rim = rimOf(this.kit.register, track.piece, track.rect);
+    const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
@@ -2085,9 +2088,11 @@ export class ScreenPainter {
   private rimOver(item: Item): Rimmed | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const under = fillUnder(this.kit.register, track.piece, track.rect, item.rect);
-    const laid = under === null ? null : rimOf(this.kit.register, track.piece, track.rect);
-    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its rim and its shape lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const under = fillUnder(this.kit.register, track.piece, on, item.rect);
+    const laid = under === null ? null : rimOf(this.kit.register, track.piece, on);
+    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, on);
     if (under === null || laid === null || shape === null) return null;
     const texture = this.kit.texture(laid.address);
     if (texture === undefined || this.kit.texture(shape.address) === undefined) return null;
@@ -2554,6 +2559,18 @@ function partOf(texture: Texture, from: number, width: number): Texture {
     cut.set(key, strip);
   }
   return strip;
+}
+
+/**
+ * THE BOX A PART IS DRAWN ON (src/ui/whole-px.ts; tests/ui/paint-whole-px.test.ts): a picture laid by its slices
+ * (a frame, a plate) stands on the box of whole pixels, so its rim, about one pixel thick as drawn, lies in a
+ * row of the canvas and not between two; every other part (a picture laid whole, tiles, a stand-in) on its box
+ * as it came. The box is the element's own, before the picture's bleed: the rim is painted at its edge.
+ */
+function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): Rect {
+  if (lay(register, piece, rect).kind !== 'slices') return rect;
+  const to = wholeBox(rect);
+  return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
 }
 
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
