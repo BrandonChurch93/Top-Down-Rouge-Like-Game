@@ -98,7 +98,11 @@ describe('the flight of the chosen card\'s icon to its slot, by the schedule\'s 
     const core = makeCore();
     toHand(core);
     state = core.state()!;
-    ui = core.ui();
+    // The hands are read with no lesson facts of the app: under a lesson's plate a first hand draws no strip of
+    // the build (row O2750; src/ui/binders/first-hand-lesson.ts, PICK H10), and the flight's own frames, through
+    // a choice, lay no plate. This file's subject is the flight, not the lessons.
+    const { lesson: _lesson, ...facts } = core.ui() as RunUi & { lesson?: unknown };
+    ui = facts;
     const overlay = state.run.overlay!;
     if (overlay.kind !== 'hand') throw new Error('no hand is open');
     hand = overlay.cards;
