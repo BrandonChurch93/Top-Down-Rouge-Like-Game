@@ -27,7 +27,12 @@ the mild tile that was looked at (proof/wear-sheet.json); each cut is the file i
 at every step; THE BOUND MOVES NO MORE THAN THE MILD STEP: in every pair of steps one after the other the mean change of
 a px of the followed ground with the bound is no greater than with the mild step, and its spread over all steps no
 greater (asserted); the ground is still drawn fine (the bound's mean step at least KEEPS of the mild's).
-It writes proof/motion-bound-sheet.json."""
+It writes proof/motion-bound-sheet.json.
+
+THE OTHER TWO WINDOWS (the iPad, the sideways phone), a second sheet of the same make: the four runs with
+`--windows ipad,phoneSideways` into folders of their own, and `MOTION_WINDOWS=ipad,phoneSideways` before the cuts and
+before this script, with a folder of cuts, a faults' file and a file of what is seen of its own. It writes
+proof/motion-bound-sheet-ipad-phoneSideways.json and leaves the first sheet's pages be."""
 import json, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
@@ -46,6 +51,10 @@ ROLE = {'mild': 'mild', 'bound': 'today'}          # this sheet's word : the wor
 WORD = {'mild': 'THE MILD STEP AS IT WAS', 'bound': 'ITS DARK SIDE BOUNDED'}
 ORDER = ('mild', 'bound')
 MARK = 'The bounded step of sharpening while the view moves'
+# The sheet of the two windows of Dec 9 keeps its names; a sheet of other windows (MOTION_WINDOWS, read by proof_motion.py) says so.
+DEC9 = list(WINDOWS) == ['wide', 'phoneUpright']
+OTHERS = '' if DEC9 else 'the other two windows, '
+RECORD = 'motion-bound-sheet.json' if DEC9 else f"motion-bound-sheet-{'-'.join(WINDOWS)}.json"
 KEEPS = 0.8                        # the script's own, no number of the game: the bound's mean step is at least this share of the mild's
 FIRST = pm.SHOWN[0]                # the step shown at true size; the change shown is from it to the next
 
@@ -129,7 +138,7 @@ def main():
              "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.")
     p35.OUT = os.path.join(HERE, 'proof')
     for old in os.listdir(p35.OUT):
-        if MARK in old: os.remove(os.path.join(p35.OUT, old))
+        if MARK in old and any(f', {SHORT[w]}, ' in old for w in WINDOWS): os.remove(os.path.join(p35.OUT, old))
 
     def pair(make, label, why):
         row = [(label(k), make(k), []) for k in ORDER]
@@ -148,9 +157,9 @@ def main():
             blocks.append((f"{VIEWS[v]}: ITS CHANGE TO THE NEXT STEP, by script", pair(lambda k: Image.fromarray(chg(k)).convert('RGB'), lambda k: f"{WORD[k]}; mean change of a px over all pairs {c[k]} of 255", (v, w, 'change'))))
         width = max(2 * 28 + sum(p.width for _, p, _ in row) + 14 * (len(row) - 1) for _, rs in blocks for row in rs)
         for h_, _ in blocks: assert p25.font(23, True).getlength(h_) <= width - 2 * 28, ('a heading is wider than its page', h_)
-        title = f"Dusk Knight - Working - {MARK}, beside the mild step as it was, LA1.3, step by step, page {n + 1} of {len(WINDOWS)}, {SHORT[w]}, {main_said}"
+        title = f"Dusk Knight - Working - {MARK}, beside the mild step as it was, LA1.3, step by step, {OTHERS}page {n + 1} of {len(WINDOWS)}, {SHORT[w]}, {main_said}"
         p35.page(title, under, legend(w), blocks, title, numbers)
-    json.dump(numbers, open(os.path.join(p35.OUT, 'motion-bound-sheet.json'), 'w'), indent=1)
+    json.dump(numbers, open(os.path.join(p35.OUT, RECORD), 'w'), indent=1)
     for v in VIEWS:
         for w in WINDOWS: print(said(v, w))
     for pg in numbers['pages']: print(pg)

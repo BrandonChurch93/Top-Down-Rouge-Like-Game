@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 2:55 PM MT: THE BOUND IN MOTION, THE OTHER TWO WINDOWS (the iPad, the sideways phone): the same in all four windows
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- The first sheet's own NOT DONE, taken at once (fb29: no idle wait). Four runs again (2:45 to 2:54 PM, niced, one at a time; the packer once), four cuts, a second sheet of two pages by the same script; proof_motion.py reads `MOTION_WINDOWS` for the windows of a sheet and is as it was without it. The commands, figures and sha256: assets-src/floor-la1/RECIPE.md, the top section.
+- MEASURED, asserted by the script: in every pair of steps the bound's mean change of a px is no greater than the mild step's; over all pairs 0.898 to 0.904 times in these four (view, window). With the first sheet: 0.898 to 0.913 over all eight. The first sheet's two pages are unchanged (sha256).
+- LOOKED AT by me in crops, both pages. No file of the game, of a test or of a pack moves. No take.
+- DISK: 1,626 MB free with the four runs' stills on it (2:54 PM), 2,037 MB after they were removed.
+- THE DATA BUILDER'S TWO KNOTS (his mail of 2:50 PM, pb41): (1) work/reports/floors_builder.md between my turn 066c3f64 and my own 56612ec5; (2) tests/scenes/level/gate-leaving-game.test.ts between my 56612ec5 and the scene's f3a7fc20 (the lent line holds my bytes of 762669fc; the turn holds the scene's bytes since 938cbaaf). MY CURE, next: ONE merge of this lent line into the turn, the report joined by hand, so that ONE head holds both and the file stands in the scene's bytes; said in the block above this one when it is measured.
+- NOT DONE: Brandon's own eye on a ride; the worn earth in motion.
+
 ## Dec 10, 2026, 2:43 PM MT: THE BOUND IN MOTION, A SHEET ALONE: the bounded grass moves no more than the mild grass did (about nine tenths), at both views, computer and upright phone; no file of the game moves
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
