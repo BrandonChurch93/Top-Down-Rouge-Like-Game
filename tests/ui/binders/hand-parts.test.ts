@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { State } from '../../../src/sim/contract/index';
 import { each, kids } from '../../../src/ui/bind';
 import type { RunUi } from '../../../src/ui/flow';
+import { handPane } from '../../../src/ui/binders/hand-detail';
 import { handCards, handParts, handTools, laysNew } from '../../../src/ui/binders/hand-parts';
 import type { CardShare, HandShares } from '../../../src/ui/binders/hand-parts';
 import { bind } from '../../../src/ui/binders/level_up';
@@ -334,5 +335,103 @@ describe('the hand\'s parts on a frame of the Level Up moment, by shares alone',
     expect(/\b(Date|performance|settingNumber|setting)\b/.test(code)).toBe(false);
     expect([...code.matchAll(/\bsetting[A-Za-z]*\(([^)]*)\)/g)].map((m) => m[1])).toEqual([`'${WORD_SIZES}'`]);
     expect(from.some((path) => path.includes('/app'))).toBe(false);
+  }, G2_READS_FILES_MS);
+
+  // THE WHOLE CHOICE BESIDE THE LIST (the keeper's row O2768, Dec 10, 2026; new clauses by the sound's builder on
+  // the third screens helper's loan, 1:11 PM MT). research/round7/compose/look/level_up/RULES.md l.74: on the iPad
+  // at 150% "the three closed choices stacked at the left ..., the choice in focus whole at the right". Such a
+  // file lays the choice in focus a second time, as its last row of cards, under the rim of its row in the list.
+  // WHAT IS HELD: (a) it is no card of the count, so the schedule's `cards` stay one for one with the hand's;
+  // (b) on a frame it takes exactly what is said of the row whose rim it wears, and is not there where nothing
+  // is said of that row; (c) where no choice is laid twice the cards are every row of cards shown.
+  // The whole choice is found here by the FILE alone (the row that says again the name of a row before it), not by
+  // the reader under test.
+  /** A row of cards, as a hand's file lays one (src/ui/binders/level_up.ts, `isCard`). */
+  const isRow = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+  const rowsOf = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isRow);
+  /** The places among a file's rows of the choices it lays a second time: the same name as a row before it. */
+  const again = (of: Carried): number[] => rowsOf(of.file.elements).map((row, i, rows) => (rows.findIndex((other) => other.name === row.name) < i ? i : -WHOLE)).filter((i) => i >= NONE);
+  interface Twice { at: string; elements: LayoutElement[]; whole: LayoutElement; row: LayoutElement; list: LayoutElement[] }
+  /**
+   * Every hand that shows a whole choice beside its list: each file that lays one choice twice, as carried; and
+   * bound to the dealt hand with the whole choice shown as the hand's own read shows it (./hand-detail.ts,
+   * `handPane`; laid with nothing, its laying is not this file's), where the list has a row for each card dealt.
+   */
+  function twice(): Twice[] {
+    const overlay = state.run.overlay!;
+    const dealt = overlay.kind === 'hand' ? overlay.cards : [];
+    return carried(HAND).filter((of) => again(of).length === WHOLE).flatMap((of) => {
+      const place = again(of)[NONE]!;
+      const found = (at: string, elements: LayoutElement[]): Twice[] => {
+        const rows = rowsOf(elements);
+        const whole = rows[place]!;
+        const list = rows.filter((row) => row !== whole && row.hidden !== true);
+        const row = list.find((other) => whole.state !== undefined && other.state === whole.state);
+        return whole.hidden === true || row === undefined ? [] : [{ at, elements, whole, row, list }];
+      };
+      const bound = structuredClone(of.file.elements);
+      bind(bound, { screen: HAND, state, ui, file: of.file });
+      const fits = rowsOf(of.file.elements).length - again(of).length >= dealt.length;
+      if (fits) handPane(bound, dealt, () => undefined);
+      return [...found(`${of.name} as carried`, structuredClone(of.file.elements)), ...(fits ? found(`${of.name} bound, the whole choice shown`, bound) : [])];
+    });
+  }
+
+  it('O2768 (a): the whole choice a file lays a second time beside its list is no card of the count; the cards are the rows of the list, one for one with the hand\'s', () => {
+    const wholes = twice();
+    expect(wholes.some((w) => w.at.endsWith('as carried'))).toBe(true);
+    expect(wholes.some((w) => !w.at.endsWith('as carried'))).toBe(true);
+    const overlay = state.run.overlay!;
+    for (const w of wholes) {
+      const cards = handCards(w.elements);
+      expect([w.at, cards.includes(w.whole), cards]).toEqual([w.at, false, w.list]);
+      if (!w.at.endsWith('as carried') && overlay.kind === 'hand') expect([w.at, cards.length]).toEqual([w.at, overlay.cards.length]);
+    }
+  }, G2_READS_FILES_MS);
+
+  it('O2768 (b): with every card of the hand said whole the whole choice is there, the very elements given; on a frame it takes exactly what is said of the row whose rim it wears, light and place, under a swap too; said of another row it is the element it was; nothing said of its row, it is not there', () => {
+    const wholes = twice();
+    expect(wholes.length).toBeGreaterThan(NONE);
+    /** How far a made element stands from the one it was made of: down, in shares of that one's height (a rise, a fall); out, in shares of its lesser side (a pulse). */
+    const moved = (was: LayoutElement, now: LayoutElement, out: boolean): number => (out ? (box(now)[X]! - box(was)[X]!) / Math.min(box(was)[W]!, box(was)[H]!) : (box(now)[Y]! - box(was)[Y]!) / box(was)[H]!);
+    const alike = (h: Twice, drawn: LayoutElement[], what: string, out = false): void => {
+      const [row, whole] = [sameIn(h.elements, drawn, h.row), sameIn(h.elements, drawn, h.whole)];
+      const where = `${h.at} ${what}`;
+      expect([where, whole.hidden === true]).toEqual([where, row.hidden === true]);
+      expect(Math.abs(light(whole) * light(h.row) - light(row) * light(h.whole)), where).toBeLessThan(DUST);
+      if (row.hidden === true) return;
+      expect(Math.abs(moved(h.row, row, out) - moved(h.whole, whole, out)), where).toBeLessThan(DUST);
+    };
+    let stirred = NONE;
+    for (const h of wholes) {
+      const n = h.list.length;
+      const at = h.list.indexOf(h.row);
+      // The moment's own frames say the hand's cards, as many as the hand holds: at rest the whole choice is there.
+      const before = structuredClone(h.elements);
+      expect([h.at, handParts(h.elements, atRest(n)) === h.elements]).toEqual([h.at, true]);
+      expect(h.elements, h.at).toEqual(before);
+      for (const share of shares) {
+        for (const name of ['light', 'rise', 'fall', 'pulse'] as const) {
+          const drawn = handParts(h.elements, withCard(n, at, { [name]: share }));
+          alike(h, drawn, `${name} ${share}`, name === 'pulse');
+          if (!drawn.includes(h.whole)) stirred += WHOLE;
+        }
+        alike(h, handParts(h.elements, { ...atRest(n), swap: share }), `swap ${share}`);
+      }
+      // Said of another row alone, the whole choice is the very element it was.
+      h.list.forEach((other, i) => { if (other !== h.row) expect([h.at, i, handParts(h.elements, withCard(n, i, { light: HALF })).includes(h.whole)]).toEqual([h.at, i, true]); });
+      // PICK H5: nothing said of its row (the shares end before it), it is not there, as its row is not.
+      const short = handParts(h.elements, { ...atRest(n), cards: atRest(at).cards });
+      expect([h.at, sameIn(h.elements, short, h.row).hidden, sameIn(h.elements, short, h.whole).hidden]).toEqual([h.at, true, true]);
+      expect(h.elements, h.at).toEqual(before);
+    }
+    // RED CONTROL: the walk tells. Some share said of its row made the whole choice anew.
+    expect(stirred).toBeGreaterThan(NONE);
+  }, G2_READS_FILES_MS);
+
+  it('O2768 (c): where a file lays no choice twice, the hand\'s cards are every row of cards it shows, as carried and as bound', () => {
+    const plain = hands.filter((h) => again(h.of).length === NONE);
+    expect(plain.length).toBeGreaterThan(NONE);
+    for (const h of plain) expect([h.at, handCards(h.elements)]).toEqual([h.at, rowsOf(h.elements).filter((row) => row.hidden !== true)]);
   }, G2_READS_FILES_MS);
 });
