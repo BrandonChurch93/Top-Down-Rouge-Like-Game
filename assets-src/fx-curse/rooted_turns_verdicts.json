@@ -1,0 +1,21 @@
+{
+ "by": "the effects' painter's eye on every cell at true size, Dec 10, 2026 (STATED, not measured); the page is this line's own head 172a4963 over main 57b00891; the rides are kept alive by the script (start.keptAlive), so the knight's bar may read empty where he would have fallen: no fault of the game. WHY THIS LEAF: on the leaves of 5:34 and 6:16 AM one cell of this row showed a WHOLE TURN under a way's name (the script took a whole turn as a way: the rules write a direction into it too); cured in rooted_moments.py (63582107); here every cell of a way is a cut that runs that way (MEASURED from the rules' shape of each moment: half angle under the half turn), and the whole turn stands in its own row",
+ "rows": {
+  "greatsword|LA1.1|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Crimson Oath on level 1, the iPad and the upright phone, the white cut stands beyond the knight and the horse in all four ways on both windows; up the screen his plume and the lance stand before it. The cell TO THE LEFT is the one made anew on each window (the iPad: step 36,908 in the place of 36,876; the upright phone: step 38,336 in the place of 38,012); the other three ways are the steps of the earlier leaves, on today's page. ['greatsword','sector'] is not in the scene's list and none is wanted. NOT of the cut, seen with it: the green and yellow motes about his head and on the horse's neck are the heal's ring, listed over him (READ from the scene's list on the iPad's steps 36,855 and 36,924, over_him.mjs; on the upright phone's cell the same look, not read)."
+  },
+  "greatsword|LA1.1|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn on both windows, the pale round lies on the ground about him and does not wash him; the bright edge stands beyond him. Flat material: the round's pale fill is one even wash. Not in the list and none wanted."
+  },
+  "greatsword|LA1.3|evolved|sector": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: Crimson Oath on level 3, the computer and the upright phone, he reads whole in all four ways on both windows. Made anew: the upright phone's cell DOWN THE SCREEN (step 28,150 in the place of 27,944) and the computer's whole row (its ride of today reaches the form at another step than the ride of the leaf of 5:34 AM: the rules of main moved between; the cell TO THE LEFT is step 32,833). On the upright phone TO THE RIGHT he stands at the rim of a foe's danger mark and no white cut shows inside it: the plan dims a weapon's effect inside a mark (`effect_in_mark_alpha`, game-plan/BALANCE-weapons.md l.1210); that this is why is STATED, not measured. On the computer UP THE SCREEN the cut's bright edge lies over the top of the wall beside him (one thing reads as another: slight). NOT of the cut: the thin orange line under or beside him on two cells is the Lance this ride also carries; the keg before the horse's nose stands behind the horse."
+  },
+  "greatsword|LA1.3|evolved|turn": {
+   "through": "no",
+   "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him; on the upright phone he stands in a foe's danger mark and the round is not seen inside it. Not in the list and none wanted."
+  }
+ }
+}

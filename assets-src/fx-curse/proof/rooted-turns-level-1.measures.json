@@ -1,0 +1,306 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "head": "172a49639f59729a358c758283f146eb0a4a7967",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "greatsword|LA1.1|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Crimson Oath on level 1, the iPad and the upright phone, the white cut stands beyond the knight and the horse in all four ways on both windows; up the screen his plume and the lance stand before it. The cell TO THE LEFT is the one made anew on each window (the iPad: step 36,908 in the place of 36,876; the upright phone: step 38,336 in the place of 38,012); the other three ways are the steps of the earlier leaves, on today's page. ['greatsword','sector'] is not in the scene's list and none is wanted. NOT of the cut, seen with it: the green and yellow motes about his head and on the horse's neck are the heal's ring, listed over him (READ from the scene's list on the iPad's steps 36,855 and 36,924, over_him.mjs; on the upright phone's cell the same look, not read)."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 36924,
+      "tick": 36560,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       875,
+       645,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01812158130474,
+       199.64599068798373
+      ],
+      "sha256": "7ffc9300f7e9c9a7f5a7d4a91962e00ba27e538f9858330c16b41e49423ca53e"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 36632,
+      "tick": 36268,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       884,
+       615,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01727239529646,
+       199.41070124951398
+      ],
+      "sha256": "12fe19145fa831a0304c2f944557911598a1fe0779401e7fe2abc864d887cd24"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 15.0,
+      "show": 36908,
+      "tick": 36544,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       882,
+       646,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8603534057172,
+       199.76238576485332
+      ],
+      "sha256": "4130224efaf6854b1b37bf4d9ee45dfa9a4ea66b66f23cf3844a73441b274e7c"
+     },
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 15.0,
+      "show": 36855,
+      "tick": 36491,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       871,
+       626,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.65206034657353,
+       198.94403167471353
+      ],
+      "sha256": "f7aed9c98606da046f1881cdcd6a5008801fd5d88fb7c54cd97fab5102765e9d"
+     }
+    ],
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 7.5,
+      "show": 37922,
+      "tick": 37559,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       409,
+       1021,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.15272638036743,
+       198.77911380799037
+      ],
+      "sha256": "d73ee1406b3d88f298ca4ee922d94e37957ba9d144ae66e338944add8c1eebf4"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 38060,
+      "tick": 37697,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       406,
+       989,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.88720981595122,
+       198.1615685132208
+      ],
+      "sha256": "a769ccfbfd2ea6bfcd0b7aa9f86007d32ed3474a3cc920271aefe9c5e5ae2e06"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 15.0,
+      "show": 38336,
+      "tick": 37973,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       438,
+       980,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.95215214723862,
+       198.38440995115275
+      ],
+      "sha256": "e5785f7dde486f67f6cda5bb02d1f69e29a94907f6d6bdb99d8e81138d03bcb2"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 37906,
+      "tick": 37543,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       411,
+       1013,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.78452024539808,
+       198.84582006756978
+      ],
+      "sha256": "41f9d0294f9c2756fd79527f0c27897d0500ee890582318a3b75287ac2b936eb"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn on both windows, the pale round lies on the ground about him and does not wash him; the bright edge stands beyond him. Flat material: the round's pale fill is one even wash. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "ipad": [
+     {
+      "file": "greatsword-la1-1-ipad-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 36618,
+      "tick": 36254,
+      "rank": 5,
+      "listed": 3,
+      "cut": [
+       787,
+       524,
+       480,
+       480
+      ],
+      "knightAt": [
+       239.73433083420832,
+       279.1964979221808
+      ],
+      "sha256": "6b7d1b885c1fa761a645bbc9f1c7790dff89ac9126800152277a3ec3534bff8c"
+     }
+    ],
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 37890,
+      "tick": 37527,
+      "rank": 5,
+      "listed": 7,
+      "cut": [
+       342,
+       906,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.47422085889548,
+       278.3637949731087
+      ],
+      "sha256": "04b6085234abc32fe2059e018300baf9d0d025a108086141be9f7d2db026a788"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "greatsword|LA1.1|ipad": {
+   "commit": "172a49639f59729a358c758283f146eb0a4a7967",
+   "dirty": false,
+   "made": "Dec 10, 2026, 10:37 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|phoneUpright": {
+   "commit": "172a49639f59729a358c758283f146eb0a4a7967",
+   "dirty": false,
+   "made": "Dec 10, 2026, 10:38 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 10,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the four ways made anew where a whole turn stood under a ways name, level 1, the iPad and the upright phone, Crimson Oath - main 57b00891 - 3242x1370.jpg",
+   "bytes": 1705154,
+   "quality": 95
+  }
+ ],
+ "tag": "the four ways made anew where a whole turn stood under a way's name, level 1, the iPad and the upright phone",
+ "windows": {
+  "ipad": "2048x1536",
+  "phoneUpright": "1179x2556"
+ },
+ "page": null
+}

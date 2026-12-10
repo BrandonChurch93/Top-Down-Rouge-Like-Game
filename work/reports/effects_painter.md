@@ -1,5 +1,45 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 10:43 AM MT: FOUR CELLS OF THE CRIMSON OATH ON MY EARLIER LEAVES WERE WHOLE TURNS UNDER A WAY'S NAME: FOUND, SAID, AND THE FOUR WAYS MADE ANEW (two leaves, no take, no code of the game); a loan of two words to the boss roles' builder
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished or judged.
+
+READ: the boss roles' builder (J2), 10:33 AM: he asks the loan of two words of `src/world/effects/dev/dev.ts` (the import and the one call of the R2 Knife Flick's stand-in, `laneTold` turned to `boltTold`), for the keeper's row O783: in the rules `laneTold` will give a lane's box and the Bolt line's swept disc is `boltTold`, the same arguments.
+ANSWERED, 10:35 AM: YES, LENT BY NAME, those two words alone, riding in his one head (on my head they stand at l.99 and l.2501). MY PICK and why: I cannot turn them myself, `boltTold` is not in the rules of main and my head would not compile; in his head my page never sees the box. `laneTold` stands in no file of tests/world/effects (MEASURED by search); what my tests say on his head is UNKNOWN until it stands over main: a red there I cure on my side.
+
+PUSHED before this entry, 10:28 AM: 172a49639f59729a358c758283f146eb0a4a7967 (which stored ride meets a shatter). MEASURED on it: tsc exit 0; vitest (the four lists as before) 73 files, 1,139 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0; trailer check 0 of 81.
+
+THE FINDING (my own proofs, said at once in my record; the leaves were mailed with fx52 and after): my entry of 10:03 AM cured the moments' script (a whole turn is never a way) and left UNKNOWN whether a whole turn stood under a way's name on the leaves made before. MEASURED now from the moments those leaves were made of (kept in my scratch; written to `assets-src/fx-curse/proof/rooted-whole-turns-found.json`): of the Crimson Oath's 16 cells of a way on them, FOUR are whole turns:
+- the iPad, level 1, TO THE LEFT, step 36,876 (the leaf of 6:16 AM);
+- the upright phone, level 1, TO THE LEFT, step 38,012 (the leaf of 5:34 AM);
+- the upright phone, level 3, DOWN THE SCREEN, step 27,944 (5:34 AM);
+- the computer, level 3, TO THE LEFT, step 29,399 (5:34 AM).
+The sideways phone's four are true cuts. No other weapon's cell is touched (the Horn's cone is never a whole turn; searched every moments file I hold: these four and no more on a leaf).
+WHAT IT MEANT: on those four cells the line "the white cut stands beyond the knight and the horse in all four ways" was said of three ways and a whole turn; the way named was not shown. The verdict THROUGH HIM: NO of those rows was therefore not proved for that way on that window.
+WHAT IS DONE (rule 24; "nothing already sent is rewritten": the old leaves stay as they are, these stand beside them):
+- the four rides ridden anew (the iPad and the upright phone on level 1, the upright phone and the computer on level 3), their moments by the cured script: every cell of a way has a half angle under the half turn (MEASURED from the rules' shape of each moment), the whole turn in its own row;
+- 20 cells at true size of the page of 172a4963 (clean), two leaves:
+  `assets-src/fx-curse/proof/Dusk Knight - The shapes rooted at the knight in the game, the four ways made anew where a whole turn stood under a ways name, level 1, the iPad and the upright phone, Crimson Oath - main 57b00891 - 3242x1370.jpg` (1,705,154 B);
+  `... level 3, the computer and the upright phone, Crimson Oath - main 57b00891 - 3242x1448.jpg` (1,825,617 B);
+  their records `proof/rooted-turns-level-1.measures.json`, `proof/rooted-turns-level-3.measures.json`; the eye's lines `rooted_turns_verdicts.json`.
+- MEASURED by the sheet's script, each leaf: 10 cells in 2 rows; no two cells equal pixel for pixel; every cell of the page of the head named, clean, at its step and tick; every cell as large as its cut.
+- Three of the four rides are step for step the rides of the earlier leaves for their other cells (the same steps: the iPad 36,924 / 36,632 / 36,855, the upright phone 37,922 / 38,060 / 37,906 and 27,923 / 27,769 / 27,854); the computer's ride of level 3 reaches the form at step 32,583 where the ride of 5:34 AM reached it near 29,258: the rules of main moved between (main 817cc4b7 then, 57b00891 now). No stored ride is touched: these are my scratch rides.
+
+WHAT THE EYE SAYS (STATED; all 20 cells looked at at true size): THROUGH HIM: NO in all four rows, each way now truly shown. The made-anew cells: the iPad level 1 left (step 36,908), the upright phone level 1 left (38,336), the upright phone level 3 down (28,150), the computer level 3 left (32,833): the white cut stands beyond him in each.
+- Seen with it: on the upright phone on level 3 TO THE RIGHT he stands at the rim of a foe's danger mark and no white cut shows inside it (the plan's `effect_in_mark_alpha`, game-plan/BALANCE-weapons.md l.1210; that this is why is STATED); the same of the whole turn there.
+- READ from the scene's list (over_him.mjs, the iPad's steps 36,855 and 36,924): the green and yellow motes about his head are the heal's ring (ring, look heal; my painter), listed over him. A fresh eye might take them for a poison on him (one thing reads as another): noted for after the look sample, no cure now.
+- Slight: on the computer UP THE SCREEN the cut's bright edge lies over the top of the wall beside him.
+
+A SLIP OF MINE IN THIS ROW: I ran the sheet's script while the reading job of the scene's list still ran (two jobs at once, against the lead's fx47). Nothing failed; not again. And I first typed a time of the earlier leaf from memory (5:35); read from my record it is 5:34, and both leaves were made again with it.
+
+PICKS (mine by rule 24): (1) the old leaves stay, two new leaves stand beside them, named for what they cure; (2) the whole rows made anew, not the four cells alone: a way beside its three fellows of one ride and one page reads truer than a patch; (3) each level a leaf, so no half of a leaf is empty.
+
+NOT DONE (my order): the Fireball on the iPad and the sideways phone and its plain form's blast, the other windows of the Bell's picture, the shatters in the other three windows (each after the scene builder's head lands; main was 57b00891 at 10:27 AM); after the look sample: the spurts that hang in the air (first), the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, new dust and spurt pieces, the puffs' places, the heal's motes.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 10:25 AM MT: WHICH STORED RIDE MEETS A SHATTER: NONE OF THE 23 (the lead's fx58, fault (iii) of fx54, closed; no take, no picture, no code of the game)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
