@@ -46,6 +46,7 @@
 // NOT HELD HERE, each the page's (no test of Node loads the painter's fetch): "fetched when the screen opens and
 // NOT held through the ride"; "or it has not come, the stand-in stays". A look is not held: working looks.
 // Every id is read (the files' own pictures, the pack's own rows, the data's mounts and lands); none is typed.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
