@@ -262,6 +262,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const stack = block && kd !== 'plate' ? [] : picturesOver(j, upto, x0, x1, y0, y1, cr);
       const overs = stack.map((p) => `${partOf(p)} ${[p.rect.x, p.rect.y, p.rect.width, p.rect.height].join(' ')}`);
       const stacked = stack.length > 0;
+      // A THING DRAWN AFTER THE CONTAINER OVER ITS HEAD OR ITS FOOT (the keeper's row O2522: the frame of a prompt over the foot of the selected row behind it;
+      // the price of that row, under its pips, read 5 px low on a look whose prompt is taller, and 0 on the look whose prompt ends clear of the row). A thing
+      // as large as the container or larger that is no part of it (it does not lie within it), drawn after it across the word's columns, whose edge lies
+      // between the word and the container's own end, hides that end: the paint is then read to the thing, not to the face. A word read by the paint
+      // alone (in the room a picture leaves, ruling (C)) has no other reading, and is set aside and counted; a word alone on its face keeps the reading
+      // by the container's box, as before.
+      const cutBy = stacked ? items.slice(j + 1).find((p) => seen(p) && area(p.rect) >= area(cr) && !within(p.rect, cr) && p.rect.x < x1 && p.rect.x + p.rect.width > x0
+        && ((p.rect.y >= y1 && p.rect.y < cr.y + cr.height) || (p.rect.y + p.rect.height <= y0 && p.rect.y + p.rect.height > cr.y))) : undefined;
       // A plate of the kit beside the word on the container (a banner's lines over its button) makes it a panel of several rows, not a word and a picture.
       // THE LINES OF A PLATE THAT HOLDS A PLATE OF THE KIT TOO (row O2278: every plate, a true plate of the kit as a frame the kit names one; row O2142: the row of an achievement, its title and text over its bar; the row of
       // a key, its label over two buttons): such a row is a panel of several things and is laid as one; its lines taken together are not all it carries, and they
@@ -408,10 +416,10 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       const cls = kd === 'plate' ? 'P' : small ? 'S' : '-';
       // The rows together, where a word of the container is hidden by a thing drawn over it, are not the whole of what it carries.
       const cut = block && hidden.has(j);
-      const judged = !low && !partial && !cut && !panel && cls !== '-' && (block || lines === 1);
+      const judged = !low && !partial && !cut && !panel && cutBy === undefined && cls !== '-' && (block || lines === 1);
       // Under a shade, counted apart once: a row of a plate whose rows are read together is counted with them, not alone.
       const under = ws.some(([, , shaded]) => shaded >= 0) && (block || kd !== 'plate' || lines === 1) ? 1 : 0;
-      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
+      if (!judged) count(low ? 'no letter or figure' : panel ? 'on a container that holds a plate beside the word' : cutBy !== undefined ? CUT_SAID : partial || cut ? 'one row of a container whose other row is set aside' : 'in a box of several rows that is no plate', 1, under);
       rows.push({ text, part, kind: kd, block, stacked, shade: ws.some(([, , shaded]) => shaded >= 0), size: ws[0][1].sizePx, caps: ws[0][1].caps === true, lift: ws[0][1].lift ?? 0, box: [cr.x, cr.y, cr.width, cr.height], over: overs, rooms: ws.map(([, t]) => ({ box: [t.rect.x, t.rect.y, t.rect.width, t.rect.height], valign: t.valign, lines: t.lines, told: t.told?.length ?? 0, caps: t.caps === true, lift: t.lift ?? 0, icon: t.icon?.side ?? null, size: t.sizePx })), ink: [x0, y0, x1, y1], cap, line, group, readings: readings.map((d) => Math.round(d * 10) / 10), down: Math.round(down * 10) / 10, judged, off: judged && Math.abs(down) > OFF_PX, pics: pics.length, own: own.length, places, align: ws.map(([, t]) => t.align).join(' '), readingsAcross: acrosses.map((d) => Math.round(d * 10) / 10), across: Math.round(across * 10) / 10, place,
         judgedAcross: !low && !block && !cut && !panel && !halved && cls !== '-' && ws.length === 1 && ws[0][1].align === 'center', offAcross: false });
     }
