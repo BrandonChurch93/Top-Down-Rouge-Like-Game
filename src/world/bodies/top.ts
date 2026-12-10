@@ -8,6 +8,8 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { BodyLine } from './index';
 import { PAINTED } from './index';
+import { LORD_FORM, LORDS } from './lord';
+import lordTops from './lord-tops.json';
 import { eliteLines, veteranBit } from './regular';
 
 /** What a body's folder keeps beside its sheet. */
@@ -16,6 +18,24 @@ export interface TopFile { readonly part: string; readonly topL: number }
 /** Every assets-src/body-<id>/top.json there is, by its part. */
 const FILES = import.meta.glob<TopFile>('../../../assets-src/body-*/top.json', { eager: true, import: 'default' });
 const KEPT: ReadonlyMap<string, number> = new Map(Object.values(FILES).map((f) => [f.part, f.topL] as const));
+
+/**
+ * A LORD'S NUMBER (the mapper's row O1604, "the lord's `top`"): a lord is no line of PAINTED and none of the big
+ * bodies', so the name answered nothing for him. Made and held by tests/world/bodies/lord-top.test.ts, from the
+ * frames of his packed sheet and every pose of his painter (lord.ts), as a regular's is.
+ * PICK (l.5 above keeps a body's number beside its sheet, assets-src/<part>/top.json; a lord's part is its
+ * painter's folder and not this one's, rule 47 of how we work): a lord's number is kept in this folder,
+ * src/world/bodies/lord-tops.json, by his part. To undo: his top.json in his part's folder with its owner's
+ * yes; KEPT reads it there already, and `lordTopL` asks KEPT by his part.
+ * He is drawn at his part's own size whatever his item's radius and wears no line by code (lord.ts,
+ * lordPainter), so it is one number in every window.
+ */
+const LORD_KEPT: ReadonlyMap<string, number> = new Map((lordTops as { tops: readonly TopFile[] }).tops.map((t) => [t.part, t.topL] as const));
+function lordTopL(look: string, form: string): number | undefined {
+  if (form !== LORD_FORM) return undefined;
+  const lord = LORDS.find((l) => l.id === look);
+  return lord ? LORD_KEPT.get(lord.part) : undefined;
+}
 
 /**
  * One line of the big bodies' own numbers (src/world/bodies/big/index.ts, `TOPS`), read where it stands.
@@ -39,11 +59,14 @@ export function topAmong(lines: readonly TopLine[], look: string, form: string):
  * every pose, so that a mark laid above it does not hop.
  * Not in it: the lines by code round an elite (`bodyTopOf` adds them: they are whole device px and so a
  * different length in L in each window), the contact shadow, and the ice block of a Freeze (ice.ts).
+ * A lord (lord.ts, LORDS, in the form LORD_FORM): his kept number (lordTopL).
  * undefined: a body with no painted keys (the scene's stand-in).
  */
 export function bodyTopL(look: string, form: string): number | undefined {
   const own = PAINTED.find((b) => b.id === look && b.forms.includes(form));
   if (own) return KEPT.get(own.part);
+  const lord = lordTopL(look, form);
+  if (lord !== undefined) return lord;
   return topAmong(Object.values(BIG).flatMap((m) => m.TOPS ?? []), look, form);
 }
 
@@ -74,6 +97,9 @@ export function topOfLine(line: TopLine, item: WorldItem, sink: WorldSink): numb
 export function bodyTopOf(item: WorldItem, sink: WorldSink): number | undefined {
   const own = PAINTED.find((b) => b.id === item.look && b.forms.includes(item.form));
   if (!own) {
+    // a lord: his one number, at his part's own size, with no line
+    const lord = lordTopL(item.look, item.form);
+    if (lord !== undefined) return lord;
     // a big body's own line: at the item's size, with the veteran ring where its line wears one (topOfLine)
     const line = Object.values(BIG).flatMap((m) => m.TOPS ?? []).find((l) => l.look === item.look && l.form === item.form);
     return line ? topOfLine(line, item, sink) : undefined;

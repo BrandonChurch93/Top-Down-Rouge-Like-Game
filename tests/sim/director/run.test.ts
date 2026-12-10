@@ -255,8 +255,9 @@ describe('a whole Ride of land 1, level 1 with no weapon (the computer row)', ()
     const returned = of(r, 'eliteReturned').filter((s) => s.tick > killed.tick && s.wave < ctx.ticks(level.lengthS));
     expect(returned.map((s) => s.event.body)).toEqual(withdrawn.map((s) => s.event.body));
     expect(returned.map((s) => s.event.hp)).toEqual(withdrawn.map((s) => s.event.hp));
-    // The first comes on the first tick of the director after the boss's death.
-    expect(returned[0]!.tick).toBe(killed.tick + 1);
+    // The first comes elite_return_gap_s after the boss's death (ENEMIES-elites.md l.69, "Returns 0.50 s after a
+    // middle boss"; the lead's ruling of Dec 9, 2026, 8:58 AM MT), each later one a gap after the one before.
+    expect(returned[0]!.tick - killed.tick).toBe(ctx.ticks(settingNumber('elite_return_gap_s')));
     for (let i = 1; i < returned.length; i++) {
       expect(returned[i]!.tick - returned[i - 1]!.tick).toBe(ctx.ticks(settingNumber('elite_return_gap_s')));
     }

@@ -39,15 +39,24 @@ const runHalf = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { s
 /** The screens of the run half a ride shows while it goes or stands still. */
 const going = runHalf.filter((s) => !(RIDE_OVER as string[]).includes(s));
 
-/** The lead's five, by his ruling and the two mendings: the four not drawn yet, and the kept ribbon by its two rows of one file. */
-const THE_FOUR = ['icon.chevrons.danger', 'icon.guide_arrow.elite', 'light.ray.not_approved', 'plate.boss_name.tall'];
+/** The lead's five, by his ruling and the two mendings: the four not drawn yet, and the kept ribbon by its two rows of one file.
+ * KIT 120c: THREE of the four stand. The elite's arrow is taken off (THE_ARROW, below). */
+const THE_FOUR = ['icon.chevrons.danger', 'light.ray.not_approved', 'plate.boss_name.tall'];
+/** KIT 120c takes the elite's arrow off the list BEFORE the painter's piece joins (the screens app builder's ask of Dec 9, 2026,
+ * 3:25 PM MT: his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` lay the row by the lead's order of 3:17 PM MT, hud.160,
+ * "the elites marker is that gold arrow alone, no box", and his chain must hold the arrow in a ride; the lead's precedent of
+ * KIT 111, Dec 7, 2026, 8:07 PM MT: "YES, the child first"). So the row is held for a ride as its waiters hold it. */
+const THE_ARROW = 'icon.guide_arrow.elite';
 /** KIT 110 set the cut of a chosen tile for the chest's locks on the list ("the row well.art.chosen.lock beside it and not drawn
  * yet", the lead, Dec 7, 2026, 6:25 PM MT). KIT 111 takes it off: the binder that will draw it builds its name from pieces, which
  * no watch of this file sees, so the row is held for a ride BEFORE that binder joins (tests/world/kit/ui_kit.lock.test.ts). */
 const THE_LOCK = 'well.art.chosen.lock';
 /** Every row of the list, and the hour of the ruling each stands by. */
-const NOT_DRAWN = [...THE_FOUR].sort();
-const RULED_AT = (_name: string): string => '1:33 PM MT';
+/** KIT 120: the chest's ribbon with no rivets, a working look the chest waits for and no code lays yet (the lead's yes of Dec 9, 2026,
+ * 2:15 PM MT, (B)): on the list by the list's own rule until the rev that lays it (tests/world/kit/ui_kit.bare.test.ts). */
+const THE_BARE = 'section.strip.iron.tall.bare';
+const NOT_DRAWN = [...THE_FOUR, THE_BARE].sort();
+const RULED_AT = (name: string): string => (name === THE_BARE ? '2:15 PM MT' : '1:33 PM MT');
 const RIBBON = { part: 'section.strip', state: 'iron', row: 'section.strip.iron', tall: 'section.strip.iron.tall' };
 /** The four the owners named as drawn in a ride, which stay of a run (the apps' builder's mail of Dec 7, 2026, 1:38 PM MT). */
 const STAY = ['banner.danger.tall', 'coin.face.not_approved', 'coin.edge.not_approved', 'chest.front.half.not_approved'];
@@ -76,10 +85,11 @@ function code(dir = join(ROOT, 'src')): { path: string; text: string }[] {
 const names = (text: string, name: string): boolean => [`'${name}'`, `"${name}"`, `\`${name}\``].some((q) => text.includes(q));
 
 describe('the pictures a ride\'s screen waits for and no code draws yet are let go', { timeout: READS_MS }, () => {
-  it('the list is the lead\'s four and not the lock\'s cut, each with his ruling, what proves it undrawn and what takes it off the list', () => {
+  it('the list is three of the lead\'s four and the chest\'s bare ribbon, and neither the lock\'s cut nor the elite\'s arrow, each with his ruling, what proves it undrawn and what takes it off the list', () => {
     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET').toBeDefined();
     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_ARROW);
     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
       expect(row.by, name).toContain(RULED_AT(name));
       expect(row.proof.length, name).toBeGreaterThan(0);
@@ -135,7 +145,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
       return letGoFaults!(copy, (holdsOf(ROOT, copy) as Held).askedBy);
     };
     expect(letGoFaults, 'pipeline/art/ui_kit.mjs exports letGoFaults').toBeDefined();
-    const one = THE_FOUR[3]!;
+    const one = THE_FOUR[2]!;
     expect(faults((p) => { delete p[one]; }).some((f) => f.includes(one))).toBe(true);
     expect(faults((p) => { delete p[one]!.awaited_by; }).some((f) => f.includes(one))).toBe(true);
     expect(faults((p) => { p['banner.danger']!.words!.taller = one; }).some((f) => f.includes(one) && f.includes('banner.danger'))).toBe(true);

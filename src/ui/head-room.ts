@@ -46,6 +46,13 @@ export function headRoom(elements: readonly LayoutElement[]): { title: LayoutEle
   return { title, from: Math.max(...on.map((k) => k.box[0] + k.box[2])), to: own[0] + own[2] - (rim.flat_ends[1] * own[3]) / rim.size[1] };
 }
 
+/** Where the title's box begins across in the middle of its room, on the file's whole unit; null where it stands there already or the room does not hold the box. */
+function placeIn(room: { title: LayoutElement; from: number; to: number }): number | null {
+  const [x, , wide] = room.title.box as Box;
+  const at = Math.round((room.from + room.to) / HALF - wide / HALF);
+  return at === x || at < room.from || at + wide > room.to ? null : at;
+}
+
 /**
  * Lays the title of such a header in the middle of its room, on the file's whole unit: the title's box is moved
  * across, its width, its height and its rows kept; nothing else of the header moves. Left as laid where the rule
@@ -54,9 +61,27 @@ export function headRoom(elements: readonly LayoutElement[]): { title: LayoutEle
  */
 export function titleInRoom(elements: LayoutElement[]): void {
   const room = headRoom(elements);
-  if (room === null) return;
-  const [x, y, wide, high] = room.title.box as Box;
-  const at = Math.round((room.from + room.to) / HALF - wide / HALF);
-  if (at === x || at < room.from || at + wide > room.to) return;
+  const at = room === null ? null : placeIn(room);
+  if (room === null || at === null) return;
+  const [, y, wide, high] = room.title.box as Box;
   room.title.box = [at, y, wide, high];
+}
+
+/**
+ * THE SCREENS WHOSE SHORT HEADER IS LAID SO IN EVERY LOOK: the three of the Codex, by the ids their files carry. Another screen with a header of these names (the World
+ * Map's) lays its own title by its own binder and is no thing of this rule.
+ */
+export const HEAD_SCREENS: ReadonlySet<string> = new Set(['codex_armoury', 'codex_bestiary', 'codex_achievements']);
+
+/**
+ * THE SAME FOR A FILE NO BINDER LAYS (row O2130, the second piece; the lead's order of Dec 9, 2026, 11:14 AM MT: "fixed and by the road alike"): the composer's first
+ * pass. A file of one of `HEAD_SCREENS` is told again with its title in the middle of its room (`titleInRoom`); the file given is not changed. Any other file, a file
+ * the rule does not hold of, and a file whose binder laid the title already come back as they are.
+ */
+export function headTitles<F extends { screen_id: string; elements: LayoutElement[] }>(file: F): F {
+  const room = HEAD_SCREENS.has(file.screen_id) ? headRoom(file.elements) : null;
+  const at = room === null ? null : placeIn(room);
+  if (room === null || at === null) return file;
+  const [, y, wide, high] = room.title.box as Box;
+  return { ...file, elements: file.elements.map((el) => (el === room.title ? { ...el, box: [at, y, wide, high] } : el)) };
 }

@@ -48,7 +48,7 @@ const PATIENCE_MS = 240000;
 const REST_MS = 100;
 const LIVE = liveScreens();
 // The presses that end a ride, as a person makes them (the stand-in check's own road).
-const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn'], ['defeat', 'run.result.main_menu']];
+const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
 const INTO = [
   [['title', 'menu.title.ride']],
   [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']],

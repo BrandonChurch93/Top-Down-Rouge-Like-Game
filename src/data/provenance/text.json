@@ -5006,6 +5006,25 @@
     ],
     "status": "PROPOSAL (SCREENS-menus)"
   },
+  "menu.end_run.receipt": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 47,
+        "longest": "999,999",
+        "name": "amount"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of what the run kept, on the Main menu (the screen of `menu.main.new`) after the press of `run.pause.leave_end_btn` and its confirmation (`run.pause.end_title`): it stands at the place of `menu.abandon.receipt`, in that row's room (game-plan/GAME-PLAN-text.md line 370). `{amount}`: the gold the ended run banked, the death share of what it collected (game-plan/GAME-PLAN-exact-rules.md line 113: `Death share only`). A no-break space (U+00A0) stands before gold, as in the plan's row, so the figure and its unit stay on one line: copy this row, do not retype it",
+    "line": 13,
+    "pick": "PICK: the line of the receipt on the Main menu after End the run. No line of the plan gives these words: game-plan/GAME-PLAN-exact-rules.md line 113 lands End the run on the \"Main menu with terminal receipt\", and game-plan/GAME-PLAN-text.md gives the words of one receipt alone, the abandoned run's (line 370). The words are the lead's, in his order sa8 (3) of Dec 9, 2026 to the screens and app builder, STATED by that builder's ask to the data builder of Dec 9, 2026, 1:14 PM MT: \"THE LEAD'S ORDER sa8 (3) and his PICK: End the run goes to Main (built, my e23d86c7, not yet landed), and on Main stands the plain line 'Run ended. {amount} gold kept.' at the place of `menu.abandon.receipt` (LR385)\". The key's name is the screens and app builder's offer in that ask (\"my offer: `menu.end_run.receipt`, the same room and the same no-break space as l.370\"). The blank is the plan's own, a row of the text file's table of blanks (a gold sum on a prompt), and from the blank on the words are the plan's line 370 letter for letter. Working words until Brandon's word; the row laid Dec 9, 2026, 1:18 PM MT",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.ending.title": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Ending prose is UNKNOWN (section 18)",

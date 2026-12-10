@@ -64,6 +64,8 @@ export interface ChestShowShares {
  */
 export const CHEST_SHOW_DEPTHS = {
   chest: 'chest.show.chest',
+  /** A mark of no paint at a peak: where the chest stood on the parts before it, the landing's box (the binder lays it). */
+  from: 'chest.show.from',
   under: 'chest.show.under',
   mid: 'chest.show.mid',
   over: 'chest.show.over',
@@ -77,6 +79,8 @@ export interface ChestShowItem { place: number; rect: Rect }
 /** What the screen laid of the show, in the window's own pixels. A file that holds no chest has none. */
 export interface ChestShowPlaces {
   chest: Rect | null;
+  /** At a peak: where the chest stood on the parts before it (the landing's box); absent or null where none is named. */
+  from?: Rect | null;
   items: ChestShowItem[];
   coin: Rect | null;
   /** The window as drawn. */
@@ -93,7 +97,8 @@ export function chestShowPlaces(depths: readonly { name: string; rect: Rect }[],
     if (Number.isInteger(place) && place >= 0) items.push({ place, rect: d.rect });
   }
   items.sort((a, b) => a.place - b.place);
-  return { chest: of(CHEST_SHOW_DEPTHS.chest), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
+  const from = of(CHEST_SHOW_DEPTHS.from);
+  return { chest: of(CHEST_SHOW_DEPTHS.chest), ...(from === null ? {} : { from }), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
 }
 
 /**
@@ -147,6 +152,8 @@ export const LOOK = {
   rise: {
     /** The pillar grows over this share of the moment. */
     grown: 0.133,
+    /** The pillar's soft head while it grows: the share of the full pillar's length over which its light goes over into nothing. */
+    head: 0.3,
     /** The items leave the mouth one after another: the first at `from`, each `gap` later at most, and all at rest `rest` before the moment's end; a rise lasts `over`. */
     from: 0.067, gap: 0.144, over: 0.4, rest: 0.03,
     /** How small an item leaves the mouth, as a share of its size at rest. */
@@ -171,6 +178,8 @@ export const LOOK = {
   peak: {
     /** A beat of the strobe dies over this share of the peak. */
     beat: 0.125,
+    /** The chest is drawn from the landing's size to its peak's box over this first share of the peak. */
+    draw: 0.25,
     /** The wheel of rays: its spokes, and how far it turns through the peak (radians). */
     spokes: 14, turn: 0.7,
     /** The rain of coins under the wheel. */
@@ -266,9 +275,26 @@ export function chestShowLook(at: ChestShowShares, places: ChestShowPlaces): Che
 
   // THE PILLAR from the mouth to above the window, with thin rays about it; it stands from the rise to the peak.
   const pillar = (mouth: Mouth, unit: number, light: number, grown: number, sway: number): void => {
-    const topY = lerp(mouth.y, -win.height * 0.08, grown);
-    beam(front, mouth.x, mouth.y, mouth.half * 0.98, mouth.x, topY, mouth.half * 1.55, 0.62 * light, 0.3 * light * grown, 0.5, 16);
-    beam(front, mouth.x, mouth.y, mouth.half * 0.4, mouth.x, topY, mouth.half * 0.55, 0.5 * light, 0.22 * light * grown, 0.95, 16);
+    const endY = -win.height * 0.08;
+    const topY = lerp(mouth.y, endY, grown);
+    // A SOFT HEAD WHILE IT GROWS (G2, Dec 9, 2026; tests/ui/chest-show-edge.test.ts): a pillar that is not yet
+    // grown ended lit across its whole breadth, a straight bright edge over the chest. Its top is dark for as
+    // long as it stands inside the window, and its light goes over into nothing along its head, the last
+    // `LOOK.rise.head` of the full pillar's length (the whole of it while it is shorter than that). Once the top
+    // is past the window's edge it takes its light back as it goes, so the grown pillar is the one it was and
+    // nothing pops. A grown pillar is laid as before, corner for corner.
+    const column = (half0: number, half1: number, s0: number, s1: number, pale: number): void => {
+      if (grown >= 1) { beam(front, mouth.x, mouth.y, half0, mouth.x, topY, half1, s0, s1, pale, 16); return; }
+      const whole = mouth.y - endY, tall = mouth.y - topY;
+      if (!(tall > 0)) return;
+      const out = clamp(-topY / -endY);
+      const neck = clamp(1 - (LOOK.rise.head * whole) / tall);
+      const sEnd = s1 * grown;
+      if (neck > 0) beam(front, mouth.x, mouth.y, half0, mouth.x, lerp(mouth.y, topY, neck), lerp(half0, half1, neck), s0, lerp(s0, sEnd, neck), pale, 12);
+      beam(front, mouth.x, lerp(mouth.y, topY, neck), lerp(half0, half1, neck), mouth.x, topY, half1, lerp(s0, sEnd, neck), sEnd * out, pale, 6);
+    };
+    column(mouth.half * 0.98, mouth.half * 1.55, 0.62 * light, 0.3 * light, 0.5);
+    column(mouth.half * 0.4, mouth.half * 0.55, 0.5 * light, 0.22 * light, 0.95);
     const n = LOOK.rays;
     for (let i = 0; i < n; i++) {
       const across = i / (n - 1) - 0.5;
@@ -284,10 +310,31 @@ export function chestShowLook(at: ChestShowShares, places: ChestShowPlaces): Che
     if (part === 'peak') peakLight(look, at, places, s, flash(LOOK.peak.beat), since !== null, moving, null, pillar);
     return look;
   }
-  const foot = { x: chest.x + chest.width / 2, y: chest.y + chest.height };
-  const mouth: Mouth = { x: chest.x + chest.width * LOOK.mouth.x, y: chest.y + chest.height * LOOK.mouth.y, half: chest.width * LOOK.mouth.half, deep: chest.height * LOOK.mouth.deep };
-  const unit = chest.width;
   const CHEST = CHEST_SHOW_DEPTHS.chest;
+  // THE PEAK'S CHEST IS DRAWN IN (the lead's ruling of Dec 9, 2026, 10:08 AM MT: at the peak the chest stands by
+  // its file's own box, and "The change from the landing size to the files box is a drawn move within the cards
+  // rise, never in one step"). The piece stands whole and centred in the peak's box, of the shape it had before
+  // (`from`, the landing's box: the painter lays a piece as large as its box holds); over the peak's first share
+  // it is drawn from where it stood to there, about the middle of its foot, of one shape all the way.
+  // PICK (the show draws no rise of the cards on the peak: they stand with its file on its first step): the
+  // move takes the peak's first share, `LOOK.peak.draw`.
+  // PICK (the ruling: "under Reduce Motion your pick"): nothing is drawn moving; it stands in its box at once.
+  const stood = ((): Rect => {
+    const from = part === 'peak' ? places.from ?? null : null;
+    if (from === null || !(from.width > 0 && from.height > 0)) return chest;
+    const fit = Math.min(chest.width / from.width, chest.height / from.height);
+    const rest: Rect = { x: chest.x + (chest.width - from.width * fit) / 2, y: chest.y + (chest.height - from.height * fit) / 2, width: from.width * fit, height: from.height * fit };
+    const e = moving ? smooth(s / LOOK.peak.draw) : 1;
+    if (!(e < 1)) return rest;
+    const grown = lerp(1 / fit, 1, e);
+    const about = { x: rest.x + rest.width / 2, y: rest.y + rest.height };
+    const [dx, dy] = [(from.x + from.width / 2 - about.x) * (1 - e), (from.y + from.height - about.y) * (1 - e)];
+    moves.push({ depth: CHEST, about, sx: grown, sy: grown, dx, dy, alpha: 1 });
+    return { x: about.x + dx - (rest.width * grown) / 2, y: about.y + dy - rest.height * grown, width: rest.width * grown, height: rest.height * grown };
+  })();
+  const foot = { x: stood.x + stood.width / 2, y: stood.y + stood.height };
+  const mouth: Mouth = { x: stood.x + stood.width * LOOK.mouth.x, y: stood.y + stood.height * LOOK.mouth.y, half: stood.width * LOOK.mouth.half, deep: stood.height * LOOK.mouth.deep };
+  const unit = stood.width;
 
   if (part === 'lands') {
     // THE CHEST LANDS: it falls in from above, strikes, squashes and settles; the keyhole takes a small light before the lid.

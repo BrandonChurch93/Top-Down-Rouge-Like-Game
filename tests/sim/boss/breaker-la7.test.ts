@@ -579,6 +579,10 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     const far = inStrip(f, lee.toL, 0);
     const box = shapeBox(near.x, near.y, far.x, far.y, lee.halfL);
     for (const k of ['x', 'y', 'hx', 'hy', 'w'] as const) expect(shape.hole[k], `the hole's ${k}`).toBeCloseTo(box[k], 9);
+    // The printed footprint (quake-ticks.test.ts; index.ts, quakePrint): the band WHOLE under the word of the
+    // plan's way A, from this first tick; the strip is the hole of the hazard's shape alone.
+    expect(tells[0]!.mark).toEqual({ kind: 'ticks', shape: band, from: f.state.clock.tick });
+    expect(tells[0]!.tellAt).toBe(f.state.clock.tick);
     let clearInStrip = 0;
     let markedBeside = 0;
     for (const p of floor(f)) {
@@ -724,6 +728,8 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       if (band.kind !== 'sector') throw new Error('the Quake has no band');
       // The hole is the tell's own, to the bit: one made box, in the tell and on every tick of the strike.
       expect(shape.hole).toEqual(told.hole);
+      // The printed footprint of the tick: the band where it is, whole, under the tell's word (quakePrint).
+      expect(live[0]!.mark).toEqual({ kind: 'ticks', shape: band, from: live[0]!.tellAt });
       // And the band is the tell's own, about its middle and its gap's middle to the bit; its sides lie
       // inside the tell's by less than the test's hair (index.ts, quakeBand: a rounding short).
       expect({ x: band.x, y: band.y, dir: band.dir }).toEqual({ x: toldBand.x, y: toldBand.y, dir: toldBand.dir });

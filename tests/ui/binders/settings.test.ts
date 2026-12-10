@@ -16,7 +16,7 @@ import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingR
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, said, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, ruled, said, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -155,7 +155,7 @@ describe('the binder of the Settings\' rows', () => {
     const held = new Set<string>();
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(ruled(c.file.elements));
       for (const { setting } of rowsOn(c.file.elements)) held.add(setting);
     }
     // Every row of the plan's table but the hidden one stands in a composed file.
@@ -170,8 +170,8 @@ describe('the binder of the Settings\' rows', () => {
     expect(bare.length).toBeGreaterThan([].length);
     const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
     for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
-      expect(shown(c, view), c.name).toEqual(c.file.elements);
-      expect(shown(c, view, true), c.name).toEqual(c.file.elements);
+      expect(shown(c, view), c.name).toEqual(ruled(c.file.elements));
+      expect(shown(c, view, true), c.name).toEqual(ruled(c.file.elements));
     }
     // And the row's control is not this reducer's: a press on it is handed on by the app.
     expect(press(viewOf({}), RESTORE_ROW)).toBeNull();
@@ -189,7 +189,7 @@ describe('the binder of the Settings\' rows', () => {
       for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
       for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
       // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
-      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(structuredClone(c.file.elements), named));
+      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(ruled(c.file.elements), named));
     }
     expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
   });
@@ -320,7 +320,7 @@ describe('Reduce Motion and the dim row', () => {
       // The list keeps its own place of scroll, and nothing outside the list is changed.
       for (const elements of [made, back]) {
         expect((listOn(elements) as LayoutElement & { scroll?: number }).scroll, c.name).toBe((listOn(c.file.elements) as LayoutElement & { scroll?: number }).scroll);
-        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(c.file.elements.filter((el) => el.name !== listOn(elements).name));
+        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(ruled(c.file.elements).filter((el) => el.name !== listOn(elements).name));
       }
       if (pair !== null) {
         const { plain, forced } = pair;
@@ -380,7 +380,7 @@ describe('Reduce Motion and the dim row', () => {
       expect(rowOf(live, NEEDS.setting)!.state, c.name).toBeUndefined();
       expect(part(rowOf(live, NEEDS.setting)!, 'toggle')!.state, c.name).toBeUndefined();
       expect(find(live, (el) => el.text_key === NEEDS.reason)!.hidden, c.name).toBe(true);
-      expect(boxes(live), c.name).toEqual(boxes(c.file.elements));
+      expect(boxes(live), c.name).toEqual(boxes(ruled(c.file.elements)));
       if (c.size === '') {
         expect(pressable(c.file, dim), c.name).not.toContain(settingControl(NEEDS.setting));
         expect(pressable(c.file, live), c.name).toContain(settingControl(NEEDS.setting));

@@ -9,7 +9,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
-import { carried, forgeOn, said, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { carried, forgeOn, said, stackLaid, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/refund_confirm';
 import { emptyKept, keptOf } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
@@ -39,7 +39,8 @@ describe('the binder of Refund confirm', () => {
       const view = viewOn(file.elements);
       expect(momentOf(view), name).toBe(moment);
       const elements = shown(file.elements, view);
-      expect(uncontrolled(elements), name).toEqual(file.elements);
+      // Every box is the file's but that of a price under its pips (tests/ui/binders/g2-kit.ts `stackLaid`).
+      expect(uncontrolled(elements), name).toEqual(stackLaid(file.elements));
       // The amount is all the gold spent at the forge the file shows under the dim (exact-rules I8).
       expect(lines(elements), name).toContain(words(`${KEY}refund_body`, { amount: count(spent(view.forge)) }));
       expect(spent(view.forge)).toBeGreaterThan(0);

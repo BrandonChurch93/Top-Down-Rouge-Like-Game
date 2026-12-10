@@ -1,0 +1,2031 @@
+{
+ "what": "A LORD IN HIS OWN LEVEL, MEASURED BY A BROWSER (src/world/bodies/dev/lord-still.mjs, a run a window; assets-src/body-common/lord-proof.py): each still of his fight with the step and the phase the rules said, the tick, the card and the key his painter laid, the place of his foot point in the window, the px a L of the view, and his height and his top on the picture by the laid key's own height in the pack. tests/world/bodies/lord-level.test.ts holds it.",
+ "part": "body-la1-castellan-vane",
+ "card": "Castellan Vane",
+ "level": "LA1.10",
+ "seed": 20261202,
+ "rider": "meet",
+ "keptAlive": true,
+ "windows": {
+  "wide": {
+   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
+   "main": "988badfc",
+   "width": 1920,
+   "height": 1080,
+   "basePxPerL": 80,
+   "fightFirstTick": 63842,
+   "dyingFromTick": 78549,
+   "steps": 269,
+   "stills": [
+    {
+     "phase": 1,
+     "step": "entry",
+     "open": false,
+     "tick": 63844,
+     "since": 63842,
+     "card": "",
+     "key": "entry-1",
+     "flash": false,
+     "pxPerL": 79.9708,
+     "footPx": [
+      954.36,
+      -7.55
+     ],
+     "heightPx": 234.87,
+     "topPx": -242.42
+    },
+    {
+     "phase": 1,
+     "step": "approach",
+     "open": false,
+     "tick": 64024,
+     "since": 64022,
+     "card": "",
+     "key": "p1-flinch-1",
+     "flash": true,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      288.96
+     ],
+     "heightPx": 170.39,
+     "topPx": 118.57
+    },
+    {
+     "phase": 1,
+     "step": "tell",
+     "open": false,
+     "tick": 64038,
+     "since": 64036,
+     "card": "V1",
+     "key": "p1-v1-tell-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      316.73
+     ],
+     "heightPx": 153.05,
+     "topPx": 163.67
+    },
+    {
+     "phase": 1,
+     "step": "strike",
+     "open": false,
+     "tick": 64125,
+     "since": 64123,
+     "card": "V1",
+     "key": "p1-v1-strike-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      316.73
+     ],
+     "heightPx": 142.65,
+     "topPx": 174.08
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": false,
+     "tick": 64146,
+     "since": 64144,
+     "card": "V1",
+     "key": "p1-v1-rec-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      316.73
+     ],
+     "heightPx": 137.33,
+     "topPx": 179.39
+    },
+    {
+     "phase": 1,
+     "step": "rest",
+     "open": false,
+     "tick": 64205,
+     "since": 64203,
+     "card": "",
+     "key": "p1-rest-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      316.73
+     ],
+     "heightPx": 171.55,
+     "topPx": 145.18
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": true,
+     "tick": 64543,
+     "since": 64541,
+     "card": "V2",
+     "key": "p1-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      316.73
+     ],
+     "heightPx": 144.73,
+     "topPx": 172.0
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 68786,
+     "since": 68774,
+     "card": "",
+     "key": "gate1-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      313.69
+     ],
+     "heightPx": 175.71,
+     "topPx": 137.98
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 68834,
+     "since": 68774,
+     "card": "",
+     "key": "gate1-2",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      301.56
+     ],
+     "heightPx": 176.4,
+     "topPx": 125.16
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 68882,
+     "since": 68774,
+     "card": "",
+     "key": "gate1-3",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      289.43
+     ],
+     "heightPx": 184.5,
+     "topPx": 104.94
+    },
+    {
+     "phase": 2,
+     "step": "tell",
+     "open": false,
+     "tick": 68896,
+     "since": 68894,
+     "card": "V3",
+     "key": "p2-v3-tell-1",
+     "flash": true,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 169.7,
+     "topPx": 116.7
+    },
+    {
+     "phase": 2,
+     "step": "strike",
+     "open": false,
+     "tick": 68971,
+     "since": 68969,
+     "card": "V3",
+     "key": "p2-v3-strike-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 168.31,
+     "topPx": 118.09
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": false,
+     "tick": 68992,
+     "since": 68990,
+     "card": "V3",
+     "key": "p2-v3-rec-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 141.26,
+     "topPx": 145.14
+    },
+    {
+     "phase": 2,
+     "step": "rest",
+     "open": false,
+     "tick": 69050,
+     "since": 69048,
+     "card": "",
+     "key": "p2-flinch-2",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 141.49,
+     "topPx": 144.91
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": true,
+     "tick": 69492,
+     "since": 69490,
+     "card": "V2",
+     "key": "p2-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 141.49,
+     "topPx": 144.91
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 73716,
+     "since": 73704,
+     "card": "",
+     "key": "gate2-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 164.38,
+     "topPx": 122.02
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 73764,
+     "since": 73704,
+     "card": "",
+     "key": "gate2-2",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 163.92,
+     "topPx": 122.48
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 73812,
+     "since": 73704,
+     "card": "",
+     "key": "gate2-3",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 159.53,
+     "topPx": 126.87
+    },
+    {
+     "phase": 3,
+     "step": "tell",
+     "open": false,
+     "tick": 73826,
+     "since": 73824,
+     "card": "V5",
+     "key": "p3-v5-tell-1",
+     "flash": true,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 106.12,
+     "topPx": 180.28
+    },
+    {
+     "phase": 3,
+     "step": "strike",
+     "open": false,
+     "tick": 73901,
+     "since": 73899,
+     "card": "V5",
+     "key": "p3-v5-strike-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 97.1,
+     "topPx": 189.3
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": false,
+     "tick": 73925,
+     "since": 73923,
+     "card": "V5",
+     "key": "p3-v5-rec-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 108.2,
+     "topPx": 178.2
+    },
+    {
+     "phase": 3,
+     "step": "rest",
+     "open": false,
+     "tick": 73983,
+     "since": 73981,
+     "card": "",
+     "key": "p3-flinch-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      286.4
+     ],
+     "heightPx": 127.62,
+     "topPx": 158.78
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": true,
+     "tick": 74336,
+     "since": 74334,
+     "card": "V4",
+     "key": "p3-v4-recopen-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 95.02,
+     "topPx": 511.38
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78558,
+     "since": 78549,
+     "card": "",
+     "key": "death-1",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 85.08,
+     "topPx": 521.32
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78594,
+     "since": 78549,
+     "card": "",
+     "key": "death-2",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 102.19,
+     "topPx": 504.21
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78621,
+     "since": 78549,
+     "card": "",
+     "key": "death-3",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 85.31,
+     "topPx": 521.09
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78657,
+     "since": 78549,
+     "card": "",
+     "key": "death-4",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 81.84,
+     "topPx": 524.56
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78684,
+     "since": 78549,
+     "card": "",
+     "key": "death-5",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 73.98,
+     "topPx": 532.42
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 78720,
+     "since": 78549,
+     "card": "",
+     "key": "death-6",
+     "flash": false,
+     "pxPerL": 64,
+     "footPx": [
+      960,
+      606.4
+     ],
+     "heightPx": 35.6,
+     "topPx": 570.8
+    }
+   ]
+  },
+  "ipad": {
+   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
+   "main": "988badfc",
+   "width": 2048,
+   "height": 1536,
+   "basePxPerL": 98.53444594169613,
+   "fightFirstTick": 62805,
+   "dyingFromTick": 86370,
+   "steps": 446,
+   "stills": [
+    {
+     "phase": 1,
+     "step": "entry",
+     "open": false,
+     "tick": 62807,
+     "since": 62805,
+     "card": "",
+     "key": "entry-1",
+     "flash": false,
+     "pxPerL": 98.5174,
+     "footPx": [
+      1029.27,
+      101.54
+     ],
+     "heightPx": 289.34,
+     "topPx": -187.8
+    },
+    {
+     "phase": 1,
+     "step": "approach",
+     "open": false,
+     "tick": 62987,
+     "since": 62985,
+     "card": "",
+     "key": "p1-move-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      447.41
+     ],
+     "heightPx": 226.85,
+     "topPx": 220.56
+    },
+    {
+     "phase": 1,
+     "step": "tell",
+     "open": false,
+     "tick": 63001,
+     "since": 62999,
+     "card": "V1",
+     "key": "p1-v1-tell-1",
+     "flash": true,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      489.69
+     ],
+     "heightPx": 210.62,
+     "topPx": 279.06
+    },
+    {
+     "phase": 1,
+     "step": "strike",
+     "open": false,
+     "tick": 63088,
+     "since": 63086,
+     "card": "V1",
+     "key": "p1-v1-strike-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      489.69
+     ],
+     "heightPx": 196.31,
+     "topPx": 293.38
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": false,
+     "tick": 63109,
+     "since": 63107,
+     "card": "V1",
+     "key": "p1-v1-rec-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      489.69
+     ],
+     "heightPx": 188.99,
+     "topPx": 300.7
+    },
+    {
+     "phase": 1,
+     "step": "rest",
+     "open": false,
+     "tick": 63190,
+     "since": 63188,
+     "card": "",
+     "key": "p1-rest-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      489.69
+     ],
+     "heightPx": 236.08,
+     "topPx": 253.61
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": true,
+     "tick": 63550,
+     "since": 63548,
+     "card": "V2",
+     "key": "p1-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      489.69
+     ],
+     "heightPx": 199.17,
+     "topPx": 290.52
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 70787,
+     "since": 70775,
+     "card": "",
+     "key": "gate1-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      485.11
+     ],
+     "heightPx": 241.8,
+     "topPx": 243.3
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 70835,
+     "since": 70775,
+     "card": "",
+     "key": "gate1-2",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      466.79
+     ],
+     "heightPx": 242.76,
+     "topPx": 224.03
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 70883,
+     "since": 70775,
+     "card": "",
+     "key": "gate1-3",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      448.47
+     ],
+     "heightPx": 253.89,
+     "topPx": 194.58
+    },
+    {
+     "phase": 2,
+     "step": "tell",
+     "open": false,
+     "tick": 70897,
+     "since": 70895,
+     "card": "V3",
+     "key": "p2-v3-tell-1",
+     "flash": true,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 233.53,
+     "topPx": 210.36
+    },
+    {
+     "phase": 2,
+     "step": "strike",
+     "open": false,
+     "tick": 70972,
+     "since": 70970,
+     "card": "V3",
+     "key": "p2-v3-strike-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 231.62,
+     "topPx": 212.27
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": false,
+     "tick": 70993,
+     "since": 70991,
+     "card": "V3",
+     "key": "p2-v3-rec-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 194.4,
+     "topPx": 249.49
+    },
+    {
+     "phase": 2,
+     "step": "rest",
+     "open": false,
+     "tick": 71073,
+     "since": 71071,
+     "card": "",
+     "key": "p2-flinch-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 207.76,
+     "topPx": 236.13
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": true,
+     "tick": 71472,
+     "since": 71470,
+     "card": "V2",
+     "key": "p2-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 194.72,
+     "topPx": 249.17
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 78647,
+     "since": 78635,
+     "card": "",
+     "key": "gate2-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 226.21,
+     "topPx": 217.68
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 78695,
+     "since": 78635,
+     "card": "",
+     "key": "gate2-2",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 225.58,
+     "topPx": 218.31
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 78743,
+     "since": 78635,
+     "card": "",
+     "key": "gate2-3",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 219.53,
+     "topPx": 224.36
+    },
+    {
+     "phase": 3,
+     "step": "tell",
+     "open": false,
+     "tick": 78757,
+     "since": 78755,
+     "card": "V5",
+     "key": "p3-v5-tell-1",
+     "flash": true,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 146.04,
+     "topPx": 297.85
+    },
+    {
+     "phase": 3,
+     "step": "strike",
+     "open": false,
+     "tick": 78832,
+     "since": 78830,
+     "card": "V5",
+     "key": "p3-v5-strike-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 133.63,
+     "topPx": 310.26
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": false,
+     "tick": 78856,
+     "since": 78854,
+     "card": "V5",
+     "key": "p3-v5-rec-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 148.9,
+     "topPx": 294.99
+    },
+    {
+     "phase": 3,
+     "step": "rest",
+     "open": false,
+     "tick": 78914,
+     "since": 78912,
+     "card": "",
+     "key": "p3-flinch-1",
+     "flash": true,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      443.89
+     ],
+     "heightPx": 175.63,
+     "topPx": 268.26
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": true,
+     "tick": 79258,
+     "since": 79256,
+     "card": "V4",
+     "key": "p3-v4-recopen-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 130.77,
+     "topPx": 24.24
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86379,
+     "since": 86370,
+     "card": "",
+     "key": "death-1",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 117.08,
+     "topPx": 37.93
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86415,
+     "since": 86370,
+     "card": "",
+     "key": "death-2",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 140.63,
+     "topPx": 14.38
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86442,
+     "since": 86370,
+     "card": "",
+     "key": "death-3",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 117.4,
+     "topPx": 37.61
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86478,
+     "since": 86370,
+     "card": "",
+     "key": "death-4",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 112.63,
+     "topPx": 42.38
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86505,
+     "since": 86370,
+     "card": "",
+     "key": "death-5",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 101.81,
+     "topPx": 53.2
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86541,
+     "since": 86370,
+     "card": "",
+     "key": "death-6",
+     "flash": false,
+     "pxPerL": 88.0734,
+     "footPx": [
+      1024,
+      155.01
+     ],
+     "heightPx": 49.0,
+     "topPx": 106.01
+    }
+   ]
+  },
+  "phoneSideways": {
+   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
+   "main": "988badfc",
+   "width": 2556,
+   "height": 1179,
+   "basePxPerL": 96.44169222903547,
+   "fightFirstTick": 63014,
+   "dyingFromTick": 86757,
+   "steps": 452,
+   "stills": [
+    {
+     "phase": 1,
+     "step": "entry",
+     "open": false,
+     "tick": 63016,
+     "since": 63014,
+     "card": "",
+     "key": "entry-1",
+     "flash": false,
+     "pxPerL": 96.4065,
+     "footPx": [
+      1289.49,
+      -30.69
+     ],
+     "heightPx": 283.14,
+     "topPx": -313.83
+    },
+    {
+     "phase": 1,
+     "step": "approach",
+     "open": false,
+     "tick": 63196,
+     "since": 63194,
+     "card": "",
+     "key": "p1-move-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      319.08
+     ],
+     "heightPx": 198.72,
+     "topPx": 120.36
+    },
+    {
+     "phase": 1,
+     "step": "tell",
+     "open": false,
+     "tick": 63210,
+     "since": 63208,
+     "card": "V1",
+     "key": "p1-v1-tell-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      402.92
+     ],
+     "heightPx": 184.51,
+     "topPx": 218.42
+    },
+    {
+     "phase": 1,
+     "step": "strike",
+     "open": false,
+     "tick": 63297,
+     "since": 63295,
+     "card": "V1",
+     "key": "p1-v1-strike-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      478.33
+     ],
+     "heightPx": 171.97,
+     "topPx": 306.36
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": false,
+     "tick": 63318,
+     "since": 63316,
+     "card": "V1",
+     "key": "p1-v1-rec-1",
+     "flash": true,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      527.8
+     ],
+     "heightPx": 165.56,
+     "topPx": 362.24
+    },
+    {
+     "phase": 1,
+     "step": "rest",
+     "open": false,
+     "tick": 63377,
+     "since": 63375,
+     "card": "",
+     "key": "p1-rest-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      476.89
+     ],
+     "heightPx": 206.81,
+     "topPx": 270.08
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": true,
+     "tick": 63715,
+     "since": 63713,
+     "card": "V2",
+     "key": "p1-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      524.36
+     ],
+     "heightPx": 174.48,
+     "topPx": 349.88
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 70973,
+     "since": 70961,
+     "card": "",
+     "key": "gate1-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      521.46
+     ],
+     "heightPx": 211.82,
+     "topPx": 309.64
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 71021,
+     "since": 70961,
+     "card": "",
+     "key": "gate1-2",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      466.32
+     ],
+     "heightPx": 212.66,
+     "topPx": 253.66
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 71069,
+     "since": 70961,
+     "card": "",
+     "key": "gate1-3",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      459.25
+     ],
+     "heightPx": 222.41,
+     "topPx": 236.84
+    },
+    {
+     "phase": 2,
+     "step": "tell",
+     "open": false,
+     "tick": 71083,
+     "since": 71081,
+     "card": "V3",
+     "key": "p2-v3-tell-1",
+     "flash": true,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      457.86
+     ],
+     "heightPx": 204.58,
+     "topPx": 253.29
+    },
+    {
+     "phase": 2,
+     "step": "strike",
+     "open": false,
+     "tick": 71158,
+     "since": 71156,
+     "card": "V3",
+     "key": "p2-v3-strike-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      457.98
+     ],
+     "heightPx": 202.9,
+     "topPx": 255.07
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": false,
+     "tick": 71179,
+     "since": 71177,
+     "card": "V3",
+     "key": "p2-v3-rec-1",
+     "flash": true,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      457.98
+     ],
+     "heightPx": 170.29,
+     "topPx": 287.68
+    },
+    {
+     "phase": 2,
+     "step": "rest",
+     "open": false,
+     "tick": 71259,
+     "since": 71257,
+     "card": "",
+     "key": "p2-flinch-2",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      457.98
+     ],
+     "heightPx": 170.57,
+     "topPx": 287.4
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": true,
+     "tick": 71680,
+     "since": 71678,
+     "card": "V2",
+     "key": "p2-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      566.22
+     ],
+     "heightPx": 170.57,
+     "topPx": 395.65
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 78914,
+     "since": 78902,
+     "card": "",
+     "key": "gate2-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      566.3
+     ],
+     "heightPx": 198.17,
+     "topPx": 368.13
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 78962,
+     "since": 78902,
+     "card": "",
+     "key": "gate2-2",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      566.3
+     ],
+     "heightPx": 197.61,
+     "topPx": 368.69
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 79010,
+     "since": 78902,
+     "card": "",
+     "key": "gate2-3",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      566.3
+     ],
+     "heightPx": 192.31,
+     "topPx": 373.99
+    },
+    {
+     "phase": 3,
+     "step": "tell",
+     "open": false,
+     "tick": 79024,
+     "since": 79022,
+     "card": "V5",
+     "key": "p3-v5-tell-1",
+     "flash": true,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      566.3
+     ],
+     "heightPx": 127.93,
+     "topPx": 438.37
+    },
+    {
+     "phase": 3,
+     "step": "strike",
+     "open": false,
+     "tick": 79099,
+     "since": 79097,
+     "card": "V5",
+     "key": "p3-v5-strike-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      559.99
+     ],
+     "heightPx": 117.06,
+     "topPx": 442.93
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": false,
+     "tick": 79123,
+     "since": 79121,
+     "card": "V5",
+     "key": "p3-v5-rec-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      513.43
+     ],
+     "heightPx": 130.44,
+     "topPx": 382.99
+    },
+    {
+     "phase": 3,
+     "step": "rest",
+     "open": false,
+     "tick": 79203,
+     "since": 79201,
+     "card": "",
+     "key": "p3-flinch-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      565.76
+     ],
+     "heightPx": 153.85,
+     "topPx": 411.91
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": true,
+     "tick": 79525,
+     "since": 79523,
+     "card": "V4",
+     "key": "p3-v4-recopen-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      358.37
+     ],
+     "heightPx": 114.55,
+     "topPx": 243.82
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86766,
+     "since": 86757,
+     "card": "",
+     "key": "death-1",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 102.57,
+     "topPx": 335.48
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86802,
+     "since": 86757,
+     "card": "",
+     "key": "death-2",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 123.19,
+     "topPx": 314.86
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86829,
+     "since": 86757,
+     "card": "",
+     "key": "death-3",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 102.85,
+     "topPx": 335.2
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86865,
+     "since": 86757,
+     "card": "",
+     "key": "death-4",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 98.67,
+     "topPx": 339.38
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86892,
+     "since": 86757,
+     "card": "",
+     "key": "death-5",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 89.19,
+     "topPx": 348.86
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86928,
+     "since": 86757,
+     "card": "",
+     "key": "death-6",
+     "flash": false,
+     "pxPerL": 77.1534,
+     "footPx": [
+      1278,
+      438.05
+     ],
+     "heightPx": 42.92,
+     "topPx": 395.13
+    }
+   ]
+  },
+  "phoneUpright": {
+   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
+   "main": "988badfc",
+   "width": 1179,
+   "height": 2556,
+   "basePxPerL": 96.44169222903548,
+   "fightFirstTick": 63335,
+   "dyingFromTick": 86794,
+   "steps": 444,
+   "stills": [
+    {
+     "phase": 1,
+     "step": "entry",
+     "open": false,
+     "tick": 63337,
+     "since": 63335,
+     "card": "",
+     "key": "entry-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      591.94,
+      488.13
+     ],
+     "heightPx": 283.24,
+     "topPx": 204.89
+    },
+    {
+     "phase": 1,
+     "step": "approach",
+     "open": false,
+     "tick": 63517,
+     "since": 63515,
+     "card": "",
+     "key": "p1-move-2",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      861.74
+     ],
+     "heightPx": 253.63,
+     "topPx": 608.11
+    },
+    {
+     "phase": 1,
+     "step": "tell",
+     "open": false,
+     "tick": 63531,
+     "since": 63529,
+     "card": "V1",
+     "key": "p1-v1-tell-1",
+     "flash": true,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      998.04
+     ],
+     "heightPx": 230.64,
+     "topPx": 767.41
+    },
+    {
+     "phase": 1,
+     "step": "strike",
+     "open": false,
+     "tick": 63618,
+     "since": 63616,
+     "card": "V1",
+     "key": "p1-v1-strike-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1115.02
+     ],
+     "heightPx": 214.96,
+     "topPx": 900.06
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": false,
+     "tick": 63639,
+     "since": 63637,
+     "card": "V1",
+     "key": "p1-v1-rec-1",
+     "flash": true,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1220.47
+     ],
+     "heightPx": 206.95,
+     "topPx": 1013.52
+    },
+    {
+     "phase": 1,
+     "step": "rest",
+     "open": false,
+     "tick": 63720,
+     "since": 63718,
+     "card": "",
+     "key": "p1-flinch-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1098.41
+     ],
+     "heightPx": 256.77,
+     "topPx": 841.65
+    },
+    {
+     "phase": 1,
+     "step": "recovery",
+     "open": true,
+     "tick": 64080,
+     "since": 64078,
+     "card": "V2",
+     "key": "p1-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1215.33
+     ],
+     "heightPx": 218.09,
+     "topPx": 997.24
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 71148,
+     "since": 71136,
+     "card": "",
+     "key": "gate1-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1098.45
+     ],
+     "heightPx": 264.78,
+     "topPx": 833.67
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 71196,
+     "since": 71136,
+     "card": "",
+     "key": "gate1-2",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1099.07
+     ],
+     "heightPx": 265.82,
+     "topPx": 833.25
+    },
+    {
+     "phase": 2,
+     "step": "break",
+     "open": false,
+     "tick": 71244,
+     "since": 71136,
+     "card": "",
+     "key": "gate1-3",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1099.08
+     ],
+     "heightPx": 278.02,
+     "topPx": 821.06
+    },
+    {
+     "phase": 2,
+     "step": "tell",
+     "open": false,
+     "tick": 71258,
+     "since": 71256,
+     "card": "V3",
+     "key": "p2-v3-tell-1",
+     "flash": true,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1098.76
+     ],
+     "heightPx": 255.72,
+     "topPx": 843.04
+    },
+    {
+     "phase": 2,
+     "step": "strike",
+     "open": false,
+     "tick": 71333,
+     "since": 71331,
+     "card": "V3",
+     "key": "p2-v3-strike-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1097.16
+     ],
+     "heightPx": 253.63,
+     "topPx": 843.53
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": false,
+     "tick": 71354,
+     "since": 71352,
+     "card": "V3",
+     "key": "p2-v3-rec-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1097.16
+     ],
+     "heightPx": 212.87,
+     "topPx": 884.29
+    },
+    {
+     "phase": 2,
+     "step": "rest",
+     "open": false,
+     "tick": 71412,
+     "since": 71410,
+     "card": "",
+     "key": "p2-flinch-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1097.16
+     ],
+     "heightPx": 227.5,
+     "topPx": 869.66
+    },
+    {
+     "phase": 2,
+     "step": "recovery",
+     "open": true,
+     "tick": 71833,
+     "since": 71831,
+     "card": "V2",
+     "key": "p2-v2-recopen-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1304.37
+     ],
+     "heightPx": 213.22,
+     "topPx": 1091.15
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 79064,
+     "since": 79052,
+     "card": "",
+     "key": "gate2-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1305.48
+     ],
+     "heightPx": 247.71,
+     "topPx": 1057.77
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 79112,
+     "since": 79052,
+     "card": "",
+     "key": "gate2-2",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1305.48
+     ],
+     "heightPx": 247.01,
+     "topPx": 1058.47
+    },
+    {
+     "phase": 3,
+     "step": "break",
+     "open": false,
+     "tick": 79160,
+     "since": 79052,
+     "card": "",
+     "key": "gate2-3",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1305.48
+     ],
+     "heightPx": 240.39,
+     "topPx": 1065.09
+    },
+    {
+     "phase": 3,
+     "step": "tell",
+     "open": false,
+     "tick": 79174,
+     "since": 79172,
+     "card": "V5",
+     "key": "p3-v5-tell-1",
+     "flash": true,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1305.48
+     ],
+     "heightPx": 159.91,
+     "topPx": 1145.56
+    },
+    {
+     "phase": 3,
+     "step": "strike",
+     "open": false,
+     "tick": 79249,
+     "since": 79247,
+     "card": "V5",
+     "key": "p3-v5-strike-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1287.68
+     ],
+     "heightPx": 146.33,
+     "topPx": 1141.36
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": false,
+     "tick": 79273,
+     "since": 79271,
+     "card": "V5",
+     "key": "p3-v5-rec-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1194.35
+     ],
+     "heightPx": 163.05,
+     "topPx": 1031.3
+    },
+    {
+     "phase": 3,
+     "step": "rest",
+     "open": false,
+     "tick": 79331,
+     "since": 79329,
+     "card": "",
+     "key": "p3-rest-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1297.66
+     ],
+     "heightPx": 211.13,
+     "topPx": 1086.54
+    },
+    {
+     "phase": 3,
+     "step": "recovery",
+     "open": true,
+     "tick": 79653,
+     "since": 79651,
+     "card": "V4",
+     "key": "p3-v4-recopen-1",
+     "flash": true,
+     "pxPerL": 96.4417,
+     "footPx": [
+      589.5,
+      1101.23
+     ],
+     "heightPx": 143.19,
+     "topPx": 958.04
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86803,
+     "since": 86794,
+     "card": "",
+     "key": "death-1",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      680.82,
+      1226.68
+     ],
+     "heightPx": 128.21,
+     "topPx": 1098.47
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86839,
+     "since": 86794,
+     "card": "",
+     "key": "death-2",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      689.53,
+      1229.08
+     ],
+     "heightPx": 153.99,
+     "topPx": 1075.09
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86866,
+     "since": 86794,
+     "card": "",
+     "key": "death-3",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      689.84,
+      1229.16
+     ],
+     "heightPx": 128.56,
+     "topPx": 1100.61
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86902,
+     "since": 86794,
+     "card": "",
+     "key": "death-4",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      689.86,
+      1229.17
+     ],
+     "heightPx": 123.33,
+     "topPx": 1105.84
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86929,
+     "since": 86794,
+     "card": "",
+     "key": "death-5",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      689.86,
+      1229.17
+     ],
+     "heightPx": 111.49,
+     "topPx": 1117.69
+    },
+    {
+     "phase": 3,
+     "step": "dying",
+     "open": false,
+     "tick": 86965,
+     "since": 86794,
+     "card": "",
+     "key": "death-6",
+     "flash": false,
+     "pxPerL": 96.4417,
+     "footPx": [
+      689.86,
+      1229.17
+     ],
+     "heightPx": 53.65,
+     "topPx": 1175.52
+    }
+   ]
+  }
+ }
+}

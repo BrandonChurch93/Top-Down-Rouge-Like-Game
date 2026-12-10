@@ -490,9 +490,9 @@ export interface FieldModule {
    * Contract 3 (S1; ENEMIES-behaviours.md l.510, l.562, l.564; ENEMIES-elites.md l.242, l.253;
    * ENEMIES-bosses.md l.444; ENEMIES-lords.md l.87), for the enemies, the boss and the director: lay a solid
    * for a time, which blocks and never hurts (a Barrier of state.field.barriers), and give its id. At the
-   * raise the field moves the gems, coins, pickups and props under it to the nearest free place, and with
-   * `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it off at `until` in step 15.
-   * solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
+   * raise the field moves the gems, coins, pickups, props and the chests not yet opened under it to the
+   * nearest free place, and with `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it
+   * off at `until` in step 15. solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
    * T49: the field copies the ask's `what` onto the barrier and writes the tick of the raise (Barrier.from).
    */
   raise?(state: State, ctx: Ctx, ask: BarrierAsk): number;
@@ -725,6 +725,23 @@ export interface EnemiesModule {
    * move, using actual clipped travel").
    */
   landRuleEnded?(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void;
+  /**
+   * The helpers a giant calls, told to the land's rule at their birth (the boss' builder's ask of Dec 9,
+   * 2026, 5:55 PM MT, by the lead's bb15 of 4:26 PM MT; the keeper's row O2391;
+   * game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the Giant Marble Acolyte's Warcry Rally: "Called
+   * Acolytes: they carry the land rule as their regular does", and l.220, "as do the files of the Acolytes
+   * it calls"). Of the family of the four calls of R89 above, and for the same reason: the giant is the
+   * boss's body, the rules live with the enemies. Said by the boss once a call, on the tick the helpers are
+   * born and after the last of them is born: `body` is the giant, `born` the helpers of that call in the
+   * order born, each in state.enemies already. A call that bears none tells nothing. What a rule makes of
+   * them then (a file's word in a helper's `ai`) is the rule's: the boss writes no word of a rule and puts
+   * each helper where its card's mark lets it enter, as before. Optional, and the stub holds none: a caller
+   * that finds none goes on as ever.
+   * PICK (LA8-dawnreach-terrace.md l.219 names that the called carry the rule and no moment at which the
+   * rule learns of them): one telling for a call, after its last birth, so that a rule that sorts them
+   * into files sees the whole call at once. To undo: drop the call; no state is kept by it.
+   */
+  landRuleCalled?(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void;
   /**
    * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
    * work/manager/BUILD-53.md l.60: "THE PROMISE IS OF THE BIRTH: the count told is the count born. What the

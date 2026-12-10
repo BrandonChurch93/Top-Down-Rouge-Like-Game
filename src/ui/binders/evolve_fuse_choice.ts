@@ -8,6 +8,7 @@ import type { DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { layLights } from '../change-light';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 
@@ -97,8 +98,12 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
       // no stage to come, so the sample's cue is taken off rather than shown as this change's.
       if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
-      // The picture of what is made, by the file's own way of naming it.
-      if (inner.picture !== undefined) inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into);
+      // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
+      // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
+      // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
+      // card shows the picture and not a bare plate. PICK (game-plan/SCREENS-run.md, Screen 21, read with LR495:
+      // each card shows what the change makes): the item's own file whole, as every other window's card draws it.
+      if (inner.picture !== undefined) { inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into); delete inner.crop; }
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
       else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
@@ -137,6 +142,9 @@ export const bind: Binder = (elements, { state }) => {
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
+    // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
+    // picture the card still shows, so not under a cue's that was taken off above.
+    layLights(card);
     card.control = `card:${at}`;
   }
   // The new names are given last, so that a file's own two names of one card were still told apart above.
