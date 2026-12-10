@@ -8,6 +8,75 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 10:57 PM MT, THE THAW ANSWERED ON THE SCENE'S OWN ITEM, THE HOLD'S END TOLD IN THE LEVEL, A CURE UNDER REDUCE MOTION: NOT HANDED IN, IT WAITS ON B2's MAIN (the lead's bod162 of 9:12 PM, bod164 of 10:32 PM MT)
+
+HEAD ef0cbf8ce0f124bb10574351c94f871007e0bf26 on agent/world-bodies-hold-end, PUSHED 10:56 PM MT, NOT HANDED IN.
+Under it: main 988badfc; the scene builder's 61656132d5ee27ad8c6bc9217ff4305ebf263088 (R211, R212) merged by 98fe16b8.
+
+COMMITS (oldest first):
+- 5a324755, ef470068, 132a8ca1, 0d85955d: O1222's remainder, a long hold tells its end (ice.ts HOLD_END, holdEndTimes, holdEndAt; regular.ts l.329).
+- 1be99b05 RED: tests/world/bodies/thaw-scene.test.ts, 3 failed of 3 on 0d85955d ("expected undefined to be defined").
+- 98fe16b8: the merge of 61656132. One conflict: parts/PARTS.json, counts.by_state. His side taken.
+- 83a326d3: parts/PARTS.json by `node pipeline/parts.mjs`: built 251, stand-in 2048, fallback 11. `--check` exit 0. No line of a part moved. The keeper's yes of 9:33 PM MT.
+- 09f4e0df RED: tests/world/bodies/hold-end-scene.test.ts, 2 failed of 4 on 83a326d3.
+- 13a90ce0 CURE: ice.ts noteBody's tenth word `moves`; frozenMarkOf; regular.ts l.389, lord.ts l.374, battlement.ts l.425 say it.
+- 1167c981: dev/thaw-ride-still.mjs, dev.ts (hold(['thaw']), reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft), assets-src/body-ice/thaw-ride-proof.py; hold-end-proof.py and hold-end-faults.txt say R212.
+- ee6ec103: proof/mark-measures.json and its sheet anew on 1167c981.
+- ef0cbf8c: thaw-ride-proof.py, two words of a row.
+
+MEASURED on ef0cbf8c, tree clean, alone, niced, 10:49 to 10:56 PM MT:
+- tsc: 0.
+- tests/world/bodies: 108 files, 107 passed, 1 failed; 1,849 tests passed, 1 failed, 53 skipped.
+- THE ONE RED: tests/world/bodies/ice-phial.test.ts l.61: proof/phial-measures.json holds ice.ts by its sum. NOT CURED HERE (below).
+- quick list: 25 files, 22 passed, 3 failed (tests/world/sheets baked, held, passed: the stale pack, as under cc71cdab); 333 tests passed.
+- four scene files: 4 files, 17 passed. build: 0.
+- thaw-scene.test.ts 3 of 3; hold-end-scene.test.ts 4 of 4; tests/scenes/level/thawed.test.ts and held-ticks.test.ts pass.
+NOT RUN: the whole npm test; the app's window; any film.
+
+PICKS (rule 24 (1), inside my files):
+1. THE THAW: my painter answered the scene's item already (index.ts l.248; ice.ts THAWED_ITEM, thawMarkOf). No code of the thaw moved. The test is new.
+2. THE SCENE BUILDER'S TWO PICKS of 9:07 PM MT are right for my picture: x, y = Enemy.prev at the thaw's tick; no thaw under ground, for a dead body or one held anew. No mail owed him.
+3. REDUCE MOTION ON THE ITEM `frozen` (my find; kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md l.30; src/contracts/world.ts, WorldFlags, reduceMotion: the bit is on a held living body's own item and on the thaw's, not on `frozen`):
+   the ice that item lays shakes only where the body's own painter said in that picture that motion is on.
+   A body no painter told of, and a body whose painter says nothing of motion: the still change, with the option on or off.
+   Reason: an ice that shakes under the option is the worse fault; a stand-in that thins and does not shake costs a player nothing.
+4. THE GIANTS (big/painter.ts l.107, big/layered.ts l.301, big/elite.ts l.363) say nothing of motion: their ice tells by the still change alone. One line sent to /root/giants_painter, 10:19 PM MT. Not my files.
+5. regular.ts l.151 `interface HoldSaid` stays: the contract's 41350033 is not under 61656132.
+6. THE SHEET OF THE THAW shows the telling too (cuts `calm`, `tell-<spent>`, `held`, each also under Reduce Motion): R212 is in the level, one sheet shows both.
+7. THE TWO BODIES OF A WINDOW are chosen by the rules: of the bodies held in view until the thaw's tick that live and stay in view through it, the most neighbours and the fewest.
+
+THE RIDES AND THE RULES (found 10:35 PM MT):
+- 61656132 moves 25 files of src/sim against 988badfc. The stored rides of 988badfc play otherwise on my tree.
+- MEASURED: src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json touches no Stillwater Phial on my tree; proof/phial-measures.json has its Phial at step 30963.
+- B2 records every ride anew (the capture builder's mail of 10:27 PM MT). So the Phial's record and the thaw's sheet are made ONCE, on the landed B2 main, when the lead names its sha (bod164).
+- The landing builder asked at 10:27 PM MT: my word (1), B2 goes on with ice-phial.test.ts l.90 red. The lead: YES (bod164).
+- OWED in the one sha: src/world/bodies/dev/ice-phial.mjs l.65 names judged/la1-5-none-seed-20261202-phone-sideways.json, gone in B2; the new one is judged/la1-5-none-seed-20261203-phone-sideways.json.
+
+THE THAW'S STILLS, A REHEARSAL on 1167c981 and ee6ec103 (rides of 988badfc, rules moved: NO SHEET KEPT OF IT):
+- wide, judged/la1-1-none-seed-20261202-wide.json: Phial at step 12385, thaw's tick 12385, 73 held in view until it, 16 live and stay in view. Items `thawed` a tick: 22 x9, 23 x6, then 0. Pictures laid: 57 x9, 59 x6, 0. Under Reduce Motion: 57 x9, then 0.
+- iPad, judged/la1-10-all-seed-20261203-ipad.json: step 12277, tick 11988, 18 held, 4 live through. Items 7, 6 x10, 7 x4, 0.
+- upright phone, judged/la1-1-none-seed-20261203-phone-upright.json: step 17429, tick 16909, 37 held, 12 live through. Items 21 down to 16, 0.
+- sideways phone: NOT HAD, none of its 4 rides touches a Phial on this tree.
+- 144 pairs of stills differ; on each calm tick the still with motion and the still under Reduce Motion are one picture.
+- Run times: wide alone 12 minutes; three windows and the scan of 17 rides 20 minutes.
+- The scene's one stand-in in those runs: `level.weapon.trace` (a pale bar across some cuts). Not of this piece.
+
+WHAT A FRESH EYE WOULD FAULT ON THE REHEARSAL (assets-src/body-ice/thaw-ride-faults.txt, written, not committed yet):
+- flat or plastic material: the fallen pieces are pale flat chips, the same few shapes round every body.
+- one thing reads as another: a Gargoyle Hound's pieces at 100 percent on the wide window are a few pale pixels; the thaw reads as a fade. A baked body is dark blue in the hold (O2504).
+- flicker or pop: the cluster and the panes are gone on the first tick; the pieces appear low, they do not travel.
+- motion: NOT SEEN, stills alone.
+
+CORRECTIONS OF MY OWN WORDS:
+- My 8:08 PM MT "no row of it" was wrong: src/contracts/world.ts R104 named the look `thaw` (now `thawed`, the contract builder's 029d3388).
+- Two mails of mine stamped 8:23 PM MT were sent 8:28 PM MT.
+- My Dec 8 word that O1222 was whole was wrong: its remainder is 5a324755 to 0d85955d.
+- 0d85955d was measured with 2 reds of mine (the two records' sums), found by my own run at 9:09 PM MT.
+
+NOT DONE: the Phial's record anew; the thaw's sheet on B2's rides; the hold-end sheet laid anew (its legend says "NOT IN THE LEVEL YET": stale since R212); O2504.
+NEXT ROWS by my pick (rule 24 (6)): O2504 (a baked body in ice is darker: ice.ts iceTint; every held body of level 1 is baked, so it is of the look sample), then O1216, O1242, O1534, O1535, O1607.
+TAKES: none. MANIFEST and the stored rides: not moved by me. DISK: 1,974 MB free at 10:57 PM MT. Working minutes: 9,433.
+
 ## Dec 9, 2026, 7:56 PM MT, THE REGULAR BATTERING RAMMER BAKED: MY FIVE REDS CURED IN ONE HEAD (the lead's bod159 of 6:56 PM MT; the giants painter's mail of 6:35 PM MT)
 
 THE HEAD: this report's commit, over 6c048ea6a8d2a89469c7d8698326b647ae0420a9, on agent/world-bodies-lord-pulse (fast-forward of 5e1bc612). It goes to the sheets builder for his pack and to the lead; his ONE sha lies over it.
