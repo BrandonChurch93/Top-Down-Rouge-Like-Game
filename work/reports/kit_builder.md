@@ -23,7 +23,7 @@ O2292 IS NOT OPEN, A SLIP OF MINE in two mails of this night ("next: O2292"): th
 
 A SLIP OF MINE, 1:52 AM MT: I typed `node tests/world/kit/stills.mjs --help` to read its flags; the tool knows no such flag and began its whole work, which builds the page: a build under 1,600 MB free, against the lead's word. MEASURED: free space fell from 1,107 to 953 MB (dist/, 154 MB, ignored by git, no file of the repo); I stopped it within a minute and removed dist/: 1,107 MB again, the tree clean. The stills of this sheet were made after, with `--source`, which builds nothing, and are deleted (out/work/k130).
 
-NOT RUN for this rev: any test, tsc, the build, the marks: no file a test reads moves. MEASURED: `git diff --no-renames --name-only 7f11d16a HEAD` names the script, the sheet and this report alone.
+MEASURED on ec83d03a (this block's first commit), 1:59 AM MT, three files one at a time, nothing beside: tests/no-clock.test.ts 2 passed, tests/engine-math.test.ts 14 passed, tests/world/kit/ui_kit.proof.test.ts 2 passed (the one test of mine that reads the proof folder). NOT RUN for this rev: the other tests, tsc, the build, the marks: no other file a test reads moves. MEASURED: `git diff --no-renames --name-only 7f11d16a HEAD` names the script, the sheet and this report alone.
 
 MY 23 ROWS OF work/OWED.md AT MAIN 817cc4b7, WHAT I FOUND BY READING THEM (for the keeper; ancestry MEASURED in my clone, the rest STATED):
 - O1446: its cure's commits 9f1d3910 (KIT 37) and 78c68ade (the painter's swap) are under the old main c0a13e39. What it left unheld (a bar's moving end, a fill drawn part clear) is the painter's side.
