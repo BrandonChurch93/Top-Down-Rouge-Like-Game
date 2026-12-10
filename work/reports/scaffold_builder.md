@@ -1,5 +1,134 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 10, 2026, 3:13 AM MT: sb12, O1360 THE KEPT RIDE, THE REST, WITH O2563 (be2f8aef, red first): SAVE AND LEAVE, RESUME, ABANDON, ABANDON-AND-RIDE, A RIDE THE BUILD CANNOT READ; STILLS OF THE BUILT PAGE
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/); none recorded. Every count is MEASURED on this machine unless it says STATED, READ, SEEN or UNKNOWN. SEEN is a still of the built page that I looked at.
+
+**The head:** be2f8aefb3550197d96e0befa90a2701b18ed217 on `agent/signs-b-b319`, over my last (aa1a8ae4, taken for round C). Under the work: main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 merged (b6b1a6f5, `git merge -X no-renames`, no rebase, no force). Over the merge, eight commits: RED 8b67ee82, GREEN 9c1c213a (`Saves.runMark`); RED 623649a3 (29 tests, 26 failed), GREEN a1a19d70; 8edf8b0b (three expects of the app builder's tests, by his yes); RED 92cf85da (4 failed), GREEN 3032de74; be2f8aef (one bound test). `git diff --numstat b6b1a6f5 be2f8aef`: `src/app/core.ts` 228 added, 13 removed; `src/app/roads.ts` 37, 0; `src/app/rules.ts` 1, 1; `src/app/save/saves.ts` 13, 0; `src/ui/binders/pause.ts` 2, 2; `tests/app/resume-road.test.ts` new; `tests/app/save/saves.test.ts` 49, 0; `tests/app/land-gate.test.ts` 7, 1; `tests/app/trouble.test.ts` 5, 4. No skip, no todo added.
+
+**Files outside the two the lead named (sb12: core.ts, roads.ts, new files under tests/app), each by its owner's yes (STATED to me, word for word in my mail):**
+- `src/app/rules.ts` l.3: `resumeSim` joins the export list (the app builder, 1:24 AM MT).
+- `src/ui/binders/pause.ts`: ONE line of `bindPrompt` and the comment over it: Save and leave is dim unless the app says `leaveSaves === true` (G2, 1:16 AM MT; his condition: the full sha to him, sent with this head).
+- `tests/app/trouble.test.ts` l.114, l.120, l.176 to l.177 and `tests/app/land-gate.test.ts` l.260 to l.261 (the app builder, 1:48 AM MT): each held the road not built (no ride told on Main; RIDE OUT riding over a saved ride); each now holds the plan's road, the plan's line written beside it; every `same(...)` of refusedAt stands; none asks less.
+- `src/app/save/saves.ts` and its test are mine.
+
+### What a player now has (the plan's lines: exact-rules l.103 G6, l.112 to l.115, l.121 H2, l.125 H4, l.129 H6, l.135 H9, l.141 I1, l.197 I7, l.229 J23; SCREENS-menus.md l.578, l.579)
+
+- SAVE AND LEAVE on the Leave screen is live on a ride of the profile. It writes the Pause's checkpoint and opens Main with the Resume card. Nothing is banked, no receipt, the ride is not ended.
+- If the store refuses that write, the Leave screen stands, the ride stands, and the same press may be made again. While the store has not answered, the Leave screen takes no press.
+- Main shows the RESUME card with the saved ride's land, level, saved time and build strip. The card opens the RESUME RUN panel (weapons and relics with ranks). X returns to Main and changes nothing.
+- RESUME takes the saved state up as the store holds it, to the hash, under the screen it was saved on (its Pause, or the open hand). No ride is counted, none is begun. It rides on, its next checkpoint is the profile's, it is settled once at its end, it can be saved and left again.
+- ABANDON asks first and says what is kept. Confirm settles the saved ride once (the rules' own End the run on the stored state), Main shows the receipt and no card. CANCEL returns to the panel and keeps the ride.
+- O2563: RIDE OUT over a saved ride begins nothing (the Title's RIDE goes by the same line of its binder: READ, not measured by a test of mine); ABANDON AND RIDE? opens with the saved ride's share. CANCEL returns to the Loadout and keeps the ride. Confirm settles the saved ride once and begins the ride asked. If the land asked does not load, nothing is settled and nothing begun.
+- A saved ride this build cannot read: the menus are told no ride (no card, no value). At the Ride that would replace it the panel opens with its reason; RESUME and ABANDON take no press; DISCARD RUN asks first; CANCEL keeps the ride; after DISCARD the ride is gone, no receipt, the wallet as it was, and the screen of that press stands again.
+- A second tab reads only: its Main shows the card dim, the card takes no press; after its Take over the card is live and RESUME takes up what the store holds. A page whose claim is taken while its panel stands open takes up nothing and settles nothing.
+
+### PICKS, each written at its place in the code
+
+- Save and leave tells the rules nothing: the checkpoint written is the rules' last (`sim.saved()`), by the save's door `checkpoint`; the page leaves at the step that finds the store took it.
+- Resume returns the ride under the screen it was saved on; the stick and the facing start at rest (I6).
+- `atBoss` on the card: true while the wave clock is held by a boss's warning or its fight (H4 names no field for it).
+- Abandon: no line of the plan says how the end is reckoned, so the rules end it themselves (Pause where none stands, the End the run prompt asked and confirmed, on a ride taken up from the stored state); what is paid is what the field banks; the receipt's route is the rules' `endRun`.
+- The ride that cannot be read (H9, "no invented run value"): the dark card of LR390 has no composed moment on Main, and Main's binder leaves the layout file's own sample ride on the card where a run is told with no ride. SEEN on the first stills: Main showed "Borderland Keep, Level 4, Saved time 04:30" and ten items as if the player's. So the menus are told no ride, and the panel opens at the Ride press. Undone by handing `toldRun()` whole in `account` once the dark card is composed.
+- `Core.replay()` answers null for a ride taken up (its inputs before the save are not on this page).
+
+### MEASURED, niced 15, one at a time, nothing else running beside each
+
+On 3032de7402fd976acc6417805a25e14efda109e3 (all of the code of this head), tree clean:
+- `npx tsc --noEmit -p .` exit 0.
+- `tests/app` whole: 128 files passed, 1,984 tests passed, 1 todo, 0 failed, 252 s.
+- The quick list (tests/page, tests/core, tests/engine-math, tests/no-clock, tests/scenes/level/standins, tests/tools, tests/doorways, tests/packs/save-ids, tests/packs/rules, tests/data/worked-settings-equal): 73 files passed, 1,065 passed, 3 expected fail, exit 0.
+- In a real browser, on the build of this src (`node tools/build.mjs` exit 0; dist 1,010 files, 152.40 MiB; outside addresses that could be loaded 0): `tests/app/save/page-check.mjs` ALL PASS, `tests/app/save/frozen-tab-check.mjs` ALL PASS, `tests/app/save/hidden-page-check.mjs` ALL PASS, each exit 0. Also, by a slip of path that became a measure: the app's `tests/app/page-check.mjs` "all passed", exit 0 (about 40 minutes, 822 PASS lines, 0 FAIL) and `tests/app/hidden-page-check.mjs` ALL PASS, exit 0.
+- `node tools/skips.mjs --check` PASS.
+
+On be2f8aefb3550197d96e0befa90a2701b18ed217 (one test added to `tests/app/resume-road.test.ts`, no line of src moved): `tsc` exit 0; `tests/app/resume-road.test.ts` with `tests/app/save`: 10 files passed, 266 tests passed (resume-road 30; the save 236, which was 235 before `runMark`).
+
+TEETH, each a change of `src/app/core.ts` put back by `git checkout`, the tree clean after:
+- Save and leave made to leave whatever the store answers: 2 red (the write that fails; the press taken again).
+- Abandon-and-ride made to ride without settling: 1 red.
+- The card's share rounded up: 4 red.
+- The refusal of a page that reads only taken off `resume` and `takeUp`: 1 red (the bound test of be2f8aef).
+- A TOOTH THAT BIT NOTHING: the same refusal taken off `settleKept` and `abandon`: 0 red. By my reading (READ, not measured further) the save itself refuses the settle on a page that reads only, so the store is held there and the core's line is a second hold with no test of its own.
+- The two RED commits stand as the teeth of the rest: 26 of 29 failed before a1a19d70, 4 of 29 before 3032de74.
+
+NOT RUN: the whole `npm test`, `npm run replay`, the gate, `old-build-check.mjs`, any phone. H4's world on Resume (the saved enemies at the screen's edge, a boss's warning played again, the Runner's budget) is the rules' `resumeSim`: UNKNOWN, not measured by me.
+
+### THE STILLS: what a player sees (in no commit; on my machine, `out/work/sb11/`)
+
+Made by `out/work/sb11/stills.mjs` on the built page of 3032de74's src, a driven page with a save of its own, drawn with SwiftShader; presses by the page's own controls; page faults 0, requests to another site 0, in both windows. Two windows: wide 1920x1080 and phoneUpright 1179x2556. I looked at every one on contact sheets, and at the unreadable panel at full size.
+
+SEEN in both windows:
+- 02: LEAVE THE RUN? with SAVE AND LEAVE live and first, "Your run is kept. Resume it from the menu."
+- 03: Main with the RESUME card: Borderland Keep, Level 1 (the land's level, as LEVEL SELECT says it), Saved time 00:34 on wide, the build strip with the three weapons carried.
+- 04: RESUME RUN with the weapons by name, ABANDON and RESUME.
+- 05, 06: after RESUME the ride stands under PAUSED with its clock and gold as saved (wide: tick 2097 and gold 2 before and after; phone: tick 420, gold 0), then rides on. On the phone the next picture is the ride's own LEVEL UP hand.
+- 07, 08: ABANDON THIS RUN? "You keep 1 gold. No survival or clear bonuses."; then Main with "Run abandoned. 1 gold kept." and the wallet at 1 (wide). On the phone the ride held no gold: the prompt says 0 and Main shows no receipt line.
+- 09, 10: ABANDON AND RIDE? over the Loadout; CANCEL back to the Loadout; confirm begins the new ride at 00:02.
+- 11, 12: the store made to refuse the write: the Leave screen stands; the second press, the store whole again, opens Main with the card.
+- 13: a second tab: "Dusk Knight is open in another tab", Take over, the card dim; the card's press answers none.
+- 14: the stored ride cut in half: Main with no card, LEVEL SELECT first.
+- 15: at RIDE OUT: RESUME RUN, "This run is from an older version of the game and cannot be resumed.", DISCARD RUN live, RESUME dim.
+- 16, 17, 18: DISCARD THIS RUN? "It cannot be resumed. Your gold and unlocks stay as they are."; after DISCARD the Loadout; RIDE OUT rides.
+
+SEEN AND NOT RIGHT, none of it in my files (rows named to the keeper):
+- The land's picture on the card and on the panel is a dark tile: the layouts name a picture the site does not hold.
+- A refused write says nothing: G6 asks "with the failure banner", and no composed moment of the Leave screen holds one.
+- The panel of a ride that cannot be read is composed over Main with a dark RESUME card; it now opens over the Loadout and still shows that Main behind it.
+- The returning Title "with Resume primary plus Main" (I1 l.141) has no composed moment; the Title offers MAIN MENU alone, so Resume is one press further than the plan says.
+- End the run leaves no receipt line on Main; Abandon does.
+
+sha256 of each still (the file, the screen and moment it shows, its hash):
+  - `wide--01-ride-before.png` (hud/hud_wave) 077f1bc2d611fa48a0259d9f8534c91698abf79befd860e9d3be1dc4b8af7767
+  - `wide--02-leave-prompt.png` (leave_prompt/leave_prompt) 3fd718e06837a203a275a16a6470e9b1a5f65856056105ce3f3933c07182a754
+  - `wide--03-main-saved.png` (main_menu/saved) 603ba600bf14febdcd17a1e480941c381c40055d2537b49cffa8b76cf48f6a3e
+  - `wide--04-resume-panel.png` (resume_panel/panel) 091d424f53e588d5448327578682d06d0852d43e3bdb0c940a099021633b81eb
+  - `wide--05-resumed.png` (pause/pause_build) 46dd70edf8ba89b03730299aef5b3bf154914aa107543d4b206d4bddaa9a302e
+  - `wide--06-resumed-riding.png` (hud/hud_wave) c903340eab950a14137a97152bfbbaefd67840e477fcc1cea20f10c94627970d
+  - `wide--07-abandon-confirm.png` (abandon_confirm/abandon) 3792c1bcb01bf1e4c80c343eb0bc5dfff15fcd84dd9052c6544d6aa79d2b57f5
+  - `wide--08-main-receipt.png` (main_menu/saved) 023f9bc4ebb37f47b5e360a0a490a5fe27ec09f63d22b53135526329d718815c
+  - `wide--09-abandon-and-ride.png` (abandon_confirm/abandon_and_ride) a04c0f08dff10642b415866fb92d09a6c90cb1ce3b1936a8173fa0819603dfac
+  - `wide--10-new-ride.png` (hud/hud_wave) d086e32de8d72c042fcab0ef99e3543b0896bc4c0eee8ec5caa61efb97277a42
+  - `wide--11-save-refused.png` (leave_prompt/leave_prompt) d8be7a89f3609454f83b5c555ccc173ddfbe64a0449fde618ca9e275b7913d91
+  - `wide--12-main-after-retry.png` (main_menu/saved) 42c319f971d21b5ba11829564215b6f2ef8374f07c6de7532d42ceac31fd290d
+  - `wide--13-second-tab-main.png` (main_menu/second_tab) 024d0dce14e816e3a1f95b246a0c4850ab29a2ed7c293862228bebf3855cf0c7
+  - `wide--14-main-unreadable.png` (main_menu/early_locked) be2a53bde4c4fac39483134d949d3854ff330ec19bde2aac5000c83ce95b502e
+  - `wide--15-panel-unreadable.png` (resume_panel/incompatible) 9bf83f4f71ce19815592f62aa6cd2243336bdd4e922b7826c3e13d1ba42679ea
+  - `wide--16-discard-prompt.png` (resume_panel/discard_prompt) 9bd916a6b32bed511a52406cdf705c8c5e6d02be85ce67d0baba4f56345d9a12
+  - `wide--17-loadout-discarded.png` (loadout/save_a) 5851497a6e36cf0469e37ddc3bbff3270d5d0a467e3273ba74833025cc5f04ef
+  - `wide--18-new-ride-after-discard.png` (hud/hud_wave) 0e5de6aafd171f9af62882793f0f2dc80f040ba62ca8ef886abe9108f03ab52e
+  - `phoneUpright--01-ride-before.png` (hud/hud_wave) 6820d9757c2ef4abb898cd5f560bb0afdf15733e72d95b924c70defc9d188588
+  - `phoneUpright--02-leave-prompt.png` (leave_prompt/leave_prompt) 2748be8f47fe0f71ed13a9a3c227b8e211cbaa4174ef853c719169e76eec8077
+  - `phoneUpright--03-main-saved.png` (main_menu/saved) bffc0173951b501a867be62ce49bd71ec428f8f6d637ed5d0de774469fb2ad75
+  - `phoneUpright--04-resume-panel.png` (resume_panel/panel) 970d73c4090268c9f8aaeae2f5ccc6cdf24e2a430997e445c4b39fee7f29b4da
+  - `phoneUpright--05-resumed.png` (pause/pause_build) 0c164c7ee26462b4783c3c7986a8d5d52a3dfccabb79b2a116c35f2576b6c8b3
+  - `phoneUpright--06-resumed-riding.png` (level_up/hand_standard) 3663e0a674e325a47e4f6c7f75a41bbc143229c07f71699cba6ce9f2c90312e0
+  - `phoneUpright--07-abandon-confirm.png` (abandon_confirm/abandon) c5394b6bf553e8130890b065f738f663342da8d1e0ef187a717ec90b6204e5e6
+  - `phoneUpright--08-main-receipt.png` (main_menu/early_locked) 7b5c4bfe1fea3c9b798a82fc2d3935dcf5bc904e947ab8b97e6a1342029c4376
+  - `phoneUpright--09-abandon-and-ride.png` (abandon_confirm/abandon_and_ride) a130711437977cf84dba8d6d8fb764f9aa4f67f94f8f2899ba07e2304118e49d
+  - `phoneUpright--10-new-ride.png` (hud/hud_wave) 0a6a55b15116911d93a85c9a490a61c5c6ddd741bec5dabd7f84b2e6f52d13a6
+  - `phoneUpright--11-save-refused.png` (leave_prompt/leave_prompt) 6374ee26334fbf6c53f0ddce29f914361f32f57800a2e0d9a043668430a00ca4
+  - `phoneUpright--12-main-after-retry.png` (main_menu/saved) bcb32bbcd5198e8bc254b817f4db16bafe6a63ac2448215b8112470c4d94cafd
+  - `phoneUpright--13-second-tab-main.png` (main_menu/second_tab) 516a6903d14c4811362d5adfc817cc66bbd47e56c03e8178a040f8262c6bcf0b
+  - `phoneUpright--14-main-unreadable.png` (main_menu/early_locked) 7b5c4bfe1fea3c9b798a82fc2d3935dcf5bc904e947ab8b97e6a1342029c4376
+  - `phoneUpright--15-panel-unreadable.png` (resume_panel/incompatible) 4d80f737177cb6aa00312e7fac48a303ea836c29cfc22e7aa8f5ae5659e92295
+  - `phoneUpright--16-discard-prompt.png` (resume_panel/discard_prompt) 031eed4a433dd534b96f82890ddccf4f3e018c6cc17a37e6f84fbe634614c217
+  - `phoneUpright--17-loadout-discarded.png` (loadout/save_a) 36726915f1a2a61fb743bd33e0e2b5d8c2bd51a91938f865645c0c2e6a597d64
+  - `phoneUpright--18-new-ride-after-discard.png` (hud/hud_wave) 18f745461ecec30e948f8c377ea469d37f9a175936d5e7f2a007bdf46f336a64
+
+### MY SLIPS
+
+- I stamped a mail to the app builder "1:14 AM" with no clock read; the clock said 1:10 AM MT.
+- "lowest today 3,394 MB" in my report of Dec 9 was only the lowest I read that evening, not a measure of the day.
+- I ran the app's `tests/app/page-check.mjs` where I meant the save's (a wrong path from my own notes): 40 minutes of the machine; its result is above.
+
+### NOT BUILT, and whose
+
+- No control reaches `temporaryExport()` (the row I named Dec 9).
+- `leaveSaves` is read by a cast in pause.ts; its field in `RunUi` (src/ui/run-moments.ts) is the app builder's to declare.
+- TAKEN FOR THE NEXT HEAD, core.ts still in my hand: floor reader 9's O2223 (Retry rides the level and loadout of the ride that ended) and O495 (the account in memory takes the clear with no save), and his lines for the remapped keys (they stand on aadd5988, the hands' head, not on main). After them the rows of the save into the app (O350 to O355, O286, O1857, O671, O2531).
+
+Free disk 2,766 MB (3,620 MB at my last report; the merge of main, the build and the stills). STILL OWED BY ME: warlord-la8.ts back after J2's child; the lined well (d80a2107) waits on the painter's line; no gate until the lead names a head.
+
 ## Dec 10, 2026, 12:15 AM MT: sb10, O1360 THE KEPT RIDE, THE SAVE'S HALF BUILT (8707d525, red first); THE RULING ON O1131 LAID IN CODE (THE STORED WALLET SHOWS)
 
 MANIFEST not moved. Stored rides not moved (replays/, judged/). Every count is MEASURED on this machine unless it says STATED, READ or UNKNOWN.
