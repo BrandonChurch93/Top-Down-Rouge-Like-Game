@@ -2,6 +2,14 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2807 PUSHED ON THE ENEMIES' BUILDER'S YES (Dec 10, 2026, 1:45 PM MT)
+
+His yes came at 1:45 PM ("YES to all three files"; the flanker's 2d1aade5 and the shove ride's c82831ea he
+takes as handed; the cures of the flanker and the Burrower are his, in one head after O2706). MEASURED by
+\`git ls-remote origin refs/heads/agent/weapons_helper-burrower\`: 37221c092e089d8d3028b38b6896609180717305, one
+commit over main 57b00891, one file, the figures of the section below. RED on main and over 1b7666af by
+intent: never listed alone.
+
 ## O2807, THE BURROWER'S FAILING TEST, WRITTEN AND HELD ON THE ENEMIES' BUILDER'S YES (Dec 10, 2026, 1:43 PM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN. NO HEAD IS HANDED IN: the test
