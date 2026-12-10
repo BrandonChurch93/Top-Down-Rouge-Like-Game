@@ -1,5 +1,45 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 9, 2026, 5:58 PM MT: A RED OF MINE ON 8644a272 CURED BY THE TOOLS BUILDER, MERGED UNDER; THE LINED WELL PREPARED
+
+MANIFEST not moved. Stored rides not moved (replays/, judged/).
+
+**1. The red (the landing builder's mail of 5:51 PM MT, on a dry join for B2).** MEASURED by him on 8644a272 and by me
+on the tree of 2fbcdad8 (8644a272 + one report commit): `node tools/skips.mjs --check` exit 1, 137 places, 138 rows,
+"1 listed and gone": the it.todo of tests/sim/boss/runner-la7.test.ts "by the plan's own number:
+horsethief.shadow_head_L ...". THE FAULT IS MINE: 2f25c016 (O264) took the dead todo out of the test and I did not run
+skips --check before the hand, so its row stood on in tests/tools/skips.list.ts (the tools builder's file).
+**The cure is the tools builder's hand** (his mail of 5:53 and 5:57 PM MT): 8d0ac5e07f6a06956acfe8a584a42439e3f5d1fd
+(agent/tools-skips-b319), one child of 8644a272, that one row out and nothing else. I cut none.
+**Merged under this branch** (git merge, no rebase): e11a6024ec3b9727edac1cacb156b64781f0ff35 = 2fbcdad8 + 8d0ac5e0.
+MEASURED on e11a6024: skips --check exit 0 ("PASS: the kept list holds every one", 137 places); tsc --noEmit 0;
+vitest tests/tools/skips.test.ts tests/sim/boss/runner-la7.test.ts 2 files, 45 passed, 1 todo, 0 failed.
+NOT RUN on e11a6024: the whole npm test (no owner runs it before a hand).
+WHAT I HOLD FROM IT: skips --check is run before every hand of mine that adds or lifts a skip or a todo.
+
+**2. The lined well on Settings (R55, lent to G2; his word of 4:44 PM MT).** PREPARED, NOT YET HANDED: it waits for the
+kit builder's first sha of KIT 121 that holds `well.lined` in the committed register (asked 4:47 PM MT, not answered).
+Side branch agent/signs-b-b319-well (pushed; this report is not on it): 31c61354 (G2's ee0d10a9 merged under aee6f02c)
+-> 2f2e73c1 RED -> 6a89cd574460c9b877e39aa661fec15f4ca2ea98 the cure.
+- Paths: NEW src/ui/lined-well.ts, NEW tests/ui/binders/g2-lined-well.test.ts, and two lines + one comment sentence
+  lent in src/ui/binders/settings.ts. No carried json, no kit file, no other file of src/ui.
+- MEASURED on 2f2e73c1: clause A red ("210 wells of 210 files; 840 faults"), 1 failed, 2 passed; tsc 0.
+- MEASURED on 6a89cd57 (niced 15, nothing beside): tsc --noEmit 0; vitest tests/ui/binders tests/ui/fit tests/world/kit
+  tests/tools/parts-screens.test.ts 169 files passed, 1279 passed, 20 expected fail, 1 skipped, 0 failed (819 s);
+  node src/ui/carry-layouts.mjs --check exit 0 (1104 layouts, 0 copies differ); npm run build exit 0 (1008 files).
+- Counts, read by the test from the files: 284 carried files of Settings hold 210 wells by code (computer 56, ipad 74,
+  upright_phone 0, sideways_phone 80).
+- A STAND-IN stands in the test until the kit's sha: `vi.mock` of src/ui/kit-register = COMMITTED plus the row read
+  from the piece's record. Until the committed register holds the row the page lays nothing new (clause B).
+- PICKS: (i) src types no colour: a well by code is known by its form and by its name's last word being the row's first
+  word; the test knows it by the ink of the piece's record. (ii) the box is kept, so the rim lies inside it. (iii)
+  MEASURED from src/data/ui/rules.json: the computer's radius 5.5 is the same 4 pt (1.4 units per pt); its rim grows from
+  1 unit to the kit's 1 pt = 1.4 units. (iv) rows over a well are siblings and are not touched. (v) the packs' Settings
+  files (src/packs/layouts) are NOT COVERED by the test.
+- The sheet's script (outside the repo, not committed) is written and tried: the Title, Settings, Display, four windows,
+  ten draws 500 ms apart; it lays no sheet where a pair with a well does not differ. STILLS OWED after the kit's sha.
+- OWED: merge the kit's sha under, the stand-in out (A on COMMITTED), measure again, the sheet, ONE sha to G2.
+
 ## 4:21 PM MT, Dec 9: `divider.plain` TAKEN TO BIND by the kit builder; the folder alone on a side branch for his merge: 5d69eb42 on agent/signs-b-b319-rule over aee6f02c
 
 Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved.
