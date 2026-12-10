@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 3:23 PM MT: THE WORN EARTH IN MOTION WITH THE BOUND, ALL FOUR WINDOWS: it moves no more than with the mild step (0.922 to 0.944 times); THE DATA BUILDER: cfa9d764 LAYS CLEAN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE DATA BUILDER (3:19 PM, his scratch clone, the landing builder's order): cfa9d764 in place of 56612ec5 and 066c3f64 lays CLEAN after the scene's f3a7fc20 and with every head before it; no later head knots with it. His measure, not mine.
+- THE WORN EARTH IN MOTION (the last NOT DONE of the motion sheets but Brandon's own eye): eight runs (3:08 to 3:21 PM, niced, one at a time; the packer once, 9 minutes), a new script `assets-src/floor-la1/proof_motion_wear.py`, two sheets of two pages. Only the five pieces of wear differ between the two runs, so the script finds the worn px itself (where the runs differ). The whole of it, the commands, the figures and the four pages' sha256: assets-src/floor-la1/RECIPE.md, the top section.
+- MEASURED, asserted by the script on the cuts: in every pair of steps the bound's mean change of a worn px is no greater than the mild step's; over all pairs 0.922 to 0.944 times in the eight (view, window); its spread no greater. THE MEASURE IS OF THE WORN PX THE BOUND CHANGED, not of every px of worn earth.
+- LOOKED AT by me in crops (the computer's page whole in three crops, the iPad's panels; then the legend's line on the take was made exact, both sheets made again, and the computer's top and foot and the sideways phone's legend read once more). My reading, not a ruling: the worn earth shimmers no more with the bound than it did.
+- TESTS: `npx vitest run tests/world/floors/status-line.test.ts` on this tree: 1 file, 3 passed, 0 failed; `python3 assets-src/floor-la1/make.py --check` exit 0. No test added; no file of src, of a test or of a picture of the game moves. No whole npm test, no build.
+- PICK: KEEPS (proof_motion_wear.py). Takes made 0, kept 0.
+- DISK: 1,610 MB free at the lowest (3:21 PM, four runs' stills on it), 2,008 MB after they were removed.
+- NOT DONE: Brandon's own eye on a ride; the count of blind openings (main still 57b00891); the pack of land 1 (the sheets' builder's).
+
 ## Dec 10, 2026, 3:05 PM MT: THE TWO KNOTS OF THE ROUND AFTER CURED BY ONE MERGE: THE LENT LINE 9bcdb697 INTO THE TURN, ONE HEAD FOR BOTH (the data builder's mail of 2:50 PM, pb41)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
