@@ -96,5 +96,8 @@ describe('Land 8: the Acolytes a fight calls come in files, in the two such figh
   // The Bearer's: cured Dec 9, 2026 (src/sim/boss/bombardier-la8.ts, `calls` and `called`, on the seam of
   // boss_roles_builder's e48cc4a8; src/sim/enemies/formation.ts, THE FILE A FIGHT CALLS): a plain test.
   it('the file\'s cue is said of the Acolytes the Smoke-Chain Bearer calls (a tell of the rule for a helper of the fight; game-plan/boss-cards/LA8-dawnreach-terrace.md l.117, game-plan/ENEMIES-behaviours.md l.517)', () => cuedOf(CALLERS[0]));
-  it.fails('EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\'s team\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\'s that is not built yet): the file\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', () => cuedOf(CALLERS[1]));
+  // The giant's: D6, the keeper's row O2391, cured Dec 10, 2026 (the contract's seam landRuleCalled, told by
+  // the boss in callHelpers; the door's fifth word in the enemies' module; src/sim/enemies/formation.ts,
+  // THE FILES A GIANT CALLS): a plain test.
+  it('the file\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517)', () => cuedOf(CALLERS[1]));
 });
