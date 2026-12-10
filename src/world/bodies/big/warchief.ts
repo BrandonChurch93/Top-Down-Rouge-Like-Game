@@ -24,7 +24,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, even, holds } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, blowMoment, even, holds } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -221,8 +221,9 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     const at = momentOf(item);
     if (at.deadAt === undefined) return living(at, now);
     const t = Math.max(now - at.deadAt, 0);
-    // the hitstop: the picture of the tick it died (./big.ts, bigPoseAt)
-    if (t < times.deathHitstop) return { ...living({ ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
+    // the hitstop: the picture of the tick it died (./big.ts, bigPoseAt), by the word its living item last said
+    // where the dead item says one (./big.ts, blowMoment)
+    if (t < times.deathHitstop) return { ...living(blowMoment(at), at.deadAt), clip: 'hitstop', t };
     return bigPoseAt(clips, at, now);
   };
   return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };

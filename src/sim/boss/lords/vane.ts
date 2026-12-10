@@ -8,7 +8,7 @@ import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf 
 import { laid, layLane, moment, sinkProps, spend, standProp } from './frame';
 import type { Lord, LordCard } from './frame';
 import { TURN, along, gateAngle, lane, ownShape } from './geometry';
-import { PLACE, lordHelpers, measure, named } from './numbers';
+import { keyed, lordHelpers, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const VANE_LAND = 1;
@@ -18,8 +18,8 @@ export const VANE_LAND = 1;
  * hurt once, at the card's named instant; then the pikes stand until the recovery ends.
  */
 function pikeWall(code: string, heading: string): LordCard {
-  // "leaving a 2.1 L gap at the center" (THE SEAM OF THE DATA: When's one length has no name).
-  const gap = measure(heading, 'When', 'L', PLACE.FIRST);
+  // "leaving a 2.1 L gap at the center" (the card's key `gap_L`).
+  const gap = keyed(heading, 'gap_L');
   const wide = named(heading, 'Strike', 'wide_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   // "Heavy once at 0.18 s when the pike tips breach" (Keys: "At 0.18 s: first pike tip").
@@ -104,9 +104,9 @@ export function vane(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
       V3: pikeWall('V3', h['V3']!),
       V4: runCard('V4', h['V4']!),
       V5: sweepCard('V5', h['V5']!, -1),
-      // "Call at the two arena points 3 L left and right of the gate-side entry point" (THE SEAM OF THE DATA:
-      // When's one length has no name).
-      V6: gateCallCard('V6', h['V6']!, measure(h['V6']!, 'When', 'L', PLACE.FIRST)),
+      // "Call at the two arena points 3 L left and right of the gate-side entry point" (the card's key
+      // `aside_L`).
+      V6: gateCallCard('V6', h['V6']!, keyed(h['V6']!, 'aside_L')),
     },
   };
 }

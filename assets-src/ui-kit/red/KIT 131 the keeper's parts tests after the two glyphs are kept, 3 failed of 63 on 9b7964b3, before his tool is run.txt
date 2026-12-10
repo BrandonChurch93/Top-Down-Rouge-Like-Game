@@ -1,0 +1,195 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/tools/parts-rule.test.ts (10 tests | 1 failed) 737ms
+   ❯ the parts register and the one rule (10)
+     ✓ a kind enters by one line that names its table, and each kind this file rules has its line 4ms
+     × counts no part a stand-in that the rule holds built 14ms
+     ✓ counts no part built that the rule does not hold 1ms
+     ✓ an icon's picture builds the icon alone: no relic is built by it, and no weapon, evolved form or fusion without its effect on the field 10ms
+     ✓ a weapon has no picture of its own: it is built when its effect on the field and its icon are built, and by neither alone 168ms
+     ✓ an evolved form and a fusion have no picture of their own: each is built when its effect on the field and its icon are built, and by neither alone 180ms
+     ✓ the icons' map holds one line an icon of each class it maps, by the kit's own words, and every row it names is a row of the register 34ms
+     ✓ the rule says no where the table names nothing, and says why 1ms
+     ✓ the count says of itself which kinds no rule holds yet, by name and number, and no live part is in neither 173ms
+     ✓ the sound cues and the film stand under a heading of their own, waiting on Brandon: not ruled, not said "not ruled", none built 149ms
+ ✓ tests/tools/parts-attacks.test.ts (4 tests) 736ms
+   ✓ the parts register and the painted attacks (4)
+     ✓ the rule says no where one clip of the three is not held, where the body is a stand-in, and where the table names none 468ms
+ ✓ tests/tools/parts.test.ts (18 tests) 1725ms
+   ✓ parts/PARTS.json beside the data (13)
+     ✓ writes the first run's list by --first-run alone, and refuses a screen or a way it does not know 839ms
+   ✓ the rules of the register (5)
+     ✓ moves a state by --state alone, part by named part, and refuses a part or a state it does not know 536ms
+ ✓ tests/tools/parts-painted.test.ts (8 tests) 218ms
+ ✓ tests/tools/parts-struck.test.ts (7 tests) 485ms
+ ✓ tests/tools/parts-fallbacks.test.ts (6 tests) 43ms
+ ✓ tests/tools/parts-ground.test.ts (4 tests) 17ms
+ ❯ tests/tools/parts-screens.test.ts (6 tests | 2 failed) 45ms
+   ❯ the parts register and the painted screens (6)
+     ✓ the screens enter by their one line, and the head says what built means here and what it does not 14ms
+     ✓ the head names three numbers by name, never one sum, and the count prints them as the table holds them 3ms
+     ✓ every screen of the register has its folder of carried files, and every file is composed 1ms
+     × counts no screen a stand-in whose every listed piece is a painted piece 7ms
+     ✓ counts no screen built that lists a piece that is no painted piece, or lists none 0ms
+     × the committed table is what is read here 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tools/parts-rule.test.ts > the parts register and the one rule > counts no part a stand-in that the rule holds built
+AssertionError: 2 built by the rule and counted a stand-in. Run: npm run parts -- --state icon:marks.plus=built icon:marks.arrow=built: expected [ 'icon:marks.plus', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "icon:marks.plus",
++   "icon:marks.arrow",
++ ]
+
+ ❯ tests/tools/parts-rule.test.ts:224:105
+    222|   it('counts no part a stand-in that the rule holds built', () => {
+    223|     const owed = mine.filter((p) => p.state === 'stand-in' && says.get…
+    224|     expect(owed, `${owed.length} built by the rule and counted a stand…
+       |                                                                                                         ^
+    225|   });
+    226|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/tools/parts-screens.test.ts > the parts register and the painted screens > counts no screen a stand-in whose every listed piece is a painted piece
+AssertionError: 2 with every listed piece painted and counted a stand-in. Run: npm run parts -- --state screen:resume_panel=built screen:codex_armoury=built: expected [ 'screen:resume_panel', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "screen:resume_panel",
++   "screen:codex_armoury",
++ ]
+
+ ❯ tests/tools/parts-screens.test.ts:181:119
+    179|   it('counts no screen a stand-in whose every listed piece is a painte…
+    180|     const owed = reads.filter(built).filter((r) => screens.find((p) =>…
+    181|     expect(owed, `${owed.length} with every listed piece painted and c…
+       |                                                                                                                       ^
+    182|   });
+    183|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/tools/parts-screens.test.ts > the parts register and the painted screens > the committed table is what is read here
+AssertionError: parts/SCREENS.md is stale. Run: PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts: expected '# The screens, piece by piece\n\nBUIL…' to be '# The screens, piece by piece\n\nBUIL…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,57 +1,57 @@
+  # The screens, piece by piece
+
+  BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site, or drawn by a by-code row of the kit's register that is judged final. It says nothing of the lay, the words' fit or Brandon's eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.
+
+- THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
++ THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 44. TWO, not built by by-code rows not judged final alone: 2 (resume_panel, codex_armoury); the rows: icon.arrow (no status) 69 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
+
+- Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3471 carried files, 144165 pieces listed, 144165 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
++ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3471 carried files, 142288 pieces listed, 142174 laid painted; 114 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+
+  | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | hud | 48 | 2616 of 2616 | 0 | 0 | every listed piece painted | - |
+- | teach_captions | 99 | 4618 of 4618 | 0 | 0 | every listed piece painted | - |
++ | teach_captions | 99 | 4616 of 4616 | 0 | 0 | every listed piece painted | - |
+  | found_banner | 12 | 414 of 414 | 0 | 0 | every listed piece painted | - |
+  | land_rules | 84 | 4494 of 4494 | 0 | 0 | every listed piece painted | - |
+  | boss_warning | 24 | 780 of 780 | 0 | 0 | every listed piece painted | - |
+  | boss_bar | 120 | 5076 of 5076 | 0 | 0 | every listed piece painted | - |
+  | level_up | 96 | 9392 of 9392 | 0 | 0 | every listed piece painted | - |
+  | banish_confirm | 48 | 4638 of 4638 | 0 | 0 | every listed piece painted | - |
+- | chest | 156 | 7868 of 7868 | 0 | 0 | every listed piece painted | - |
++ | chest | 156 | 7859 of 7859 | 0 | 0 | every listed piece painted | - |
+  | evolve_fuse_choice | 36 | 1402 of 1402 | 0 | 0 | every listed piece painted | - |
+- | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
++ | evolution | 48 | 3020 of 3020 | 0 | 0 | every listed piece painted | - |
+- | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
++ | fusion | 48 | 3565 of 3565 | 0 | 0 | every listed piece painted | - |
+- | pause | 24 | 991 of 991 | 0 | 0 | every listed piece painted | - |
++ | pause | 24 | 969 of 969 | 0 | 0 | every listed piece painted | - |
+- | leave_prompt | 12 | 706 of 706 | 0 | 0 | every listed piece painted | - |
++ | leave_prompt | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
+- | end_run_confirm | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
++ | end_run_confirm | 12 | 682 of 682 | 0 | 0 | every listed piece painted | - |
+- | restart_confirm | 12 | 697 of 697 | 0 | 0 | every listed piece painted | - |
++ | restart_confirm | 12 | 685 of 685 | 0 | 0 | every listed piece painted | - |
+  | revive_prompt | 12 | 450 of 450 | 0 | 0 | every listed piece painted | - |
+  | post_revive | 12 | 378 of 378 | 0 | 0 | every listed piece painted | - |
+- | controller_lost | 24 | 1405 of 1405 | 0 | 0 | every listed piece painted | - |
++ | controller_lost | 24 | 1393 of 1393 | 0 | 0 | every listed piece painted | - |
+- | victory | 36 | 916 of 916 | 0 | 0 | every listed piece painted | - |
++ | victory | 36 | 888 of 888 | 0 | 0 | every listed piece painted | - |
+- | defeat | 36 | 910 of 910 | 0 | 0 | every listed piece painted | - |
++ | defeat | 36 | 872 of 872 | 0 | 0 | every listed piece painted | - |
+  | title | 96 | 1218 of 1218 | 0 | 0 | every listed piece painted | - |
+  | main_menu | 192 | 5007 of 5007 | 0 | 0 | every listed piece painted | - |
+- | resume_panel | 66 | 6256 of 6256 | 0 | 0 | every listed piece painted | - |
++ | resume_panel | 66 | 6210 of 6234 | 24 | 0 | 24 of 6234 listed pieces are not painted pieces | icon.arrow, by code, no status: 24 |
+- | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
++ | abandon_confirm | 36 | 3684 of 3684 | 0 | 0 | every listed piece painted | - |
+- | settings | 284 | 8083 of 8083 | 0 | 0 | every listed piece painted | - |
++ | settings | 284 | 7919 of 7919 | 0 | 0 | every listed piece painted | - |
+- | remap_keys | 108 | 3090 of 3090 | 0 | 0 | every listed piece painted | - |
++ | remap_keys | 108 | 2982 of 2982 | 0 | 0 | every listed piece painted | - |
+- | import_save | 72 | 2205 of 2205 | 0 | 0 | every listed piece painted | - |
++ | import_save | 72 | 2187 of 2187 | 0 | 0 | every listed piece painted | - |
+- | delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |
++ | delete_save | 24 | 656 of 656 | 0 | 0 | every listed piece painted | - |
+- | save_notices | 84 | 1786 of 1786 | 0 | 0 | every listed piece painted | - |
++ | save_notices | 84 | 1754 of 1754 | 0 | 0 | every listed piece painted | - |
+- | world_map | 78 | 3092 of 3092 | 0 | 0 | every listed piece painted | - |
++ | world_map | 78 | 3059 of 3059 | 0 | 0 | every listed piece painted | - |
+- | land_view | 60 | 3832 of 3832 | 0 | 0 | every listed piece painted | - |
++ | land_view | 60 | 3790 of 3790 | 0 | 0 | every listed piece painted | - |
+- | loadout | 24 | 878 of 878 | 0 | 0 | every listed piece painted | - |
++ | loadout | 24 | 859 of 859 | 0 | 0 | every listed piece painted | - |
+- | outfitter | 120 | 3768 of 3768 | 0 | 0 | every listed piece painted | - |
++ | outfitter | 120 | 3669 of 3669 | 0 | 0 | every listed piece painted | - |
+- | store | 362 | 9823 of 9823 | 0 | 0 | every listed piece painted | - |
++ | store | 362 | 9473 of 9473 | 0 | 0 | every listed piece painted | - |
+- | buy_confirm | 132 | 6277 of 6277 | 0 | 0 | every listed piece painted | - |
++ | buy_confirm | 132 | 6154 of 6154 | 0 | 0 | every listed piece painted | - |
+- | refund_confirm | 24 | 1534 of 1534 | 0 | 0 | every listed piece painted | - |
++ | refund_confirm | 24 | 1512 of 1512 | 0 | 0 | every listed piece painted | - |
+- | upgrades | 144 | 7659 of 7659 | 0 | 0 | every listed piece painted | - |
++ | upgrades | 144 | 7524 of 7524 | 0 | 0 | every listed piece painted | - |
+- | stable | 156 | 8987 of 8987 | 0 | 0 | every listed piece painted | - |
++ | stable | 156 | 8844 of 8844 | 0 | 0 | every listed piece painted | - |
+- | codex_armoury | 66 | 3263 of 3263 | 0 | 0 | every listed piece painted | - |
++ | codex_armoury | 66 | 3047 of 3137 | 90 | 0 | 90 of 3137 listed pieces are not painted pieces | icon.arrow, by code, no status: 45; icon.plus, by code, no status: 45 |
+- | codex_bestiary | 140 | 4369 of 4369 | 0 | 0 | every listed piece painted | - |
++ | codex_bestiary | 140 | 4144 of 4144 | 0 | 0 | every listed piece painted | - |
+- | codex_achievements | 42 | 1561 of 1561 | 0 | 0 | every listed piece painted | - |
++ | codex_achievements | 42 | 1517 of 1517 | 0 | 0 | every listed piece painted | - |
+  | mount_won | 96 | 720 of 720 | 0 | 0 | every listed piece painted | - |
+  | campaign_ending | 12 | 90 of 90 | 0 | 0 | every listed piece painted | - |
+  | credits | 48 | 1101 of 1101 | 0 | 0 | every listed piece painted | - |
+  | kit_swatch | 3 | 171 of 171 | 0 | 0 | every listed piece painted | - |
+  | app_icon | 3 | 0 of 0 | 0 | 0 | no file of it lists a piece | - |
+
+ ❯ tests/tools/parts-screens.test.ts:193:145
+    191|     if (process.env.PARTS_SCREENS_WRITE === '1') writeFileSync(file, t…
+    192|     expect(existsSync(file), `${SCREENS_FILE} is there`).toBe(true);
+    193|     expect(readFileSync(file, 'utf8'), `${SCREENS_FILE} is stale. Run:…
+       |                                                                                                                                                 ^
+    194|   });
+    195| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 60 passed (63)
+   Start at  09:14:23
+   Duration  11.00s (import 55%, tests 24%, transform 21%)
+
