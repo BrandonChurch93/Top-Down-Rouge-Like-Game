@@ -1,0 +1,3028 @@
+{
+ "tree": "TREE: 132a8ca121850cf5846d60a4b01edde2eb4df7d4, no uncommitted file of src/ or assets-src/",
+ "main": "main 988badfc",
+ "hold": {
+  "tellTicks": 45,
+  "easeTicks": 9,
+  "phialTicks": 120,
+  "freezeTicks": 45,
+  "swings": 6,
+  "reach": 0.08,
+  "fadeFrom": 0.7,
+  "leastShiftPx": 1
+ },
+ "ticks": {
+  "move": [
+   "calm-hold",
+   0,
+   2,
+   6,
+   10,
+   13,
+   17,
+   21,
+   24,
+   28,
+   32,
+   36,
+   39,
+   43,
+   44
+  ],
+  "calm": [
+   "calm-hold",
+   0,
+   5,
+   9,
+   44
+  ]
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "floors": {
+    "palest": {
+     "placePx": [
+      1152,
+      0
+     ],
+     "luminance": 0.25967358717012357,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 1870,
+        "pixelsSeen": 252
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 2068,
+        "pixelsSeen": 660
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 2155,
+        "pixelsSeen": 826
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 2202,
+        "pixelsSeen": 1033
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 2294,
+        "pixelsSeen": 1179
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 2313,
+        "pixelsSeen": 1254
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 2345,
+        "pixelsSeen": 1289
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 2407,
+        "pixelsSeen": 1422
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 2472,
+        "pixelsSeen": 1541
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 2481,
+        "pixelsSeen": 1569
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 2554,
+        "pixelsSeen": 1678
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 2582,
+        "pixelsSeen": 1746
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 2469,
+        "pixelsSeen": 1540
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 1979,
+        "pixelsSeen": 618
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2052,
+        "pixelsSeen": 1550
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2052,
+        "pixelsSeen": 1550
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 197,
+        "pixelsSeen": 193
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 502,
+        "pixelsSeen": 489
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 758,
+        "pixelsSeen": 742
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 1050,
+        "pixelsSeen": 1015
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 1250,
+        "pixelsSeen": 1210
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 1404,
+        "pixelsSeen": 1348
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 1547,
+        "pixelsSeen": 1494
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 1764,
+        "pixelsSeen": 1683
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 1913,
+        "pixelsSeen": 1841
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 2007,
+        "pixelsSeen": 1914
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 2122,
+        "pixelsSeen": 2037
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 2322,
+        "pixelsSeen": 2206
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 1947,
+        "pixelsSeen": 1860
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.45755828991145214,
+        "see": 1,
+        "pixels": 9176,
+        "pixelsSeen": 1529
+       },
+       "6": {
+        "shiftPx": -1.3126823911021435,
+        "see": 1,
+        "pixels": 9870,
+        "pixelsSeen": 3410
+       },
+       "10": {
+        "shiftPx": 1.9921989883829958,
+        "see": 1,
+        "pixels": 10227,
+        "pixelsSeen": 4446
+       },
+       "13": {
+        "shiftPx": -2.974128884424438,
+        "see": 1,
+        "pixels": 10515,
+        "pixelsSeen": 5530
+       },
+       "17": {
+        "shiftPx": 3.8892454642473435,
+        "see": 1,
+        "pixels": 10886,
+        "pixelsSeen": 6200
+       },
+       "21": {
+        "shiftPx": -4.594388368857503,
+        "see": 1,
+        "pixels": 11027,
+        "pixelsSeen": 6698
+       },
+       "24": {
+        "shiftPx": 5.250729564408572,
+        "see": 1,
+        "pixels": 11365,
+        "pixelsSeen": 7000
+       },
+       "28": {
+        "shiftPx": -6.40581605876033,
+        "see": 1,
+        "pixels": 11545,
+        "pixelsSeen": 7662
+       },
+       "32": {
+        "shiftPx": 7.3209326385832325,
+        "see": 1,
+        "pixels": 12010,
+        "pixelsSeen": 8156
+       },
+       "36": {
+        "shiftPx": -7.876094346612865,
+        "see": 1,
+        "pixels": 11928,
+        "pixelsSeen": 8439
+       },
+       "39": {
+        "shiftPx": 8.53243554216393,
+        "see": 1,
+        "pixels": 12372,
+        "pixelsSeen": 8810
+       },
+       "43": {
+        "shiftPx": -9.837503233096225,
+        "see": 1,
+        "pixels": 12444,
+        "pixelsSeen": 9347
+       },
+       "44": {
+        "shiftPx": -7.5219114791570325,
+        "see": 1,
+        "pixels": 11834,
+        "pixelsSeen": 8241
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 10227,
+        "pixelsSeen": 1396
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 11339,
+        "pixelsSeen": 3600
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 11707,
+        "pixelsSeen": 4596
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 12083,
+        "pixelsSeen": 5777
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 12411,
+        "pixelsSeen": 6528
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 12653,
+        "pixelsSeen": 7062
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 12794,
+        "pixelsSeen": 7318
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 13184,
+        "pixelsSeen": 8025
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 13387,
+        "pixelsSeen": 8561
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 13626,
+        "pixelsSeen": 8823
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 13817,
+        "pixelsSeen": 9227
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 14168,
+        "pixelsSeen": 9834
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 13502,
+        "pixelsSeen": 8686
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 10845,
+        "pixelsSeen": 3932
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 11178,
+        "pixelsSeen": 8671
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 11178,
+        "pixelsSeen": 8671
+       }
+      }
+     }
+    },
+    "darkest": {
+     "placePx": [
+      72,
+      144
+     ],
+     "luminance": 0.19658398717288597,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 1873,
+        "pixelsSeen": 271
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 2097,
+        "pixelsSeen": 669
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 2164,
+        "pixelsSeen": 845
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 2223,
+        "pixelsSeen": 1035
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 2293,
+        "pixelsSeen": 1181
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 2320,
+        "pixelsSeen": 1264
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 2353,
+        "pixelsSeen": 1300
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 2404,
+        "pixelsSeen": 1437
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 2478,
+        "pixelsSeen": 1556
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 2488,
+        "pixelsSeen": 1581
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 2561,
+        "pixelsSeen": 1695
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 2588,
+        "pixelsSeen": 1762
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 2466,
+        "pixelsSeen": 1547
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 1988,
+        "pixelsSeen": 1071
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2053,
+        "pixelsSeen": 1594
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2053,
+        "pixelsSeen": 1594
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 197,
+        "pixelsSeen": 194
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 502,
+        "pixelsSeen": 491
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 758,
+        "pixelsSeen": 745
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 1050,
+        "pixelsSeen": 1021
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 1250,
+        "pixelsSeen": 1216
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 1404,
+        "pixelsSeen": 1360
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 1547,
+        "pixelsSeen": 1504
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 1764,
+        "pixelsSeen": 1697
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 1913,
+        "pixelsSeen": 1852
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 2007,
+        "pixelsSeen": 1928
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 2122,
+        "pixelsSeen": 2053
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 2322,
+        "pixelsSeen": 2222
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 1947,
+        "pixelsSeen": 1874
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.45755828991145214,
+        "see": 1,
+        "pixels": 9217,
+        "pixelsSeen": 1559
+       },
+       "6": {
+        "shiftPx": -1.3126823911021435,
+        "see": 1,
+        "pixels": 9915,
+        "pixelsSeen": 3455
+       },
+       "10": {
+        "shiftPx": 1.9921989883829958,
+        "see": 1,
+        "pixels": 10263,
+        "pixelsSeen": 4451
+       },
+       "13": {
+        "shiftPx": -2.974128884424438,
+        "see": 1,
+        "pixels": 10559,
+        "pixelsSeen": 5555
+       },
+       "17": {
+        "shiftPx": 3.8892454642473435,
+        "see": 1,
+        "pixels": 10923,
+        "pixelsSeen": 6211
+       },
+       "21": {
+        "shiftPx": -4.594388368857503,
+        "see": 1,
+        "pixels": 11072,
+        "pixelsSeen": 6720
+       },
+       "24": {
+        "shiftPx": 5.250729564408572,
+        "see": 1,
+        "pixels": 11413,
+        "pixelsSeen": 7003
+       },
+       "28": {
+        "shiftPx": -6.40581605876033,
+        "see": 1,
+        "pixels": 11582,
+        "pixelsSeen": 7690
+       },
+       "32": {
+        "shiftPx": 7.3209326385832325,
+        "see": 1,
+        "pixels": 12067,
+        "pixelsSeen": 8174
+       },
+       "36": {
+        "shiftPx": -7.876094346612865,
+        "see": 1,
+        "pixels": 11964,
+        "pixelsSeen": 8456
+       },
+       "39": {
+        "shiftPx": 8.53243554216393,
+        "see": 1,
+        "pixels": 12418,
+        "pixelsSeen": 8829
+       },
+       "43": {
+        "shiftPx": -9.837503233096225,
+        "see": 1,
+        "pixels": 12485,
+        "pixelsSeen": 9361
+       },
+       "44": {
+        "shiftPx": -7.5219114791570325,
+        "see": 1,
+        "pixels": 11879,
+        "pixelsSeen": 8264
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.19225626982905383,
+        "see": 1,
+        "pixels": 10239,
+        "pixelsSeen": 1426
+       },
+       "6": {
+        "shiftPx": -0.5515612448687595,
+        "see": 1,
+        "pixels": 11386,
+        "pixelsSeen": 3632
+       },
+       "10": {
+        "shiftPx": 0.8370796786084916,
+        "see": 1,
+        "pixels": 11740,
+        "pixelsSeen": 4615
+       },
+       "13": {
+        "shiftPx": -1.2496657538888496,
+        "see": 1,
+        "pixels": 12113,
+        "pixelsSeen": 5816
+       },
+       "17": {
+        "shiftPx": 1.634178293546958,
+        "see": 1,
+        "pixels": 12462,
+        "pixelsSeen": 6525
+       },
+       "21": {
+        "shiftPx": -1.9304643570406586,
+        "see": 1,
+        "pixels": 12676,
+        "pixelsSeen": 7093
+       },
+       "24": {
+        "shiftPx": 2.2062449794750374,
+        "see": 1,
+        "pixels": 12797,
+        "pixelsSeen": 7326
+       },
+       "28": {
+        "shiftPx": -2.691587777606754,
+        "see": 1,
+        "pixels": 13217,
+        "pixelsSeen": 8065
+       },
+       "32": {
+        "shiftPx": 3.076100317264861,
+        "see": 1,
+        "pixels": 13408,
+        "pixelsSeen": 8583
+       },
+       "36": {
+        "shiftPx": -3.309367469212558,
+        "see": 1,
+        "pixels": 13643,
+        "pixelsSeen": 8840
+       },
+       "39": {
+        "shiftPx": 3.5851480916469347,
+        "see": 1,
+        "pixels": 13836,
+        "pixelsSeen": 9249
+       },
+       "43": {
+        "shiftPx": -4.133509801324659,
+        "see": 1,
+        "pixels": 14189,
+        "pixelsSeen": 9860
+       },
+       "44": {
+        "shiftPx": -3.1605473550636174,
+        "see": 1,
+        "pixels": 13543,
+        "pixelsSeen": 8731
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 10845,
+        "pixelsSeen": 5237
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 11204,
+        "pixelsSeen": 8749
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 11204,
+        "pixelsSeen": 8749
+       }
+      }
+     }
+    }
+   },
+   "swingPx": 7.718657892971594,
+   "widestPx": 4.133509801324659
+  },
+  "ipad": {
+   "pxPerL": 131.37926125559483,
+   "zoom": 0.75,
+   "floors": {
+    "palest": {
+     "placePx": [
+      1246,
+      178
+     ],
+     "luminance": 0.2611139423661241,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 2819,
+        "pixelsSeen": 382
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 3134,
+        "pixelsSeen": 987
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 3239,
+        "pixelsSeen": 1242
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 3356,
+        "pixelsSeen": 1580
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 3432,
+        "pixelsSeen": 1797
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 3492,
+        "pixelsSeen": 1895
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 3559,
+        "pixelsSeen": 1981
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 3648,
+        "pixelsSeen": 2160
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 3718,
+        "pixelsSeen": 2339
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 3757,
+        "pixelsSeen": 2404
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 3843,
+        "pixelsSeen": 2554
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 3917,
+        "pixelsSeen": 2637
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 3727,
+        "pixelsSeen": 2362
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2990,
+        "pixelsSeen": 924
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3094,
+        "pixelsSeen": 2300
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3094,
+        "pixelsSeen": 2300
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 258,
+        "pixelsSeen": 252
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 789,
+        "pixelsSeen": 764
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 1166,
+        "pixelsSeen": 1135
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 1598,
+        "pixelsSeen": 1543
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 1935,
+        "pixelsSeen": 1870
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 2175,
+        "pixelsSeen": 2093
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 2378,
+        "pixelsSeen": 2288
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 2731,
+        "pixelsSeen": 2626
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 2983,
+        "pixelsSeen": 2853
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 3136,
+        "pixelsSeen": 3003
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 3309,
+        "pixelsSeen": 3159
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 3616,
+        "pixelsSeen": 3453
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 3043,
+        "pixelsSeen": 2913
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5635656572806862,
+        "see": 1,
+        "pixels": 14162,
+        "pixelsSeen": 2223
+       },
+       "6": {
+        "shiftPx": -1.616805401308382,
+        "see": 1,
+        "pixels": 15192,
+        "pixelsSeen": 5333
+       },
+       "10": {
+        "shiftPx": 2.4537527940740747,
+        "see": 1,
+        "pixels": 15744,
+        "pixelsSeen": 6766
+       },
+       "13": {
+        "shiftPx": -3.66317677232446,
+        "see": 1,
+        "pixels": 16150,
+        "pixelsSeen": 8558
+       },
+       "17": {
+        "shiftPx": 4.790308086885833,
+        "see": 1,
+        "pixels": 16723,
+        "pixelsSeen": 9442
+       },
+       "21": {
+        "shiftPx": -5.658818904579338,
+        "see": 1,
+        "pixels": 16891,
+        "pixelsSeen": 10243
+       },
+       "24": {
+        "shiftPx": 6.467221605233525,
+        "see": 1,
+        "pixels": 17405,
+        "pixelsSeen": 10634
+       },
+       "28": {
+        "shiftPx": -7.889919201929607,
+        "see": 1,
+        "pixels": 17683,
+        "pixelsSeen": 11720
+       },
+       "32": {
+        "shiftPx": 9.017050516490977,
+        "see": 1,
+        "pixels": 18349,
+        "pixelsSeen": 12444
+       },
+       "36": {
+        "shiftPx": -9.700832407850296,
+        "see": 1,
+        "pixels": 18271,
+        "pixelsSeen": 12937
+       },
+       "39": {
+        "shiftPx": 10.509235108504479,
+        "see": 1,
+        "pixels": 18954,
+        "pixelsSeen": 13442
+       },
+       "43": {
+        "shiftPx": -12.11666163153476,
+        "see": 1,
+        "pixels": 19039,
+        "pixelsSeen": 14298
+       },
+       "44": {
+        "shiftPx": -9.264592250265276,
+        "see": 1,
+        "pixels": 18116,
+        "pixelsSeen": 12607
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 15572,
+        "pixelsSeen": 2114
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 17025,
+        "pixelsSeen": 5352
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 17598,
+        "pixelsSeen": 6993
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 18272,
+        "pixelsSeen": 8887
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 18670,
+        "pixelsSeen": 9985
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 19104,
+        "pixelsSeen": 10677
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 19317,
+        "pixelsSeen": 11180
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 19894,
+        "pixelsSeen": 12210
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 20169,
+        "pixelsSeen": 12976
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 20568,
+        "pixelsSeen": 13463
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 20801,
+        "pixelsSeen": 14037
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 21414,
+        "pixelsSeen": 14803
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 20368,
+        "pixelsSeen": 13163
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 16314,
+        "pixelsSeen": 5700
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16835,
+        "pixelsSeen": 12978
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16835,
+        "pixelsSeen": 12978
+       }
+      }
+     }
+    },
+    "darkest": {
+     "placePx": [
+      1335,
+      623
+     ],
+     "luminance": 0.19853849046919625,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 2843,
+        "pixelsSeen": 406
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 3132,
+        "pixelsSeen": 1005
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 3238,
+        "pixelsSeen": 1256
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 3372,
+        "pixelsSeen": 1606
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 3441,
+        "pixelsSeen": 1810
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 3518,
+        "pixelsSeen": 1920
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 3576,
+        "pixelsSeen": 1998
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 3667,
+        "pixelsSeen": 2179
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 3737,
+        "pixelsSeen": 2358
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 3793,
+        "pixelsSeen": 2420
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 3872,
+        "pixelsSeen": 2563
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 3951,
+        "pixelsSeen": 2660
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 3754,
+        "pixelsSeen": 2386
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2999,
+        "pixelsSeen": 1601
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3115,
+        "pixelsSeen": 2389
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3115,
+        "pixelsSeen": 2389
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 258,
+        "pixelsSeen": 252
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 789,
+        "pixelsSeen": 769
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 1166,
+        "pixelsSeen": 1139
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 1598,
+        "pixelsSeen": 1552
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 1935,
+        "pixelsSeen": 1883
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 2175,
+        "pixelsSeen": 2103
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 2378,
+        "pixelsSeen": 2310
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 2731,
+        "pixelsSeen": 2636
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 2983,
+        "pixelsSeen": 2890
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 3136,
+        "pixelsSeen": 3014
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 3309,
+        "pixelsSeen": 3203
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 3616,
+        "pixelsSeen": 3464
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 3043,
+        "pixelsSeen": 2924
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5635656572806862,
+        "see": 1,
+        "pixels": 14137,
+        "pixelsSeen": 2327
+       },
+       "6": {
+        "shiftPx": -1.616805401308382,
+        "see": 1,
+        "pixels": 15288,
+        "pixelsSeen": 5410
+       },
+       "10": {
+        "shiftPx": 2.4537527940740747,
+        "see": 1,
+        "pixels": 15815,
+        "pixelsSeen": 6827
+       },
+       "13": {
+        "shiftPx": -3.66317677232446,
+        "see": 1,
+        "pixels": 16261,
+        "pixelsSeen": 8612
+       },
+       "17": {
+        "shiftPx": 4.790308086885833,
+        "see": 1,
+        "pixels": 16825,
+        "pixelsSeen": 9482
+       },
+       "21": {
+        "shiftPx": -5.658818904579338,
+        "see": 1,
+        "pixels": 17006,
+        "pixelsSeen": 10289
+       },
+       "24": {
+        "shiftPx": 6.467221605233525,
+        "see": 1,
+        "pixels": 17486,
+        "pixelsSeen": 10686
+       },
+       "28": {
+        "shiftPx": -7.889919201929607,
+        "see": 1,
+        "pixels": 17809,
+        "pixelsSeen": 11782
+       },
+       "32": {
+        "shiftPx": 9.017050516490977,
+        "see": 1,
+        "pixels": 18449,
+        "pixelsSeen": 12501
+       },
+       "36": {
+        "shiftPx": -9.700832407850296,
+        "see": 1,
+        "pixels": 18390,
+        "pixelsSeen": 13015
+       },
+       "39": {
+        "shiftPx": 10.509235108504479,
+        "see": 1,
+        "pixels": 19061,
+        "pixelsSeen": 13492
+       },
+       "43": {
+        "shiftPx": -12.11666163153476,
+        "see": 1,
+        "pixels": 19152,
+        "pixelsSeen": 14382
+       },
+       "44": {
+        "shiftPx": -9.264592250265276,
+        "see": 1,
+        "pixels": 18210,
+        "pixelsSeen": 12703
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23679831283028807,
+        "see": 1,
+        "pixels": 15618,
+        "pixelsSeen": 2215
+       },
+       "6": {
+        "shiftPx": -0.6793472708256925,
+        "see": 1,
+        "pixels": 17079,
+        "pixelsSeen": 5387
+       },
+       "10": {
+        "shiftPx": 1.0310147792592597,
+        "see": 1,
+        "pixels": 17696,
+        "pixelsSeen": 7023
+       },
+       "13": {
+        "shiftPx": -1.539189033396872,
+        "see": 1,
+        "pixels": 18367,
+        "pixelsSeen": 8937
+       },
+       "17": {
+        "shiftPx": 2.012785659057449,
+        "see": 1,
+        "pixels": 18783,
+        "pixelsSeen": 10002
+       },
+       "21": {
+        "shiftPx": -2.377715447889924,
+        "see": 1,
+        "pixels": 19190,
+        "pixelsSeen": 10756
+       },
+       "24": {
+        "shiftPx": 2.717389083302769,
+        "see": 1,
+        "pixels": 19424,
+        "pixelsSeen": 11243
+       },
+       "28": {
+        "shiftPx": -3.3151763796240337,
+        "see": 1,
+        "pixels": 20025,
+        "pixelsSeen": 12247
+       },
+       "32": {
+        "shiftPx": 3.7887730052846087,
+        "see": 1,
+        "pixels": 20249,
+        "pixelsSeen": 13025
+       },
+       "36": {
+        "shiftPx": -4.0760836249541565,
+        "see": 1,
+        "pixels": 20680,
+        "pixelsSeen": 13517
+       },
+       "39": {
+        "shiftPx": 4.415757260366998,
+        "see": 1,
+        "pixels": 20907,
+        "pixelsSeen": 14081
+       },
+       "43": {
+        "shiftPx": -5.091163725851196,
+        "see": 1,
+        "pixels": 21539,
+        "pixelsSeen": 14860
+       },
+       "44": {
+        "shiftPx": -3.892784781296083,
+        "see": 1,
+        "pixels": 20481,
+        "pixelsSeen": 13209
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 16464,
+        "pixelsSeen": 8682
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 17004,
+        "pixelsSeen": 13337
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 17004,
+        "pixelsSeen": 13337
+       }
+      }
+     }
+    }
+   },
+   "swingPx": 9.506920986218194,
+   "widestPx": 5.091163725851196
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "floors": {
+    "palest": {
+     "placePx": [
+      174,
+      174
+     ],
+     "luminance": 0.24849781212842137,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 2753,
+        "pixelsSeen": 347
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 2996,
+        "pixelsSeen": 926
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 3106,
+        "pixelsSeen": 1180
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 3205,
+        "pixelsSeen": 1522
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 3304,
+        "pixelsSeen": 1669
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 3356,
+        "pixelsSeen": 1811
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 3429,
+        "pixelsSeen": 1900
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 3499,
+        "pixelsSeen": 2053
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 3626,
+        "pixelsSeen": 2232
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 3614,
+        "pixelsSeen": 2261
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 3706,
+        "pixelsSeen": 2442
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 3761,
+        "pixelsSeen": 2526
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 3597,
+        "pixelsSeen": 2226
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2892,
+        "pixelsSeen": 717
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2990,
+        "pixelsSeen": 2099
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2990,
+        "pixelsSeen": 2099
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 272,
+        "pixelsSeen": 264
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 770,
+        "pixelsSeen": 744
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 1109,
+        "pixelsSeen": 1081
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 1534,
+        "pixelsSeen": 1486
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 1853,
+        "pixelsSeen": 1795
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 2077,
+        "pixelsSeen": 2000
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 2291,
+        "pixelsSeen": 2208
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 2633,
+        "pixelsSeen": 2522
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 2859,
+        "pixelsSeen": 2745
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 3016,
+        "pixelsSeen": 2885
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 3164,
+        "pixelsSeen": 3040
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 3474,
+        "pixelsSeen": 3312
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 2933,
+        "pixelsSeen": 2805
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5515961971560507,
+        "see": 1,
+        "pixels": 13543,
+        "pixelsSeen": 2219
+       },
+       "6": {
+        "shiftPx": -1.5824663894643411,
+        "see": 1,
+        "pixels": 14593,
+        "pixelsSeen": 5086
+       },
+       "10": {
+        "shiftPx": 2.4016380212078587,
+        "see": 1,
+        "pixels": 15036,
+        "pixelsSeen": 6557
+       },
+       "13": {
+        "shiftPx": -3.5853752815143283,
+        "see": 1,
+        "pixels": 15522,
+        "pixelsSeen": 8150
+       },
+       "17": {
+        "shiftPx": 4.688567675826431,
+        "see": 1,
+        "pixels": 16011,
+        "pixelsSeen": 9123
+       },
+       "21": {
+        "shiftPx": -5.538632363125195,
+        "see": 1,
+        "pixels": 16229,
+        "pixelsSeen": 9791
+       },
+       "24": {
+        "shiftPx": 6.329865557857362,
+        "see": 1,
+        "pixels": 16639,
+        "pixelsSeen": 10252
+       },
+       "28": {
+        "shiftPx": -7.722346760184709,
+        "see": 1,
+        "pixels": 16977,
+        "pixelsSeen": 11231
+       },
+       "32": {
+        "shiftPx": 8.82553915449681,
+        "see": 1,
+        "pixels": 17568,
+        "pixelsSeen": 11983
+       },
+       "36": {
+        "shiftPx": -9.494798336786051,
+        "see": 1,
+        "pixels": 17571,
+        "pixelsSeen": 12360
+       },
+       "39": {
+        "shiftPx": 10.286031531518214,
+        "see": 1,
+        "pixels": 18150,
+        "pixelsSeen": 12898
+       },
+       "43": {
+        "shiftPx": -11.859318238855094,
+        "see": 1,
+        "pixels": 18307,
+        "pixelsSeen": 13734
+       },
+       "44": {
+        "shiftPx": -9.067823398086393,
+        "see": 1,
+        "pixels": 17418,
+        "pixelsSeen": 12118
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 15117,
+        "pixelsSeen": 2093
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 16599,
+        "pixelsSeen": 5164
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 17135,
+        "pixelsSeen": 6700
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 17728,
+        "pixelsSeen": 8490
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 18177,
+        "pixelsSeen": 9528
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 18549,
+        "pixelsSeen": 10268
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 18748,
+        "pixelsSeen": 10780
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 19342,
+        "pixelsSeen": 11689
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 19645,
+        "pixelsSeen": 12423
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 20032,
+        "pixelsSeen": 12744
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 20170,
+        "pixelsSeen": 13454
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 20817,
+        "pixelsSeen": 14237
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 19908,
+        "pixelsSeen": 12491
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 15945,
+        "pixelsSeen": 6541
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16443,
+        "pixelsSeen": 12342
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16443,
+        "pixelsSeen": 12342
+       }
+      }
+     }
+    },
+    "darkest": {
+     "placePx": [
+      348,
+      1392
+     ],
+     "luminance": 0.19491146005304927,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 2759,
+        "pixelsSeen": 390
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 3008,
+        "pixelsSeen": 956
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 3147,
+        "pixelsSeen": 1207
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 3236,
+        "pixelsSeen": 1540
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 3334,
+        "pixelsSeen": 1679
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 3378,
+        "pixelsSeen": 1839
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 3449,
+        "pixelsSeen": 1922
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 3529,
+        "pixelsSeen": 2075
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 3639,
+        "pixelsSeen": 2247
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 3657,
+        "pixelsSeen": 2282
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 3725,
+        "pixelsSeen": 2467
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 3806,
+        "pixelsSeen": 2556
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 3639,
+        "pixelsSeen": 2251
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2916,
+        "pixelsSeen": 1541
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3022,
+        "pixelsSeen": 2280
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3022,
+        "pixelsSeen": 2280
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 272,
+        "pixelsSeen": 266
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 770,
+        "pixelsSeen": 749
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 1109,
+        "pixelsSeen": 1087
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 1534,
+        "pixelsSeen": 1498
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 1853,
+        "pixelsSeen": 1807
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 2077,
+        "pixelsSeen": 2015
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 2291,
+        "pixelsSeen": 2226
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 2633,
+        "pixelsSeen": 2539
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 2859,
+        "pixelsSeen": 2772
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 3016,
+        "pixelsSeen": 2902
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 3164,
+        "pixelsSeen": 3072
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 3474,
+        "pixelsSeen": 3329
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 2933,
+        "pixelsSeen": 2822
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5515961971560507,
+        "see": 1,
+        "pixels": 13549,
+        "pixelsSeen": 2303
+       },
+       "6": {
+        "shiftPx": -1.5824663894643411,
+        "see": 1,
+        "pixels": 14646,
+        "pixelsSeen": 5123
+       },
+       "10": {
+        "shiftPx": 2.4016380212078587,
+        "see": 1,
+        "pixels": 15096,
+        "pixelsSeen": 6594
+       },
+       "13": {
+        "shiftPx": -3.5853752815143283,
+        "see": 1,
+        "pixels": 15580,
+        "pixelsSeen": 8185
+       },
+       "17": {
+        "shiftPx": 4.688567675826431,
+        "see": 1,
+        "pixels": 16072,
+        "pixelsSeen": 9137
+       },
+       "21": {
+        "shiftPx": -5.538632363125195,
+        "see": 1,
+        "pixels": 16289,
+        "pixelsSeen": 9846
+       },
+       "24": {
+        "shiftPx": 6.329865557857362,
+        "see": 1,
+        "pixels": 16694,
+        "pixelsSeen": 10279
+       },
+       "28": {
+        "shiftPx": -7.722346760184709,
+        "see": 1,
+        "pixels": 17044,
+        "pixelsSeen": 11255
+       },
+       "32": {
+        "shiftPx": 8.82553915449681,
+        "see": 1,
+        "pixels": 17641,
+        "pixelsSeen": 12005
+       },
+       "36": {
+        "shiftPx": -9.494798336786051,
+        "see": 1,
+        "pixels": 17633,
+        "pixelsSeen": 12410
+       },
+       "39": {
+        "shiftPx": 10.286031531518214,
+        "see": 1,
+        "pixels": 18219,
+        "pixelsSeen": 12948
+       },
+       "43": {
+        "shiftPx": -11.859318238855094,
+        "see": 1,
+        "pixels": 18377,
+        "pixelsSeen": 13761
+       },
+       "44": {
+        "shiftPx": -9.067823398086393,
+        "see": 1,
+        "pixels": 17475,
+        "pixelsSeen": 12176
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23176900004945009,
+        "see": 1,
+        "pixels": 15129,
+        "pixelsSeen": 2168
+       },
+       "6": {
+        "shiftPx": -0.6649187477887072,
+        "see": 1,
+        "pixels": 16630,
+        "pixelsSeen": 5206
+       },
+       "10": {
+        "shiftPx": 1.009117259194251,
+        "see": 1,
+        "pixels": 17210,
+        "pixelsSeen": 6749
+       },
+       "13": {
+        "shiftPx": -1.506498500321425,
+        "see": 1,
+        "pixels": 17768,
+        "pixelsSeen": 8529
+       },
+       "17": {
+        "shiftPx": 1.9700365004203262,
+        "see": 1,
+        "pixels": 18252,
+        "pixelsSeen": 9542
+       },
+       "21": {
+        "shiftPx": -2.3272156172604754,
+        "see": 1,
+        "pixels": 18596,
+        "pixelsSeen": 10308
+       },
+       "24": {
+        "shiftPx": 2.659674991154828,
+        "see": 1,
+        "pixels": 18793,
+        "pixelsSeen": 10798
+       },
+       "28": {
+        "shiftPx": -3.2447660006923016,
+        "see": 1,
+        "pixels": 19408,
+        "pixelsSeen": 11729
+       },
+       "32": {
+        "shiftPx": 3.708304000791201,
+        "see": 1,
+        "pixels": 19709,
+        "pixelsSeen": 12470
+       },
+       "36": {
+        "shiftPx": -3.9895124867322447,
+        "see": 1,
+        "pixels": 20097,
+        "pixelsSeen": 12789
+       },
+       "39": {
+        "shiftPx": 4.321971860626594,
+        "see": 1,
+        "pixels": 20239,
+        "pixelsSeen": 13507
+       },
+       "43": {
+        "shiftPx": -4.983033501063179,
+        "see": 1,
+        "pixels": 20887,
+        "pixelsSeen": 14305
+       },
+       "44": {
+        "shiftPx": -3.8101066911542185,
+        "see": 1,
+        "pixels": 19953,
+        "pixelsSeen": 12533
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 15959,
+        "pixelsSeen": 7759
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16501,
+        "pixelsSeen": 12705
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16501,
+        "pixelsSeen": 12705
+       }
+      }
+     }
+    }
+   },
+   "swingPx": 9.305005361689773,
+   "widestPx": 4.983033501063179
+  },
+  "phoneSideways": {
+   "pxPerL": 128.58892297204727,
+   "zoom": 0.75,
+   "floors": {
+    "palest": {
+     "placePx": [
+      1479,
+      0
+     ],
+     "luminance": 0.2610885799764031,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 2737,
+        "pixelsSeen": 369
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 2993,
+        "pixelsSeen": 942
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 3114,
+        "pixelsSeen": 1184
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 3217,
+        "pixelsSeen": 1536
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 3304,
+        "pixelsSeen": 1674
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 3373,
+        "pixelsSeen": 1818
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 3426,
+        "pixelsSeen": 1907
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 3501,
+        "pixelsSeen": 2068
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 3609,
+        "pixelsSeen": 2238
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 3612,
+        "pixelsSeen": 2264
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 3709,
+        "pixelsSeen": 2439
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 3768,
+        "pixelsSeen": 2531
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 3587,
+        "pixelsSeen": 2232
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2899,
+        "pixelsSeen": 958
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2985,
+        "pixelsSeen": 2203
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 2985,
+        "pixelsSeen": 2203
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 272,
+        "pixelsSeen": 264
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 770,
+        "pixelsSeen": 746
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 1109,
+        "pixelsSeen": 1083
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 1534,
+        "pixelsSeen": 1492
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 1853,
+        "pixelsSeen": 1800
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 2077,
+        "pixelsSeen": 2009
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 2291,
+        "pixelsSeen": 2217
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 2633,
+        "pixelsSeen": 2532
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 2859,
+        "pixelsSeen": 2762
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 3016,
+        "pixelsSeen": 2895
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 3164,
+        "pixelsSeen": 3060
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 3474,
+        "pixelsSeen": 3321
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 2933,
+        "pixelsSeen": 2815
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5515961971560506,
+        "see": 1,
+        "pixels": 13485,
+        "pixelsSeen": 2185
+       },
+       "6": {
+        "shiftPx": -1.582466389464341,
+        "see": 1,
+        "pixels": 14545,
+        "pixelsSeen": 5063
+       },
+       "10": {
+        "shiftPx": 2.401638021207858,
+        "see": 1,
+        "pixels": 14995,
+        "pixelsSeen": 6528
+       },
+       "13": {
+        "shiftPx": -3.585375281514328,
+        "see": 1,
+        "pixels": 15502,
+        "pixelsSeen": 8127
+       },
+       "17": {
+        "shiftPx": 4.688567675826429,
+        "see": 1,
+        "pixels": 15976,
+        "pixelsSeen": 9106
+       },
+       "21": {
+        "shiftPx": -5.538632363125194,
+        "see": 1,
+        "pixels": 16194,
+        "pixelsSeen": 9791
+       },
+       "24": {
+        "shiftPx": 6.329865557857361,
+        "see": 1,
+        "pixels": 16613,
+        "pixelsSeen": 10231
+       },
+       "28": {
+        "shiftPx": -7.722346760184707,
+        "see": 1,
+        "pixels": 16951,
+        "pixelsSeen": 11208
+       },
+       "32": {
+        "shiftPx": 8.825539154496807,
+        "see": 1,
+        "pixels": 17547,
+        "pixelsSeen": 11936
+       },
+       "36": {
+        "shiftPx": -9.49479833678605,
+        "see": 1,
+        "pixels": 17531,
+        "pixelsSeen": 12343
+       },
+       "39": {
+        "shiftPx": 10.286031531518212,
+        "see": 1,
+        "pixels": 18145,
+        "pixelsSeen": 12891
+       },
+       "43": {
+        "shiftPx": -11.859318238855092,
+        "see": 1,
+        "pixels": 18261,
+        "pixelsSeen": 13709
+       },
+       "44": {
+        "shiftPx": -9.067823398086391,
+        "see": 1,
+        "pixels": 17387,
+        "pixelsSeen": 12105
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 15106,
+        "pixelsSeen": 2067
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 16563,
+        "pixelsSeen": 5127
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 17173,
+        "pixelsSeen": 6696
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 17724,
+        "pixelsSeen": 8473
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 18166,
+        "pixelsSeen": 9497
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 18526,
+        "pixelsSeen": 10248
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 18735,
+        "pixelsSeen": 10751
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 19347,
+        "pixelsSeen": 11670
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 19624,
+        "pixelsSeen": 12426
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 19998,
+        "pixelsSeen": 12704
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 20165,
+        "pixelsSeen": 13453
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 20791,
+        "pixelsSeen": 14234
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 19895,
+        "pixelsSeen": 12455
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 15918,
+        "pixelsSeen": 5484
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16450,
+        "pixelsSeen": 12392
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16450,
+        "pixelsSeen": 12392
+       }
+      }
+     }
+    },
+    "darkest": {
+     "placePx": [
+      174,
+      87
+     ],
+     "luminance": 0.195621692507239,
+     "rows": {
+      "regular built move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 2753,
+        "pixelsSeen": 387
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 3041,
+        "pixelsSeen": 954
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 3158,
+        "pixelsSeen": 1206
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 3241,
+        "pixelsSeen": 1552
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 3338,
+        "pixelsSeen": 1679
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 3386,
+        "pixelsSeen": 1845
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 3464,
+        "pixelsSeen": 1924
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 3546,
+        "pixelsSeen": 2080
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 3648,
+        "pixelsSeen": 2252
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 3661,
+        "pixelsSeen": 2288
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 3736,
+        "pixelsSeen": 2470
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 3810,
+        "pixelsSeen": 2561
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 3638,
+        "pixelsSeen": 2256
+       }
+      },
+      "regular built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 2920,
+        "pixelsSeen": 1567
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3018,
+        "pixelsSeen": 2282
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 3018,
+        "pixelsSeen": 2282
+       }
+      },
+      "regular code move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 272,
+        "pixelsSeen": 266
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 770,
+        "pixelsSeen": 749
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 1109,
+        "pixelsSeen": 1087
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 1534,
+        "pixelsSeen": 1498
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 1853,
+        "pixelsSeen": 1807
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 2077,
+        "pixelsSeen": 2015
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 2291,
+        "pixelsSeen": 2226
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 2633,
+        "pixelsSeen": 2539
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 2859,
+        "pixelsSeen": 2772
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 3016,
+        "pixelsSeen": 2902
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 3164,
+        "pixelsSeen": 3072
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 3474,
+        "pixelsSeen": 3328
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 2933,
+        "pixelsSeen": 2822
+       }
+      },
+      "elite built move": {
+       "2": {
+        "shiftPx": 0.5515961971560506,
+        "see": 1,
+        "pixels": 13553,
+        "pixelsSeen": 2306
+       },
+       "6": {
+        "shiftPx": -1.582466389464341,
+        "see": 1,
+        "pixels": 14624,
+        "pixelsSeen": 5128
+       },
+       "10": {
+        "shiftPx": 2.401638021207858,
+        "see": 1,
+        "pixels": 15097,
+        "pixelsSeen": 6609
+       },
+       "13": {
+        "shiftPx": -3.585375281514328,
+        "see": 1,
+        "pixels": 15587,
+        "pixelsSeen": 8184
+       },
+       "17": {
+        "shiftPx": 4.688567675826429,
+        "see": 1,
+        "pixels": 16067,
+        "pixelsSeen": 9155
+       },
+       "21": {
+        "shiftPx": -5.538632363125194,
+        "see": 1,
+        "pixels": 16294,
+        "pixelsSeen": 9843
+       },
+       "24": {
+        "shiftPx": 6.329865557857361,
+        "see": 1,
+        "pixels": 16694,
+        "pixelsSeen": 10290
+       },
+       "28": {
+        "shiftPx": -7.722346760184707,
+        "see": 1,
+        "pixels": 17029,
+        "pixelsSeen": 11263
+       },
+       "32": {
+        "shiftPx": 8.825539154496807,
+        "see": 1,
+        "pixels": 17635,
+        "pixelsSeen": 12009
+       },
+       "36": {
+        "shiftPx": -9.49479833678605,
+        "see": 1,
+        "pixels": 17624,
+        "pixelsSeen": 12425
+       },
+       "39": {
+        "shiftPx": 10.286031531518212,
+        "see": 1,
+        "pixels": 18214,
+        "pixelsSeen": 12966
+       },
+       "43": {
+        "shiftPx": -11.859318238855092,
+        "see": 1,
+        "pixels": 18377,
+        "pixelsSeen": 13777
+       },
+       "44": {
+        "shiftPx": -9.067823398086391,
+        "see": 1,
+        "pixels": 17475,
+        "pixelsSeen": 12179
+       }
+      },
+      "five built move": {
+       "2": {
+        "shiftPx": 0.23176900004945003,
+        "see": 1,
+        "pixels": 15157,
+        "pixelsSeen": 2145
+       },
+       "6": {
+        "shiftPx": -0.6649187477887071,
+        "see": 1,
+        "pixels": 16602,
+        "pixelsSeen": 5197
+       },
+       "10": {
+        "shiftPx": 1.0091172591942508,
+        "see": 1,
+        "pixels": 17200,
+        "pixelsSeen": 6743
+       },
+       "13": {
+        "shiftPx": -1.5064985003214248,
+        "see": 1,
+        "pixels": 17778,
+        "pixelsSeen": 8520
+       },
+       "17": {
+        "shiftPx": 1.9700365004203257,
+        "see": 1,
+        "pixels": 18227,
+        "pixelsSeen": 9553
+       },
+       "21": {
+        "shiftPx": -2.327215617260475,
+        "see": 1,
+        "pixels": 18608,
+        "pixelsSeen": 10317
+       },
+       "24": {
+        "shiftPx": 2.6596749911548274,
+        "see": 1,
+        "pixels": 18790,
+        "pixelsSeen": 10812
+       },
+       "28": {
+        "shiftPx": -3.244766000692301,
+        "see": 1,
+        "pixels": 19428,
+        "pixelsSeen": 11734
+       },
+       "32": {
+        "shiftPx": 3.7083040007912,
+        "see": 1,
+        "pixels": 19700,
+        "pixelsSeen": 12480
+       },
+       "36": {
+        "shiftPx": -3.989512486732244,
+        "see": 1,
+        "pixels": 20113,
+        "pixelsSeen": 12767
+       },
+       "39": {
+        "shiftPx": 4.3219718606265936,
+        "see": 1,
+        "pixels": 20240,
+        "pixelsSeen": 13483
+       },
+       "43": {
+        "shiftPx": -4.983033501063178,
+        "see": 1,
+        "pixels": 20895,
+        "pixelsSeen": 14299
+       },
+       "44": {
+        "shiftPx": -3.8101066911542176,
+        "see": 1,
+        "pixels": 19975,
+        "pixelsSeen": 12523
+       }
+      },
+      "five built calm": {
+       "5": {
+        "shiftPx": 0,
+        "see": 0.8333333333333333,
+        "pixels": 15952,
+        "pixelsSeen": 7330
+       },
+       "9": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16505,
+        "pixelsSeen": 12633
+       },
+       "44": {
+        "shiftPx": 0,
+        "see": 0.7,
+        "pixels": 16505,
+        "pixelsSeen": 12633
+       }
+      }
+     }
+    }
+   },
+   "swingPx": 9.305005361689773,
+   "widestPx": 4.983033501063178
+  }
+ },
+ "pairs": 912,
+ "same": 64
+}
