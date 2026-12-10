@@ -2379,9 +2379,25 @@ function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
  * PICK (BALANCE-build.md l.94, LR80, and BALANCE.md l.326 name no speed a thawed body leaves the lane at):
  * a body that stood held inside the lane carries the word `thaw` until it is out of it, and while it
  * carries it its set is no farther in a step than the separation's cap (BALANCE-feel.md l.248,
- * enemy_sep_push_L_s), toward the nearer side. A body never held in the lane is set whole in the one step,
- * as before, so the lane stays open as the ring closes (BALANCE.md l.326, "with a 2 L gap always open").
- * To undo: write no `thaw`, and `shift` is `owed` whole.
+ * enemy_sep_push_L_s), toward the nearer side.
+ * RULED (the lead's en42, Dec 10, 2026): "a body NOT held can also come into the lane at its middle ... if
+ * your measure shows that, it takes the same cure". The measure showed it (the director's bed with a ring
+ * due, three seeds, the knight still and ridden seven ways: a never-held body set as far as 1.19 L in one
+ * step; the lane starts at the knight, so a body beside him is deep in it on the step he rides back past
+ * it, or it walks in over the lane's start, or it ends a card it began there). So the hold carries no body
+ * farther in a step than that cap, held before or not.
+ * PICK (BALANCE.md l.326, "with a 2 L gap always open", and the ruling's "by its own travel, or by a shift
+ * no farther in a step than the cap" together; neither names how the two meet): how deep a body stands in
+ * the lane is how far it is from the lane's nearest edge, one of its two sides or its start at the knight.
+ * After the hold a body stands no deeper than it stood before its step, in the lane as it lies now, less
+ * the cap; one that stood out of the lane before its step stands out of it after. So the lane's edges hold
+ * whole against a body's own walk and the crowd's push of that step (the body does not come in: no set is
+ * seen), and a body found in the lane (the knight rode the lane over it, the weapons knocked it in, its
+ * card or its Freeze ended there) leaves it by the cap a step, toward the edge it is nearest: its side,
+ * or back over the lane's start. Where the knight rides across the lane's bearing faster than the cap,
+ * the bodies on the side he rides at give way at the cap and stand for a while inside the lane's edge.
+ * The word `thaw` changes no set now; it stands for the readers that ask it and goes when the body is out.
+ * To undo: `was` is 0 for a body that carries no `thaw` (it is set out whole, as before).
  */
 function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   const half = ctx.data.number('ev_ring_gap_L') / 2;
@@ -2390,11 +2406,12 @@ function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
   for (const e of bodies) {
     const ai = aiOf(e);
     if (ai.gap !== 1 || ai.st !== 'move') continue;
+    const need = half + e.radius;
     const rx = e.pos.x - rider.x;
     const ry = e.pos.y - rider.y;
+    const ahead = rx * ai.gx + ry * ai.gy;
     const lat = ry * ai.gx - rx * ai.gy;
-    const need = half + e.radius;
-    if (rx * ai.gx + ry * ai.gy <= 0 || lat >= need || lat <= -need) {
+    if (ahead <= 0 || lat >= need || lat <= -need) {
       // Out of the lane: a thawed body is as any other from here.
       if (ai.thaw !== undefined) delete ai.thaw;
       continue;
@@ -2403,12 +2420,27 @@ function holdGap(state: State, ctx: Ctx, bodies: Enemy[], tick: number): void {
       ai.thaw = 1;
       continue;
     }
-    // On the very middle the body's own side decides: the sign of a zero is never read.
-    const owed = (lat > 0 || (lat === 0 && ai.side > 0) ? need : -need) - lat;
-    const shift = ai.thaw === 1 ? Math.max(-most, Math.min(most, owed)) : owed;
-    if (shift === owed && ai.thaw !== undefined) delete ai.thaw;
-    e.pos = { x: e.pos.x - ai.gy * shift, y: e.pos.y + ai.gx * shift };
+    // How deep it stands, and how deep the place it stood on before its step lies (`prev`, the top of its
+    // tick: begin), in the lane as it lies now.
+    const aside = need - (lat < 0 ? -lat : lat);
+    const deep = Math.min(aside, ahead);
+    const shift = deep - Math.max(0, laneDepth(e.prev, rider, ai, need) - most);
+    if (!(shift > 0)) continue;
+    if (aside <= ahead) {
+      // To its side; on the very middle the body's own side decides: the sign of a zero is never read.
+      const to = lat > 0 || (lat === 0 && ai.side > 0) ? shift : -shift;
+      e.pos = { x: e.pos.x - ai.gy * to, y: e.pos.y + ai.gx * to };
+    } else e.pos = { x: e.pos.x - ai.gx * shift, y: e.pos.y - ai.gy * shift };
+    if (shift === deep && ai.thaw !== undefined) delete ai.thaw;
   }
+}
+
+/** How deep a place of a body lies in a ring's open lane: how far from the lane's nearest edge, a side or its start at the knight; 0 out of it. */
+function laneDepth(at: Vec, rider: Vec, ai: Ai, need: number): number {
+  const rx = at.x - rider.x;
+  const ry = at.y - rider.y;
+  const lat = ry * ai.gx - rx * ai.gy;
+  return Math.max(0, Math.min(need - (lat < 0 ? -lat : lat), rx * ai.gx + ry * ai.gy));
 }
 
 /**

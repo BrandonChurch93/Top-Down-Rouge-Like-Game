@@ -390,11 +390,14 @@ function leaves(bed: Bed, need: number, off: () => number): number {
 }
 
 describe('the hold of a ring\'s open lane moves no frozen body (BALANCE-build.md l.94, LR80; BALANCE.md l.326; the lead\'s ruling of Dec 10, 2026, 1:57 PM MT)', () => {
-  it('the set-up bites, and the lane stays open: a ring\'s body in pursuit that was never held and stands in the lane is set at its nearer side in the one step', { timeout: RIDE_LIMIT_MS }, () => {
+  // TURNED by the enemies' builder at the join (the lead's en42 of Dec 10, 2026: a body not held that stands
+  // in the lane "takes the same cure"; ./ring-lane-cap.test.ts): it was "set at its nearer side in the one
+  // step" before.
+  it('the set-up bites, and the lane opens: a ring\'s body in pursuit that was never held and stands in the lane leaves to its nearer side, no farther a step than the cap', { timeout: RIDE_LIMIT_MS }, () => {
     const bed = makeBed();
     const { e, need, off } = inLane(bed);
     expect(Math.abs(off())).toBeLessThan(need);
-    bed.step();
+    leaves(bed, need, off);
     expect(off()).toBeGreaterThan(need - ROUND);
     expect(e.gone).toBe(false);
   });
