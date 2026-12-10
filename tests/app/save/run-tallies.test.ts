@@ -1,0 +1,140 @@
+// THE RIDE'S RECORD CARRIES WHAT THE PAGE COUNTED OF IT (OWED O354, the save's half; game-plan/
+// GAME-PLAN-exact-rules.md l.99, G4: "Enemy types recorded in the Bestiary add one slain count per true
+// kill"; l.125, H4: a ride resumed is the ride that was saved; l.127, H5). The rules' state holds no kill by
+// body (src/sim/contract/types.ts, `Stats`), so a ride closed and taken up again would settle without the
+// kills of before; the page's count is kept beside the state, in the record's wrapper (src/app/save/
+// run-save.ts), and read back with it.
+// No number of the game is typed here: the bodies are the first the data's Bestiary names, the counts a
+// test's own.
+import '../../ui/fit/limit-loop';
+import { describe, expect, it } from 'vitest';
+import { createSaves, knownIds, readRun, runBody } from '../../../src/app/save/index';
+import type { RideTallies, RunRead, Saves } from '../../../src/app/save/index';
+import { lastingStore, newRide, planRules } from './kit';
+
+const rules = planRules();
+const [BODY, OTHER] = [...knownIds().bestiary] as [string, string];
+/** A count of this file's own. */
+const tallies = (): RideTallies => ({ slain: { [BODY]: 3, [OTHER]: 1 } });
+const NONE: RideTallies = { slain: {} };
+
+function ready(read: RunRead): Extract<RunRead, { kind: 'ready' }> {
+  if (read.kind !== 'ready') throw new Error(`The store offers no ride to take up: ${read.kind}.`);
+  return read;
+}
+async function begun(door: ReturnType<ReturnType<typeof lastingStore>['door']>): Promise<{ saves: Saves; sim: ReturnType<typeof newRide> }> {
+  const saves = createSaves({ door, rules });
+  await saves.open();
+  const sim = newRide();
+  await saves.beginRun(sim.saved());
+  return { saves, sim };
+}
+async function again(store: ReturnType<typeof lastingStore>): Promise<Saves> {
+  const saves = createSaves({ door: store.door(), rules });
+  await saves.open();
+  return saves;
+}
+
+describe('the ride\'s record carries the page\'s count of the ride', () => {
+  it('the bodies of this file are two of the Bestiary', () => {
+    expect(typeof BODY).toBe('string');
+    expect(typeof OTHER).toBe('string');
+    expect(BODY).not.toBe(OTHER);
+  });
+
+  it('a ride begun holds no count, and its record names none', async () => {
+    const store = lastingStore();
+    const { saves } = await begun(store.door());
+    expect(ready(saves.run()).tallies).toEqual(NONE);
+    expect([...store.kept.values()].some((text) => text.includes('"tallies"')), 'no key where nothing is counted').toBe(false);
+    expect(ready((await again(store)).run()).tallies).toEqual(NONE);
+  });
+
+  it('a count told with nothing in it writes no key either', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(NONE);
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect([...store.kept.values()].some((text) => text.includes('"tallies"'))).toBe(false);
+    expect(ready(saves.run()).tallies).toEqual(NONE);
+  });
+
+  it('a count told is written by the next checkpoint, and a page opened again on the store reads it', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(tallies());
+    expect(ready(saves.run()).tallies, 'told, not yet written: the store holds the record as it stood').toEqual(NONE);
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready(saves.run()).tallies).toEqual(tallies());
+    expect(ready((await again(store)).run()).tallies).toEqual(tallies());
+  });
+
+  it('the hiding\'s write carries it too', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(tallies());
+    await saves.leave(sim.saved(), 'background');
+    expect(ready((await again(store)).run()).tallies).toEqual(tallies());
+  });
+
+  it('the count handed is the save\'s own: what the page counts on after does not move the record', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    const told = tallies();
+    saves.counted(told);
+    told.slain[BODY]! += 1;
+    await saves.checkpoint(sim.saved(), 'pause');
+    expect(ready(saves.run()).tallies).toEqual(tallies());
+    const read = ready(saves.run());
+    read.tallies.slain[BODY]! += 1;
+    expect(ready(saves.run()).tallies, 'and what is read is the reader\'s own').toEqual(tallies());
+  });
+
+  it('a page opened again on the store keeps the record\'s count through its own writes until it tells another', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(tallies());
+    await saves.checkpoint(sim.saved(), 'pause');
+    const next = await again(store);
+    await next.checkpoint(ready(next.run()).state, 'background');
+    expect(ready(next.run()).why).toBe('background');
+    expect(ready(next.run()).tallies).toEqual(tallies());
+    next.counted(NONE);
+    await next.checkpoint(ready(next.run()).state, 'pause');
+    expect(ready((await again(store)).run()).tallies).toEqual(NONE);
+  });
+
+  it('the next ride begins with no count, discarded first or begun over the ride under way', async () => {
+    const store = lastingStore();
+    const { saves, sim } = await begun(store.door());
+    saves.counted(tallies());
+    await saves.checkpoint(sim.saved(), 'pause');
+    const over = newRide();
+    await saves.beginRun(over.saved());
+    await saves.checkpoint(over.saved(), 'pause');
+    expect(ready(saves.run()).tallies, 'begun over the ride under way').toEqual(NONE);
+    saves.counted(tallies());
+    await saves.checkpoint(over.saved(), 'pause');
+    await saves.discardRun();
+    const next = newRide();
+    await saves.beginRun(next.saved());
+    await saves.checkpoint(next.saved(), 'pause');
+    expect(ready(saves.run()).tallies).toEqual(NONE);
+  });
+
+  it('a record of before this key reads as a ride with no count', () => {
+    const body = runBody('ride', 'pause', newRide().saved(), rules);
+    expect(body.includes('"tallies"')).toBe(false);
+    expect(ready(readRun(body, rules)).tallies).toEqual(NONE);
+  });
+
+  it('H9 l.135: a count that is no table of whole counts is a record that does not read whole: refused and kept', () => {
+    const state = newRide().saved();
+    const whole = JSON.parse(runBody('ride', 'pause', state, rules, tallies())) as Record<string, unknown>;
+    expect(ready(readRun(JSON.stringify(whole), rules)).tallies).toEqual(tallies());
+    for (const bad of [null, [], 'many', { slain: null }, { slain: [] }, { slain: { [BODY]: -1 } }, { slain: { [BODY]: 1 / 2 } }, { slain: { [BODY]: 'one' } }, { slain: { [BODY]: 0 } }, {}]) {
+      const read = readRun(JSON.stringify({ ...whole, tallies: bad }), rules);
+      expect(read.kind, JSON.stringify(bad)).toBe('corrupt');
+    }
+  });
+});
