@@ -1,0 +1,76 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 1 failed) 7106ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is three of the lead's four, and neither the lock's cut, the elite's arrow, the chest's bare ribbon, the plain rule nor the card's ribbon, each with his ruling, what proves it undrawn and what takes it off the list 9ms
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 879ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 17ms
+     ✓ no file of code under src names one of them by its whole name 148ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5174ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 0ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 41ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 823ms
+     ✓ on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 11ms
+ ❯ tests/world/kit/ui_kit.hands.test.ts (8 tests | 1 failed) 9288ms
+   ❯ the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) (8)
+     ✓ builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved 4ms
+     ✓ each row says what the hand's own record says of the picture: its size, its ends or its slices 1ms
+     ✓ THE SWAP: the panel's frame drawn anew stands under the ONE row panel.frame, in the place of the record's faulty picture, which leaves the pack; what lies behind it is the record's row's own 2ms
+     ✓ the plain rule is of the arm's take; the card's ribbon stands in the place of the record's own picture of that name, a fault, and has a measured face 0ms
+     × NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride's screen waits for and that stays let go stands on the list and in the table of a ride's base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list 7ms
+     ✓ the records of the hands whose scripts read an approved picture name it, each by a path of its own 1ms
+     ✓ each hand's own script that reads the kit's files alone finds his picture what it makes now, where python3 with Pillow answers 1618ms
+     ✓ each hand's own script that reads an approved picture finds his picture what it makes now, where python3 with Pillow answers and the tree holds that picture 7651ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) > NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride's screen waits for and that stays let go stands on the list and in the table of a ride's base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list
+AssertionError: ribbon.card: expected { …(3) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "by": "the rule of this list (the lead's ruling of Dec 7, 2026, 1:33 PM MT (\"A: YES, by the hold menus, your pick: rows and files stay\"), and the kit builder's mending of 1:39 PM MT (five pictures)), kept for rows that came after it: the lead's word of Dec 9, 2026, 4:26 PM MT, \"each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET\"",
+  "proof": "a card of the Level up hand says its state on pill.dark.plain (the carried layouts of level_up); no row of the register names this one and no file of code under src does",
+  "until": "the composer lays a card's state tag as this picture",
+}
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts:166:30
+    164|         // of a ride's base holds its file once, as a picture of the b…
+    165|         expect(ofARide, name).toBe(true);
+    166|         expect(notYet, name).toBeUndefined();
+       |                              ^
+    167|         expect(row.hold, name).toBe(HOLDS[0]);
+    168|         expect(named.length, name).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is three of the lead's four, and neither the lock's cut, the elite's arrow, the chest's bare ribbon, the plain rule nor the card's ribbon, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: expected [ 'icon.chevrons.danger', …(3) ] to deeply equal [ 'icon.chevrons.danger', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "icon.chevrons.danger",
+    "light.ray.not_approved",
+    "plate.boss_name.tall",
++   "ribbon.card",
+  ]
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:105:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 16 passed (18)
+   Start at  05:21:56
+   Duration  12.57s (tests 73%, import 27%, transform 1%)
+
