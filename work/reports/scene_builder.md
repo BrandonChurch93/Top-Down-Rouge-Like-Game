@@ -4,6 +4,24 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE CENSER HAULED BACK ALONG THE LANE OF SNAG THE CHAIN IS LISTED (Land 8's builder's ask of 4:08 PM MT; written Dec 10, 2026, 4:27 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 1df18939b8b8f7a77ccf2b1dea05302d44c4a2ae (main reads caf5e0f39584da7758476ae93e2bed3e05424660; not merged under, the lead's sc186).
+RED 5ab1d560e88cbfcc268cc37fd07dbf707b583ea1, CURE f98e2134a56c1a003c5d359b4a08baf2a9d037ea.
+
+- THE ASK. Land 8's builder, by the lead's ld8ae as he quotes it (STATED): "the censer's own picture travels back along it over the leading band (a stand-in until Land 8's pictures come)". Who lists it: the scene. Who paints it: the effects' painter.
+- THE PLAN. game-plan/boss-cards/LA8-dawnreach-terrace.md l.112, l.113.
+- THE HAZARD'S FORM. STATED by Land 8's builder at his f6ac300dbbda9c3092c9112135fbb4a942895dea (agent/land-8-haul-look, not on main), MEASURED by him on 132 live ticks of a lane 7 L long: the attack is the signature's name; `mark` is of kind lane, the lane's box said from its far end toward him; told, the shape is the whole lane; live, the leading band, its half-length vector toward him, cut at the far end on the first ticks; a snag clears it while told. READ by me: tests/sim/boss/bombardier-la8.test.ts of that sha, by git show; his tree not merged, not run.
+- THE CURE. src/scenes/level/kegs.ts l.81 to l.99 (the picks), l.175 (HAUL_BOSS), l.187 (the name from bossSignature), l.216 (KegRoll.lies); src/scenes/level/model.ts l.4530.
+- PICK 1: the same item as the Fuse Roll's rolling keg (kind burst, look keg_roll), at the band's leading edge, headed toward him. Reason: the censer's picture is the picture of what bowled down that lane; the effects' painter names nothing new and one picture of Land 8 takes both. To undo: a look of its own in model.ts, layRoll.
+- PICK 2: told, it lies at the lane's far end, `flown` 0. Reason: l.112 has the censer there with the chain to it while the lane refills. The Fuse Roll's keg is not listed while told, as before. To undo: kegs.ts l.216, `lies` false.
+- PICK 3: listed only where a painter of the look answers, as the rolling keg is; no stand-in of the scene's own. Reason: the keg's painter is the stand-in until Land 8's pictures come.
+- MEASURED: tests/scenes/level/haul-censer.test.ts RED 3 of 4 fail (the control of the Censer Bowl's own lane, l.201, passes); CURE 4 of 4. tests/scenes/level with tests/sim/integration/hand-lift-ride.test.ts and tests/world/effects/kegs.test.ts: 276 of 276 files, 1622 passed, 3 skipped. This run holds the folder after tests/scenes/level/coming.test.ts moved in fb545859 too. npx tsc --noEmit -p . 0 on RED and on CURE.
+- NOT RUN: the whole test list, the pipeline, the pictures (a narrowed seat); Land 8's builder's tree; a ride of the real rules with the haul (on my base src/sim/boss/bombardier-la8.ts l.33 to l.35 asks no mark of the role, so the haul-back prints no lane's box there and gives no item).
+- src/data/MANIFEST.json: not moved. Stored rides: none moved. Stored pictures: none on this base (STATED by the reading above: no haul-back prints a lane's box before f6ac300d); with f6ac300d landed, a picture taken in the Smoke-Chain Bearer's fight during a haul-back gains the item.
+- NOT BUILT: the chain (l.112, "a thin dark line from his hand to the censer"). Whose it is: UNKNOWN to me; not asked.
+- WHAT A PLAYER SEES, once f6ac300d is on main: after the Censer Bowl bursts, the censer lies at the lane's far end while the lane refills, then runs back along the lane toward the Bearer at the front of the band that hurts. With a snag it is gone with the lane.
+
 ## AN ELITE'S CUE IS LISTED FROM WHERE THE RULES LAY HIM (the enemies' builder's line of 3:34 PM MT; the lead's sc185; written Dec 10, 2026, 3:57 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 0830875c61e560b0bde78a1238a2216d1c24a2c1.
