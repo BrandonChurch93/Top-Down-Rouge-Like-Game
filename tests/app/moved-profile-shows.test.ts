@@ -13,18 +13,25 @@
 import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
 import { NOTICE_DEED } from '../../src/app/trouble';
 import { settingRules } from '../../src/app/save/index';
 import { OFFERS, press as pressNotice } from '../../src/ui/binders/save_notices';
-import { quietField, SEED, windowOf } from './helpers';
+import { composed, quietField, SEED, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
-import { browser, openPage } from './save/web';
+import { browser, openPage, until } from './save/web';
 
 /** The storage banner's Retry save, as the notices' own reducer answers it on the Title. */
 const RETRY = OFFERS.storage.filter((id) => {
   const step = pressNotice({ trouble: 'storage', ground: 'title' }, id);
   return step !== null && step.kind === 'deed' && step.deed.type === NOTICE_DEED.retry;
 })[0]!;
+/** The other tab's Take over, as the notices' own reducer answers it. */
+const TAKE_OVER = OFFERS.other_tab.filter((id) => {
+  const step = pressNotice({ trouble: 'other_tab', ground: 'title' }, id);
+  return step !== null && step.kind === 'deed' && step.deed.type === NOTICE_DEED.takeOver;
+})[0]!;
+const live = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
 /** A switch of the account, the first the save's rules name. */
 const SWITCH = settingRules().find((rule) => rule.portable && typeof rule.initial === 'boolean')!.name;
 /** The made wallets, the test's own: stored first, stored by the other page meanwhile. */
@@ -58,5 +65,37 @@ describe('a Retry that finds the stored profile changed while the page could not
     expect(reader.store.setting(SWITCH)).not.toBe(held);
     expect(core.store.setting(SWITCH), 'the page shows the stored switch').toBe(reader.store.setting(SWITCH));
     expect(core.store.settings()).toEqual(reader.store.settings());
+  });
+
+  // MEASURED on a built page by the tools builder (Dec 10, 2026, 4:02 PM MT): with the other tab still open
+  // the Retry left "Progress cannot be saved" and no Take over.
+  it('the same where the page that changed the profile is still open: the page says the other tab has the profile, Take over is live, and its settings are the stored profile\'s', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    const stored = b.saves.setting(SWITCH);
+    expect((await b.saves.setSetting(SWITCH, stored !== true)).saved).toBe(false);
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves: b.saves, modules: quietField });
+    const held = core.store.setting(SWITCH);
+    const c = await openPage(store.door(), web.tab());
+    expect((await c.saves.changeAccount((draft) => { draft.gold = MEANWHILE; })).saved).toBe(true);
+    door.failWrites = false;
+    expect(live(core)).toContain(RETRY);
+    expect(core.act(RETRY), 'the press is taken').toBe('screen');
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'held' });
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(live(core), 'Retry save is no offer of a page that reads only').not.toContain(RETRY);
+    expect(live(core)).toContain(TAKE_OVER);
+    const reader = createCore({ window: windowOf('wide'), seed: SEED, saves: (await openPage(store.door(), web.tab())).saves, modules: quietField });
+    expect(reader.store.setting(SWITCH)).not.toBe(held);
+    expect(core.store.settings()).toEqual(reader.store.settings());
+    // The return: Take over, answered by the page that writes.
+    expect(core.act(TAKE_OVER)).toBe('screen');
+    await until(() => b.saves.status() === 'saved', 'the page takes the profile over');
+    expect(c.saves.status()).toBe('elsewhere');
+    expect(b.saves.account().gold).toBe(MEANWHILE);
   });
 });
