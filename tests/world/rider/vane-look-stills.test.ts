@@ -24,11 +24,12 @@ const MOST_BYTES = 3_000_000;
 const ONE_LEVEL = 1;
 
 interface Clip { name: string; guard: string; card: string; keys: string[]; maybe?: string[] }
-interface Said { was: string; clips: Clip[] }
+interface Covered { window: string; clip: string; say: string }
+interface Said { was: string; clips: Clip[]; covered?: Covered[] }
 interface Still { key: string; cured: boolean; tick: number; keyFirstTick: number; pxOfTheCellThatDiffer: number; pxOfTheCell: number; mostLevelsApart: number; files: [string, string] }
 interface Window { width: number; height: number; clips: { clip: string; stills: Still[] }[] }
 interface Sheet { file: string; bytes: number; percent: number; holds: [string, string, string[]][] }
-interface Rec { was: string; cured: string[]; notStilled: Record<string, string[]>; windows: Record<string, Window>; sheets: Sheet[] }
+interface Rec { was: string; cured: string[]; covered: Covered[]; notStilled: Record<string, string[]>; windows: Record<string, Window>; sheets: Sheet[] }
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(DIR, name), 'utf8')) as T;
 const said = read<Said>('look-stills.json');
@@ -101,6 +102,16 @@ describe('Castellan Vane, the keys of the look rows in the game\'s own stills', 
       const lacking = named().filter((k) => !stilled.includes(k));
       expect([...(r.notStilled[w] ?? [])].sort(), w).toEqual(lacking);
       for (const k of lacking) expect(maybe, `${w}: ${k}`).toContain(k);
+    }
+  });
+
+  it('what the painter saw standing in front of him is said of a window and a clip of the record, and the sheets carry it', () => {
+    const r = record();
+    expect(r.covered).toEqual(said.covered ?? []);
+    for (const c of r.covered) {
+      expect(Object.keys(r.windows), c.say).toContain(c.window);
+      expect(r.windows[c.window]!.clips.map((x) => x.clip), c.say).toContain(c.clip);
+      expect(c.say.length).toBeGreaterThan(0);
     }
   });
 

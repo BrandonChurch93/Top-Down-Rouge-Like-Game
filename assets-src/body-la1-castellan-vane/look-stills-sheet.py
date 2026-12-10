@@ -143,13 +143,15 @@ def main():
         title_l = LS.wrap(probe, title, f_t, wide - 2 * M)
         says_l = [l for para in says for l in LS.wrap(probe, para, f_b, wide - 2 * M) + ['']]
         foot_l = [l for para in foot for l in LS.wrap(probe, para, f_s, wide - 2 * M)]
-        high = M + len(title_l) * 38 + 8 + len(says_l) * 24 + sum(26 + b[1].height + GAP for b in blocks) + len(foot_l) * 20 + M
+        labels = [LS.wrap(probe, b[0], f_h, wide - 2 * M) for b in blocks]          # a label may carry what the painter saw: it is wrapped
+        high = M + len(title_l) * 38 + 8 + len(says_l) * 24 + sum(26 * len(labels[i]) + b[1].height + GAP for i, b in enumerate(blocks)) + len(foot_l) * 20 + M
         s = Image.new('RGB', (wide, high), DARK); d = ImageDraw.Draw(s); y = M
         for l in title_l: d.text((M, y), l, font=f_t, fill=(255, 255, 255)); y += 38
         y += 8
         for l in says_l: d.text((M, y), l, font=f_b, fill=(232, 232, 232)); y += 24
-        for label, pic in blocks:
-            d.text((M, y), label, font=f_h, fill=(255, 214, 120)); s.paste(pic, (M, y + 26)); y += 26 + pic.height + GAP
+        for i, (label, pic) in enumerate(blocks):
+            for l in labels[i]: d.text((M, y), l, font=f_h, fill=(255, 214, 120)); y += 26
+            s.paste(pic, (M, y)); y += pic.height + GAP
         for l in foot_l: d.text((M, y), l, font=f_s, fill=(210, 210, 210)); y += 20
         return s
 
@@ -161,6 +163,10 @@ def main():
             s.paste(c.resize((c.width * times, c.height * times), Image.NEAREST), (x, (high_of - c.height) * times)); x += c.width * times + GUT
         return s
 
+    covered = trial.get('covered', [])
+    for c in covered:
+        if c['window'] not in WINDOWS or c['clip'] not in [x['name'] for x in trial['clips']]: stop(f"`covered` names {c['window']}, {c['clip']}")
+    record['covered'] = covered
     per_window = {}
     for window, wword in WINDOWS.items():
         rides = {}
@@ -244,7 +250,7 @@ def main():
     def blocks_of(group, times):
         bl = []
         for wword, (clip, keys, cells, facts) in group:
-            names = ', '.join(word(k) for k in keys)
+            names = ', '.join(word(k) for k in keys) + ''.join('. ' + c['say'] for c in covered if WINDOWS[c['window']] == wword and c['clip'] == clip['name'])
             smooth = ', no smoothing' if times > 1 else ''
             bl.append((f"{wword.capitalize()}: {clip['name']}, AS THEY WERE, {times * 100} percent{smooth}: {names}", strip(cells['was'], times)))
             bl.append((f"{wword.capitalize()}: {clip['name']}, AS CUT, {times * 100} percent{smooth}: {names}", strip(cells['cut'], times)))

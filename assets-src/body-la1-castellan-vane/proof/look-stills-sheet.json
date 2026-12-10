@@ -1,0 +1,831 @@
+{
+ "made_by": "look-stills-sheet.py",
+ "stillsBy": "clip-stills.mjs",
+ "clipsOf": "look-stills.json",
+ "was": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "tree": "504b9edd",
+ "cured": [
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4",
+  "p2-v6-strike-1",
+  "p2-v6-tell-2",
+  "p3-v2-recopen-1",
+  "p3-v2-tell-1"
+ ],
+ "notStilled": {
+  "wide": [
+   "p3-v2-recopen-1"
+  ],
+  "phoneUpright": [
+   "p3-v2-recopen-1"
+  ]
+ },
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the sweep's tell",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "cured": false,
+       "tick": 60903,
+       "keyFirstTick": 60903,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        319.68
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        891,
+        155,
+        1025,
+        348
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 25862,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-1-1-p1-guard-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-1-1-p1-guard-1.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-1",
+       "cured": true,
+       "tick": 60741,
+       "keyFirstTick": 60741,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        319.68
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        858,
+        130,
+        1008,
+        348
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 3910,
+       "pxOfTheCell": 32700,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 214,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-1-2-p1-v1-tell-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-1-2-p1-v1-tell-1.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-2",
+       "cured": true,
+       "tick": 60761,
+       "keyFirstTick": 60761,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        319.68
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        832,
+        186,
+        1019,
+        348
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 2803,
+       "pxOfTheCell": 30294,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 185,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-1-3-p1-v1-tell-2.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-1-3-p1-v1-tell-2.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-3",
+       "cured": true,
+       "tick": 60781,
+       "keyFirstTick": 60781,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        319.68
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        806,
+        169,
+        1009,
+        348
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 3898,
+       "pxOfTheCell": 36337,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 197,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-1-4-p1-v1-tell-3.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-1-4-p1-v1-tell-3.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-4",
+       "cured": true,
+       "tick": 60801,
+       "keyFirstTick": 60801,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        319.68
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        790,
+        193,
+        1018,
+        348
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 3401,
+       "pxOfTheCell": 35340,
+       "pxOutsideTheCellThatDiffer": 2,
+       "mostLevelsApart": 193,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-1-5-p1-v1-tell-4.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-1-5-p1-v1-tell-4.png"
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "Phase II, the Banner",
+     "stills": [
+      {
+       "key": "p2-guard-1",
+       "cured": false,
+       "tick": 66209,
+       "keyFirstTick": 66209,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        893,
+        146,
+        1047,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 26026,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-2-1-p2-guard-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-2-1-p2-guard-1.png"
+       ]
+      },
+      {
+       "key": "p2-v6-tell-2",
+       "cured": true,
+       "tick": 66088,
+       "keyFirstTick": 66088,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        896,
+        110,
+        1022,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 9322,
+       "pxOfTheCell": 25830,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 225,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-2-2-p2-v6-tell-2.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-2-2-p2-v6-tell-2.png"
+       ]
+      },
+      {
+       "key": "p2-v6-strike-1",
+       "cured": true,
+       "tick": 66136,
+       "keyFirstTick": 66136,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "strike",
+       "cell": [
+        863,
+        54,
+        1029,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 12375,
+       "pxOfTheCell": 43326,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 245,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-2-3-p2-v6-strike-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-2-3-p2-v6-strike-1.png"
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "tick": 71587,
+       "keyFirstTick": 71587,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        902,
+        171,
+        1030,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 18432,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-3-1-p3-guard-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-3-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-tell-1",
+       "cured": true,
+       "tick": 71455,
+       "keyFirstTick": 71455,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        960,
+        286.4
+       ],
+       "pxPerL": 64,
+       "zoom": 1.25,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        916,
+        152,
+        1031,
+        315
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 6075,
+       "pxOfTheCell": 18745,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 218,
+       "files": [
+        "out/work/bodies-q4/look/was-wide/clip-wide-3-2-p3-v2-tell-1.png",
+        "out/work/bodies-q4/look/cut-wide/clip-wide-3-2-p3-v2-tell-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "clips": [
+    {
+     "clip": "Phase I, the sweep's tell",
+     "stills": [
+      {
+       "key": "p1-guard-1",
+       "cured": false,
+       "tick": 62638,
+       "keyFirstTick": 62638,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        845.02
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "approach",
+       "cell": [
+        485,
+        597,
+        688,
+        888
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 59073,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-1-1-p1-guard-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-1-1-p1-guard-1.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-1",
+       "cured": true,
+       "tick": 62652,
+       "keyFirstTick": 62652,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        985.18
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        435,
+        700,
+        662,
+        1029
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 8936,
+       "pxOfTheCell": 74683,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 213,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-1-2-p1-v1-tell-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-1-2-p1-v1-tell-1.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-2",
+       "cured": true,
+       "tick": 62672,
+       "keyFirstTick": 62672,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1113.77
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        396,
+        913,
+        678,
+        1157
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 7004,
+       "pxOfTheCell": 68808,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 209,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-1-3-p1-v1-tell-2.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-1-3-p1-v1-tell-2.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-3",
+       "cured": true,
+       "tick": 62692,
+       "keyFirstTick": 62692,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1102.82
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        358,
+        876,
+        664,
+        1146
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 9010,
+       "pxOfTheCell": 82620,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 213,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-1-4-p1-v1-tell-3.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-1-4-p1-v1-tell-3.png"
+       ]
+      },
+      {
+       "key": "p1-v1-tell-4",
+       "cured": true,
+       "tick": 62712,
+       "keyFirstTick": 62712,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1098.07
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        333,
+        907,
+        677,
+        1141
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 8653,
+       "pxOfTheCell": 80496,
+       "pxOutsideTheCellThatDiffer": 9,
+       "mostLevelsApart": 200,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-1-5-p1-v1-tell-4.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-1-5-p1-v1-tell-4.png"
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "Phase II, the Banner",
+     "stills": [
+      {
+       "key": "p2-guard-1",
+       "cured": false,
+       "tick": 70117,
+       "keyFirstTick": 70117,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1097.16
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        489,
+        885,
+        720,
+        1141
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 59136,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-2-1-p2-guard-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-2-1-p2-guard-1.png"
+       ]
+      },
+      {
+       "key": "p2-v6-tell-2",
+       "cured": true,
+       "tick": 69996,
+       "keyFirstTick": 69996,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1097.16
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        493,
+        831,
+        683,
+        1141
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 21297,
+       "pxOfTheCell": 58900,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 244,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-2-2-p2-v6-tell-2.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-2-2-p2-v6-tell-2.png"
+       ]
+      },
+      {
+       "key": "p2-v6-strike-1",
+       "cured": true,
+       "tick": 70044,
+       "keyFirstTick": 70044,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1097.16
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "strike",
+       "cell": [
+        444,
+        747,
+        693,
+        1141
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 28246,
+       "pxOfTheCell": 98106,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 224,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-2-3-p2-v6-strike-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-2-3-p2-v6-strike-1.png"
+       ]
+      }
+     ]
+    },
+    {
+     "clip": "Phase III, the thrust",
+     "stills": [
+      {
+       "key": "p3-guard-1",
+       "cured": false,
+       "tick": 77670,
+       "keyFirstTick": 77670,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1274.58
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "recovery",
+       "cell": [
+        502,
+        1101,
+        695,
+        1318
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 0,
+       "pxOfTheCell": 41881,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 1,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-3-1-p3-guard-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-3-1-p3-guard-1.png"
+       ]
+      },
+      {
+       "key": "p3-v2-tell-1",
+       "cured": true,
+       "tick": 77538,
+       "keyFirstTick": 77538,
+       "ticksPassedForAFlash": 0,
+       "feetPx": [
+        589.5,
+        1305.21
+       ],
+       "pxPerL": 96.442,
+       "zoom": 1,
+       "facing": 1,
+       "state": "tell",
+       "cell": [
+        523,
+        1103,
+        697,
+        1349
+       ],
+       "cellMeetsTheWindowsEdge": false,
+       "pxOfTheCellThatDiffer": 6586,
+       "pxOfTheCell": 42804,
+       "pxOutsideTheCellThatDiffer": 0,
+       "mostLevelsApart": 194,
+       "files": [
+        "out/work/bodies-q4/look/was-phoneUpright/clip-phoneUpright-3-2-p3-v2-tell-1.png",
+        "out/work/bodies-q4/look/cut-phoneUpright/clip-phoneUpright-3-2-p3-v2-tell-1.png"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, every clip, wide window and upright phone at 100 percent - 1500x4472.jpg",
+   "bytes": 1537244,
+   "percent": 100,
+   "holds": [
+    [
+     "wide",
+     "Phase I, the sweep's tell",
+     [
+      "p1-guard-1",
+      "p1-v1-tell-1",
+      "p1-v1-tell-2",
+      "p1-v1-tell-3",
+      "p1-v1-tell-4"
+     ]
+    ],
+    [
+     "wide",
+     "Phase II, the Banner",
+     [
+      "p2-guard-1",
+      "p2-v6-tell-2",
+      "p2-v6-strike-1"
+     ]
+    ],
+    [
+     "wide",
+     "Phase III, the thrust",
+     [
+      "p3-guard-1",
+      "p3-v2-tell-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase I, the sweep's tell",
+     [
+      "p1-guard-1",
+      "p1-v1-tell-1",
+      "p1-v1-tell-2",
+      "p1-v1-tell-3",
+      "p1-v1-tell-4"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase II, the Banner",
+     [
+      "p2-guard-1",
+      "p2-v6-tell-2",
+      "p2-v6-strike-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase III, the thrust",
+     [
+      "p3-guard-1",
+      "p3-v2-tell-1"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase I, the sweep's tell, wide window at 300 percent - 2786x1792.jpg",
+   "bytes": 1472890,
+   "percent": 300,
+   "holds": [
+    [
+     "wide",
+     "Phase I, the sweep's tell",
+     [
+      "p1-guard-1",
+      "p1-v1-tell-1",
+      "p1-v1-tell-2",
+      "p1-v1-tell-3",
+      "p1-v1-tell-4"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase I, the sweep's tell, upright phone at 300 percent - 4166x2396.jpg",
+   "bytes": 2434130,
+   "percent": 300,
+   "holds": [
+    [
+     "phoneUpright",
+     "Phase I, the sweep's tell",
+     [
+      "p1-guard-1",
+      "p1-v1-tell-1",
+      "p1-v1-tell-2",
+      "p1-v1-tell-3",
+      "p1-v1-tell-4"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase II, the Banner, wide window and upright phone at 300 percent - 2078x4594.jpg",
+   "bytes": 2337175,
+   "percent": 300,
+   "holds": [
+    [
+     "wide",
+     "Phase II, the Banner",
+     [
+      "p2-guard-1",
+      "p2-v6-tell-2",
+      "p2-v6-strike-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase II, the Banner",
+     [
+      "p2-guard-1",
+      "p2-v6-tell-2",
+      "p2-v6-strike-1"
+     ]
+    ]
+   ]
+  },
+  {
+   "file": "Dusk Knight - Castellan Vane, the keys of the look rows as they were and as cut, the game's own stills, Phase III, the thrust, wide window and upright phone at 300 percent - 1500x3352.jpg",
+   "bytes": 1160363,
+   "percent": 300,
+   "holds": [
+    [
+     "wide",
+     "Phase III, the thrust",
+     [
+      "p3-guard-1",
+      "p3-v2-tell-1"
+     ]
+    ],
+    [
+     "phoneUpright",
+     "Phase III, the thrust",
+     [
+      "p3-guard-1",
+      "p3-v2-tell-1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "covered": [
+  {
+   "window": "phoneUpright",
+   "clip": "Phase III, the thrust",
+   "say": "SEEN BY MY EYE ON THE STILLS (Dec 10, 2026): the dev page's meeting rider, a stand-in of that page and no picture of the game, stands in front of him in both rows; this clip is judged in the wide window"
+  }
+ ]
+}
