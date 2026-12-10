@@ -1309,6 +1309,12 @@ export const LANCE_LOOK = 'knight_lance';
 export const HORN_LOOK = 'frost_horn';
 /** The Blight Curse: the look of its shapes, the weapon's id (src/sim/weapons/blight_curse.ts), plain and evolved alike. */
 export const CURSE_LOOK = 'blight_curse';
+/** The Saint's Ray: the look of its shapes, the weapon's id (src/sim/weapons/saints_ray.ts), plain and evolved alike. */
+export const RAY_LOOK = 'saints_ray';
+/** The Spiked Flail: the look of its shapes, the weapon's id (src/sim/weapons/spiked_flail.ts), plain and evolved alike. */
+export const FLAIL_LOOK = 'spiked_flail';
+/** The Comet Flail: the look of its shapes, the fusion's id (src/sim/weapons/comet_flail.ts). */
+export const COMET_LOOK = 'comet_flail';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -2044,7 +2050,8 @@ export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
  * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
  * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
  * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
- * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stayed over the bodies as they were (term (b)); since the
+ * sweep of Dec 10, 2026 they lie under the knight and over every enemy (SHAPES_UNDER_THE_KNIGHT).
  * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
  * list.
  */
@@ -2144,6 +2151,27 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  * a jump from foe to foe and a return (both ends on one body) with it: the rules' shape does not say which a
  * thread is, and where one of those crosses him it goes under him too. It stays over every enemy and its
  * marks. To undo: drop the row.
+ *
+ * AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (his mail of Dec 10, 2026, 3:40 AM MT, by the lead's order
+ * of 2:38 AM MT: "The effects painter now sweeps every weapon and evolution that roots a shape at the place
+ * of the knight and names each further pair to you direct: take them"), each seen by him in the built game,
+ * Borderland Keep level 1, the computer and the upright phone, drawn over the horse and the rider:
+ *   the Saint's Ray's box: the beam, plain and evolved (one look), from the knight (src/sim/weapons/
+ *   saints_ray.ts), and its tell, a box of the same look (his pick: "it goes under him with the beam").
+ *   the Cathedral of Dawn's box: the beams of its star from the knight and their tells
+ *   (src/sim/weapons/cathedral_of_dawn.ts). Its smoke's circle stays on the ground (SHAPES_ON_THE_GROUND).
+ *   This moves term (b) of the lead's order of Dec 8, 2026, 12:09 PM MT on row O2110 ("the beams and their
+ *   tells keep their place over the bodies"): they stay over every enemy and its marks and go under the
+ *   knight, by his later order (tests/scenes/level/cathedral-ground.test.ts).
+ *   the Spiked Flail's circle: the ball, plain and evolved (one look; src/sim/weapons/spiked_flail.ts). The
+ *   painter lays the chain from the knight's place to the ball with that one item, so the chain crossed him.
+ *   the Comet Flail's circle: the ball, as the Flail's (src/sim/weapons/comet_flail.ts).
+ *   PICK (the rules' shape says no word that tells the fusion's ball from its fireball's blast, a circle of
+ *   the same look, tell and live: src/sim/weapons/fireball.ts, burst): the pair, and so the blast with it.
+ *   Where a blast lies across him he is drawn over it; it stays over every enemy and its marks. To undo:
+ *   drop the row, or a word on the ball's shape from the weapons' builder (WeaponShape.what).
+ * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
+ * rest on that word and on no plan line. To undo: drop a row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
@@ -2152,6 +2180,10 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [CHARGE_LOOK, 'capsule'],
   [HORN_LOOK, 'sector'],
   [CURSE_LOOK, 'capsule'],
+  [RAY_LOOK, 'box'],
+  [CATHEDRAL_LOOK, 'box'],
+  [FLAIL_LOOK, 'circle'],
+  [COMET_LOOK, 'circle'],
 ];
 
 /**

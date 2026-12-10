@@ -111,7 +111,7 @@ describe('the effects\' painter\'s sweep: four more shapes rooted at the knight\
       for (const name of PHASE_1_WINDOWS) {
         const { state, model } = begin(name, look, kind);
         for (const alpha of ALPHAS) held(firsts(copy(model.list(state, alpha))), `${name}, alpha ${alpha}`);
-        // The tick after they left the rules' list: where the scene still lists one it lists it under him.
+        // The tick after they left the rules' list: the scene keeps both, and lists them under him.
         state.shapes = [];
         state.clock.tick++;
         state.run.gateTick++;
@@ -119,7 +119,8 @@ describe('the effects\' painter\'s sweep: four more shapes rooted at the knight\
         for (const alpha of ALPHAS) {
           const list = firsts(copy(model.list(state, alpha)));
           const knight = list.findIndex(isKnight);
-          for (const id of UNDER_HIM) if (shapeAt(list, id) >= 0) expect(shapeAt(list, id), `${name}, kept, alpha ${alpha}: shape ${id} under the knight`).toBeLessThan(knight);
+          expect(UNDER_HIM.filter((id) => shapeAt(list, id) >= 0).length, `${name}, kept, alpha ${alpha}`).toBe(UNDER_HIM.length);
+          for (const id of UNDER_HIM) expect(shapeAt(list, id), `${name}, kept, alpha ${alpha}: shape ${id} under the knight`).toBeLessThan(knight);
         }
       }
     }, ORDER_TEST_MS);

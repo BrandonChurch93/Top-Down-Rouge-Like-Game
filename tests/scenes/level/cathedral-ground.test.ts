@@ -277,7 +277,8 @@ describe('the Cathedral of Dawn\'s smoke lies on the ground under the one cap; i
           expect(at(strike), `${where}: the starter's shape over the knight`).toBeGreaterThan(knight);
           for (const b of beamsOf(list)) {
             expect(at(b), `${where}: beam ${b.id} under the knight`).toBeLessThan(knight);
-            for (const it of list) if (BEAMS_OVER.includes(it.kind)) expect(at(it), `${where}: beam ${b.id} over ${it.kind} ${it.id}`).toBeLessThan(at(b));
+            // The striking part of a body that winds up is laid over the knight (model.ts): it is no body under him.
+            for (const it of list) if (BEAMS_OVER.includes(it.kind) && it.windPart !== true) expect(at(it), `${where}: beam ${b.id} over ${it.kind} ${it.id}`).toBeLessThan(at(b));
           }
         }
       };

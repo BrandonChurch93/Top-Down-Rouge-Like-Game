@@ -6674,7 +6674,7 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  * (kinds.ts, GROUND_SHAPE_LOOKS), under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT, R124), or
  * over the bodies, the knight and the shots as every other shape is. A ground look is on the ground whatever
  * its geometry, as before R124; the Cathedral of Dawn's smoke by its look and its circle (kinds.ts,
- * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes over the bodies as before; the Stormward Snares' snare
+ * SHAPES_ON_THE_GROUND; row O2110), its beams' boxes under the knight and over the enemies (the sweep of Dec 10, 2026); the Stormward Snares' snare
  * by its look where the shape says no word, its bolt over the bodies (GROUND_LOOKS_WHERE_NO_WORD). The kind
  * and the word are the rules' own (WeaponShape.shape.kind, WeaponShape.what), as the item keeps them for a
  * kept shape.
