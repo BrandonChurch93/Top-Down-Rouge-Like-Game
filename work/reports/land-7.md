@@ -3,6 +3,28 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 30: THE LINE CARRIES THE SOUND'S SOUND 51 (ITS FIRST HEAD); ONE FILE OF THE LAND LENT BY NAME (Dec 10, 2026; written 9:27 AM MT, the clock read)
+
+No file of tests/lands/la7 is written by this section's head; its piece is the sound's (SOUND 51, the first of its two
+heads, the row O2681: work/reports/core_math_builder.md). `src/data/MANIFEST.json` is the blob main 57b00891 holds; no
+stored ride moved, no file of src moved.
+
+LENT, by name: tests/lands/la7/giant-pounce.test.ts to the bosses' builder for his J 121 (the keeper's rows O779,
+O842: a lunge's told shape becomes its card's box, the contract's, in place of the stand-in capsule). His ask of 8:09
+AM MT (MEASURED by him on his mover: the file 52 failed of 52, all at its throw on a shape that is no capsule); my yes
+of 8:10 AM MT, on its reading alone: the lane keeps its told shape as a box or a capsule, the gap of a box is measured
+as a rectangle's, the head's words say the box, and no expect of a count, a time or a place moves. His head:
+0fbaa7767536c2e7239ac8889242047f4563bfd1 on agent/boss-39, handed by him to the lead; 52 of 52 there (STATED by him).
+It is not under this head and I have not read its diff yet: UNKNOWN to me until I do.
+
+MEASURED on this head's tree before the records (9cf7c28b, tree a9142500), each run alone and niced, 9:24 to 9:27 AM
+MT: `node tools/skips.mjs --check` exit 0 (149 places, 149 rows); `LA7_SAY=1 npx vitest run tests/lands/la7
+tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 115.32 s; `npm run build` exit 0. `npx tsc
+--noEmit` exit 0 (9:11 AM MT).
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none of the land's. Rows for the keeper: none of the land's from
+this section.
+
 ## LAND-7 29: MAIN 57b00891 (THE THIRD ROUND, LANDED) UNDER MY LINE BY ONE MERGE (Dec 10, 2026; written 7:43 AM MT, the clock read)
 
 The lead's cm168 (5:43 AM MT): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c ... Your next ONE head stands

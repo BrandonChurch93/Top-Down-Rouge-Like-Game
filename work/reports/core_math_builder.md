@@ -1,5 +1,98 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 51, the first of its two heads (O2681): the two signatures Backdraft Bloom and Acid Backwash have their rows and stand in the lists of the deaf; a run may add its own find to the lists (Dec 10, 2026; written 9:27 AM MT, clock read)
+
+The order. The lead's cm170, 7:54 AM MT, Dec 10: "Your known red under SOUND_REST_KEPT_AWAY alone is noted as STATED
+by you (no part of npm test): the two cures are yours as SOUND 51, failing test first each, in your own order; the
+keeper gave them the numbers O2680 and O2681." This head is O2681, the names. O2680, the burrowers' loop, is the
+second head, over this one: its cure reaches the data's view, which is the data agent's (said to the lead at 7:59 AM
+MT).
+
+Where it stands: agent/land-7, over 6b0ea919 (SOUND 50, LISTED by the lead's cm170), main 57b00891 under it by the ONE
+merge 3e631f86. Commits: c48d1f16 (RED FIRST), 1c1e8f17 (the adding), 9cf7c28b (the lists as the ride wrote them, and
+the cure of the adding's last line), then this record. Files: tests/sound/owed.test.ts, tests/sound/deaf.test.ts,
+tests/sound/deaf.json, this report. Nothing outside tests/sound and my reports. No file of src moved: no stored ride,
+no MANIFEST, no data.
+
+RED FIRST (c48d1f16, MEASURED 7:50 AM MT, alone, niced 15): `npx vitest run tests/sound/owed.test.ts` exit 1, 1 failed
+and 132 passed of 133, 59.33 s. The failing test: "each name is a beat's on a boss's rides, no line names it, and the
+list of the deaf holds it", with the word "\"Backdraft Bloom\": not in tests/sound/deaf.json at attackBeat". The other
+tests of the two rows were green at once: the fights' own rides ask for each cue of the rows, and the red control
+strikes each out alone.
+
+WHAT IT HOLDS:
+- tests/sound/owed.test.ts, SIGNATURES: two rows more, by the same reading as the six older names. Backdraft Bloom
+  (src/sim/boss/bombardier-la2.ts, BACKDRAFT_BLOOM) is sounded by its body's moments B093 and B094; Acid Backwash
+  (src/sim/boss/marksman-la3.ts, ACID_BACKWASH) by B130. The names are read from the two modules, none typed. The
+  tests that held the six hold the eight: each name is a beat's on its boss's rides, no line names it, the list of the
+  deaf holds it, each of its cues is a line of that boss at its own moment and a ride asks for it, and no name of an
+  attack stands in the list without a row.
+- tests/sound/deaf.test.ts, SOUND_DEAF_ADD=1 beside the switches of a run: that run's own find without a name is added
+  to tests/sound/deaf.json at its place in the tool's order, and nothing the file holds is dropped. Why: the tool
+  (SOUND_DEAF_WRITE=1) rides every switch, about eight hours by the sum of its parts (STATED), and only lowers; a find
+  of one switch's rides had no way into the lists but that whole ride or a hand. A plain test holds the adding with
+  made lists: a new line lies at its place, every held line stays, none comes twice.
+- tests/sound/deaf.json: four words more, written by the run below and by no hand: "attackBeat 2 Acid Backwash",
+  "attackBeat 2 Backdraft Bloom", "hazardEnded.owner 2 Acid Backwash", "hazardEnded.owner 2 Backdraft Bloom". 26
+  words, 2 cards. Its note says the adding.
+
+MEASURED (each run alone on this machine, niced 15; beside the long ride: reads, mails, one push, writes outside the
+clone; beside the quick list, two fetches by full sha):
+- The probe before the rows (a scratch test, in no sha, removed; 7:49 AM MT): the fights' own rides send Backdraft
+  Bloom on 4 of the 8 rides of the Rotcap Sporemother and Acid Backwash on 6 of the 10 of the Fen Hydra-Spawn; B093 at
+  30 moments and B094 at 22 on the 8 rides, B130 at 2 on the 10.
+- THE RIDE THAT WROTE THE LISTS, on 1c1e8f17 (tree 5ebfe128): `SOUND_DEAF_ADD=1 SOUND_REST_KEPT_AWAY=1 npx vitest run
+  tests/sound/deaf.test.ts`, 7:58:59 to 9:10:32 AM MT, 4,386 MB free: EXIT 1, 2 failed and 85 passed of 87, 72 rides,
+  4,289.60 s. It printed "sound deaf, added to the lists by this run: word: attackBeat 2 Acid Backwash; word:
+  attackBeat 2 Backdraft Bloom; word: hazardEnded.owner 2 Acid Backwash; word: hazardEnded.owner 2 Backdraft Bloom";
+  `git diff` of the file: those four lines and the note, no line gone. Its two reds, word for word: (1) the loop's
+  watch, "LA2.5 away, kept alive: an end of the loop E032 found it not sounding and its start came after it on the
+  same tick, 1 times, first on tick 7105" and the same words of "LA5.6 away, kept alive" and the loop E099, "1 times,
+  first on tick 10134": the KNOWN RED of SOUND 50, O2680, cured by the second head. (2) The adding's own last line: it
+  held the file read back to the two lists without the note it had just written. A FAULT OF MY TEST, met at its first
+  ride, after the file was written whole and right.
+- THE CURE OF (2), 9cf7c28b: the read-back is held to the note and the two lists. `SOUND_DEAF_ADD=1 npx vitest run
+  tests/sound/deaf.test.ts` (the first levels), 9:11:38 to 9:17:38 AM MT: exit 0, 31 passed, 0 failed, 357.01 s; it
+  printed "added to the lists by this run: nothing" and the file it wrote is the file of the long ride byte for byte
+  (`cmp` exit 0).
+- THE HANDED TREE (9cf7c28b, tree a9142500; this report is the one file that differs from it), 9:11 to 9:27 AM MT:
+  `npx tsc --noEmit` exit 0. The quick list (`npx vitest run tests/sound tests/engine-math.test.ts
+  tests/no-clock.test.ts`) exit 0, 25 files, 448 passed, 0 failed, 354.31 s; tests/sound/owed.test.ts is green in it.
+  `node tools/skips.mjs --check` exit 0 (149 places, 149 rows). `LA7_SAY=1 npx vitest run tests/lands/la7
+  tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 115.32 s. `npm run build` exit 0.
+
+A KNOWN RED STILL, under SOUND_REST_KEPT_AWAY=1 alone (no part of `npm test`, of the gate or of any other switch): the
+loop's watch, the two lines of (1) above. It is the row O2680 and the second head of SOUND 51; its failing test comes
+first there.
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- `SOUND_REST_KEPT_AWAY=1` without the adding, on this head: the test "no word outside the list is strange" is not
+  ridden by a run that adds (the adding stands in the place of the tests that hold the lists), so that it is green
+  there now is STATED from the file, which holds the four words it named. It is ridden whole at the end of the second
+  head.
+- THE TOOL (SOUND_DEAF_WRITE=1), and every other switch on this head.
+- The ride of O362's unrun part by floor reader 2 (SOUND_REST_KEPT=1 beside SOUND_KEPT_SEED=1, on 3e631f86): STOPPED
+  by him at 7:55:51 AM MT on the lead's fr2ae of 7:54 AM ("NOT NOW; rows first"), after 41 of its 128 rides (the 16
+  first, 25 kept of the first seed, LA1.1 to LA3.8), with no red line in its print and no exit code (his mails of 7:56
+  and 8:08 AM MT, STATED). No result of it stands; it is owed at the whole ride of Phase 5.
+
+PICKS (2 new; `rg -n '^\s*(//|\*|/\*\*?)\s*-?\s*PICK\b' src/sound tests/sound | wc -l` is 59, MEASURED; it was 57):
+- tests/sound/owed.test.ts, SIGNATURES, the two rows: no ruling names the cues of the two names (the lead's ruling of
+  Dec 6 names the two Warlords' only). I take the reading of the four older names: the cues the body's own module says
+  at the signature's moments, game-plan/sound/cues.tsv l.405, l.406 and l.442. To undo: a row's list.
+- tests/sound/deaf.test.ts, DEAF_ADD_SWITCH: the plan names no list of what the sound does not name and no way to
+  raise one. A run under the switch adds and never drops; the tool alone lowers. To undo: the switch and its test; the
+  lists stand as the tool would write them from the same rides.
+
+LENT, by name, to the bosses' builder (his ask of 8:09 AM MT, my yes of 8:10 AM):
+tests/lands/la7/giant-pounce.test.ts, on its reading alone, for his J 121 (O779, O842: a lunge's told shape is its
+card's box). His head 0fbaa7767536c2e7239ac8889242047f4563bfd1 on agent/boss-39 holds it: 52 of 52 there, 0 of 52
+before the change on his mover, no expect moved (STATED by him; not under this head, not read by me yet).
+
+A LESSON KEPT: a branch that only a long switch reaches is ridden once on the short switch before the long one. The
+adding's last line would have shown its fault in six minutes; it showed it at the end of seventy-one.
+
 ## SOUND 50: O362's three open parts, each under a switch of its own, over main 57b00891; the away rider's new rides found two faults, a KNOWN RED under their switch alone (Dec 10, 2026; written 7:43 AM MT, the clock read)
 
 The order. The lead's LD7Q, 1:08 AM MT, Dec 10: "RULE 24, WORK THAT WAITS ON NOTHING. ... Yours that wait on nothing:
