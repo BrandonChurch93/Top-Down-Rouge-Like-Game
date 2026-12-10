@@ -34,6 +34,11 @@
 // place. LA1.7, the ring at (-39.000, 11.000): neither gate shut, the top unbars. LA2.5, the ring at
 // (-45.798, 1.600), and LA3.5, the ring at (35.807, 1.600): the top gate is shut as well and the bottom
 // unbars, onto the Bridge's wall. No file of src is touched by it.
+//
+// TURNED (the boss' builder, Dec 10, 2026, with form B of the lock, src/sim/boss/index.ts ringSpot; the file
+// lent by name by floor reader 3 and the roles' builder): LA1.7 GREEN, the ring slides to a spot with a free
+// gate. The two Bridge places are held as WANTED AND NOT SO below, by the lead's ruling bb46. The lock is
+// handed the solids behind a gate as lockSpot hands them now; nothing else of the file is changed.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, Vec } from '../../../src/sim/index';
@@ -78,10 +83,10 @@ const f3 = (n: number): string => n.toFixed(3);
 const own = (f: F) => runnerOwn(f.fight);
 
 /** THE PLACES: a level that holds a Runner's fight and the knight's place on it at the lock. */
-const PLACES: readonly { level: string; map: string; knight: Vec }[] = [
+const PLACES: readonly { level: string; map: string; knight: Vec; wanted?: true }[] = [
   { level: 'LA1.7', map: 'the Open Field', knight: { x: -39, y: 11 } },
-  { level: 'LA2.5', map: 'the Bridge', knight: { x: -47, y: 10 } },
-  { level: 'LA3.5', map: 'the Bridge', knight: { x: 36, y: 10 } },
+  { level: 'LA2.5', map: 'the Bridge', knight: { x: -47, y: 10 }, wanted: true },
+  { level: 'LA3.5', map: 'the Bridge', knight: { x: 36, y: 10 }, wanted: true },
 ];
 
 /** The form of a land's first Runner's fight (as tests/sim/boss/runner-gap-hunt.test.ts reads it). */
@@ -127,7 +132,9 @@ function lockAt(level: string, knight: Vec): Lock {
   // A place inside a solid is no place of a knight.
   expect(near.every((s) => solidGap(s.shape, knight.x, knight.y) >= RIDER_R), `${level}: the knight at (${knight.x}, ${knight.y}) stands in no solid`).toBe(true);
   // The lock's own law, as lockSpot hands it (src/sim/boss/index.ts).
-  const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR));
+  // The solids that can stand behind a gate of a ring in reach, as lockSpot hands them since form B.
+  const behind = modules.field.solidsNear?.(state, sim.ctx, knight, reach + BAND + bodyR + bodyR) ?? [];
+  const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, ringGates(state, bodyR, behind));
   // The solids the Runner rides over: every one of the field a body in the ring can touch, each once.
   const seen = new Set<number>();
   const about: Solid[] = (modules.field.solidsNear?.(state, sim.ctx, spot, R + R) ?? []).filter((s) => !seen.has(s.id) && seen.add(s.id) !== undefined);
@@ -161,10 +168,25 @@ function lockAt(level: string, knight: Vec): Lock {
 }
 
 describe('a Runner\'s ring locked on a level\'s own props: the gate that unbars has room behind it for his whole body (row O2683)', () => {
-  it.each(PLACES)('$level, $map, the knight at ($knight.x, $knight.y): the gate that unbars for the Runner is not blind', ({ level, map, knight }) => {
+  /** The one thing held at a place: the gate that unbars for the Runner is not blind. */
+  const holds = ({ level, map, knight }: (typeof PLACES)[number]): void => {
     const lock = lockAt(level, knight);
     const said = `${level}, ${map}, seed ${SEED}, the knight at (${knight.x}, ${knight.y}), the ring at (${f3(lock.ring.x)}, ${f3(lock.ring.y)}): the ${nameOf(lock.gate)} gate unbars; blind: top ${lock.blind[0]}, bottom ${lock.blind[1]}; shut: top ${lock.shut[0]}, bottom ${lock.shut[1]}`;
     console.log(`runner-both-gates-blind: ${said}`);
     expect(lock.blind[GATES.indexOf(lock.gate)], said).toBe(false);
-  });
+  };
+
+  it.each(PLACES.filter((p) => p.wanted !== true))('$level, $map, the knight at ($knight.x, $knight.y): the gate that unbars for the Runner is not blind', holds);
+
+  // WANTED AND NOT SO (the lead's bb46 of Dec 10, 2026, 3:38 PM MT: "the order of addendum 007 stands (its
+  // rule 4: the fewest pockets first, a confirmed pick): a gate to leave by is not bought with a pocket more
+  // for the knight. The two Bridge places stay named as wanted and not so"). MEASURED by the boss' builder on
+  // a lattice of a tenth of an L over every spot the lock may take at each: the knight stands by the bottom
+  // wall, so the bottom gate is blind at every spot in reach; the top gate is free only at spots where two
+  // props make a pocket at the ring's wall, and the lock's spot has one. The card names the gates' places
+  // (ENEMIES-bosses.md l.540, LR277: the top and the bottom); a gate at the ring's left or right is free at
+  // both places (MEASURED), and is the lead's to rule.
+  for (const place of PLACES.filter((p) => p.wanted === true)) {
+    it.fails(`EXPECTED FAIL O2683 (the Bridge: a wall behind one gate and a pocket more for the other; the lead's bb46): ${place.level}, ${place.map}, the knight at (${place.knight.x}, ${place.knight.y}): the gate that unbars for the Runner is not blind`, () => holds(place));
+  }
 });

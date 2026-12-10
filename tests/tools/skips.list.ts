@@ -306,6 +306,13 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the boss builder, with form B of the lock of a Runner's ring, work/OWED.md row O2683, by
+// the lead's rule R47 and his bb46 of 3:38 PM MT): 1 place new, an `it.fails` of
+// tests/sim/boss/runner-both-gates-blind (floor reader 3's file, lent by name), written once in a loop over the
+// two Bridge places of the floors' builder (LA2.5 and LA3.5): the knight stands by the Bridge's wall, so one
+// gate is blind at every spot in reach, and the other is free only at a spot with a pocket more for the knight,
+// which addendum 007's order does not buy. The mark and the row go out in the sha of a cure the lead rules.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -348,6 +355,7 @@ export const KEPT = [
   { file: 'tests/sim/boss/ringspot.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/ringspot.test.ts', how: 'it.runIf', name: 'const stays = it.runIf(!RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/role-corners.measure.test.ts', how: 'describe.skipIf', name: 'O790, a measure: the corners of a card\\\'s rectangle beside the STAND-IN, and W4\\\'s told sides beside the ring\\\'s wall', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/runner-both-gates-blind.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2683 (the Bridge: a wall behind one gate and a pocket more for the other; the lead\'s bb46): ${place.level}, ${place.map}, the knight at (${place.knight.x}, ${place.knight.y}): the gate that unbars for the Runner is not blind', owner: 'boss_builder', lifts: 'O2683 (the lead\'s bb46 of Dec 10, 2026, 3:38 PM MT: the two Bridge places stay named as wanted and not so; a gate at the ring\'s left or right is his to rule, LR277)' },
   { file: 'tests/sim/boss/runner-chase.measure.test.ts', how: 'describe.runIf', name: 'a measure: the Runner before the plan\\\'s all-upgrades rider, as he rides and as he chases', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner-la6.test.ts', how: 'it.todo', name: 'by the plan\\\'s own numbers: tithe_rider.greed_coins (l.159 "at least three") and tithe_rider.greed_window_s (l.159 "within 2.0 s"), asked of the data agent; the tests above run on them from the data set that names them', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/runner-la7.test.ts', how: 'it.todo', name: 'its hounds\\\' copies cannot be pinned (l.196): a Fae Glamour copy is the hounds\\\' land rule; only the Horse-Thief\\\'s own body carries this shadow', owner: 'scaffold_builder', lifts: 'UNKNOWN' },
