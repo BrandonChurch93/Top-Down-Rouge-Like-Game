@@ -10,16 +10,28 @@
 // name of two lines stands under the strip (no kind of bar of hud-top is that moment; a row for later)". The
 // composer lays a name of two lines on a plate one line higher and moves what stands under it down
 // (src/ui/strip-words.ts `namePlates`), so such a name could set the pill lower than the carried file has it.
-// This file measures it, for the name of every level's last fight, in the four windows at the three Text sizes,
-// and holds what it finds: under a lord the clear stands in his strip; under every other boss it hangs under the
-// strip (known, an expected fail below, with the figures); and a name of two lines sets it no farther under its
-// strip than the plain bar's clear already hangs under the plain bar's.
+// This file measures it, for the name of every level's last fight, in the four windows at the three Text sizes.
+// WHAT IT FOUND (Dec 10, 2026, main 817cc4b7): under a lord the clear stands in his strip; under every other boss
+// it hung under the strip, px under the strip of the last fight's kind, the same at the three Text sizes: the
+// plain bar 59.5 (computer), 97 (iPad), 34.5 (upright phone), 87 (sideways phone); a stronger form's band 12.5,
+// 38, 33 for the three names on two lines and none for the rest, 27; the Twins' 1.5 and 1 on the computer and the
+// iPad, none on the phones.
+// THE LEAD'S RULING (O1992, Dec 10, 2026, 12:29 PM MT): "under a boss that is no lord, Level clear stands inside
+// the strip in the place of the name line; no strip grows and no camera moves; a lords stays as its file says, in
+// the caption row under the bar. Why: two letters of the plan met there. SCREENS-run.md l.993 names the arena
+// floor among what is never covered; GAME-PLAN-text.md l.199 says where the words are used, a caption under the
+// boss bar, and is a proposal of the text plan. The never holds." (Before it, the lead's ruling of Dec 7, 2026,
+// 9:56 AM MT: "nothing drawn of the block of a boss may reach under the strip that the rules and the camera hold".)
+// WHAT IS HELD: the clear as the boss bar's binder lays it (src/ui/binders/boss_bar.ts `clearOf`): under a lord
+// the file's own, in his strip; under every other boss `Level clear` alone on the name's plate, on one line, no
+// name and no pill, the block's foot no lower than the strip of the last fight's kind.
 // No word and no number of the game is typed: the windows are the config's, the Text sizes the window rule's, the
 // kinds and the strip hud-top's own, the names and the levels the data's.
 import { describe, expect, it, beforeAll } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { levels } from '../../src/data/index';
 import { buildData, levelId } from '../../src/sim/contract/index';
+import * as bossBar from '../../src/ui/binders/boss_bar';
 import { fightName } from '../../src/ui/binders/boss_warning';
 import type { Item } from '../../src/ui/compose';
 import { barKindOf, barMomentFile, bossBarFile, stripBottomPx, type BarKind } from '../../src/ui/hud-top';
@@ -44,7 +56,12 @@ const NAME_BARS = (tailPlates as unknown as { names: Record<string, string> }).n
 const BAR_HEADS = Object.values(NAME_BARS);
 /** The kinds of bar this file asks by name (src/ui/hud-top.ts `BarKind`): a lord's, whose strip the clear's caption stands in, and the plain bar's. */
 const LORD: BarKind = 'captioned';
-const PLAIN: BarKind = 'bar';
+/** The clear's words (game-plan/GAME-PLAN-text.md l.199), by their key. */
+const CLEAR_KEY = 'run.boss.stage_clear';
+/** The binder's word for the clear of a fight (src/ui/binders/boss_bar.ts `clearOf`), read loosely so that this file is red by its expects and not by its types. */
+type ClearOf = (elements: LayoutElement[], lord: boolean) => void;
+const clearOf = (bossBar as unknown as { clearOf?: ClearOf }).clearOf;
+const plain = (said: string): string => said.replace(/\s+/g, ' ').trim();
 
 /** The foot of the boss's block as the composer draws it: the lowest foot of what stands in the bar's columns in the upper half of the window (tests/ui/bar-in-strip.test.ts, the same reading). */
 function drawnFoot(items: Item[], heightPx: number): number {
@@ -61,15 +78,22 @@ function nameOn(file: LayoutFile): LayoutElement | null {
     && el.box[0]! + el.box[2]! / HALF >= plate[0]! && el.box[0]! + el.box[2]! / HALF <= plate[0]! + plate[2]! && el.box[1]! + el.box[3]! / HALF >= plate[1]! && el.box[1]! + el.box[3]! / HALF <= plate[1]! + plate[3]!);
   return said.length === 1 ? said[0]! : null;
 }
-/** How many lines the composer draws the name on its plate on. */
-function linesOn(items: Item[]): number {
+/** The word the composer draws on the name's plate, undefined where it draws none. */
+function wordOn(items: Item[]): Word | undefined {
   const plate = items.find((it) => it.kind !== 'text' && it.piece !== undefined && NAME_BARS[it.piece.part] !== undefined);
-  const word = plate === undefined ? undefined : items.find((it): it is Word => it.kind === 'text' && holds(plate.rect, it.rect));
-  return word?.told?.length ?? 1;
+  return plate === undefined ? undefined : items.find((it): it is Word => it.kind === 'text' && holds(plate.rect, it.rect));
+}
+/** How many lines the composer draws the plate's word on. */
+const linesOn = (items: Item[]): number => wordOn(items)?.told?.length ?? 1;
+/** Every word drawn in the boss's block: in the bar's columns, in the upper half of the window (the reading of `drawnFoot`). */
+function saidIn(items: Item[], heightPx: number): string[] {
+  const bar = items.filter((it) => it.kind !== 'text' && BAR_HEADS.some((head) => it.piece?.part.startsWith(head) === true)).sort((a, b) => b.rect.width - a.rect.width)[0];
+  if (bar === undefined) throw new Error('no bar is drawn');
+  return items.filter((it): it is Word => it.kind === 'text' && it.rect.x >= bar.rect.x - WHOLE_PX && right(it.rect) <= right(bar.rect) + WHOLE_PX && it.rect.y < heightPx / HALF).map((it) => plain(it.text));
 }
 
 /** A clear laid: `name` null is the file's own; `foot`, in px, the drawn block's foot; `under`, in px, how far it stands under the strip of the last fight's kind (over it: less than nothing). */
-interface Row { window: string; shape: string; pct: number; kind: BarKind; name: string | null; foot: number; under: number; lines: number }
+interface Row { window: string; shape: string; pct: number; kind: BarKind; name: string | null; foot: number; under: number; lines: number; plate: string | null; said: string[] }
 const rows: Row[] = [];
 /** The shown name of every level's last fight, each with its card's name and the kind of bar the rules were told for it. */
 const lastOf = new Map<string, { card: string; kind: BarKind }>();
@@ -94,7 +118,7 @@ beforeAll(async () => {
       const file = barMomentFile(lay, pct, MOMENT);
       const strip = new Map(kinds.map((kind) => [kind, stripBottomPx(bossBarFile(lay, pct, kind), lay, ['row', 'boss'])]));
       const sample = composed(file);
-      for (const kind of kinds) rows.push({ window, shape: file.shape, pct, kind, name: null, foot: drawnFoot(sample, lay.heightPx), under: drawnFoot(sample, lay.heightPx) - strip.get(kind)!, lines: linesOn(sample) });
+      for (const kind of kinds) rows.push({ window, shape: file.shape, pct, kind, name: null, foot: drawnFoot(sample, lay.heightPx), under: drawnFoot(sample, lay.heightPx) - strip.get(kind)!, lines: linesOn(sample), plate: wordOn(sample)?.text ?? null, said: saidIn(sample, lay.heightPx) });
       const word = nameOn(file);
       const slot = Object.keys(word?.vars ?? {});
       if (word === null || slot.length !== 1) throw new Error(`${window} Text ${pct}: the clear's file lays no one name on a plate`);
@@ -102,9 +126,11 @@ beforeAll(async () => {
       const own = words(word.text_key!, { [slot[0]!]: '' }) !== '';
       for (const [shown, last] of lastOf) {
         const fed = own ? last.card : shown;
-        const copy = { ...file, elements: file.elements.map((el) => (el === word ? { ...el, vars: { [slot[0]!]: fed } } : el)) } as LayoutFile;
-        const items = composed(copy);
-        rows.push({ window, shape: file.shape, pct, kind: last.kind, name: shown, foot: drawnFoot(items, lay.heightPx), under: drawnFoot(items, lay.heightPx) - strip.get(last.kind)!, lines: linesOn(items) });
+        // The carried file with the fight's name, then the clear as the binder lays it for that fight.
+        const elements = structuredClone(file.elements.map((el) => (el === word ? { ...el, vars: { [slot[0]!]: fed } } : el)));
+        clearOf?.(elements, last.kind === LORD);
+        const items = composed({ ...file, elements } as LayoutFile);
+        rows.push({ window, shape: file.shape, pct, kind: last.kind, name: shown, foot: drawnFoot(items, lay.heightPx), under: drawnFoot(items, lay.heightPx) - strip.get(last.kind)!, lines: linesOn(items), plate: wordOn(items)?.text ?? null, said: saidIn(items, lay.heightPx) });
       }
     }
   }
@@ -142,36 +168,44 @@ describe('`Level clear` under the bar of a level\'s last fight, against the top 
     expect([low.length, ...low.slice(0, HALF * HALF * HALF).map((r) => `${r.window} Text ${r.pct}, ${r.name ?? 'the file\'s own name'}: ${px(r.under)} px under the strip`)]).toEqual([0]);
   }, CLEAR_MS);
 
-  it('no name of a last fight, on one line or on two, sets the clear\'s block farther under its strip than the file\'s own name stands under the plain bar\'s strip in that window at that Text size', () => {
-    const named = rows.filter((r) => r.name !== null);
-    const two = named.filter((r) => r.lines > 1);
-    expect(two.length).toBeGreaterThan(0);
-    const far: string[] = [];
-    for (const r of named) {
-      const plain = rows.find((x) => x.name === null && x.kind === PLAIN && x.window === r.window && x.pct === r.pct)!;
-      if (r.under > plain.under + WHOLE_PX) far.push(`${r.window} Text ${r.pct} ${r.kind}, ${r.name} on ${r.lines} lines: ${px(r.under)} px under its strip for the plain bar's ${px(plain.under)}`);
+  it('a lord\'s clear is the file\'s own: the binder\'s word moves no element of it, his name stands on the plate and `Level clear` under the bar', () => {
+    expect(typeof clearOf, 'the boss bar\'s binder names its word for the clear (src/ui/binders/boss_bar.ts `clearOf`)').toBe('function');
+    let seen = 0;
+    for (const window of WINDOWS) {
+      const lay = layoutWindow(windowOf(window));
+      for (const scale of textScales()) {
+        const file = barMomentFile(lay, scale * PCT, MOMENT);
+        const elements = structuredClone(file.elements);
+        clearOf?.(elements, true);
+        expect(elements, `${window} Text ${scale * PCT}`).toEqual(file.elements);
+        seen += 1;
+      }
     }
-    console.log(`clear-in-strip: ON TWO LINES ${two.length} laid, ${new Set(two.map((r) => r.name)).size} names in ${[...new Set(two.map((r) => r.window))].join(', ')}; the farthest ${px(Math.max(...two.map((r) => r.under)))} px under its strip`);
-    expect([far.length, ...far.slice(0, HALF * HALF * HALF)]).toEqual([0]);
+    expect(seen).toBe(WINDOWS.length * textScales().length);
+    const lords = rows.filter((r) => r.kind === LORD && r.name !== null);
+    const lost = lords.filter((r) => r.plate === null || plain(r.plate) !== plain(r.name!) || r.said.filter((said) => said === plain(words(CLEAR_KEY))).length !== 1);
+    expect([lost.length, ...lost.slice(0, HALF * HALF * HALF).map((r) => `${r.window} Text ${r.pct}, ${r.name}: on the plate "${r.plate}", in the block ${JSON.stringify(r.said)}`)]).toEqual([0]);
   }, CLEAR_MS);
 
-  // KNOWN, AND NOT THE BUILD'S TO MEND (src/ui/hud-top.ts at `barKindOf`: "under a boss that is no lord its row may
-  // end below the strip the camera was fitted to [...] and that is on Brandon's list"). THE LEAD'S RULING of Dec 7,
-  // 2026, 9:56 AM MT: "nothing drawn of the block of a boss may reach under the strip that the rules and the camera
-  // hold"; "where the main of today already breaks it, the test names those cases as expected to fail, with the
-  // figure". MEASURED Dec 10, 2026 on main 817cc4b7, px under the strip of the last fight's kind, the same at the
-  // three Text sizes: the plain bar 59.5 (computer), 97 (iPad), 34.5 (upright phone), 87 (sideways phone); a
-  // stronger form's band 12.5, 38, 33 for the three names on two lines and none for the rest, 27; the Twins' 1.5
-  // and 1 on the computer and the iPad, none on the phones. The mark comes off in the sha that lays the clear in
-  // its strip or tells the rules a strip for it (the keeper's row O1992).
-  it.fails('EXPECTED FAIL: under a boss that is no lord the clear\'s block ends no lower than the strip the rules and the camera hold', () => {
+  // THE LEAD'S RULING of Dec 10, 2026, 12:29 PM MT (O1992; over this file). Until it this clause stood as an
+  // expected fail with the figures over this file; the mark went out with the cure.
+  it('under a boss that is no lord the clear\'s block ends no lower than the strip the rules and the camera hold, under every such last fight, in every window at every Text size', () => {
     const others = rows.filter((r) => r.name !== null && r.kind !== LORD);
+    expect(new Set(others.map((r) => r.name)).size).toBeGreaterThan(0);
     const low = others.filter((r) => r.under > WHOLE_PX);
     for (const window of WINDOWS) {
-      const of = low.filter((r) => r.window === window);
+      const of = others.filter((r) => r.window === window);
       const worst = of.reduce<Row | null>((a, b) => (a === null || b.under > a.under ? b : a), null);
-      console.log(`clear-in-strip: UNDER THE STRIP, ${window}: ${of.length} laid of ${others.filter((r) => r.window === window).length}, ${new Set(of.map((r) => r.name)).size} names${worst === null ? '' : `; the farthest ${px(worst.under)} px, ${worst.name} under the ${worst.kind} strip`}`);
+      console.log(`clear-in-strip: NO LORD, ${window}: ${of.filter((r) => r.under > WHOLE_PX).length} of ${of.length} laid end under their strip; the nearest to its strip's foot ${worst === null ? 'none' : `${px(worst.under)} px (under it: more than nothing), ${worst.name} in the ${worst.kind} strip at Text ${worst.pct}`}`);
     }
-    expect(low.length).toBe(0);
+    expect([low.length, ...low.slice(0, HALF * HALF * HALF).map((r) => `${r.window} Text ${r.pct} ${r.kind}, ${r.name}: ${px(r.under)} px under the strip`)]).toEqual([0]);
+  }, CLEAR_MS);
+
+  it('under a boss that is no lord `Level clear` stands alone on the name\'s plate, on one line: no name of the fight and no second `Level clear` is drawn in the block', () => {
+    const clear = plain(words(CLEAR_KEY));
+    expect(clear).not.toBe('');
+    const others = rows.filter((r) => r.name !== null && r.kind !== LORD);
+    const lost = others.filter((r) => r.plate === null || plain(r.plate) !== clear || r.lines !== 1 || r.said.filter((said) => said === clear).length !== 1 || r.said.includes(plain(r.name!)));
+    expect([lost.length, ...lost.slice(0, HALF * HALF * HALF).map((r) => `${r.window} Text ${r.pct} ${r.kind}, ${r.name}: on the plate "${r.plate}" on ${r.lines} lines, in the block ${JSON.stringify(r.said)}`)]).toEqual([0]);
   }, CLEAR_MS);
 });
