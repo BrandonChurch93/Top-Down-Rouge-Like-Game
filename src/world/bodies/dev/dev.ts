@@ -196,7 +196,7 @@ const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   const said = it as WorldItem & { state?: string; until?: number; card?: string };
   const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '', flash: (it.flags & FLAG.flash) !== 0 };
   handed.push(h);
-  p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
+  p(it, { ...wholeSink(s), picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
 
 /**
