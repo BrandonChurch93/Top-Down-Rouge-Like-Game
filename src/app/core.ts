@@ -1521,6 +1521,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function saveForm(): string | null {
     const trouble = troubleNow();
+    if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
     return trouble === undefined ? null : STATUS_MOMENT[trouble];
   }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
