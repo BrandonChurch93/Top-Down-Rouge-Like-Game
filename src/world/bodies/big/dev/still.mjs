@@ -50,6 +50,9 @@
 //                                      more by the page (dev.ts, wall): the side away from the rider and how far the
 //                                      ring's wall stands on that side. No rules and no scene write them on this tree:
 //                                      such a picture shows the painter at the wall and is no claim at play
+//   --into pounce:2:10:10               also an attack's RECOVERY AND THE OPENING the loop plays after it (dev.ts, into): as built, and by the
+//                                      page's two trials of which keys the recovery shows (so many kept; no code of the game draws them),
+//                                      a cell every so many ticks, so many cells a row: into-<way>-<window>-1x.png
 //   --fall open:0.33:13 --tints death-2=ffe3ca   also the body's FALL TICK BY TICK (killed in its opening, or `standing`),
 //                                      a strip each at 1x: as built, and by the page's own three trials of an ease
 //                                      through that share of a key's time (dev.ts, fall: cross, over, tint; no code of
@@ -171,6 +174,13 @@ const FALL = typeof a.fall === 'string' ? (() => {
   if (where !== 'open' && where !== 'standing') throw new Error('still: --fall open:<share of a key\'s time>[:<cells a row>] or standing:...');
   const tints = Object.fromEntries((typeof a.tints === 'string' ? a.tints.split(',') : []).map((t) => { const [k, hex] = t.split('='); return [k, parseInt(hex, 16)]; }));
   return { open: where === 'open', share: Number(share ?? 0.33), perRow: Number(row ?? 13), tints, through: typeof a.through === 'string' ? parseInt(a.through, 16) : null };
+})() : null;
+
+/** --into <attack>:<keys kept>[:<a cell every so many ticks>[:<cells a row>]]: the attack's recovery and the opening the loop plays after it too (dev.ts, into), as built and by the page's two trials, a strip each at 1x. */
+const INTO = typeof a.into === 'string' ? (() => {
+  const [card, kept, every, row] = a.into.split(':');
+  if (!card || !(Number(kept) >= 1)) throw new Error('still: --into <attack>:<keys of its recovery kept>[:<a cell every so many ticks>[:<cells a row>]]');
+  return { card, kept: Number(kept), every: Number(every ?? 10), perRow: Number(row ?? 10) };
 })() : null;
 
 /** The packs the page enters: made here of assets-src/, or the committed ones of public/assets/ (`--pack committed`). */
@@ -408,6 +418,17 @@ try {
           facts.push({ file: out, window: name, body: giant.id, fall: way, second: tag !== '', open: FALL.open, share: FALL.share, tints: FALL.tints, ground, hitstop: f.hitstop, stand: f.stand, fallTicks: f.fall, ease: f.ease, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: FALL.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
           console.log(`big still: ${out}  ${s.width}x${s.height}  the fall ${way}, ${f.moments.length} ticks (hitstop ${f.hitstop}, a key ${f.stand}, the fall ${f.fall}, an ease ${f.ease})`);
         }
+      }
+    }
+    // --into: an attack's recovery and the opening the loop plays after it, as built and by the page's own trials (dev.ts, into), a strip each at 1x
+    if (INTO) {
+      for (const way of ['built', 'low', 'late']) {
+        const f = await page.evaluate(([w, c, k, e]) => window.bigDev.into(w, c, k, e), [way, INTO.card, INTO.kept, INTO.every]);
+        const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f.moments, pxPerL, GROUND, INTO.perRow, FALL_ROOM]);
+        const out = `${OUT}/into-${way}-${name}-1x.png`;
+        const sha256 = save(out, s.url);
+        facts.push({ file: out, window: name, body: giant.id, into: way, card: INTO.card, kept: f.kept, keys: f.keys, every: f.every, recovery: f.recovery, opening: f.opening, leftOut: f.leftOut, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: INTO.perRow, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  the recovery of ${INTO.card} into the opening, ${way}: ${f.moments.length} cells, one every ${f.every} ticks (the recovery ${f.recovery}, the opening ${f.opening}, ${f.kept} of ${f.keys} keys kept, the keys left out ${f.leftOut} ticks)`);
       }
     }
     // (the clip of the wide window, or of the one window named: a ride begun in that window's own shape)

@@ -28,6 +28,10 @@
 //                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
+//   into(way, card, kept, every)  the moments of an attack's RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT for a
+//                 strip, a cell every so many ticks: as built, or by the page's own trials of which keys the recovery
+//                 shows (no code of the game draws the trials). No rules and no scene: a strip of them shows the
+//                 PAINTER told those words, no claim of what the game shows at play;
 //   wind(card, stronger)  the moments of the Crank Wind's window for a strip: one a tick the window has run, from
 //                 the first tick of the named card's recovery on into the rest, each with the count the rules would
 //                 say on that tick (`spin`) and, where asked, the stronger form's picture. A strip of them shows the
@@ -71,6 +75,7 @@ import { RING_WALL } from '../../../floors/look';
 import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
 import { crankWindTicks } from '../../../effects/crank';
 import { STRONGER_PICTURE } from '../big';
+import type { BigClips } from '../big';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -529,6 +534,12 @@ export interface StripMoment {
    * they were drawn on. None: the body as the game draws it.
    */
   plain?: boolean;
+  /**
+   * THE PAGE'S OWN TRIAL OF A RECOVERY THAT SHOWS ITS FIRST KEYS ALONE (no code of the game draws so; `into`,
+   * below): the body is drawn with the recovery of the attack named `card` showing its first `kept` keys, spread
+   * evenly over the recovery's own ticks. None: the body as the game draws it.
+   */
+  recovery?: { card: string; kept: number };
 }
 
 /**
@@ -628,6 +639,61 @@ function fall(way: 'built' | 'plain' | 'cross' | 'over' | 'tint', open: boolean,
     out.push(m);
   }
   return { moments: out, hitstop: c.times.deathHitstop, stand, fall: c.times.deathFall, ease };
+}
+
+/**
+ * AN ATTACK'S RECOVERY AND THE OPENING THE LOOP PLAYS AFTER IT, AS BUILT OR BY THE PAGE'S OWN TRIALS (no code of
+ * the game draws the trials; no rules and no scene). A giant's loop ends "G2 Pounce Chain, opening"
+ * (game-plan/boss-cards/LA6-ashen-citadel.md l.194; the rules: a recovery, then the opening of `times.opening`
+ * ticks), and a card's recovery poses end by bringing the body up again (the same line: "3. Scrambles back onto all
+ * four claws into prowling rest"), so that as built he comes up and the opening lays him low again. A cell every
+ * `every` ticks, at the middle of each such stretch, from the recovery's first tick to the opening's last, and one
+ * cell of the walk the loop begins again with.
+ *   'built'  the painter as it is: the recovery's keys in order over the recovery, then the opening's held pose.
+ *   'low'    the recovery shows its first `kept` keys alone, spread evenly over its ticks; then the opening.
+ *   'late'   as 'low', and the keys left out are shown at the END of the opening, each through the ticks it stands
+ *            in the recovery as built: he comes up as the opening closes, into the walk.
+ * Gives the moments and, beside them, the ticks of the recovery and of the opening and the ticks the keys left out
+ * stand.
+ */
+function into(way: 'built' | 'low' | 'late', card: string, kept: number, every: number): { moments: StripMoment[]; recovery: number; opening: number; keys: number; kept: number; leftOut: number; every: number } {
+  const c = GIANT.clips, a = c.attacks.find((x) => x.names.includes(card));
+  if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
+  const rec = a.recovery.ticks, open = c.times.opening, keys = a.recovery.starts.length;
+  if (!(kept >= 1 && kept < keys && Number.isInteger(kept))) throw new Error(`into: the recovery of "${card}" has ${keys} keys; keep 1 to ${keys - 1} of them`);
+  if (!(every >= 1)) throw new Error('into: a cell every so many ticks, 1 or more');
+  /** A tick far from 0, the page's own (as `moments`). */
+  const base = 100000, name = a.names[0]!;
+  // the ticks the keys left out stand in the recovery as built
+  const left = rec - a.recovery.starts[kept]!;
+  const trial = way === 'built' ? {} : { recovery: { card: name, kept } };
+  const out: StripMoment[] = [];
+  const said = (m: Partial<BigMoment>, now: number): string => {
+    const shown: BigClips = way === 'built' ? c : keptClips(c, name, kept);
+    return bigPoseAt(shown, { id: 0, open: false, ...m }, now).frame;
+  };
+  for (let s = every / 2; s < rec + open; s += every) {
+    const now = base + s;
+    let at: Partial<BigMoment>, word: string, shown = trial;
+    if (s < rec) { at = { state: 'recovery', until: base + rec, card: name }; word = `recovery ${Math.floor(s)}`; }
+    else if (way === 'late' && s >= rec + open - left) { at = { state: 'recovery', until: base + rec + open, card: name }; word = `opening ${Math.floor(s - rec)}, the key left out`; shown = {}; }
+    else { at = { state: 'opening', until: base + rec + open, stateSince: base + rec }; word = `opening ${Math.floor(s - rec)}`; }
+    const frame = shown === trial ? said(at, now) : bigPoseAt(c, { id: 0, open: false, ...at }, now).frame;
+    out.push({ at, now, label: `${word}: ${frame}`, ...shown });
+  }
+  const then: Partial<BigMoment> = { state: 'approach' };
+  out.push({ at: then, now: base + rec + open + every / 2, label: `then the walk: ${bigPoseAt(c, { id: 0, open: false, ...then }, base + rec + open + every / 2).frame}` });
+  return { moments: out, recovery: rec, opening: open, keys, kept, leftOut: left, every };
+}
+
+/** The clips with the recovery of the attack named showing its first `kept` keys alone, spread evenly over its ticks: the page's trial (StripMoment.recovery). */
+function keptClips(c: BigClips, card: string, kept: number): BigClips {
+  return {
+    ...c,
+    attacks: c.attacks.map((a) => (a.names.includes(card)
+      ? { ...a, recovery: { ...a.recovery, starts: Array.from({ length: Math.min(kept, a.recovery.starts.length) }, (_, k) => (k * a.recovery.ticks) / Math.min(kept, a.recovery.starts.length)) } }
+      : a)),
+  };
 }
 
 /** Every key of the body at the middle of its time, clip by clip: the page's own list for the proof. */
@@ -772,7 +838,9 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
       const aimed = m.angle === undefined ? whole : { ...whole, angle: m.angle };
       const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
       const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
-      const shown: BigBody = m.plain && GIANT.clips.openEase !== undefined ? { ...GIANT, clips: { ...GIANT.clips, openEase: undefined } } : GIANT;
+      const less: BigBody = m.plain && GIANT.clips.openEase !== undefined ? { ...GIANT, clips: { ...GIANT.clips, openEase: undefined } } : GIANT;
+      // the page's trial of a recovery that shows its first keys alone (StripMoment.recovery)
+      const shown: BigBody = m.recovery ? { ...less, clips: keptClips(less.clips, m.recovery.card, m.recovery.kept) } : less;
       paintedAs(LINE.form, m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(shown, moment))(said, sink);
     }
   };
@@ -793,7 +861,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, where, strip, moments, fall, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
+  load, says, fight, elite, where, strip, moments, fall, into, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };
