@@ -6,7 +6,8 @@
 // file is then the PACK (tests/ui/kit-register/strips.py tells its shape and writes and reads it): the four
 // strips alone, the middle they leave not stored. Every other number of the row stays the whole picture's, so a
 // screen is laid at the same place with the word as without, and the painter draws the strips as crops.
-// Read on a piece laid whole (the two page frames first) and on a frame whose strips are its slices.
+// Read on a piece laid whole (the two page frames first) and on a frame, whatever its slices: the word tells
+// how the picture is STORED, never how it is laid, so a strip may be thinner or thicker than a slice.
 // Held on a made register; the made-up sizes and boxes of this file are no number of the game.
 import '../fit/limit-files';
 import { spawnSync } from 'node:child_process';
@@ -45,6 +46,13 @@ const GOOD: Record<string, Record<string, unknown>> = {
   'frame.mirror.whole': frame({ repeat: MIRRORED }),
   'frame.bled.strips': frame({ size: BLED_SIZE, bleed: BLEED, strips: plus(SLICE, BLEED) }),
   'frame.bled.whole': frame({ size: BLED_SIZE, bleed: BLEED }),
+  // Strips thinner than the slices (a corner then lies in two strips), and thicker (a strip then reaches into the slices' middle).
+  'frame.thin.strips': frame({ strips: REACH }),
+  'frame.thin.whole': frame({}),
+  'frame.thick.strips': frame({ strips: plus(SLICE, REACH) }),
+  'frame.thick.whole': frame({}),
+  'frame.thin.mirror.strips': frame({ strips: REACH, repeat: MIRRORED }),
+  'frame.thin.mirror.whole': frame({ repeat: MIRRORED }),
 };
 /** The rows whose word cannot be laid: the file of such a row is a pack, so the row is left out and said, never drawn as if it were whole. */
 const ILL: Record<string, Record<string, unknown>> = {
@@ -59,9 +67,6 @@ const ILL: Record<string, Record<string, unknown>> = {
   'ill.turned': whole({ turned: true, strips: REACH }),
   'ill.floor': whole({ px_per_pt: 2, strips: REACH }),
   'ill.ink': whole({ ink: true, ink_colour: '#FFFFFF', strips: REACH }),
-  'ill.frame.other': frame({ strips: { ...SLICE, top: SLICE.top + 1 } }),
-  'ill.frame.bleed': frame({ size: BLED_SIZE, bleed: BLEED, strips: SLICE }),
-  'ill.frame.own': frame({ middle: 'own', strips: SLICE }),
 };
 const READ = readRegister({ version: 1, fonts: {}, parts: { ...GOOD, ...ILL } });
 const MADE: KitRegister = READ.register;
@@ -109,8 +114,48 @@ const placed = (of: Rect, at: { x: number; y: number; width: number; height: num
   return { x: at.x + of.x * sx, y: at.y + of.y * sy, width: of.width * sx, height: of.height * sy };
 };
 
+/** The middle of a px, and how far apart the px that are followed stand: every third one, across and down. */
+const HALF_PX = 0.5;
+const STEP = 3;
+/** Where a crop draws a point of its file: across and down the crop as read (a crop that lies turned is read a quarter back), mirrored where the crop is. */
+function drawnAt(p: FramePiece, at: { x: number; y: number }): { x: number; y: number } {
+  let [u, v] = p.turned === true
+    ? [(at.y - p.source.y) / p.source.height, (p.source.width - (at.x - p.source.x)) / p.source.width]
+    : [(at.x - p.source.x) / p.source.width, (at.y - p.source.y) / p.source.height];
+  if (p.flipX) u = 1 - u;
+  if (p.flipY) v = 1 - v;
+  return { x: p.rect.x + u * p.rect.width, y: p.rect.y + v * p.rect.height };
+}
+/** Every place a list of crops draws a point of their file at, in order across and then down. */
+const places = (crops: readonly FramePiece[], at: { x: number; y: number }): { x: number; y: number }[] =>
+  crops.filter((p) => at.x > p.source.x && at.x < p.source.x + p.source.width && at.y > p.source.y && at.y < p.source.y + p.source.height)
+    .map((p) => drawnAt(p, at))
+    .sort((a, b) => (near(a.x, b.x) ? a.y - b.y : a.x - b.x));
+/**
+ * A row with no word as the crops that draw it: a piece the one whole picture on its place; a frame with `repeat`
+ * its own crops; any other frame its nine slices, the corners at the scale, the runs and the middle drawn out.
+ */
+function drawnWhole(at: ReturnType<typeof laid>, size: readonly [number, number]): FramePiece[] {
+  const still = { flipX: false, flipY: false };
+  if (at.kind === 'whole') return [{ source: { x: 0, y: 0, width: size[0], height: size[1] }, rect: { x: at.x, y: at.y, width: at.width, height: at.height }, ...still }];
+  if (at.runs !== undefined) return framePieces(at, size);
+  const { cut, scale } = at;
+  const way = (first: number, last: number, whole: number, long: number, origin: number): { from: number; long: number; at: number; over: number }[] => [
+    { from: 0, long: first, at: origin, over: first * scale },
+    { from: first, long: whole - first - last, at: origin + first * scale, over: (long - first - last) * scale },
+    { from: whole - last, long: last, at: origin + (long - last) * scale, over: last * scale },
+  ];
+  const out: FramePiece[] = [];
+  for (const d of way(cut.top, cut.bottom, size[1], at.height, at.y)) {
+    for (const a of way(cut.left, cut.right, size[0], at.width, at.x)) {
+      if (a.long > 0 && d.long > 0 && a.over > 0 && d.over > 0) out.push({ source: { x: a.from, y: d.from, width: a.long, height: d.long }, rect: { x: a.at, y: d.at, width: a.over, height: d.over }, ...still });
+    }
+  }
+  return out;
+}
+
 describe('a picture written as the strips of its band (R210)', () => {
-  it('THE WORD IS READ on a piece laid whole and on a frame whose strips are its slices with its bleed: four whole lengths in from the picture\'s edges; nothing is said of such a row', () => {
+  it('THE WORD IS READ on a piece laid whole and on a frame, whatever its slices: four whole lengths in from the picture\'s edges; nothing is said of such a row', () => {
     for (const name of Object.keys(GOOD)) {
       expect(MADE.parts[name], name).toBeDefined();
       expect(MADE.parts[name]!.strips, name).toEqual(GOOD[name]!.strips);
@@ -118,7 +163,7 @@ describe('a picture written as the strips of its band (R210)', () => {
     }
   });
 
-  it('A WORD THAT CANNOT BE LAID LEAVES ITS ROW OUT AND IS SAID (its file is a pack and is never drawn as if it were whole): no four whole lengths, none of any thickness, wider or higher than the picture, on a plate, a turned row, a floor, a row in one ink, a frame whose strips are not its slices with its bleed, a frame that paints its own middle', () => {
+  it('A WORD THAT CANNOT BE LAID LEAVES ITS ROW OUT AND IS SAID (its file is a pack and is never drawn as if it were whole): no four whole lengths, none of any thickness, wider or higher than the picture, on a plate, a turned row, a floor, a row in one ink', () => {
     for (const name of Object.keys(ILL)) {
       expect(MADE.parts[name], name).toBeUndefined();
       const said = READ.faults.filter((f) => f.startsWith(`${name} `));
@@ -248,20 +293,20 @@ describe('a picture written as the strips of its band (R210)', () => {
   });
 
   it('A FRAME WITH THE WORD IS LAID WHERE THE SAME FRAME WITH NONE IS, by the same slices at the same scale, and each run that names no `repeat` in one length, as before', () => {
-    for (const name of ['frame', 'frame.bled', 'frame.mirror']) {
+    for (const name of ['frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror']) {
       for (const on of BOXES) {
         const [a, b] = [laid(`${name}.strips`, on), laid(`${name}.whole`, on)];
         if (a.kind !== 'slices' || b.kind !== 'slices') throw new Error(`${name} is laid ${a.kind}`);
         expect(sameBox(a, b), `${name} on ${on.width} by ${on.height}`).toBe(true);
         expect([a.cut, a.scale]).toEqual([b.cut, b.scale]);
         expect(a.strips, name).toEqual({ size: MADE.parts[`${name}.strips`]!.size, reach: MADE.parts[`${name}.strips`]!.strips });
-        if (name === 'frame.mirror') expect(a.runs, name).toEqual(b.runs);
+        if (MADE.parts[`${name}.strips`]!.repeat !== undefined) expect(a.runs, name).toEqual(b.runs);
         else for (const run of [a.runs?.across, a.runs?.down]) expect(run === null || run === undefined || run.length === 1, name).toBe(true);
       }
     }
   });
 
-  it('THE CROPS OF A FRAME: its four corners and its runs and NO MIDDLE (the middle is not in the pack); the crops of the top and the foot upright out of the top and the bottom strip, each side run turned out of its side strip, every crop inside the box of its strip', () => {
+  it('THE CROPS OF A FRAME WHOSE STRIPS ARE ITS SLICES: its four corners and its runs and NO MIDDLE (the middle is not in the pack); the crops of the top and the foot upright out of the top and the bottom strip, each side run turned out of its side strip, every crop inside the box of its strip', () => {
     for (const name of ['frame.strips', 'frame.bled.strips']) {
       const row = MADE.parts[name]!;
       const { pack, strips } = stripBoxes(row.size, row.strips!);
@@ -282,19 +327,31 @@ describe('a picture written as the strips of its band (R210)', () => {
     }
   });
 
-  it('A FRAME IS DRAWN OVER THE SAME PLACES WITH THE WORD AS WITHOUT: with `repeat` beside it, crop for crop the place and the mirroring of the same frame with no strips, less the middle', () => {
-    for (const on of BOXES) {
-      const [a, b] = [laid('frame.mirror.strips', on), laid('frame.mirror.whole', on)];
-      const row = MADE.parts['frame.mirror.strips']!;
-      const packed = framePieces(a, stripBoxes(row.size, row.strips!).pack);
-      const plain = framePieces(b, row.size).filter((p) => !(p.source.x === SLICE.left && p.source.y === SLICE.top));
-      expect(packed.length).toBe(plain.length);
-      packed.forEach((p, i) => {
-        expect(sameBox(p.rect, plain[i]!.rect), `crop ${i}`).toBe(true);
-        expect([p.flipX, p.flipY], `crop ${i}`).toEqual([plain[i]!.flipX, plain[i]!.flipY]);
-        // As large in the pack as in the whole picture: across and down change places where the crop lies turned.
-        expect([p.source.width, p.source.height], `crop ${i}`).toEqual(p.turned === true ? [plain[i]!.source.height, plain[i]!.source.width] : [plain[i]!.source.width, plain[i]!.source.height]);
-      });
+  it('EVERY PX OF THE BAND IS DRAWN WHERE THE SAME ROW WITH NO WORD DRAWS IT, as often and mirrored alike, and no px of the middle the strips leave is drawn: a piece whole and stretched and with a bleed, a frame whose strips are its slices, thinner than they, thicker than they, with a bleed, with `repeat` beside the word', () => {
+    for (const name of ['page', 'stretch', 'bled', 'frame', 'frame.bled', 'frame.mirror', 'frame.thin', 'frame.thick', 'frame.thin.mirror']) {
+      const row = MADE.parts[`${name}.strips`]!;
+      const [w, h] = row.size;
+      const reach = row.strips!;
+      const { pack, strips } = stripBoxes(row.size, reach);
+      for (const on of [...BOXES, FLAT]) {
+        const packed = framePieces(laid(`${name}.strips`, on), pack);
+        const plain = drawnWhole(laid(`${name}.whole`, on), row.size);
+        for (const p of packed) expect(strips.filter((strip) => inside(p.source, strip.source)).length, `${name}: a crop reads one strip`).toBe(1);
+        for (let y = HALF_PX; y < h; y += STEP) {
+          for (let x = HALF_PX; x < w; x += STEP) {
+            const strip = strips.find((st) => x > st.of.x && x < st.of.x + st.of.width && y > st.of.y && y < st.of.y + st.of.height);
+            const want = places(plain, { x, y });
+            if (strip === undefined) continue;
+            // The px at its place in the pack: upright as in the whole; in a strip that lies turned with the clock, as far from the strip's right end as from its top in the whole.
+            const there = strip.turned
+              ? { x: strip.source.x + strip.of.height - (y - strip.of.y), y: strip.source.y + (x - strip.of.x) }
+              : { x: strip.source.x + (x - strip.of.x), y: strip.source.y + (y - strip.of.y) };
+            const got = places(packed, there);
+            expect(got.length, `${name} on ${on.width} by ${on.height}: the px (${x}, ${y}) is drawn as often`).toBe(want.length);
+            got.forEach((at, i) => expect(near(at.x, want[i]!.x) && near(at.y, want[i]!.y), `${name} on ${on.width} by ${on.height}: the px (${x}, ${y}) at (${at.x}, ${at.y}), without the word at (${want[i]!.x}, ${want[i]!.y})`).toBe(true));
+          }
+        }
+      }
     }
   });
 
