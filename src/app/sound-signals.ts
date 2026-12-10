@@ -147,6 +147,10 @@ export function linesSentHere(): string[] {
  * The role the carried file gives a control, by the id it is pressed by (compose's `controlId`; a stepper by
  * either of its arrows): the first such element, at any depth. Null where the file is not held or holds no
  * control of that id: a thing that takes no press (a word, a picture) has no sound of a press.
+ * NOT DONE, in the report: a control a binder makes is not in the carried file (a row of the Settings, a slot of
+ * the keys; MEASURED on the walk of tests/app/sound-lines.test.ts), so it has no role here: a row of the Settings
+ * is heard by what it changed, another such control sounds iron where its press is taken, and none sounds
+ * locked where it is refused. The exact cure is the composer's: the role on each control it composes.
  */
 export function roleOn(file: LayoutFile | null, control: string): string | null {
   if (file === null) return null;
