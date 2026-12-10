@@ -3,6 +3,59 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE SLED'S HEADING, THREE READINGS OF THE ELITES, AND MAIN caf5e0f3 MERGED WITH ITS THREE KNOTS CURED; branch agent/la5-heading
+
+Written 4:21 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the first piece. This is the close.
+The line: the shards head 89fbdf36; then the commits below; then ONE merge of main caf5e0f3 (53ebc3d1).
+
+WHAT IT HOLDS
+- c9e6dc03 RED, 6f14136e CURE: tests/lands/la5/boss-cards.ts `headingAt` reads a sled's last stride before
+  the cast's tick, a stand looked through. NEW tests/lands/la5/sled-heading.test.ts, six tests on made fights
+  (3 failed of 6 on the old reading). This cures the rider and field's builder's red in boss-cards-ride-2.
+- d90a1b35 RED, 7f11162b CURE: tests/lands/la5/elite-cards.test.ts. `arrivalSlot`:
+  an elite withdrawn a second time keeps the place of its first arrival (1 failed of 2 on made data). The
+  Caller's own stride is held on the steps no body pressed her on; a new test holds the pressed steps.
+- 9be18031: the Caller stands beyond her band only where the pack leaves her no room (`Step.crowded`).
+- 53ebc3d1: THE MERGE of main caf5e0f39584da7758476ae93e2bed3e05424660. Three knots, cured by hand:
+  archon.ts and queen.ts take the sample mapper's `byName` reads (the same view my `keyed` asked);
+  sovereign.ts takes his five reads by name and keeps my box of O823 for the ridge.
+  tests/sim/boss/lords/reads-no-pattern.test.ts now holds the eight reads as `byName(heading, key)`.
+No file of src moves outside the merge. No stored ride and no MANIFEST touched by me.
+
+WHY EACH WAS A PIN AND NOT A FAULT (all MEASURED on a scratch join of my head and his f3fb1df8, never pushed)
+- The Toss: after its Ram the Sled-Robber stood open from tick 31600 to 31689. The Toss began at 31690. The
+  ring lay behind the way the sled stood. The sled turned and ran on that same tick (ENEMIES-bosses.md
+  l.581). My watch read the heading from that step.
+- The return: at the second warning the Caller, the Javelineer and the Jarl withdrew together. The Caller
+  had come back once already, so her id was in the returns and not in the arrivals. They came back in the
+  order of their first arrival, one gap apart. My test could not find her place.
+- The stride: one step of the Caller was a few millionths of an L over Slow, with a body pressing her.
+- The stand: four steps beyond her band on which she stood, in a block of about 23 bodies. The pack's rule
+  (src/sim/enemies/pack.ts, BALANCE-feel.md l.248): a follower with no room ahead stops.
+
+PICKS (4)
+- boss-cards.ts `headingAt`: a sled that stands points the way it last rode (ENEMIES-bosses.md l.556).
+- elite-cards.test.ts `arrivalSlot`: read through the earlier return (ENEMIES-elites.md l.19).
+- elite-cards.test.ts: the Caller's pressed steps held as the Jarl's are (BALANCE-feel.md l.248).
+- elite-cards.test.ts `crowders`: the reach of a body that left her no room (BALANCE-feel.md l.248).
+
+MEASURED, each run alone
+- ON THE MERGE 53ebc3d1: tests/sim/boss/lords whole with tests/engine-math.test.ts and tests/no-clock.test.ts:
+  107 files, 106 passed, 1 skipped; 1647 passed, 19 skipped, 0 failed; 150.58 s.
+- ON THE MERGE 53ebc3d1: tests/lands/la5, tests/tools/skips.test.ts, shards-death, shatter-shards,
+  giant-death-land-rule: 20 files passed; 475 passed, 0 failed; 315.24 s. node tools/skips.mjs --check exit 0.
+  (My two expected failures of Land 5 are plain tests on main now: J2's cure of D5 is on it.)
+- tsc --noEmit on the merge: no error outside tests/world/effects.
+- BEFORE THE MERGE, on 6f14136e: tests/lands/la5 with skips.test.ts, 17 files passed, 402 passed, 2 expected
+  fail. On 9be18031: elite-cards.test.ts alone, 56 passed.
+- ON THE SCRATCH JOIN with his f3fb1df8 (before the merge of main): tests/lands/la5, 16 files passed; 392
+  passed, 2 expected fail, 0 failed. tests/tools/skips.test.ts was 2 failed there: three expected failures
+  of tests/sim/integration (freeze-hold-ride, shield-shove-ride) have no row in the list on his head. Not mine.
+- ON HIS f3fb1df8 ALONE with the heading's cure laid on by hand: boss-cards-ride-2 and sled-heading, 75 passed.
+NOT RUN: the whole npm test; the build; tests/capture (NOT PLAYED on 53ebc3d1); tests/sim/enemies whole on
+the merge; the rest of tests/sim/boss; the join of the merge with his f3fb1df8.
+DISK: 5529 MB free.
+
 ## JOURNAL: the sled's heading (the rider and field's builder's red in boss-cards-ride-2); branch agent/la5-heading over the shards head 89fbdf36
 
 - 3:32 PM MT, Dec 10, 2026 (clock read by the shell), after a turn the platform ended about 3:30 PM MT. READ OFF
