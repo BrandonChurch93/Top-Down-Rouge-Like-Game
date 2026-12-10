@@ -19,7 +19,7 @@
 // every one of them: no line of a carried file says which seal's place a land's badge takes, and each is a
 // seal's badge place. Where a carried layout comes to lay one itself, it is measured where it lies, like the two.
 //
-// THE CLAUSE THAT IS RED TODAY, and why it is a measure and no look: the kit's own rule of a picture drawn soft
+// THE CLAUSE THAT FAILS TODAY (an expected fail, counted in tests/tools/skips.list.ts), and why it is a measure and no look: the kit's own rule of a picture drawn soft
 // (the lead's ruling of Dec 5, 2026, 5:03 AM MT, as pipeline/art/ui_kit.trim.mjs carries it: a picture "that a
 // JUDGED window draws larger than it is cut" is made anew "so that the new picture is itself drawn soft in no
 // judged window"). No land badge may be drawn larger than it is cut in a judged window. The cure (a larger cut,
@@ -144,7 +144,10 @@ describe(`${ROW}: the land badges, how large each is drawn against its cut in th
     }
   }, WALK_MS);
 
-  it('no land badge is drawn larger than it is cut in a judged window (RED TODAY: the row\'s own fault, told and not cured)', () => {
+  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make it
+  // an expected fail with a row in the list of skips under the kit builder"). The owner of the cure takes the mark
+  // and the row of tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
+  it.fails('EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', () => {
     const read = walked();
     const faults: string[] = [];
     for (const family of FAMILIES) {
