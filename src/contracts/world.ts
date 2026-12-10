@@ -144,6 +144,17 @@ export interface WorldItem {
    * read the same.
    */
   readonly angle: number;
+  /**
+   * kind enemy (kit/REQUESTS.md R224; asked by the giants' painter for row O2633; the lead's ruling ct70 of
+   * Dec 10, 2026, 2:14 PM MT, YES as a working pick): the way the body moves on the ground on this tick, in
+   * radians as `angle` is: atan2(dy, dx) on the state's ground, 0 to the right of the screen, a quarter turn
+   * down it; not mirrored by `facing`. Written by the scene from the same step of the body it reckons
+   * `facing` from; a reader reads it and never writes it. It is the way of the MOVE, not of the aim:
+   * `angle` stays what it was before the word. Absent: the body stands on this tick, and every other kind.
+   * A move straight to the right is told as 0, so a painter asks whether the word is there, never whether
+   * it is nought. A painter that does not read it lays the body as before the word.
+   */
+  readonly moveAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
