@@ -574,23 +574,39 @@ describe('steering by a plain rule', () => {
     expect(shapeDistance(sector, -1, 0)).toBeGreaterThan(0);
   }, LOOP_MS);
 
-  it('fills the hole of a shape with a hole: it threatens whole, and he keeps clear of the strip the hole leaves safe (CONTRACT 3C, wholeOf)', () => {
+  it('reads the hole of a shape with a hole: a place wholly inside the hole is as far from the mark as the hole\'s edge, he stays in the strip and rides for it from the band (CONTRACT 3C; row O1847, turned once the Quake lays a hole)', () => {
     const mind = mindOf();
-    const state = fresh();
-    const reach = reachOf(state, mind);
-    // A circle round him with a box cut out of it where he stands: by the hole's own rule he would be safe.
-    const of: AnyShape = { kind: 'circle', x: 0, y: 0, r: reach };
-    const holed = shapeHoled(of, shapeBox(-reach / 2, 0, reach / 2, 0, reach / 2));
+    const reach = reachOf(fresh(), mind);
+    // A wide circle with a strip cut out of it along the x axis, wider than he needs: the strip's half width is a look ahead.
+    const of: AnyShape = { kind: 'circle', x: 0, y: 0, r: 4 * reach };
+    const hole = shapeBox(-2 * reach, 0, 2 * reach, 0, reach);
+    const holed = shapeHoled(of, hole);
     expect(isHoled(holed)).toBe(true);
-    expect(shapeDistance(holed, 0, 0)).toBe(shapeDistance(of, 0, 0));
-    expect(shapeDistance(holed, 0, 0)).toBeLessThan(0);
-    expect(shapeDistance(holed, 2 * reach, 0)).toBe(shapeDistance(of, 2 * reach, 0));
-    // The field's hazard carries it (Hazard.shape is a HazardShape once the contract flips; the cast holds before and after).
+    // Inside the hole: as far from harm as he is deep in the hole (the contract's rule: wholly inside the hole is no touch).
+    expect(shapeDistance(holed, 0, 0)).toBe(-shapeDistance(hole, 0, 0));
+    expect(shapeDistance(holed, 0, 0)).toBeGreaterThan(0);
+    expect(shapeDistance(holed, 0, reach / 2)).toBe(-shapeDistance(hole, 0, reach / 2));
+    // In the band beside the hole: inside the mark. Outside the whole shape: as the whole shape measures it.
+    expect(shapeDistance(holed, 0, 2 * reach)).toBeLessThan(0);
+    expect(shapeDistance(holed, 0, 2 * reach)).toBeGreaterThanOrEqual(shapeDistance(of, 0, 2 * reach));
+    expect(shapeDistance(holed, 0, 5 * reach)).toBe(shapeDistance(of, 0, 5 * reach));
+    // A shape with no hole is measured as it was.
+    expect(shapeDistance(of, 0, 0)).toBeLessThan(0);
+    // The field's hazard carries it: it threatens as it lies, hole and all, and he remembers it so from its tell.
+    const state = fresh();
     const lying = mark(state, holed as unknown as AnyShape);
-    expect(threatShape(lying, mind.senses)).toBe(of);
-    // He stands in the hole and leaves the whole shape all the same.
-    const steer = steerOf(state, mind);
-    expect(steer.x !== 0 || steer.y !== 0).toBe(true);
+    expect(threatShape(lying, mind.senses)).toBe(holed);
+    // He stands in the middle of the strip, deeper than his own width: he steers as on a field with no mark at all.
+    expect(mind.senses.hurtR + mind.senses.bodyR).toBeLessThan(reach);
+    const inStrip = steerOf(state, mind);
+    expect(inStrip).toEqual(steerOf(fresh(), mindOf()));
+    expect(mind.shown.get(lying.id)).toBe(holed);
+    // He stands in the band just beside the strip, far from the rim: he rides for the strip.
+    const beside = fresh();
+    beside.rider.pos = { x: 0, y: reach + (mind.senses.hurtR + mind.senses.bodyR) };
+    mark(beside, holed as unknown as AnyShape);
+    const steer = steerOf(beside, mindOf());
+    expect(steer.y).toBeLessThan(0);
   }, LOOP_MS);
 
   it('takes a lane laid as a box: it threatens where it lies, told or live, and he leaves it by its short side (the lead, Dec 3, 2026, 5:27 PM MT)', () => {
