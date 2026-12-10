@@ -16,10 +16,13 @@
 //   - `ribbon.card`: the state tag of a Level Up card (the floors builder), made anew of the record's own picture of
 //     that name, whose row (a fault) the bound row keeps the words of;
 //   - `divider.plain`: the plain rule with no star (the scaffold builder), of the take of `divider.arm`.
-// NO RIDE HOLDS ONE YET: no code lays them. Each that a screen of a ride waits for stands on NOT_DRAWN_YET and is of
-// the menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of what
-// is let go alone. `well.lined` waits on screens of the menus alone: it is of the menus by its own waiters, stands on
-// no list, and the table of a ride's base has no line of it.
+// NO CODE LAYS THE THREE NEW ROWS YET. `ribbon.card`, which a screen of a ride waits for, stands on NOT_DRAWN_YET and
+// is of the menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of
+// what is let go alone. `well.lined` waits on screens of the menus alone: it stands on no list, and no ride holds it.
+// `divider.plain` is TAKEN OFF THE LIST AHEAD, in this same rev, BEFORE the composer's piece joins (the third screens
+// helper's ask of Dec 9, 2026, 5:14 PM MT, for the rule of evolve_fuse_choice.146: "Have `divider.plain` off
+// NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT: "YES, the child first"): it is held for a run as
+// its waiter holds it, and the table of a ride's base counts it and names it on no list.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -28,6 +31,8 @@ import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 
 const { HALVES, HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, RIDE_OVER, ROOT, SRC, build } = kitScript;
+/** The new rows taken off NOT_DRAWN_YET in the rev that brings them, before the code that lays them joins (the header says by whose word). */
+const AHEAD = ['divider.plain'];
 /** The screens of a ride that is going on: the run half's, less those of a ride that is over (as tests/world/kit/ui_kit.let_go.test.ts reads them). */
 const going = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id).filter((s) => !(RIDE_OVER as string[]).includes(s));
 
@@ -135,8 +140,9 @@ describe('the four pieces of the hands, each a working picture not approved: the
     expect(row.face_inset?.length).toBe(['along', 'across'].length);
   });
 
-  it('NO RIDE HOLDS ONE OF THE THREE NEW ROWS YET: its screens wait for it, no code lays it, it is let go at a land\'s load; and each a ride\'s screen waits for stands on the list and in the table of a ride\'s base as let go alone', () => {
+  it('NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride\'s screen waits for and that stays let go stands on the list and in the table of a ride\'s base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list', () => {
     const table = readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').split('\n');
+    const list = NOT_DRAWN_YET as Record<string, { by: string; proof: string; until: string }>;
     for (const name of NAMES.filter((n) => n !== SWAPPED)) {
       const row = parts[name]!;
       expect(row, name).toBeDefined();
@@ -148,10 +154,18 @@ describe('the four pieces of the hands, each a working picture not approved: the
       if (record?.screens !== undefined) expect([...laid.screens].sort(), name).toEqual([...record.screens].sort());
       expect(row.awaited_by, name).toEqual([...laid.screens].sort());
       expect(row.asked_by ?? [], name).toEqual([]);
-      const notYet = (NOT_DRAWN_YET as Record<string, { by: string; proof: string; until: string }>)[name];
+      const notYet = list[name];
       const named = table.filter((line) => line.includes(row.file));
-      expect(row.hold, name).not.toBe(HOLDS[0]);
-      if (laid.screens.some((s) => going.includes(s))) {
+      const ofARide = laid.screens.some((s) => going.includes(s));
+      if (AHEAD.includes(name)) {
+        // taken off the list before the code that lays it joins: a screen of a ride waits for it, so it is of a run, and the table
+        // of a ride's base holds its file once, as a picture of the base, with no reason of letting go on its line
+        expect(ofARide, name).toBe(true);
+        expect(notYet, name).toBeUndefined();
+        expect(row.hold, name).toBe(HOLDS[0]);
+        expect(named.length, name).toBe(1);
+        expect(named[0], name).not.toContain('NOT_DRAWN_YET');
+      } else if (ofARide) {
         // a screen of a ride waits for it: let go by the list, and the table of a ride's base says so on its one line
         expect(notYet, name).toBeDefined();
         expect(row.hold, name).toBe(HOLDS.at(-1));
@@ -159,10 +173,13 @@ describe('the four pieces of the hands, each a working picture not approved: the
         expect(named.length, name).toBe(1);
         expect(named[0], name).toContain('NOT_DRAWN_YET');
       } else {
-        // screens of the menus alone wait for it: of the menus by its own waiters, on no list
+        // screens of the menus alone wait for it: no ride holds it, by its own waiters, on no list
         expect(notYet, name).toBeUndefined();
+        expect(row.hold, name).not.toBe(HOLDS[0]);
       }
     }
+    // the list holds, of the hands' rows, the card's ribbon alone
+    expect(NAMES.filter((n) => list[n] !== undefined)).toEqual(['ribbon.card']);
   });
 
   const pillow = spawnSync('python3', ['-c', 'import PIL, numpy, scipy'], { encoding: 'utf8' }).status === 0;
