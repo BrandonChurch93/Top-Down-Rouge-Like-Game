@@ -189,13 +189,13 @@ describe('the manifest is refused by its path and the fault', () => {
 
   it('the size: its px, then a setting that is a length in L or an L with its pick', () => {
     const px = '"size" must hold "px", the count of source pixels that stands for the size';
-    for (const s of [undefined, null, 'big', {}, { px: 0, setting: 'body_L' }, { px: -PX, setting: 'body_L' }, { px: 'forty', setting: 'body_L' }]) expect(wordsOf((m) => { m.size = s; }), JSON.stringify(s)).toEqual([px]);
+    for (const s of [undefined, null, 'big', {}, { px: 0, setting: 'body_L' }, { px: -PX, setting: 'body_L' }, { px: 'forty', setting: 'body_L' }, { px: String(PX), setting: 'body_L' }]) expect(wordsOf((m) => { m.size = s; }), JSON.stringify(s)).toEqual([px]);
     for (const setting of ['no_such', 'wait_s', 'lengths', 'start']) expect(wordsOf((m) => { size(m).setting = setting; }), setting).toEqual([`"size.setting" ${setting} is no length in L of src/data/settings.json`]);
-    for (const times of [0, -1, 'twice']) expect(wordsOf((m) => { size(m).times = times; }), String(times)).toEqual(['"size.times" must be above 0']);
+    for (const times of [0, -1, 'twice', '2']) expect(wordsOf((m) => { size(m).times = times; }), String(times)).toEqual(['"size.times" must be above 0']);
     const pick = '"size.L" is a value typed by hand: "size.pick" must say why, with the file and the line';
     for (const p of [undefined, '', '   ', 5]) expect(wordsOf((m) => { m.size = { px: PX, L: 1, pick: p }; }), String(p)).toEqual([pick]);
     const either = '"size" must hold "setting" (a name of src/data/settings.json, unit L) or "L" with "pick"';
-    for (const s of [{ px: PX }, { px: PX, L: 0, pick: 'why' }, { px: PX, L: -1, pick: 'why' }, { px: PX, setting: 5 }]) expect(wordsOf((m) => { m.size = s; }), JSON.stringify(s)).toEqual([either]);
+    for (const s of [{ px: PX }, { px: PX, L: 0, pick: 'why' }, { px: PX, L: -1, pick: 'why' }, { px: PX, L: '1', pick: 'why' }, { px: PX, setting: 5 }]) expect(wordsOf((m) => { m.size = s; }), JSON.stringify(s)).toEqual([either]);
   });
 
   it('the anchor, the alpha and the word of a part made by code', () => {
@@ -341,7 +341,7 @@ describe('a picture drawn larger than its size, and the word of the closer cut',
     expect(big.part!.upTo).toBe(BIG_L / BODY_L);
     expect(read(changed((m) => { size(m).upTo = 'small_L'; })).part!.upTo).toBe(1);
     const word = '"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"';
-    for (const upTo of ['no_such', 'wait_s', 'start', 5]) expect(wordsOf((m) => { size(m).upTo = upTo; }), String(upTo)).toEqual([word]);
+    for (const upTo of ['no_such', 'wait_s', 'start', 'lengths', 5]) expect(wordsOf((m) => { size(m).upTo = upTo; }), String(upTo)).toEqual([word]);
     // beside an L typed by hand there is no unit to measure it by
     expect(wordsOf((m) => { m.size = { px: PX, L: 1, pick: 'why', upTo: 'big_L' }; })).toEqual([word]);
   });
@@ -432,6 +432,22 @@ describe('pipeline/art/held.json: the closer cut that waits, the frames held bac
     expect(words(changed((m) => { m.frames = [frame(m, 0)]; m.looks = []; }), { held: { held: [{ part: 'thing', frames: ['a'], why: 'w' }] } })).toEqual(['pipeline/art/held.json holds back every frame of thing']);
     // the same frame named twice: the second finds it gone
     expect(words(good(), { held: { held: [{ part: 'thing', frames: ['a', 'a'], why: 'w' }] } })).toEqual([none('a')]);
+  });
+
+  it('a held.json that is no JSON, or holds no { } of its own: the file by its name and why, from each of the three, and once in a part\'s reading', () => {
+    const thrown = (fn: () => unknown): string => { try { fn(); } catch (e) { return (e as Error).message; } return 'nothing thrown'; };
+    const noList = 'pipeline/art/held.json holds no { } of its own (with "held", a list of { part, frames, why })';
+    const cases: [string, RegExp | string][] = [['{ "held": [', /^pipeline\/art\/held\.json is not JSON \(.+\)$/], ['null', noList], ['[]', noList], ['5', noList], ['"held"', noList]];
+    for (const [text, word] of cases) {
+      const { root, dir } = tree(good(), { held: text });
+      const says = (got: string): void => { if (typeof word === 'string') expect(got, text).toBe(word); else expect(got, text).toMatch(word); };
+      for (const of of [heldOf, passedOf, closerWaitsOf]) says(thrown(() => of(root)));
+      const r = readPart(dir, root) as Read;
+      expect(r.faults, text).toHaveLength(1);
+      says(r.faults[0]!);
+      // the part is read all the same, with no frame held back and no closer cut that waits
+      expect(r.part!.frames.map((f) => f.name), text).toEqual(['a', 'walk']);
+    }
   });
 
   it('a held.json that is refused is a fault of the part\'s reading, by the file\'s own word, once for each list', () => {
