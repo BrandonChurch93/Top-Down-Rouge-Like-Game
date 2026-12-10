@@ -1,5 +1,114 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 51, the second of its two heads (O2680): a burrower's loop ends when the LAST body of its kind under the ground is up, or gone while under; ONE JOIN with the data agent's 942bd540 and the weapons helper's 1344fdf2 under it, A MOVER OF THE DATA SET by the data agent's commits (Dec 10, 2026; written 10:57 AM MT, clock read)
+
+The order. The lead's cm170, 7:54 AM MT, Dec 10: "the two cures are yours as SOUND 51, failing test first each, in
+your own order". His cm171, 9:50 AM MT: "Sound51 fd375cda is in the round that began 9:37 AM. No NO to your one lay of
+942bd540 and 1344fdf2 for O2680: name me ONE green head for the round after, and name it a mover of the data set if it
+is one."
+
+THE FAULT (SOUND 50's find, the keeper's row O2680). The loop of a burrower under the ground (E032 earth and root,
+E097 mud, E098 sand, E099 ice) ended at any body's own `surface`. The rules send one beat a body
+(src/sim/enemies/index.ts l.223, l.224), and the levels send several burrowers of one kind under at once: the first of
+them up cut the loop under the others. MEASURED in SOUND 50 by the away rider kept alive: E032 ended 38 times on LA2.5
+while a body of its kind was under still, E099 35 times on LA5.6; the loop's watch was red at both.
+
+Where it stands: agent/land-7, over fd375cda (the first head). Commits: 3b38a343 (RED FIRST), ca5aade4 (the merge of
+the data agent's 942bd540b838f7b56495b1e2c51605ed40c2e379, no clash), da360dbb (the merge of the weapons helper's
+1344fdf272720955e8e7359602a84c2625b356fd, no clash), d807d662 (the cure), then this record. Both fetched by their full
+shas, 4,386 MB free before and after.
+
+WHAT LIES UNDER THIS HEAD THAT IS NOT MINE, said whole:
+- 942bd540 (agent/data-views-lastup, the data agent's, made at my ask of 7:46 AM MT, his yes of 7:47): the row of the
+  trigger `lastUp.body` (pipeline/sound-triggers.where.tsv), the four loops' end at it (pipeline/lib/soundends.mjs),
+  the made data. Under it his data line 2ab376fe: bb6ccb08, which the lead listed at 7:54 AM, and one merge of the
+  enemies' lent line 3e4dfc09, which the lead listed beside it (STATED by the data agent's record):
+  src/sim/director/file.ts and sweep.ts ask the data by name; his words: "No file of the director is touched over the
+  lent line". THE DATA SET MOVES by his commits: f1b4fb7e... to
+  b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6 (src/data/MANIFEST.json l.373 here, READ). The
+  blobs of src/data/MANIFEST.json, sound-ends.json, sound-triggers.json, sound-triggers.ts and of the two files of the
+  director are his head's, one for one (git rev-parse, MEASURED). The stored rides name main's set; they are the
+  capture owner's to make anew, as with every data rev (STATED by the data agent). I touched none.
+- 1344fdf2 (the weapons helper's, O2601 and O2602): the sound's side of M014 and S027 in the three files I lent him
+  (src/sound/ends.json, tests/sound/gen/pairing-gen.ts, tests/sound/owed-calls.json), and his src/app/sound-door.ts,
+  src/app/sound-signals.ts with their two tests. Why it is here: the data agent's line holds the data's side of the
+  two rows, and tests/sound/ends.test.ts and pairing.test.ts are red over it without the sound's side (MEASURED by
+  him: 4 tests).
+- This head can land only with or after those two lines. No file of either is changed by a commit of mine.
+
+RED FIRST (3b38a343, on my side alone, before the merges; MEASURED 9:28 AM MT): `npx vitest run
+tests/sound/ends.test.ts` exit 1, 1 failed and 11 passed of 12, 1.88 s: "a burrower's loop sounds from the first body
+of its kind under the ground to the last of them up, or gone while under", with "E032: expected [ 'E032' ] to not
+include 'E032'" at the first body's coming up. `npx tsc --noEmit` exit 0 on it.
+
+WHAT IT HOLDS:
+- src/sound/triggers.ts: `lastUp.body`, key `body`, a trigger of the rules told from two events (`enemyBeat`,
+  `enemyKilled`), so it names none, as `weaponLaidDown` names none. The name and the key are the data's row, word for
+  word.
+- src/sound/signals.ts: the memory keeps the bodies under the ground by their numbers (`under`). A beat `under` lays
+  the body in; a beat `surface` of a body that was under, or its fall or removal while under, takes it out, and when
+  no other body of its kind is under still the sound says `lastUp.body`. A body never heard to go under says nothing.
+  The plain signal of each beat is said as before.
+- tests/sound/gen/ends-gen.ts: the four loops end at `lastUp.body`, then at `lastGone.body`, then with the run.
+  src/sound/ends.json is made again by its maker (`SOUND_ENDS_WRITE=1`), four lines moved, by no hand. It is the
+  data's view line for line (tests/sound/ends.test.ts).
+- tests/sound/ends.test.ts, the new test, for each of the four loops with made events: two bodies under, one up,
+  nothing ends; a body up that was never under ends nothing; the other up, the loop ends once; two under, one gone,
+  nothing ends; the other gone while a third of the kind stands above the ground, the loop ends; the last of the kind
+  gone while under, one end of the moment and not two.
+- tests/sound/deaf.json: the word "enemyBeat 2 surface" comes in, by the adding (SOUND_DEAF_ADD=1) and by no hand: no
+  line of the pairing or of the ends names the beat now; the sound's memory hears it. 27 words, 2 cards.
+
+MEASURED (each run alone on this machine, niced 15; beside the long ride: reads, mails, writes outside the clone):
+- The ends made again: `SOUND_ENDS_WRITE=1 npx vitest run tests/sound/ends.test.ts` wrote the four lines (its own exit
+  1, 2 failed: the ends are read as the file is loaded, before the write, as the file's head says); then `npx vitest
+  run tests/sound/ends.test.ts tests/sound/pairing.test.ts` exit 0, 2 files, 21 passed, 1.32 s; the pairing prints
+  "triggers of the sound the view does not name: none; triggers of the view the sound does not name: none".
+- THE TREE OF THE CURE (d807d662, tree 82130eeb; this report and the land's are the files that differ from it), one
+  chain, 9:29:41 to 9:49:35 AM MT, 4,381 MB free at its start: `npx tsc --noEmit` exit 0. `SOUND_DEAF_ADD=1 npx vitest
+  run tests/sound/deaf.test.ts` exit 0, 31 passed, 348.28 s, "added to the lists by this run: word: enemyBeat 2
+  surface". The quick list (`npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`) exit 0, 25
+  files, 449 passed, 0 failed, 349.83 s. `node tools/skips.mjs --check` exit 0 (149 places, 149 rows). `LA7_SAY=1 npx
+  vitest run tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 114.44 s. `npm run
+  build` exit 0.
+- WHAT THE JOIN BROUGHT, ridden once: `npx vitest run tests/app/sound-door.test.ts tests/app/sound-signals.test.ts
+  tests/data tests/sim/director/reads-by-name.test.ts`: EXIT 1, 142 files, 141 passed; 934 tests, 933 passed, 1
+  failed, 317.58 s. The one: tests/data/chest-show-ground.test.ts, "ENOENT: no such file or directory, open
+  '.../research/round7/compose/styles.json'". My clone is narrowed and holds no file of research/ (the rule: never
+  check out research/); the test reads one. It is no fault of code that I can show: on a clone that holds the file it
+  is UNKNOWN to me; the data agent says tests/data green on his (STATED). The other 141 files are green here: the two
+  of the weapons helper (12 and 28 tests), the director's reads by name (5 tests), the rest of tests/data.
+- THE RIDE THAT FOUND THE TWO FAULTS, ridden again on d807d662: `SOUND_REST_KEPT_AWAY=1 npx vitest run
+  tests/sound/deaf.test.ts`, 9:50:16 to 10:56:44 AM MT, 4,373 MB free at its start: EXIT 0, 92 passed, 0 failed, 72
+  rides (16 first, 56 of the away rider kept alive, all 56 for the level's whole length), 3,985.10 s; 2,090 kinds of
+  signal, 1,365 heard, 725 deaf. The two tests that were red there are green: the loop's watch (no line of E032 on
+  LA2.5, none of E099 on LA5.6) and "no word outside the list is strange". No tracked file moved by it.
+
+NOT RUN:
+- The whole npm test (the lead's rule).
+- THE TOOL (SOUND_DEAF_WRITE=1), and every switch but SOUND_REST_KEPT_AWAY on this head. The burrowers' loops on the
+  other switches' rides are held by the same watch there; not ridden here.
+- The pipeline's own tests and `--check` (the data agent's: 317 of 317 and OK on 942bd540, STATED by him). The stored
+  rides: not touched, not ridden.
+- The ride of O362's unrun part: as the first head's record says (stopped by the lead's word, owed at the whole ride
+  of Phase 5).
+
+PICKS (1 new; `rg -n '^\s*(//|\*|/\*\*?)\s*-?\s*PICK\b' src/sound tests/sound | wc -l` is 60, MEASURED; it was 59):
+- tests/sound/gen/ends-gen.ts, at `enemyBeat`: the plan names one burrower and no count (game-plan/sound/cues.tsv
+  l.158, l.223 to l.225, one loop a kind of ground with `takes` 1; game-plan/SOUND.md l.419). Of several bodies of one
+  kind under at once the loop sounds from the first of them under to the last of them up, or gone while under: the
+  reading of the Moth's clouds (first to hang, last to go). To undo: the line back to the body's own `surface`, here
+  and in the data's view, and the word out of deaf.json.
+
+DECIDED IN MY OWN PIECE (rule 24), with the reason:
+- The end is a trigger of the sound's own and not a new event of the rules: the rules need not count for the sound
+  what the sound can count from two events it hears already, and no file of the contract or of the enemies moves. The
+  same way as `lastGone.body`.
+- A body gone while under is up: without it a loop would sound on over a body removed under the ground while others of
+  its kind stand above it (`lastGone.body` waits for the last of the kind).
+- Reader 10 offered a red of his own for the row at 9:25 AM MT; I said no: the red was written, and a test that finds
+  its loops by an end of `surface` in ends.json would find none after the cure.
+
 ## SOUND 51, the first of its two heads (O2681): the two signatures Backdraft Bloom and Acid Backwash have their rows and stand in the lists of the deaf; a run may add its own find to the lists (Dec 10, 2026; written 9:27 AM MT, clock read)
 
 The order. The lead's cm170, 7:54 AM MT, Dec 10: "Your known red under SOUND_REST_KEPT_AWAY alone is noted as STATED
