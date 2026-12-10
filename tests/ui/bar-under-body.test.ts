@@ -33,15 +33,40 @@
 //       and a common body, nothing of the block; the bar as laid is thinned by those strengths, its fill with
 //       it and not hidden, every other word of a piece as it was; under a panel the very list;
 //   B3. a giant and a Lord as the fight's own body does; B4. the ease, and back up when the body is gone.
+//
+// THE BODY AS IT IS DRAWN (R48, the weapons helper's finding (c) of Dec 9, 2026, on the sheet of that piece; the
+// lead's yes of 11:04 PM MT to this test, the cure not ordered by it): the rule's box of a big body is as high
+// as the drawn length of its class (src/ui/hud-top.ts `underBigBody`, `drawnHeightL`), and a lord is drawn
+// higher than that: the spire of his halberd as he stands in his guard, the halberd raised in a card's key,
+// and the ice of a Freeze over him. SEEN on the stills of LA1.10 on the upright phone and the iPad: the tip
+// lies on the bar with the piece at its whole strength. Held with the lord's own painter, the ice's and the
+// packs as they are committed, the lord as the rules make him, in each of the four windows:
+//   C1. THE LORD IN HIS GUARD, C2. IN EACH KEY OF HIS CARDS, C3. IN THE ICE OF A FREEZE: stood so that what is
+//       laid of him reaches under a piece of the block that is as wide as he is laid and the box of his class
+//       stays clear of it, that piece is at the share; the clock and Pause whole (NOT WIDENED).
+// What is laid is read from the painters (the box of their pictures, the contact shadow left out), not from a
+// number of this file: the test says where a piece is thin, not how the rule comes to know it.
 // Every expectation is asked of the carried files, of the plan's table and data and of the binders' own names.
 // No number of the game is typed here.
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { planTable } from '../../src/data/index';
-import { addEnemy, setViewBase } from '../../src/sim/contract/index';
+import { planTable, settingNumber } from '../../src/data/index';
+import { bodyIdOf } from '../../src/sim/boss/kit';
+import { lordKit, lordSection } from '../../src/sim/boss/lords/numbers';
+import { addEnemy, setViewBase, ticksOf } from '../../src/sim/contract/index';
 import type { Enemy, EnemyAct, EnemyForm, HudRect, State } from '../../src/sim/contract/index';
 import { drawnHeightL } from '../../src/scenes/level/bodies';
+import { STATUS_FROZEN } from '../../src/scenes/level/kinds';
+import { SceneModel, shareOf } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { frameInfo, lookFor, register, SHARED, unregister } from '../../src/world/index';
+import { bodyLines } from '../../src/world/bodies/index';
+import { FROZEN_ITEM, frozenMarkOf } from '../../src/world/bodies/ice';
+import { LORDS, LORD_FORM } from '../../src/world/bodies/lord';
+import { SHADOW_FRAME } from '../../src/world/bodies/regular';
+import { drop, hold } from '../../src/world/sheets/pack';
+import type { PackJson } from '../../src/world/sheets/pack';
 import type { Core } from '../../src/app/core';
 import { bound } from '../../src/ui/bound';
 import { LIVE_SCREENS } from '../../src/ui/flow';
@@ -56,6 +81,8 @@ import { STRIP_PIECES, stripShares, THIN_PARTS, thinUnder } from '../../src/ui/s
 import { pinnedRect } from '../../src/ui/window-rule';
 import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { layoutFile, makeCore, quietField, SEED, WINDOW_NAMES } from '../app/helpers';
+import { copy, recorder } from '../scenes/level/run';
+import type { Pic } from '../scenes/level/run';
 import { stand as standFight } from './binders/boss_helpers';
 import { RIDES_LOOP_MS } from './fit/patience';
 
@@ -517,4 +544,204 @@ describe('the boss\'s block in a view of another window\'s shape, as the scene s
     }
     expect(parted.length, 'pairs of windows the two layings tell apart').toBeGreaterThan(0);
   }, BAR_UNDER_MS);
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// THE BODY AS IT IS DRAWN
+
+/** The kind of bar of a land's lord: the kind whose first fight of the data is the lord's own row. */
+const LORD_KIND = BAR_KINDS.find((kind) => { const { id, at } = firstOf(kind); return data.level(id).fights[at]!.row.lord === true; })!;
+/** The land of that fight, and its lord as his painter names him (src/world/bodies/lord.ts). */
+const LORD_LAND = data.level(firstOf(LORD_KIND).id).land;
+const LORD = LORDS.find((l) => l.land === LORD_LAND)!;
+/** The packs his pictures and his ice are read from, as they are committed: his own and the shared one (the contact shadow, the ice). */
+const LORD_PACKS = [...new Set([SHARED, LORD.pack])].map((name) => JSON.parse(readFileSync(new URL(`../../public/assets/${name}/pack.json`, import.meta.url), 'utf8')) as PackJson);
+/** The states of a card a body's act may say (src/sim/contract/types.ts, EnemyAct), but its march. */
+const CARD_STATES: readonly EnemyAct['state'][] = ['tell', 'strike', 'recover'];
+/** The codes of his cards, as the plan's section of him names them. */
+const LORD_CARDS = Object.keys(lordSection(data, LORD_LAND).cardHeading);
+
+/** The box of what is laid of a body on the ground (y runs down), and how many pictures of his body and of his ice were laid. */
+interface Drawn { left: number; right: number; top: number; low: number; body: number; ice: number }
+
+/** The box about pictures as a painter laid them, each frame turned about its anchor. */
+function reach(pictures: readonly Pic[], into: Drawn): void {
+  for (const p of pictures) {
+    const ax = p.ax ?? FULL / HALF, ay = p.ay ?? FULL / HALF, sx = Math.abs(p.sx), sy = Math.abs(p.sy);
+    const left = -sx * (p.sx < 0 ? FULL - ax : ax), up = -sy * (p.sy < 0 ? FULL - ay : ay);
+    for (const lx of [left, left + sx]) for (const ly of [up, up + sy]) {
+      const x = p.x + lx * Math.cos(p.rot) - ly * Math.sin(p.rot), y = p.y + lx * Math.sin(p.rot) + ly * Math.cos(p.rot);
+      into.left = Math.min(into.left, x);
+      into.right = Math.max(into.right, x);
+      into.top = Math.min(into.top, y);
+      into.low = Math.max(into.low, y);
+    }
+  }
+}
+
+/**
+ * What the scene lays of a body now, in the window: its own item by its painter (the contact shadow left out:
+ * it lies on the ground) and the ice of a Freeze on it (the scene's `frozen` item), at the moment and the
+ * pixel of the picture, as tests/scenes/level/bar-over-body.test.ts reads an elite's.
+ */
+function drawnOf(model: SceneModel, state: State, lay: WindowLayout, body: Enemy): Drawn {
+  model.tick(state, []);
+  const list = copy(model.list(state, 0));
+  const cam = model.camera;
+  const pixelL = FULL / Math.max(lay.widthPx / cam.w, lay.heightPx / cam.h);
+  const now = state.clock.tick + shareOf(state, 0);
+  const out: Drawn = { left: Infinity, right: -Infinity, top: Infinity, low: -Infinity, body: 0, ice: 0 };
+  for (const item of list) {
+    if (item.id !== body.id) continue;
+    const ice = item.kind === FROZEN_ITEM.kind && item.look === STATUS_FROZEN;
+    if (!ice && item.kind !== 'enemy') continue;
+    const rec = recorder();
+    layItem(item, Object.assign(rec.sink, { now, pixelL }));
+    const pictures = rec.pictures.filter((p) => p.frame !== SHADOW_FRAME);
+    reach(pictures, out);
+    if (ice) out.ice += pictures.length;
+    else out.body += pictures.length;
+  }
+  return out;
+}
+
+/** A fight of the land's lord stood on a quiet field: its body the lord as the rules make him (src/sim/boss/lords/frame.ts: his body of the data, his class, his form, the radii of his kit). */
+function lordOn(window: string): ReturnType<typeof fightOn> & { model: SceneModel } {
+  const on = fightOn(window, LORD_KIND, WAYS[0]!);
+  const kit = lordKit(data, LORD_LAND);
+  on.body.body = bodyIdOf(data, LORD_LAND, lordSection(data, LORD_LAND).name);
+  on.body.hpClass = 'Lord';
+  on.body.form = LORD_FORM;
+  on.body.radius = kit.bodyR;
+  on.body.hurtRadius = kit.hurtR;
+  expect(on.body.body).toBe(LORD.id);
+  const model = new SceneModel();
+  model.setScreen(on.lay.widthPx, on.lay.heightPx);
+  return { ...on, model };
+}
+
+/** A moment of the lord: what is put on his body before a step. */
+interface Moment { name: string; put: (state: State, body: Enemy) => void }
+/** He stands in his guard: no act of a card. */
+const GUARD: Moment = { name: 'in his guard', put: (_state, body) => { delete body.act; } };
+/** A card's state begun now, a second of the rules long: its first key. */
+const CARD_MOMENTS: readonly Moment[] = LORD_CARDS.flatMap((card) => CARD_STATES.map((what): Moment => ({
+  name: `the ${what} of ${card}`,
+  put: (state, body) => { body.act = { state: what, since: state.clock.tick, until: state.clock.tick + ticksOf(FULL), card, dir: { x: FULL, y: 0 } }; },
+})));
+/**
+ * The ice of a Freeze: the hold as the weapons lay it on a body (src/sim/weapons/frame.ts, `freeze`: the mark
+ * `frozenUntil` of the weapons' own bag, Enemy.status, and the body's `stunUntil`), for the plan's
+ * `status_freeze_s`; the weapons show it at the end of the step (`showStatuses`, Enemy.shown).
+ */
+const ICE: Moment = {
+  name: 'in the ice of a Freeze',
+  put: (state, body) => {
+    delete body.act;
+    const until = state.clock.tick + ticksOf(settingNumber('status_freeze_s'));
+    (body.status as Record<string, number>)['frozenUntil'] = until;
+    body.stunUntil = until;
+  },
+};
+
+/** What a moment came to at a piece: no case (he is drawn no higher than his class, or wider than the piece), or held. */
+type Came = { case: false } | { case: true; over: number };
+
+/**
+ * ONE CASE: the lord at a moment, stood so that the foot of the piece lies half way between the top of his
+ * class's box and the top of what is laid of him, his pictures' middle under the piece's middle. Where the
+ * case is a case (he is laid higher than his class is long, and no wider than the piece, so that his top lies
+ * under it wherever in his picture it is), the piece is at the share at that step (Reduce motion: no ease).
+ */
+function standsUnder(on: ReturnType<typeof lordOn>, piece: HudRect, moment: Moment, what: string): Came {
+  const { core, lay, body, model } = on;
+  const place = (feet: { x: number; y: number }): void => { body.pos = { ...feet }; body.prev = { ...feet }; };
+  // Clear of the block, at the knight's place: how he is laid at this moment.
+  moment.put(core.state()!, body);
+  place(core.state()!.rider.pos);
+  core.step();
+  const free = drawnOf(model, core.state()!, lay, body);
+  // The test bites: his body is his painter's, not a stand-in.
+  expect(lookFor('enemy', body.body, body.form), what).not.toBeNull();
+  expect(free.body, `${what}: his painter lays pictures`).toBeGreaterThan(0);
+  const high = drawnHeightL(body.radius);
+  const over = body.pos.y - free.top;
+  const foot = onShown(core.state()!, piece, lay);
+  if (!(over > high) || free.right - free.left > foot.w) return { case: false };
+  moment.put(core.state()!, body);
+  place({ x: foot.x + foot.w / HALF - ((free.left + free.right) / HALF - body.pos.x), y: foot.y + foot.h + (high + over) / HALF });
+  core.step();
+  const state = core.state()!;
+  const drawn = drawnOf(model, state, lay, body);
+  const at = onShown(state, piece, lay);
+  // The case is a case: what is laid of him reaches under the piece, and lies within its sides ...
+  expect(drawn.top, `${what}: his top is over the piece's foot`).toBeLessThan(at.y + at.h);
+  expect(drawn.low, `${what}: he reaches under the piece`).toBeGreaterThan(at.y);
+  expect(drawn.left, `${what}: within the piece's left side`).toBeGreaterThanOrEqual(at.x);
+  expect(drawn.right, `${what}: within the piece's right side`).toBeLessThanOrEqual(at.x + at.w);
+  // ... and the box of his class, by this file's own hand, does not reach it.
+  expect(metShown(state, [piece], body.pos, high, lay), `${what}: the box of his class`).toEqual([]);
+  // THE PIECE IS THIN where he is drawn under it.
+  expect(strength(core, piece.part), `${what}: ${piece.part} over what is laid of him`).toBeCloseTo(SHARE);
+  // NOT WIDENED: the clock and Pause, and every other piece of the strip, whole over a big body.
+  for (const part of STRIP) expect(strength(core, part), `${what}: the strip's ${part}`).toBe(FULL);
+  return { case: true, over: body.pos.y - drawn.top };
+}
+
+describe('the boss\'s block over a big body as it is DRAWN: the lord\'s halberd and the ice of a Freeze stand over the length of his class', () => {
+  beforeAll(() => {
+    for (const pack of LORD_PACKS) hold(pack);
+    for (const line of bodyLines()) register('enemy', line.look, line.form, line.painter(frameInfo));
+    register(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
+  }, BAR_UNDER_MS);
+  afterAll(() => {
+    for (const line of bodyLines()) unregister('enemy', line.look, line.form);
+    unregister(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form);
+    for (const pack of LORD_PACKS) drop(pack);
+  });
+
+  for (const window of WINDOWS) {
+    it(`C1, ${window}: the lord in his guard, his halberd's spire under a piece of the block: the piece is at the share`, () => {
+      const on = lordOn(window);
+      const held: string[] = [];
+      for (const piece of blockOf(on.file, on.lay)) if (standsUnder(on, piece, GUARD, `${window}, ${GUARD.name}, ${piece.part}`).case) held.push(piece.part);
+      // The bar itself is a case in every window: it is wider than he is laid.
+      expect(held, 'the pieces he was stood under').toContain('bossBar' satisfies top.BlockPiece);
+    });
+
+    it(`C2, ${window}: the lord in each key of his cards that is laid over the length of his class, under a piece of the block: the piece is at the share`, () => {
+      const on = lordOn(window);
+      const block = blockOf(on.file, on.lay);
+      // How high he is laid in his guard, clear of the block.
+      GUARD.put(on.core.state()!, on.body);
+      on.core.step();
+      const guard = on.body.pos.y - drawnOf(on.model, on.core.state()!, on.lay, on.body).top;
+      expect(guard).toBeGreaterThan(0);
+      expect(CARD_MOMENTS.length).toBeGreaterThan(0);
+      let cases = 0, raised = 0;
+      for (const moment of CARD_MOMENTS) for (const piece of block) {
+        const came = standsUnder(on, piece, moment, `${window}, ${moment.name}, ${piece.part}`);
+        if (!came.case) continue;
+        cases += 1;
+        // The halberd raised: a key laid higher than his guard.
+        if (came.over > guard) raised += 1;
+      }
+      expect(cases, 'moments of his cards laid over the length of his class').toBeGreaterThan(0);
+      expect(raised, 'of them, keys laid higher than his guard: the halberd raised').toBeGreaterThan(0);
+    });
+
+    it(`C3, ${window}: the lord in the ice of a Freeze, the ice's top under a piece of the block: the piece is at the share`, () => {
+      const on = lordOn(window);
+      const held: string[] = [];
+      for (const piece of blockOf(on.file, on.lay)) {
+        if (!standsUnder(on, piece, ICE, `${window}, ${ICE.name}, ${piece.part}`).case) continue;
+        held.push(piece.part);
+        // The ice stands on him at the step the app noted, and it is the highest of what is laid.
+        const drawn = drawnOf(on.model, on.core.state()!, on.lay, on.body);
+        expect(on.core.state()!.enemies.find((e) => e.id === on.body.id)!.shown, `${piece.part}: the rules show the hold`).toContain(STATUS_FROZEN);
+        expect(drawn.ice, `${piece.part}: the ice is laid`).toBeGreaterThan(0);
+      }
+      expect(held, 'the pieces he was stood under').toContain('bossBar' satisfies top.BlockPiece);
+    });
+  }
 });
