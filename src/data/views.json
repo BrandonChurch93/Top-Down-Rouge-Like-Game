@@ -8932,6 +8932,23 @@
       }
     }
   },
+  "landRuleWords": {
+    "cards": {
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+        "words": {
+          "fileBody": "Marble Acolyte"
+        }
+      }
+    },
+    "names": [
+      "fileBody"
+    ],
+    "order": [
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
+    ]
+  },
   "lineBreakRules": {
     "little": [
       "a",
