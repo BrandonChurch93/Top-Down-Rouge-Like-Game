@@ -1,5 +1,117 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
+
+WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over ecf3fcf33 (ONE merge of main 57b00891, by the lead's bb28), over f14bfeda4 (J 120), over e6d408f84 (the
+head of origin before this push). Never rebased, never forced.
+
+### WHY THIS PIECE
+
+The keeper's row O2624 (OWED rev 239): "Land 3, the Bellside Sinkhole: the lip is tried at one place, so the
+rim is offered in 14 of 26 smashes and in 4 of 16 after the first of a fight". The lead's bb25 (3:22 AM):
+"the middle of the lip sought along the bell-arm half of the rim ... with its failing test first and its new
+count". The card: LA3-blighted-mire.md l.32 "picks a clear lip on the bell-arm side"; l.35 "Skip the special
+rim if the reachable outside arc cannot fit; use plain B2".
+
+### WHAT A PLAYER SEES
+
+The Colossus raises the bell for its Overhead Smash near a wall or a prop. Before, where the one spot
+straight to its bell-arm side was taken, no dashed rim and no lip showed: a plain Smash, no sinkhole, no
+longer opening to earn. Now the lip shows a little round the rim from that spot, still on the bell-arm side,
+wherever a rider's body can stand along it. A Smash whose rim showed before shows the same lip in the same
+place. Where the whole bell-arm half is wall, prop or the Colossus itself, the Smash is still plain (l.35).
+
+### THE CURE (one file of mine: src/sim/boss/breaker-la3.ts, the seam `locked`)
+
+The lip's middle is tried straight to the bell-arm side first, as before. Then turned off it by even steps
+no more than one rider_body_radius_L of rim apart, the smallest turn first, as far as the whole arc stays on
+the bell-arm half. Of the two places of one turn the one whose middle lies nearer the ring's middle first.
+The first that fits is the lip. The fit is what it was (a body against the rim at the arc's two ends and its
+middle inside the ring wall, no solid between them), and one thing more: the Colossus's own body is not in
+the way. No setting is new; no other file of src is touched.
+
+### RED FIRST
+
+- The fixture (tests/sim/boss/breaker-la3.test.ts, 16 tests to 19): a solid on the straight place; the ring
+  wall across the straight place with floor beside it; solids all along the bell-arm half (plain, the other
+  half never tried: a guard, green before and after). Before the cure: 2 failed, 16 passed.
+- The Colossus's body: the one clear arc lies under it (plain). With that one line unasked: 1 failed, 18
+  passed. With it: 19 passed.
+- The real loop (tests/sim/boss/bellside-sinkhole-can-do.test.ts, 21 tests): a new promise on every ride of
+  both knights, "no Smash is plain where a lip has room". Room is this file's own reading at each lock: 49
+  places for the lip's middle along the bell-arm half, 13 places across each arc, a body of his against the
+  rim with a body more to spare from the wall, every solid and the Colossus. Before the cure: 9 failed, 12
+  passed (the knight on the lip on LA3.3 at both seeds; the knight on the far side on seven rides). After:
+  21 passed.
+
+### MEASURED ON THE REAL LOOP (five Colossus fights, two seeds, six loops asked; `READING` lines)
+
+| | Before | After |
+|---|---|---|
+| The knight on the lip: Smashes | 26 | 28 |
+| rims offered | 14 | 18 |
+| rims offered after the first Smash of a fight | 4 of 16 | 8 of 18 |
+| plain Smashes where a lip had room (the test's measure) | 2 | 0 |
+| the lip reached, of the rims offered | 14 of 14 | 18 of 18 |
+| The knight on the far side: Smashes | 36 | 40 |
+| rims offered | 25 | 39 |
+| rims offered after the first Smash of a fight | 15 of 26 | 29 of 30 |
+| plain Smashes where a lip had room | 7 | 0 |
+| the lip reached | 0 | 0 |
+
+The fights are not the same Smash for Smash before and after: a ride moves from its first new rim.
+
+### WHY TEN OF THE LIP KNIGHT'S 28 SMASHES ARE STILL PLAIN (a probe of mine, not committed; READ, held by no test)
+
+At each of the ten every place of the bell-arm half is beyond the ring's wall or under the Colossus: none
+is a miss of the search. At these locks the Colossus stood 3.46 to 5.39 L off the middle of a ring of 6 L
+(by the wall after its Charge: my reading, not measured). In seven of the ten the OTHER half of the rim lay
+clear of wall and solids at 10 to 13 of 13 places; in the other three (LA3.10, seed 20261202) at 0 to 3. The
+card says the bell-arm side, so nothing is built on it: a question of the card, not a fault of the build. If
+a lip on the other side is wanted there, it is a word of the card first.
+
+### WHETHER A STORED RIDE OF LAND 3 OR A JUDGED FILE MOVES
+
+- A ride with a Colossus moves from the first Smash whose rim is newly offered, and not before it.
+- MEASURED: the Land 3 ride files of the five levels that hold a Colossus (tests/lands/la3/
+  level-{3,5,7,8,10}-ride.test.ts), run before the cure and after it: 5 files, 73 passed, both times; the
+  printed lines equal, line for line (120 lines each, sorted and compared). No file under
+  tests/lands/la3/rides/ was written by either run.
+- NOT MEASURED: whether the tables of tests/lands/la3/rides/ would be the same made anew. UNKNOWN.
+- Judged files: judged/ holds replays of land 1 only (READ now, by their names): none moves.
+
+### THE MEASURES AT THE HEAD (after the merge of main 57b00891)
+
+- tests/sim/boss, tests/tools/skips.test.ts, tests/engine-math.test.ts: 340 files, 335 passed, 5 skipped,
+  0 failed; 5,657 tests passed, 131 skipped, 10 todo; 988.58 s; exit 0. (Before the merge, on J 120 alone:
+  332 files, 327 passed, 5 skipped; 5,553 passed; exit 0.)
+- tsc --noEmit: 0. plan-values --check: 0. skips --check: 0 (149 rows, boss_builder 16). mathcheck: 0
+  (before the merge). build: 0.
+- picks --check: exit 1 as on a branch (8 in the code and not in the file: breaker-la2.ts 2,
+  breaker-la3.ts 3, breaker-la5.ts 2, index.ts 1). The file is the lead's.
+- The whole `npm test` is not run.
+
+### WORKING PICKS (rule 24: each stands as a working pick, with its undo)
+
+1. THE ORDER OF THE SEARCH (l.32 says "picks" and names no place of the side): straight first; then the
+   smallest turn first, by steps no more than one rider_body_radius_L of rim apart; of the two of a turn the
+   one nearer the ring's middle; where they lie alike, the one turned toward the Colossus. To undo: the list
+   of the one place, `straight` alone (breaker-la3.ts, marked).
+2. THE WHOLE ARC STAYS ON THE BELL-ARM HALF (l.32 "on the bell-arm side"): no lip's end crosses the line
+   through the disk's middle along the Colossus's facing. To undo: the bound `most`.
+3. A LIP UNDER THE COLOSSUS'S OWN BODY DOES NOT FIT (l.32 "a clear lip"; l.35 "reachable"). Straight to the
+   side it is never in the way, so no rim offered before is lost by it. To undo: the one line that asks the
+   gap to the Colossus.
+
+### NOT DONE
+
+- The lip on the other half of the rim where the bell-arm half is all wall: not built, the card's word.
+- The tables of tests/lands/la3/rides/ are not made anew.
+- The other rides behind tests/lands/la5/rides/ (five seeds, two riders) for J 119: still NOT MEASURED; next.
+- The Runner's gate (the lead's bb28): form A is the boss roles builder's (his 9b54f20d on agent/boss-2-rows,
+  STATED by him). Form B (the lock, shutGates of index.ts, mine) is NOT built: a MOVER, carried to the lead.
+
 ## J 119: LAND 5 BY THE LEAD'S RULING bb26: A HOLD THAT COMES WHOLE WHILE THE ETTIN STANDS OPEN PAYS AS THAT OPEN STAND ENDS, NOT AT A LATER REST
 
 WRITTEN 5:23 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
