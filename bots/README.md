@@ -120,8 +120,10 @@ A Runner that rides through its gate ends its fight with no kill (`game-plan/ENE
 ## The campaign of the expected rider
 
 ```
-node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]
+node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD] [--after RECORD]
 ```
+
+A land past the first is come to with the model's gold (`bots/plan.ts`, `readLandArrival`) unless `--after RECORD` names the record of the riders' own campaign of the land before, as `--keep` or `out/work/bots/campaign/campaign.json` holds it: then the land is come to with the gold that record banked by its last level (`bots/campaign-ride.ts`, `ownArrivalOf`, the PICK there; row O2416), and the head says the riders' gold and the model's side by side. A record is refused when it is not the land before's, not of this data set, not ridden to its land's end, or itself come to with the model's gold: the chain is the riders' own from the first land on. The tables of a level (`bots/run.mjs`, `bots/levels.mjs`) and the stored rides still start the rider `expected` with the model's gold.
 
 The plan's middle player is not guessed (`game-plan/BALANCE.md` l.39): before every attempt 75% of all gold earned so far buys ranks, the rest is kept, and the Revive is owned once the kept gold reaches its price. `bots/riders.ts` holds the rule (`ranksBought`, `expectedRanks`, `ownsRevive`, `campaign`), read from the model's file: the buy order, and that a level is ridden again by the share of riders still stuck on it while that share is over the model's floor, at most the model's count of attempts. `bots/campaign-ride.ts` rides it through the loop of the rules with the rider of `bots/policy.ts`, as many rides an attempt as the gate rides seeds; attempt k of a level rides the k-th run of seeds, so the first attempt rides the seeds the level's own table rides.
 
