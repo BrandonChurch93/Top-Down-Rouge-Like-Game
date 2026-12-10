@@ -101,6 +101,119 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: A SWEEP OF SMALL CHANGES OVER MY OWN SRC; NINE FILES OF TESTS, NO SRC CHANGED (the lead's br176 of 3:28 PM MT, Dec 10, 2026: "a sweep of small changes over your own src against its fast tests: name each change no test catches and write the missing test, tests alone"; written 4:42 PM MT, Dec 10, 2026)
+
+ONE head over c0dbd21757efdd2c5a604a77b83813241d01aea9: tests alone and this record. No file of `src/` is
+changed, so no stored ride can move by it and none was replayed. The DATA SET did not move.
+
+**The method.** A probe of my own, never committed (it lies outside the repo): it reads one source file,
+finds every place where one sign may be changed for a near one (`+`/`-`, `*`/`/`, `<`/`<=`, `>`/`>=`,
+`===`/`!==`, `&&`/`||`, `Math.min`/`Math.max`, an `if` turned, a statement of one line dropped; comments,
+strings and type blocks left out), makes one change at a time, runs a list of fast test files, and writes
+whether a test went red (CAUGHT) or all stayed green (SURVIVED); then it puts the file back. The fast list of
+a file: the tests of `tests/sim/boss` that name it, the slow ones left out. A survivor of a sample was then
+tried against a wider list (every test of `tests/sim/boss` that imports the role, but five slow files:
+`bolt-line-mark`, `bombardier-run`, `still-knight`, `warlord-stored-rides`, `skylord-block-what`). Each new
+test was run green on the clean tree and then PROVEN: the change put back in a copy of the tree, the test
+run, red read. All runs niced, one at a time, nothing beside them.
+
+**MEASURED, what was swept** (candidates found in the whole file; tried; caught; survived):
+
+| File | Region | Found in file | Tried | Caught | Survived | Held now | Not held |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `warlord.ts` | `entryMarks`, l.747 to l.789, every change | 1044 | 38 | 26 | 12 | 8 | 4 |
+| `role.ts` | `bandOn` to `laneBox`, l.1432 to l.1545, every change | 1089 | 84 | 78 | 6 | 5 | 1 |
+| `runner.ts` | the gate and the spill's count, l.255 to l.380, every change | 683 | 55 | 30 | 25 | 11 | 14 |
+| `beat.ts` | `keepGround`, `layGround`, l.740 to l.832, every change | 437 | 62 | 59 | 3 | 3 | 0 |
+| `breaker.ts` | the whole file | 4 | 4 | 4 | 0 | 0 | 0 |
+| `marksman.ts` | a sample of 25 by seed 1 | 725 | 25 | 18, and 1 by the wider list | 6 | 6 | 0 |
+| `bombardier.ts` | a sample of 25 by seed 1 | 723 | 25 | 17, and 2 by the wider list | 6 | 4 | 2 |
+| `skylord.ts` | a sample of 25 by seed 1 | 903 | 25 | 17, and 2 by the wider list | 6 | 3 | 3 |
+| the five roles | the line of a Freeze (`held(...)`), every change | | 52 | 42 | 10 | 10 | 0 |
+| the five roles | the line of `busy`, every change | | 37 | 21 | 16 | 16 | 0 |
+
+The sums: 407 trials of 403 places (four places of the samples, marksman.ts 914:34 and 914:58,
+bombardier.ts 1213:47 and skylord.ts 1684:132, were tried again in the two lines of the last rows). 95
+trials stood green against the fast lists, 91 places; 5 of them fell to the wider list. Of the 86 places
+left, 62 are held by a new test that was proven red on the change, and 24 are named below as not held (19
+of them read as no change of what the role does, 5 not proven either way). Of the 16 of `busy`, 12
+(Marksman 5, Bombardier 7) stood only because the list of that run did not yet hold the two new files of
+edges; both files are red on all 12.
+
+**The nine new files** (`tests/sim/boss/`; MEASURED on this tree, alone, 4:41 PM MT: 9 files, 307 passed,
+0 failed, 0 skipped; each names a time limit of its own, 120,000 ms; none types a number of the game):
+
+| File | Tests | Holds (file:line:column of the change) |
+| --- | --- | --- |
+| `warlord-marks-where.test.ts` | 8 | warlord.ts 757:24, 757:50, 760:24, 767:24, 767:30, 767:34, 776:42, 778:28: where the entry marks of a Call to Arms lie round the ring |
+| `role-lane-parts-edges.test.ts` | 4 | role.ts 1433:24, 1434:24, 1486:24, 1487:24 (a lane of no length), 1502:15 |
+| `runner-gate-off-middle.test.ts` | 241 | runner.ts 337:20, 338:20, 342:59, 342:110: the gate's points where the ring is not at the world's middle |
+| `runner-spill-count.test.ts` | 6 | runner.ts 377:24, 377:37, 377:14, 377:6, 378:31, 378:7, 378:23: the parts lost counted past the cap |
+| `beat-ground-edges.test.ts` | 4 | beat.ts 766:35 (a way of no length keeps its shape, shot and roll), 810:28 (shared ground that stays: the first travelling mark is of the first mark's group), 828:16 (a tell of no length, not told: the travelling mark live at once, the staying mark told, then live) |
+| `marksman-edges.test.ts` | 9 | marksman.ts 609:33 (a Landing ring and an `also` mark are told through the whole tell), 797:17 (a leap longer than the ring holds), 803:81 (near the wall off the level line), 914, every change (a hit's answer waits in a tell and a strike, not in a recovery), 1237:6 (a Rise again in a leap: speed nought) |
+| `bombardier-edges.test.ts` | 7 | bombardier.ts 683:55 (the strike lasts to the later burst), 1203:8 (staggered in a tell: the `also` mark spent and out of the bag), 1213, every change (a hit's answer waits in windup, tell and strike, not in recovery), 1676:6 (a Rise again where it rode: speed nought) |
+| `skylord-edges.test.ts` | 4 | skylord.ts 714:21 (a drum that rolls away from a long block behind it is not stopped by it; ahead of it, it halts where the two touch), 1521:8 (after its opening, a first Block Drop with no way out: it rests in the air, its body says so) |
+| `roles-waits.test.ts` | 24 | on Marksman, Bombardier, Skylord, Warlord, Runner alike: a Freeze that falls in a strike of the kit, in a beat's tell, in a beat's strike holds nothing (marksman.ts 1193:113, 1193:132; bombardier.ts 1614:98, 1614:117; warlord.ts 2136:113, 2136:132; skylord.ts 1684:113, 1684:132; runner.ts 1528:113, 1528:132); a hit's answer told in a strike of the kit waits; on the Runner in its run for the gate (runner.ts 916:84, 916:108); on the Warlord in its run to the toppled standard and while it raises it (warlord.ts 861:111, 861:139) |
+
+**What a player would have met, had one of these changes been made unseen** (none is in the game; these are
+the holes the tests now close): a boss frozen in its strike, or in the tell of its land's own attack,
+standing still while its mark went live; a Runner on its way out of the gate, or a Warchief running to its
+fallen standard, broken off by a hit and standing open; a guard's entry mark laid on the wrong side of the
+ring; a drum halting in the open for a block that lay behind it.
+
+**NOT HELD, each named** (the change; why no test):
+
+- warlord.ts 754:83 (`>` to `>=`): a tie of two radii gives the same pick either way. Read as no change.
+- warlord.ts 769:27, 776:54, 779:28 (`<` to `<=`, `<=` to `<`, `>=` to `>`): each differs only where two
+  computed lengths are equal to the last bit; no fixture of mine lays such a tie. NOT PROVEN either way.
+- role.ts 1495:10 (`>=` to `>`): the two arms give the same part at the tie. Read as no change.
+- runner.ts 272:20, 272:51, 272:41, 337:30, 342:31, 342:81, 342:36, 342:86, 363:44, 366:24, 366:69,
+  366:97, 377:32, 377:7 (14): read one by one as no change of what the Runner does (a term that is nought
+  in every ring of the data, a tie that gives the same value, a guard another guard already makes). STATED
+  by my reading, not proven by a test.
+- bombardier.ts 531:23 (`k < marks` to `k <= marks`): on the tick the tell ends `next` runs before
+  `jarsOfTell`, so the phase is no longer the tell there. Read as no change.
+- bombardier.ts 1251:6 (`own.attack = ''` dropped at the loop's end): the callers I read clear it before;
+  my test of it stayed green under the change and was taken out. NOT PROVEN for every caller.
+- skylord.ts 764:15 (`>` to `>=`): the tie writes the same value. Read as no change.
+- skylord.ts 867:10 (`own.crashed = false` dropped in `go`): `perch` sets it before the joint is asked.
+  STATED by my reading.
+- skylord.ts 1222:6 (`own.attack = ''` dropped at the loop's end): as the Bombardier's. NOT PROVEN.
+
+**NOT SWEPT, said plainly.** Of 5,608 places found in my eight files, 403 were tried. Everything outside the four whole regions, the three samples of 25 and the two lines in five
+roles is unswept: the rest of `role.ts` (1,005), `beat.ts` (375), `warlord.ts`, `runner.ts`, and nearly all
+of `marksman.ts`, `bombardier.ts`, `skylord.ts`. A sample of 25 found 6 holes in each of three roles, so
+the unswept part holds more of them; that is a figure of my own probe, STATED, and no test holds it.
+
+**NOT RUN against a survivor:** the five slow files named above, every test outside `tests/sim/boss`, the
+real loop, the stored rides. A change I call unheld may be caught there; I did not look. NOT RUN on this
+head: the whole `npm test` (the lead's T51: no owner runs it before handing in), `npm run build` (no file
+of the build is touched), the replay of the stored rides (no src changed). RUN on this head: `tsc --noEmit`
+exit 0; the nine new files; `node tools/skips.mjs --check` exit 0 (146 places, 146 rows; no mark added).
+The picks of the tree are the same as before by `node tools/picks.mjs --check` (which writes nothing): the
+nine files add none.
+
+**The heads that stand over c0dbd217 as I was told them** (STATED by their owners' mails, read by me in no
+part): the boss builder's Form B f9e5be823321e0e0fcbfc0e2aa3bac400aeb0490; Land 8's
+f6ac300dbbda9c3092c9112135fbb4a942895dea (one commit in my lent file `bombardier-la8.test.ts`, lent by
+name); floor reader 8's O416 head 28962895edc7fa2797ef83eebba07dc3fbaceeb7 (a new file
+`tests/sim/boss/runner-helpers-map-walls-ride.test.ts`, lent by name). The lead's br177 of 4:40 PM MT:
+c0dbd217 goes into the round; the landing builder merges it.
+
+**THE LOOK OF O2753 on c0dbd217, by floor reader 3's numbers** (his mail of 3:08 PM MT; STATED here,
+measured by his probe outside the repo; the lead looked at floor reader 9's sheet at 4:30 PM MT, his br177:
+"the cure moves the covered entry mark off the pillar and the guard is born on its mark; nothing else
+differs by his measure"). Exactly three calls of two rides differ from main, one mark each:
+
+| Ride | Call | The mark on main | On the head | The guard |
+| --- | --- | --- | --- | --- |
+| LA1.9, rider all, seed 1 | step 42393 | (-7.212, -8.117), drawn on a broken pillar at the ring's wall | (-7.595, -9.060), about 1.018 L along the wall | hound 7131: main born 0.689 L off its told mark; head born on it |
+| LA1.9, rider all, seed 2 | step 45220 | (-13.284, -11.737) | (-13.916, -11.486), about 0.680 L | boar 4977: main 0.236 L off; head on it |
+| the same ride | step 45448 | (-13.321, -11.725) | (-13.951, -11.469) | boar 4981: main 0.201 L off; head on it |
+
+The moved mark's nearest neighbour stands about 7.7 L and 8.0 L off (8.49 L unmoved): no crowding. LA1.9
+seed 0 and LA1.6 seed 0 differ in no line.
+
 ## J2: A CALL TO ARMS TELLS NO ENTRY MARK WHERE A GUARD CANNOT STAND (the keeper's row O2753; EXPECTED FAIL D6 of Land 3; the lead's br172 of 11:56 AM MT, Dec 10, 2026: "then the cure of the Warlords entry marks as ONE head over it, failing test first; it leads the round after, and its mail says whether a stored ride moves"; written 2:33 PM MT)
 
 Two commits and this record over b67c5f04b7a8df1c6271f7502f3c191918eb4a3c (O783, LISTED by the lead's br173 of
