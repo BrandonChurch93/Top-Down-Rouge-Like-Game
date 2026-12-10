@@ -2,6 +2,70 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 62: nine rows lent to me by other owners, tests and readings alone (Dec 10, 2026, 7:55 AM MT, clock read)
+
+Nothing of src/ and nothing of my own folders moved in these rows; this head adds this entry alone over
+15e1e262. Each row stands on a branch of its own over the owner's base, one new file a row, by the owner's
+yes. WHAT A PLAYER SEES of any of them: nothing; they are tests. The cures named are the owners'.
+NOT RUN for any of them: the whole npm test, npm run build. Beside each head: tsc --noEmit exit 0,
+node tools/skips.mjs --check exit 0, tests/engine-math.test.ts.
+
+ROWS OF THE ENEMIES' BUILDER (D), base main 57b00891:
+- O780 (his yes of 6:27 AM, tests alone): 28f3b4ba31b327be1896fa29890675fe82df93f5,
+  agent/elites_builder-lent-d-o780, tests/sim/enemies/box-readers-held.test.ts, RED ON PURPOSE and unmarked.
+  MEASURED 6:29:22 to 6:29:26 AM (view 0.75) and 6:29:39 to 6:29:43 AM (view 1.00): 11 passed, 2 failed.
+  STATED (a probe of mine, 6:23 AM, 200,000 pairs a pairing, 9 pairings): the reader missed 38 of 9,699
+  meeting pairs of two boxes shorter than wide, 0 elsewhere. The cure is his.
+- O34: NO (his own, in hand). O35: NO (the planner's O1772, the lead's word). MEASURED beside, on 15e1e262,
+  6:21:22 to 6:22:08 AM: tier-clock, tier-body, tier-two-numbers, 54 passed.
+- O1433 (his yes of 7:33 AM): FOUND HELD, no head. src/sim/enemies/sapper.ts l.280 writes the mark kind
+  `spark` on the Dead Fuse's pop; tests/sim/enemies/sapper.test.ts l.225 holds it. MEASURED 7:38:04 to
+  7:38:09 AM: 1 file, 14 passed. Only the still is left, and it is neither his nor mine.
+- O969: efc4c42f3ef6291110cd941d42ebe1816ef8ecf4, agent/elites_builder-lent-d-o969,
+  tests/sim/enemies/elite-boar-reach.test.ts, a measure, counts held, figures printed. MEASURED 7:45:28 to
+  7:46:47 AM: 1 file, 5 passed. LA1.1 on the real loop, the level's own elite slot, a view of 1 by name, the
+  integration bed's two riders on its two seeds, one elite Boar Raider a ride:
+  | rider, seed | pursuit ticks | held by the crowd | pushed back | nearest L | in range | inside the knight | tells |
+  |---|---|---|---|---|---|---|---|
+  | steers 20261202 | 7200 | 3 | 1 | 4.800 | 0 | 0 | 0 |
+  | steers 20261203 | 7200 | 0 | 0 | 2.175 | 0 | 0 | 0 |
+  | stands 20261202 | 481 | 0 | 0 | 0.000 | 481 | 381 | 3 |
+  | stands 20261203 | 621 | 0 | 1 | 0.000 | 805 | 793 | 6 |
+  So beside the chase nothing measured keeps his larger body off the knight; with the chase taken away he
+  walks to the knight's centre and stands on it. Whether that is a fault is D's line to the lead.
+  CAVEAT: the bed's kiter gathers nothing (run level 1 at tick 18000); the stander reached run level 12.
+  PICK (the row names "the chase" and no rider): the bed's kiter and its stander, the two ends.
+- O645: fa8190342f593b791414e88c4176ffdf49cf46d8, agent/elites_builder-lent-d-o645,
+  tests/sim/enemies/elite-boar-la1.test.ts, GREEN: it holds the card as written (ENEMIES-behaviours.md l.92)
+  on the level, where the tests of main hold it on the driver bed alone. MEASURED 7:51:47 to 7:52:38 AM with
+  engine-math and no-clock: 3 files, 19 passed. Two controls, overlays of the test's own file, put back,
+  7:50:46 to 7:51:16 AM, each 1 failed for its own reason. Held: every tell begun within the card's range
+  and with its mark; a standing knight is told (3 and 6 tells); a ride never within range sees none.
+  READ ANEW on four stored rides by tests/sim/enemies/elites/measure/elite-boar.mjs, 7:28 to 7:34 AM: 10
+  elite Boar Raiders, 1 tell, the others never within the card's range. D's pick on the row stands.
+  STATED (a throwaway probe, no test): on seed 20261203 he stood in range 34 ticks before his first tell,
+  waiting for a place (l.38). PICK: the kiter on the first seed alone, the stander on both.
+
+ROWS OF THE APP BUILDER (G), base his 3f875a44:
+- O2375: read, does not stand as written (STATED by him: built). The seam's page check:
+  074028e93aef0d2c43d094ec890290f4b05b4c90, agent/elites_builder-lent-g-o2375,
+  tests/app/elite-arrow-page-check.mjs, GREEN, 7 lines, wide: view 0.75 7:20:59 to 7:23:15 AM, view 1.00 (an
+  overlay of src/data/settings.json, put back) 7:17:08 to 7:18:46 AM. Controls: `--refuse`, line 6 alone red
+  (7:23:15 to 7:24:30 AM); the register's row cut (an overlay of public/assets/ui/kit/register.json, put
+  back; within my leave by the lead's word of 7:54 AM), lines 1, 5, 6 red (7:18:53 to 7:20:49 AM). STATED by
+  him at 7:44 AM: it rides in his next head.
+- O609 (1): 137f07d30efd2d88f649c2114493d77e639928fe, agent/elites_builder-lent-g-o609,
+  tests/ui/health-figures-clear.test.ts, RED ON PURPOSE: 5 passed, 1 failed. The lead's ruling of 6:59 AM:
+  8 pt stands, the cure is his and keeps the centring of Dec 5.
+- O65: as written, overtaken. A narrower red: 96d7fafb238229352ebbd2e7c7914498a4ef4f26,
+  agent/elites_builder-lent-g-o65, tests/app/text-size-row-page-check.mjs: 5 PASS, 1 FAIL ("STAYS, THE FIRST
+  STEP": after the click both arrows of the row take a press at 5 of 9 places; the row left its list's sight
+  at 4), three runs alike, the last 7:08:36 to 7:09:32 AM. A page check and not his named vitest file. The
+  cure is his (STATED by him at 7:44 AM: in his next head).
+
+MAILS: el13 (6:31 AM) to el19 (7:53 AM) to the lead; the figures of O969 and O645 to D; a line a row to the
+keeper.
+
 ## ELITES 61: the new main laid under O2449 by one merge; the loan to the boss builder for O2623 (Dec 10, 2026, 5:55 AM MT, clock read)
 
 THE MERGE (the lead's el12 of 5:43 AM: main is 57b00891ece29f0883179de1aeb3f2093a1a3a6c, the third round
