@@ -8,6 +8,81 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 10, 2026, 8:00 AM MT (the clock read before this was written): KP25 RECORDED; THE REDS OF MY HEAD, EACH WITH WHAT IT WAITS ON; O1784 MINE BY RULE 24, ITS PICK STANDING; O1692 MEASURED, A TURN OF THE HEAD AND NO SHORTFALL OF SIZE; ALL FIFTEEN ROWS NOW STAND CURED OR WITH A PICK; MY SHEETS FOR THE LOOK SAMPLE, NAMED IN ONE LIST. REPORT ALONE, NO CODE, NO PICTURE, NO TAKE.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- KP25 (the lead, 7:54 AM MT), recorded: YES to my pick: `assets-src/rider/plinth/knight-plinth-hooves.png` goes to Brandon with the look sample beside the picture as it is; the pack holds the old one until then; nothing is called finished. O1784 is my own by rule 24. c0d43484 is NOT LISTED: each red cured or named with what it waits on, then ONE head over main 57b00891 by ONE merge. NEXT: my fifteen rows of the keeper's rev 244 (list 2.1, read by me from 11371dc2 on `agent/phase2-map`: the same fifteen as rev 240), in my own order; one mail an hour at most.
+- THE THREE REDS OF MY HAND-IN LIST, each with what it waits on (I can cure none of them in a folder of mine):
+  - `tests/world/bodies/big/fox.test.ts`, 2 reds: the pack on disk holds no frame `coin-1` of the Fox's part. WAITS ON the sheets' builder's pack of land 1 over e05f08e5 (`public/assets/` is his), which waits on the lead's word (his mail to me of 7:39 AM MT: a dry pack in scratch ran whole, exit 0, the peak 295,883,303 B, 1,116,697 B under the 297 line, STATED by him; `the pack itself waits for his word`).
+  - `tests/world/bodies/outline-judge.test.ts`, 1 red (the Fox since eb52722f, Vane since 9b52cb98): WAITS ON the bodies' builder's one run of the judge on that pack (he said yes; the sheets' builder names him the pack's sha); I write nothing in that test.
+- THE HEAD: this one, over c0d43484. It holds main 57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge (56d53583, of 6:15 AM MT), no rebase; origin's main is still 57b00891 (`git ls-remote`, read at 7:54 AM MT), so no second merge is made.
+- O1784 (mine by rule 24): THE PICK STANDS as written in this report on Dec 9 (the entry of the 28 rows): the flinch of that line is THE FOX'S, my baked flinch key seen in his full gallop on the giants' painter's frame 138; LEFT AS BAKED. REASON: the cure is a take (the flinch as keys of the rider's layer over the galloping boar), the Fox stands at the lead's `no 25th`, it would lose the boar's own squeal, and the owner of his laying faults it not.
+- O1692, MEASURED NOW on `assets-src/body-la1-castellan-vane/heads.json` (`boxes`, px of the key): the helm of `p1-v1-tell-1` is 67 broad by 86 tall; the guard's (`p1-guard-1`) 80 by 84; tell 2's 76 by 86, tell 4's 78 by 89, tell 3's 81 by 79. It is AS TALL as the guard's and narrower: a turn of the head, no shortfall of size (my 0.926 of Dec 5 was the breadth's share: 67 of 80 is 0.84, the box's area 0.86). A factor for that key would make its helm the tallest of the phase and the man broader than in tells 2 to 4. PICK: LEFT, NO CURE, and no longer named a fault of size.
+- THE FIFTEEN ROWS, where each stands (nothing of them is left that I can build by code without a take):
+  - CURED AS WORKING PICTURES ON SHEETS, on heads of this branch that wait for Brandon's look and the pack: O1570 (4) (c0d43484); O1649 (2), O1650 (2) (9b52cb98); O1670, O1702, O1653 (2) (cc92fb7b); O1650 (1) (8037d6ee); O1690 (a718839a, ruled to stand by kp24).
+  - ALREADY CURED AND HELD BY A TEST: O1571 (1); O1650 (3); O1653 (1) by the mirror of Dec 5 (and painted anew in cc92fb7b); most of O1653 (4) by the singles' cut of Dec 6.
+  - LEFT BY MY PICK, each reason in the entry of 7:03 AM MT below: O1570 (3), (5); O1571 (2), (3), (4); O1648 (1) to (3); O1649 (1), (3); O1691; O1692 (above); O1703; O1704; O1653 (3).
+  - ANSWERED: O1783 (the lead looked at three of Vane's sheets, kp24, and at the plinth's, kp25); O1784 (above).
+- ROWS OF MY SECTION OF REV 244 THAT I READ AS STALE, MEASURED on this tree against main 57b00891 (said to the keeper; he closes rows, not I): O367 (the death moment is built and on main: `src/world/rider/index.ts` l.79, l.262, l.340, the same file as main's; `tests/world/rider/fall-eased.test.ts`); O2003 (1175fbaf is under main, by ancestry); O1918 (my half b6e80638 is under main, by ancestry; both tougher forms say `size.closer`, `part.json` l.7 of each, the same files as main's).
+- MY SHEETS FOR THE LOOK SAMPLE, in one list (34 files; every path read from `git ls-files` on this head by a script). A: working pictures that would replace a picture, each on a sheet beside it, NOT in main. B: working picks and looks that wait for Brandon's eye, on main.
+  - A1. O1570 (4), the plinth's shade under each hoof, by code (c0d43484): 1 sheet:
+    - `assets-src/rider/proof/Dusk Knight - Knight on the plinth of the Loadout, the shade under each hoof beside the one ellipse it would replace, wide window and upright phone at 100 and 300 percent - 1806x2249.jpg`
+  - A2. O1649 (2) and O1650 (2), Vane's thrust tell on its old boots and the black horn taken out, by the cut (9b52cb98): 1 sheet:
+    - `assets-src/body-la1-castellan-vane/proof/Dusk Knight - Castellan Vane Phase III, the thrust's tell 1 slid to its old boots and the open recovery's black horn taken out, as it was and as cut, wide window at 100 and 300 percent - 3230x3526.jpg`
+  - A3. O1670, O1702, O1653 (2), the Banner's two keys painted anew (cc92fb7b): 1 sheet:
+    - `assets-src/body-la1-castellan-vane/proof/Dusk Knight - Castellan Vane Phase II, the Banner's tell 2 and strike painted anew facing our right and mirrored no more, as it was and as cut, wide window at 100 and 300 percent - 3800x3653.jpg`
+  - A4. O1650 (1), the open recovery's gasp (8037d6ee): 1 sheet:
+    - `assets-src/body-la1-castellan-vane/proof/Dusk Knight - Castellan Vane Phase III, the open recovery's gasp, its own raised head laid back within the bound, before the retake, as it was and as cut, wide window at 100 and 300 percent - 3965x2376.jpg`
+  - A5. O1690, the halberd of the sweep's tell as long as the guard's, by code, ruled to stand with three named faults (a718839a): 1 sheet:
+    - `assets-src/body-la1-castellan-vane/proof/Dusk Knight - Castellan Vane Phase I, the halberd of the first sweep's tell made as long as the guard's by code, no take, as it was and as cut, wide window at 100 and 300 percent - 3416x4443.jpg`
+  - A6. O1497 and O2648, the Fox's coins: every key without its loose coins and the one coin laid (e05f08e5); the death's last key (eb52722f, cc2101c7): 2 sheets:
+    - `assets-src/body-la1-fox-plunder-rider/proof/Dusk Knight - The Fox Plunder-Rider, every key that lost its loose coins, before, after and with the one coin laid - 2190x2042.jpg`
+    - `assets-src/body-la1-fox-plunder-rider/proof/Dusk Knight - The Fox Plunder-Rider, the death's last key before and after its loose coins are taken out by the cut - 1120x1527.jpg`
+  - B1. O1889, the knight's flash at a hit in the data's colour, a working pick (on main): 3 sheets:
+    - `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`
+    - `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg`
+    - `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`
+  - B2. O1782, the lance that turns, a sheet, nothing built (on main): 6 sheets:
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, computer, 100 percent, the palest and the darkest floor - 1956x2073.jpg`
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, computer, 300 percent, the darkest floor - 3592x2331.jpg`
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, computer, 300 percent, the palest floor - 3604x2331.jpg`
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, upright phone, 100 percent, the palest and the darkest floor - 2292x2319.jpg`
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, upright phone, 300 percent, the darkest floor - 4276x2738.jpg`
+    - `assets-src/rider/proof/Dusk Knight - The lance that turns, upright phone, 300 percent, the palest floor - 4276x2738.jpg`
+  - B3. kp1, the Title's rider, a working picture (on main): 4 sheets:
+    - `assets-src/rider/proof/Dusk Knight - Title rider today left painted right computer - 3860x1170.jpg`
+    - `assets-src/rider/proof/Dusk Knight - Title rider today left painted right iPad - 4116x1626.jpg`
+    - `assets-src/rider/proof/Dusk Knight - Title rider today left painted right sideways phone - 5132x1269.jpg`
+    - `assets-src/rider/proof/Dusk Knight - Title rider today left painted right upright phone - 2378x2718.jpg`
+  - B4. O1550, the Warhorn Herald's banner, two offers (on main): 1 sheet:
+    - `assets-src/body-la1-warhorn-herald/proof/Dusk Knight - The Warhorn Herald's banner, the picture Brandon approved, the Herald as the game draws him and two offers, wide screen and upright phone at 100 and 300 percent on main 739c642a - 1592x2440.jpg`
+  - B5. O929, the offered turn; O365, turns inside turns (on main): 2 sheets:
+    - `assets-src/rider/proof/Dusk Knight - Rider turn offered, cape and tail following, beside the plain mirror, a sheet and no code of the game, own ride of la1-1-none-seed-0 steps 452 to 463 - 2400x690.png`
+    - `assets-src/rider/proof/Dusk Knight - Rider turns inside turns tick by tick, own ride of la1-1-none-seed-0 steps 545 to 556 and 745 to 768 - 2160x1800.png`
+  - B6. O1963 and the three findings kept at this report's top: the sweep's beat at Holy stage 3 as built beside the offer, the far wing at the halt, the shorter arc at the gallop, the true wing as the game draws it (on main): 6 sheets:
+    - `assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3 DRAWN BY THE GAME, the sweep's beat step by step, upright phone - 2285x2374.jpg`
+    - `assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3, the far wing at the halt, AS IT WAS beside AS BUILT NOW, at rest and whole, upright phone - 1089x1518.jpg`
+    - `assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, at rest and whole key by key, upright phone - 2160x2202.jpg`
+    - `assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3, the gallop, AS IT WAS beside THE ARC SHORTER, at rest and whole key by key, wide screen - 1806x1878.jpg`
+    - `assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER, at rest and whole, upright phone - 1089x1518.jpg`
+    - `assets-src/mount-destrier/proof/Dusk Knight - The true wing CUT ALL THREE, drawn by the game, the four windows at true size and 300 percent - 2858x4438.jpg`
+  - B7. O676, the fall of the death moment, a working picture (on main): 4 sheets:
+    - `assets-src/rider/proof/Dusk Knight - Knight falls in the death moment in the three other windows, a working picture, own rides of la1-1-none-seed-0 with the stick let go at step 4410 - 2855x1215.jpg`
+    - `assets-src/rider/proof/Dusk Knight - Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 ended by death at step 5339 - 1920x1440.png`
+    - `assets-src/rider/proof/Dusk Knight - Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 with Reduce Motion on ended by death at step 7303 - 1920x1440.png`
+    - `assets-src/rider/proof/Dusk Knight - Knight falls at his death eased, step by step at 0.05 s, the built page on ac9f6992, computer and upright phone true size - 4799x1977.jpg`
+  - B8. O1551, the Crossbowman's tell as the game draws it, no sight glint laid (on main): 1 sheet:
+    - `assets-src/body-la1-brigand-crossbowman/proof/Dusk Knight - Brigand Crossbowman, his tell as the game draws it today, the last key of his wind-up with no sight glint laid, the four windows - 2172x3319.jpg`
+- MEASURED: the helm boxes above; the ancestry and the lines above; `npx vitest run tests/tools/status.test.ts tests/data/assets-rows.test.ts` after this entry (2 files, 20 passed, 0 failed, 0 skipped). No code, no picture and no row of ASSETS.md changed since c0d43484, where the hand-in list, tsc, the build and marks were measured (the entry below).
+- NOT RUN: the whole `npm test`; the hand-in list, tsc, the build and `npm run marks` again (nothing but this file moved); `node tools/marks.mjs --rev`.
+- UNKNOWN: when the pack is ordered; how any working picture of list A reads in the game.
+- MANIFEST: `src/data/MANIFEST.json` NOT MOVED. No stored ride moved, none stored.
+- TAKES: none. Vane stands at 54 made, 40 kept.
+- NOT DONE: the glint's still on the tougher Crossbowman (owed; its two heads are not in main 57b00891).
+- WHAT I DO NEXT BY MY PICK (rule 24), since no row of the fifteen is left to build: nothing of my package waits on nothing but a take or another owner's pack; I hold until the pack is ordered (then: the game's own stills of the seven Vane keys, the Fox's coins and the plinth), or until the lead names a row.
+- NAMED AGAIN: R51; R54; kp5 (cape and tail not slowed: NO); kp7; kp10; the stage-3 beat, the far wing still at the halt and the shorter arc at the gallop are WORKING PICKS; the flash's colour is a WORKING PICK and three sheets go to Brandon with the look sample; the lance that turns stays a sheet; O1663 and O1626 LEFT; the Title's rider is a working picture; no film; no painted look is called finished before Brandon's look sample; kp18 and kp20: the coins head lands only with the layer and the pack, the five kept sprays are a working pick, the ruling of Dec 5 stays open for them and the coins sheet goes to Brandon with the look sample; KP22 to kp25: cc2101c7 listed with the judge's red named, the judge runs once on the round's pack; e05f08e5, 9b52cb98, e385b403 and c0d43484 wait for Brandon's look and the pack; O1690 by code ruled to stand with its three named faults, no cure now; the plinth's new picture goes to Brandon beside the old; the glint's still on the tougher Crossbowman owed.
+
 ## Dec 10, 2026, 7:03 AM MT (the clock read before this was written): KP24 RECORDED; GROUP 4, THE REST OF MY FIFTEEN ROWS OF KP21, WHOLE: ONE CURE BY CODE (O1570 (4), THE SHADE LAID UNDER EACH HOOF OF THE KNIGHT ON THE LOADOUT'S PLINTH, A WORKING PICTURE ON A SHEET BESIDE THE PICTURE IT WOULD REPLACE), TWO ROWS FOUND ALREADY CURED AND HELD BY A TEST (O1571 (1), O1650 (3)), THE OTHERS LEFT, EACH WITH ITS REASON. NO TAKE.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
