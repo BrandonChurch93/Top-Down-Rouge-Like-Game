@@ -1004,6 +1004,19 @@ export interface WorldItem {
    */
   readonly board?: readonly { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number }[] | undefined;
   /**
+   * kinds hazard and warning (row O2229 of work/OWED.md, the lead's word of Dec 9, 2026, 3:31 AM MT: "the
+   * scene hands a slabs beat"; his yes and the file lent by name at 7:35 PM MT for this number): the
+   * beat of its card's strike the mark strikes on, as the rules say it (src/sim/contract/types.ts,
+   * Hazard.strikeBeat): a whole number, one or more, 1 on the marks that go live first. The hazard's own
+   * number, unchanged, on every picture that lists the mark, from its tell to its end, and on the line
+   * of the mark. With it a painter lays the sign of the beat (game-plan/ENEMIES-lords.md l.698, "one bar
+   * for the first opposite pair, two slotted bars for the second"). Written by the scene; a reader
+   * reads it and never writes it. No rule reads it.
+   * Absent: a hazard that says none, an item of a scene that does not hand the number on yet, and every
+   * other item; a painter then lays no sign of a beat.
+   */
+  readonly strikeBeat?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,

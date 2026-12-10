@@ -862,6 +862,17 @@ The stub holds none of the four, and a caller that finds none goes on as ever. T
 - Who: the boss module of the land whose card names a form writes it; the scene carries it to the item of the look `entry` as `WorldItem.entryForm?: string` (`src/contracts/world.ts`, right behind `boltGround`; the lead's yes and lend in his ct38 of Dec 9, 2026, 7:35 PM MT; a field of its own, since the item's `form` holds the mark's phase; held by `tests/sim/contract/world-entry-form.test.ts`, 5 tests, red first 2 of 5 and tsc 6 lines on `0af75f00`); the marks' painter reads it.
 - Held by `tests/sim/contract/entry-marks.test.ts` (5 tests more, 11). Red first: 3 failed of 11 and tsc red on 2 lines on `de50333c`.
 
+### The beat a mark strikes on: `Hazard.strikeBeat` and `WorldItem.strikeBeat` (Dec 9, 2026; row O2229 of work/OWED.md; the lead's yes and lend of `src/contracts/world.ts` in his ct38 of 7:35 PM MT)
+
+- WHY: `game-plan/ENEMIES-lords.md` l.697, "Opposite corners pair by beat"; l.698, "one bar for the first opposite pair, two slotted bars for the second"; l.542, "one notch on the first and two on the second". The sign of a beat counts it, and no word of a mark said on which beat it strikes: the Dawn Archon's file writes `own.part` ('first', 'second'), a key of its own bag that no picture may read.
+- THE RULES' KEY (`types.ts`, on `Hazard`, behind `figures`): `strikeBeat?: number`, a whole number, one or more: 1 on the marks of a card that go live first, 2 on those that go live second. Written by its maker once, on the tick it lays the mark. For the picture alone: no reader of the rules reads it, and a mark goes live when its maker moves its phase, as before.
+- THE GUARD (`state.ts`): `strikeBeatStrays(hazard)`, true for a beat that is no whole number of one or more; the bed asks it of every hazard of every ride.
+- THE PICTURE'S WORD (`src/contracts/world.ts`, behind `board`): `strikeBeat?: number`, kinds hazard and warning, the hazard's own number handed on unchanged.
+- PICK (`types.ts`): a number that counts the beat, not a word; the name `strikeBeat`, since a beat of the events (`attackBeat`) is a word of an attack's course. To undo: a closed list of words and one clause of `strikeBeatStrays`.
+- WHAT MOVES: nothing by this cut. No maker writes the key yet, and a mark without it hashes as before. It is hashed where given, so a ride of a card that says it moves from the commit of the maker that first writes it. `src/data/MANIFEST.json` does not move. `types.ts` keeps its 2,398 lines: the comment over `Hazard.seen` is wrapped wider, no word of it changed, so `figures` and `seen` stand on l.1615 and l.1642 as before.
+- Who: the maker of a card of more than one beat writes it (the lords' builder's, for R4 Marble Sentence, beside or in the place of `own.part`); the scene hands it on; the marks' painter reads it.
+- Held by `tests/sim/contract/hazard-strike-beat.test.ts` (10 tests). Red first: 8 failed of 10 and tsc red on 15 lines on `15f3c9d3`.
+
 ### The helpers a giant calls, told to the land's rule: `landRuleCalled` (Dec 9, 2026; the boss' builder's ask of 5:55 PM MT by the lead's bb15; the keeper's row O2391)
 
 `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219 (the Giant Marble Acolyte's Warcry Rally): "Called Acolytes: they carry the land rule as their regular does"; l.220: "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call. One optional call more of `EnemiesModule` (`modules.ts`), of the family of the four above:
