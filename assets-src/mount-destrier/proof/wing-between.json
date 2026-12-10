@@ -89,7 +89,7 @@
   }
  },
  "films": {
-  "note": "NOT COMMITTED (scratch under out/work/rider/film/; they go with the mail). Every picture is the game's own of one tick of the recorded ride, cut round him; on a tick of the beat the game's painter laid the frame its own name asks for, and on the scratch pack `film` the pictures between stand under the half-open and the spread frame's names. NOTHING IS WIRED.",
+  "note": "HAND-SET (not a player's ride). NOT COMMITTED (scratch under out/work/rider/film/; they go with the mail). Every picture is the game's own of one tick of the recorded ride, cut round him; on a tick of the beat the game's painter laid the frame its own name asks for, and on the scratch pack `film` the pictures between stand under the half-open and the spread frame's names. NOTHING IS WIRED.",
   "window": "wide screen",
   "pxPerL": 105.1213380726671,
   "outsideTheBeatMostPixelsThatDiffer": 158,
@@ -161,13 +161,51 @@
     "pictures": 230,
     "seconds": 3.83
    }
+  },
+  "handSet": {
+   "by": "assets-src/mount-destrier/hand-set.py",
+   "note": "HAND-SET (not a player's ride): the films named here are NOT COMMITTED and none was made anew or changed: they went with their mail and their scratch is gone. Their pictures carry no line of words; this record is where they say it."
+  },
+  "playersRide": false,
+  "handed": {
+   "startOf": "replays/la1-1-none-seed-0.json",
+   "starter": "saints_ray",
+   "seed": 4,
+   "said": "the whole start of replays/la1-1-none-seed-0.json (its view, its level, its cap row) with saints_ray in the place of its starter and the seed 4 in the place of its own; the stick held by the automated rider of bots/policy.ts, who takes saints_ray whenever a hand offers it, and let go from tick 3206 to tick 3426; no state written by hand",
+   "replay": "out/work/rider/sweep/ride.json (scratch, never committed: made anew by node assets-src/mount-destrier/wing-sweep-ride.mjs)"
   }
  },
  "sheet": {
   "file": "proof/Dusk Knight - The two pictures between half open and spread, PROOFS drawn by the game, true size and 300 percent, wide screen - 2216x1170.jpg",
-  "bytes": 827442,
+  "bytes": 830217,
   "quality": 92,
   "tick": 2996,
-  "key": "gallop-4"
+  "key": "gallop-4",
+  "handSet": {
+   "by": "assets-src/mount-destrier/hand-set.py",
+   "note": "HAND-SET (not a player's ride): the TITLE ALONE of this sheet was laid anew by assets-src/mount-destrier/hand-set.py, the first words first, in the JPEG's own blocks: the blocks of the light of its first 56 rows and of the colour (stored coarser) of its first 64 rows were written anew (the title's 58 rows filled with the sheet's ground and the words written by the sheet's own letters; the rows between as the sheet had them) and every other block is the sheet's own, untouched (read back and held to the file that was). As a picture, the one row under the band is drawn with a share of the band's colour by the reader of the JPEG; every row under that is pixel for pixel as it was. No still of it was made anew.",
+   "title": "HAND-SET: THE TWO PICTURES BETWEEN HALF OPEN AND SPREAD: PROOFS, NOTHING WIRED, drawn by the game's own painter from a scratch pack",
+   "titleRows": 58,
+   "lightRowsAnew": 56,
+   "bandRows": 64,
+   "blocksUnderTheBandHeldTheSame": 58240,
+   "underTheBandPixelsThatDiffer": 0,
+   "underTheBandPixels": 2448680,
+   "underTheTitleMostLevelsOff": 13,
+   "underTheTitlePixelsThatDiffer": 3264,
+   "inTheTitlePixelsThatDiffer": 38406,
+   "was": {
+    "bytes": 827442,
+    "sha256": "cb42efc2a5f32bbc05f8729c0d366f6be19f6d73b9296854d588379420d7a75b"
+   }
+  },
+  "playersRide": false,
+  "handed": {
+   "startOf": "replays/la1-1-none-seed-0.json",
+   "starter": "saints_ray",
+   "seed": 4,
+   "said": "the whole start of replays/la1-1-none-seed-0.json (its view, its level, its cap row) with saints_ray in the place of its starter and the seed 4 in the place of its own; the stick held by the automated rider of bots/policy.ts, who takes saints_ray whenever a hand offers it, and let go from tick 3206 to tick 3426; no state written by hand",
+   "replay": "out/work/rider/sweep/ride.json (scratch, never committed: made anew by node assets-src/mount-destrier/wing-sweep-ride.mjs)"
+  }
  }
 }

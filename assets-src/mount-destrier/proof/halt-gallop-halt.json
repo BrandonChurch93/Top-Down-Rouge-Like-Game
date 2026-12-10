@@ -1,0 +1,1074 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/halt-gallop-halt.py of the pictures of halt-gallop-halt.mjs (scratch, never committed).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "windows": {
+  "wide": {
+   "window": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "field": "the replay's",
+   "treeData": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
+   "sameData": true,
+   "base": "/public/assets/",
+   "stage": 3,
+   "setOff": 66,
+   "letGoAt": 132,
+   "steer": {
+    "x": -924,
+    "y": -383,
+    "firstTick": 150
+   },
+   "waysTried": [
+    {
+     "x": -383,
+     "y": 924,
+     "firstTick": 84,
+     "leastClearL": -1.1272367906277339,
+     "hits": 3
+    },
+    {
+     "x": -924,
+     "y": 383,
+     "firstTick": 108,
+     "leastClearL": -0.18417824764871504,
+     "hits": 0
+    },
+    {
+     "x": 383,
+     "y": 924,
+     "firstTick": 114,
+     "leastClearL": -0.7664977200355835,
+     "hits": 0
+    },
+    {
+     "x": -383,
+     "y": -924,
+     "firstTick": 132,
+     "leastClearL": -0.214941391353492,
+     "hits": 0
+    },
+    {
+     "x": -707,
+     "y": -707,
+     "firstTick": 141,
+     "leastClearL": 0.8914134413351062,
+     "hits": 0
+    },
+    {
+     "x": -924,
+     "y": -383,
+     "firstTick": 150,
+     "leastClearL": 1.2175102036128267,
+     "hits": 0
+    },
+    {
+     "x": -1000,
+     "y": 0,
+     "firstTick": 159,
+     "leastClearL": -0.01841832422016365,
+     "hits": 0
+    },
+    {
+     "x": -707,
+     "y": 707,
+     "firstTick": 168,
+     "leastClearL": -0.606578738380867,
+     "hits": 1
+    },
+    {
+     "x": 0,
+     "y": -1000,
+     "firstTick": 177,
+     "leastClearL": -0.25308330313567406,
+     "hits": 0
+    },
+    {
+     "x": 383,
+     "y": -924,
+     "firstTick": 207,
+     "leastClearL": -0.698511014322897,
+     "hits": 1
+    },
+    {
+     "x": 707,
+     "y": -707,
+     "firstTick": 252,
+     "leastClearL": -1.2216494084747014,
+     "hits": 1
+    },
+    {
+     "x": 924,
+     "y": -383,
+     "firstTick": 270,
+     "leastClearL": 0.009829890954637932,
+     "hits": 0
+    },
+    {
+     "x": 1000,
+     "y": 0,
+     "firstTick": 288,
+     "leastClearL": -0.5796785139224303,
+     "hits": 0
+    },
+    {
+     "x": 924,
+     "y": 383,
+     "firstTick": 297,
+     "leastClearL": -0.03831864517154804,
+     "hits": 0
+    },
+    {
+     "x": 707,
+     "y": 707,
+     "firstTick": 306,
+     "leastClearL": -0.4290585549900694,
+     "hits": 1
+    },
+    {
+     "x": 0,
+     "y": 1000,
+     "firstTick": 435,
+     "leastClearL": -0.8769705606104857,
+     "hits": 1
+    }
+   ],
+   "leastClearL": 1.2555661897368116,
+   "clearL": 1,
+   "beatTicks": 42,
+   "wholeFrom": 11,
+   "closingFrom": 32,
+   "restTicks": 24,
+   "pictures": 198,
+   "picturesThatDiffer": 193,
+   "keysLaid": [
+    "gallop-1",
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6",
+    "halt-1",
+    "halt-2"
+   ],
+   "cellCutPx": [
+    59,
+    27,
+    277,
+    219
+   ],
+   "rows": [
+    {
+     "row": "HE STANDS: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 23,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "b347471dd71c76042824a801cc4d51a244602da8106c798757aad2f70147531e"
+      },
+      {
+       "tick": 24,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "e4315734630568d356daeca9562db6f5ff9828dbb470da7353cac4a6258c7ebd"
+      },
+      {
+       "tick": 34,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "e57bc707ef3f069c4e74f08c98915271adca9eec5b8c2390aafd4bed5ecee892"
+      },
+      {
+       "tick": 44,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "bdaf259cfd90695091c0be800f3750dc1fd5a81753492ed08645e1a0824336d4"
+      },
+      {
+       "tick": 55,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "b1eaf1fb90dfa2e42bf516c7c0c3c0280dfc4f0f5dba8e4bb4530d51ca4aa3a1"
+      },
+      {
+       "tick": 65,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "a81b7f63a9d23dac1a5014ebb8f65246ce6d2303b98a668d628590d5298c6f98"
+      }
+     ]
+    },
+    {
+     "row": "THE STEERING IS GIVEN: he sets off, tick by tick",
+     "cells": [
+      {
+       "tick": 66,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "e8a47daf385ffa982c4a4861c28e6c9e8c82893c4693ea5eb6c676c43dcdf26a"
+      },
+      {
+       "tick": 67,
+       "key": "gallop-4",
+       "speedShare": 0.2,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "493a68fc1dcf45dff7b27521b46781eb016b4b8a9d3fe700448a443100ca6738"
+      },
+      {
+       "tick": 68,
+       "key": "gallop-4",
+       "speedShare": 0.4,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "adc6cbcc0547271c2ea20986ed31d003e57d034a6233a0b3f775dba871dabbc2"
+      },
+      {
+       "tick": 69,
+       "key": "gallop-5",
+       "speedShare": 0.6,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "f9981447140c8247637206ca89dd8c2f21297be1fb0d8c0d62ad3576fd63ff9e"
+      },
+      {
+       "tick": 70,
+       "key": "gallop-5",
+       "speedShare": 0.8,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "47ef82d78652e65e8518e66d94e3676cb57bc7dcbf653d5895e4ccea564c603a"
+      },
+      {
+       "tick": 71,
+       "key": "gallop-5",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "acad7e0c534fc03604588513d953cd27ab4f088e729a1926b9530cf3ce7de1f7"
+      }
+     ]
+    },
+    {
+     "row": "HE GALLOPS at the whole riding speed: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 89,
+       "key": "gallop-3",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "a886d36eea68d3713ba8208af699c6652a7054db41c06b24e6dffde6e895a8d3"
+      },
+      {
+       "tick": 90,
+       "key": "gallop-4",
+       "speedShare": 1.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "b8283e5feb1feb7a6c1f43056a30f61971b2225dc23a0e2ec62023b090acc80f"
+      },
+      {
+       "tick": 100,
+       "key": "gallop-6",
+       "speedShare": 1.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "b08b25fd3bb07748f374195166f07a366063913c00aae5b6378a73e98d3e7f03"
+      },
+      {
+       "tick": 110,
+       "key": "gallop-2",
+       "speedShare": 1.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "48399b30ebcef927bc3370d01311787958bbfe9f14dc891bff0d6681e4fd39d7"
+      },
+      {
+       "tick": 121,
+       "key": "gallop-5",
+       "speedShare": 1.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "735e5aa85de9189b30db851470d5569dfe55b4a4e764e544160aca61a239b3c3"
+      },
+      {
+       "tick": 131,
+       "key": "gallop-1",
+       "speedShare": 1.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "0a3ef4b02bc19b95e2faa330de438dea69af115f1d653d7238ddd4f5cbf6af7a"
+      }
+     ]
+    },
+    {
+     "row": "THE STICK IS LET GO: he comes to a stand, tick by tick",
+     "cells": [
+      {
+       "tick": 132,
+       "key": "gallop-1",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "d5954acaee786e5ecdd4c81cbdb64fdb91c8802873c20f93155791b55a57d310"
+      },
+      {
+       "tick": 133,
+       "key": "gallop-2",
+       "speedShare": 0.75,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "03d887f4c4ea573237f998a3a772f5b50a3ccfaba5351d9de668bb5508ca2a4a"
+      },
+      {
+       "tick": 134,
+       "key": "gallop-2",
+       "speedShare": 0.5,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "5ede3095852acf4c80a64a107813dc6f301dab5bfb6b31da6ad952e15daa862b"
+      },
+      {
+       "tick": 135,
+       "key": "gallop-2",
+       "speedShare": 0.25,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "19bfbed1ff8c7c4d58b200b7aa537639d4dcb2718c364879577d267a37b623fd"
+      },
+      {
+       "tick": 136,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "5516fea149b8184de933a14b9582cebf3e41c6ac1c5756398a20c27d9cd266e8"
+      }
+     ]
+    },
+    {
+     "row": "HE STANDS AGAIN: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 155,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "ff8868d151b848f7f84bf180559ff08e584b76de38731a3d4f7d74189be83357"
+      },
+      {
+       "tick": 156,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "461a174be20c43f67cc8f3b06cb5d930387a0a19adcd95f1381588468354ecdc"
+      },
+      {
+       "tick": 166,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "7736fb70b73f8775ceabf902d950d7a5fa891e8fb7f7f4d52dddd84648383a16"
+      },
+      {
+       "tick": 176,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "ff11ce371f765c5a0b3ac624834d7f29ecff6abc4f815afc24015f6a2551ed55"
+      },
+      {
+       "tick": 187,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "e29e4cf5abff7ca4f0441c78e8f676061f6244cdadd93f1a7e9a8d808013d85d"
+      },
+      {
+       "tick": 197,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "c5ae933ec609badbba3b41c4ffb555591e387dcfe7ef679dd1fe931a8eb9d253"
+      }
+     ]
+    }
+   ],
+   "neighboursProvedToDiffer": [
+    {
+     "a": 23,
+     "b": 24,
+     "pixelsThatDiffer": 2337
+    },
+    {
+     "a": 24,
+     "b": 34,
+     "pixelsThatDiffer": 8265
+    },
+    {
+     "a": 34,
+     "b": 44,
+     "pixelsThatDiffer": 17674
+    },
+    {
+     "a": 44,
+     "b": 55,
+     "pixelsThatDiffer": 2602
+    },
+    {
+     "a": 55,
+     "b": 65,
+     "pixelsThatDiffer": 13989
+    },
+    {
+     "a": 65,
+     "b": 66,
+     "pixelsThatDiffer": 3746
+    },
+    {
+     "a": 66,
+     "b": 67,
+     "pixelsThatDiffer": 19575
+    },
+    {
+     "a": 67,
+     "b": 68,
+     "pixelsThatDiffer": 39803
+    },
+    {
+     "a": 68,
+     "b": 69,
+     "pixelsThatDiffer": 41035
+    },
+    {
+     "a": 69,
+     "b": 70,
+     "pixelsThatDiffer": 40581
+    },
+    {
+     "a": 70,
+     "b": 71,
+     "pixelsThatDiffer": 40989
+    },
+    {
+     "a": 71,
+     "b": 89,
+     "pixelsThatDiffer": 41516
+    },
+    {
+     "a": 89,
+     "b": 90,
+     "pixelsThatDiffer": 41225
+    },
+    {
+     "a": 90,
+     "b": 100,
+     "pixelsThatDiffer": 41550
+    },
+    {
+     "a": 100,
+     "b": 110,
+     "pixelsThatDiffer": 41159
+    },
+    {
+     "a": 110,
+     "b": 121,
+     "pixelsThatDiffer": 41104
+    },
+    {
+     "a": 121,
+     "b": 131,
+     "pixelsThatDiffer": 41060
+    },
+    {
+     "a": 131,
+     "b": 132,
+     "pixelsThatDiffer": 31631
+    },
+    {
+     "a": 132,
+     "b": 133,
+     "pixelsThatDiffer": 40518
+    },
+    {
+     "a": 133,
+     "b": 134,
+     "pixelsThatDiffer": 40985
+    },
+    {
+     "a": 134,
+     "b": 135,
+     "pixelsThatDiffer": 40428
+    },
+    {
+     "a": 135,
+     "b": 136,
+     "pixelsThatDiffer": 41353
+    },
+    {
+     "a": 136,
+     "b": 155,
+     "pixelsThatDiffer": 40191
+    },
+    {
+     "a": 155,
+     "b": 156,
+     "pixelsThatDiffer": 24525
+    },
+    {
+     "a": 156,
+     "b": 166,
+     "pixelsThatDiffer": 40428
+    },
+    {
+     "a": 166,
+     "b": 176,
+     "pixelsThatDiffer": 40672
+    },
+    {
+     "a": 176,
+     "b": 187,
+     "pixelsThatDiffer": 28060
+    },
+    {
+     "a": 187,
+     "b": 197,
+     "pixelsThatDiffer": 15076
+    }
+   ]
+  },
+  "phoneUpright": {
+   "window": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "field": "the window's own (the app's windowView)",
+   "treeData": "0147251edfa00ea45c7914f4270b10c3afccd85b8761c5821986d469b2a330ef",
+   "sameData": true,
+   "base": "/public/assets/",
+   "stage": 3,
+   "setOff": 66,
+   "letGoAt": 132,
+   "steer": {
+    "x": 707,
+    "y": 707,
+    "firstTick": 306
+   },
+   "waysTried": [
+    {
+     "x": -383,
+     "y": 924,
+     "firstTick": 84,
+     "leastClearL": 0.530666077109438,
+     "hits": 0
+    },
+    {
+     "x": -924,
+     "y": 383,
+     "firstTick": 108,
+     "leastClearL": -0.012235799477848364,
+     "hits": 0
+    },
+    {
+     "x": 383,
+     "y": 924,
+     "firstTick": 114,
+     "leastClearL": -0.14473475554416915,
+     "hits": 0
+    },
+    {
+     "x": -383,
+     "y": -924,
+     "firstTick": 132,
+     "leastClearL": 0.43166818479184066,
+     "hits": 0
+    },
+    {
+     "x": -707,
+     "y": -707,
+     "firstTick": 141,
+     "leastClearL": 0.13156230879844477,
+     "hits": 0
+    },
+    {
+     "x": -924,
+     "y": -383,
+     "firstTick": 150,
+     "leastClearL": -0.06425242393021291,
+     "hits": 0
+    },
+    {
+     "x": -1000,
+     "y": 0,
+     "firstTick": 159,
+     "leastClearL": -0.08056547727975039,
+     "hits": 0
+    },
+    {
+     "x": -707,
+     "y": 707,
+     "firstTick": 168,
+     "leastClearL": 0.21818663027146767,
+     "hits": 0
+    },
+    {
+     "x": 0,
+     "y": -1000,
+     "firstTick": 177,
+     "leastClearL": 0.17147497454501348,
+     "hits": 0
+    },
+    {
+     "x": 383,
+     "y": -924,
+     "firstTick": 207,
+     "leastClearL": 0.34030251781173915,
+     "hits": 0
+    },
+    {
+     "x": 707,
+     "y": -707,
+     "firstTick": 252,
+     "leastClearL": -0.8197287743181416,
+     "hits": 0
+    },
+    {
+     "x": 924,
+     "y": -383,
+     "firstTick": 270,
+     "leastClearL": -0.22232381400946544,
+     "hits": 0
+    },
+    {
+     "x": 1000,
+     "y": 0,
+     "firstTick": 288,
+     "leastClearL": 0.6118092179125818,
+     "hits": 0
+    },
+    {
+     "x": 924,
+     "y": 383,
+     "firstTick": 297,
+     "leastClearL": 1.157844840245375,
+     "hits": 0
+    },
+    {
+     "x": 707,
+     "y": 707,
+     "firstTick": 306,
+     "leastClearL": 1.405462329802588,
+     "hits": 0
+    },
+    {
+     "x": 0,
+     "y": 1000,
+     "firstTick": 435,
+     "leastClearL": 0.3208579693622995,
+     "hits": 0
+    }
+   ],
+   "leastClearL": 1.405462329802588,
+   "clearL": 1,
+   "beatTicks": 42,
+   "wholeFrom": 11,
+   "closingFrom": 32,
+   "restTicks": 24,
+   "pictures": 198,
+   "picturesThatDiffer": 193,
+   "keysLaid": [
+    "gallop-1",
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5",
+    "gallop-6",
+    "halt-1",
+    "halt-2"
+   ],
+   "cellCutPx": [
+    71,
+    32,
+    334,
+    264
+   ],
+   "rows": [
+    {
+     "row": "HE STANDS: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 23,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "5af17b128cb04b08154d926acb89c6e4aeb0c87e9ef424d8101cfcd49408e77b"
+      },
+      {
+       "tick": 24,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "abc2afe2114dc06812c9adcfadde482200a2c6f02c53f631d9aa83a30bd524e5"
+      },
+      {
+       "tick": 34,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "2bbd92c855a1cc56933fdf7c2a9f1cc8183179910969b24c1cdd7e21e8bf862a"
+      },
+      {
+       "tick": 44,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "5cc759f992ce7588a542f9c0cb3299467462cd447429845c18df75715383588a"
+      },
+      {
+       "tick": 55,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "16433e860a663ac1cd03592c8d833ac396a863801d923a9edcbd84eac0233c90"
+      },
+      {
+       "tick": 65,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "c93141f629c2be50652a960c122286e5bfb0b11e615d31572457aac98a105eb9"
+      }
+     ]
+    },
+    {
+     "row": "THE STEERING IS GIVEN: he sets off, tick by tick",
+     "cells": [
+      {
+       "tick": 66,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "fcd18d5e5368ce7127aa039b04dbf3348159927a8a88554f9f1a055e81df29c5"
+      },
+      {
+       "tick": 67,
+       "key": "gallop-4",
+       "speedShare": 0.2,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "c665b4777ea21356cd8ecebfb074bc690fc1634fe9755fc2bf6c468671ae36fb"
+      },
+      {
+       "tick": 68,
+       "key": "gallop-4",
+       "speedShare": 0.4,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "72da252b0d3db0533bc81fc83966418f2ee4774b4cd89991857f951fa798d229"
+      },
+      {
+       "tick": 69,
+       "key": "gallop-5",
+       "speedShare": 0.6,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "8787c11ed02e6cc1998f0083d9e5fc5a35e211078010e712b83fbcb568f49e80"
+      },
+      {
+       "tick": 70,
+       "key": "gallop-5",
+       "speedShare": 0.8,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "268156ea10a66300fae9a94e25421f52ddd26d87074bd2cccd170c36fde1bdb7"
+      },
+      {
+       "tick": 71,
+       "key": "gallop-5",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "c7b4895cfb6283cda12f356013c2c4c216065f171c38bc3604bcc5fce5c5998e"
+      }
+     ]
+    },
+    {
+     "row": "HE GALLOPS at the whole riding speed: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 89,
+       "key": "gallop-3",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "3f0c4f3f3561aaa25bc71dee22c32a33de7a3e9fe7ed9768608b19329e549bc2"
+      },
+      {
+       "tick": 90,
+       "key": "gallop-4",
+       "speedShare": 1.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "5aab2a08c0cb23a778cb2a5e931d2c9dc5824c74bebad07b6418286d91446ae4"
+      },
+      {
+       "tick": 100,
+       "key": "gallop-6",
+       "speedShare": 1.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "94caa57fe394a9ac9cbd166a72ad68fb12bb7e7479d1add9043f24f2caae898e"
+      },
+      {
+       "tick": 110,
+       "key": "gallop-2",
+       "speedShare": 1.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "3ebc7ddf97ec6bef73799b0888cb7b072bb584fbf3b4dca54ede78bbcf04623e"
+      },
+      {
+       "tick": 121,
+       "key": "gallop-5",
+       "speedShare": 1.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "a2bf4bcc761ca932d01b4dba7b19488a51026c6fa3697c7615676f006928f325"
+      },
+      {
+       "tick": 131,
+       "key": "gallop-1",
+       "speedShare": 1.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "c61449e0063c4411fd3e3920254b76c6b7b96237d1948b283305d4c7d922d450"
+      }
+     ]
+    },
+    {
+     "row": "THE STICK IS LET GO: he comes to a stand, tick by tick",
+     "cells": [
+      {
+       "tick": 132,
+       "key": "gallop-1",
+       "speedShare": 1.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "213aa50316101fa398d6d57f19dde1f8c6ad1b76f3e35dc8bfaa4c09f2eae36d"
+      },
+      {
+       "tick": 133,
+       "key": "gallop-2",
+       "speedShare": 0.75,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "f908511158dd06ac0bd8036d404bb7697d2b9de653660b7d26a8d8eb2faae283"
+      },
+      {
+       "tick": 134,
+       "key": "gallop-2",
+       "speedShare": 0.5,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "7a6a05d66f71bb83ea0cc56684d28755779367e49563cc786de889ba8cb8d762"
+      },
+      {
+       "tick": 135,
+       "key": "gallop-2",
+       "speedShare": 0.25,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "ed57760fa20d8bbcc9f967c10d46e6a34eef36309ebb200da6f2fe90d19059ae"
+      },
+      {
+       "tick": 136,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "a009aa4c7ac9d418a5f70e5d1f53d1db2de538ddd9d08a1d4d95b5da53384fb6"
+      }
+     ]
+    },
+    {
+     "row": "HE STANDS AGAIN: the wing's last tick at rest, then the beat",
+     "cells": [
+      {
+       "tick": 155,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": null,
+       "sha256OfTheWholePicture": "96796d940cdbe3068587c5d5ac7ca3f480747dd12817bb8afcbe17c589c85519"
+      },
+      {
+       "tick": 156,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 0,
+       "sha256OfTheWholePicture": "e7b260f4aa4612d32512a288971b7ad56ba1a2e660e564cbb49a33c3bf9320a7"
+      },
+      {
+       "tick": 166,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 10,
+       "sha256OfTheWholePicture": "be52ded49c06589f72d685d86812f7c0caa2d77ee197373199ce8856994d7bf4"
+      },
+      {
+       "tick": 176,
+       "key": "halt-1",
+       "speedShare": 0.0,
+       "beatTick": 20,
+       "sha256OfTheWholePicture": "73d86e1acc7c9ebdbd09f789e10963f9bfab54296f5aa79e2798cb048d8b328d"
+      },
+      {
+       "tick": 187,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 31,
+       "sha256OfTheWholePicture": "2ce113d3e9c4ee9724c9f35cd2f2a7912508f2a1e515c1a850a7da88e00eedd2"
+      },
+      {
+       "tick": 197,
+       "key": "halt-2",
+       "speedShare": 0.0,
+       "beatTick": 41,
+       "sha256OfTheWholePicture": "3878def36ca7607fe82e5d9e6a0591bd883cf0aead59fda01d1671f990f65ee7"
+      }
+     ]
+    }
+   ],
+   "neighboursProvedToDiffer": [
+    {
+     "a": 23,
+     "b": 24,
+     "pixelsThatDiffer": 3388
+    },
+    {
+     "a": 24,
+     "b": 34,
+     "pixelsThatDiffer": 11966
+    },
+    {
+     "a": 34,
+     "b": 44,
+     "pixelsThatDiffer": 25536
+    },
+    {
+     "a": 44,
+     "b": 55,
+     "pixelsThatDiffer": 3827
+    },
+    {
+     "a": 55,
+     "b": 65,
+     "pixelsThatDiffer": 20275
+    },
+    {
+     "a": 65,
+     "b": 66,
+     "pixelsThatDiffer": 5550
+    },
+    {
+     "a": 66,
+     "b": 67,
+     "pixelsThatDiffer": 24387
+    },
+    {
+     "a": 67,
+     "b": 68,
+     "pixelsThatDiffer": 57977
+    },
+    {
+     "a": 68,
+     "b": 69,
+     "pixelsThatDiffer": 60407
+    },
+    {
+     "a": 69,
+     "b": 70,
+     "pixelsThatDiffer": 60162
+    },
+    {
+     "a": 70,
+     "b": 71,
+     "pixelsThatDiffer": 59811
+    },
+    {
+     "a": 71,
+     "b": 89,
+     "pixelsThatDiffer": 60638
+    },
+    {
+     "a": 89,
+     "b": 90,
+     "pixelsThatDiffer": 60220
+    },
+    {
+     "a": 90,
+     "b": 100,
+     "pixelsThatDiffer": 60452
+    },
+    {
+     "a": 100,
+     "b": 110,
+     "pixelsThatDiffer": 60407
+    },
+    {
+     "a": 110,
+     "b": 121,
+     "pixelsThatDiffer": 60137
+    },
+    {
+     "a": 121,
+     "b": 131,
+     "pixelsThatDiffer": 60264
+    },
+    {
+     "a": 131,
+     "b": 132,
+     "pixelsThatDiffer": 46306
+    },
+    {
+     "a": 132,
+     "b": 133,
+     "pixelsThatDiffer": 59285
+    },
+    {
+     "a": 133,
+     "b": 134,
+     "pixelsThatDiffer": 60285
+    },
+    {
+     "a": 134,
+     "b": 135,
+     "pixelsThatDiffer": 59074
+    },
+    {
+     "a": 135,
+     "b": 136,
+     "pixelsThatDiffer": 60138
+    },
+    {
+     "a": 136,
+     "b": 155,
+     "pixelsThatDiffer": 57720
+    },
+    {
+     "a": 155,
+     "b": 156,
+     "pixelsThatDiffer": 35015
+    },
+    {
+     "a": 156,
+     "b": 166,
+     "pixelsThatDiffer": 57722
+    },
+    {
+     "a": 166,
+     "b": 176,
+     "pixelsThatDiffer": 49221
+    },
+    {
+     "a": 176,
+     "b": 187,
+     "pixelsThatDiffer": 41975
+    },
+    {
+     "a": 187,
+     "b": 197,
+     "pixelsThatDiffer": 16905
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "assets-src/mount-destrier/proof/Dusk Knight - Holy stage 3 from the halt to the gallop to the halt, computer and upright phone - 1960x3310.jpg",
+  "bytes": 2116186,
+  "sha256": "034362edc2249f2f627b2a1abfc0b2c89229bab1b9b8c7862897183404169396"
+ }
+}
