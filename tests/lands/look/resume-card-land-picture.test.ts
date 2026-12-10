@@ -14,18 +14,26 @@
 //   3. THE SITE holds a painting of that land: a row of the menus' pictures named by the land's code, its file
 //      of the size the row says.
 //   4. COMPOSED in its family's own window: what stands in the well for the land's picture is one plate of a plain
-//      colour, of no picture and of no piece of the kit (src/ui/compose.ts: "STAND-IN: a picture is a plain plate;
-//      the painted piece is owed"). The measure, held as it stands, so that the clause below cannot pass for a
-//      wrong reason.
-//   5. EXPECTED FAIL: the painter is told a picture for it. It is told none: the composer gives an address to an
-//      item's picture and a mutation's alone (src/ui/item-art.ts `artAddress`), and no line of src names the
-//      menus' pictures. No new finding: the keeper's rows O1598 and O2620 hold it ("the land's picture on the
-//      Resume card and panel is a dark tile"), laid under the app's builder beside row O2591 (the lead's ruling
-//      there: "a rule of the composer that gives a land's painting and a mount's picture an address").
-// What is NOT held: the look; the card bound with another ride's land (tests/ui/binders/main_menu.test.ts under
-// main holds that the picture then names that land: READ, not run here); the Resume panel's picture, which is
-// printed alone; which picture the land's is to be on the card (the site's painting of the land is named here
-// as what the site holds, not as the cure).
+//      colour, of no piece of the kit (src/ui/compose.ts: "STAND-IN: a picture is a plain plate; the painted
+//      piece is owed"). The measure, held as it stands, so that the clause below cannot pass for a wrong reason:
+//      the plate is the stand-in, and it stays under the picture until the picture has come.
+//   5. THE CURE, HELD (the keeper's rows O1598 and O2620: "the land's picture on the Resume card and panel is a
+//      dark tile"): the painter is told a picture for it, in every file of Main that holds the card's picture.
+//
+// THE MARK TAKEN OUT (floor reader 7, lent to the screens' app builder, Dec 10, 2026, 11:36 AM MT; the keeper's
+// own word in this file, "the owner of the cure takes the mark and the row of tests/tools/skips.list.ts out in
+// the sha of the cure: the clause is then a plain test"; the app builder's yes of 11:35 AM MT to the mending of
+// the words). Clause 5 stood here as an EXPECTED FAIL, counted over main: there the composer gave an address to
+// an item's picture and a mutation's alone and no line of src named the menus' pictures. Over the app
+// builder's line the rule of addresses knows the card (src/ui/menu-pictures.ts `menuFilling`, asked by
+// src/ui/item-art.ts `artLaid`, which the composer asks at its one line), so the mark itself failed ("Expect
+// test to fail"); it is out, the row of the list of skips was never laid, and the words of points 4 and 5 and
+// of the printed line are mended to what is measured. Nothing else of the keeper's file is changed.
+//
+// What is NOT held here: the look; the built page. The card BOUND with a ride kept, on the land the site holds
+// and on a land it holds none of, the fetch at the draw and the letting go at a ride's telling are held by
+// tests/ui/resume-card-land-bound.test.ts; the Resume panel's picture is printed alone here and held by
+// tests/ui/menu-pictures-laid.test.ts.
 //
 // No number of the game is typed: the land's code, the sizes and the boxes are read by name. No file of the
 // kit's or of src is touched by this file.
@@ -120,14 +128,14 @@ describe(`the land's picture on the Resume card (the look sample's line ${LINE})
     for (const family of FAMILIES) lines.push(`${family}: ${CARDS.filter((c) => c.family === family).length} files of Main hold the card's picture`);
     const panels = carried(PANEL).filter((c) => heldIn(c.file, PANEL_PICTURE) !== null);
     const panelArt = panels.filter((c) => laidFor(c.file, PANEL_PICTURE).some((item) => artOf(item) !== undefined)).length;
-    console.log(`THE LOOK SAMPLE, ${LINE}, MEASURED: the land's picture on the Resume card of Main is one plain plate in the kit's well in each of ${CARDS.length - faults.length} of ${CARDS.length} files; the painter is told no picture for it (the expected fail below).\n${lines.join('\n')}\nPRINTED ALONE, not held: ${panels.length} files of the Resume panel hold the panel's picture of the land, and the painter is told a picture for it in ${panelArt}.`);
+    const cardArt = CARDS.filter((c) => laidFor(c.file, CARD_PICTURE).some((item) => artOf(item) !== undefined)).length;
+    console.log(`THE LOOK SAMPLE, ${LINE}, MEASURED: the land's picture on the Resume card of Main stands on one plain plate in the kit's well in each of ${CARDS.length - faults.length} of ${CARDS.length} files; the painter is told a picture for it in ${cardArt} (held by the clause below).\n${lines.join('\n')}\nPRINTED ALONE, not held: ${panels.length} files of the Resume panel hold the panel's picture of the land, and the painter is told a picture for it in ${panelArt}.`);
     expect(faults).toEqual([]);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make
-  // it an expected fail with a row in the list of skips"). The owner of the cure takes the mark and the row of
-  // tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
-  it.fails('EXPECTED FAIL title.102 (src/ui/compose.ts, a picture that is no item\'s is laid as a plain plate; the cure is the app builder\'s, the keeper\'s rows O2620 and O2591, not ordered): the painter is told a picture for the land on the Resume card of Main', () => {
+  // A PLAIN TEST since the cure (the header, THE MARK TAKEN OUT): it stood as an expected fail by the lead's word
+  // of Dec 10, 2026, 10:13 AM MT, sm29, and its row of tests/tools/skips.list.ts was never laid.
+  it('title.102, the cure held (the keeper\'s rows O2620 and O1598): the painter is told a picture for the land on the Resume card of Main, in every file that holds it', () => {
     expect(CARDS.length).toBeGreaterThan(NONE);
     expect(CARDS.filter((c) => !laidFor(c.file, CARD_PICTURE).some((item) => artOf(item) !== undefined)).map((c) => c.name)).toEqual([]);
   }, WALK_MS);
