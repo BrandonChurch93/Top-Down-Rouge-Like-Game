@@ -1,5 +1,27 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 10:25 AM MT: WHICH STORED RIDE MEETS A SHATTER: NONE OF THE 23 (the lead's fx58, fault (iii) of fx54, closed; no take, no picture, no code of the game)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): nothing here is a look.
+
+READ: the weapons builder, 10:12 AM (his bfbe0e9d on agent/weapons-beats-each-line holds the beats `end`, `pull`, `bite`, `jump` and `fire` by tick, place and count in a test; no line of src/ changed; no answer owed). Nothing of mine moves by it.
+
+PUSHED before this entry, 10:06 AM: 628fe2a92233b72bb394addf74499b0d94b706fd (the leaf of the iPad on level 3). MEASURED on it: tsc exit 0; vitest (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/tools/parts) 73 files, 1,139 passed / 0 failed / 0 skipped, 5 expected failures; `node tools/build.mjs` exit 0; the built page opens (one still at step 5, the page of 628fe2a9, clean); the trailer check 0 of 80. Not handed in: it rides in my next ONE head.
+
+THE ROW (the lead's fx58: "fault (iii): say in your record which ride meets a shatter, or that none does"): my entry of 8:20 AM named a ride of MINE that meets one (land 1 level 4, the fusion as the starter) and left the STORED rides UNKNOWN. Now MEASURED: NONE DOES.
+- `assets-src/fx-maelstrom/stored_shatters.mjs` (new): plays every committed replay by the rules of this tree from its own start, seed and inputs, one step after another as tools/lib/replay-run.mjs playFile does, and reads the rules' beats of every step for the beat `shatter` of frostfire_maelstrom (the name read from src/scenes/level/kinds.ts MAELSTROM_SHATTER). It changes nothing and stores no ride.
+- 23 stored rides (6 of replays/, 17 of judged/), 23 played, 0 refused; each ends as its file says (route and tick, 23 of 23); 0 hold the fusion at any step; 0 beats of the shatter. The record: `assets-src/fx-maelstrom/proof/stored-shatters.json` (7,943 B).
+- WHAT FOLLOWS (STATED): the shatter's shards (maelstrom.ts `iceShatter`), the Maelstrom's two rings and their order are in no stored ride: a change of them moves no stored ride's picture, and no stored ride proves them. What proves them is my sheets of the ride of level 4 (not stored). Whether a ride of the fusion should be stored is the capture builder's and the lead's, not mine; I ask for none.
+- UNKNOWN: rides held outside replays/ and judged/ (none known to me).
+
+PICK (mine by rule 24): "which ride" read as the stored rides, since the lead's fault (iii) of fx54 asked what proof stands in the tree; the answer for my own rides stands in the entry of 8:20 AM.
+
+NOT DONE (my order): the Fireball on the iPad and the sideways phone and its plain form's blast, the other windows of the Bell's picture, the shatters in the other three windows (each after the scene builder's head lands); after the look sample: the spurts that hang in the air after the body has faded (first), the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, new dust and spurt pieces and the puffs' places.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 10:03 AM MT: SUNDERLANCE AND CRIMSON OATH ON THE IPAD ON LEVEL 3 (one leaf, no take; the knight reads whole in all nine cells; a cure of the moments' script)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
