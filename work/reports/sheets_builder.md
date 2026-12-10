@@ -12,6 +12,56 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## THE SHAKEN LAY: THE EMPTY ROOM OF THE SHEETS, 6,231,056 B LESS LOADED AND NO PIXEL OF A FRAME MOVED, Dec 10 (the lead's sh19 of 2:38 AM MT: "Next your own row, the empty room of the sheets, as you say") (written 4:14 AM MT Dec 10, clock read)
+
+THE HEAD: ad18bfdd (stands for the round after the third) -> b3f9adc6 (the lay's code and its tests; RED BY DESIGN, 15 of lay.test.ts) -> 2e694e69 (every pack made anew; the measures below are of ITS tree) -> this record and its two proofs. Main 988badfc is under it; main 817cc4b7 is NOT.
+
+WHAT IT IS
+- `pipeline/art/lib/image.mjs`, `shaken`: a sheet's frames are laid by the 15 ways at every width as before (`tightest`), and then, from each of the 4 best lays that are of different ways, the ORDER of the frames is shaken: one frame taken out and put in at another place, the width moved by up to two steps, the lay kept where the sheet is no larger. The fewest pixels of all are kept. `together` calls it where it called `tightest`. A sheet of one or two frames, and a sheet the shaking does not better, lies as it lay.
+- No clock and no `Math.random`: a seeded row (mulberry32, `SHAKE_SEED` 20261202, the film's seed), begun anew for every sheet; the same frames in any order land in the same places (held by a test).
+- `layBy` now stands on `layIn` (an order given). STATED, a scratch run: the same lay as before on 4,590 lays of land 1's sheets, none differing.
+- Every frame keeps its size, its sheet and its pixels. No picture is made smaller.
+- `pipeline/art/PACK.md`, "How the frames are laid": the bullet THE SHAKEN LAY and the paragraph MEASURED, THE SHAKEN LAY.
+
+RED FIRST
+- `tests/world/sheets/lay.test.ts` over the packs of before: 15 failed, 76 passed of 91 (265.95 s): the 15 sheets of 3 to 31 frames the shaking betters did not lie as `shaken` lays them. Green after `npm run art`.
+- `tests/world/sheets/groups.test.ts`, "is made by a maker that runs to its end": 1 failed, then green (the fault below).
+
+PICKS (mine, inside my piece; no plan line names a lay; the memory they serve is kit/PROGRESS.md l.1232, decision 265)
+1. `SHAKE_WORK` 600,000 frames placed a start. Why (STATED, scratch, four of land 1's sheets of 47.4 MB): 120,000 gave 1.38 MB less in 12 s, 600,000 gave 1.79 MB in 48 s, 3,000,000 gave 1.91 MB in 212 s; the middle one is where more work stops paying. To undo: the constant.
+2. `SHAKE_STARTS` 4, each of another way. Why: the best way's lay is not always the best start, and four keeps the packing in minutes.
+3. A test lays a packed sheet again by `shaken` only up to 31 frames (21 sheets today). Why: the game's sheets hold 31 frames or fewer, or 52 and more; a large sheet's shaking is 12 to 20 s, the packer's minutes and no test's. A larger sheet is held as before: no way of `LAYS` lays it in fewer pixels (56 tests, one a sheet of two frames or more).
+4. Not built, with reason (STATED, scratch): two more placing rules gave little; frames that are twins or mirrors of another are 2 frames, 49,672 B in land 1; the shared pack's base sheet of 288 frames is bettered by nothing I tried.
+
+MEASURED on 2e694e69's tree (Chromium 156.0.8078.48, software drawing, for every check that rode on a browser)
+- `npm run art`: exit 0, 717 s. `pack --check`: 85 parts, 6 packs, 65 sheets, 3247 frames, 62727726 bytes: whole (before 62,723,848: 3,878 B MORE in files).
+- LOADED: 286,835,776 B where 293,066,832 B were: 6,231,056 B less. Land 1 182,527,184 (4,258,944 less), land 4 20,348,160 (536,768 less), land 5 19,552,064 (375,232 less), land 7 20,164,992 (447,232 less), land 8 20,622,720 (606,912 less), the shared pack 23,620,656 (5,968 less: one sheet lost the clear row that told it from a land's sheet; none of its frames moved).
+- Of land 1's 34 sheets 30 are smaller, 4 the same, none larger. 43 of the 65 sheets written anew.
+- EVERY FRAME, read from the sheets before and after (scratch, 3,247 frames): 3,247 pixel for pixel the same; the 3,238 that lie with others the same with their border of 1 px; 2,622 moved on their sheet; none changed its sheet or its size.
+- THE LEDGER (`node src/app/doorways/picture-memory.mjs`, the TSV committed): PASS, peak 292.2 MB of 300 MB (295.2 before). LA1.10 124,531,856 B (127,525,968 before; 2,994,112 less). THE TRIPWIRE, read before the packing at 246.5 and after: the iPad's played sum 243.5 MB of 290 MB.
+- `pipeline/art/LEVELS.tsv` and `STAGES.tsv` made anew.
+- tsc 0; build 0. Ten folders and tests/app/world-back.test.ts with the proofs written out: 443 files, 442 passed, 1 FAILED; 5,870 tests: 5,808 passed, 1 FAILED, 8 expected fail, 53 skipped (716.95 s). After it, alone: tests/app/world-boot.test.ts and tests/app/frame-clock.test.ts, 2 files, 23 passed.
+- The boot check: PASS, 58 lines. THE FIRST LOAD, unmoved: 60 files: wide 10,532,938 B, iPad 10,477,117 B, upright 10,362,820 B, sideways 10,436,410 B (the boot's list: 43 files, 9,125,445 B; no sheet of a pack among them).
+- The bare bitmaps check, four windows: exit 0, 24 PASS. By its own command alone, `road=defeat windows=wide`: exit 0, 3 PASS.
+
+THE ONE RED OF THIS HEAD, ITS OWNER AND THE FILE IT STORES: `tests/world/bodies/baked.test.ts`, "the pack of this tree agrees with the ledger's record" (l.283): the bodies builder's `assets-src/body-common/proof/baked-ledger.json` holds each baked part's sheets' bytes as the pack said them, and 15 of its 16 parts' sheets are now smaller (the first named: body-la1-boar-raider 454,080 where the record says 456,192). MADE BY THIS LAY, as on Dec 9 by the lay of then (row O2288): cured over this sha by his `python3 assets-src/body-common/baked-proof.py ledger`, not by me; mailed to him with the sha. My pick for his test, his to take or leave: a part's sheets hold NO MORE bytes than the record, so a fuller lay does not redden a record of the bake.
+
+A FAULT OF MINE, FOUND AND CURED: `pipeline/art/dev/levels.mjs` has thrown at its heaviest-level line since 76673ba8, where the shared pack got groups and has no level; no land's sheet moved then, the table stood, and no test ran the maker. Cured (a pack with no level is passed by) with the test above.
+
+A FAULT OF MY RUN, NOT OF THE TREE: the first run of the ten folders rode with the proofs not written out (I had removed them before the push of 1:58 AM): 32 files, 83 tests failed on files that were not there. Run again whole with the proofs written out: the figures above.
+
+WHAT A PLAYER SEES: nothing new. `pipeline/art/proof/Dusk Knight - the shaken lay at play, four windows - 2072x4054.png`: the stored ride replays/la1-5-all-seed-0.json asked to its step 30000 (it stands at 29,169), the door waited for, the build of 76673ba8 beside the build of 2e694e69, the page's own pictures. Pixels of the whole window that differ, each by 1 of 255 levels at the most: wide 2,417, iPad 3,422, upright 3,333, sideways 3,589 (a frame read from another place of its sheet; the lay of Dec 9 measured 1,935 to 3,328 the same way). STATED (my probe, no test holds it). `pipeline/art/proof/Dusk Knight - the shaken lay, two sheets of land 1 before and after - 2088x2168.png`: la1-1 (21 frames, 658,560 B less) and la1-13 (82 frames, 650,368 B less) at half size.
+
+R49, for the landing builder: the played check's gap on this head is the bytes the packs moved: land 1 by its level, LA1.10 2,994,112 B less (LEVELS.tsv has every level's), the shared pack 5,968 B less, lands 4, 5, 7 and 8 as above. MANIFEST and the stored rides: not moved.
+
+WAITING, NOT MINE TO MOVE
+- The Fox Plunder-Rider (the knight's painter, 3:02, 3:38 and 3:54 AM): death-4 made again on cc2101c7, 28 keys and the new set `coin` on e05f08e5 of agent/knight-gallop-arc-2; "DO NOT PACK IT ALONE", the lead says when the three land together. I pack land 1 when it is on a main under me; held.test.ts will name the sources until then on a tree that holds his head.
+- The screens' builder's G of 3:42 AM: `src/ui/art-fill.ts` (the pipeline builder's) draws a menu picture larger than its file, up to 2.72 on the upright phone; it goes to the lead by name in his hand-in. If the lead rules a larger file, the menus' two pictures are my row.
+- The capture builder, 4:10 AM: my finding of 1:45 AM (a ride stepped before the door has entered) is cured on his 4159a9fe, not landed.
+- The pipeline builder's three rows of held.json (949a2880) with the giants' cd6e3128, for a later round.
+
+NOT RUN: the whole `npm test` (tests/app but three files, tests/ui, tests/scenes, tests/sim and the rest outside the ten folders); `npm run marks` (it cannot run in my clone); the played check; the bodies builder's ledger; no stored ride recorded; nothing published. Free: 5,501 MB on /, 2,972 MB on /dev/shm (read 4:14 AM).
+
 ## WHAT THE WEAPON GROUPS WOULD GIVE, AND A LOAD IN MID-RUN MEASURED, Dec 10 (the lead's sh18 of 2:04 AM MT: "tell him in one mail what your groups would give ... your next pick (that measure, on scratch) stands and goes first") (written 2:19 AM MT Dec 10, clock read)
 
 THE HEAD 0058f723 IS TAKEN for the round after the third (the lead, 2:04 AM). This block and its two probes lie over it; no code of the game, no pack and no test is moved.
