@@ -241,6 +241,6 @@ export function pennant(it: WorldItem, sink: WorldSink, sizeL: number, beatTicks
 // Dec 5, 2026: "pennants in a knot reading as white clutter (offer one cure on a sheet, nothing built, with
 // your pick)"). `pennantWith` is the game's own painter (../status.ts: rallyPennant is pennantWith at the game's words;
 // until Dec 9, 2026 a copy of it stood here line for line), so that a sheet's cure is the game's painter
-// under other words and nothing else: tests/world/effects/banner-dev.test.ts holds it to the game's at the game's words.
+// under other words and nothing else: tests/world/effects/pennant-dev.test.ts holds it to the game's at the game's words.
 export type { PennantWords } from '../status';
 export { pennantWith } from '../status';

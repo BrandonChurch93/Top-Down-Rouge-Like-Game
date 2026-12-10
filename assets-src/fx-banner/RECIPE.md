@@ -111,3 +111,23 @@ python3 assets-src/fx-banner/pennant_game_sheet.py --scan out/work/pennant/scan 
 
 `pennant_scan.mjs` plays a stored ride headless by the rules alone and writes, a step, the bodies a rally stands on in the view (and whether a foe's danger mark lies on them) and the step after a rally ends. `pennant_game_sheet.py` picks the moments, has the stills drawn by the game's built page (`assets-src/fx-pyre/pyre_views.mjs`, two page jobs at once), cuts the cells at true size and PROVES before it writes (its head says what): no two cells equal; the cloth's colour as mixed by name; each staff against the painter's place (0 wanted) and against the move its whole picture shares; no pennant on the twin; it breaks when over a tenth of a window's pictures are covered, and on a dirty page or another head. The page must be built of the clean head (`npm run build`; this time `dist` was a link into the machine's memory, removed after). `pennant_game_faults.txt`: my faults, written after the look.
 
+
+## O2498 (Dec 9, 2026): THE PENNANT'S READ AT TRUE SIZE, THE CURE, BEFORE BESIDE AFTER ON THE GAME'S OWN PAGE
+
+The cure is code alone (src/world/effects/status.ts, PENNANT and pennantWith); no take, no picture of a pack. The sheet
+sets the page of the head before the cure beside the page of the head that holds it, at the same steps of the same
+judged rides. The scans are those of O1683 above. The stills of a head are made while that head is checked out and
+clean (the page records its commit and whether it was dirty; the sheet refuses another head or a dirty page):
+
+    # on each of the two heads (git checkout --detach <before>; then the branch again):
+    python3 assets-src/fx-banner/pennant_game_sheet.py --scan out/work/pennant/scan --stills out/work/pennant/<before|after> \
+        --main 988badfc --head <sha> --out <a scratch folder>
+    python3 assets-src/fx-banner/pennant_cure_sheet.py --draw --scan out/work/pennant/scan --stills out/work/pennant/<before|after> --head <sha>
+    # then, on either head:
+    python3 assets-src/fx-banner/pennant_cure_sheet.py --scan out/work/pennant/scan --before out/work/pennant/before --before-head e7ffff1c \
+        --after out/work/pennant/after --after-head a77f8c6a --main 988badfc --out assets-src/fx-banner/proof
+
+It PROVES before a leaf is written (the script's head): every pair stands in one state of the rules and is not equal
+pixel for pixel; the staff's place before and after (0 wanted); the cloth's pixels, the staff's rows and width, pennant
+by pennant, on the stills. Out: two leaves (a window a leaf), `proof/pennant-cure.measures.json`; my faults in
+`pennant_cure_faults.txt`.
