@@ -2645,3 +2645,14 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE TEST: 2 tests more (13 in the file). RED FIRST on `813caa87`: 2 failed of 13 (the sentence; the README).
 - GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list and `tests/tools/picks.test.ts`: 115 files, 875 passed, exit 0 (6:08:31 to 6:08:48 PM MT); the filtered tsc: no error.
 - NOT HELD here: that the weapons say the words (the weapons' own `tests/sim/weapons/shape_what.test.ts`, 54 tests on his head, STATED); the paint.
+
+### The helpers a giant calls, told to the land's rule (`EnemiesModule.landRuleCalled`; `tests/sim/contract/land-rule-called.test.ts`; Dec 9, 2026, 6:13 PM MT; the boss' builder's ask of 5:55 PM MT by the lead's bb15 of 4:26 PM MT, STATED by him; the keeper's row O2391)
+
+- THE PLAN: `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219, "Called Acolytes: they carry the land rule as their regular does"; l.220, "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call; the boss imports nothing of `src/sim/enemies` (R89).
+- WHAT IS WRITTEN, in `src/sim/contract/modules.ts` right behind `landRuleEnded`: `landRuleCalled?(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void`, the boss' builder's name and form as he asked them. Said by the boss once a call, on the tick the helpers are born and after the last of them is born; `body` the giant, `born` the helpers of that call in the order born; a call that bears none tells nothing. Optional; the stub holds none. A section of `src/sim/contract/README.md`.
+- A PICK, marked in `modules.ts` (l.219 names that the called carry the rule and no moment at which the rule learns of them): one telling for a call, after its last birth. It is the boss' builder's pick, carried by the sentence. To undo: drop the call; no state is kept by it.
+- THE TEST: 5 tests. RED FIRST on `f5077ed7`: 3 failed of 5 (the sentence, its pick, the README) and tsc red in the file on 11 lines (the call is no member of `EnemiesModule`), which holds the two tests of the call's form.
+- GREEN (MEASURED, dk-pair, niced): `tests/sim/contract` with the two guards of the quick list, `tests/tools/picks.test.ts` and `tests/sim/integration/stub-beside-real.test.ts`: 117 files, 1,014 passed, exit 0 (6:12:38 to 6:12:55 PM MT); the filtered tsc: no error.
+- RED BY THROWAWAY: `born: readonly Enemy[]` turned to `born: Enemy[]`: tsc red on the file's one `@ts-expect-error` and 2 failed of 5.
+- WHO SAYS IT: the boss (`src/sim/boss/index.ts`, `callHelpers`; the boss' builder's `742e171d` on `agent/boss-39` reads it guarded, not under this head). WHO FILLS IT: the enemies' side (the Land 8 team). No stored ride moves by this cut; `src/data/MANIFEST.json` does not move.
+- NOT HELD here: that a giant tells it (the boss' builder's `tests/sim/boss/giant-call-seam.test.ts`, STATED); what a rule makes of the helpers.

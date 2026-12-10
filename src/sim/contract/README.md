@@ -852,6 +852,16 @@ Both are optional, laid with their lines of the plan. `openIds` is written by th
 
 The stub holds none of the four, and a caller that finds none goes on as ever. The enemies' side fills them (the enemies' builder for the module's door and the rules it owns, the land rules' agents for theirs); the boss calls them; each side red first. One pick, marked in `modules.ts`: the plan names no moment and the ruling names "start and strike"; the four moments are those a regular's own card has with a land rule, so that a rule is written once for both. The test of the contract's part: `tests/sim/contract/land-rule-seam.test.ts` (the three words, the guarded reading, a filled module reached through `ctx.modules`, and that no file under `src/sim/boss` names the enemies' folder in an import).
 
+### The helpers a giant calls, told to the land's rule: `landRuleCalled` (Dec 9, 2026; the boss' builder's ask of 5:55 PM MT by the lead's bb15; the keeper's row O2391)
+
+`game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219 (the Giant Marble Acolyte's Warcry Rally): "Called Acolytes: they carry the land rule as their regular does"; l.220: "as do the files of the Acolytes it calls". Nothing told the land's rule who was born of a giant's call. One optional call more of `EnemiesModule` (`modules.ts`), of the family of the four above:
+
+| Call | Said by the boss | The answer |
+|---|---|---|
+| `landRuleCalled?(state, ctx, body, born)` | once a call, on the tick the helpers are born and after the last of them is born; `body` is the giant, `born` the helpers of that call in the order born (`readonly Enemy[]`), each in `state.enemies` already. A call that bears none tells nothing | nothing: what a rule makes of the helpers (a file's word in a helper's `ai`) is the rule's |
+
+The stub holds none, and a caller that finds none goes on as ever. The boss' builder calls it (`src/sim/boss/index.ts`, `callHelpers`; his `742e171d` reads it guarded until this stands under his head); the enemies' side fills it (the Land 8 team for Geometric Formation). One pick, marked in `modules.ts`: the plan names no moment at which the rule learns of the called; one telling for a call, after its last birth. WHAT MOVES: nothing by this cut; no key of the state, no hash; `src/data/MANIFEST.json` does not move. Held by `tests/sim/contract/land-rule-called.test.ts` (5 tests). Red first: 3 failed of 5 and tsc red on 11 lines on `f5077ed7`.
+
 ### `eventNotHeld`'s third why: `noRoom` (Dec 4, 2026, 6:19 AM MT; the enemies' ask of 6:16 AM MT on the manager's BUILD-47 (b), O1041)
 
 "An event with room for none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not held, under a name of its own, if the window closes." `NOT_HELD_WHYS` (`events.ts`) holds a third word, `noRoom`: the event's window closed with no room under the event's cap for one body of it. The director sends it once for an event, on the tick the window closes, on an open level as on a walled one. So the row's old line "On an open level none is sent" now reads: neither `noPlace` nor `walled` is sent on an open level; `noRoom` can be. No key of State, no step, no hash rule moves.
