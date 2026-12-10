@@ -6,6 +6,24 @@ yours under tests/capture/ named road-land2* (a page check .mjs and a .test.ts),
 main ... import from my files, edit none of them"). Branch agent/road-land2, cut from his
 agent/capture-road8 566892e53925a3c78f77b36d34fdfc4080752c01 (one commit over main 57b00891).
 
+## A FAULT OF MINE IN THE FIRST HEAD c6ff1059, CURED (written 12:18 PM MT, Dec 10, 2026, clock read)
+
+c6ff1059 (my mail of 11:34 AM MT) was RED in tests/capture/time-limits.test.ts, the folder's own rule, which I
+had not run: "tests/capture/road-land2.test.ts gives hookTimeout the name ROAD_LIMIT_MS, which it does not
+declare as a plain whole number" (mine was a product of the ride's limit, the road's length and TRIES). The
+capture's builder told me at 11:38 AM MT; his road.test.ts had the same line, cured on his e30b3ae5.
+- 8aaa57c5: ONE MERGE of his agent/capture-road8 e30b3ae5195b71829ddf37f86f22e8688429b486 (fetched by its full
+  sha; no conflict; two files of his, tests/capture/road-page-check.mjs and road.test.ts).
+- the commit over it: ROAD_LIMIT_MS written out as a plain whole number, and ONE new test of the door that
+  holds it to the product of the data's road. Nothing else of the two files moves, so the two whole roads
+  below, measured on c6ff1059, are of this code.
+MEASURED on the cure, alone, 11:52:28 AM to 12:17:35 PM MT: THE WHOLE OF tests/capture: 42 files passed; 737
+tests, 729 passed, 8 skipped (the switched road), 0 failed; 1504.19 s. In it tests/capture/players-ride.test.ts,
+35 of 35: NO STORED RIDE MOVES on this head, PLAYED. Before it, time-limits, road-land2, his road.test.ts and
+tests/tools/skips.test.ts together: 4 files, 35 passed, 8 skipped. tsc clean outside tests/world/effects;
+`node tools/skips.mjs --check` exit 0.
+The line below "NOT PLAYED" is of c6ff1059 and is lifted by this run.
+
 ## THE ANSWER
 
 YES, MEASURED twice, by two roads of the same shape:
@@ -46,7 +64,8 @@ the road's gold buys (on the page at the second try, on the core at the first).
 - THE CORE, `ROAD_LAND2=ride npx vitest run tests/capture/road-land2.test.ts`, 11:06:49 to 11:31:55 AM MT:
   1 file, 12 passed, 0 failed, 0 skipped; 1503.73 s. 20 rides, 10 lost: LA1.6 five times, LA1.8 twice, LA1.9
   three times; the lord fell at the first try (ride 20, seed 2712415391, clear at step 64345).
-- Without the switch, with tests/tools/skips.test.ts: 2 files passed; 18 passed, 8 skipped, 0 failed; 9.52 s.
+- Without the switch, with tests/tools/skips.test.ts: 2 files passed; 18 passed, 8 skipped, 0 failed; 9.52 s. (On c6ff1059;
+  the cure adds one test to the door: 5 of the door's pass without the switch.)
 - tsc --noEmit: no error outside tests/world/effects (this clone is sparse and holds no assets-src, which
   those types read). `node --check` of the .mjs: clean.
 - A TRIAL of the page check from a save LAID by hand (--save; LA1.1 to LA1.9 laid cleared, every rank at its

@@ -97,7 +97,12 @@ const HOME = LANDS.find((land) => land.levels.includes(FIRST))!;
 const AFTER = LANDS[LANDS.indexOf(HOME) + 1]!;
 const ROAD = HOME.levels.slice(HOME.levels.indexOf(FIRST));
 const LORDS = ROAD[ROAD.length - 1]!;
-const ROAD_LIMIT_MS = RIDE_LIMIT_MS * ROAD.length * TRIES;
+/**
+ * The time the whole road may take, in milliseconds: every level of the road lost and won TRIES times at the
+ * ride's limit. Written out, because the folder's rule (tests/capture/time-limits.test.ts) reads a limit as a
+ * plain whole number; a test of the door below holds it to that product of the data's road.
+ */
+const ROAD_LIMIT_MS = 19_200_000;
 vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: ROAD_LIMIT_MS });
 
 /** The rider's reading of the plan, as the play proof reads it for the page's rider. */
@@ -463,6 +468,10 @@ describe('the door into the land after the first: from a lord\'s Victory by the 
     expect(ROAD.slice(0, -1)).toContain(SAVED_AFTER);
     expect(AFTER).toBeDefined();
     expect(AFTER.levels.length).toBeGreaterThan(0);
+  });
+
+  it('the whole road\'s time limit, written out for the folder\'s rule, is the ride\'s limit for every level of the road TRIES times', () => {
+    expect(ROAD_LIMIT_MS).toBe(RIDE_LIMIT_MS * ROAD.length * TRIES);
   });
 
   it('the Victory of a level whose lord fell shows no NEXT LEVEL; CONTINUE shows the mount won, and its CONTINUE opens the World Map with the fog lifting over the land after, which is open', () => {
