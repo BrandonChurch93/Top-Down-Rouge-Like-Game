@@ -1,7 +1,7 @@
 // Import Save's binder: the box and the line of a refused code on the entry view, and what a good code
 // holds on the preview. Every expectation is read from the data, from the fixture or from the layout as carried.
 import '../fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { byKey, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveBCode } from '../../../src/ui/binders/fixtures/account';
@@ -17,6 +17,10 @@ import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFau
 import * as reducer from '../../../src/ui/binders/import_save';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { over, widths, wordWidth } from '../../../src/ui/own-words';
+import { READS_FILES_MS } from '../fit/patience';
+import { boundOf, carried } from './g2-kit';
 import { ruled } from './g3-rules';
 
 const SCREEN = 'import_save';
@@ -132,6 +136,105 @@ describe('the binder of Import Save', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+// THE ROAD'S VIEW (the scaffold builder's ask of Dec 10, 2026, 9:23 AM MT, O355's other side: the road holds the
+// true view, the player's code in the box, the save's answer to CONTINUE; `bind` laid the file's sample and the
+// code of Save B whatever it was handed).
+describe('Import Save lays the view the road hands it', () => {
+  beforeAll(async () => { await widths(); });
+  const kept = carried(SCREEN);
+  /** A code that is no file's sample: a sample with its payload's letters written twice (none typed). */
+  const other = (): string => { const [head, payload, check] = sampleCode().split('.') as [string, string, string]; return [head, payload + payload, check].join('.'); };
+  /** A code as long as a save's own are (a new account's is over a thousand letters): the sample's letters, so many times as it has letters. */
+  const long = (): string => sampleCode().repeat(sampleCode().length);
+  const entryFiles = kept.filter((of) => named(of.file.elements, BOX_WORDS) !== null);
+
+  it('the box says the code of the view, not the file\'s sample; a code not yet checked has no line and no fault', () => {
+    expect(entryFiles.length).toBeGreaterThan(0);
+    for (const of of entryFiles) {
+      const elements = boundOf(bind, SCREEN, of, { pasted: other(), refusal: null, facts: null } satisfies ImportView);
+      expect(said(named(elements, BOX_WORDS)!), of.name).toBe(other());
+      expect(named(elements, REFUSAL_LINE)?.hidden ?? true, of.name).toBe(true);
+      expect(named(elements, BOX)!.state, of.name).toBeUndefined();
+    }
+  }, READS_FILES_MS);
+  it('an empty box asks for the code, whatever the file\'s sample', () => {
+    for (const of of entryFiles) {
+      const elements = boundOf(bind, SCREEN, of, empty);
+      expect(said(named(elements, BOX_WORDS)!), of.name).toBe(words(PASTE));
+    }
+  }, READS_FILES_MS);
+  it('each refusal of the save says its own line under the box, on every file of the entry view', () => {
+    for (const reason of reasons) {
+      for (const of of entryFiles) {
+        const elements = boundOf(bind, SCREEN, of, { pasted: other(), refusal: reason, facts: null } satisfies ImportView);
+        const line = named(elements, REFUSAL_WORDS);
+        if (line === null) continue;
+        expect(line.text_key, `${of.name}, ${reason}`).toBe(REFUSALS[reason]);
+        expect(said(named(elements, BOX_WORDS)!), of.name).toBe(other());
+      }
+    }
+  }, READS_FILES_MS);
+  it('the preview says the facts of the view\'s code, not Save B\'s', () => {
+    const b = saveBCode();
+    const facts = { ...b, version: b.version + 1, gold: b.gold + 1, furthest: { ...b.furthest, cleared: b.furthest.cleared - 1 } };
+    const previews = kept.filter((of) => byKey(of.file.elements, VERSION).length > 0);
+    expect(previews.length).toBeGreaterThan(0);
+    for (const of of previews) {
+      const elements = boundOf(bind, SCREEN, of, { pasted: other(), refusal: null, facts } satisfies ImportView);
+      expect(said(named(elements, GOLD)!), of.name).toBe(count(facts.gold));
+      expect(byKey(elements, VERSION)[0]!.vars?.['version'], of.name).toBe(facts.version);
+      expect(named(elements, CLEARED)!.vars?.['n'], of.name).toBe(facts.furthest.cleared);
+    }
+  }, READS_FILES_MS);
+  it('with no view it is the file\'s sample and the code of Save B, as before', () => {
+    for (const of of kept) expect(JSON.stringify(boundOf(bind, SCREEN, of)), of.name).toBe(JSON.stringify(boundBy(bind, SCREEN, of.file)));
+    const preview = kept.find((of) => byKey(of.file.elements, VERSION).length > 0)!;
+    expect(said(named(boundOf(bind, SCREEN, preview), GOLD)!)).toBe(count(saveBCode().gold));
+  }, READS_FILES_MS);
+
+  // A SAVE'S CODE IS LONGER THAN THE BOX (a new account's is over a thousand letters, in one word; the box is
+  // composed for so many lines). The page breaks a line at a space alone, so a code laid whole would stand on
+  // one line far out of its box. No smaller type, no ellipsis, no overlap (game-plan/GAME-PLAN-text.md l.34).
+  describe('a code longer than the box', () => {
+    /** The lines the box draws, and the room of one. */
+    const laid = (of: (typeof kept)[number], pasted: string): { lines: string[]; box: LayoutElement; room: number } => {
+      const elements = boundOf(bind, SCREEN, of, { pasted, refusal: null, facts: null } satisfies ImportView);
+      const box = named(elements, BOX_WORDS)!;
+      return { lines: box.text!.split('\n'), box, room: box.box![2]! };
+    };
+    it('stands on no more lines than the box is composed for, each line no wider than the box\'s room at the size of its words', () => {
+      for (const of of entryFiles) {
+        const { lines, box, room } = laid(of, long());
+        expect(lines.length, of.name).toBeLessThanOrEqual(box.lines!);
+        expect(lines.length, of.name).toBe(named(of.file.elements, BOX_WORDS)!.lines);
+        for (const line of lines) expect(over(wordWidth(box, of.file, line)!, room), `${of.name}: "${line.slice(0, 12)}" of ${line.length} letters`).toBe(false);
+        // The words keep their size and their box.
+        expect(box.size, of.name).toBe(named(of.file.elements, BOX_WORDS)!.size);
+        expect(box.box, of.name).toEqual(named(of.file.elements, BOX_WORDS)!.box);
+      }
+    }, READS_FILES_MS);
+    it('draws the code from its first letter on, letter for letter, and every line but a last short one is as long as its room takes', () => {
+      for (const of of entryFiles) {
+        const { lines, box, room } = laid(of, long());
+        const drawn = lines.join('');
+        expect(long().startsWith(drawn), of.name).toBe(true);
+        let at = 0;
+        for (const line of lines) {
+          at += line.length;
+          const next = long()[at];
+          if (next !== undefined) expect(over(wordWidth(box, of.file, line + next)!, room), `${of.name}: one letter more would stand in the room after "${line.slice(-6)}"`).toBe(true);
+        }
+      }
+    }, READS_FILES_MS);
+    it('a code that the box\'s first line takes whole is laid as it is', () => {
+      for (const of of entryFiles) expect(laid(of, other()).lines, of.name).toEqual([other()]);
+    }, READS_FILES_MS);
+    it('the view keeps the whole code: what the box does not draw is not lost to CONTINUE', () => {
+      expect(reducer.typed(empty, long()).pasted).toBe(long());
+    });
   });
 });
 
