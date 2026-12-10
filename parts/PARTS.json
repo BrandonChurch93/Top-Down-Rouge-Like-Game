@@ -271,8 +271,8 @@
       ],
       "parts": 151,
       "by_state": {
-        "built": 23,
-        "stand-in": 128
+        "built": 25,
+        "stand-in": 126
       }
     },
     {
@@ -285,8 +285,8 @@
       ],
       "parts": 147,
       "by_state": {
-        "built": 113,
-        "stand-in": 34
+        "built": 115,
+        "stand-in": 32
       }
     },
     {
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 290,
-      "stand-in": 2009,
+      "built": 294,
+      "stand-in": 2005,
       "fallback": 11
     }
   },
@@ -881,7 +881,7 @@
     {"id":"defeat","kind":"screen","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"title","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"main_menu","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"resume_panel","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"resume_panel","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"abandon_confirm","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"settings","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"remap_keys","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
@@ -897,7 +897,7 @@
     {"id":"refund_confirm","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"upgrades","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"stable","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"codex_armoury","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"codex_armoury","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"codex_bestiary","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"codex_achievements","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"mount_won","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
@@ -1264,8 +1264,8 @@
     {"id":"marks.tick","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.cross","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"marks.warning","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
-    {"id":"marks.plus","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"marks.arrow","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"marks.plus","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"marks.arrow","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.lord_crown","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.boss_skull","kind":"icon","row":"icons","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"marks.found_mark","kind":"icon","row":"icons","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
