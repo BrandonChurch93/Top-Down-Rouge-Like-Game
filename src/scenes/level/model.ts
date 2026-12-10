@@ -6561,8 +6561,9 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
 function shapeLayer(look: string, kind: string | undefined, what: string | undefined, state?: string): ShapeLayer {
   // A snare that has sprung is no ground look: over the bodies, as every other shape (kinds.ts, isSprungSnare).
   if (isGroundShape(look, kind, what, state)) return SHAPE_LAYER.ground;
-  // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring.
-  if (isShapeUnderTheMarks(look, kind)) return SHAPE_LAYER.underMarks;
+  // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring; and by its
+  // word (SHAPES_UNDER_THE_MARKS_BY_WORD): the Wild Hunt's mark.
+  if (isShapeUnderTheMarks(look, kind, what)) return SHAPE_LAYER.underMarks;
   return isShapeUnderTheKnight(look, kind) ? SHAPE_LAYER.underKnight : SHAPE_LAYER.over;
 }
 

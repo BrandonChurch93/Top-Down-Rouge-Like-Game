@@ -2174,10 +2174,19 @@ export const HUNT_LOOK = 'the_wild_hunt';
  */
 export const HUNT_MARK = 'mark';
 /**
- * RED: the rows of the weapons' shapes under the marks that are told by their word too. None yet: the
- * Hunt's mark lies over the bodies as every other shape (tests/scenes/level/hunt-mark-ground.test.ts).
+ * THE WEAPONS' SHAPES ON THE GROUND UNDER THE MARKS THAT ARE TOLD BY THEIR WORD TOO (the effects' painter's
+ * ask of Dec 9, 2026, 10:19 PM MT: "the circle of the_wild_hunt whose `what` is 'mark' ... listed ON THE
+ * GROUND UNDER THE DANGER MARKS AND THE BODIES, where the Pyre Nova's ring is ... the falcon's dive is a
+ * circle of the same look that says no word and must stay where it is, so the row needs the word"; why:
+ * "a ring of four arcs at the foe's feet ... listed as every other shape it lies over the foe's body"):
+ * the Wild Hunt's mark, live and kept alike, where the rows of SHAPES_UNDER_THE_MARKS lie.
+ * PICKS: (1) a list of its own beside SHAPES_UNDER_THE_MARKS, whose rows read no word, so the Pyre Nova's
+ * ring stays of the place whatever it says. (2) among the shapes of that place in the rules' own order
+ * (state.shapes), no order of the two looks named. To undo: drop the row.
  */
-export const SHAPES_UNDER_THE_MARKS_BY_WORD: readonly (readonly [look: string, shape: AnyShape['kind'], what: string])[] = [];
+export const SHAPES_UNDER_THE_MARKS_BY_WORD: readonly (readonly [look: string, shape: AnyShape['kind'], what: string])[] = [
+  [HUNT_LOOK, 'circle', HUNT_MARK],
+];
 
 /** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
 export const SWORD_LOOK = 'greatsword';
