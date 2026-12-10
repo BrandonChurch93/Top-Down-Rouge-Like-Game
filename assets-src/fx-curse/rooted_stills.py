@@ -24,7 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 CELL = 320       # PICK, px of the window: the knight and the root of a shape on every side of him
-JUMP = 480       # PICK, px: a jump's cell, about the thread's middle
+JUMP = 480       # PICK, px: a jump's cell, about the thread's middle; and a whole turn's, about the knight
 LIFT = 0.4       # PICK, L: the cell's middle stands this far over his place on the ground, so that his picture is in the middle
 
 
@@ -56,6 +56,8 @@ def main():
                 mx = W / 2 + ((s['x0'] + s['x1']) / 2 - cam['x']) * per
                 my = H / 2 + ((s['y0'] + s['y1']) / 2 - cam['y']) * H / cam['h']
                 size = JUMP
+            elif m['asked'] == 'turn':
+                mx, my, size = kx, ky - LIFT * per, JUMP    # a whole turn about him: the larger cell holds the circle whole
             else:
                 mx, my, size = kx, ky - LIFT * per, CELL
             x0 = min(max(int(round(mx - size / 2)), 0), W - size)

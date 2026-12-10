@@ -3,7 +3,7 @@
 What a weapon's ride (rooted_ride.mjs) says of the shapes it roots at the knight's place, and the moments the
 sweep's stills are made at.
 
-  python3 assets-src/fx-curse/rooted_moments.py <scan.json> [--jumps] [--balls] [--after N] > <moments.json>
+  python3 assets-src/fx-curse/rooted_moments.py <scan.json> [--jumps] [--balls] [--blasts] [--turns] [--form F] [--after N] > <moments.json>
 
 READ FROM THE RULES' OWN SHAPES, form by form: every kind of shape the weapon lists (with its word and its
 phase), on how many steps, and how far its ROOT stands from the knight's place on those steps. The root of a
@@ -105,6 +105,13 @@ def main():
                 or next((e for e in entries if turn(e['way'], angle) <= WIDE and e['reach'] > 0), None) \
                 or min(entries, key=lambda e: turn(e['way'], angle))
             moments.append({**pick, 'asked': name, 'off': round(turn(pick['way'], angle), 1)})
+    if '--turns' in sys.argv:
+        # A CUT THAT IS A WHOLE TURN (the Crimson Oath, game-plan/GAME-PLAN-systems.md l.144: "every third cut is a full circle"): the
+        # rules list it as a sector whose half angle is half a turn; it has no way, so the four ways never ask for it. The first of each form.
+        for (form, kind), entries in sorted(by.items()):
+            whole = next((e for e in entries if kind == 'sector' and e['shape']['halfAngle'] >= math.pi - 1e-9), None)
+            if whole is not None:
+                moments.append({**whole, 'asked': 'turn', 'off': None})
     if '--balls' in sys.argv:
         seen, formsteps = {}, {}
         for l in scan['lines']:
@@ -181,6 +188,8 @@ def main():
         first[key] = m
         kept.append(m)
     moments = kept
+    if '--form' in sys.argv:    # --form evolved: the moments of that form alone (the list of kinds stays whole)
+        moments = [m for m in moments if m['form'] == sys.argv[sys.argv.index('--form') + 1]]
     for m in moments:
         t = track[m['show'] - 1]
         m['knight'] = [t[0], t[1]]
