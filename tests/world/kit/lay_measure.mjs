@@ -663,6 +663,60 @@ const seated = (dir, cell, text) => {
     says: `the plate's box x${round1(plate[0])}..${round1(plate[2])}; the rule ends at x${round1(from - seat.gap * along)} by the kit's row (its painted edge is found at x${found}) and the gap is ${round1(seat.gap * along)} px: the room x${round1(from)}..${end}, ${toRivet ? `to the thing painted on the face in ${rivetRows.length} of the word's rows y${wordRows[0]}..${wordRows[1]} (a rivet; the face's flat ends at x${flat})` : rivet !== undefined ? `to the end of the face's flat (a thing is painted on the face in the word's rows from x${rivet}, and the room to it does not hold a word ${inkWide} px wide)` : `to the end of the face's flat (nothing is painted on the face in the word's rows y${wordRows[0]}..${wordRows[1]})`}, middle ${round1(middle)} (to the box's end the middle would be ${round1((from + plate[2]) / 2)}); the word's ink x${ink[0]}..${ink[2]}, middle ${round1((ink[0] + ink[2] + 1) / 2)}: ${side(off(ink))}; the line under it x${under[0]}..${under[2]}, middle ${round1((under[0] + under[2] + 1) / 2)}: ${side(off(under))}; the nearest painted thing right of x${walkFrom} over the face's height (a rivet, or the plate's cut corner where it has none) begins at x${thing}: ${ground > 0 ? `${ground} px of ground between the ink and it, no ink on it` : ground < 0 ? `${-ground} px of the ink's box stand on it` : 'the ink ends hard on it, no ground between'}`,
   };
 };
+/**
+ * (y), KIT 135: THE FILL OF A FULL SLIDER REACHES ITS RIM (the kit builder's find of Dec 10, 2026, 10:06 AM MT, and
+ * the lead's yes of 10:13 AM MT: "YES to your red row on the painted still as an expected fail over KIT 134"). On
+ * the two phones, in Settings' Sound, one row of the track's dark floor shows between the fill of a slider that
+ * stands at its full value and the rim under it, the whole length of the fill; on the computer and on the iPad
+ * none. First seen with the commit 289d3673 of the screens' line ("a picture laid by its slices stands on whole
+ * pixels", src/ui/paint.ts `wholeBox`; found by git bisect on stills of this moment: its parent 899573b9 paints no
+ * such row, nor does main 57b00891). The cure is the painter's (the app builder's order sa54); this is the measure.
+ *
+ * HOW IT IS READ. In the slider's box of the carried layout, over the middle half of its width, each column is
+ * walked on the painted still: the track is the rows from the first to the last that stand off the column's
+ * ground (the px on the box's first row) by more than INK. The fill's light is the median of those rows' light
+ * (a full slider's track is fill and rim in every row). A ROW SHOWS THE FLOOR where its light is under FLOOR_SHOWS
+ * of that median in more than half the columns. THE FIGURE: the rows that show the floor, and none is asked. Only
+ * a slider at its full value is asked (`value` of the layout's element, read): one that is not is not measured.
+ */
+/** The share of the fill's light under which a row between a full slider's rims shows the track's floor. MEASURED
+ * Dec 10, 2026, on stills of Settings' Sound: the bare floor under the fill stands at 0.23 of the fill's light
+ * (99 of 765 against 422; the phones on KIT 134); the darkest row of a whole fill, the one the rim half covers,
+ * at 0.80 (336; main 57b00891). Half lies between the two. */
+const FLOOR_SHOWS = 0.5;
+const floorShows = (dir, cell, text) => {
+  const r = read(dir, cell, text);
+  const el = named(r.els, cell.name);
+  if (el.value !== 1) throw new Error(`${cell.moment} ${cell.window}: the slider "${cell.name}" stands at ${el.value}, not at its full value: this row asks nothing of it`);
+  const img = r.worded;
+  const [x0, y0, x1, y1] = [Math.ceil(el.px[0]), Math.ceil(el.px[1]), Math.floor(el.px[2]), Math.floor(el.px[3])];
+  const from = Math.round(x0 + (x1 - x0) / 4), to = Math.round(x1 - (x1 - x0) / 4);
+  const shown = new Map();
+  let columns = 0, darkest = Infinity, first = Infinity, last = -Infinity;
+  const fills = [];
+  for (let x = from; x < to; x++) {
+    const ground = at(img, x, y0);
+    const painted = [];
+    for (let y = y0; y <= y1; y++) if (apart(at(img, x, y), ground) > INK) painted.push(y);
+    if (painted.length === 0) continue;
+    columns++;
+    const top = painted[0], foot = painted[painted.length - 1];
+    first = Math.min(first, top); last = Math.max(last, foot);
+    const lights = [];
+    for (let y = top; y <= foot; y++) lights.push(light(at(img, x, y)));
+    const fill = median(lights);
+    fills.push(fill);
+    lights.forEach((l, i) => { if (l < FLOOR_SHOWS * fill) { shown.set(top + i, (shown.get(top + i) ?? 0) + 1); darkest = Math.min(darkest, l); } });
+  }
+  if (columns === 0) throw new Error(`${cell.moment} ${cell.window}: no track of "${cell.name}" is found painted in its box x${x0}..${x1} y${y0}..${y1}`);
+  const rows = [...shown].filter(([, n]) => n > columns / 2).sort((a, b) => a[0] - b[0]);
+  const fill = median(fills);
+  return {
+    off: -rows.length, least: true,
+    says: `the track is painted y${first}..${last} over the ${columns} columns x${from}..${to - 1}, the fill's light ${round1(fill)} of 765: ${rows.length === 0 ? 'no row between its rims shows the floor' : `${rows.length} row${rows.length > 1 ? 's' : ''} of the track's floor show${rows.length > 1 ? '' : 's'} between the fill and the rim, ${rows.map(([y, n]) => `y${y} in ${n} of ${columns} columns`).join(', ')}, the darkest at ${round1(darkest)} of 765 (${round1(darkest / fill * 100) / 100} of the fill's)`}`,
+  };
+};
+const FULL_SLIDERS = ['Master volume slider', 'Effects volume slider'].flatMap((name) => four('settings/group_sound', { name }));
 const SEATED = ['main_menu/early_locked', 'main_menu/second_tab'].map((moment) => ({ moment, window: 'phoneSideways', plate: 'LEVEL SELECT', name: 'LEVEL SELECT word', under: 'LEVEL SELECT helper' }));
 export const ROWS = [
   { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
@@ -716,6 +770,8 @@ export const ROWS = [
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
   { row: 'k', what: 'LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead\'s order of Dec 8, 12:12 AM)', rule: `the ink's middle of the word, and of the line under it, within ${WITHIN_PX} px of the middle of the room from the rule's gap to the rivet in the word's rows, or to the end of the face's flat where no rivet stands there, and no ink on a rivet`,
     cells: SEATED, measure: seated },
+  { row: 'y', what: 'the fill of a full slider up to its rim: Settings\' Sound, the Master and the Effects volume (the kit builder\'s find of Dec 10, 10:06 AM)', rule: 'no row of the track\'s floor shows between the fill of a slider at its full value and its rim, in the four windows',
+    cells: FULL_SLIDERS, measure: floorShows },
 ];
 
 /** The moments the rows are measured in, for the stills tool. */
