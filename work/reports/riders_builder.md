@@ -3,6 +3,317 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BL: THE THIRD MEASURE OF O623 AGAIN, WITH A RIDER OF THE PROBE WHO LOOKS FOR THE DOOR: 726 OF 746 SQUARES BROKEN BY RIDING (Dec 10, 2026, 1:29 AM MT)
+
+The lead's rb1 of 11:53 PM MT Dec 9: "the third measure of row O623 again with a rider of the probe WHO LOOKS FOR
+THE DOOR (a scratch, its whole text in your record, no file of the game moved), the same four levels and ten
+seeds, on the trial head of B2 739d5cdbbf8977a8174e5197ba14d684065db842 ... Say how many squares are broken by
+riding, how many end by the death of the last guard, and in what share of the fights the door was reached. ONE
+head, the record alone." ONE commit over RIDERS-BK 73a2148ee335b587bc838d40aeb646f44a6cdaed: this report
+alone. No file of bots/, of tests/ or of the rules moves; no table, no stored ride; RIDES_WITH empty; no lever.
+Main is not laid under this line (817cc4b7 since 12:51 AM MT, STATED by the lead's RB4; no order and no need).
+
+### THE THREE ANSWERS (MEASURED; 80 fights with the door-seeker, all 80 won)
+
+1. BROKEN BY RIDING: 726 of the 746 squares that formed (97.3%); in 80 of 80 fights at least one.
+2. ENDED BY THE DEATH OF THE LAST GUARD: 8 of 746 (1.1%). The other 12 stood when the fight ended.
+3. THE DOOR WAS REACHED (the knight came in through the open side) IN 80 OF 80 FIGHTS (100%), in 726 of the 746
+   squares; every square whose door he reached he broke.
+
+THE CONTROL, the same two riders with no door-seeker, on the same tree in the same run (80 fights, all won):
+3 of 316 squares broken (in 3 fights), 255 ended by the death of the last guard, 58 stood at the fight's end; the
+door was passed by chance in 39 of 80 fights (64 squares), and 61 of those 64 squares were not broken. It
+repeats RIDERS-BK on another tree (there: 3 of 310 broken, 250 by the guards' death, 57 stood).
+
+### What the measure says, whichever way it speaks (MEASURED unless marked)
+
+- THE SQUARE IS BROKEN ALMOST AS SOON AS IT IS SOUGHT. From the forming to the door: median 1.52 s. From the
+  forming to the breaking: median 1.58 s, nine in ten within 3.58 s, the longest 5.57 s. The astrolabe turns the
+  open side away from the rider every `hierarch.align_every_s` (5.0 s): 2 of the 726 breakings came 5 s or more
+  after the forming. So the door's clock hardly ever gets its turn against a rider who goes straight for it.
+- WHY 20 SQUARES WERE NOT BROKEN: 12 of them formed in a loop in which a square was already broken, and the
+  card breaks a square once per loop (warlord-la8.ts, `own.broke !== role.loop`): they could not be broken (6
+  ended by the guards' death, 6 stood at the end). Of the 734 that could be broken, 726 were (98.9%); 2 lost
+  their last guard first (after 2.47 and 3.12 s), and 6 stood when the fight ended 0.28 to 2.62 s after they
+  formed.
+- BREAKING MAKES MORE SQUARES, NOT A SHORTER FIGHT. With the door-seeker 746 squares formed against 316 without
+  him (a broken square is called anew): a fight of `none, kept alive` holds a median of 11.5 squares against 5,
+  one of `kept-alive` 3 against 3 (the most in one fight 46 and 17, against 9 and 7). The fights' seconds
+  summed: 9,930 with him, 9,751 without (medians: `kept-alive` 35.0 against 39.6 s; `none, kept alive` 134.6
+  against 143.5 s; LA8.7 with `none` is LONGER with him, 355.6 against 326.8 s). So each breaking earned the
+  Hierarch's open stand (`hierarch.broken_open_s`), 726 of them, and the fights are not shorter for it by this
+  count. Whether the stand is worth the ride to a player is UNKNOWN: these riders' weapons fire the same either
+  way, and the door-seeker gives up his dodging while he seeks (a tenth of the fights' ticks).
+- HARM IS NOT MEASURED: both riders are kept alive, and the probe counts no hit. What the ride to the door costs
+  in hits is UNKNOWN.
+- The door-seeker never stuck (0 times) and was never inside through the door with the Hierarch out of reach
+  (0 ticks). A square formed with the knight already inside twice in 746 (`none, kept alive`, LA8.1 and LA8.4).
+
+### How it was measured (MEASURED; a scratch, its whole text at the foot of this section)
+
+The four levels of Land 8 that hold the Hierarch of the Host (LA8.1 fight 2 and LA8.4 fight 3, plain; LA8.7
+fight 1 and LA8.9 fight 3, Dread), the levels' own ride (bots/levels-ride.ts), the wide window, seeds 0 to 9,
+each ride cut when the Hierarch's fight ends: 16 commands, 160 rides, 160 fights, all won, none strange. THE
+TREE: 739d5cdbbf8977a8174e5197ba14d684065db842 (the trial head of B2, fetched by its full sha and checked
+out whole; every file of src/, bots/ and tools/ as that sha has it throughout). 11:59:03 PM MT Dec 9 to 1:27:56 AM MT Dec 10, four at a
+time on four cores. NOT ALONE, named: from 12:07:23 to 12:19:39 AM MT the four processes then running were
+stopped by me (SIGSTOP, then SIGCONT) for the measure of a test the lead ordered first (below), and one test
+file of the tree (tests/bots/main-held.test.ts) differed from about 12:07 to 12:20 AM MT; the probe reads no file of tests/, and a ride reads no
+clock, so no figure here hangs on it (STATED by the rules of the sim, not proven by a second run).
+THE RIDERS, all of the probe and none of the plan:
+- `kept-alive` and `none, kept alive`: as in RIDERS-BK (the levels' test rider who thinks as `all`; the rider
+  `none` handed `keptAlive` by the probe). Both blind to a wind-up with no mark.
+- THE DOOR-SEEKER, laid over either of them: while a square stands that can still be broken in this loop, the
+  probe takes the steering from the rider under it, on every tick, and gives it back when the square is gone. He
+  rides ROUND THE OUTSIDE of the square to the front of its open side, in through it, and at the place inside
+  the square nearest the Hierarch; a knight the square formed round rides out through the open side and in
+  again. He steers by the square's own bag (its place, its open side, `through`), by `hierarch.square_L` and by
+  the Hierarch's place. WHILE HE SEEKS HE DODGES NOTHING: he is blind to every mark, not only to a wind-up with
+  no mark. His weapons fire as the rider's under him do.
+What is counted: a square formed (`formed` turning true); broken (`broke` taking a new loop's number); ended by
+the death of the last guard (`formed` turning false with no breaking; the only other way the rules end one,
+warlord-la8.ts l.652 and l.668); the door reached (`through` seen true in that square, or the square broken,
+which needs it).
+
+### By level and rider (10 fights a row; MEASURED on 739d5cdb)
+
+| level | form | rider | seeks the door | squares formed | broken by riding | ended by the last guard's death | stood at the fight's end | could not be broken (formed in a loop already broken in) | squares whose door was reached | fights in which the door was reached | fights with a breaking | s from forming to the door, median | s from forming to the breaking, median | formed with the knight inside | fight s, median |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA8.1 | plain | kept-alive | yes | 27 | 23 | 2 | 2 | 2 | 23 | 10 of 10 | 10 of 10 | 1.78 | 1.85 | 0 | 22.1 |
+| LA8.4 | plain | kept-alive | yes | 30 | 26 | 3 | 1 | 4 | 26 | 10 of 10 | 10 of 10 | 2.08 | 2.15 | 0 | 30.2 |
+| LA8.7 | Dread | kept-alive | yes | 74 | 73 | 0 | 1 | 0 | 73 | 10 of 10 | 10 of 10 | 1.35 | 1.42 | 0 | 75.5 |
+| LA8.9 | Dread | kept-alive | yes | 34 | 32 | 0 | 2 | 1 | 32 | 10 of 10 | 10 of 10 | 2.09 | 2.16 | 0 | 49.4 |
+| LA8.1 | plain | none, kept alive | yes | 122 | 118 | 2 | 2 | 3 | 118 | 10 of 10 | 10 of 10 | 2.25 | 2.29 | 1 | 91.0 |
+| LA8.4 | plain | none, kept alive | yes | 91 | 88 | 1 | 2 | 1 | 88 | 10 of 10 | 10 of 10 | 2.01 | 2.08 | 1 | 95.4 |
+| LA8.7 | Dread | none, kept alive | yes | 264 | 262 | 0 | 2 | 1 | 262 | 10 of 10 | 10 of 10 | 1.44 | 1.52 | 0 | 355.6 |
+| LA8.9 | Dread | none, kept alive | yes | 104 | 104 | 0 | 0 | 0 | 104 | 10 of 10 | 10 of 10 | 1.38 | 1.47 | 0 | 137.1 |
+| LA8.1 | plain | kept-alive | no | 29 | 0 | 25 | 4 | 0 | 0 | 0 of 10 | 0 of 10 | - | - | 0 | 23.2 |
+| LA8.4 | plain | kept-alive | no | 34 | 0 | 28 | 6 | 0 | 0 | 0 of 10 | 0 of 10 | - | - | 0 | 34.7 |
+| LA8.7 | Dread | kept-alive | no | 34 | 0 | 25 | 9 | 0 | 4 | 4 of 10 | 0 of 10 | 7.74 | - | 0 | 80.1 |
+| LA8.9 | Dread | kept-alive | no | 37 | 0 | 33 | 4 | 0 | 0 | 0 of 10 | 0 of 10 | - | - | 0 | 53.3 |
+| LA8.1 | plain | none, kept alive | no | 39 | 1 | 30 | 8 | 0 | 12 | 8 of 10 | 1 of 10 | 3.53 | 68.92 | 1 | 95.3 |
+| LA8.4 | plain | none, kept alive | no | 46 | 0 | 38 | 8 | 0 | 15 | 9 of 10 | 0 of 10 | 2.28 | - | 1 | 104.6 |
+| LA8.7 | Dread | none, kept alive | no | 32 | 1 | 21 | 10 | 0 | 14 | 8 of 10 | 1 of 10 | 16.92 | 104.12 | 0 | 326.8 |
+| LA8.9 | Dread | none, kept alive | no | 65 | 1 | 55 | 9 | 0 | 19 | 10 of 10 | 1 of 10 | 2.25 | 10.73 | 0 | 137.7 |
+
+Sums: with the door-seeker `kept-alive` 165 formed, 154 broken, 5 by the guards' death, 6 stood; `none, kept
+alive` 581 formed, 572 broken, 3 by the guards' death, 6 stood. Without him `kept-alive` 134, 0, 111, 23 (the
+door by chance in 4 of 40 fights); `none, kept alive` 182, 3, 144, 35 (the door by chance in 35 of 40 fights).
+
+### PICKS (4) and what is NOT DONE
+
+- PICK (the lead's rb1 names "a rider of the probe who looks for the door" and no way of his): he rides round
+  the outside of the square and not through its guarded sides, half of `way_out_clear_L` off its outline (the
+  middle of the way the standard's place keeps clear). To undo: let him cross the square; the door is then
+  nearer still.
+- PICK (the same): he seeks only while the square can be broken in this loop, and he gives up every dodge
+  while he seeks. To undo: a rider in bots/ whose own mind holds the door as a goal beside its dangers; that is
+  a file of bots/ and a mover of every table, so it has its place after B2 and at the lead's word alone.
+- PICK (the giants' painter's finding of 11:49 PM MT Dec 9; mailed to the lead 11:50 PM, RULED YES by his rb1):
+  the rider of bots/ is not changed now (with nothing else to seek he rounds a boss one look ahead outside its
+  body, bots/policy.ts, and so stands nearer than a giant's added attack's When). After B2 and at the lead's
+  word: the standing rider stays as he is and a second ride of the giants' levels keeps the When, the added
+  attack in a row of its own. Till then the limit stands: no table of bots/ counts the Pounce Chain or the Wall
+  Breaker.
+- PICK (the lead's RB2 of 12:05 AM MT Dec 10, "the table stands, the test yields"; tests/bots/main-held.test.ts,
+  the clause of the committed table): in whichever form the gate's committed table names main, whole or by its
+  first letters, it compares the same with another commit in main's place, whole and by its first letters. The
+  lines are mine, MEASURED by me on 739d5cdb with them (that file alone, 4 of 4, 12:07:23 to 12:07:32 AM MT);
+  laid on main by the landing builder as 362696a0 by the lead's RB3 (STATED by RB4), since my shell hung. NOT ON
+  THIS LINE: this head holds the file as it was; main goes under my line by its full sha before any commit of
+  mine touches that file (RB4).
+- THE HANG, for whoever meets it: `npx tsc --noEmit -p .` begun at 12:07:40 AM MT beside four stopped node
+  processes of the probe never ended and the shell answered nothing for twelve minutes; killed at 12:19:39 AM
+  (exit 137). The cause is UNKNOWN (memory is my guess: 7,957 MB, no swap). The type check is NOT RUN by me on
+  739d5cdb.
+- NOT DONE: the harm of the door-seeker; a door-seeker who dodges; the other windows; more than 10 seeds; the
+  same on main 817cc4b7 (B2 landed 12:51 AM MT; 739d5cdb is its trial head, whether the two trees differ in
+  src/sim/ or bots/ is UNKNOWN to me, not read).
+- NOT RUN: tsc, tests/bots, the whole `npm test`, the build, any table (no file of code moves in this sha).
+- Read, no answer owed: the keeper's rev 233 and 234 (STATED by his mails of 12:32 and 12:57 AM MT): O2551
+  (the rider who looks for the door) is my own work, ordered by rb1, and is this section; O2553 (the giants'
+  added attack) is under me and waits on B2 and the lead's word.
+- Free disk: 3,861 MB.
+
+### The probe's text (a scratch; /tmp/t65/door.mjs; `node door.mjs LA8.7 none 10 door` from the root path named in it)
+
+```js
+// SCRATCH, committed nowhere but as text in work/reports/riders_builder.md (RIDERS-BL): the third measure of
+// kit/addenda/014-the-hierarchs-standard.md, rule 11, again, with a rider of the probe WHO LOOKS FOR THE DOOR.
+//   node door.mjs LEVEL RIDER SEEDS SEEK
+//     RIDER: kept-alive (the levels' test rider, who starts and thinks as `all`) or none (the rider `none`, his
+//            start handed keptAlive here)
+//     SEEK:  door (while a square stands that can still be broken in this loop, the probe steers him: round the
+//            outside of the square to its open side, in through it, and at the Hierarch) or no (the rider alone)
+// One line of JSON a fight of the Hierarch of the Host; the ride is cut when that fight ends.
+// The door-seeker's own numbers are the probe's, none of the game's: he keeps half of `way_out_clear_L` off the
+// square's outline as he rounds it, he steers on every tick, and where he has not moved in a second of seeking
+// he lets the rider under him steer for a second.
+import fs from 'node:fs';
+import path from 'node:path';
+const ROOT = '/home/user/workspace/dusk-knight';
+const { openTs } = await import(`${ROOT}/tools/load-ts.mjs`);
+const [LEVEL, RIDER, SEEDS, SEEK] = process.argv.slice(2);
+const DOOR = SEEK === 'door';
+const WINDOW = 'wide';
+const DONE = 'the fight of the Hierarch is over: the probe cuts the ride here';
+const ts = await openTs();
+try {
+  const levels = await ts.load('bots/levels-ride.ts');
+  const sim = await ts.load('src/sim/index.ts');
+  const warlord = await ts.load('src/sim/boss/warlord.ts');
+  const square = await ts.load('src/sim/boss/warlord-la8.ts');
+  const hudTop = await ts.load('src/ui/hud-top.ts');
+  const rule = await ts.load('src/ui/window-rule.ts');
+  const textPct = rule.textScales()[0] * 100;
+  const windowRule = {
+    shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    viewOf: (name, size, data, kind) => { const win = rule.referenceWindow(name, size); return hudTop.windowView(win, rule.layoutWindow(win), data, textPct, kind); },
+    bar: hudTop,
+    familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
+    from: 'scratch',
+  };
+  const io = { read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'), write: () => {}, progress: () => {} };
+  const data = sim.buildData();
+  const hz = data.stepHz;
+  const half = data.number('hierarch.square_L') / 2;
+  const insideL = data.number('hierarch.inside_L');
+  const inputsOf = await ts.load('src/sim/contract/inputs.ts');
+  const GRID = inputsOf.STEER_GRID;
+  const m = data.number('way_out_clear_L') / 2;
+  const OUT = [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }];
+  const len = (x, y) => Math.sqrt(x * x + y * y);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  // Where the door-seeker rides on this tick; null: the rider under him steers.
+  const seekTo = (st) => {
+    const run = st.run;
+    if (run.phase !== 'live' || run.pause || run.frozen || run.overlay) return null;
+    const f = st.boss;
+    if (!f || !(square.BREAK_THE_SQUARE_KEY in f.own) || f.ring === null || f.ring.locked !== true) return null;
+    const sq = square.squareOwn(f);
+    const w = warlord.warlordOwn(f);
+    const body = st.enemies.find((e) => e.id === f.enemyId && !e.gone);
+    if (!body || !w || !sq.formed || sq.place === null || sq.broke === w.loop) return null;
+    const c = sq.place; const n = OUT[sq.open]; const t = OUT[(sq.open + 1) % OUT.length];
+    const r = st.rider.pos;
+    const u = (r.x - c.x) * n.x + (r.y - c.y) * n.y;
+    const v = (r.x - c.x) * t.x + (r.y - c.y) * t.y;
+    const at = (pu, pv) => ({ x: c.x + n.x * pu + t.x * pv, y: c.y + n.y * pu + t.y * pv });
+    const within = Math.abs(u) <= half && Math.abs(v) <= half;
+    const side = v < 0 ? -1 : 1;
+    const inset = half - m / 4;
+    // The place inside the square nearest the Hierarch: the Hierarch's own middle where it stands inside.
+    const bu = clamp((body.pos.x - c.x) * n.x + (body.pos.y - c.y) * n.y, -inset, inset);
+    const bv = clamp((body.pos.x - c.x) * t.x + (body.pos.y - c.y) * t.y, -inset, inset);
+    const inside = at(bu, bv);
+    let to; let phase;
+    if (within && sq.through) { to = inside; phase = 'in'; }
+    else if (within) { to = at(half + m, 0); phase = 'out'; }
+    else if (u > half && Math.abs(v) <= half - m / 2) { to = inside; phase = 'enter'; }
+    else if (u > half) { to = at(half + m, 0); phase = 'front'; }
+    else if (Math.abs(v) > half) { to = at(half + m, side * (half + m)); phase = 'side'; }
+    else { to = at(-(half + m), side * (half + m)); phase = 'back'; }
+    return { to, phase, reach: len(inside.x - body.pos.x, inside.y - body.pos.y) <= insideL };
+  };
+  const fights = [];
+  const simP = { ...sim, createSim: (start, seed, ...rest) => {
+    const run = sim.createSim(RIDER === 'none' ? { ...start, keptAlive: true } : start, seed, ...rest);
+    const step0 = run.step.bind(run);
+    let cur = null; let over = false;
+    const close = (st, killed) => {
+      if (cur === null) return;
+      cur.endTick = st.clock.tick; cur.fightS = +((cur.endTick - cur.lockTick) / hz).toFixed(2);
+      cur.killed = killed; if (cur.formedNow) cur.stoodAtEnd = true; if (cur.sqNow) cur.sqNow.s = +((cur.endTick - cur.sqNow.from) / hz).toFixed(2); delete cur.sqNow; delete cur.formedNow; delete cur.lastBroke; delete cur.walking; delete cur.wasWithin; delete cur.wasThrough;
+      fights.push(cur); cur = null; over = true;
+    };
+    let base = { x: 0, y: 0 }; let sent = { x: 0, y: 0 }; let yieldUntil = -1; let mark = null;
+    run.step = (inputs) => {
+      if (over) throw new Error(DONE);
+      let ins = inputs;
+      const told = inputs.find((i) => i.type === 'steer');
+      if (told) base = { x: told.x, y: told.y };
+      const pre = run.state;
+      const seek = DOOR ? seekTo(pre) : null;
+      const plain = pre.run.phase === 'live' && !pre.run.pause && !pre.run.frozen && !pre.run.overlay;
+      if (seek !== null && cur !== null) {
+        cur.seekTicks++;
+        if (seek.phase === 'in' && !seek.reach) cur.inAndOutOfReachTicks++;
+        const r = pre.rider.pos; const d = len(seek.to.x - r.x, seek.to.y - r.y);
+        if (mark === null || pre.clock.tick - mark.tick >= hz) {
+          if (mark !== null && pre.clock.tick - mark.tick === hz && len(r.x - mark.x, r.y - mark.y) < m / 4 && d > m / 2 && pre.clock.tick >= yieldUntil) { yieldUntil = pre.clock.tick + hz; cur.stuck++; }
+          mark = { tick: pre.clock.tick, x: r.x, y: r.y };
+        }
+      } else mark = null;
+      if (seek !== null && pre.clock.tick >= yieldUntil) {
+        const r = pre.rider.pos; const d = len(seek.to.x - r.x, seek.to.y - r.y);
+        const stride = (pre.build?.derived?.mountSpeed ?? 0) / hz;
+        const tilt = d <= 0 ? 0 : stride > 0 ? Math.min(1, d / stride) : 1;
+        const want = d <= 0 ? { x: 0, y: 0 } : { x: Math.round(((seek.to.x - r.x) / d) * tilt * GRID) + 0, y: Math.round(((seek.to.y - r.y) / d) * tilt * GRID) + 0 };
+        ins = inputs.filter((i) => i.type !== 'steer');
+        if (want.x !== sent.x || want.y !== sent.y) { ins = [{ type: 'steer', x: want.x, y: want.y }, ...ins]; sent = want; }
+      } else if (told) sent = base;
+      else if (plain && (sent.x !== base.x || sent.y !== base.y)) { ins = [{ type: 'steer', x: base.x, y: base.y }, ...inputs]; sent = base; }
+      const out = step0(ins);
+      const st = run.state;
+      const f = st.boss;
+      const killedNow = out.events.some((e) => e.type === 'bossKilled' && cur !== null && e.fight === cur.fightIndex);
+      if (!f || !(square.BREAK_THE_SQUARE_KEY in f.own) || f.ring === null || f.ring.locked !== true) { if (cur !== null) close(st, killedNow); return out; }
+      const sq = square.squareOwn(f);
+      const w = warlord.warlordOwn(f);
+      const body = st.enemies.find((e) => e.id === f.enemyId);
+      if (!body || !w) { if (cur !== null && killedNow) close(st, true); return out; }
+      const tick = st.clock.tick;
+      if (cur !== null && tick === cur.lastTick) return out;
+      if (cur === null) cur = { level: LEVEL, rider: RIDER, seek: DOOR ? 'door' : 'no', seed, fightIndex: f.fight, fight: f.fight + 1, card: f.card, stronger: f.stronger === true, lockTick: tick, place: sq.place, placeOffMiddleL: sq.place ? +Math.sqrt((sq.place.x - f.ring.x) ** 2 + (sq.place.y - f.ring.y) ** 2).toFixed(3) : null,
+        maxHp: body.maxHp, hpAtLock: body.hp, walks: 0, walkTicks: 0, walkS: null, hpAtWalk: null, hpAfterWalk: null, walkShare: null, lockToLoopS: null, offPlaceAtLoopL: null,
+        cameInside: 0, cameThrough: 0, insideTicks: 0, formedTicks: 0, nearestWhileFormedL: 1e9, wasWithin: false, wasThrough: false, forms: 0, formedKnightInside: 0, formedWithinWord: 0, breaks: 0, dissolved: 0, loops: 0, formedNow: false, lastBroke: -1, walking: false,
+        seekTicks: 0, inAndOutOfReachTicks: 0, stuck: 0, squares: [], sqNow: null };
+      // The walk (rule 5): the role's phase `toPlace`.
+      if (w.phase === 'toPlace') {
+        if (!cur.walking) { cur.walking = true; cur.walks++; if (cur.hpAtWalk === null) { cur.hpAtWalk = body.hp; cur.walkFrom = tick; } }
+      } else if (cur.walking) {
+        cur.walking = false;
+        if (cur.hpAfterWalk === null) {
+          cur.hpAfterWalk = body.hp; cur.walkTicks = tick - cur.walkFrom; cur.walkS = +(cur.walkTicks / hz).toFixed(2); cur.lockToWalkS = +((cur.walkFrom - cur.lockTick) / hz).toFixed(2); cur.walkShare = +((cur.hpAtWalk - body.hp) / cur.maxHp).toFixed(4);
+          cur.lockToLoopS = +((tick - cur.lockTick) / hz).toFixed(2);
+          cur.offPlaceAtLoopL = sq.place ? +Math.sqrt((body.pos.x - sq.place.x) ** 2 + (body.pos.y - sq.place.y) ** 2).toFixed(3) : null;
+        }
+      }
+      // The square (rule 8; the card's l.170, l.171).
+      if (sq.formed && !cur.formedNow) {
+        cur.forms++;
+        cur.sqNow = { from: tick, door: false, end: 'stood', s: null, toDoorS: null, guards: w.guards.length, canBreak: false };
+        cur.squares.push(cur.sqNow);
+        const r = st.rider.pos;
+        if (sq.place && Math.abs(r.x - sq.place.x) <= half && Math.abs(r.y - sq.place.y) <= half) cur.formedKnightInside++;
+        if (sq.within) cur.formedWithinWord++;
+      }
+      if (sq.within && !cur.wasWithin) cur.cameInside++;
+      if (sq.through && !cur.wasThrough) { cur.cameThrough++; if (cur.sqNow && !cur.sqNow.door) { cur.sqNow.door = true; cur.sqNow.toDoorS = +((tick - cur.sqNow.from) / hz).toFixed(2); } }
+      if (sq.formed && cur.sqNow && sq.broke !== w.loop) cur.sqNow.canBreak = true;
+      if (sq.within) cur.insideTicks++;
+      if (sq.formed) cur.formedTicks++;
+      cur.wasWithin = sq.within; cur.wasThrough = sq.through;
+      const dB = Math.sqrt((st.rider.pos.x - body.pos.x) ** 2 + (st.rider.pos.y - body.pos.y) ** 2);
+      if (sq.formed && dB < cur.nearestWhileFormedL) cur.nearestWhileFormedL = +dB.toFixed(3);
+      if (sq.broke !== cur.lastBroke) { if (sq.broke !== -1) { cur.breaks++; if (cur.sqNow) { cur.sqNow.end = 'broken'; cur.sqNow.door = true; if (cur.sqNow.toDoorS === null) cur.sqNow.toDoorS = +((tick - cur.sqNow.from) / hz).toFixed(2); cur.sqNow.s = +((tick - cur.sqNow.from) / hz).toFixed(2); cur.sqNow = null; } } cur.lastBroke = sq.broke; }
+      else if (!sq.formed && cur.formedNow) { cur.dissolved++; if (cur.sqNow) { cur.sqNow.end = 'guards'; cur.sqNow.s = +((tick - cur.sqNow.from) / hz).toFixed(2); cur.sqNow = null; } }
+      cur.formedNow = sq.formed; cur.lastTick = tick;
+      cur.loops = Math.max(cur.loops, w.loop ?? 0);
+      if (killedNow) close(st, true);
+      return out;
+    };
+    return run;
+  } };
+  const args = levels.parseLevelsArgs(['--levels', LEVEL, '--windows', WINDOW, '--jobs', '1', '--seeds', SEEDS, ...(RIDER === 'none' ? ['--rider', 'none'] : [])]);
+  const plan = levels.levelsPlan(args, simP, io, { buildCommit: 'scratch', rules: 'scratch', windowRule });
+  const rides = levels.levelRides(plan, null, io);
+  const strange = rides.filter((r) => !(r.thrown && r.thrown.message.includes(DONE))).map((r) => ({ seed: r.seed, end: r.end?.route ?? null, thrown: r.thrown ? r.thrown.message.slice(0, 160) : null }));
+  for (const f of fights) console.log(JSON.stringify(f));
+  console.log(JSON.stringify({ level: LEVEL, rider: RIDER, seek: DOOR ? 'door' : 'no', rides: rides.length, fights: fights.length, notCutAtTheFight: strange }));
+} finally { await ts.close?.(); }
+```
+
 ## RIDERS-BK: THE HIERARCH'S STANDARD, THE SECOND AND THIRD MEASURES OF ADDENDUM 014, RULE 11 (O623): THE WALK AND THE SQUARE IN 80 RIDDEN FIGHTS (Dec 9, 2026, 11:43 PM MT)
 
 The lead's ld6l of 10:52 PM MT: "Read your own there and take the next by your own pick". The keeper's rev 230
