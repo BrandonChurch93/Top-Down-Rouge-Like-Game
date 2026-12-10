@@ -1325,6 +1325,8 @@ export const FLAIL_LOOK = 'spiked_flail';
 export const COMET_LOOK = 'comet_flail';
 /** The Fireball: the look of its shapes, the weapon's id (src/sim/weapons/fireball.ts), plain and evolved alike. */
 export const FIREBALL_LOOK = 'fireball';
+/** The Thunder Bell's name, and so the look of its bolts (src/sim/weapons/thunder_bell.ts). */
+export const BELL_LOOK = 'thunder_bell';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -2184,6 +2186,12 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  *   same painters as the Comet's. The effects' painter's pick (his mail of Dec 10, 2026, 4:27 AM MT: where it
  *   lands on the knight it hides him, as the Comet's did), ordered by the lead (sc167, 4:45 AM MT, point 2:
  *   "listed in SHAPES_UNDER_THE_KNIGHT as the Comets is").
+ *   the Thunder Bell's circle: the bolt's strike at the struck place, live (src/sim/weapons/thunder_bell.ts
+ *   l.105, `bolt<n>`). Seen by the effects' painter in the built game (his mail of Dec 10, 2026, 6:08 AM MT,
+ *   the iPad and the sideways phone): drawn over the horse and the rider where the struck foe stands at the
+ *   knight. Ordered by the lead (fx54, 6:07 AM MT, as the painter gives it: "the pair thunder_bell and
+ *   circle is listed in SHAPES_UNDER_THE_KNIGHT ... under the knight and over every enemy and its marks").
+ *   The Stormward Snares' shapes carry their own look and are not of this row.
  * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
  * rest on that word and on no plan line. To undo: drop a row.
  */
@@ -2199,6 +2207,7 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [FLAIL_LOOK, 'circle'],
   [COMET_LOOK, 'circle'],
   [FIREBALL_LOOK, 'circle'],
+  [BELL_LOOK, 'circle'],
 ];
 
 /**
