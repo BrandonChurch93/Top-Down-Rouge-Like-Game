@@ -7,7 +7,8 @@ are removed as soon as their cells are cut (the disk).
 
   python3 assets-src/fx-curse/rooted_stills.py <moments.json> --replay <ride.json> --out out/work/rooted/cells
 
-Writes <out>/<weapon>-<level>-<window>-<form>-<kind>-<way>.png and <out>/<weapon>-<level>-<window>.cells.json (the
+Writes <out>/<weapon>-<level>-<window>-<form>-<kind>-<way>.png (a jump's name ends with its step: a ride gives more
+than one) and <out>/<weapon>-<level>-<window>.cells.json (the
 page's own record of the head and whether the tree was clean, and each cell's step, tick, cut and the knight's
 place in it as the rules' track and view of that step place it).
 """
@@ -60,7 +61,7 @@ def main():
             x0 = min(max(int(round(mx - size / 2)), 0), W - size)
             y0 = min(max(int(round(my - size / 2)), 0), H - size)
             cut = im.crop((x0, y0, x0 + size, y0 + size))
-            name = f"{tag}-{m['form']}-{m['kind']}-{m['asked']}.png"
+            name = f"{tag}-{m['form']}-{m['kind']}-{m['asked']}" + (f"-s{m['show']}" if m['asked'].startswith('jump') else '') + '.png'
             cut.save(os.path.join(ROOT, out, name))
             cells.append({**{k: v for k, v in m.items() if k != 'view'}, 'file': name, 'window': [W, H], 'per': per, 'cut': [x0, y0, size, size], 'knightAt': [kx - x0, ky - y0],
                           'sha256': hashlib.sha256(cut.tobytes()).hexdigest()})

@@ -18,8 +18,9 @@ THE CELLS (rooted_stills.py) are the built game's own page at those steps, cut a
 for pixel: NO scaling anywhere on the sheet.
 PROVES before a leaf is written, and breaks if a proof fails:
   1. no two cells shown are equal pixel for pixel;
-  2. every cell is of the page of the head named, its tree clean (the page's own record), at the step and the
-     world tick the ride's reading names;
+  2. every cell is of the page of the game of the head named, its tree clean (the page's own record: that
+     head, or a commit after it between which nothing moved but this folder's scripts and the record), at the
+     step and the world tick the ride's reading names;
   3. every cell is as large as its cut says and is pasted at that size.
 WHAT IS NOT MEASURED: whether a part is drawn through him. That is the eye's, read from the verdicts file
 (written after looking at every cell), and the sheet says so.
@@ -27,6 +28,7 @@ WHAT IS NOT MEASURED: whether a part is drawn through him. That is the eye's, re
 import json
 import os
 import re
+import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
@@ -67,6 +69,17 @@ def under_the_knight():
     return pairs
 
 
+def same_game(head, commit):
+    """True where the page's commit is the head, or a commit after it between which nothing moved but this folder's scripts and the record (the built
+    site is then the head's own: tools/browser.mjs builds anew only where src, public, config or the build's tools are newer than dist)."""
+    if commit.startswith(head):
+        return True
+    r = subprocess.run(['git', 'diff', '--name-only', head, commit], cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    if r.returncode != 0:
+        return False
+    return all(n.startswith('assets-src/fx-curse/') or n == 'work/reports/effects_painter.md' for n in r.stdout.split('\n') if n)
+
+
 def kinds_line(moments):
     """One form's kinds of shape, the tells left out: kind, the steps its root stood within his body of all its steps."""
     agg = {}
@@ -95,8 +108,8 @@ def main():
     seen_sha, rows = {}, {}
     for (weapon, level, window), b in books.items():
         if b['cells']:
-            if not b['page']['commit'].startswith(head) or b['page']['dirty']:
-                raise SystemExit(f"rooted sheet: the cells of {weapon} {level} {window} are of the page of {b['page']['commit'][:8]} (dirty: {b['page']['dirty']}), not of {head} clean")
+            if b['page']['dirty'] or not same_game(head, b['page']['commit']):
+                raise SystemExit(f"rooted sheet: the cells of {weapon} {level} {window} are of the page of {b['page']['commit'][:8]} (dirty: {b['page']['dirty']}), not of the game of {head} clean")
         for c in b['cells']:
             im = Image.open(os.path.join(ROOT, cells_dir, c['file'])).convert('RGB')
             if im.size != (c['cut'][2], c['cut'][3]):
