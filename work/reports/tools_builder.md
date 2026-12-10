@@ -103,10 +103,29 @@ MEASURED (each alone, niced 15, nothing of the build's tools beside by the step'
   160,947,454 bytes); three ways PASS (5,139 ms, 2,343 ms, 486 ms); "PASS: the built page opens 3 ways". Disk
   1,920 MB before, 1,764 with dist/, 1,923 after. Not asked of me by him: told to him and the lead as it is.
 
-NOT MEASURED: the step's FAIL on a built page that does not open. It needs a faulty tree; the giants' faulty
-head does not pass `tsc` on main alone (his report), and a trial line in src/world is not mine to lay. Asked
-of the lead with my pick (one line at the top of src/world/bodies/big/index.ts in my working tree, never
-committed, restored at once, measured alone). Until then the FAIL stands on `verdictOf`'s clauses alone.
+THE FAIL, MEASURED (11:14 to 11:16 AM, under the lead's yes of tb175, 11:14 AM: "the one trial line in
+src/world/bodies/big/index.ts in your working copy alone, never added and never committed, restored at once and
+git status read clean after"). The line: `import '../index';` as the first import of
+src/world/bodies/big/index.ts, on 7c47e911, alone. `nice -n 15 node tools/page-opens.mjs
+57b00891ece29f0883179de1aeb3f2093a1a3a6c`, 11:14:58 to 11:15:56 AM, 58 s, EXIT 1:
+- "the head's page reads 597 files of code ...; 3 eager lists of code, 1 ring through one"
+- "RING  src/world/bodies/index.ts gathers ./big/index.ts and is read while src/world/bodies/big/index.ts is
+  still open: in the built page the list holds nothing of that file. The road: src/world/bodies/big/index.ts ->
+  src/world/bodies/index.ts"
+- "MOVED  src/world/bodies/big/index.ts: 1 read new (read ../index)"; build exit 0 after 47 s (the build itself
+  says nothing of it: dist/ 1,013 files, 160,878,186 bytes)
+- "FAIL  a player's page (no word in its address): NOT READY (page.evaluate: TypeError: Cannot read properties
+  of undefined (reading 'BODIES')); 1 fault of the page (...)"
+- "FAIL  the capture page of the game (?mode=capture&window=wide&scene=game): NOT READY (...the same...)"
+- "PASS  the capture page alone (?mode=capture&window=wide): ready in 249 ms"
+- "FAIL: the built page does not open as a player's page, the capture page of the game"
+So: the walk named the ring before the build, the built page stopped with the giants' painter's own words on
+two of the three ways, and the capture page alone would NOT have found it (it names no body). Restored at once
+from a kept copy: the file's blob 90b9204b again (the index's own), `git status --porcelain` 0 lines, nothing
+staged, dist/ removed, disk 1,922 MB. Log /tmp/g/rows/m5/log.txt (my machine).
+WHO RUNS THE STEP, ruled by the lead (tb175): each builder runs page-opens alone before a hand-in that changes a
+file of src and names its last line; a seat under 1,600 MB free says not run for the disk; the landing builder
+runs it on every cut; the script line in package.json is the lead's and is owed.
 
 ### 3. A red the whole pre-push found, and its cure
 
@@ -177,8 +196,7 @@ stills of 47 of the 47 composed screens in 4 windows, 0 failed"; dist/ 1,013 fil
 
 ### 8. NOT DONE
 
-The step's FAIL on a real faulty build (section 2). Who runs the step (section 4). The strike of the fourteen
-(section 5). tests/tools/build-same.test.ts, the proof build of the packs, the whole npm test, any gate, a real
+The strike of the fourteen (section 5). The script line of the step in package.json (the lead's). tests/tools/build-same.test.ts, the proof build of the packs, the whole npm test, any gate, a real
 device: NOT RUN.
 
 ## O1934'S FIRST REAL RIDE (NARROW) GREEN; O387: A PICK OF MINE WAS WRONG, CORRECTED, AND THE APP'S HIDDEN-PAGE CHECK JOINS THE SEAM (Dec 10, 7:54 to 8:53 AM MT)
