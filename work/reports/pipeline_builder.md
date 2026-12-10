@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 10:45 AM MT: the word of WHEN a named elite keeps its band is data (`words.bandWhen` of views.eliteBodies; `eliteBodyWord`). THE DATA SET MOVES: `c1c2629c440f7f83be40c4a16e3d5f66c321e89189785bd45321a443f040c278` to `928ee3f1f1ffbf2cd9087a6ad16c0651aa70def34bfb9da7ae7761a3db0e5b2d`.
+
+**Why.** STATED (the elites' builder, Dec 10, 10:24 AM MT): src/sim/enemies/elites/play.ts l.1792 types one elite's name (`ON_COOLDOWN = ['Houndmaster']`) for "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (game-plan/ENEMIES-elites.md l.67), "because views.eliteBodies gives the band's two numbers and no word of WHEN it is kept"; his pick of a name: `bandWhen`.
+
+**What.** A second where file of the same view, `pipeline/elite-body-words.where.tsv` (`card`, `key`, `read`), one row: the Houndmaster's section, `bandWhen`, the plan's words as a pattern with one group. What the group holds is the word, the plan's own ("cooldown"); no word of ours is made and none is fallen back to. Each elite of the view gains `words` (empty where the plan gives none); the view gains `wordNames`. Read with `eliteBodyWord(elite, key)`: the word, or null where the plan gives that body none (the four whose band the plan "Holds"; a body with no band); it throws for a key the view names nowhere. NOTHING IS LEFT UNREAD: an elite of the view whose band the plan keeps on a condition ("... L when ...") and whose word no row reads stops the build by name. Reader: `pipeline/lib/elitebodies.mjs`; tests: two cases more in `pipeline/tests/elitebodies.test.mjs`, two in `tests/data/elite-bodies.test.ts`; `pipeline/README.md` l.131.
+
+**MEASURED.** Red first (the commit before this one): 2 of 4 pipeline cases and 2 of 6 cases of tests/data/elite-bodies.test.ts fail (no reader). After: Houndmaster bandWhen "cooldown" with ENEMIES-elites.md l.67 in the provenance; the other four hold no word. `node pipeline/data.mjs` 0; `--check` OK; `node --test pipeline/tests/` 325 of 325; `npx tsc --noEmit -p .` 0; tests/data, tests/sim/enemies/elites/reads.test.ts, tests/engine-math.test.ts and tests/no-clock.test.ts in one run alone: 145 files, 920 passed; the three unread lists exit 0. The stored rides: not run here; no file of the game reads the new word on this head.
+
+**PICKS.** PICK (ENEMIES-elites.md l.67): the key is the asker's name, `bandWhen`; its word is the last word of the plan's condition; absent (null) for a band the plan "Holds", not a word such as "always", which the plan does not write. To undo: the where file's row out and the guard with it.
+
+**NOT DONE.** The swap in src/sim/enemies/elites/play.ts l.1792 is the elites' builder's. The Sun-Priestess's "while staying near her planted standard" (l.265) is no "when" of a band named `RitualBand` and is not read.
+
 ## Dec 10, 2026, 10:35 AM MT: the Shield Shove's cap that grows from a later land is three named measures of its card (views.behaviourAttacks: `cap`, `capLater`, `capLaterFromLand`). THE DATA SET MOVES: `4d615ff681fa00547891a1b599bc9612363529d33659203b53a76c6d5fc19e98` to `c1c2629c440f7f83be40c4a16e3d5f66c321e89189785bd45321a443f040c278`.
 
 **Why.** STATED (the enemies' builder, Dec 10, 10:01 AM MT): "the Shield Shove's cap has no named measure (ENEMIES-behaviours.md l.167 ... "one active, with a second allowed from LA6 onward only on a different rider approach angle")"; his hand reads the three at their places, marked PICK in src/sim/enemies/plan.ts (`shoveCap`), and he swaps the read when the card holds them by name.

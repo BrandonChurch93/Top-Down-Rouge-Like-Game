@@ -12255,7 +12255,8 @@
       "byPattern": 6,
       "byWords": 5,
       "elites": 5,
-      "numbers": 11
+      "numbers": 11,
+      "words": 1
     },
     "elites": {
       "Armillary Countess": {
@@ -12284,7 +12285,8 @@
               "line": 12
             }
           }
-        }
+        },
+        "words": {}
       },
       "Blizzard Caller": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12323,7 +12325,8 @@
               "line": 10
             }
           }
-        }
+        },
+        "words": {}
       },
       "Elder Briar Witch": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12351,7 +12354,8 @@
               "line": 5
             }
           }
-        }
+        },
+        "words": {}
       },
       "Houndmaster": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -12377,6 +12381,18 @@
             "where": {
               "file": "pipeline/elite-bodies.where.tsv",
               "line": 3
+            }
+          }
+        },
+        "words": {
+          "bandWhen": {
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's word at the group of the pattern /`RitualBand` [\\d.]+ to [\\d.]+ L when both moves are on (\\w+)\\./",
+            "line": 67,
+            "read": "Class words/`RitualBand` [\\d.]+ to [\\d.]+ L when both moves are on (\\w+)\\./",
+            "where": {
+              "file": "pipeline/elite-body-words.where.tsv",
+              "line": 2
             }
           }
         }
@@ -12407,13 +12423,15 @@
               "line": 7
             }
           }
-        }
+        },
+        "words": {}
       }
     },
     "file": "game-plan/ENEMIES-elites.md",
-    "how": "the named elites of the where file, by the name in the heading of the elite's own section: each key by its read (the plan's words before the number, or the plan's words as a pattern with one group)",
+    "how": "the named elites of the where file, by the name in the heading of the elite's own section: each key by its read (the plan's words before the number, or the plan's words as a pattern with one group); a word of a body (when it keeps its band) is the plan's own word at the group of its row's pattern, by the second where file",
     "line": 64,
-    "where": "pipeline/elite-bodies.where.tsv"
+    "where": "pipeline/elite-bodies.where.tsv",
+    "wordsWhere": "pipeline/elite-body-words.where.tsv"
   },
   "eliteMoveSounds": {
     "cards": {

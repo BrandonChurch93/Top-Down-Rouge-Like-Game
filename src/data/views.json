@@ -5862,7 +5862,8 @@
         "numbers": {
           "bandFrom_L": 3.2,
           "bandTo_L": 5
-        }
+        },
+        "words": {}
       },
       "Blizzard Caller": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5873,7 +5874,8 @@
           "bandFrom_L": 3,
           "bandTo_L": 5,
           "retreatInside_L": 2
-        }
+        },
+        "words": {}
       },
       "Elder Briar Witch": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5883,7 +5885,8 @@
         "numbers": {
           "bandFrom_L": 3,
           "bandTo_L": 4.8
-        }
+        },
+        "words": {}
       },
       "Houndmaster": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5893,6 +5896,9 @@
         "numbers": {
           "bandFrom_L": 2.6,
           "bandTo_L": 4.4
+        },
+        "words": {
+          "bandWhen": "cooldown"
         }
       },
       "Sun-Priestess": {
@@ -5903,7 +5909,8 @@
         "numbers": {
           "bandFrom_L": 2.8,
           "bandTo_L": 4.6
-        }
+        },
+        "words": {}
       }
     },
     "names": [
@@ -5917,6 +5924,9 @@
       "Sun-Priestess",
       "Blizzard Caller",
       "Armillary Countess"
+    ],
+    "wordNames": [
+      "bandWhen"
     ]
   },
   "eliteMoveSounds": {

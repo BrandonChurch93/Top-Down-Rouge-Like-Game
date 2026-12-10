@@ -254,7 +254,9 @@ export interface CueNumbers { cue: CueNumberCue; file: string; name: string; num
 export type EliteBodyName =${union([...views.eliteBodies.order])};
 /** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
 export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
-export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** The keys of the words a named elite's body holds: bandWhen is the plan's own word of when the elite keeps its band (the last word of "when both moves are on cooldown"); an elite whose band the plan "Holds" has none. */
+export type EliteBodyWord =${union([...views.eliteBodies.wordNames])};
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>>; words: Partial<Record<EliteBodyWord, string>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
 export interface EliteTrimMeasures { name: string; card: string; trim: string; class: string | null; numbers: Record<string, number> }
@@ -412,7 +414,7 @@ export interface Views {
   eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
-  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; wordNames: EliteBodyWord[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
@@ -569,6 +571,11 @@ export function eliteBodyNumber(elite: string, name: string): number {
   const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
   if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
   return v;
+}
+/** A word of a named elite's body, by the elite's name and the key (bandWhen: the plan's own word of when it keeps its band). Null where the plan gives that body no such word (a band it "Holds", a body with no band). Throws for a key the view names nowhere. */
+export function eliteBodyWord(elite: string, name: string): string | null {
+  if (!(views.eliteBodies.wordNames as string[]).includes(name)) throw new Error('the view of the named elites names no word ' + name);
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.words[name as EliteBodyWord] ?? null;
 }
 /** The two sentences of a body's Bestiary entry, by the catalogue's Bestiary id. Throws for an id the Bestiary does not hold. */
 export function bestiaryLore(id: string): string {

@@ -780,13 +780,15 @@ export function buildData(root, opt = {}) {
   // The numbers a named elite holds between its cards (its band, its retreat distance): the lines of the elite's
   // own section, a view of their own by the elite's name (views.eliteBodies).
   const eliteBodiesWhere = 'pipeline/elite-bodies.where.tsv';
+  // The words of a body (when it keeps its band), by the plan's own word: a second where file of the same view.
+  const eliteBodyWordsWhere = 'pipeline/elite-body-words.where.tsv';
   const eliteBodies = (() => {
     let r;
-    try { r = readEliteBodies(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, { path: eliteBodiesWhere, text: fs.readFileSync(path.join(root, eliteBodiesWhere), 'utf8') }); }
+    try { r = readEliteBodies(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, { path: eliteBodiesWhere, text: fs.readFileSync(path.join(root, eliteBodiesWhere), 'utf8') }, { path: eliteBodyWordsWhere, text: fs.readFileSync(path.join(root, eliteBodyWordsWhere), 'utf8') }); }
     catch (e) { if (e instanceof EliteBodyError) throw new BuildError(e.message); throw e; }
     views.values.eliteBodies = r.value;
     views.counts.views++;
-    views.provenance.eliteBodies = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: eliteBodiesWhere, how: 'the named elites of the where file, by the name in the heading of the elite\'s own section: each key by its read (the plan\'s words before the number, or the plan\'s words as a pattern with one group)', counts: r.counts, elites: r.provenance };
+    views.provenance.eliteBodies = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: eliteBodiesWhere, wordsWhere: eliteBodyWordsWhere, how: 'the named elites of the where file, by the name in the heading of the elite\'s own section: each key by its read (the plan\'s words before the number, or the plan\'s words as a pattern with one group); a word of a body (when it keeps its band) is the plan\'s own word at the group of its row\'s pattern, by the second where file', counts: r.counts, elites: r.provenance };
     return r;
   })();
   // The named elites' veteran trims: the level they start on, the one card of each elite that bears the trim
