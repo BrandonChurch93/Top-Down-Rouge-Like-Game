@@ -701,7 +701,7 @@
     {"id":"frost_horn","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"greatsword","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"iron_bulwark","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
-    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"iron_snares","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"knight_lance","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"longbow","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null,"sample":true},
     {"id":"plague_mire","kind":"weapon_effect","row":"weapons","unit":"arsenal","state":"stand-in","file":null,"hash":null},

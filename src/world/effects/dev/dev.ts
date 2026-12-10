@@ -990,10 +990,14 @@ const HUNT_MARK_BASE = Number.MAX_SAFE_INTEGER - 9000;
 /**
  * THE SHEET'S PICKS, typed here and nowhere in the game (no plan line gives a mark a look): the arcs and each arc's half angle; the ring's radius in the
  * foe's own body radii (just outside his feet, so that it touches him); the two widths in L; the dark edge the falcon's own violet (falcons.ts, FALCON_CUT), the
- * core a pale violet; their strengths.
+ * core a pale violet. THE STRENGTH, two ways for the sheet to set side by side: `cap`, the plan's most for a ground effect (`weapon_ground_alpha_max`,
+ * game-plan/BALANCE-weapons.md l.1211, read by name), and `firm`, a pick of the sheet over that cap (the ring lies UNDER the danger marks, where it hides none),
+ * held under the edge of a danger mark by the sheet's own measure. The dark edge and the pale core are laid side by side, never one over the other, so that
+ * no place of the ring is stronger than the strength said.
  */
-const HUNT_MARK = { arcs: 4, halfRad: 0.5, over: 1.2, edgeWideL: 0.075, coreWideL: 0.035, pale: 0xd9ccff, edgeAlpha: 0.85, coreAlpha: 0.95 } as const;
-let huntMarkWay: 'ring' | 'twin' | null = null;
+const HUNT_MARK = { arcs: 4, halfRad: 0.5, over: 1.2, edgeWideL: 0.075, coreWideL: 0.035, pale: 0xd9ccff, firm: 0.55 } as const;
+type HuntMarkWay = 'cap' | 'firm' | 'twin';
+let huntMarkWay: HuntMarkWay | null = null;
 let huntMarkBefore: { painter: WorldPainter | null } | null = null;
 const isHuntMark = (id: number): boolean => id <= HUNT_MARK_BASE && id > HUNT_MARK_BASE - 1000;
 /** The foes the rules hold marked on this tick: each with the tick its mark ends. */
@@ -1014,14 +1018,15 @@ function withHuntMarks(st: State): State {
   const twins = huntMarked(st).map(({ foe }) => ({ id: HUNT_MARK_BASE - (foe.id % 1000), slot: 0, weapon: PYRE_LOOK, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'ring', x: foe.pos.x, y: foe.pos.y, rInner: 0, rOuter: foe.radius * HUNT_MARK.over } }));
   return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
 }
-/** The mark laid on a twin: the separated arcs, a dark edge and a pale core over it; as paint alone. */
-function paintHuntMark(item: WorldItem, sink: WorldSink): void {
+/** The mark laid on a twin: the separated arcs, each a dark edge, a pale core and a dark edge side by side; as paint alone, at the strength said. */
+function paintHuntMark(item: WorldItem, sink: WorldSink, alpha: number): void {
   const r = item.size;
-  if (!(r > 0)) return;
+  if (!(r > 0) || !(alpha > 0)) return;
   const quarter = (2 * Math.PI) / HUNT_MARK.arcs;
-  for (const [colour, alpha, wide] of [[FALCON_CUT.violet, HUNT_MARK.edgeAlpha, HUNT_MARK.edgeWideL], [HUNT_MARK.pale, HUNT_MARK.coreAlpha, HUNT_MARK.coreWideL]] as const) {
-    const out = r + wide / 2;
-    for (let i = 0; i < HUNT_MARK.arcs; i++) sink.add('sector', item.x, item.y, out, out, i * quarter, colour, alpha, HUNT_MARK.halfRad, 1 - wide / out);
+  const half = HUNT_MARK.edgeWideL / 2, core = HUNT_MARK.coreWideL / 2;
+  // each band from its outer radius in to its inner: the outer edge, the core, the inner edge
+  for (const [colour, out, inn] of [[FALCON_CUT.violet, r + half, r + core], [HUNT_MARK.pale, r + core, r - core], [FALCON_CUT.violet, r - core, r - half]] as const) {
+    for (let i = 0; i < HUNT_MARK.arcs; i++) sink.add('sector', item.x, item.y, out, out, i * quarter, colour, alpha, HUNT_MARK.halfRad, inn / out);
   }
 }
 
@@ -1878,16 +1883,17 @@ const effectsDev = {
     });
   },
   /**
-   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `ring` lists the twins and paints the mark on them, `twin` lists them and paints nothing,
+   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `cap` and `firm` list the twins and paint the mark on them at that strength (HUNT_MARK), `twin` lists them and paints nothing,
    * null takes them away. Every other ring of the Pyre Nova's look goes to the painter it had.
    */
-  huntMarks(way: 'ring' | 'twin' | null): void {
+  huntMarks(way: HuntMarkWay | null): void {
     huntMarkWay = way;
     const before = (huntMarkBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
     if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
     register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
-      if (huntMarkWay === 'ring') paintHuntMark(item, sink);
+      if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
+      else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
     }, { dimInMark: true as const }));
   },
   /**
