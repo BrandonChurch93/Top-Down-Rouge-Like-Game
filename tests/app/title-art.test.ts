@@ -120,13 +120,17 @@ describe('what the page then draws', () => {
       // What the file draws before the painting's place is drawn before the painting, and nothing else is.
       const before = file.elements.slice(NONE, file.elements.findIndex(isPlace));
       expect(painting, name).toBe(composedOf(file, before, { cut: yes }).items.length);
-      expect(rider, name).toBe(painting + [file].length);
+      // A file that names no place of the rider draws none, the painting alone (the composer leaves him out where the
+      // lettering and the actions leave him too little room: its own proposal in the file, "The rider is left out on this view").
+      const stands = file.elements.some(isRider);
+      expect(rider, name).toBe(stands ? painting + [file].length : made.items.findIndex(() => false));
+      const last = stands ? rider : painting;
       const ref = referenceSize(file.shape);
       const at = made.items[painting]!.rect;
       expect(at.x <= NONE && at.y <= NONE && at.x + at.width >= ref.width * ref.pxPerPt && at.y + at.height >= ref.height * ref.pxPerPt, `${name}: the painting covers the window`).toBe(true);
       // Everything the file draws after the two comes after them: the lettering, the controls and their words.
-      expect(made.items.slice(rider + [file].length).some((item) => item.kind !== 'text' && (item.piece?.part === paintingOf(file.shape) || item.piece?.part === RIDER_ROW)), name).toBe(false);
-      expect(made.items.length - rider, name).toBeGreaterThan([file].length);
+      expect(made.items.slice(last + [file].length).some((item) => item.kind !== 'text' && (item.piece?.part === paintingOf(file.shape) || item.piece?.part === RIDER_ROW)), name).toBe(false);
+      expect(made.items.length - last, name).toBeGreaterThan([file].length);
       // The words: those of the owed painting gone, every other as composed.
       const was = saidOn(file);
       const now = saidOn(laid);
