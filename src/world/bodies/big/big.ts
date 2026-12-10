@@ -633,6 +633,22 @@ export function blowMoment(at: BigMoment): BigMoment {
   return { ...at, deadAt: undefined, state: at.state ?? at.diedIn };
 }
 
+/**
+ * The share of the life of the spray a death ends in (src/world/effects/index.ts, bigDeathSpray; the card's last
+ * death key: "a short spray, fading"), `t` ticks after the blow: nothing before the last painted key begins to
+ * fade, 0 on that tick, 1 from the fall's end. PICK (the effects painter's word of Dec 10, 2026, 5:49 AM MT: "t =
+ * the share of the spray's life (0 at the start of your key 4, 1 at its end)"; agreed with him on Dec 3 as "after
+ * deathHitstop + deathKeys * deathKey, for the rest of deathFall"; deathShares above is both: a body of fewer
+ * keys than the fall holds key times fades its last through what is left, a body whose keys fill the fall fades
+ * it through its own share): the spray lives as long as the last key fades, so the wreck pales under it and both
+ * are gone on the same tick. To undo: this function and its one call (./painter.ts).
+ */
+export function deathSprayShare(clips: Pick<BigClips, 'times' | 'deathKeys'>, t: number): number | undefined {
+  const fall = clips.times.deathFall, from = deathShares(clips)[1], u = t - clips.times.deathHitstop;
+  if (u < from || !(fall > from)) return undefined;
+  return Math.min((u - from) / (fall - from), 1);
+}
+
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose {
   if (at.deadAt === undefined) return alive(clips, at, now);

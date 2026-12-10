@@ -118,5 +118,6 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     motion: codeMotionOfBig(),
   };
   n('open');
-  return { id, part, clips, radiusL: b.bodyR, shadowShare: bossShadowShare() };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.27): "it crumbles into a short dark-red spray and dust"
+  return { id, part, clips, radiusL: b.bodyR, shadowShare: bossShadowShare(), spray: true };
 }

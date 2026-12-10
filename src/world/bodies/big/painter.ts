@@ -5,13 +5,14 @@
 // same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
+import { bigDeathSpray } from '../../effects/index';
 import { FLAG } from '../../index';
 import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigClips, BigMoment, BigPose } from './big';
-import { bigMomentOf, bigPoseAt } from './big';
+import { bigMomentOf, bigPoseAt, deathSprayShare } from './big';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 
@@ -37,9 +38,18 @@ export interface BigBody {
    * A painter given a `behind` of its own (./carried.ts) lays that one instead.
    */
   readonly behind?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
+  /**
+   * Its death ends in the spray the effects painter painted (src/world/effects/index.ts, bigDeathSpray: dark red,
+   * or grit for a body of stone and with blood off). Said by the body's own file with the line of its card.
+   * Absent: none; the cards of the other lands name other elements (sap, venom mist, sand, sparks), which are
+   * not painted.
+   */
+  readonly spray?: boolean | undefined;
 }
 
 const WHITE = 0xffffff;
+/** The clip a falling body's pose names (./big.ts, bigPoseAt): the freeze of the blow names another. */
+const DEATH = 'death';
 
 /**
  * The side a body is drawn to. A pose that says `away` (BigPose.away) is laid to the side AWAY from the item's
@@ -79,6 +89,7 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   const back = behind ?? body.behind?.(frames, SHADOW_FRAME);
+  const spray = deathSprayOf(body, frames);
   return (given: WorldItem, sink: WorldSink): void => {
     const at = moment(given), now = sink.now ?? 0;
     const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
@@ -146,6 +157,8 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }
+    // the spray its death ends in (deathSprayOf below), over the body
+    if (spray) spray(item, sink, pose, f, scale, tall);
     // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the
     // scene's `frozen` item right after it lays the ice block round the body as drawn, not round its disc. No
     // ice is laid here: a stunned boss or elite is not always frozen (the Wall Stun), and the scene knows.
@@ -167,6 +180,35 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       }
       noteBody(sink, item.id, cx, cy, w, h, alpha);
     }
+  };
+}
+
+/**
+ * THE SPRAY A BIG BODY'S DEATH ENDS IN (BigBody.spray; the house rule of deaths, game-plan/boss-cards/
+ * LA1-borderland-keep.md l.15: "by element, a short fading spray, no pools, no dismemberment"; the last death key
+ * of the body's own card). It is the effects painter's, "called by the body's painter", who alone knows when its
+ * keys end (src/world/effects/index.ts, bigDeathSpray: no row of the seam): what a painter of this folder calls
+ * after the body's own pictures, so the spray lies OVER the body: for the body's own item at the middle of what
+ * its last key paints (`key`, the frame as the book answers it; `scale` and `tall` as the key is drawn), of the
+ * body's radius, on the side the body is drawn to, through the ticks the last key fades (./big.ts,
+ * deathSprayShare). The fall is known by the pose, so a painter told its moment by another than the item sprays
+ * as well. What it lays, how many spurts, blood or grit, the thinning by the player's settings: his, read by him
+ * from the item and the sink; no word of it here. Undefined for a body that names no spray.
+ * PICK, mine by RULE 24 (his mail of Dec 10, 2026, 5:49 AM MT: "x and y = where the spray rises"; his proof of
+ * Dec 3: "the place is the middle of what that key paints"): the middle of the key's box as drawn (boxOf).
+ * The effects' painter is asked of their door at the first fall drawn and not when this one is made: their door
+ * and this folder are loaded through each other (src/world/index.ts names both).
+ * A LOOK NOT YET SEEN BY BRANDON at play: working, and named so in the report. To undo: `spray` off the body.
+ */
+export function deathSprayOf(body: Pick<BigBody, 'spray' | 'clips'>, frames: FrameBook): ((item: WorldItem, sink: WorldSink, pose: BigPose, key: Parameters<typeof boxOf>[0], scale: number, tall: number) => void) | undefined {
+  if (body.spray !== true) return undefined;
+  let spray: WorldPainter | undefined;
+  return (item, sink, pose, key, scale, tall): void => {
+    if (pose.clip !== DEATH) return;
+    const share = deathSprayShare(body.clips, pose.t);
+    if (share === undefined) return;
+    const [cx, cy] = boxOf(key, item, scale, tall);
+    (spray ??= bigDeathSpray(frames))({ ...item, x: cx, y: cy, t: share }, sink);
   };
 }
 

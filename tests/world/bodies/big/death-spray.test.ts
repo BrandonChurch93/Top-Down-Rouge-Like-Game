@@ -1,6 +1,7 @@
 // THE SPRAY AT THE END OF A BIG BODY'S DEATH IS CALLED BY THE BODY'S PAINTER (the house rule of deaths,
 // game-plan/boss-cards/LA1-borderland-keep.md l.15: "by element, a short fading spray, no pools, no
-// dismemberment"; the last death key of each card of that land, l.27, l.83, l.165, l.193, l.206, l.219). The
+// dismemberment"; the last death key of each card of that land, l.27, l.55, l.83, l.138, l.165, l.193, l.206,
+// l.219: every big body of the land this folder paints). The
 // spray is the effects painter's, built and joined (src/world/effects/index.ts, bigDeathSpray; its drawer
 // src/world/effects/steel.ts; tests/world/effects/big-spray.test.ts); it is no row of the seam, "called by the
 // body's painter", who alone knows when its keys end. Until this file no painter called it: no big body's death
@@ -20,26 +21,41 @@ import { GIANT_HOUND_PART, flankerGiantBody } from '../../../../src/world/bodies
 import { FOX_PART, foxBody } from '../../../../src/world/bodies/big/fox';
 import { GIANT_BOAR_PART, giantBody } from '../../../../src/world/bodies/big/giant';
 import { BODIES } from '../../../../src/world/bodies/big/index';
+import { warchiefPainter } from '../../../../src/world/bodies/big/carried';
+import type { LayeredBody } from '../../../../src/world/bodies/big/layered';
+import { layeredPainter } from '../../../../src/world/bodies/big/layered';
 import { OGRE_PART, ogreBody } from '../../../../src/world/bodies/big/ogre';
 import type { BigBody } from '../../../../src/world/bodies/big/painter';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { landOf, partKeys } from '../../../../src/world/bodies/big/plan';
+import { QUARRELMASTER_PART, quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
+import { STANDARD_PART, standardBody } from '../../../../src/world/bodies/big/standard';
+import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
+
+type Book = (name: string) => { wL: number; hL: number; ax: number; ay: number } | null;
+/** The painter of a body as the game's line makes it (src/world/bodies/big/index.ts, LINES): the big bodies' own, the layered one, the Warchief's with his standard. */
+type Maker = (body: BigBody, frames: Book) => WorldPainter;
+const plain: Maker = (body, frames) => bigPainter(body, frames);
+const layered: Maker = (body, frames) => layeredPainter(body as LayeredBody, frames);
+const carrying: Maker = (body, frames) => warchiefPainter(body, standardBody(STANDARD_PART), frames);
 
 /** The bodies whose card ends the death in the spray the effects painter painted, each with the card's line. */
-const SPRAYED: readonly { readonly body: BigBody; readonly line: string }[] = [
-  { body: ogreBody(OGRE_PART), line: 'l.27' },
-  { body: badgerBody(BADGER_PART), line: 'l.83' },
-  { body: foxBody(FOX_PART), line: 'l.165' },
-  { body: giantBody(GIANT_BOAR_PART), line: 'l.193' },
-  { body: flankerGiantBody(GIANT_HOUND_PART), line: 'l.206' },
-  { body: chargerGiantBody(GIANT_RAMMER_PART), line: 'l.219' },
+const SPRAYED: readonly { readonly body: BigBody; readonly line: string; readonly make: Maker }[] = [
+  { body: ogreBody(OGRE_PART), line: 'l.27', make: plain },
+  { body: quarrelmasterBody(QUARRELMASTER_PART), line: 'l.55', make: layered },
+  { body: badgerBody(BADGER_PART), line: 'l.83', make: plain },
+  { body: warchiefBody(WARCHIEF_PART), line: 'l.138', make: carrying },
+  { body: foxBody(FOX_PART), line: 'l.165', make: plain },
+  { body: giantBody(GIANT_BOAR_PART), line: 'l.193', make: plain },
+  { body: flankerGiantBody(GIANT_HOUND_PART), line: 'l.206', make: plain },
+  { body: chargerGiantBody(GIANT_RAMMER_PART), line: 'l.219', make: plain },
 ];
 
 /** A book that holds every frame asked of it: a body's key lower and off its middle, the spray's pieces square. */
 const KEY = { wL: 4, hL: 3, ax: 0.4, ay: 0.9 };
 const SHADOW = { wL: 3, hL: 1, ax: 0.5, ay: 0.5 };
 const PIECE = { wL: 1, hL: 1, ax: 0.5, ay: 0.5 };
-const book: FrameBook = (name) => (name === SHADOW_FRAME ? SHADOW : name.startsWith(`${SPRAY_PART}/`) ? PIECE : KEY);
+const book: Book & FrameBook = (name) => (name === SHADOW_FRAME ? SHADOW : name.startsWith(`${SPRAY_PART}/`) ? PIECE : KEY);
 
 type Lay = readonly [name: string, x: number, y: number, w: number, h: number, rot: number, rgb: number, alpha: number, ax: number, ay: number, add: boolean];
 function lays(paint: WorldPainter, item: WorldItem, now: number): Lay[] {
@@ -77,9 +93,9 @@ describe('THE SPRAY AT THE END OF A BIG BODY\'S DEATH, CALLED BY THE BIG BODIES\
 
   it('each body of the land whose card ends its death in a spray lays it over its last key\'s fade, as the effects painter\'s own painter lays it for the body\'s item at the middle of that key, of the body\'s radius, on the side the body is drawn to', () => {
     const alone = bigDeathSpray(book);
-    for (const { body, line } of SPRAYED) {
+    for (const { body, line, make } of SPRAYED) {
       const clips = body.clips, from = clips.times.deathHitstop + deathShares(clips)[1], end = deathTicks(clips);
-      const paint = bigPainter(body, book);
+      const paint = make(body, book);
       let laid = 0;
       for (const facing of [1, -1] as const) {
         const dead = item(body, { deadAt: 0, facing });
@@ -97,9 +113,9 @@ describe('THE SPRAY AT THE END OF A BIG BODY\'S DEATH, CALLED BY THE BIG BODIES\
   });
 
   it('the spray is laid OVER the body: every picture of it comes after the body\'s last key, and the body\'s own pictures are what they were without it', () => {
-    for (const { body } of SPRAYED) {
+    for (const { body, make } of SPRAYED) {
       const clips = body.clips, from = clips.times.deathHitstop + deathShares(clips)[1], end = deathTicks(clips);
-      const mine = bigPainter(body, book), bare = bigPainter({ ...body, spray: undefined }, book);
+      const mine = make(body, book), bare = make({ ...body, spray: undefined }, book);
       const dead = item(body, { deadAt: 0 });
       for (let now = 0; now <= end; now++) {
         const all = lays(mine, dead, now);
@@ -112,11 +128,11 @@ describe('THE SPRAY AT THE END OF A BIG BODY\'S DEATH, CALLED BY THE BIG BODIES\
   });
 
   it('no spray while the body lives, none through the freeze of the blow, none from a body that names none', () => {
-    for (const { body } of SPRAYED) {
-      const paint = bigPainter(body, book), clips = body.clips;
+    for (const { body, make } of SPRAYED) {
+      const paint = make(body, book), clips = body.clips;
       for (let now = 0; now < deathTicks(clips); now++) expect(ofSpray(lays(paint, item(body), now)).length, `${body.id} alive at ${now}`).toBe(0);
       for (let now = 0; now < clips.times.deathHitstop; now++) expect(ofSpray(lays(paint, item(body, { deadAt: 0 }), now)).length, `${body.id} frozen at ${now}`).toBe(0);
-      const bare = bigPainter({ ...body, spray: undefined }, book);
+      const bare = make({ ...body, spray: undefined }, book);
       for (let now = 0; now <= deathTicks(clips); now++) expect(ofSpray(lays(bare, item(body, { deadAt: 0 }), now)).length).toBe(0);
     }
   });

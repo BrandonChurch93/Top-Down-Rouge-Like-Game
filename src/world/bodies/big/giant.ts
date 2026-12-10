@@ -88,5 +88,7 @@ export function giantBody(part: PartName = GIANT_BOAR_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  return { id, part, clips, radiusL: kit.giant.bodyR, shadowShare: giantShadowShare(id) };
+  // the Giant Boar Raider alone of this family: his card's last death key is "a short spray, fading" (game-plan/
+  // boss-cards/LA1-borderland-keep.md l.193); the others' cards name elements that are not painted (./painter.ts, BigBody.spray)
+  return { id, part, clips, radiusL: kit.giant.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_BOAR_PART ? true : undefined };
 }

@@ -348,7 +348,9 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(blowMoment(at), at.deadAt), clip: 'hitstop', t };
     return bigPoseAt(clips, at, now);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.83): "a short dark-red spray and a puff of black
+  // powder, fading"; the spray is laid, the puff of powder is not painted
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, spray: true };
 }
 
 /** The singed paw over the time he stands open: the yelp, the shaken paw held, the relight that ends it. */

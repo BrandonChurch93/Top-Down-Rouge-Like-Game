@@ -226,7 +226,8 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(blowMoment(at), at.deadAt), clip: 'hitstop', t };
     return bigPoseAt(clips, at, now);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.138): "a short dark-red spray, the banner settling last"
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, spray: true };
 }
 
 /** The raising over the time he stands open: the heave held, the stamp that ends it. */

@@ -184,5 +184,8 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
+  // the Giant Gargoyle Hound alone of this family: his card's last death key is "dust and moss, fading" (game-plan/
+  // boss-cards/LA1-borderland-keep.md l.206), and the effects painter's spray of a body of stone is grit and dust, never
+  // blood (src/world/effects/index.ts, STONE); the others' cards name elements that are not painted
+  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_HOUND_PART ? true : undefined };
 }

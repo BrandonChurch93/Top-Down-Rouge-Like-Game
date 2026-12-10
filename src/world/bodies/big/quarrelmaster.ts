@@ -322,5 +322,7 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
     // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
     over: crankGlint,
+    // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.55): "a short dark-red spray, the cloak fading last"
+    spray: true,
   };
 }

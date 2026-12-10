@@ -291,7 +291,9 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(died, at.deadAt), clip: 'hitstop', t };
     return back(bigPoseAt(clips, at, now), died);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys) };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.165): "a short spray and a ring of coins, fading";
+  // the ring is his own layer's (layRing below), the spray the effects painter's, called by the big bodies' painter
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys), spray: true };
 }
 
 /** The colour a picture is laid in where nothing tints it. */
@@ -365,8 +367,9 @@ function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: st
  * strength, so the ring fades with the key (./big.ts, deathStrength).
  * PICKS, mine by RULE 24 where the plan is silent, the code's own and no number of the game: the count; the
  * sway; the oval's size by the wreck's box. STILL: no coin moves, so the ring is the same under Reduce Motion.
- * NOT LAID HERE: the card's "short spray" of the same key; whose it is, this layer's or the effects painter's,
- * is not ruled (the keeper's row). A LOOK NOT YET SEEN BY BRANDON: working, and named so in the report.
+ * NOT LAID HERE: the card's "short spray" of the same key. It is the effects painter's (the lead's word of
+ * Dec 10, 2026, 5:43 AM MT) and the big bodies' painter calls it over the wreck (./painter.ts, deathSprayOf).
+ * A LOOK NOT YET SEEN BY BRANDON: working, and named so in the report.
  * To undo: the ring's line off layCoins; the last key then lays none.
  */
 export const FOX_RING = { coins: 8, sway: 1 / 4 } as const;
