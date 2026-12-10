@@ -107,6 +107,12 @@ export type BossOwn = {
   face: number;
   /** The name of the signature whose beat or opening it stands in (phases 'sign' and 'earned'); '' at every other time. */
   sign: string;
+  /**
+   * True from a close in the tick's turn of the loop (shuts) to that tick's end, where the `bossOpen` false
+   * is said unless the boss opened again on the tick (setOpen, shutSaid). Absent as every tick ends: no
+   * stored state carries it.
+   */
+  shut?: true;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
   /**
@@ -672,10 +678,43 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
 // ---------------------------------------------------------------------------------------------------
 // The loop
 
+/**
+ * The one writer of a giant's and a Breaker's `open`, with its event.
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a
+ * stretch of open and one false at its end, none between while state.boss.open stays true"): a boss that
+ * was shut in this tick's turn of the loop (shuts) and opens again on the same tick was open as the tick
+ * before ended and is open as this one ends: the stretch goes on, and neither the false nor the true is sent.
+ */
 function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
-  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+  const own = bossOwn(fight);
+  if (open && own.shut) delete own.shut;
+  else if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
   fight.open = open;
   fight.openUntil = open ? until : state.clock.tick;
+}
+
+/**
+ * A phase in which the boss stood open is over, in the tick's turn of the loop (nextPhase): the fight is
+ * shut at once, for everything that reads it on this tick, and the `bossOpen` false waits for the tick's
+ * end (shutSaid), where it is sent unless the boss opened again on this tick (setOpen). What may open it
+ * again on the tick is asked after the phase ended: the loop's opening (afterAttack), an opening the rider
+ * earned on the first tick of the rest that follows (earns: land 5's quarrel after the Overhead Smash's open
+ * recovery), an opening a signature's beat of no seconds resolves to (nextPhase, 'sign'), a stun on the
+ * tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
+ * A close outside the loop's turn (the boss's death, its leaving, a Rise again) is said at once, by setOpen.
+ */
+function shuts(state: State, fight: BossFight): void {
+  if (fight.open) bossOwn(fight).shut = true;
+  fight.open = false;
+  fight.openUntil = state.clock.tick;
+}
+
+/** The end of the tick's turn of the loop: a close that waited (shuts) and was not taken back is said. */
+function shutSaid(ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  if (!own.shut) return;
+  delete own.shut;
+  ctx.emit({ type: 'bossOpen', fight: fight.fight, open: false });
 }
 
 function hazardOf(state: State, own: BossOwn): Hazard | undefined {
@@ -3629,10 +3668,10 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'recovery':
       // An open recovery is over. At the loop's last place it runs into the loop's opening (opensNext).
-      if (fight.open && !opensNext(own)) setOpen(state, ctx, fight, false, tick);
+      if (fight.open && !opensNext(own)) shuts(state, fight);
       if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) {
         // The signature holds the loop for a beat of its own: no opening begins on this tick.
-        if (fight.open) setOpen(state, ctx, fight, false, tick);
+        if (fight.open) shuts(state, fight);
         // A beat of no seconds is over on this tick (breaker.ts, BreakerSeams.after): what it resolves to begins now.
         if (own.until <= tick) return nextPhase(state, ctx, fight, boss);
         return;
@@ -3648,7 +3687,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'wallStun':
       // At the loop's last place (a stronger Breaker's Twin Charge) the stun runs into the loop's opening (opensNext).
-      if (!opensNext(own)) setOpen(state, ctx, fight, false, tick);
+      if (!opensNext(own)) shuts(state, fight);
       return afterAttack(state, ctx, fight, boss, true);
     case 'earned': {
       own.sign = '';
@@ -3668,7 +3707,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         return nextPhase(state, ctx, fight, boss);
       }
       // At the loop's last place the earned opening runs into the loop's own (opensNext).
-      if (!opensNext(own)) setOpen(state, ctx, fight, false, tick);
+      if (!opensNext(own)) shuts(state, fight);
       signOf(state)?.seams.closed?.(state, ctx, fight, boss);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
@@ -3688,7 +3727,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       }
       return beginStep(state, ctx, fight, boss, own.step + 1);
     case 'opening':
-      setOpen(state, ctx, fight, false, tick);
+      shuts(state, fight);
       own.loop += 1;
       if (own.kind === 'breaker') signOf(state)?.seams.looped?.(state, ctx, fight, boss);
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
@@ -4385,6 +4424,7 @@ function play(state: State, ctx: Ctx): void {
   const body = enemyById(state, fight.enemyId);
   if (!body || body.gone) return;
   runLoop(state, ctx, fight, body);
+  shutSaid(ctx, fight);
 }
 
 // ---------------------------------------------------------------------------------------------------
