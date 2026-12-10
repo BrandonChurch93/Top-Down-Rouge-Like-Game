@@ -186,8 +186,8 @@ export interface Camera {
  */
 export interface ListedBar { id: number; x: number; y: number; size: number }
 
-/** A box of the window as the app names it (setCovered): its top left, its width and its height, in pixels of the window. The form of src/ui/window-rule.ts, Rect. */
-export interface WindowBox { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
+/** A box of the window as the page names it (setCovered): its top left, `w` and `h` its size, in pixels of the window. The contract's form (src/contracts/level-scene.ts at the contract builder's head 296899ab, l.160 to l.163, setCovered). */
+export interface WindowBox { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 /** The share of a tick a world that stands is drawn at: the end of its last tick, every body at its place. */
 export const STANDS_AT = 1;
@@ -1355,14 +1355,17 @@ export class SceneModel {
    * at 5:31 AM MT: the kit moves nothing, the scene gives): the boxes under which what STANDS at the edge of
    * a walled map is drawn thin (the run's clock while the HUD shows it), in the same pixels. Null, an empty
    * list or left out: none. The edge's items carry the box on the ground (DrawItem.thinIn; thinUnder).
+   * THE CONTRACT'S LINE (the contract builder's mail of 5:58 AM MT, his head 296899ab, src/contracts/
+   * level-scene.ts l.160 to l.163): a box is { x, y, w, h }; "The lists are the page's own: the scene copies
+   * what it keeps" (the numbers are copied here, no box and no list is kept).
    */
   setCovered(figures: readonly WindowBox[] | null, standing: readonly WindowBox[] | null = null): void {
     const fill = (into: number[], boxes: readonly WindowBox[] | null): void => {
       into.length = 0;
       if (!boxes) return;
       for (const b of boxes) {
-        if (!(b.width > 0) || !(b.height > 0)) continue;
-        into.push(b.x, b.y, b.x + b.width, b.y + b.height);
+        if (!(b.w > 0) || !(b.h > 0)) continue;
+        into.push(b.x, b.y, b.x + b.w, b.y + b.h);
       }
     };
     fill(this.coveredFigures, figures);
