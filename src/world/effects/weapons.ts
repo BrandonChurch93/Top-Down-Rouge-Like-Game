@@ -87,8 +87,12 @@ export interface ShapePainters {
   cathedralStar(settings: SettingsOf): WorldPainter;
   /** The Wild Hunt's arrow (hunt.ts): the Longbow's arrow, its storm trace and the crackle on its shaft. */
   huntArrow(settings: SettingsOf): WorldPainter;
+  /** The mark a Wild Hunt's dive lays on its foe (hunt.ts, huntMark): a ring of four arcs at his feet, paint alone, under the plan's cap of a ground effect. */
+  huntMark(settings: SettingsOf): WorldPainter;
   /** The Frostfire Maelstrom's ice ring (maelstrom.ts): it reads what is left of its shape's light itself. */
   ice(settings: SettingsOf): WorldPainter;
+  /** The Frostfire Maelstrom's shatter (maelstrom.ts, iceShatter): the Horn's shards bursting at a Frozen foe that was hit, on the scene's item. */
+  shatter(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -143,11 +147,20 @@ function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
 }
 
-/** The Wild Hunt's two kinds of shape, each to its own painter: a circle a falcon's dive, a capsule an arrow (src/sim/weapons/the_wild_hunt.ts). */
-function huntOf(falcon: WorldPainter, arrow: WorldPainter): WorldPainter {
+/**
+ * The Wild Hunt's three things, each to its own painter (src/sim/weapons/the_wild_hunt.ts): a capsule is an
+ * arrow; a circle is told BY THE RULES' WORD ALONE (WorldItem.what on a shape, as the Stormward's bolt below): one
+ * that says no word is a falcon's dive, one that says HUNT_MARK is the mark a dive lays on its foe (hunt.ts,
+ * huntMark). A word the look does not know lays nothing.
+ * WHY THE WORD IS READ HERE: a mark's circle stands for the mark's whole time at the foe; handed to the dive's
+ * painter it was drawn as a falcon's strike on every marked foe at every tick (tests/world/effects/hunt-mark.test.ts).
+ */
+function huntOf(falcon: WorldPainter, arrow: WorldPainter, mark: WorldPainter): WorldPainter {
   return (item, sink): void => {
-    if (item.shape === 'circle') falcon(item, sink);
-    else if (item.shape === 'capsule') arrow(item, sink);
+    if (item.shape === 'capsule') arrow(item, sink);
+    else if (item.shape !== 'circle') return;
+    else if (item.what === undefined) falcon(item, sink);
+    else if (item.what === HUNT_MARK) mark(item, sink);
   };
 }
 
@@ -170,10 +183,18 @@ function stormwardOf(snare: WorldPainter, bolt: WorldPainter): WorldPainter {
  * The Frostfire Maelstrom's two rings, one kind of shape on the same steps (src/sim/weapons/frostfire_maelstrom.ts),
  * each to its own painter BY THE RULES' WORD ALONE (WorldItem.what, as the Stormward Snares' above): a ring that
  * says MAELSTROM_ICE is the ice ring, one that says MAELSTROM_FIRE the fire ring. A ring that says no word, or a
- * word the look does not know, lays nothing: by no guess from a size or a time. No other shape is drawn.
+ * word the look does not know, lays nothing: by no guess from a size or a time. And the scene's item of a shatter,
+ * to the shards' painter. No other shape is drawn.
  */
-function maelstromOf(ice: WorldPainter, fire: WorldPainter): WorldPainter {
+function maelstromOf(ice: WorldPainter, fire: WorldPainter, shatter: WorldPainter): WorldPainter {
   return (item, sink): void => {
+    // THE SHATTER (game-plan/BALANCE-weapons.md l.1115): no shape of the rules; the scene lists one item a beat, a
+    // circle of no size whose `state` is MAELSTROM_SHATTER (src/scenes/level/kinds.ts, MAELSTROM_SHATTER). A circle
+    // that says another state, or none, lays nothing: the tell's rim is the scene's.
+    if (item.shape === 'circle') {
+      if (item.state === MAELSTROM_SHATTER) shatter(item, sink);
+      return;
+    }
     if (item.shape !== 'ring') return;
     if (item.what === MAELSTROM_ICE) ice(item, sink);
     else if (item.what === MAELSTROM_FIRE) fire(item, sink);
@@ -353,11 +374,21 @@ export const COMET_FLAIL = 'comet_flail';
 export const STORMWARD_SNARES = 'stormward_snares';
 /** The word the fusion's bolt says for which of its shapes it is (stormward_snares.ts, `bolt<n>`; the weapons builder's, Dec 9, 2026, 3:20 PM MT); its snares say none. */
 export const STORMWARD_BOLT = 'bolt';
+
+/**
+ * THE RULES' WORD of the Wild Hunt's mark (WorldItem.what on a circle of the_wild_hunt; src/sim/weapons/
+ * shape_hits.ts, MARK, the weapons builder's mail of Dec 9, 2026, 9:03 PM MT, his 14e03ea5): typed here as the
+ * Stormward's bolt is, since a painter imports nothing of src/sim's weapons; tests/world/effects/hunt-mark.test.ts
+ * holds the word. hunt.ts hands it on under the same name.
+ */
+export const HUNT_MARK = 'mark';
 /** The fusion of the Pyre Nova and the Frost Horn (src/sim/weapons/frostfire_maelstrom.ts): its id of the data. */
 export const FROSTFIRE_MAELSTROM = 'frostfire_maelstrom';
 /** The words the fusion's rings say for which of its rings they are (frostfire_maelstrom.ts, `what`; the weapons builder's, Dec 9, 2026). */
 export const MAELSTROM_ICE = 'ice';
 export const MAELSTROM_FIRE = 'fire';
+/** The scene's word (`state`) on the item it lists for a shatter (src/scenes/level/kinds.ts, MAELSTROM_SHATTER; the scene builder's mail of Dec 9, 2026, 9:13 PM MT). */
+export const MAELSTROM_SHATTER = 'shatter';
 /** The fusion of the Storm Falcons and the Longbow (src/sim/weapons/the_wild_hunt.ts): its id of the data. */
 export const THE_WILD_HUNT = 'the_wild_hunt';
 
@@ -463,8 +494,9 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // `storm_falcons` lays its base form (the falcon; the rules lay no lightning for the Hunt); a capsule an arrow,
     // from where it was to where it is, the Longbow's arrow with the storm riding on it (hunt.ts), where the rules
     // say and nowhere after. The dive's circle while the bird rises and the tell at the foe are not drawn (notTell).
-    // The mark a dive lays on its foe (l.1122) has no shape of the rules and is not drawn.
-    { look: THE_WILD_HUNT, painter: notTell(huntOf(of.falcon(settings), whileListed(arrowOf(of.huntArrow(settings))))) },
+    // The mark a dive lays on its foe (l.1122): the rules' circle that says the word, a ring of four arcs at his
+    // feet for as long as the rules list it (hunt.ts, huntMark).
+    { look: THE_WILD_HUNT, painter: notTell(huntOf(of.falcon(settings), whileListed(arrowOf(of.huntArrow(settings))), of.huntMark(settings))) },
     // THE STORMWARD SNARES (game-plan/BALANCE-weapons.md l.1106: "Keeps from the Snares: three snares in a line
     // behind the knight ... From the Bell: a bolt and Shock"): its snares are the Iron Snares' own painter (the
     // trap; its tell IS drawn, as theirs: the trap landing), its bolt the Thunder Bell's own, fading as the
@@ -477,8 +509,9 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // ring, the ice ring the Horn's own frost laid round the knight (maelstrom.ts); each grows with the rules'
     // band and then goes out where it ended. The circle the rules lay before the ice ring, in the phase `tell`,
     // is not drawn by these (notTell): its rim is the scene's (reach.ts, ROUND_ABOUT_HIM). The shatter of a
-    // Frozen foe (l.1116) has no shape of the rules and is laid by nothing here.
-    { look: FROSTFIRE_MAELSTROM, painter: notTell(maelstromOf(of.ice(settings), of.pyre(settings))) },
+    // Frozen foe (l.1115) has no shape of the rules: the scene lists an item for the rules' beat and the Horn's
+    // own shards burst at the foe (maelstrom.ts, iceShatter).
+    { look: FROSTFIRE_MAELSTROM, painter: notTell(maelstromOf(of.ice(settings), of.pyre(settings), of.shatter(settings))) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

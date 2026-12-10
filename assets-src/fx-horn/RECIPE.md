@@ -50,6 +50,14 @@ By the kinds of `kit/FAULTS.md`, on the sheet of `proof/` (the piece on the data
 - The code that lays them: `iceRing` of `src/world/effects/maelstrom.ts` (many short chords round the knight, the foot toward him); its tests: `tests/world/effects/maelstrom.test.ts`. The sheet of the game's own stills: `assets-src/fx-maelstrom/`.
 - Make it again: `python3 assets-src/fx-horn/cut_front.py` (Python 3 with numpy, Pillow), then the pack.
 
+## The same two halves a third time, NO TAKE: the shards of the Frostfire Maelstrom's shatter (O2489; Dec 9, 2026, 10:04 PM MT)
+
+- No new piece and no new frame: `iceShatter` of `src/world/effects/maelstrom.ts` lays `front-a` and `front-b` as twelve narrow chords round the foe's place, the foot toward the foe, flying apart and going out with the share of life the scene's item says (the item: the scene builder's head 3d5c50d3, `src/scenes/level/kinds.ts`, MAELSTROM_SHATTER; on no tree of mine yet). Its lengths are shares of `status_icon_L`, read by name. Its tests: `tests/world/effects/shatter.test.ts`.
+- `shatter_laid.mjs`: hands the painter the item as the scene says it at seven shares of its life and writes down every picture it lays (`proof/shatter-laid.json`). `shatter_look.py`: draws those of the pieces here, at 64.9 and 128.6 px a L (the computer's and the upright phone's of my earlier stills of the level), on a dark and a pale flat colour of the script, the last row the first three times as large; it breaks unless every picture is one of the two halves, none is drawn larger than its file, each share's paint differs from the one before, and the paint's middle stands at the item's place (`proof/shatter-look.measures.json`).
+- NOT A STILL OF THE GAME: no floor, no body under it, no moving picture. The game's page comes with the weapon looks once the scene's head is on main.
+- Make it again: `node assets-src/fx-horn/shatter_laid.mjs --out assets-src/fx-horn/proof/shatter-laid.json`, then `python3 assets-src/fx-horn/shatter_look.py --laid assets-src/fx-horn/proof/shatter-laid.json --out <look.png>`.
+- A fresh eye would fault (kit/FAULTS.md's kinds): one thing reads as another (a wreath of frost that opens, a small ring, more than shards of broken ice: no single shard is told at the computer's size); flat (the first share is near white at its middle); empty or unfinished (not seen over a body, on a floor or moving).
+
 ## The prompt, whole
 
 ### `t1_horn.png`

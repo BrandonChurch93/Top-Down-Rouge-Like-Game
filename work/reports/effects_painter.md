@@ -1,5 +1,384 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 12:22 AM MT: FX38 rev 1: NO LINE THAT IS NO WEAPON'S BORROWS A WEAPON'S PICTURE: THE TWO DEAD FALL-BACKS OF THE BLIGHT AND THE FROST ARE OUT (O2533's second thing; my row by rule 24, named to the lead in fx42 at 12:07 AM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): nothing here is a look called finished; no look moves by this piece.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 1267445c91a263d3e3e59020732b9d7da4559b2d (FX37 rev 1, TAKEN by the lead's FX41). Main is NOT merged under (his FX41: "QUESTION 1: YES, main stays unmerged under it"; and a handed-in sha takes no merge of main). RED 4dbcef232fd80d28379024a13763b7140f3e02b1, then this commit, GREEN.
+
+WHAT WAS WRONG: three painters of mutations.ts kept an answer "until the pack carries the part": the rot's burst at a death and the stain of the spread fell back to the Blight Curse's strike (fx-curse), the frost line's breath to the Frost Horn's gust (fx-horn), the steel line's pulse to the Iron Bulwark's wave (fx-bulwark). The first two are parts with a list in `src/world/effects/held-by.json`: the day the sheets builder loads a part's group by the weapons held, a fall-back to one of them asks a picture that is not loaded, or lays a weapon's picture in a run where nobody holds that weapon. DEAD TODAY, MEASURED: `public/assets/common/pack.json` holds 4 frames of fx-rot, 12 of fx-frost and 5 of fx-pulse, and `pipeline/art/held.json` holds none back, so the game reaches none of the three.
+
+THE RED (4dbcef23): `tests/world/effects/held-by.test.ts`, the clause NO FALL-BACK BORROWS A WEAPON'S PICTURE: with any one "always" part taken out of the book, a line that is no weapon's asks no part with a list. MEASURED before the cure, 1 failed of 6: "without fx-frost, the line shape mutation_frost asks fx-horn"; "without fx-rot, the line burst asks fx-curse"; "without fx-rot, the line shape mutation_blight asks fx-curse". The drive now says the six lines' ids as a state too (a death's burst is told by one) and can drive a choice of lines.
+
+THE CURE (inside my files; nothing of src/sim, src/scenes or the contract):
+- `rotBurst`: a book without the three keys of fx-rot lays nothing. The two pieces of the Curse's strike (a splash and a flash) are gone, and with them `STRIKE_FRAME`, the import of `CURSE_PART`, and `ROT_BURST.from`, `.flashGone`, `.glow`, `.splashFlat`, which nothing else read. `ROT_BURST.splash` and `.reducedCap` stay (the keys read them).
+- `sporePuff`: a book without `fx-rot/stain` lays the curls alone. `PUFF.stain` and `PUFF.stainTint` are gone (read by the fall-back alone).
+- `frostBreath(book, settings, stages, places?)`: the `gust` it was handed is gone from its signature; a book without a stage's four keys lays nothing. index.ts hands it none.
+
+PICKS (5, each inside my piece):
+1. The blight's and the frost's fall-backs go out whole, with no other stand-in in their place: where a part is missing nothing is laid, and never another weapon's picture. src/world/effects/held-by.json l.7 (fx-curse: blight_curse) and l.17 (fx-horn: frost_horn, frostfire_maelstrom).
+2. The pulse's fall-back to the Bulwark's wave STAYS: fx-bulwark is "always" in the table, so it borrows nothing that may be unloaded, and the clause passes with it. It is as dead as the other two; I leave it and name it here rather than widen the piece. `steelPulse(book, settings, radiusL, wave)`, mutations.ts.
+3. Four clauses of the old two-piece burst left tests/world/effects/flashes.test.ts ("THE MEASURE: every picture ... within the body's own picture", "is laid only on a burst the scene marks", "the bright moment is on the body first", "obeys the player's slider and Flashing"): each held the strike's two pieces, which no longer exist. The live rules of the burst from its keys stand in tests/world/effects/keys.test.ts ("the rot's splash at a death, from take 3's keys": the measure, the order over the death, the slider and Flashing, the blight's id). Two clauses of that describe stay and now read the keys: laid over the death's own pieces by the register's painter; no longer than the death.
+4. That file's book now holds fx-rot, so its general clauses (O1146's kept life, the stain at a death, the cap with the curls) run over the part the game lays.
+5. The three clauses "until the pack carries the part ..." of keys.test.ts became the rule of today: without the keys nothing (the burst, at every share and every word of Flashing, and with one key of three missing); the curls alone (the stain); nothing (the breath, at every stage and share, and in the register). mutations.test.ts and flare-flashing.test.ts say the same of the breath; the steel line stays named there as the one line that lays a light where its part is lacking.
+
+SEEN WHILE AT IT, NOT CHANGED (it is the look as it already was): the stain of the part is held under the plan's most TOGETHER with the curls, so at half the brightness slider it is weaker than at the whole slider but not half as strong (MEASURED in the clause "answer a circle alone and are dimmed by the brightness": at the share 0.2 of the life). The old clause read "half" off the Curse's strike, which the game did not lay.
+
+MEASURED ON THIS TREE (12:15 to 12:21 AM):
+- the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, skips): 66 files, 1,073 passed / 0 failed / 0 skipped, 5 expected fail (1,077 before: the four clauses of pick 3); `node tools/skips.mjs --check` PASS;
+- the 18 other test files that read world/effects: 204 passed / 0 / 0; the six readers: 6 files, 196 passed / 0 / 0 (both before the last edit, which touched one test file of the quick list alone; the quick list and tsc were run again after it);
+- `npx tsc --noEmit -p .` exit 0; `node tools/build.mjs` exit 0 (1,009 files, 151.68 MiB, written into memory by a link and removed); `node tools/marks.mjs` exit 0 (1,173 pictures; no ASSETS.md row and no `original` moved); `node pipeline/parts.mjs --check` PASS.
+- The whole npm test was not run (the lead's rule). src/data/MANIFEST.json NOT MOVED. NO STORED RIDE MOVES: src/sim is untouched and a painter changes nothing of the state.
+- Free disk 1,629 MB after.
+
+NO SHEET: no look moves. STATED from the two measures above (the pack holds every key, nothing is held back): the paths taken out were not reached by the game. No still was made to show it.
+
+NOT DONE: the pulse's fall-back (pick 2). The first thing O2533 named stands as it was: fx-censer, fx-greatsword and fx-bell are held for every ride for one borrowed frame each (the puff's curls, the wings' blade, the sparks' strike). MY PICK: no cure now: it costs memory alone, and a re-cut that frees them moves frames' names, which reaches the packer.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new; 9,950 working minutes.
+
+## Dec 9, 2026, 11:52 PM MT: FX37 rev 1, MY ONE HEAD, HANDED IN ON THE LEAD'S WORD OF 11:44 PM (his fx39: "OWED BY YOU: your ONE head by full sha ... pairs with the weapons 63b62048 ... both in one round or neither"): THE WILD HUNT'S MARK, THE SHATTER'S SHARDS, THE PENNANT'S BARBS, THE TABLE OF WHO DRAWS EACH FX PART
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): each look here is a working look; none is called finished before Brandon has approved the look sample.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 681ac293bd2aeb8d4d568235112d48d08c6568c0; the two commits over it (48f16e4f and the one that corrects a sentence of it) add these lines and nothing else. Under it FX36 066ce3e0708c7e1725428d7039bade72fe692ced (TAKEN) and FX35 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00 (TAKEN). Main (c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0, read at 11:44 PM; B2 is not main) is NOT merged under: the lead's disk warning of fx29 ("do not merge main under without need"), and 066ce3e0 was taken so. MY PICK; if he wants main under, one line and I merge it by its full sha.
+
+WHAT IT HOLDS OVER 066ce3e0 (each built red first; each with its entry below):
+- THE WILD HUNT'S MARK (10:18 PM, 10:40 PM): `huntMark` in hunt.ts on the rules' word `mark`: a ring of four arcs at the marked foe's feet, paint alone, every part at the plan's cap of a ground effect, fading to nothing over the last eighth of its own life, standing to the end of its last tick. RED 27936238, GREEN 96f724c3; the last tick RED 0569d9db, GREEN a4b54cdf.
+- THE SHATTER'S SHARDS (10:04 PM; O2489, the lead's R214): `iceShatter` in maelstrom.ts on the scene's item. RED b132d1a6, GREEN ae0f4a66.
+- THE PENNANT'S BARBS (10:26 PM; O2505): the outline's point one edge past the cloth's. RED 7b80ee90, GREEN 4f9b4547.
+- THE TABLE (10:53 PM): `src/world/effects/held-by.json`, for the sheets builder's groups. RED 5ff3a468, GREEN 681ac293.
+- the dev page's way `game` for the mark and still.mjs `--huntfade` (nothing of the game).
+
+THE PAIR, READ AGAINST THE WEAPONS' NEW SHA (11:45 PM, by gh api, no pack): 63b62048b37c1f472142d1bf26199c411f48877c is 14e03ea5 and four commits (the build's gain of a shot in flight, BALANCE-build.md l.30); its src/sim/weapons/shape_hits.ts l.34 still says `MARK = 'mark'` and l.64 lists it `always` for the_wild_hunt: the word my painter answers to is unmoved. MEASURED on the file; the two trees were not run together by me. Without the weapons' sha my line lays nothing new; without mine, on a main that holds his word, every marked foe would wear a falcon's strike for the mark's whole 4.0 s (MEASURED at 10:12 PM on ae0f4a66, the entry of 10:18 PM below: the older `huntOf` hands every circle of the look to the dive): so the pair, as ruled. A SLIP OF MINE, said: the commit 48f16e4f under this one wrote that sentence the wrong way round ("laid as nothing"), from memory and not from my own entry; corrected here before the head was mailed, and 48f16e4f was handed to no one.
+
+MEASURED ON THE TREE OF 681ac293 (11:46 to 11:51 PM; this commit adds words alone):
+- the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, skips): 66 files, 1,077 passed / 0 failed / 0 skipped, 5 expected fail; `node tools/skips.mjs --check` PASS;
+- the 18 other test files that read world/effects: 204 passed / 0 / 0; the six readers: 6 files, 196 passed / 0 / 0;
+- `npx tsc --noEmit -p .` exit 0; `node tools/build.mjs` exit 0 (1,009 files, 151.68 MiB, written into memory by a link and removed); `node tools/marks.mjs` exit 0 (1,173 pictures; no ASSETS.md row and no `original` moved); `node pipeline/parts.mjs --check` PASS.
+- The whole npm test was not run (the lead's rule). src/data/MANIFEST.json NOT MOVED. NO STORED RIDE MOVES by this head alone: src/sim is untouched and a painter changes nothing of the state. STATED, not mine to measure: a ride whose knight holds the Wild Hunt moves with the weapons' sha (a new listed circle), which is his to say.
+- Free disk 1,630 MB after.
+
+THE SHEETS (three, already committed; no game page holds these items yet, and each name says so):
+- `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark by the game's painter, whole and through its fade, the item a dev page stand-in - main 988badfc - 2212x3140.jpg`: MEASURED by its script: 8 moments, 8 read for the place; worst offset 0.62 px (0 wanted), radius 0.66 px off; every cell differs from its twin; the fade falls at every cell; gone when its last step is over, equal to the twin pixel for pixel 8 of 8.
+- `assets-src/fx-horn/proof/Dusk Knight - Frostfire shatter burst as the painter lays it, offline, no still of the game - 2739x1133.png`.
+- `assets-src/fx-banner/proof/Dusk Knight - Rally pennant tail points before and after as the painter lays it, offline, no still of the game - 2796x1426.png`.
+
+PICKS: 31, all inside my piece, in the entries below: 10 of the shards (10:04 PM), 8 of the mark (10:18 PM), 4 of the barbs (10:26 PM), 4 of the fade (10:40 PM), 5 of the table (10:53 PM). None typed into work/PICKS.md.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds, no number): the mark at the cap is faint and hardly found in a crowd, as good as gone inside a danger mark (one thing reads as another; the cap is ruled); a mark laid again jumps back to full on that tick (flicker or pop; by the rules, not seen moving); the shards and the barbs are judged on no floor of the game, over no body, not moving.
+
+NOT DONE: the Stormward Snares and the Frostfire Maelstrom stay on `WAITS_ON_A_LOOK` (they open when B2 is main: the pack of the Horn's fronts and the weapons' words); the leaves of the game's own page for the mark, the shards and the barbs (they need the weapons' and the scene's shas under one tree); the mark's layer under the danger marks is the scene's (his 0b50959b, the lead's R215).
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new; 9,920 working minutes.
+
+## Dec 9, 2026, 10:53 PM MT: WHICH WEAPONS DRAW EACH FX PART OF THE SHARED PACK: A TABLE AND ITS TEST, FOR THE SHEETS BUILDER'S GROUPS (his ask of 10:43 PM); NOT HANDED IN (it rides in my one sha after B2)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): no look moves here; nothing is called finished.
+
+THE ASK: the lead ruled (3:42 PM, STATED by the sheets builder) that the pictures a weapon shows only while a run holds it go into groups of the shared pack. He asked me, for each of the 30 fx parts of the shared pack, which ids of src/data are the only things that make it drawn, or "always".
+
+THE FILE: `src/world/effects/held-by.json`, in the form he proposed: one line a part, a sorted list of ids of src/data/weapons.json (weapons and fusions), or the word "always". No frame, no painter and no pack moves; MANIFEST not moved; no stored ride moves.
+
+THE TABLE (MEASURED by the test's drive):
+- "always" (12): fx-bell (the storm mutation; the stone's ring), fx-bulwark (the slowed status), fx-censer (the blight mutation's curls), fx-frost, fx-greatsword (the holy mutation; the Hook's swing), fx-knife, fx-pulse, fx-quarrel, fx-rings, fx-rot (the death burst), fx-steel, fx-trail (the fire mutation).
+- one id: fx-cathedral cathedral_of_dawn; fx-comet comet_flail; fx-curse blight_curse; fx-glaive rime_glaive; fx-hatchet cinder_hatchets; fx-mire plague_mire; fx-stone rune_stones; fx-sunder knight_lance.
+- more: fx-eagle, fx-eaglebolt, fx-falcon: storm_falcons, the_wild_hunt. fx-fireball: cinder_hatchets, comet_flail, fireball, frostfire_maelstrom, pyre_nova. fx-flail: comet_flail, spiked_flail. fx-horn: frost_horn, frostfire_maelstrom. fx-lance: knight_lance, unbroken_charge. fx-longbow: longbow, the_wild_hunt. fx-maw, fx-snare: iron_snares, stormward_snares.
+
+THE TEST (`tests/world/effects/held-by.test.ts`, 6 clauses; RED first: 1 file failed for the missing table):
+1. the table names exactly the fx parts whose part.json says the shared pack; each list is of data ids, sorted, none twice, none empty;
+2. THE DRIVE: every line `installEffects` names and the two weapons held out of the register (`WAITS_ON_A_LOOK`), each painted on 4,000 seeded items (seed 20261202) of every shape, phase, form and word of weapons.ts, with a frame book that writes down who asked. Run with THREE books, because a painter falls back to another part's frame where its own is not held: one that answers every name; one of every fx part of assets-src; one of the shared pack's fx parts alone. No line asks a part it is not named for, and the ids seen asking each listed part EQUAL its list (a name too many fails as a name too few does);
+3. THE READING: the files of src/world/effects whose code names a listed part (by its word or by a constant that holds it, to the end of the chain) are the files I read for the table; a new file that names one fails the test until it is read;
+4. the keg's flash is not by fire (kegs.ts names fx-fireball/blast only under `KEG_FLASH.by === 'fire'`; today 'warm'): were it, fx-fireball would be "always";
+5. the blight line never falls back to the Curse's strike: fx-rot holds each frame it asks first, in the shared pack, and is "always"; and with fx-rot's frames taken out of the book the line DOES ask the strike (the row is not idle);
+6. no file of src/ outside src/world/effects names a frame of an fx part.
+
+FOUND WHILE BUILDING IT: mutations.ts still names the Curse's strike as the blight burst's fall-back "until the pack carries the part fx-rot". The pack carries it; the fall-back is dead code today and is why fx-curse stays the Curse's alone. Left as it is (a look of level 1 hangs on nothing here); clause 5 holds the reason.
+
+MEASURED (10:53 PM, the tree of this commit): tests/world/effects + the quick list: 63 files, 1,053 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0. No build, no whole list, no still job. Free disk 1,632 MB.
+
+MY PICKS (inside my piece, rule 24 (1)): (1) the flat form he proposed, in my folder, so the table moves in the commit that moves a painter; (2) "always" for a part that a mutation, a status, a foe or the stone's bounce draws, whatever else draws it; (3) an id is named for a part whatever its form: an evolved weapon keeps its id, and the Wild Hunt is named for the eagle's parts though it flies them in one form only (a name too many costs memory, a name too few an empty picture); (4) the two weapons whose looks wait are named now, so the table does not move when they leave the list; (5) fx-keg and fx-hoof are land 1's pack and are not in the table.
+
+WHAT A GROUP COULD STILL WIN, NOT ASKED AND NOT BUILT: fx-censer, fx-greatsword and fx-bell are "always" only for ONE frame each that a mutation or the Hook borrows. Their other frames are their weapon's alone; a cut of those borrowed frames into a part of their own would free the rest. That is a move of frames' names: the sheets builder's rule today is that no name moves, so I name it and leave it.
+
+NOT DONE: nothing of B2's rows (main is still c0a13e39 at 10:53 PM); the table is on my branch, not handed in.
+
+## Dec 9, 2026, 10:40 PM MT: THE HUNT'S MARK: A FAULT OF ITS LAST TICK FOUND ON ITS OWN STILLS AND CURED, RED FIRST; A SHEET OF THE FADE BY THE GAME'S OWN PAINTER; NOT HANDED IN (it rides in my one sha after B2)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+WHY THIS NOW (rule 24 (1), my pick): the mark's painter was built at 10:18 PM on tests alone. A fade is the kind of thing a list of parts cannot show to an eye (the kinds "flicker or pop"), and the stills need no build, only the dev page: made while my disk still allows a still job, and the script is ready for the game's own page once the weapons' word and R215 are main.
+
+THE FAULT FOUND (MEASURED on the stills, 10:33 PM): the mark laid with ONE tick left was on no still at all (0 pixels against the twin), and the picture at the first tick of the fade's stretch was not the whole mark (382 px differ, by up to 3 of 255). THE CAUSE: the scene's sink says the rules' tick AND the share of the step past it (src/scenes/level/view.ts l.887, `clock.tick + shareOf`); the painter let the mark go at the first share past its last tick, so in the game the ring was cut a step early, at up to a thirtieth of its strength (a small pop, 0.012 of opacity at the cap; a player would hardly meet it, so no line of the first ten minutes).
+THE CURE: `huntMark` lays the mark until the step of its last tick is over (the sink's tick at or past until + 1); the fade now runs to nothing with no cut. One line. RED 0569d9dbf (tests/world/effects/hunt-mark.test.ts: 1 failed, 15 passed of 16), GREEN a4b54cdfa4206dded3c6cc0eaca5e5de0fe867aa.
+
+THE DEV PAGE (nothing of the game): the way `game` of `effectsDev.huntMarks` (1c1280b8c: the twin with the mark's own ticks and the foe's own radius, handed to the game's painter with the rules' word); `huntMarkTimes`; `huntMarkDrawn` (the share of a step the page draws at, read from the sink the painter was handed); still.mjs `--huntfade`.
+
+THE SHEET: `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark by the game's painter, whole and through its fade, the item a dev page stand-in - main 988badfc - 2212x3140.jpg` (2,909,245 B, quality 85), by `assets-src/fx-hunt/hunt_fade_sheet.py` on stills of the dev page of a4b54cdf over main 988badfc, seed 20261202, each ride replayed in its own window: the darkest floor (LA1.1) and the palest paving (LA1.5), the computer and the upright phone, alone and in a crowd of marked and unmarked foes: 8 moments, six cells each (whole; 23, 15, 8 of the fade's 30 ticks left; its last tick; no mark laid), every cell at the window's own pixels.
+MEASURED by the script before the sheet was written (it breaks where one fails):
+- every cell with the mark differs from its twin; no two of the 56 cells are equal pixel for pixel;
+- the whole ring read on the still, 8 of 8 read for the place (0 faint or covered): its middle against the foe's place, worst offset 0.62 px (0 wanted); its radius, worst 0.66 px off; no laid pixel within 8 degrees of a diagonal; none outside its band;
+- whole until the fade: the first tick of the fade's stretch equals the whole mark pixel for pixel, 8 of 8;
+- the fade: on the pixels the whole ring lays, the mean colour step against the twin (CIE76) falls at every cell in every row: 100, 75 to 76, 47 to 49, 23 to 25, 2 to 3 of 100 of the whole ring's, where the strength laid is 100, 77, 50, 27, 3; more than nothing on the last tick;
+- gone when its last step is over: that picture equals the twin pixel for pixel, 8 of 8;
+- the built ring against the stand-in at the cap that the lead looked at (fx29): equal pixel for pixel, 8 of 8 (greatest difference 0).
+The ticks on the sheet are those the PAINTER SAW (the page draws a tick at the end of its step; the job lays one more), not those laid into the state.
+
+MEASURED (10:36 PM, the tree of a4b54cdf): tests/world/effects + the quick list: 62 files, 1,047 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0. No build, no whole list. Four still jobs, two at a time, none beside a tsc. MANIFEST not moved. A STORED RIDE: none moves (the painter's line answers to no circle of today's main with the word). Free disk 1,639 MB before and after (the stills and the copied packs in memory, the packs removed after each job).
+
+A SLIP OF MINE, said: the first two still jobs were given an --out outside the repo and died at the pack ("Failed to fetch": the page is served from the repo's root); cured by a link under out/work, written into the RECIPE. And I wrote a time into two comments without reading the clock (10:50 PM); corrected in this commit to the RED commit's own 10:35 PM.
+
+MY PICKS (inside my piece): (1) the mark stands to the END of its last tick, not to its start: the rules list the circle through that tick, and a fade that reaches nothing is the reason for the fade; (2) the sheet shows the ticks the painter saw; (3) the three shares of the fade shown are 3/4, 1/2 and 1/4; (4) no sheet of the mark under a foe's danger mark here: the dimming there is the scene's (dimInMark) and was shown on the sheet of 5:19 PM with the same paint, equal pixel for pixel to today's.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md kinds; no number):
+- one thing reads as another / empty area: at the plan's cap the whole ring is faint on both floors and hardly found in a crowd; on the computer a hound's own body covers most of it (398 of 553 px laid alone on the darkest floor). The cap is ruled (fx29); named, not cured.
+- flat material: three flat bands, no texture; a ground mark, by design.
+- flicker or pop: none seen in the six cells of a row; the last cell is next to nothing, as it should be. Not judged in motion: no film.
+- does not match the approved picture: no approved picture of this mark exists.
+- NOT SHOWN: the mark laid by the rules' own item on the game's page (waits on 14e03ea5 and R215 reaching a main); the mark laid again on a foe already marked (the tests hold that the old circle lays nothing on that tick; not on a still).
+
+TAKES: 0 new; 41 in all since Dec 3, 2026, 2:32 AM MT.
+
+## Dec 9, 2026, 10:26 PM MT: O2505, THE PENNANT'S DARK BARBS AT THE TAILS' POINTS: CURED, RED FIRST, PROVED OFFLINE; NOT HANDED IN (it rides in my one sha after B2, with a leaf of the game)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+READ SINCE THE LAST ENTRY. The lead, fx38, 10:20 PM: (1) YES to my pick, the weapons' 14e03ea5 and my ONE sha land in one round or not at all, said to the landing builder and the keeper; (2) the row is his: R215 in kit/REQUESTS.md (the Hunt's circle whose what is mark under the danger marks and the bodies, the dive's circle staying), its sha to me and the scene builder in one line. No answer owed.
+
+WHY THIS ROW NOW (rule 24 (6); the lead's fx32, "your rows that wait on nothing"): the pennant is met on level 1, the look sample's own level, and the keeper laid the row on nothing at 10:17 PM. My pick 10 of the 10:04 PM entry (not cured: too small a gain for a handed sha and a build pair) is TURNED: the cure needed no build to prove its geometry, FX36's sha is not moved (it stands as taken; this rides on top in the one sha after B2), and the cause, once read, was a plain slip of the outline's making.
+
+THE CAUSE (read in src/world/effects/status.ts, pennantWith): each tail's cloth was its outline shrunk toward its foot, so past the cloth's point the graphite ran on by the whole mitre of a sharp point: 3.5 of the cloth's dark edges on the upper tail, 2.1 on the lower.
+
+THE CURE: a word, `PENNANT.tip` = 1: the outline's point stands ONE dark edge of the cloth past the cloth's point, never more than the mitre; the cloth's foot is as wide as it was. One line of the painter. To undo: a word of 4 or more.
+
+TWO COMMITS: RED 7b80ee90f05111bdbd97508d17f6addfd04d31e2 (tests/world/effects/pennant.test.ts: 1 failed, 13 passed of 14; `assets-src/fx-banner/barb_laid.mjs`); GREEN the commit of this entry.
+
+MEASURED (10:21 to 10:25 PM): tests/world/effects + the quick list: 62 files, 1,046 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0; the six readers 6 files, 196 passed, 0 failed; `node tools/marks.mjs` exit 0. No build, no whole list, no still job. MANIFEST not moved. A STORED RIDE: none moves that I know of: FX36 changed the same painter's parts far more and the lead's form check of 066ce3e0 found no mover (fx32, STATED); not measured anew here, measured on the merged tree at the hand-in.
+
+THE PROOF, OFFLINE, NOT A STILL OF THE GAME: `assets-src/fx-banner/proof/Dusk Knight - Rally pennant tail points before and after as the painter lays it, offline, no still of the game - 2796x1426.png` (46,866 B), by `barb_laid.mjs` and `barb_look.py` (RECIPE.md, the section O2505). MEASURED by the script before the look was written (it breaks where a proof fails), on the painter's own parts at the computer's 64.9 px a L and the upright phone's 128.6:
+- no pair is equal pixel for pixel (24 to 27 px differ on the computer, 56 to 61 on the phone);
+- the graphite past the cloth's point, at rest: the upper tail 3.38 -> 1.00 px (computer), 6.62 -> 1.88 (phone); the lower 2.00 -> 1.00 and 4.00 -> 2.00;
+- the cloth's colour shown: 56.9 -> 62.2 px (computer), 224.1 -> 244.8 (phone); the graphite round it 41.9 -> 36.6 and 164.6 -> 143.9; the staff's paint equal;
+- the cloth as it was, laid by the cured tree under the word tip 99, is equal to the list of the tree before the cure part for part (worst difference 0).
+A SLIP OF THE MEASURE, said: the lower tail's number at "the swing one way" (6.5 and 13.0 px before) is the upper tail's point swung down into the lower rows, not the lower tail's; the at-rest pairs read each tail alone.
+
+MY PICKS: (1) one edge and not none: a line still closes the point on a dark floor's paler stones; (2) the foot unchanged, so the line thins toward the point instead of the cloth narrowing; (3) THE NOTCH (the two tails reading as one on the computer) is NOT cured: it is the mark's size, ruled "no smaller than this" and as long as an overhead mark; a longer cloth is a look for after the look sample; (4) no build pair now: the game's leaf of it is made on the merged tree with the hand-in's build, the before from FX36's committed leaf.
+
+MY OWN FAULTS OF THE AFTER (`assets-src/fx-banner/pennant_cure_faults.txt`, its new lines): on a pale ground the last pixels of a tail stand bone-gold on pale with hardly a line, the point reads softer; the notch on the computer stands; flat material stands; not judged on a floor of the game, over a body, in a knot, moving.
+
+NOT DONE: the game's leaf; the hand-in.
+
+## Dec 9, 2026, 10:18 PM MT: THE WILD HUNT'S MARK, STEP TWO, BUILT AHEAD ON MY OWN TREE, RED FIRST; NOT HANDED IN (it rides with the weapon looks after B2); A FINDING THAT REACHES BEYOND MY PIECE, SAID TO THE LEAD
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+READ SINCE THE LAST ENTRY. The lead, fx33, 10:12 PM: row R214 (the shatter's item) is laid in kit/REQUESTS.md at a3f704b0; my shards are owed on it once the round after B2 is main; no answer owed. The keeper, 10:17 PM (OWED rev 229, 3dc075e2): O2498 under the lead; O2505 NEW and mine (the pennant's tails read as one notch on the computer, dark barbs at the tails' points); my two mails laid in rev 230; a row built on my branch goes under the lead until it lands.
+
+PICK ON O2505: it IS a fault and a row of its own; I named it myself in FX36 (pick 10 of the 10:04 PM entry: not cured now, the offline raster's gain 86 to 92 px on the computer). No line to the keeper (he asks one only where I hold it no fault). Its place in my order: after the weapon looks and the shards are handed in.
+
+THE FINDING (MEASURED 10:12 PM on ae0f4a66, by the repo's own loader): `huntOf` (src/world/effects/weapons.ts) handed EVERY circle of the_wild_hunt to the Falcons' dive. The weapons builder's 14e03ea5 (on no main) lists the mark as a circle of that look that says `mark` and stands 240 ticks at the foe. The line of ae0f4a66, asked at 12 steps of those 240 for such a circle, laid 4 parts at every step (the dive's strike, `fx-bell/strike` first): on a main that holds his word and not this cure, every marked foe would wear a falcon's strike for the mark's whole 4.0 s. So his word and this line must land in ONE round. Said to the lead in one line with the ask below.
+
+WHAT IS BUILT (two commits):
+- RED: 27936238fdf2e5d94a75a632c1a2e9e519a7bc61, tests/world/effects/hunt-mark.test.ts: 9 failed, 6 passed of 15 (MEASURED 10:13 PM).
+- GREEN: the commit of this entry. `huntMark(settings, most)` and `MARK` (src/world/effects/hunt.ts); `HUNT_MARK = 'mark'` and `huntOf(falcon, arrow, mark)` (weapons.ts): a capsule is an arrow; a circle that says no word is a dive; one that says the word is the mark; another word lays nothing. `ShapePainters.huntMark`; index.ts hands it `weapon_ground_alpha_max` by name. The two spies of reach.test.ts and weapons.test.ts carry the new name.
+
+MEASURED (10:16 to 10:18 PM, tree of this commit before the record's lines): tests/world/effects + the quick list: 62 files, 1,045 passed, 0 failed, 0 skipped, 5 expected fail; after the last line added to the test, the five files hunt-mark, hunt, weapons, reach, falcons: 116 passed, 0 failed; tsc exit 0 both times. No build, no whole list, no still job (disk 1,642 MB). src/data/MANIFEST.json not moved. No stored ride moves (the rides of my tree hold no circle that says the word: the scene of 988badfc hands none). ASSETS.md and no `original` moved: tools/marks.mjs not owed.
+
+MY PICKS (rule 24, inside my piece), each with its reason:
+1. THE LOOK is the sheet's the lead looked at (fx28, "the ring broken into four arcs"): MARK.arcs 4, each arc 0.5 rad to either side of its middle, the middles on the four straight ways, the gaps on the diagonals (game-plan/LEAD-RULINGS.md LR290 l.377, LR328 l.415: a harmless cue has no closed outline); its middle 1.2 of the foe's own body radius (LR290: the cue touches the body).
+2. THE WIDTHS BY NAME, not typed in L: the whole line 1.25 and its pale core 7/12 of a danger mark's dark edge, read as the marks' painter reads it (src/world/marks/paint.ts `widths`, the data's `darkL` or its floor in points). At the data's own width that is the sheet's 0.075 L and 0.035 L (the test holds both). Why by the dark edge: the line is then thinner than any danger mark's rim on EVERY screen, and on a small screen it keeps the marks' own floor in points instead of thinning away. To undo: the two shares in MARK.
+3. THE STRENGTH: `weapon_ground_alpha_max` by name, every part, the three bands side by side (the lead's fx29: "The cap 0.35 of the plan STANDS; 0.55 is not taken"). My slip of the first stand-in (the core over the edge) cannot return: the test reads that each band ends where the next begins.
+4. THE FADE (fx29: mine): evenly to nothing over the last MARK.fadeLast (an eighth) of the mark's OWN life, which of `f_wildhunt_mark_s` is the half second (the test holds that by `ticksOf`); as a share, so that a longer mark of a later plan keeps the share. Whole from its first tick: its coming is the strike itself.
+5. LET GO IS GONE: nothing is laid once the item has an `endAt` (the weapons builder: a mark laid again is a NEW circle on that very tick; two rings at one foe would pass the cap; a dead foe keeps no ring), kept by the scene or not.
+6. PAINT ALONE: no added light, so Flashing has nothing to drop; Effect brightness dims it; no colour set recolours it (the lead, 7:56 AM). It stands still (told from the strike's ring, which grows and fades).
+7. THE WORD is typed in weapons.ts beside the Stormward's bolt (a painter imports nothing of src/sim's weapons; hunt.ts would close a ring of imports through falcons.ts if weapons.ts read it from there) and handed on by hunt.ts; the test holds it.
+8. NO NEW SHEET NOW: the parts are the stand-in's at the cap, cell for cell (the sheet of Dec 9, `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunt's mark, a stand-in laid by hand, nothing built - main 988badfc - 4450x1526.jpg`, its `cap` cells); the one new thing, the fade, is not in it. The sheet of the game (the fade's steps beside the whole ring, the guard measured anew) is made on the tree that holds the rules' word, the scene's `what` and the layer below, with the hand-in.
+
+ASKED OF THE SCENE BUILDER (the lead's order of 3:57 AM: a ground look is said to him once, a copy to the lead): the circle of the_wild_hunt that says `mark` listed ON THE GROUND UNDER THE DANGER MARKS AND THE BODIES, where the Pyre Nova's ring is (src/scenes/level/kinds.ts, SHAPES_UNDER_THE_MARKS, which today tells by look and kind alone: the dive's circle, of the same look and kind, must stay where it is). Until then the ring lies over the foe's body as every other shape does. The stand-in's sheet was made in that layer.
+
+MY OWN FAULTS OF IT, by the kinds of kit/FAULTS.md (no number; no comparison set): those of the stand-in's sheet stand (1 the strike's ring over it while the falcons keep diving; 2 the Shock's spark beside it; 3 two short brackets under a small body; 4 not found at a glance in a crowd, as good as gone inside a danger mark); 5 (it popped at both ends) is cured at its end by the fade, NOT SEEN MOVING; flicker or pop: where a mark is laid again the old ring goes and the new one stands whole on the same tick: if the old one was fading, the ring jumps back to full on that tick (by the rules: the mark IS renewed; not seen).
+
+NOT DONE: the sheet of the game; the hand-in (after B2 is main, with the Stormward Snares, the Maelstrom and the shards); the layer (the scene builder's).
+
+## Dec 9, 2026, 10:09 PM MT: MY ROWS THAT WAIT ON NOTHING (the keeper's OWED rev 227, 70c8016c; the lead's fx32: "O400, O401 and O690 first, only what does not depend on the look"): EACH READ AGAINST THE CODE AND ITS TESTS; WHAT IS BUILT IS SAID WITH ITS PROOF, WHAT IS LEFT IS SAID WITH MY PICK
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): nothing here calls a look finished. "Built" below means: the code stands, a test holds it, and that test was green in today's run of tests/world/effects (10:00 PM: 59 files of the folder, 1,014 passed, 0 failed, 0 skipped, 5 expected fail; tree ae0f4a66). A row is the keeper's to close, not mine: these are my lines for it.
+
+MEASURED FOR THIS ENTRY (10:08 PM, by the repo's own loader on ae0f4a66): the data's 18 weapons and 6 fusions; `weaponLines` names a painter for 18 of 18 and 6 of 6 (and the six mutation lines); 2 of them are held out of the game's register by `WAITS_ON_A_LOOK` (stormward_snares, frostfire_maelstrom). The Wild Hunt's line is in; its mark is not (the word is on no main).
+
+THE THREE FIRST:
+- O400 (the weapons' pieces fitted to the scene's shapes; left by the row: the other three windows, `effect_in_mark_alpha`, the status marks). PICK: BUILT, the register lags; what is left of it is the three looks that wait on B2 (row O2234). Proof: the measure above; tests/world/effects/weapons.test.ts l.40 (each line named by a weapon or fusion id, once), l.233 and l.249 (the plan's list and every mutation line held down in a danger mark, the word reaching the register: `DIM_IN_MARK`, 17 looks), l.89 (no wind-up drawn as the blow); the status marks: status.test.ts and `installEffects` (index.ts, the lines of STATUS_LOOKS). The other three windows are sheets: none is made for the row (a sheet rides in no round; after the look sample).
+- O401 (the other ground things under `weapon_ground_alpha_max`; the status marks; the Fireball's scorch). PICK: BUILT for every ground look the rules lay; the scorch is NOT MINE AND NOT BUILT. Proof: the cap is read by that name and handed to the Censer's smoke (open.ts), the fire trail and the spore puff (index.ts l.483 to l.499), the Iron Snares and the Plague Mire (index.ts l.424, l.430; snares.test.ts, mire.test.ts), the Cathedral's circle (cathedral.ts, `CATHEDRAL_MOST_SETTING`; cathedral.test.ts), the Saint's Ray's ground look (ray.test.ts holds it by name); the status marks at `proseNumber('status_icon_L')` (index.ts l.510; status.test.ts). The scorch: the rules lay no shape for it and the scene draws none (the scene builder through the lead, 1:06 AM Dec 9): a scorch would be a new shape of the rules, which reaches beyond my piece; I ask for none (the plan's line names the cap for a scorch, it orders no scorch built in the sample). Left of the row: the Stormward Snares' ground look, with B2.
+- O690 (the Smite's burst of rays). PICK: BUILT. Proof: smite.ts `smiteSpark`, named in `installEffects` on the scene's look `smite` (index.ts l.658); smite.test.ts, with the mend under Reduce Motion (l.147). Left by the row and NOT built, each depending on the look or on another's file: `graphics_quality` thinning (Phase 3's look list, as O234); the rays inside a danger mark (a spark is not on the plan's list of looks held down in a mark, l.1208: nothing owed; weapons.test.ts l.254 holds that a spark says no word); a stored ride whose knight holds a weapon of the Smite's rank (the capture builder's: nobody but he stores a ride; not asked, no row hangs on it).
+
+THE OTHERS, a line each:
+- O700 (the Hook's swing; `reviveFloor`): BUILT. `hookSwing` is named in `installEffects` on the kind `swing`; `reviveFloor` is in RING_LOOKS (rings.ts l.24); swing.test.ts, rings.test.ts.
+- O714 (a tell drawn as the thrust and the wave): BUILT. weapons.ts `notTell`; weapons.test.ts l.89.
+- O776 (the fire trail's weak half; NOT DONE: a new sheet of the rev, stage 3, the other windows): the code BUILT and on main since T36 (mutations.test.ts). The sheets depend on the look: none before the look sample; stage 3 is the plan's later stage, in no order I hold.
+- O1056 (the burst at a death under the cap; the sheet for Brandon not made): PICK: no sheet now. It is a look to be judged; after the look sample, with Phase 3's list.
+- O1147, O1221 (the Rot's third take, the pulse's new take, the breath by the mount's pictures; the films): PICK: no take and no film now. A take needs a line to the lead first and each is a look; after the look sample.
+- O1208 (the Smite under Reduce Motion): BUILT and landed. smite.test.ts l.147. The film of it is not made (no film is committed; a look).
+- O1366 (the Banner's outline cut beside a danger mark): BUILT as the row says (the cut stepped finer: banner.test.ts l.184, l.204; the lifted end cut with its piece, l.161). The one still where nothing of the small outline shows stays a named fault on the plan's word (the mark outranks the cue).
+- O1460 (the bolts and knives in flight): BUILT. `shotPainter` on the kind `shot` (index.ts l.735); shots.test.ts l.229 (the breadth measured on sixteen ways, the Quarrelmaster's bolt), l.350.
+- O1465, O1466 (the Gargoyle's falling block in the air; the bright crack on the fallen block): NOT BUILT, NOT LEVEL 1. The scene lists no item for either (kinds.ts l.961: the fallen block is a solid of the class `barrier`; nothing in the air, no crack). The Rookery Gargoyle is first met at level 4 of the land (src/data/rosters.json): no player of level 1 meets it, so by "LOOK SAMPLE FIRST" it is not before the look sample. PICK: one line to the scene builder for the two items when the look sample is approved, not now (a look, and his queue is B2's).
+- O1681 (the leg of the Runner's knives; the Looter's coins): BUILT. `strayPainter` for STRAY_LOOKS in `installEffects`; strays.test.ts, strays-order.test.ts.
+- O1832, O1919, O1920 (the tell before the hit, the rim's two faults, the rim unseen in motion): as my lines of Dec 9, 2:50 PM stand (l.542 to l.545 of this file before this entry): `tellFill` built and held (tell-fill.test.ts, weapons.test.ts l.103), off in the game; nothing built further; each a look.
+- O2121 (the Holy sweep): stays as built; "build nothing" for the wing until the lead rules.
+- O2127 (the Censer's curls as a wreath): CLOSED BY THE LEAD'S WORD: "the Censers curls of 3:09 PM stand as they are" (censer-curls.test.ts holds them).
+- O2164 (the Cathedral's circle weak on the palest paving): BUILT as a working look, FX33 403a83ab (cathedral.test.ts); not judged before the look sample.
+- O2192 (the pools and the snares as ground looks under the cap): BUILT: the Iron Snares and the Plague Mire, base and evolved (snares.test.ts, mire.test.ts; the cap by name). Left: the Stormward Snares, with B2.
+- O2234 (the order of the weapons): done but for the three that wait on B2's words (the Stormward Snares, the Maelstrom's two rings, the Hunt's mark) and the shatter's shards (built in ae0f4a66, not handed in).
+
+WHAT I DID NOT FIND: a row of these that holds work which depends on no look and is not built. So, by Rule 24 (6), next: B2's landing is read again; until it, nothing of these rows is built further.
+
+## Dec 9, 2026, 10:04 PM MT: O2489, THE SHATTER'S SHARDS BUILT INSIDE MY FILES, RED FIRST, NO TAKE; NOT HANDED IN: IT RIDES WITH THE WEAPON LOOKS AFTER B2 (Rule 24 (1); the lead's fx31 "Your shatter pick YES"; fx32 of 10:00 PM read)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ SINCE THE LAST ENTRY. The lead's fx32, 10:00 PM: FX36 066ce3e0 TAKEN as a working look in the place of e7ffff1c for the round after B2; my ten picks stand; R214 (the shatter's item) is written by him; B2 not main; "Meanwhile your rows that wait on nothing (24 by the keepers rev 227, O400, O401 and O690 first), only what does not depend on the look." The keeper's line of 9:37 PM on O2489: "One line to me if you do". The scene builder's item (9:13 PM): on his head 3d5c50d3, not on mine.
+
+THE TREE: `agent/world-effects-looks`, over FX36 066ce3e0. RED b132d1a6bf2cd281f2b41bea85201a30b9febce6 (9 failed, 5 passed of 14), then the commit of this entry (GREEN). main under it 988badfc as before; nothing merged; src/data/MANIFEST.json NOT moved; no stored ride moves (the item is listed by no tree that holds this painter yet).
+
+WHAT IT HOLDS:
+- `tests/world/effects/shatter.test.ts` (15 tests): the scene's word; the look's line lays the Horn's two halves for the item and nothing for a circle of another state; the ice ring as it was; the chords' places, turns and halves; narrow and ragged; flying apart with `t`; small; going out; the glint and the Flashing rule; the brightness; no clock and no dice; another id another turn; no size and no knight's place read; no frame, nothing laid.
+- `src/world/effects/maelstrom.ts`: `SHATTER` (the picks' words) and `iceShatter(book, settings, iconL)`; `weapons.ts`: `MAELSTROM_SHATTER`, `ShapePainters.shatter`, `maelstromOf` hands a circle whose state is the shatter to it and lays nothing for any other circle; `index.ts`: names it with `proseNumber('status_icon_L')`. Two test files name the new painter in their spies (reach.test.ts, weapons.test.ts).
+- `assets-src/fx-horn/shatter_laid.mjs`, `shatter_look.py`, RECIPE.md (its section), `proof/shatter-laid.json`, `proof/shatter-look.measures.json` and my own look, `proof/Dusk Knight - Frostfire shatter burst as the painter lays it, offline, no still of the game - 2739x1133.png` (848,618 B).
+
+MY PICKS, each with its reason (all inside my files; every figure a share or a count, no number of the game typed):
+1. BUILT NOW, ON MY OWN TREE, FED BY HAND-MADE ITEMS AS THE SCENE'S MAIL SAYS THEM; the scene's head is not merged. Reason: the lead's "nothing is built until the scene lists an item" is met (3d5c50d3 lists it); the painter hangs on no file but mine; and from the day both stand on one tree the look's painter is handed the item (the scene builder's MIND): with this it lays the shards and with no other circle anything.
+2. THE HORN'S OWN FROST, THE TWO HALVES OF THE ICE RING, NO TAKE: as said in my question of 8:33 PM. Reason: the foe was frozen by this weapon's ice; the same picture breaking is read at once, and a new picture would be a take for 0.3 s of a small thing.
+3. ITS SIZE BY THE STATUS MARK'S SIZE, `status_icon_L` read by name: feet from 0.1 to 1 of it, the highest chord 1.25 of it, no tip past 2.3 of it. Reason: the item has no size ("the size is yours") and names no body's radius; the Freeze that breaks is shown by that mark; a little over twice the mark stays the foe's own and is no ring of the weapon (MEASURED on my look: 0.99 L across at the first share, 1.65 L at the last).
+4. TWELVE NARROW CHORDS AT EQUAL TURNS, 0.7 OF THEIR OWN SHAPE'S LENGTH, THEIR HEIGHTS BY THE GOLDEN SHARE OF THEIR PLACE BETWEEN 0.72 AND THE WHOLE. Reason, SEEN on four offline tries before the test was set: six whole chords stood as a cog of blocks round the foe; eight with unequal turns and flights as a cross with a square hole; twelve with three heights and three flights in turn as a square; twelve with one flight and heights that repeat on no side as a round ragged burst. The first test's "three heights in turn" is replaced by this in the GREEN commit, with one test more (narrow and ragged).
+5. IT FLIES APART FAST AT FIRST AND SLOWING, WHOLE TO 0.3 OF ITS LIFE, THEN OUT EVENLY; THE ADDED LIGHT OUT EVENLY FROM THE FIRST PICTURE, GONE AT HALF. Reason: a break is sudden and what flies off thins; the light is the break and the paint the shards. Under Flashing reduced or off the light is not laid and the paint stays (the lead's rule); the brightness dims all.
+6. EACH BURST TURNED BY ITS ID (the golden share of a turn): two shatters side by side are not one pattern; one keeps its turn through its life.
+7. IT MOVES BY THE ITEM'S `t` ALONE (the scene's own clock, its burst's life): the sink's step is not read.
+8. THE LOOK IS NOT THE GAME'S PAGE AND IS NO SHEET: the pictures the painter itself laid (written down by shatter_laid.mjs through the repo's own loader), drawn of the part's pieces on two flat colours. Reason: the item is on no tree of mine; a still of the game waits for the scene's head on main. The script breaks unless what it drew is the two halves, no larger than their files, each share unlike the one before, the paint's middle at the item's place (MEASURED: off 0.29 to 0.51 px at the computer's size, 0.29 to 0.95 at the phone's; 0 wanted).
+9. NOT HANDED IN NOW: one head with the three weapon looks once B2 is main, the game's page then. The lead's fx32 says the same wait.
+10. THE PENNANT'S BARBS ARE NOT CURED NOW (O2498's named fault): an offline raster with the inner tail's tip held nearer the point gave the cloth 86 -> 92 px on the computer and 152 -> 163 on the phone, the barbs about halved. Reason: too small a gain to move a handed sha and spend a build pair under my disk line; it rides with the next head that touches the pennant.
+11. NEXT: the rows the lead names that wait on nothing, O400, O401, O690 first, only what does not hang on the look.
+
+MEASURED (10:00 PM): tests/world/effects with the quick list: 61 files, 1,030 passed, 0 failed, 0 skipped, 5 expected fail (the standing `it.fails`); of them the folder 59 files and the quick list 2 files, 16 tests. `npx tsc --noEmit` exit 0. No build and no whole list (1,611 MB free; the lead's line of 1,600). After the folder's new files (10:05 PM): the six readers with shatter, maelstrom, weapons and reach again: 10 files, 284 passed, 0 failed, 0 skipped; `node tools/marks.mjs` exit 0 (no ASSETS.md row, no file under original/ and no part.json moves).
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds): one thing reads as another (a wreath of frost that opens, a small ring, more than shards of broken ice; no single shard is told at the computer's size); flat (the first share near white at its middle); empty or unfinished (not seen over a body, on a floor, or moving; 0.3 s of it is under 20 pictures).
+
+## Dec 9, 2026, 9:46 PM MT: O2498, THE RALLY PENNANT READS AS A FLAG AT TRUE SIZE: THE CLOTH ONE BODY TORN INTO TWO TAILS, THE STAFF A POLE, THE EDGE A LINE; RED FIRST; ONE SHEET, BEFORE BESIDE AFTER ON THE GAME'S OWN PAGE; NO TAKE (Rule 24 (1) and (6); my pick 8 of 9:16 PM; the keeper's row O2498, marked for the first ten minutes)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ SINCE THE LAST ENTRY. The weapons builder, 9:03 PM: the Hunt's mark is said by the rules in 14e03ea5 (code 5dbffda7), not landed: a circle of the_wild_hunt with what = 'mark' a marked body, r its hurtRadius, from and until; a mark laid again is a NEW circle under a new id, the old one listed no more before its own until (my fade reads that). The scene builder, 9:13 PM: the shatter's item is built (cure 06f7fab4, head 3d5c50d3 on agent/scene-dead, R214): kind shape, look frostfire_maelstrom, state 'shatter', shape 'circle', size 0, life the scene's burst; my painter of that look is handed it and must lay nothing for it until my shards are in (CHECKED by reading: maelstromOf in weapons.ts returns at once for any shape but 'ring'). The sheets builder, 9:19 PM: 95c99a0e holds fx-horn/front-a and front-b packed, my head 3bb590a0 merged under it; drawn by no code yet. The keeper, 9:37 PM: OWED rev 227 (70c8016c): O2498 NEW, mine, this row, marked for the first ten minutes on the lead's line of 9:20 PM; O1683 under the lead for his look, not closed; O2489 (my shards) laid under the lead. No answer owed to any.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`. Under it: RED 828549326eea581500d4e1bf42956d88b92b09ff, GREEN a77f8c6a31e399921dbd02ca8978d83ee09f67a3, over e7ffff1c816cb0e5850face0067a38e516b20910 (O1683's sheet) and FX35 3bb590a0. main under it is 988badfcc1f3260a6bc346f61221a67cef699955; nothing merged (origin main was c0a13e39 at 9:17 PM, B2 not landed). src/data/MANIFEST.json does not move. No stored ride moves and no stored view: the scene's list of items is as it was (tests/scenes/level/rallied.test.ts and status-form.test.ts ran green beside the readers); only the parts the painter lays for one item move.
+
+WHAT IT HOLDS:
+- `tests/world/effects/pennant.test.ts` (RED first, 82854932: 6 failed, 7 passed of 13 on the painter as it stood): the parts in their order (the staff; the graphite of the body and of both tails; then the cloth of all three); the body the cloth's whole height; body and upper tail the cloth's whole length; the lower tail shorter; the tails' feet covering the body's end; and THE RULE THE LOOK MUST HOLD, rasterised in the test at the computer's sizes and at a phone's (the plan's floors binding): the cloth's colour is the largest paint of the mark, over the staff and over the dark edge, at rest and at both ends of the swing.
+- `src/world/effects/status.ts` (GREEN, a77f8c6a): PENNANT's words body, tailUpper, tailLowerAt, lowerLong (upper and lowerAt gone); staffWide 0.8 -> 0.5; clothEdge 0.5 -> 0.25; `pennantWith(words, facts)` is the painter and `rallyPennant` is it at the game's words.
+- `src/world/effects/dev/banner.ts`: its copy of the painter, line for line, is gone; it hands on status.ts's own `pennantWith`. The first sheet's own `pennant()` keeps its own words.
+- `assets-src/fx-banner/pennant_cure_sheet.py`, `pennant_cure_faults.txt`, RECIPE.md (the section O2498), `proof/pennant-cure.measures.json` and the two leaves.
+
+MY PICKS, each with its reason (Rule 24 (1); all inside my files; every figure a share, no number of the game typed):
+1. THE CLOTH IS ONE BODY AT THE STAFF AND TWO TAILS (body 0.45 of the cloth's length; the upper tail's foot 0.55 of its height, to the whole length; the lower from 0.45 of the height down, to 0.75 of the length). Reason: two tongues from the staff put the cloth's colour into two slivers, 31 pixels a pennant on the computer (O1683's measure), and the staff and the dark edge carried the mark: a letter. A body at the staff puts the colour where the mark hangs. The plan's "a small ragged pennant" (ENEMIES-behaviours.md l.417) keeps its torn end. The outline is as long and as high as it was: "no smaller than this in any window" (the lead, Dec 5, 4:33 AM) holds; cloth 0.6, high 0.6, staff 0.675, mote 0.315 are not touched.
+2. THE STAFF IS HALF THE DARK EDGE WIDE (was 0.8). Reason: MEASURED before, the staff showed 88 pixels and the cloth 30 on the computer; a pole must be the lesser paint. Its colour stays the cue's graphite read by name (ruled).
+3. THE DARK EDGE ROUND THE CLOTH IS A QUARTER OF THE DARK EDGE (was 0.5). Reason: at 0.5 it took near half the cloth's height on the computer. It runs round the whole cloth and not between the body and its tails (the graphite of all three is laid before the cloth of all three).
+4. THE CLOTH SWINGS AS ONE ABOUT ITS HANGING PLACE AND THE LOWER TAIL KEEPS FLAT. Reason: the torn end opens and closes as the two tongues did against each other; the swing's words (swing, beats) are not touched.
+5. THE COLOURS AS RULED: the cloth HALF way from bone-white to gold (Dec 6, 12:21 AM), the staff the graphite (Dec 5). Nothing recoloured.
+6. ONE PAINTER, NOT TWO: the dev file's copy is replaced by the game's own function. Reason: a copy line for line would have had to be cured twice and could drift; tests/world/effects/pennant-dev.test.ts holds the two equal part for part and is green.
+7. THE SHEET'S BEFORE IS THE GAME'S PAGE OF e7ffff1c, made by setting this same clone's head on it and back (no new clone, no new tree), the page's own record saying commit and clean; AFTER the page of a77f8c6a. Reason: a before drawn of a dirty tree or of a stand-in proves nothing of what the player had.
+8. THE ROWS: alone (the rally on ONE body in the view; of three tried a ride the first read on both heads), in a crowd, under a foe's danger mark, the darkest floor or the palest paving; a window a leaf; in a row before and after at the window's own pixels and one pennant of the row drawn 5 (the computer) or 4 (the phone) times its size, no pixel made. Reason: the lead's order of 3:57 AM names these; a zoom shows the shape the true size hides, beside it and never in its place.
+9. THE SCRIPT BREAKS unless the cloth grew in every window, the cloth after shows more pixels than its staff, and the staff is no shorter. Reason: those are the claims of the cure; a sheet that could be written with them false proves nothing.
+10. NEXT: when B2 is main, the three looks that wait on the weapons builder's words and the shatter's shards, one head, main merged under by its full sha; until then the next open row of my unit in the keeper's list.
+
+THE SHEET (assets-src/fx-banner/proof/, two leaves, each a JPG under 3,000,000 B):
+- `Dusk Knight - Rally pennant cure, before and after, computer - main 988badfc - 1738x3804.jpg` (2,903,340 B; 8 rows)
+- `Dusk Knight - Rally pennant cure, before and after, upright phone - main 988badfc - 2098x3724.jpg` (2,862,043 B; 7 rows)
+SAID PLAINLY, HOW IT WAS MADE: the game's built page twice (the page's own record: e7ffff1c816cb0e5850face0067a38e516b20910, dirty false, made 9:22 PM and 9:38 to 9:40 PM MT; a77f8c6a31e399921dbd02ca8978d83ee09f67a3, dirty false, made 9:29 PM and 9:36 to 9:37 PM MT), built into the machine's memory and not onto the disk; the tree's four judged rides, seed 20261202; no dev page, no stand-in, nothing laid. The leaves are JPGs for the size limit; the cuts' own pixels are held by sha256 in the measures file. NO ROW alone for the palest paving on the upright phone: no step of that ride holds a rally on one body clear of the interface and of the picture's edge (said on the leaf).
+
+MEASURED (by the script, on the stills themselves; 15 pairs):
+- EVERY PAIR STANDS IN ONE STATE of the rules (the same step, tick, ride and state hash on both pages) and NO PAIR IS EQUAL pixel for pixel (103 to 1,279 pixels differ in a cut); nor are the zooms.
+- THE CLOTH, pixels of its colour beside the staff, a pennant read on both heads: the computer 30 -> 99 in the mean, 21 -> 76 at the least, more on 34 of 34; the upright phone 56 -> 179, 39 -> 142, more on 31 of 31.
+- THE STAFF: as tall as it was (22.6 -> 22.6 rows the computer, 28.8 -> 28.9 the phone); 3.9 -> 2.5 px wide and 5.0 -> 3.1; 88 -> 56 px and 144 -> 90 px. The cloth is now the larger paint of the two in both windows.
+- THE CLOTH'S BOX on the pennants that stand alone (reach from the staff by height, px): the computer 12x10 -> 14x11 and 9x6 -> 14x10; the phone 18x10 -> 20x15. No smaller.
+- THE PLACE, the staff against the painter's place (0 wanted): the computer mean 1.09 -> 1.06 px, worst 5.18 -> 5.18 (the one picture moved as a whole by (-4.0, -2.3), the drawing's shake; 0.77 -> 0.77 against the move its picture shares); the phone mean 0.30 -> 0.34, worst 0.50 -> 0.63 (0.50 -> 0.54).
+- READ: the computer 34 of 46 before, 35 of 46 after; the phone 31 of 36 and 31 of 36; the rest covered by a body in front, as before.
+- `npx vitest run tests/world/effects`: 58 files, 999 passed, 0 failed, 0 skipped, 5 expected-fail (the five `it.fails` that stand: mutations' control, hatchets and glaive under field_zoom_start, great-order and strays-order waiting on the scene). `npx tsc --noEmit -p .` exit 0. The quick list (tests/engine-math.test.ts, tests/no-clock.test.ts): 2 files, 16 passed, 0 failed, 0 skipped. The six readers with tests/scenes/level/rallied.test.ts and status-form.test.ts: 8 files, 206 passed, 0 failed, 0 skipped. `node tools/marks.mjs` exit 0. `npm run build` exit 0 (into memory). After the last line of code moved (one word of a comment in dev/banner.ts): tsc exit 0 and the four files that name the pennant (pennant, pennant-dev, banner, status): 4 files, 61 passed, 0 failed, 0 skipped. On the tree of this commit, with the leaves and the files in: the six readers alone, 6 files, 196 passed, 0 failed, 0 skipped, and `node tools/marks.mjs` exit 0 (9:48 PM). The whole npm test was NOT run (the lead's rule).
+
+WHAT A FRESH EYE WOULD FAULT IN THE AFTER (`assets-src/fx-banner/pennant_cure_faults.txt`, eight lines): 1 one thing reads as another: cured as far as the sheet shows (a small pale flag on a pole); left of it, on the computer the two tails are two or three pixels and read as one notch. 2 parts pass through each other: as before, bodies in front cover the pennants behind, and the larger cloth covers more of the neighbour behind. 3 flat material: one flat colour, three times the area of it. 4 visible edge: stairs on the slanted sides, a pole two to three pixels wide, small dark barbs at the tails' points, the cloth's lower side weak against the palest stone. 5 pop and motion: not judged in a still; no clip. 8 on a danger mark's fill a little weaker than on grass, still clear.
+
+QUESTIONS: none that reaches beyond my piece.
+
+NOT DONE: the iPad and the sideways phone; the pulse; an elite or a giant under a rally; a clip of the swing; the barbs at the tails' points (fault 4) and the notch on the computer (fault 1), named and not cured here. The order of listing (fault 2) is the scene's and is not asked. Whether O2498 closes is the keeper's by his rule; this is a working look.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new. Working minutes 9794.
+
+## Dec 9, 2026, 9:16 PM MT: O1683, THE RALLY PENNANT AS THE GAME DRAWS IT: ONE SHEET OF THE GAME'S OWN BUILT PAGE, FOUR LEAVES, MY FAULTS; NO CODE OF THE GAME MOVED; NO TAKE (Rule 24 (6): the next open row of my unit, by my pick)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ SINCE THE LAST ENTRY. The lead's fx31 (8:59 PM): FX35 3bb590a0 form checked and its leaf looked at, TAKEN as a working look for the round after B2; the sheets builder packs its two frames in his next packing; my shatter pick YES, nothing built until the scene lists an item; "one line to me, whole, for a row in kit/REQUESTS.md": SENT at 8:59 PM (the shatter's item). The weapons builder's mail of 9:03 PM: the Hunt's mark is in his 14e03ea57229229890a0a6ae0ed9f8939d0b39aa (code head 5dbffda7), handed to the lead, not landed: a circle of the_wild_hunt with what = 'mark' a marked body, r its hurtRadius, `from` the tick laid, `until` its last tick; a mark laid again is a NEW circle under a new id and the old one is listed no more from that tick, before its own `until`. No answer owed to either.
+
+WHY THIS ROW. My rows open "on nothing" in the keeper's OWED rev 224 are twenty; the three looks that wait on the weapons builder's words open only when B2 is main (fx30), and it is not (main c0a13e39 at 8:40 PM). O1683 is a row of the look sample itself: the pennant is met in level 1. It was BUILT and on main since Dec 6 (`clothGold: 1 / 2`, the lead's ruling of 12:21 AM MT that day); what the row lacked is a still of it on the built page of main. This entry is that still.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00 (FX35). main under it is 988badfcc1f3260a6bc346f61221a67cef699955; nothing merged. No file of src/ or tests/ moves; src/data/MANIFEST.json does not move; no stored ride moves.
+
+WHAT IT HOLDS (all under assets-src/fx-banner/):
+- `pennant_scan.mjs`: plays a stored ride headless by the rules alone and writes, a step, the bodies a rally stands on in the view, whether a foe's danger mark lies on each, and the step after a rally ends.
+- `pennant_game_sheet.py`: picks the moments, has the stills drawn by the game's built page, cuts the cells at true size, PROVES and writes the leaves and `proof/pennant-in-game.measures.json`.
+- `proof/`: the four leaves and the measures. `pennant_game_faults.txt`: my faults. `RECIPE.md`: the two commands.
+
+MY PICKS, each with its reason (Rule 24 (1); all inside my files):
+1. THE GAME'S OWN PAGE AND THE TREE'S JUDGED RIDES, no dev page, no scratch, nothing laid by hand. Reason: the row asks what a player of main sees; a stand-in laid on a dev page would answer another question.
+2. THE CASES: the first rally at the middle of its time; ITS TWIN a step after that rally ends, the same bodies; the most pennants at once; a rally inside a foe's danger mark; the darkest (LA1.1) or palest (LA1.5) ground under a rally, of up to ten tried. Reason: the lead's order of 3:57 AM names alone, in a crowd, under a foe's danger mark, the darkest floor and the palest paving, the computer and the upright phone at true size; the twin is the proof that what is read is the pennant.
+3. A MOMENT IS PICKED ONLY WHERE EVERY RALLIED BODY STANDS below 0.4 of the window's height and 0.08 clear of its sides and foot. Reason: the interface lies over the field's top and the picture's edge cuts a pennant; such a picture cannot be read. SAID AS A FAULT, not hidden: a pack under the interface shows no pennant (fault 7).
+4. THE FLOOR'S CELL IS PICKED AMONG THE TRIED RALLIES WHOSE PICTURE IS NOT COVERED, and the covered ones are counted on the cell's strip. Reason: the standing rule on covered pictures (not read for the place, named with the raw offset, the script breaks over a tenth of a window's pictures); the first run BROKE on it (2 of 16 pictures, both floor cells of LA1.1), and I did not pass it by the switch.
+5. A STAFF SHOWING FEWER THAN 0.85 OF THE CELL'S LONGEST STAFF IS PART COVERED: not read for the place, its raw offset named. Reason: a staff half behind a body reads as a staff out of place by ten pixels; that is the cover, not the painter.
+6. EACH STAFF IS SAID TWICE: against the painter's place (0 wanted) and against the move all the pennants of its picture share. Reason: one picture stood moved as a whole by (-4.0, -2.3) px. MEASURED by a run beside the sheet (eight stills of the same ride about that step, read by the sheet's own reader): the shared move is (+0.2, -0.1), (0.0, +0.2), (+0.1, 0.0) px at steps 24340, 24348, 24352, then (-4.0, -2.3), (-3.8, +3.0), (-0.3, -2.8), (-2.0, +0.1) at 24356, 24360, 24364, 24372 and (+0.7, +0.4) at 24390: it starts in one step, turns about and dies. That is the shape of the drawing's shake (src/scenes/level/model.ts moves and rolls the whole picture; the build team's): STATED as the cause, not read from the state. The pennants keep their place on their bodies through it.
+7. THE CLOTH STAYS AS RULED (HALF, the lead, Dec 6, 12:21 AM MT) and the size as ruled (Dec 5, 4:33 AM MT, "no smaller than this in any window"). Nothing of status.ts moves in this commit.
+8. THE NEXT ROW OF MINE AFTER THIS ONE, where B2 is still not main: fault 1 below, the pennant's read at true size on the computer, a red first, inside status.ts, keeping both rulings (the cloth's colour; no smaller). Reason: it is a fault a player of level 1 meets in his second minute and it is in the look sample.
+
+THE SHEET (assets-src/fx-banner/proof/, four leaves, each a JPG under 3,000,000 B; a floor and a window a leaf, five cells a leaf, every cell the window's own pixels):
+- `Dusk Knight - Rally pennant in the game, the darkest floor, computer - main 988badfc - 2892x1746.jpg` (2,764,093 B)
+- `Dusk Knight - Rally pennant in the game, the darkest floor, upright phone - main 988badfc - 3549x1894.jpg` (2,957,186 B)
+- `Dusk Knight - Rally pennant in the game, the palest paving, computer - main 988badfc - 2892x1746.jpg` (2,731,290 B)
+- `Dusk Knight - Rally pennant in the game, the palest paving, upright phone - main 988badfc - 3549x1894.jpg` (2,859,644 B)
+SAID PLAINLY, HOW IT WAS MADE: the game's built page of the clean head 3bb590a0 (the page's own record: commit 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00, dirty false; made 9:04 to 9:05 PM MT), built into the machine's memory and not onto the disk; 43 stills of four judged rides; the leaves are JPGs for the size limit, the cells' own pixels are held by sha256 in the measures file.
+
+MEASURED (by the script, on the stills themselves; 20 cells):
+- NO TWO CELLS ARE EQUAL pixel for pixel.
+- THE PENNANT IS DRAWN BY THE GAME ON MAIN: in LA1.1's judged rides the first rallied body is in the view at step 6468 (the computer, second 107.8) and 6079 (the upright phone, second 101.3); at most 6 at once in LA1.1, 18 in LA1.5 (the computer).
+- THE CLOTH'S COLOUR on the still is the one mixed by name: (230, 200, 143), 0.50 of the way from the plan's bone-white (242, 235, 221) to its gold (217, 164, 65); a pennant holds 23 pixels of it at the least and 31 in the mean on the computer, 39 and 55 on the upright phone.
+- THE PLACE: 84 of 102 pennants read (45 of 56 the computer, 39 of 46 the phone). The staff against the painter's place, 0 wanted: the phone worst 0.50 px, mean 0.30; the computer worst 5.18 px, mean 0.92, and 0.77 px at the worst against the move its whole picture shares (pick 6; the other seven pictures of the computer stand within 0.62 px).
+- THE TWINS: 24 bodies a step after their rally ends, a pennant on 0 and no pixel of the cloth's colour about any of them; in the four whole cells 0, 1, 1 and 6 pixels of that colour.
+- COVERED: 0 of 8 pictures a window (fewer than half their pennants read); 18 pennants unread, three of them part covered, their raw offsets 0.4, 9.7 and 13.1 px named on their strips; of 27 rallies tried for the floors' cells 3 pictures covered and not picked.
+- NO REFRESH'S PULSE AND NO ELITE UNDER A RALLY in the four rides: the rules' rallyRefreshedAt stands on no rallied body in the view, and every rallied body is a regular.
+- The run for this commit: the six readers of a coming-in (`npx vitest run tests/tools/marks.test.ts tests/data/assets-rows.test.ts tests/doorways/rights.test.ts tests/world/sheets/items.test.ts tests/tools/gate2.test.ts tests/tools/parts-rule.test.ts`) and `node tools/marks.mjs`: MEASURED at 9:14 PM MT: 6 files, 196 passed, 0 failed, 0 skipped, exit 0; marks PASS, exit 0 (1,173 pictures read). No tsc, no build's check and no whole list: no file of src/ or tests/ moves (the disk stood at 1,590 to 1,612 MB).
+
+WHAT A FRESH EYE WOULD FAULT (`assets-src/fx-banner/pennant_game_faults.txt`, nine lines; the worst first): 1 ONE THING READS AS ANOTHER: at true size on the computer the pennant is a small dark tick, near to a letter F; the staff and the dark edge carry it and the bone-gold is hardly seen. 2 PARTS PASS THROUGH EACH OTHER: it lies over its own body's head and its neighbours, and bodies in front cover the pennants behind (7 of 14 in the fullest picture). 3 FLAT MATERIAL. 4 A HARD EDGE on soft painted bodies. 5 IT POPS in and out in one step (not judged in a still). 6 the cloth does not move. 7 a pack under the interface shows none. 8 no approved picture to hold it against. 9 inside a danger mark: no fault seen.
+
+QUESTIONS: none that reaches beyond my piece. Fault 2's second half (bodies in front cover the pennants behind) is the scene's order of listing: NOT asked of the scene builder now; the knot's row O1416 was cured by making the pennant smaller because pennants over every body read as clutter, and marks listed over all bodies would bring that back. My pick: leave the order.
+
+NOT DONE: the iPad and the sideways phone; the pulse; an elite under a rally; motion. No cure of any fault (pick 8 is the next row). Whether O1683 closes is the keeper's by his rule.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 9, 2026, 8:33 PM MT: FX35, THE FROSTFIRE MAELSTROM rev 1: THE ICE RING IS THE FROST HORN'S OWN FROST, THE FIRE RING THE PYRE'S OWN RING, TOLD APART BY THE RULES' WORD ALONE; RED FIRST; NO TAKE; THE LOOK WAITS ON THE WORD AND THE PACK (the lead's order of 3:57 AM, the fourth fusion's turn)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
