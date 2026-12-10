@@ -28,7 +28,8 @@ import { WALL_FOOT_FORM } from '../wall-foot';
 import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
-import { shownRing } from '../model';
+import { SceneModel, shownRing } from '../model';
+import { SOLIDS } from '../../../world/floors/solids';
 import { aimAngle } from '../aim';
 import { musterAttack, musterRowOf } from '../muster-band';
 import { foxTrailOf } from '../fox-trail';
@@ -1099,6 +1100,88 @@ function loadGateLeaving(row: string, steps: number): Record<string, number> {
     x: sx(e.pos.x), y: sy(e.pos.y), id: e.id,
   };
 }
+/**
+ * For the sheet of a body of which only a sliver shows behind a standing solid (dev/behind-still.mjs; the
+ * mapper's row O1264; the lead's sc167 of Dec 10, 2026, 4:45 AM MT, point 5: "Show me a sheet at two or three
+ * shares on the stone and on the broken pillar before you fix the number"): the demo state emptied of bodies,
+ * marks, solids and things, with ONE Small solid that wears the picture `frame` of the floors' rows
+ * (src/world/floors/solids.ts: a Small solid wears the row of its id) and ONE Fodder body of land 1 straight
+ * behind it, the two rounds touching, as the floors' builder laid them for his sheet of 4:41 AM MT. It is no
+ * ride of the rules; where the two stand is the page's own, in shares of the view.
+ * `share`: the share of the body's picture that may show and the body still counts as hidden, set on this
+ * page's view (LevelView.bodySliverShare; the game sets it nowhere).
+ * `parts`: `both`, or `body` or `solid` alone, or `none`: the same state with one or both left out, for the
+ * measure of what the body paints and what of it is seen.
+ * `aside`: how far to the right of the solid's middle the body stands, in radii of the solid (0: straight
+ * behind it), so that more of it shows beside the solid.
+ * Gives the places and the scale in px of the canvas, the share of the body's picture that shows as the scene
+ * reckons it (found by halving, with models of the page's own: the least share at which the solid gives
+ * way; 1 where it gives way at none), and whether the solid gives way at `share`.
+ */
+function loadBehind(row: string, frame: string, share: number, parts: string, aside = 0): Record<string, number | boolean | string> {
+  if (!['both', 'body', 'solid', 'none'].includes(parts)) throw new Error(`There is no part "${parts}": the parts are both, body, solid, none`);
+  const small = SOLIDS.filter((r) => r.class === BEHIND.class);
+  const id = small.findIndex((r) => r.frame === frame);
+  if (id < 0) throw new Error(`No Small solid wears "${frame}": the rows are ${small.map((r) => r.frame).join(', ')}`);
+  load('demo', row, 0);
+  const state = need();
+  const v = state.view;
+  state.enemies = [];
+  state.hazards = [];
+  state.shapes = [];
+  state.field.props = [];
+  state.field.chests = [];
+  state.field.gems = [];
+  state.field.coins = [];
+  state.field.pickups = [];
+  const r = settingNumber('prop_small_radius_L');
+  const x = v.x + v.w * BEHIND.right;
+  const y = v.y + v.h * BEHIND.down;
+  const solid = { id, class: BEHIND.class, shape: solidCircle(x, y, r) };
+  state.field.solids = [solid];
+  const e = placeBody(state, PHASE_1_BODIES[0]!, x, y, {});
+  e.pos = { x: x + aside * r, y: y - r - e.radius };
+  e.prev = { ...e.pos };
+  // The share that shows, as the scene reckons it: the least share at which the solid gives way.
+  const givesAt = (at: number): boolean => {
+    const model = new SceneModel();
+    model.bodySliverShare = at;
+    for (let i = 0; i < BEHIND.ticks; i++) {
+      model.tick(state, []);
+      state.clock.tick++;
+    }
+    return model.list(state, 1).some((it) => it.kind === 'solid' && it.id === id && it.gives?.gives === true);
+  };
+  let lo = 0;
+  let hi = 1;
+  const never = !givesAt(1 - 1 / (1 << BEHIND.halvings));
+  const always = givesAt(0);
+  for (let i = 0; i < BEHIND.halvings; i++) {
+    const mid = (lo + hi) / 2;
+    if (givesAt(mid)) hi = mid;
+    else lo = mid;
+  }
+  const reckoned = never ? 1 : always ? 0 : hi;
+  if (parts === 'solid' || parts === 'none') state.enemies = [];
+  if (parts === 'body' || parts === 'none') state.field.solids = [];
+  (scene as LevelView).bodySliverShare = share;
+  scene.reset();
+  const settle = ticksOf(solidGivesS()) + 1;
+  for (let i = 0; i <= settle; i++) {
+    scene.tick(state, []);
+    if (i < settle) state.clock.tick++;
+  }
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    frame, share, parts, aside, reckoned, gives: !never && share >= reckoned,
+    pxPerL: px, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px,
+    solidRadiusPx: r * px, bodyRadiusPx: e.radius * px, bodyFeetY: height / 2 + (e.pos.y - v.y) * px,
+    body: e.body, tick: state.clock.tick,
+  };
+}
+/** Where the page's solid stands, in shares of the view; the ticks a model of the page's own is shown before it is asked; the halvings of the search. The page's own. */
+const BEHIND = { class: 'small', right: 1 / 4, down: 1 / 8, ticks: 3, halvings: 12 } as const;
+
 /** Where the page's gate stands, in shares of the view, and how the body stands in it, in shares of its radius and of the gate's half length: the page's own. */
 const GATE_AT = { wallUp: 1 / 4, right: 1 / 6, inside: 0.25, clear: 1.5, id: -7 } as const;
 
@@ -2546,6 +2629,7 @@ const sceneDev = {
   loadShot,
   loadAura,
   loadGateLeaving,
+  loadBehind,
   loadLined,
   loadLinedSolids,
   enterWorld,
