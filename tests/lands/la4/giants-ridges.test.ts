@@ -1,4 +1,4 @@
-// LAND 4, THE TWO GIANTS THAT CARRY SAND RIDGES RAISE NONE (the team of Land 4; the rule's file,
+// LAND 4, THE TWO GIANTS THAT CARRY SAND RIDGES RAISE THEM (the team of Land 4; the rule's file,
 // src/sim/enemies/ridges.ts, is the land's own, so the cure is this team's).
 // game-plan/ENEMIES-bosses.md l.612, LR74: "a giant has no signature. It is a regular made large, so in lands
 // 2 to 8 it also carries its land's rule wherever its regular carries it ... These giants carry it: ... Giant
@@ -11,21 +11,20 @@
 // calls for it" (these two cards call for it).
 // THE CLAUSE HELD, one: in the fight of each of the two giants, on the real loop, a Sand Ridge is told for
 // the giant's body after its inherited attack ended.
-// WHY IT IS ASKED: the rides of LA4.1 and LA4.4 (tests/lands/la4/rides/read-LA4.1.json, read-LA4.4.json,
-// STATED) held 8 Giant Cut-ins and 7 Giant Shield Shoves and no ridge of either giant. The boss says each end
-// of the inherited attack to the land's rules (EnemiesModule.landRuleEnded), and the rule answers for a
-// regular and an elite alone (ridges.ts, carriesRidges, by landrule.ts, carries).
+// WHY IT IS ASKED: the rides of LA4.1 and LA4.4 before the cure (tests/lands/la4/rides/read-LA4.1.json,
+// read-LA4.4.json, STATED) held 8 Giant Cut-ins and 7 Giant Shield Shoves and no ridge of either giant. The
+// boss says each end of the inherited attack to the land's rules (EnemiesModule.landRuleEnded), and the rule
+// then answered for a regular and an elite alone (ridges.ts, carriesRidges, by landrule.ts, carries).
 // THE RIDE (the way of tests/sim/enemies/formation.giant.loop.test.ts): createSim with every real module, the
 // level of the data whose fight is the giant's, from one tick before the fight's mark; the knight stands,
 // carries no weapon, and his health is made whole before every step, so that the fight goes on. The end of
 // the inherited attack is heard by a wrap of the door that hands every word on.
 // No number of the game is typed: the giants are named by the plan's words, their levels and fights are the
 // data's, the warning's length is the data's, the ridge is known by the rule's own names.
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
-// green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
-// what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
-// FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
-// the cure: write `it` for `it.fails`; vitest reds the expected fail once the cure has made the clause hold.
+// CURED (Dec 9, 2026, the team of Land 4, in src/sim/enemies/ridges.ts by the loan of its owner, the lords
+// builder: RIDGE_GIANTS, carriesRidges; the rule's own clauses of a giant stand in
+// tests/sim/enemies/giants.ridges.test.ts). It was carried as EXPECTED FAIL D3 by the lead's rule R47 of 3:41 PM
+// MT; mark and row are out in the sha of the cure, and no expect of this file moved.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { RIDGE, RIDGE_RULE } from '../../../src/sim/enemies/ridges';
@@ -111,7 +110,7 @@ function ride(card: string): Seen {
 
 describe('LA4: the giants that carry Sand Ridges raise a ridge after their inherited attack (ENEMIES-bosses.md l.612, LR74; boss-cards/LA4-scorched-wastes.md l.233, l.254)', () => {
   for (const card of GIANTS) {
-    it.fails(`EXPECTED FAIL D3 (game-plan/ENEMIES-bosses.md l.612, LR74; game-plan/boss-cards/LA4-scorched-wastes.md l.233, l.254; the cure is of the Land 4 team, src/sim/enemies/ridges.ts by the loan of the lords builder): the ${card}: a Sand Ridge is told for its body after its inherited attack ended`, () => {
+    it(`D3, cured (game-plan/ENEMIES-bosses.md l.612, LR74; game-plan/boss-cards/LA4-scorched-wastes.md l.233, l.254): the ${card}: a Sand Ridge is told for its body after its inherited attack ended`, () => {
       const seen = ride(card);
       const says = `${card} on ${seen.id}: ${seen.ends} ends of its inherited attack said to the land's rules, ${seen.ridges} Sand Ridges told for its body`;
       console.log(`  ${says}`);
