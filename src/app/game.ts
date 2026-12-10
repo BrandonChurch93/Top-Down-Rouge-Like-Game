@@ -64,7 +64,7 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
+import { Focus, listens, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1389,6 +1389,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   function ground(): KeyGround {
+    // A slot of Remap keys listens: the next key is the slot's (game-plan/GAME-PLAN-settings.md l.306).
+    if (listens(core)) return 'listen';
     const id = core.screen().id;
     if (core.state() !== null && LIVE.includes(id)) return 'ride';
     return HAND.includes(id) ? 'hand' : 'page';
@@ -1448,7 +1450,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
+    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS, core.bindings());
     padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
@@ -1590,9 +1592,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
-    const held = keys.press(e.code);
+    const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
-    const i = keyIntent(e.code, g, e.shiftKey);
+    const i = keyIntent(e.code, g, e.shiftKey, core.bindings());
     // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
     const card = i === null ? null : liftCard(i);
     if (card !== null) lifts.press(e.code, card.id, handKey());

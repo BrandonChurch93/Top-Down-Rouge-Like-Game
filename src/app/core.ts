@@ -49,8 +49,9 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
-import { BUILT, RESET as RESET_KEYS } from '../ui/binders/remap_keys';
-import type { Bindings } from '../ui/binders/remap_keys';
+import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
+import type { Bindings, RemapView } from '../ui/binders/remap_keys';
+import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
@@ -247,6 +248,18 @@ export interface Core {
   act(control: string, along?: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * What the app holds of the keys the player set (Remap keys, game-plan/GAME-PLAN-settings.md l.303): the
+   * readers of the keys and of the controller read every row they play from it (src/app/inputs/keyboard.ts,
+   * gamepad.ts); a device it does not name plays its rows' own keys.
+   */
+  bindings(): Bindings;
+  /**
+   * A key pressed while a slot of Remap keys listens (l.306), by the word of its cap: the view's own answer to
+   * it (src/ui/binders/remap_keys.ts, `heard`: the prompt closes and the deed `bind` asks the key for the slot),
+   * walked as a press is. Nothing where no slot listens.
+   */
+  heard(key: string): Taken;
   /**
    * True for a control of the menu showing whose press this page refuses as its save stands: a page that reads
    * only (another page writes the profile) starts no ride and changes nothing of the profile, and the Settings'
@@ -1103,6 +1116,15 @@ export function createCore(options: CoreOptions): Core {
       // The lessons shown out go with the profile: a fresh profile is taught again.
       seenLessons.clear();
       store.setHasSave(false);
+      return true;
+    }
+    if (deed.type === BIND_KEY) {
+      // l.307: the key is the slot's, and a slot of the same screens that held it takes the key this one held
+      // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
+      // NOT DONE: the controller's list (src/app/inputs/gamepad.ts hands no button to a slot yet, so no press
+      // reaches this with the controller's device); the keys set are in no save (O355).
+      if (deed.device !== KEY_DEVICES[0]) return false;
+      bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
       return true;
     }
     if (deed.type === RESET_KEYS) {
@@ -2257,6 +2279,16 @@ export function createCore(options: CoreOptions): Core {
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
+    bindings: () => bindings,
+    heard(key) {
+      if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
+      const road = roads[menu.id];
+      if (road === undefined || !REMAP_SCREENS.some((id) => id === menu.id)) return 'none';
+      sync();
+      const view = menuView ?? seen(menu.id, road, undefined);
+      const step = keyHeard(view as RemapView, key);
+      return step === null ? 'none' : take(road, step, view);
+    },
     act(control, along) {
       // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
       if (halted) {
