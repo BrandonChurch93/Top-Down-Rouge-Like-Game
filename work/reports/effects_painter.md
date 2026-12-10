@@ -1,5 +1,64 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 1:49 PM MT: THE SPRAY OF A DEATH FALLS (the spurts that hang in the air once the body has faded; the lead's fx62 "the spurts first"): a working look, no take; ONE head over the listed ee8354f3
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ since my last entry: the lead's fx62 (1:17 PM: ee8354f3 LISTED for the round after in place of ea86eb6d; my seven picks stand as working picks; the hairline and the widest band wait as rows of the keeper; "Next: your rows as before, the spurts first. No answer owed."); the sheets builder (1:19 PM, STATED by him: with all nineteen frames the shared pack is 350 frames on 19 sheets, one sheet changes, loaded 21,888 B over the pack with the eleven, the peak 488,729 B under the 297 line; he packs ee8354f3 where the lead lists it).
+
+SENT since my last entry: 1:15 PM the sheets builder (the eight frames), the keeper (O2740's cure and two rows for after the look sample), the lead (fx66, the hand-in of ee8354f3 with its eight leaves); 1:18 PM the landing builder (ee8354f3 in the place of ea86eb6d, by fx62).
+
+HELD FROM BEFORE (not yet in the record): ee8354f3 MEASURED 1:12 to 1:15 PM: `node tools/marks.mjs` exit 0 (1,226 pictures, 0 faults); tsc exit 0; vitest of my folder with the quick list and tests/tools/parts: 74 files, 1,184 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0; MANIFEST not moved. The seven other leaves of the trail read one by one: no text clipped, nothing overlaps.
+
+MY PICK TO BUILD IT NOW (rule 24 (1) and (6)): the lead's 9:50 AM word names the spurts "the first to cure after the look sample", and fx62 says "the spurts first". I built the cure now as a working look and the lead decides when it rides. Reason: every regular death shows it from the first seconds of a ride and the Giant Boar Raider dies at about 7:25 of a first ride ("a fault a player would meet in the first ten minutes outranks every other row"; "Nothing stops"); built now it can be looked at with the look sample, and it holds nothing back: it is my folder alone.
+
+THE FAULT, as it stood on main: a death's burst lives the plan's Steel fade (`steel_blood_fade_s`, game-plan/ENEMIES-behaviours.md l.63: "a small dark spray in the hit direction ... no pools, stains or limbs") and a regular body is gone after its death's own time, sooner; from then to the end the parted specks of the spray stood where they were and only thinned. Over a big body (`bigDeathSpray`) each spurt thinned by its own life and the last begins at `BIG.stagger` of the spray's, so it stood whole and dark over a wreck the giants' painter had nearly paled away.
+
+WHAT WAS BUILT, in the order of the commits (all on `agent/world-effects-looks`, over ee8354f3; main is NOT merged into it):
+- `96e6178e` RED: `tests/world/effects/spray-fall.test.ts`. MEASURED 6 failed / 6 passed; tsc exit 0.
+- `f7948049`: the dev page's strip of a death (`src/world/effects/dev/dev.ts`, `strip`): the body under a burst is drawn at the burst's own tick and is not drawn from the death's end on. Before, the strip showed the body through the burst's whole life, which the game does not. No game file.
+- `5df488c2` GREEN: `src/world/effects/steel.ts`: `LOOK.sprayFall`, `fallen`; the spray of `steelDeath` and the spurts of `bigDeathSprayWith` fall. Two old clauses restated (below).
+- `3f9ca38e` RED, one clause more: "no spurt is stronger than the first to rise, at any step". MEASURED 1 failed / 12 passed; tsc exit 0.
+- `377f2643` GREEN: every spurt of a big body thins with the whole spray.
+- this entry's commit: `assets-src/fx-steel/spray_fall_sheet.py`, the two leaves and their two records, RECIPE.md "The spray of a death falls", this record. No game file.
+
+MEASURED on 377f2643 (ended 1:40 PM), one job after another: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/parts`: 75 files, 1,197 passed / 0 failed / 0 skipped, 5 expected failures; `node tools/build.mjs` exit 0. The measure on this entry's own commit stands at the foot of this entry's mail (fx67), not here: this file is in that commit. `src/data/MANIFEST.json` NOT moved (no file under src/data differs from ee8354f3). ASSETS.md and no `original` folder moved: marks not owed. No stored ride moves by the rules: the painter draws and changes nothing of the state (STATED by its form; tests/no-clock.test.ts passes); I store no ride. A stored picture of a ride that shows a death would differ: I know of none stored.
+
+MEASURED on the stills themselves (the script stops where one fails; `proof/spray-fall.measures.json`, `proof/spray-fall-game.measures.json`):
+- The dev page (flat ground, the pack of main 57b00891, the pages of f7948049 and 377f2643, each made on a clean tree; of src/ the painter alone differs between the two): BEFORE and AFTER are NOT equal pixel for pixel in every cell from share 0.2 on of a regular death and from share 0.35 on of the Giant Boar Raider's last death key, blood on and off; before that they ARE equal (the spray is whole). Where the page laid the spray alone, its middle stands lower AFTER by 21.0, 36.44 and 56.35 px at ticks 19.5, 24 and 28.5 of 30 (0.985, 1.708 and 2.642 of a body's radius of 21.33 px); the offset across is -0.01, -0.12 and 0 px (0 wanted). Blood off: 21.02, 36.58, 56.54 px; across -0.01, 0.04, -0.13.
+- The game's floor (the dev page's own rider on land 1's level 5, the closer view, the Greatsword; three Boar Raiders die on tick 1197): NOT equal at ticks 1211, 1215, 1218 and 1222 (10,450, 11,081, 10,839 and 10,114 px differ, every one inside the cut); the still of tick 1196 IS equal in the two; the knight and the count of bodies are alike at every tick (one ride). No height is claimed in the game: the spray alone is too pale over that floor to be told by a count.
+
+THE LEAVES (read before the commit, the head and the tail of each at full size: no text clipped, nothing overlaps):
+- `assets-src/fx-steel/proof/Dusk Knight - The spray of a death falls, before and after, a regular death and the Giant Boar Raider, on the dev page, the pages of f7948049 and 377f2643 - main 57b00891 - 3104x4339.png` (1,528,090 B)
+- `assets-src/fx-steel/proof/Dusk Knight - The spray of a death falls, in the game, before and after, three Boar Raiders on Borderland Keep level 5, f7948049 and 377f2643 - main 57b00891 - 3608x1937.jpg` (2,481,534 B)
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number, the comparison sets do not exist):
+1. ONE THING READS AS ANOTHER, less than before and not gone: once the body is gone the spray is still a fan of specks over bare ground. It now comes down as it thins, but at the first moment after the body is gone it stands about one body radius lower and is a fan in the air still.
+2. MOTION THAT FLOATS: UNKNOWN on stills. The fan comes down as one picture; its drops neither spread nor land. A fresh eye may read a picture sliding down. No film and no strip tick by tick was made.
+3. IN THE GAME THE CURE IS SLIGHT: over the keep's floor the spray after the death's end is pale in both rows; by about 25 ticks neither shows it to an eye that is not looking. What a player can see of the fall lies between ticks 14 and 22 of 30.
+4. PARTS PASS THROUGH EACH OTHER, ON MAIN AS HERE: the spray of a body killed beside the knight is drawn over the knight (BEFORE shows it too). Falling, more of it comes down across him where the body stood above him on the screen. The order of the layers is the scene's; named to the keeper as a row for the scene builder, and to the lead in fx67.
+5. The big body: at shares 0.65 and 0.8 the spurts are still seen over a wreck nearly gone, thinner and lower than before; they reach its foot only at the very end.
+6. EMPTY OR UNFINISHED AREA: the drops thin to nothing and leave no mark. The plan allows none (l.63).
+
+MY PICKS, each with its reason (rule 24 (1): inside my piece; none is a number of the game, each is a share of a painted picture's own measure or of a life):
+1. THE FALL BEGINS WHEN THE SPRAY HAS FLOWN APART (`LOOK.sprayParts` of the death) AND LASTS THE BURST'S WHOLE LIFE, slow at first and faster (`fallen`, the square of its share). Reason: the whole spray of FX4-3 moment 1 is an approved picture and stays where it was approved; a thing that falls starts slow; and it must still be coming down when the body is gone, which is the fault.
+2. `LOOK.sprayFall` IS 3 BODY RADII, NOT 2. I looked at both on the dev strip. At 2 the fan stood, by my arithmetic, about two thirds of a radius lower at the first moment after the body is gone and read as the same fan standing; at 3 it is MEASURED 0.985 of a radius lower there. Its foot ends under the body's place on the ground whichever way the blow threw it.
+3. STRAIGHT DOWN AND AS ONE: no piece is moved across, turned or stretched by the fall, and no drop lands. Reason: the plan allows no pool, stain or limb (l.63), and a drop that spread or landed would want a new picture (no take without a line to the lead).
+4. THE FLASH AND THE EMBERS DO NOT FALL: sparks fly from the chest as they did; only the blood and, blood off, the grit in its place come down.
+5. A BIG BODY'S SPURTS COME DOWN TO ITS FOOT, WHERE THE DUST LIES (`BIG.puffDrop`), each from the moment it has flown apart. Reason: the dust already marks the foot of a lying body; a spurt that ends there ends in something.
+6. EVERY SPURT OF A BIG BODY THINS WITH THE WHOLE SPRAY, not by its own life. Reason: the fall alone left the last spurts whole and dark at 0.8 of the spray, over a wreck nearly gone (seen on my own first strip of 5df488c2). No word of BIG moves, and the first spurt thins as it did. The giants' painter calls this function: told in one line, and his own test of it (`tests/world/bodies/big/death-spray.test.ts` at 7f1e7f3e, READ by the API, not run) holds his lay against my painter's own, so it follows the look.
+7. TWO OLD CLAUSES RESTATED, NOT LOOSENED TO PASS: `big-spray.test.ts` "rises about the place given" now reads the height of the WHOLE spurt at every step (a parted one falls, by pick 5); `steel.test.ts` reads no height of the spray's pieces in the Steel-fade clause (the heights are held, more strictly, by `spray-fall.test.ts`).
+8. THE SHEET COUNTS EVERY PIXEL OFF THE FLAT GROUND (`SEEN` 0), the ground proved one flat colour on the strip's first row. Reason: at a threshold of 6 the palest cell lost most of its spray and its middle wandered 2 px across; that was the threshold's, not the painter's.
+9. THE GAME'S LEAF IS OF LAND 1'S LEVEL 5, the dev page's own rider (the pattern of `death_fade_sheet.py`), not of level 1 and not of a stored ride: there a group of deaths with no other burst alive was found at once (tick 1197). The leaf's name and words say so.
+
+NOT DONE: no film and no strip tick by tick (fault 2 UNKNOWN); the game's leaf in the other three windows; a leaf of the Giant Boar Raider's new spray on the game's own page (the giants' painter is not merged here: his 7f1e7f3e meets this at the landing); the drops do not spread or land; the spray over the knight (the scene's order); in-game stills of the trail from the real pack (waits on the sheets builder's pack sha); then O2766, the ice ring's hoop, the shatter's hoop, O2590, O2735, O2741 to O2746, the widest band, the hairline.
+
+SLIPS, mine: (a) a large JSON dumped to my own screen again (`death-fade-measures.json`); (b) 134 MB of full-window stills of the iPad's stored ride made for this and removed unused (the camera moves; the disk fell to 1,728 MB and came back); (c) the first leaf of the dev page was written into `proof/`, then removed BY ITS EXACT NAME and made anew for one sentence more (the thinning), before any commit or mail: no sheet mailed was written over; (d) the HEAD.json files of the two folders of the game's stills were written by hand (the commit, the time of the stills by `ls`), where the strips' are written by the script.
+
+Takes: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new. Working minutes: 10,757 at 1:49 PM. Disk: 1,810 MB free. Scratch held: `out/work/trail` (277 MB, for the pack's comparison), `out/work/sprayfall` (the strips, 29 MB).
+
 ## Dec 10, 2026, 1:12 PM MT: THE TRAIL'S SHALLOW TURN, LAID OF NARROW PIECES (a fault of my own trail ends, cured; O2740 as a working look still): the fourth cut, no take; head 4da03f61 and this entry's commit over it, over the listed ea86eb6d
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

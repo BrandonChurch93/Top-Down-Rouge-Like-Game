@@ -1,0 +1,79 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "f79480497872cee4e6569c699d726ef9b60a1510",
+  "cleanTree": true,
+  "made": "Dec 10, 2026, 1:43 PM MT",
+  "by": "hand: git switch --detach, the command of RECIPE.md, git switch back; git status read clean but for untracked scratch"
+ },
+ "after": {
+  "commit": "377f2643b647c5c59a40d1c5074b44d53ce8a35d",
+  "cleanTree": true,
+  "made": "Dec 10, 2026, 1:42 PM MT",
+  "by": "hand: the command of RECIPE.md on the branch's head; git status read clean but for untracked scratch"
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/steel.ts"
+ ],
+ "death": 1197,
+ "lifeTicks": 30.0,
+ "cut": [
+  796,
+  284,
+  1240,
+  676
+ ],
+ "madeBy": "the page's own rider on land 1's level 5, kept alive by the contract's test switch, the field's zoom at the start 0.75 (the closer view), begun with the Greatsword, from tick 900 steered at the bodies nearest him; still.mjs --windows wide --level 1.5 --zoom 0.75 --starter greatsword --meet 900 --tick 1196 --more ...",
+ "cells": [
+  {
+   "tick": 1211,
+   "ticksAfterTheDeaths": 14,
+   "pxThatDiffer": 10450,
+   "boxOfWhatDiffers": [
+    873,
+    417,
+    1181,
+    575
+   ]
+  },
+  {
+   "tick": 1215,
+   "ticksAfterTheDeaths": 18,
+   "pxThatDiffer": 11081,
+   "boxOfWhatDiffers": [
+    862,
+    386,
+    1175,
+    565
+   ]
+  },
+  {
+   "tick": 1218,
+   "ticksAfterTheDeaths": 21,
+   "pxThatDiffer": 10839,
+   "boxOfWhatDiffers": [
+    860,
+    368,
+    1172,
+    564
+   ]
+  },
+  {
+   "tick": 1222,
+   "ticksAfterTheDeaths": 25,
+   "pxThatDiffer": 10114,
+   "boxOfWhatDiffers": [
+    858,
+    355,
+    1170,
+    580
+   ]
+  }
+ ],
+ "equalBeforeTheDeathsAtTick": 1196,
+ "leaf": {
+  "file": "Dusk Knight - The spray of a death falls, in the game, before and after, three Boar Raiders on Borderland Keep level 5, f7948049 and 377f2643 - main 57b00891 - 3608x1937.jpg",
+  "bytes": 2481534
+ },
+ "faults": "(1) PARTS PASS THROUGH EACH OTHER, on main as here (BEFORE shows it too): the spray of a body killed beside the knight is drawn over the knight; falling, more of it comes down across him where the body stood above him on the screen. The order of the layers is the scene's, not this piece's. (2) THE CURE IS SLIGHT IN THE GAME: over this floor the spray after the death's end (18 ticks) is pale in both rows, and by 25 ticks neither row shows it to an eye that is not looking for it; what a player can see of the fall lies between ticks 14 and 22. (3) MOTION THAT FLOATS or stutters: UNKNOWN, stills only, and the camera moves between the cells. (4) Each pixel is drawn twice its size here: in the window the specks are half this large. (5) A ride of the dev page's own rider on level 5, not Borderland Keep level 1 and not a stored ride."
+}
