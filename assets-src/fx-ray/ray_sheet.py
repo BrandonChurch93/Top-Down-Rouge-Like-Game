@@ -26,6 +26,11 @@ it). PROVES before a leaf is written, and breaks if a proof fails:
      area (let go, of the core closed to the share of its width the painter closes it to) is FAINT OR COVERED: it is not read for the place and is named with what was read. The script
      breaks when more than a tenth of a window's beams are. The last column (the beam let go, closing) is read
      against the box the rules listed last.
+  4. REV 2 ON (--rev 2 --head <sha>: the look has left the list, its painter is in the game's register; WITH is
+     the head's own build and WITHOUT a scratch, never pushed, in which the look's painter lays nothing): THE
+     WIDTH THE EYE CAN SEE, each beam in its turn: over the middle of its length (MIDDLE), at each pixel step
+     along it, how far across the box the look's pixels reach from side to side inside the rules' box; the
+     middle one of all the steps as a share of the box's own width (1 wanted: what is seen is what hits).
 Then the leaves: a floor, a window and a form a leaf; a case a row; a step of the sweep a column; every cell at
 the window's own pixels. A leaf is a JPG at the highest quality that stays under 3,000,000 B.
 """
@@ -62,6 +67,9 @@ FLOOR_WORDS = {'LA1.1': 'the darkest floor (the grass, level 1 of land 1)', 'LA1
 FLOOR_NAME = {'LA1.1': 'the darkest floor', 'LA1.5': 'the palest paving'}
 FORM_WORDS = {'base': "THE SAINT'S RAY (base)", 'evolved': 'THE EYE OF DAWN (evolved: two beams)'}
 FORM_NAME = {'base': "Saint's Ray base", 'evolved': 'Eye of Dawn evolved'}
+
+
+MIDDLE = (0.4, 0.8)  # PICK: a beam's seen width is read over this share of its length
 
 
 def named():
@@ -119,6 +127,15 @@ def read_beam(b, diff, brighter, n, closing):
     m['offLinePx'] = float(c.mean())
     m['turnOffDeg'] = float(math.degrees(math.atan2(float((a * c).sum()), float((a * a).sum()))))
     m['farthestShare'] = float(a.max() / length)
+    # the width the eye can see: inside the rules' own box, over the middle of the beam's length, the span across at each pixel step along
+    mid = near & (np.abs(across) <= h + 1) & (along >= MIDDLE[0] * length) & (along <= MIDDLE[1] * length)
+    if mid.any():
+        step_of = along[mid].astype(int)
+        acr = across[mid]
+        spans = [float(acr[step_of == q].max() - acr[step_of == q].min() + 1) for q in np.unique(step_of)]
+        m['seenWidthShare'] = float(np.median(spans) / (2 * h))
+    else:
+        m['seenWidthShare'] = None
     m['read'] = bool(strong.sum() >= own / 3)
     return m
 
@@ -127,6 +144,11 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('ray sheet: --rev 2 on needs --head <sha>, the head whose build the stills are of')
+    stem = 'ray-in-game' if rev == 1 else f'ray-in-game-rev{rev}'
     os.makedirs(out, exist_ok=True)
     n = named()
     records, twins, pages = [], {}, {}
@@ -192,6 +214,11 @@ def main():
             offsets[k] = {'beams': len(cs), 'worstOffLinePx': max(off), 'meanOffLinePx': float(np.mean(off)), 'worstTurnOffDeg': max(turn), 'meanTurnOffDeg': float(np.mean(turn)),
                           'farthestShareMost': max(far), 'farthestShareLeast': min(far)}
             print(f"ray sheet: {k}: {len(cs)} beams read; off the box's middle line: worst {max(off):.2f} px, mean {np.mean(off):.2f} px (0 wanted); turned against the box's way: worst {max(turn):.2f} deg, mean {np.mean(turn):.2f} deg (0 wanted); the farthest strong pixel at {min(far):.3f} to {max(far):.3f} of the box's length")
+    for lv in sorted({c['level'] for c in records}):
+        for w in sorted({c['window'] for c in records}):
+            sw = [m['seenWidthShare'] for c, m in kinds['in its turn'] if c['level'] == lv and c['window'] == w and m.get('seenWidthShare') is not None and not c['marked']]
+            if sw:
+                print(f"ray sheet: the width seen in its turn, outside a mark, {lv} {w}: {min(sw):.2f} to {max(sw):.2f} of the box's width, the middle one {float(np.median(sw)):.2f} ({len(sw)} beams)")
     ahead = [m['aheadPx'] for c in records for m in c['measured']]
     print(f"ray sheet: pixels laid ahead of a box in its turn, more than {AHEAD_PX} px outside its edge: {sum(ahead)} in all, the most in one beam {max(ahead)} (0 wanted)")
     print(f"ray sheet: {len(records)} cells, none equal to another, each unlike its twin: the fewest pixels that differ {min(c['differPx'] for c in records)}")
@@ -216,9 +243,10 @@ def main():
         dr.text((16, 12), title, font=fit_text(dr, title, BOLD, 36, W - 32), fill=INK)
         lights = [c['floorLight'] for c in cells]
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait (a scratch, never pushed); the look is laid by code alone: no take, no picture of a pack; stills by the page's own call; seed 20261202; a ride of the rules with the Saint's Ray as the starting weapon" + (", the knight under the contract's switch of a test (he is hurt and does not die)." if kept else "."), DIM),
-            ("NOT IN THESE PICTURES: the wind-up's tell (a shape on the floor before a blow is danger's language: the painter lays nothing for it). THE TWIN, not shown: the same step in today's game, which draws a thin white stand-in box for the beam and for its tell.", DIM),
-            (f"Every cell is the window's own pixels about the knight, as wide as the beam's whole reach about him, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in ray-in-game.measures.json. The floor's light in these cells without the look (median, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
+            ((f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait (a scratch, never pushed); the look is laid by code alone: no take, no picture of a pack; stills by the page's own call; seed 20261202; a ride of the rules with the Saint's Ray as the starting weapon" if rev == 1 else
+              f"REV {rev}. The game's own built page of my head {head_sha} over main {main_sha}: THE LOOK HAS LEFT THE LIST OF LOOKS THAT WAIT and the game draws it, with two cures (the gold's outer band stronger: what is seen is what hits; the light behind the beam in six steps, not three). Laid by code alone: no take, no picture of a pack; stills by the page's own call; seed 20261202; a ride of the rules with the Saint's Ray as the starting weapon") + (", the knight under the contract's switch of a test (he is hurt and does not die)." if kept else "."), DIM),
+            ("NOT IN THESE PICTURES: the wind-up's tell (a shape on the floor before a blow is danger's language: the painter lays nothing for it). THE TWIN, not shown: " + ("the same step in today's game, which draws a thin white stand-in box for the beam and for its tell." if rev == 1 else "the same step of the same ride on a scratch build, never pushed, in which the look's painter lays nothing. seen = how far across the rules' box the look's pixels reach over the middle of the beam's length, as a share of the box's width (1 wanted)."), DIM),
+            (f"Every cell is the window's own pixels about the knight, as wide as the beam's whole reach about him, at no other scale; the leaf is a JPG for its size limit, the cells' own pixels are held by sha256 in {stem}.measures.json. The floor's light in these cells without the look (median, 0 to 255): {min(lights):.0f} to {max(lights):.0f}.", DIM),
             ("A row is ONE sweep at four of its steps. Over each cell: the step and world tick the page stood at; how much of its circle the beam has turned; the bodies its box touches and those inside its reach; the foe's mark it crosses; and what the STILL ITSELF measures against its twin, the same step drawn without the look, a beam a line:", DIM),
             (f"laid = pixels the look changes by more than {SEEN} of 255;  off line / turn = the strong pixels' middle against the middle line of the box the rules list, and the line through the knight's end that fits them against the box's way (0 wanted);  far = the farthest strong pixel along the box (1 = its far end);  ahead = pixels laid ahead of the box in its turn (0 wanted).", DIM),
             (PARTNER, INK),
@@ -244,14 +272,14 @@ def main():
                 for bi, m in enumerate(c['measured']):
                     who = f"beam {bi + 1}: " if len(c['measured']) > 1 else ''
                     if m['read']:
-                        l3 = f"MEASURED: {who}{m['laidInBoxWidenedPx']} px laid; off line {m['offLinePx']:+.1f} px, turn {m['turnOffDeg']:+.2f} deg, far {m['farthestShare']:.2f}, ahead {m['aheadPx']} px"
+                        l3 = f"MEASURED: {who}{m['laidInBoxWidenedPx']} px laid; off line {m['offLinePx']:+.1f} px, turn {m['turnOffDeg']:+.2f} deg, far {m['farthestShare']:.2f}, ahead {m['aheadPx']} px" + (f", seen {m['seenWidthShare']:.2f} of the box's width" if rev > 1 and m.get('seenWidthShare') is not None and c['col'] in ('turn-a', 'turn-b') else '')
                     elif 'offLinePx' in m:
                         l3 = f"MEASURED: {who}FAINT OR COVERED, not read for the place: raw off line {m['offLinePx']:+.1f} px, turn {m['turnOffDeg']:+.2f} deg from {m['strongPx']} of {m['coreOwnPx']:.0f} px; ahead {m['aheadPx']} px"
                     else:
                         l3 = f"MEASURED: {who}FAINT OR COVERED, not read for the place: no pixel laid about the box ({c['laidPx']} px laid in the cell)"
                     dr.text((x + 6, y + 46 + bi * 21), l3, font=fit_text(dr, l3, FONT, 15, side - 12), fill=INK if m['read'] else WARN)
                 im.paste(Image.fromarray(c['_rgb']), (x, y + strip))
-        what = f"{FORM_NAME[form]} in the game, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
+        what = f"{FORM_NAME[form]} in the game{'' if rev == 1 else f', rev {rev}'}, {FLOOR_NAME[level]}, {WINDOW_WORDS[window].split(' (')[0].replace('the ', '')}"
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {main_sha} - {W}x{H}.jpg"
@@ -266,7 +294,7 @@ def main():
         del c['_rgb']
     json.dump({'main': main_sha, 'pages': pages, 'partner': PARTNER, 'named': n, 'seen': SEEN, 'wide': WIDE, 'aheadPx': AHEAD_PX, 'leaves': leaves,
                'covered': {w: [sum(f), len(f)] for w, f in covered.items()}, 'offsets': offsets, 'aheadPxInAll': sum(ahead), 'aheadPxMostInOneBeam': max(ahead),
-               'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, 'ray-in-game.measures.json'), 'w'), indent=1)
+               'fewestPxUnlikeTheTwin': min(c['differPx'] for c in records), 'cells': records}, open(os.path.join(out, f'{stem}.measures.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

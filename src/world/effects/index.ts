@@ -316,8 +316,17 @@ export function shapeFacts(): ShapeFacts {
  * the test that holds it, and never before the pictures of the evolved bird stand in the common pack"): over
  * the packer's head 179327d9a7dac1ce9a6aa2e32ebc666600573517, whose common pack holds the Eagles' five frames
  * (tests/world/effects/falcons.test.ts holds both). His word on the look is given on the sheet of that sha.
+ * THE SAINT'S RAY HAS LEFT IT, base and evolved together, by the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT ("(1)
+ * YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of
+ * yours still open with me that lies inside your piece: your own pick stands, build on it"): MY PICK, written in
+ * work/reports/effects_painter.md. It lays no frame of a pack (tests/world/effects/ray.test.ts holds it).
+ * THE PYRE NOVA HAS LEFT IT, base and evolved together, as built (the lead's fx20 of Dec 9, 2026, 1:51 PM MT:
+ * "THE PYRE NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a
+ * sheet from the pack, after the Ray)"). Its two pictures, the one-sided flame and the Fireball's embers, stand
+ * in the common pack (tests/world/effects/pyre.test.ts holds both). A working look, as every look of this list
+ * that has left it: none is called finished before Brandon has approved the look sample (the same mail's guard).
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['pyre_nova', 'saints_ray', 'iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
