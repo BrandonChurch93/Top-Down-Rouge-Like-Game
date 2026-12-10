@@ -47,19 +47,47 @@ export async function levelRide({ level, steps, seconds, title, titleState }) {
  * ids of the result's own controls.
  * A ROAD THAT LEAVES THE LAND (a lord's Victory offers no Next: its Continue leads to the World map) is ridden
  * with `rideOut` null: nothing is pressed after the screen that follows, and `to` is null.
+ * THE LAND'S OWN SHEETS AT EVERY TEXTURE MADE (the trial of T64, Dec 10, 2026: a screen that makes its own
+ * things before it gives back the ride's, inside one picture, lifts the whole peak over every picture, and
+ * the whole peak cannot say whose bytes they are). `watch` are the sizes ("width x height") that are the
+ * land's own sheets', each to the bytes of its file (tests/doorways/land-held.mjs, `toldSizes`). From the
+ * picture of the ride left on, the page's own count of the sizes held (`held`, which the count looks up at
+ * every use) is read at EVERY change of a watched size, so inside a picture too: `landPeakBytes` and
+ * `landLeastBytes`, the most and the least the watched sizes weighed; `landPeakAt`, the picture or press the
+ * most was read after (the ride left, where it never rose). The count is left as it was found. With no
+ * `watch` nothing is read and the three are null.
  */
-export async function changeRide({ file, back, press, rideOut, steps, seconds, draws }) {
+export async function changeRide({ file, back, press, rideOut, steps, seconds, draws, watch }) {
   try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
   const g = window.game, s = window.showcase, m = window.__pictureMemory;
   const samples = [];
-  const read = (at) => { const one = { at, screen: g.screen()?.id ?? null, level: g.replay()?.start?.level ?? null, liveBytes: m.liveBytes, held: { ...m.held } }; samples.push(one); return one; };
+  // Where the ride stands for the reading between two pictures: the last picture or press read.
+  let stands = 'the ride left';
+  const read = (at) => { const one = { at, screen: g.screen()?.id ?? null, level: g.replay()?.start?.level ?? null, liveBytes: m.liveBytes, held: { ...m.held } }; samples.push(one); stands = at; return one; };
   const drawn = async (at, n) => { let last = null; for (let i = 0; i < n; i++) { await g.draw(); last = read(`${at}, picture ${i + 1}`); } return last; };
+  // The land's own sheets, weighed by the watched sizes of the count's own record of the sizes held.
+  const sizes = watch === undefined || watch === null ? null : Object.entries(watch);
+  const plain = m.held;
+  const weigh = (held) => { let n = 0; for (const [size, bytes] of sizes) n += (held[size] ?? 0) * bytes; return n; };
+  const land = { most: null, least: null, at: null };
+  const watching = () => {
+    if (sizes === null) return;
+    land.most = land.least = weigh(plain);
+    land.at = 'the ride left';
+    m.held = new Proxy(plain, {
+      set(held, size, count) { held[size] = count; if (Object.hasOwn(watch, size)) { const n = weigh(held); if (n > land.most) { land.most = n; land.at = stands; } if (n < land.least) land.least = n; } return true; },
+      deleteProperty(held, size) { delete held[size]; if (Object.hasOwn(watch, size)) { const n = weigh(held); if (n < land.least) land.least = n; } return true; },
+    });
+  };
+  const readings = () => { m.held = plain; return { landPeakBytes: land.most, landLeastBytes: land.least, landPeakAt: land.at }; };
   try {
     await s.loadReplay(file);
     s.toTick(Math.max(0, file.steps - back));
     const from = await drawn('the ride left', draws);
     samples.length = 0;
     m.peakBytes = m.liveBytes;
+    stands = 'the ride left';
+    watching();
     s.toTick(file.steps);
     const result = await drawn('the result', draws);
     // What the result offers, by the ids of its own controls (a lord's Victory offers no Next).
@@ -69,11 +97,11 @@ export async function changeRide({ file, back, press, rideOut, steps, seconds, d
     read(`${press} pressed`);
     const after = await drawn(`after ${press}`, draws);
     // A road that leaves the land (a lord's Victory and its Continue) has no ride after it: `rideOut` null.
-    if (rideOut === null) return { from, to: null, samples, peakBytes: m.peakBytes, result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode: null, runStands: g.state() !== null };
+    if (rideOut === null) return { from, to: null, samples, peakBytes: m.peakBytes, ...readings(), result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode: null, runStands: g.state() !== null };
     const rode = g.pressControl(rideOut);
     read(`${rideOut} pressed`);
     let to = null;
     for (let i = 0; i < seconds; i++) { g.advance(steps); to = await drawn(`the ride begun, second ${i + 1}`, 1); }
-    return { from, to, samples, peakBytes: m.peakBytes, result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode, runStands: g.state() !== null };
-  } catch (e) { return { fault: String(e.message ?? e), samples }; }
+    return { from, to, samples, peakBytes: m.peakBytes, ...readings(), result: result?.screen ?? null, after: after?.screen ?? null, offered, pressed, rode, runStands: g.state() !== null };
+  } catch (e) { m.held = plain; return { fault: String(e.message ?? e), samples }; }
 }

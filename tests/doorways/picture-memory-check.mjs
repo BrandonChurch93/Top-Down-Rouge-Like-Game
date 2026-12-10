@@ -95,7 +95,7 @@ import { BOTS, recordRide, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
 import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
-import { heldOfFiles } from './land-held.mjs';
+import { heldOfFiles, toldSizes } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
 import { GROUP_FIELD, LEVELS, changeFaults, changeTold, leaveFaults, levelFiles, levelsOf, lordLevels } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
@@ -532,8 +532,14 @@ try {
     // window the level the ledger counts is ridden and holds of its land the table's bytes, no sheet more;
     // (2) in the tripwire's window ONE change of level is ridden by the game's own road, a stored ride's own
     // Victory and its Next press, and again by Retry: through it the land's own sheets never weigh more than
-    // the heavier of the two levels', and the page's peak is one a picture shows (tests/doorways/level-held.mjs,
-    // `changeFaults`); (3) in the tripwire's window a lord's Victory is ridden too, on a ride the check makes
+    // the heavier of the two levels', at any picture and at every texture made between two (the ride weighs
+    // them at every change of the page's count: tests/doorways/level-change.mjs, `watch`; judged by
+    // tests/doorways/level-held.mjs, `changeFaults`). MOVED on the trial of T64 (Dec 10, 2026): until then the
+    // page's whole peak was held against the most held beside the land at a picture with the heavier list, an
+    // inference that took a Victory's own lettering, made before the ride's was given back inside one picture,
+    // for a second list. What the whole peak holds over the pictures is told in the same line and judges
+    // nothing there; the peak itself is judged, as before, by the line after it (the card's peak and the
+    // tripwire); (3) in the tripwire's window a lord's Victory is ridden too, on a ride the check makes
     // (`lordRideOf`): it offers no Next; by Retry the same list is loaded again and is never held twice, by
     // Continue the land is left and let go (`leaveFaults`). In a tree without the table nothing of this is
     // ridden and the land is counted whole.
@@ -553,6 +559,11 @@ try {
         } catch (e) { return { fault: String(e.message ?? e) }; } finally { await one.close(); }
       };
       const ofLand = (snap) => heldOfFiles(snap, landWhole, rows);
+      // The land's own sheets at EVERY texture made through a change (the trial of T64, Dec 10, 2026): the sizes
+      // `ofLand` counts, handed to the ride of the change, which weighs them at every change of the page's count.
+      const watch = Object.fromEntries(toldSizes(landWhole, rows));
+      const landRead = (c) => ({ landPeakBytes: c.landPeakBytes, landLeastBytes: c.landLeastBytes, landPeakAt: c.landPeakAt });
+      const landSaid = (c) => `the land's own sheets at every texture made: at the most ${mb(c.landPeakBytes ?? Number.NaN)} MB, ${c.landPeakBytes} bytes, after ${c.landPeakAt}, at the least ${mb(c.landLeastBytes ?? Number.NaN)} MB`;
       // (1) The level the ledger counts.
       const r = await fresh(levelRide, { level: counted.level, steps: STEPS, seconds: SECONDS_AFTER, title: CHANGE.title, titleState: CHANGE.titleState }, `${name}: the ride of ${counted.level}`);
       if (r.fault) say(false, `${name}: the land's heaviest level ${counted.level} was not ridden: ${r.fault}`);
@@ -575,12 +586,12 @@ try {
       if (name === TRIPWIRE.window) {
         if (WON === null) say(false, `${name}: no stored ride of ${STORED}/ ends in ${CHANGE.won}: the change of level was not ridden`);
         else for (const [word, press] of [['Next', CHANGE.next], ['Retry', CHANGE.retry]]) {
-          const c = await fresh(changeRide, { file: WON.file, back: STEPS * SECONDS_AFTER, press, rideOut: CHANGE.rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the change of level by ${word}`);
+          const c = await fresh(changeRide, { file: WON.file, back: STEPS * SECONDS_AFTER, press, rideOut: CHANGE.rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS, watch }, `${name}: the change of level by ${word}`);
           if (c.fault || c.from === null || c.to === null) { say(false, `${name}: the change of level by ${word} (${WON.name}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
           const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
           const [from, to] = [side(c.from), side(c.to)];
           const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
-          const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+          const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) });
           // The figures of the clause, and the told one: what the peak holds over the most a picture shows (no judge).
           const told = changeTold({ from, to, samples, peakBytes: c.peakBytes });
           const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
@@ -588,11 +599,11 @@ try {
           const same = word === 'Retry';
           const road = c.pressed !== false && c.rode !== false && c.runStands && c.to.level !== null && (c.to.level === c.from.level) === same;
           say(road, `${name}: a change of level is ridden by the game's own road (${WON.name}, ${WON.file.steps} steps: ${c.from.level} to its end, on ${c.result}; ${press} pressed, then ${c.after}; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}${same ? ', the same level' : ', another level'})`);
-          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the heavier level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length ? `: ${faults.join('; ')}` : ''}`);
+          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the heavier level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length ? `: ${faults.join('; ')}` : ''}`);
           // With the land's heaviest level in the place of the heavier of the two ridden: what the ledger's row stands for.
           const withHeaviest = c.peakBytes - Math.max(from.landBytes, to.landBytes) + counted.bytes;
           say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the change by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of the heavier of the two ridden it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
-          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, told, withHeaviest, samples });
+          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, ...landRead(c), most, least, told, withHeaviest, samples });
         }
         // (3) A lord's Victory: no Next is offered; by Retry the same list is loaded again, by Continue the land is left.
         if (WON !== null) {
@@ -600,13 +611,13 @@ try {
           const won = lord.file?.end?.route === CHANGE.won;
           say(won, lord.fault ? `${name}: a lord's Victory was not ridden: ${lord.fault}` : `${name}: a ride of ${lord.level}, the lord's level of ${counted.land} by the data's own word, is made by the riders' own hands (rider ${lord.rider}, the seed of ${WON.name}, the window's own start, the knight not kept alive) and ends ${lord.file.end?.route ?? 'nowhere'} after ${lord.file.steps} steps${won ? '' : `: not ${CHANGE.won}, so a lord's Victory was not ridden`}`);
           if (won) for (const [word, press, rideOut] of [['Retry', CHANGE.retry, CHANGE.rideOut], ['Continue', CHANGE.continue, null]]) {
-            const c = await fresh(changeRide, { file: lord.file, back: STEPS * SECONDS_AFTER, press, rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the lord's Victory by ${word}`);
+            const c = await fresh(changeRide, { file: lord.file, back: STEPS * SECONDS_AFTER, press, rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS, watch }, `${name}: the lord's Victory by ${word}`);
             const leaves = rideOut === null;
             if (c.fault || c.from === null || (!leaves && c.to === null)) { say(false, `${name}: the lord's Victory by ${word} (${lord.level}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
             const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
             const [from, to] = [side(c.from), leaves ? null : side(c.to)];
             const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
-            const faults = leaves ? leaveFaults({ from, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES }) : changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+            const faults = leaves ? leaveFaults({ from, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) }) : changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) });
             const told = changeTold({ from, to: to ?? from, samples, peakBytes: c.peakBytes });
             const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
             const last = samples[samples.length - 1];
@@ -614,12 +625,12 @@ try {
             const road = c.pressed !== false && c.from.level === lord.level && offered.includes(press) && !offered.includes(CHANGE.next) && c.after !== c.result && (leaves || (c.rode !== false && c.runStands && c.to.level === lord.level));
             say(road, `${name}: a lord's Victory is ridden by the game's own road (${lord.level} to its end, on ${c.result}, which offers ${offered.length} controls${offered.includes(CHANGE.next) ? `, ${CHANGE.next} among them` : `, no ${CHANGE.next} among them`}; ${press} pressed, then ${c.after}${leaves ? ', and no ride after it' : `; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}, the same level`})`);
             say(road && faults.length === 0, leaves
-              ? `${name}: through the lord's Victory by ${word}, out of ${from.level}, the land is let go and nothing of it is held twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(last.landBytes)} MB at the last picture, on ${last.at}; held in all ${mb(from.heldBytes)} MB in the ride left, ${mb(last.heldBytes)} MB at the last; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`
-              : `${name}: through the lord's Victory by ${word}, from ${from.level} to ${to.level}, the page never holds the level's list twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`);
+              ? `${name}: through the lord's Victory by ${word}, out of ${from.level}, the land is let go and nothing of it is held twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(last.landBytes)} MB at the last picture, on ${last.at}; held in all ${mb(from.heldBytes)} MB in the ride left, ${mb(last.heldBytes)} MB at the last; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`
+              : `${name}: through the lord's Victory by ${word}, from ${from.level} to ${to.level}, the page never holds the level's list twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`);
             // With the land's heaviest level in the place of the lord's: what the ledger's row stands for.
             const withHeaviest = c.peakBytes - from.landBytes + counted.bytes;
             say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the lord's Victory by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of ${from.level} it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
-            (measures[measures.length - 1].lord ??= []).push({ by: word, level: lord.level, rider: lord.rider, seed: lord.seed, steps: lord.file.steps, offered, from, to, peakBytes: c.peakBytes, most, last, told, withHeaviest, samples });
+            (measures[measures.length - 1].lord ??= []).push({ by: word, level: lord.level, rider: lord.rider, seed: lord.seed, steps: lord.file.steps, offered, from, to, peakBytes: c.peakBytes, ...landRead(c), most, last, told, withHeaviest, samples });
           }
         }
       }
