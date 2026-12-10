@@ -71,7 +71,7 @@ import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } fr
 import { installBodies } from '../../index';
 import { levelLooks } from '../../../../scenes/level/level-looks';
 import { packsToEnter } from './packs';
-import { LINES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, foxPainter, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import { LINES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { GIANT_JUGGERNAUT_PART } from '../charger';
 import { GIANT_HELLHOUND_PART } from '../flanker';
@@ -113,7 +113,7 @@ function bareOf(b: LayeredBody): LayeredBody {
   return c as LayeredBody;
 }
 /** The painter of a big body: the layers' own where the body stands in layers. */
-const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : b.part === WARCHIEF_PART ? warchiefPainter(b, standardBody(STANDARD_PART), frameInfo, moment) : b.part === FOX_PART ? foxPainter(b, frameInfo, moment) : bigPainter(b, frameInfo, moment));
+const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : b.part === WARCHIEF_PART ? warchiefPainter(b, standardBody(STANDARD_PART), frameInfo, moment) : bigPainter(b, frameInfo, moment));
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */

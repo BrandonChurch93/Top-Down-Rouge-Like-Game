@@ -21,7 +21,7 @@ import { GIANT_LANCER_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody 
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
-import { FOX_PART, foxBody, foxPainter, saddleRiseL } from './fox';
+import { FOX_PART, foxBody, saddleRiseL } from './fox';
 import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
 import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_KNIGHT_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
@@ -176,7 +176,7 @@ export const LINES: readonly BodyLine[] = [
   // his standard: a part of the boss, of his look under the rules' form `part`, laid as an item of its own (./standard.ts)
   { pack: STANDARD.pack, look: STANDARD.look, form: STANDARD.form, painter: (frames: FrameBook) => standardPainter(standardOnce(), frames) },
   // the Fox Plunder-Rider: the rider's layer over the galloping boar, and whole baked keys (./fox.ts; BigPose.over)
-  { pack: FOX.pack, look: FOX.look, form: FOX.form, painter: (frames: FrameBook) => foxPainter(foxOnce(), frames) },
+  { pack: FOX.pack, look: FOX.look, form: FOX.form, painter: (frames: FrameBook) => bigPainter(foxOnce(), frames) },
   // land 7's three giants (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.242)
   { pack: REDCAP.pack, look: REDCAP.look, form: REDCAP.form, painter: (frames: FrameBook) => bigPainter(redcapOnce(), frames) },
   { pack: GLOAM.pack, look: GLOAM.look, form: GLOAM.form, painter: (frames: FrameBook) => bigPainter(gloamOnce(), frames) },
@@ -381,7 +381,7 @@ export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { quarrelmasterBody, QUARRELMASTER_PART } from './quarrelmaster';
 export { warchiefBody, WARCHIEF_PART } from './warchief';
 export { warchiefPainter, carriedAt, carriedTopL, FIST, GRIP_PX } from './carried';
-export { foxBody, foxPainter, saddlesOf, saddleRiseL, FOX_PART } from './fox';
+export { foxBody, saddlesOf, saddleRiseL, FOX_PART } from './fox';
 export type { Saddles, SaddledPart } from './fox';
 export { standardBody, standardPainter, standardKeyAt, rippleOf, STANDARD_PART } from './standard';
 export type { StandardBody } from './standard';

@@ -13,7 +13,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf, deathShares } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { FOX_PART, foxBody, foxPainter, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
+import { FOX_PART, foxBody, saddleRiseL, saddlesOf } from '../../../../src/world/bodies/big/fox';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
@@ -297,7 +297,7 @@ describe('the Fox Plunder-Rider\'s painter', () => {
   it('asks only for frames the part holds through every state, and lays the shadow, each layer with its edge and each layer\'s shape of a hit', () => {
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
-    const paint = foxPainter(body, book);
+    const paint = bigPainter(body, book);
     const lay = (it: WorldItem, now: number): number => {
       let n = 0;
       paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink);
@@ -341,7 +341,8 @@ describe('the Fox Plunder-Rider\'s painter', () => {
 
   it('hangs the rider on the boar\'s feet, moved by the saddle down the picture, mirrored with the facing', () => {
     const book: FrameBook = (name) => (held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null);
-    const paint = bigPainter(body, book);
+    // the two layers alone: the loose coins behind them are held by fox-coins.test.ts
+    const paint = bigPainter({ ...body, behind: undefined }, book);
     for (const facing of [1, -1]) for (let now = 0; now < loop; now++) {
       const calls: { name: string; x: number; y: number; w: number; rot: number }[] = [];
       paint(item({ state: 'run', facing, flags: 0 }), { now, add: () => undefined, picture: (name: string, x: number, y: number, w: number, _h: number, rot: number) => { calls.push({ name, x, y, w, rot }); } } as unknown as WorldSink);

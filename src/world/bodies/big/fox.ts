@@ -26,18 +26,20 @@
 import { runnerKit } from '../../../sim/boss/runner';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
-import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
-import { FLAG } from '../../index';
+import type { WorldItem, WorldSink } from '../../../contracts/world';
+// the bits from their own file, not through the world's door (the note at `../regular` below)
+import { FLAG } from '../../sheets/words';
 import type { Clip } from '../clip';
 import { keyAt } from '../clip';
 import { hitLookOf, reducedHitTint, stepHz } from '../plan';
+// of the regular bodies' file the TYPE alone: that file opens the world's door as it loads, and the door reads
+// this file's FOX_PART while it does (./index.ts), so a file that loaded this one first met the door half made
+// (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
 import type { FrameBook } from '../regular';
-import { SHADOW_FRAME } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigMomentOf, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
+import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
-import { bigPainter } from './painter';
 import type { PartName } from './plan';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import saddlesJson from './saddles.json';
@@ -289,7 +291,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(died, at.deadAt), clip: 'hitstop', t };
     return back(bigPoseAt(clips, at, now), died);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys) };
 }
 
 /** The colour a picture is laid in where nothing tints it. */
@@ -324,13 +326,13 @@ const DEATH = 'death';
  * coin, so the layer is the same under Reduce Motion, where "Body keys ... still play" (game-plan/
  * ENEMIES-animation.md l.102). NAMED, not cured here (the knight's painter's own fresh eye): the count of coins
  * changes key to key, so a coin appears or goes at a key's change, as the painted coins did; the one coin is
- * smaller than the coins the baked keys had painted. To undo: `bigPainter` in place of `foxPainter` in ./index.ts.
+ * smaller than the coins the baked keys had painted. To undo: `behind` off the body foxBody returns.
  */
-function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, shadow: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const name = `${part}/${coins.frame}`, f = frames(name);
   if (!f) return;
   // the fall's last key, by the pose (a painter told its moment by another than the item says the death there alone)
-  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, frames, item, sink, pose, scale, alpha); return; }
+  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, shadow, frames, item, sink, pose, scale, alpha); return; }
   const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
   const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
   const tint = reducedHitTint(), now = sink.now ?? 0;
@@ -368,8 +370,8 @@ function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: st
  * To undo: the ring's line off layCoins; the last key then lays none.
  */
 export const FOX_RING = { coins: 8, sway: 1 / 4 } as const;
-function layRing(part: PartName, coin: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
-  const f = frames(`${part}/${coin}`), wreck = frames(`${part}/${pose.frame}`), shadow = frames(SHADOW_FRAME);
+function layRing(part: PartName, coin: string, shadowFrame: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const f = frames(`${part}/${coin}`), wreck = frames(`${part}/${pose.frame}`), shadow = frames(shadowFrame);
   if (!f || !wreck || !shadow || !(shadow.wL > 0) || !(alpha > 0)) return;
   const edgeName = `${part}/edge-${coin}`, edge = frames(edgeName);
   const w = wreck.wL * scale, cx = item.x + (1 / 2 - wreck.ax) * w * item.facing;
@@ -382,12 +384,16 @@ function layRing(part: PartName, coin: string, frames: FrameBook, item: WorldIte
   }
 }
 
-/** The Fox's painter: the big bodies' own, with his loose coins hung behind his body where his key names them. */
-export function foxPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
-  const part = body.part as PartName, coins = saddlesOf(part as SaddledPart).coins;
-  if (coins === undefined) return bigPainter(body, frames, moment);
-  const last = `death-${body.clips.deathKeys}`;
-  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCoins(part, coins, last, frames, item, sink, pose, scale, alpha));
+/**
+ * What his body holds behind it (./painter.ts, BigBody.behind): his loose coins, hung where his key names them, by
+ * the big bodies' own painter wherever it paints him. A part that names no coin holds nothing.
+ * The game's line of him (./index.ts) is not touched: it asks the big bodies' painter for his body, as before.
+ */
+function coinsBehind(part: PartName, deathKeys: number): BigBody['behind'] {
+  const coins = saddlesOf(part as SaddledPart).coins;
+  if (coins === undefined) return undefined;
+  const last = `death-${deathKeys}`;
+  return (frames, shadow) => (item, sink, pose, scale, alpha) => layCoins(part, coins, last, shadow, frames, item, sink, pose, scale, alpha);
 }
 
 /**

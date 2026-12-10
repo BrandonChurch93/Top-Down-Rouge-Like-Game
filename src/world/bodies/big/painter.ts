@@ -30,6 +30,13 @@ export interface BigBody {
    * of another clip, the throws of a Keg Lob). Absent: `bigPoseAt` of its clips.
    */
   readonly poseAt?: ((at: BigMoment, now: number) => BigPose) | undefined;
+  /**
+   * What the body holds behind it, of a book of frames (./fox.ts: the Fox's loose coins): laid after the shadow
+   * and before every key, wherever the body is painted. `shadow` is the name of the shared shadow's frame in
+   * that book, told here so that a body's file need not load the regular bodies' to know it. Absent: nothing.
+   * A painter given a `behind` of its own (./carried.ts) lays that one instead.
+   */
+  readonly behind?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
 }
 
 const WHITE = 0xffffff;
@@ -67,10 +74,11 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
  * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test);
- * `behind`, where given, lays what the body holds behind it.
+ * `behind`, where given, lays what the body holds behind it; where not, the body's own (BigBody.behind).
  */
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
+  const back = behind ?? body.behind?.(frames, SHADOW_FRAME);
   return (given: WorldItem, sink: WorldSink): void => {
     const at = moment(given), now = sink.now ?? 0;
     const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
@@ -90,7 +98,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
-    if (behind) behind(item, sink, pose, scale, alpha);
+    if (back) back(item, sink, pose, scale, alpha);
     // THE EASE OUT OF THE OPENING'S KEY (BigPose.ease; ./big.ts, BigClips.openEase): the key before and its edge
     // WHOLE beneath, as it was last drawn, so that the body stays solid and no ground shows through it; this
     // pose's own key and edge over it at the grown share. A book that holds no picture of the key before shows

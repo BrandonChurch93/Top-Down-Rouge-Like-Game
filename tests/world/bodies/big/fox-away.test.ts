@@ -82,7 +82,8 @@ describe('O1840: the big bodies\' painter lays both of his layers, their edges, 
   held.add(SHADOW_FRAME);
   // a key whose anchor is off its middle, so that a mirrored box and an unmirrored one differ
   const book: FrameBook = (name) => (held.has(name) ? { wL: 1, hL: 2, ax: 0.3, ay: 0.9 } : null);
-  const paint = bigPainter(body, book);
+  // the body's two layers alone: his loose coins behind him are held by fox-coins.test.ts, the side among it
+  const paint = bigPainter({ ...body, behind: undefined }, book);
   const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, speed: kit.runLs, ...over } as WorldItem);
   interface Call { name: string; x: number; y: number; w: number; rot: number }
   const laid = (it: WorldItem, now: number): Call[] => {

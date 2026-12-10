@@ -1,7 +1,7 @@
 // O1497 of work/OWED.md: THE FOX PLUNDER-RIDER'S LOOSE COINS ARE ONE SMALL LAYER BEHIND THE CHEST. The knight's
 // painter cut the loose coins out of his keys (e05f08e5bd896a0ca2a1eeeb5dff61b712e0af53 of agent/knight-gallop-arc-2:
 // one coin, `coin-1`, with its edge, and each key's places in the part's keys/index.json); the big bodies' painter
-// hangs the one coin at each place of the key it shows (src/world/bodies/big/fox.ts, foxPainter), behind the body,
+// hangs the one coin at each place of the key it shows (src/world/bodies/big/fox.ts, the body's `behind`), behind the body,
 // with the layer the key is of, on the side the body is drawn to. The keys that keep their painted spray hang
 // none; the last key of the death, the still wreck, lays a ring of them on the ground (O2607).
 // Every place and every length here is read from the part or from the made file; no number of the game is typed.
@@ -16,7 +16,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { FOX_PART, FOX_RING, foxBody, foxPainter, saddlesOf } from '../../../../src/world/bodies/big/fox';
+import { FOX_PART, FOX_RING, foxBody, saddlesOf } from '../../../../src/world/bodies/big/fox';
 import { BODIES, TOPS } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { codeMotionOfBig, landOf } from '../../../../src/world/bodies/big/plan';
@@ -24,6 +24,8 @@ import { drawnTopL, partReach } from '../../../../src/world/bodies/big/top';
 
 const P = FOX_PART;
 const body = foxBody();
+/** The body with nothing held behind it: the big bodies' painter of it lays the body alone. */
+const bare = { ...body, behind: undefined };
 const clips = body.clips;
 const times = clips.times;
 const kit = runnerKit(buildData(), landOf(body.id));
@@ -57,7 +59,7 @@ const book: FrameBook = (name) => (!held.has(name) ? null : name === COIN || nam
 const old: FrameBook = (name) => (name === COIN || name === EDGE ? null : book(name));
 
 interface Lay { readonly call: 'picture' | 'shape'; readonly name: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly rot: number; readonly rgb: number; readonly alpha: number; readonly ax: number; readonly ay: number }
-function lays(paint: ReturnType<typeof foxPainter>, it: WorldItem, now: number, more: Partial<WorldSink> = {}): Lay[] {
+function lays(paint: ReturnType<typeof bigPainter>, it: WorldItem, now: number, more: Partial<WorldSink> = {}): Lay[] {
   const out: Lay[] = [];
   const to = (call: Lay['call']) => (name: string, x: number, y: number, w: number, h: number, rot: number, rgb: number, alpha: number, ax: number, ay: number): void => { out.push({ call, name, x, y, w, h, rot, rgb, alpha, ax, ay }); };
   paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: to('picture'), shapeOf: to('shape'), ...more } as unknown as WorldSink);
@@ -67,7 +69,7 @@ const X = 30, Y = 40;
 const item = (over: Record<string, unknown> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: X, y: Y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: 0, speed: kit.runLs, ...over } as WorldItem);
 const moment = (it: WorldItem): BigMoment => ({ id: it.id, open: (it.flags & FLAG.open) !== 0, speed: it.speed, state: it.state, stateSince: it.stateSince, until: it.until, card: it.card, hitAt: it.hitAt, deadAt: it.deadAt } as BigMoment);
 const pose = (it: WorldItem, now: number): BigPose => body.poseAt!(moment(it), now);
-const paint = foxPainter(body, book);
+const paint = bigPainter(body, book);
 const coinsIn = (all: readonly Lay[]): Lay[] => all.filter((l) => l.call === 'picture' && l.name === COIN);
 /** The key whose coins a pose hangs: the rider's where two layers are laid, else the one key. */
 const keyOf = (p: BigPose): string => p.over?.frame ?? p.frame;
@@ -269,14 +271,14 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
       expect(faded).toBeGreaterThan(0);
     }
     // a painter told its moment by another than the item (a dev page's strip) lays the ring by the pose
-    const told = foxPainter(body, book, () => ({ id: 0, open: false, deadAt: 0 }));
+    const told = bigPainter(body, book, () => ({ id: 0, open: false, deadAt: 0 }));
     const at = times.deathHitstop + times.deathFall - Math.ceil(times.deathFall / (2 * clips.deathKeys));
     expect(pose(item({ deadAt: 0 }), at).frame).toBe(LAST);
     expect(coinsIn(lays(told, item(), at))).toHaveLength(FOX_RING.coins);
     // and through the freeze of the blow no ring is laid, whatever key the freeze holds
     for (let now = 0; now < times.deathHitstop; now++) expect(coinsIn(lays(paint, item({ deadAt: 0 }), now)).length).toBeLessThan(FOX_RING.coins);
     // a pack that holds no coin lays none
-    const fall = item({ deadAt: 0 }), plain = bigPainter(body, old), mine = foxPainter(body, old);
+    const fall = item({ deadAt: 0 }), plain = bigPainter(bare, old), mine = bigPainter(body, old);
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lays(mine, fall, now)).toEqual(lays(plain, fall, now));
   });
 
@@ -314,7 +316,9 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
   });
 
   it('lays no coin from a pack that holds none, and the body then exactly as the big bodies\' painter lays it', () => {
-    const plain = bigPainter(body, old), mine = foxPainter(body, old);
+    const plain = bigPainter(bare, old), mine = bigPainter(body, old);
+    // a painter given something else to lay behind lays that, and not the body's own
+    expect(coinsIn(lays(bigPainter(body, book, undefined, () => undefined), stateItem('run', undefined, Math.ceil(clips.move.ticks), false), T0))).toEqual([]);
     for (const [word, card, ticks, isOpen] of STATES) for (let now = T0; now < T0 + ticks; now++) {
       const it = stateItem(word, card, ticks, isOpen, { flags: FLAG.flash | (isOpen ? FLAG.open : 0), hitAt: T0 });
       expect(lays(mine, it, now)).toEqual(lays(plain, it, now));
@@ -322,7 +326,7 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
     // and with the coin in the pack, the body's own lays are the same lays, in the same order
     for (const [word, card, ticks, isOpen] of STATES) {
       const it = stateItem(word, card, ticks, isOpen, { flags: FLAG.flash | (isOpen ? FLAG.open : 0), hitAt: T0 });
-      expect(lays(paint, it, T0).filter((l) => l.name !== COIN && l.name !== EDGE)).toEqual(lays(bigPainter(body, book), it, T0));
+      expect(lays(paint, it, T0).filter((l) => l.name !== COIN && l.name !== EDGE)).toEqual(lays(bigPainter(bare, book), it, T0));
     }
   });
 
