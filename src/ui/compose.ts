@@ -1858,6 +1858,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const ways: ('x' | 'y')[] = [...(el.clip === true && el.content_h !== undefined ? ['y' as const] : []), ...((el.clip === true || el.clip === 'x') && el.content_w !== undefined ? ['x' as const] : [])];
     /** The Scroll this window laid up and down, where it moves both ways: a control's first list. */
     let down: string | null = null;
+    /** Where the window stands along its row and how far the row can move, in its own pixels, where it moves sideways: the sides its fade stands at follow it (`Fade`). */
+    let along: { at: number; over: number } | null = null;
     /** What the window holds ends here: the bar of its first way, laid after it, is not moved by its second. */
     const held = items.length;
     /** The controls the file lays straight in the window, and the heads of sites among them (`siteOf`). */
@@ -1921,6 +1923,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           if (reach !== at) f.reach = Math.min(leadOver, reach / scale * leadScale);
         }
         if (told === 'y' && ways.length > 1) down = name;
+        if (told === 'x') along = { at, over };
       }
     }
     if (el.clip !== undefined && el.clip !== false) {
@@ -1931,8 +1934,22 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) if (!listBar!.has(items[i]!)) items[i]!.ends ??= ends;
       // The fade of a window whose row scrolls sideways, told to the painter on each thing the window keeps (Fade).
       if (el.clip !== 'y' && Array.isArray(el.fade) && (el.fade[0] > 0 || el.fade[1] > 0)) {
-        const fade: Fade = { rect, left: el.fade[0] * scale, right: el.fade[1] * scale };
-        for (let i = from; i < items.length; i++) items[i]!.fade ??= fade;
+        // THE SIDES FOLLOW WHERE THE ROW STANDS (row O2662 of work/OWED.md; game-plan/rulings/LR489.md l.453, (107)
+        // (a): "Every row of controls that scrolls sideways (chips, tabs) fades out at each side where more of it
+        // lies", "A side whose end is reached has no fade"): a file writes the row as the record stood it (at rest:
+        // a fade at its right alone), and the page's row stands where the page's place says (`ComposeOptions.scroll`),
+        // so a row that moves is told a fade at its left once it has left its start and at its right until it has
+        // reached its end. Before this the file's two widths were told wherever the row stood, and a row at its end
+        // faded at its right, where nothing more lay, and was cut hard at its left.
+        // PICK (the same line: "the library names the width on each shape"; research/round7/compose/look/
+        // codex_bestiary/RULES.md l.75: "The widths are 24, 24, 28 and 38, `S.fade_w`", one a shape; a file at rest
+        // names none at its left): the width at a side where more lies is the one width the file names, the wider of
+        // its two, as `clearOfFade` stands a chip by. To undo: tell `el.fade` as written, for every row.
+        // A window that names a fade and moves no way (no file carries one) is told as its file writes it.
+        const broad = Math.max(0, ...el.fade) * scale;
+        const moves: { at: number; over: number } | null = along;
+        const fade: Fade = moves === null ? { rect, left: el.fade[0] * scale, right: el.fade[1] * scale } : { rect, left: moves.at > HAIR ? broad : 0, right: moves.over - moves.at > HAIR ? broad : 0 };
+        if (fade.left > 0 || fade.right > 0) for (let i = from; i < items.length; i++) items[i]!.fade ??= fade;
       }
       // A control of the list is the part of it in sight; one more than half out of sight takes no pointer.
       for (let i = foundFrom; i < found.length; i++) {
