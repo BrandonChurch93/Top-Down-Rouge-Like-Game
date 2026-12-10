@@ -125,14 +125,14 @@
         142
       ],
       "paintedColumns": [
-        2,
+        4,
         142
       ],
       "paintedRows": [
-        15,
+        16,
         142
       ],
-      "sha256": "d91613b65dee805c8116f2bae9446fdbf7d70438d64944e98f00a7cd6a65775d",
+      "sha256": "a5ecf13511e034082189df6f4f2703c4ef4cd68b126b1b77e84db7d3c118140c",
       "columnsOfTrail": [
         56,
         198
@@ -210,14 +210,14 @@
         125
       ],
       "paintedColumns": [
-        2,
+        4,
         125
       ],
       "paintedRows": [
         0,
         120
       ],
-      "sha256": "4c7ebff990a8a044acf73ebc4ac62cf3275cffe72e3c5a3c7c493746cbd947fc",
+      "sha256": "45b9f9631a29a2c5a32d3cf5ca67f1bc862f2379645f9ae6809400c892e0f0a6",
       "columnsOfTrail": [
         65,
         190
@@ -349,7 +349,7 @@
     "soft-b": 0.8061,
     "soft-ab": 0.6265
   },
-  "triZeroPx": 1.5,
+  "triZeroPx": 2.5,
   "triRampPx": 2.0,
   "fanFadePx": 2.0,
   "fanTipPx": 2.0,

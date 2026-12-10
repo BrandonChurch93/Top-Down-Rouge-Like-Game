@@ -112,11 +112,8 @@ const MEND_LOWERED = (() => {
 })();
 /** A soft end laid, then mended: the two paints lie over each other and lose their product; the mend is lowered where the packer sharpens; a px of the pack is a 255th. */
 const MEND_LOSS = (CAP * TRAIL.body) ** 2 / 4 + CAP * MEND_LOWERED + (2 * CAP) / 255;
-/**
- * The cap, with a 255th for each picture that can share a place: a soft end, its mend, and the foot of the slope of a
- * turn's piece beside them (each frame is rounded to whole 255ths by the packer, and a slope ends in less than one).
- */
-const CAP_AND_ROUNDING = CAP * (1 + 3 / 255);
+/** The cap, with the 255ths two pictures of one place may round up by (each frame is rounded to whole 255ths by the packer). */
+const CAP_AND_ROUNDING = CAP * (1 + 2 / 255);
 
 const cured = trailFire(book, bright, CAP, STAMP, BAND);
 const before = trailFire(old, bright, CAP, STAMP, BAND);

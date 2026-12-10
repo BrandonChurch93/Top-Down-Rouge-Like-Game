@@ -36,7 +36,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 END_SHARE = 3   # PICK: the fall is over one third of the picture's length (255 / 3 = 85 px = half the band's 170 px: the round end of the rules' capsule at the picture's own scale)
 FAN_DEG = 22.5  # PICK: the angle of a wedge as it is cut; drawn that wide, two of them reach past a round end by eight parts in a hundred at their shared corner (1 / cos 22.5 deg = 1.082): a turn of up to 45 degrees is one pair, one slant's line
-TRI_ZERO = 1.5  # PICK: px of this picture inside its line at which the inner triangle's long side begins
+TRI_ZERO = 2.5  # PICK: px of this picture inside its line at which the inner triangle's long side begins
 TRI_RAMP = 2.0  # PICK: px over which it rises to the whole
 TOP = 240       # PICK: the most alpha, of 255, a triangle or a wedge keeps. The packer's filter sharpens the trail's full alpha to as much as 14 of 255 over the full (MEASURED by over_on_the_pack.mjs before the mend is lowered) and clamps it; a piece drawn at a share of it is not clamped, and two shares on one line would add up to more than the whole
 FAN_TIP = 2.0   # PICK: px a wedge must be wide before it is drawn at all, and twice that before it is drawn whole
