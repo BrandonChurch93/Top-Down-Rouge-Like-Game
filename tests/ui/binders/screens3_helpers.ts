@@ -71,13 +71,13 @@ export const keysOf = (elements: LayoutElement[]): Set<string> => new Set([...ea
 /** The family a window is laid in. */
 export const familyOf = (window: string): string => layoutWindow(referenceWindow(window, windows[window]!)).family;
 /** A screen's moment composed in one of the four judged windows, with the binder's content: as the page composes it. */
-export function inWindow(bind: Binder, screen: string, moment: string, window: string, state: State | null = null, scroll: Record<string, number> | null = null): Composed | null {
+export function inWindow(bind: Binder, screen: string, moment: string, window: string, state: State | null = null, scroll?: Record<string, number>): Composed | null {
   const win = referenceWindow(window, windows[window]!);
   const lay = layoutWindow(win);
   let file: LayoutFile;
   try { file = fileOf(screen, moment, lay.family); } catch { return null; }
   const laid: LayoutFile = { ...file, elements: boundBy(bind, screen, file, state) };
-  return compose(laid, lay, { overScene: state !== null, words, nameOf, deviceScale: win.deviceScale, ...(scroll === null ? {} : { scroll }) });
+  return compose(laid, lay, { overScene: state !== null, words, nameOf, deviceScale: win.deviceScale, ...(scroll === undefined ? {} : { scroll }) });
 }
 
 /** The road's own arrow: it never reaches a reducer (src/ui/road.ts). */
