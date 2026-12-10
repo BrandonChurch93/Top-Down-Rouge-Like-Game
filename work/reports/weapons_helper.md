@@ -2,6 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE ROWS SORTED UNDER THE LEAD'S wh16, AND THE PACK CURE (Dec 10, 2026, 8:16 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED by anything below. No file of src is touched. This section is a later
+commit over 1344fdf2 (O2602, listed) that touches this file alone. The whole `npm test` was NOT RUN: single files alone.
+
+THE PACK CURE (the lead's wh14, by the sandbox prober's recipe): free disk 1,537 MB before, 3,880 MB after
+(MEASURED, `df -m /home/user`); 3,735 MB at 8:14 AM.
+
+THE WORK IS ON `agent/weapons_helper-rows`, head 1882ce9d3d6ab6eaecdb296b3b6f20cab834e63e: main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c and two NEW test files, each a red test alone, each handed to the row's
+owner and to the keeper by its full sha:
+- O708 (the enemies' builder's), PART on main: tests/sim/enemies/strike-planted.test.ts at
+  c10110e73815099b9b2a5d652a27a082d5c2026a. MEASURED alone: 2 failed of 2. The cure is the owner's.
+- O1379 (the app builder's), NOT MET on main: tests/app/fault-no-ride.test.ts at 1882ce9d. MEASURED alone: 13 failed
+  of 13; `npx tsc --noEmit -p tsconfig.json` exit 0. THREE PICKS, marked in the file: the seam's name `underCatch`,
+  the plate known by FAULT_BACK, the words. The app builder received it at 8:10 AM; the cure is his, a later head.
+
+ONE RED TEST REFUSED AND TAKEN OUT: O2504 (the bodies' builder's). tests/world/bodies/held-as-light.test.ts at
+f5697a3145ebd55f6f94683a4ad35c6eb63c0a63 (MEASURED alone: 2 failed, 4 passed; at the white place the baked colour is
+[166, 233, 255] against the washed [232.75, 249.5, 255]). The owner's word at 8:05 AM: no file of another hand in
+tests/world/bodies/, and O2504 is a PICK of his that stands until the lead rules. The file is removed from the head
+by d1204ab5b2416beb49ecbd08e07df00f143679a2 (a commit over it, no force-push); f5697a31 is out of every list.
+The weapons' builder's word at 8:02 AM is of the same kind for tests/sim/weapons/: no new file there from me.
+
+ROWS READ MET ON MAIN, each test file run alone on the head above, exit 0 (MEASURED), nothing written:
+- O126; O1773 (for `sweep.head`).
+- O1771: tests/ui/status-row.test.ts l.65 to l.66, 23 passed; status-row-bar 24, status-item 35, status-bar-row 6.
+- O1836: tests/ui/level-banish-hand.test.ts, 4 passed of 4. Left: the look on a built page, `banish_carried` there.
+- O1856 (the wiring): tests/ui/hand-rest-clock.test.ts l.75 to l.94, 5 passed; hand-rest 9 passed.
+- O2358 (the seven giants of LR74, game-plan/ENEMIES-bosses.md l.612): tests/sim/enemies/giants-lands.test.ts l.130,
+  l.192, l.246 (22 passed); giants.ridges.test.ts l.89 to l.115 (4 passed); shards.giant.test.ts l.98 (9 passed);
+  tests/lands/la4/giants-ridges.test.ts l.113 (2 passed).
+- O856 (the capture's): tools/lib/judged-ride.mjs l.73 through bots/bar-view.ts `barViewOf`; held by
+  tests/capture/judged-ride.test.ts l.193: 13 passed of 13, 171 s. tests/capture/judged-set.test.ts NOT RUN.
+
+ROWS READ NOT MET, where no second test was owed:
+- O2628: tests/ui/chest-show-look.test.ts of main holds no `setConfig`, no `timeout`, no named limit (MEASURED by
+  rg); the guard tests/ui/patience.test.ts is no file of main. The cure is a line of the owner's own file.
+- O2418: no test of main; floor reader 7's red 690020eb on 01d0a776 (STATED by the row). The cure is the app
+  builder's, src/ui/binders/main_menu.ts.
+
+ROWS DROPPED ON THE OWNER'S WORD (STATED): O1433 built and O35 in hand (the enemies' builder, 7:58 AM); O2532 built
+off main (the weapons' builder, 8:02 AM); O2656 built on the scene builder's 07e3e3e0 (withdrawn); O1856 built on
+the app builder's line and O2598 in hand (the app builder, 8:10 AM). O2173 is left as its owner's pick: no rule of
+it is of a test's shape.
+
+MY OWN ROWS: O2601 (cc476f69) and O2602 (1344fdf2) are listed; O2406 waits on the lead's landing; O2554 waits on
+the app builder and then the lead; O1388 is not owed.
+
 ## O2602: THE MENUS' MUSIC SOUNDS ON THE SIX MENUS THE PLAN NAMES FOR IT (Dec 10, 2026, 6:44 AM MT)
 
 MANIFEST MOVED (the pipeline builder's hand, his 25277ad1f35f0a10bcd9eea4ce6657d8f8d46658 merged under this head):
