@@ -583,8 +583,8 @@
     },
     {
       "file": "kit/cap.trigger.wide.webp",
-      "bytes": 509968,
-      "sha256": "c4b56f2918f548508cdb3ba847a5d718fdac75ba6e5b49f6ca0f6db7ede27c1a",
+      "bytes": 27856,
+      "sha256": "514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3",
       "hold": "over"
     },
     {
@@ -1567,8 +1567,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 348440,
-      "sha256": "76f51f3903897019b8bf20a65c4a1ff71cf5751a4969f7c1832b48226d23f81e"
+      "bytes": 349251,
+      "sha256": "a2a137605e9788d042cb17cf4e023330994d2b4bd0d6b7db588585b27742674a"
     },
     {
       "file": "kit/ribbon.card.webp",
@@ -2386,8 +2386,8 @@
       "sheet": 61,
       "x": 0,
       "y": 0,
-      "w": 1405,
-      "h": 462,
+      "w": 312,
+      "h": 102,
       "from": [
         "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png"
       ]

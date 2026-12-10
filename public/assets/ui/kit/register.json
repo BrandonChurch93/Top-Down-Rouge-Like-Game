@@ -2135,22 +2135,43 @@
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.webp",
       "size": [
-        1405,
-        462
+        312,
+        102
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1405,
-        "h": 462
+        "w": 312,
+        "h": 102
       },
       "kind": "plate",
       "caps": [
-        232,
-        232
+        52,
+        52
       ],
-      "run": 941,
+      "run": 208,
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1405,
+          462
+        ],
+        "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+        "scale": 0.22077922077922077,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "loadout/focus_ride_out_computer_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            232,
+            232
+          ],
+          "run": 941
+        },
+        "says": "made of 1405 x 462 px at 312 x 102: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "asked_by": [
