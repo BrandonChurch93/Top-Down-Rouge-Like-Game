@@ -126,6 +126,66 @@ come again each 4.40 s. The plan names no rule that an elite must have a card fo
 test is written: the reading is the elites builder's file and the plan's owner's word. One row to the keeper,
 one line to the elites builder, and it is said to the lead.
 
+### D7 cured and lifted; the three rows that wait on nothing (ld8k, ld8l), written Dec 9, 2026, 10:14 PM MT (clock read)
+
+D7 (O2428), THE GUARD INSIDE THE HIERARCH: CURED by the enemies' builder, b1c4043b2ba1b07cf0bcb9492e5a8bd5bc102d8e
+on agent/enemies-runner (his mail of 10:09 PM MT; taken by the lead, ld8l), merged under this line. The mark
+of the expected fail is out of `tests/lands/la8/hierarch-guards.test.ts` and its row out of the kept list
+(R53), by hand at the merge's one conflict (`tests/tools/skips.list.ts`: his line had lifted Land 2's D9, this
+line lifts D7; Land 2's D8 kept in the words of the newer of its two rows, the elites' builder's of 5aeb729c;
+D6 kept). One expected fail stands: D6 (O2391).
+
+O2455, WHAT CLOSES THE WAY OUT AT THE JUDICATOR'S FEET ON LA8.10: MEASURED, no difference. The rides: LA8.10,
+slot 1, seeds 20261202 and 20261203, the knight given 30 levels, the rider who keeps by him (the hand of
+`judicator-ride.test.ts` but for the levels). Read by a print line in the elites' builder's
+`src/sim/enemies/elites/play.ts` at the pivot's asking (taken out again, `git status` clean after), which
+asked the rider's own `wayOut` again with parts of the field set aside for the asking alone:
+- at all 8 pivots (4 a ride) the way out is refused as the field stands;
+- with the Judicator alone on the field it is open at 7 of the 8 (at the eighth the hazards standing shut
+  it by themselves: open once they are set aside);
+- with the bodies of health class Heavy other than him set aside it is open at 6 of the 8; at the other 2
+  there is no way out with nothing laid at all (hazards of the crowd standing, 5 of them) and it opens when
+  those hazards are set aside;
+- within 2 L of the knight stand 8 to 25 Heavy Shieldbearers (radius 0.34 L), 1 to 5 of them touching him.
+The same line on LA8.9 (slot 3, both seeds, 30 levels): no Heavy within 2 L at any of the 10 pivots, the way
+out open at 6 of them. WHY THE LEVEL DIFFERS, MEASURED by `minutePlan` of the director on the data: the
+Judicator of LA8.10 comes in its minute 4, whose mix is Swarmer 45, Heavy Shieldbearer 30, Pack Flanker 25 in
+100 (minute 5: 75 and 25); the Judicator of LA8.9 comes in its minute 6, Swarmer 45, Telegraphed Charger 30,
+Pack Flanker 25, no Heavy. So the refusal is the rule's own: the way out is asked "at the rider's actual
+speed after any crowd yield" (ENEMIES-behaviours.md l.39) and a Heavy the knight's circle overlaps slows him
+on a bearing that rides into it (BALANCE-feel.md l.250, read by `src/sim/rider/way-out.ts`, paceAt), and l.525
+gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. NOT MEASURED: the one
+ride with no levels (LA8.10, seed 20261202) where the Cross itself is refused after its first; Levels 6 to 8
+by this line. The two tests stay asked of the greater part of the rides (the lead's yes, ld8k).
+
+O1974, THE TWO STALE COMMENTS OF `warlord-la3.ts` AND `warlord-la4.ts`: ALREADY MENDED, on main. MEASURED:
+4361f1bedf57e2d84ddbc612b647fc9c9a879a32 ("Warlord LA3 and LA4: the guards' walk and pause wait no more")
+lies under main c0a13e39 (GitHub's compare: ahead, behind by 0) and under this line; on main c0a13e39 l.49 of
+`src/sim/boss/warlord-la3.ts` and l.41 of `src/sim/boss/warlord-la4.ts` end "Nothing of it waits here", and
+neither file holds the words "wait for a word" or "waits for a word". Nothing moved by this line.
+
+O1865, THE CHEST'S OTHER SHOWS ON THE BUILT PAGE: MY PICK by rule 24: the five sheets of Dec 6 are OVERTAKEN
+and judged by no one; the row is closed as it stood. They were made on main 6315bbcc, of a show of still
+pictures; since then the Treasure show was built (addendum 045: a58847fc504a42cf00dbc49203bac39d49416bde and
+what follows it, `src/app/chest-show-paint.ts`, `src/ui/cross-fade.ts`; MEASURED by git: under this line). The
+faults I listed on Dec 6 are of the show that is gone; whether one holds in today's is UNKNOWN. Under Node the
+states are held (MEASURED at 93d17010, before this merge, `npx vitest run tests/app/chest-show/`: exit 0, 4 files, 215 passed,
+19 s: every count, the choice and Not now, Skip, Quick Chests, Reduce Motion). On the BUILT PAGE today's show
+is held for the first chest of a ride alone (`tests/app/chest-show-check.mjs`, STATED from its head: one
+chest, moving and calm). NOT DONE, named, mine: the same proof on the built page for a chest of five, the
+choice with Not now, Redraw unused, used and dimmed, and a chest of source war. Not begun: it needs the built
+page and rides of some twenty minutes each to a second and third chest, and its stills are a look, which is
+not this land's piece; I take it up at the lead's word.
+
+MEASURED on the join over b1c4043b, each run alone on the machine (written Dec 9, 2026, 10:26 PM MT, clock read):
+`npx vitest run tests/lands/la8/ tests/tools/skips.test.ts` exit 0, 9 files, 112 passed, 1 expected fail
+(D6), 179 s; `npx vitest run tests/sim/boss/ tests/sim/enemies/formation*.test.ts
+tests/sim/enemies/post-round-boss.test.ts` exit 0, 321 files passed, 5 skipped, 5,373 tests passed, 137
+skipped, 10 todo, 717 s; `node tools/skips.mjs --check` exit 0; `npx tsc --noEmit -p .` exit 1 with the 75
+lines of the sparse clone, none under src/sim, tests/sim, tests/lands or tests/tools. NOT RUN: the other
+lands' tests, the rest of tests/sim/enemies and tests/sim/director, the whole npm test, the build, the
+pre-push, any stored ride.
+
 ### The Judicator's cure under this line, and the test of the rides written to it (Dec 9, 2026, 9:03 to 9:11 PM MT)
 
 RULED by the lead (ld8g, 7:35 PM MT; ld8h): the second reading of l.518; his arrival counts as the March once

@@ -24,6 +24,12 @@
 // file is the enemies' module's, so the cure is its owner's (the lead: "who cures is named by where the line
 // lies").
 //
+// CURED by the enemies' builder (his mail of Dec 9, 2026, 10:09 PM MT, STATED: "A guard with a post walks
+// round the Hierarch (src/sim/enemies/post.ts wayPast ...), the crowd does not push it in (keptOut), and a
+// waiting push stops it at that distance (roundShare)"), b1c4043b on agent/enemies-runner, merged under this
+// line; the mark of the expected fail and its row of the kept list taken out on the join (Dec 9, 2026, 10:10 PM MT).
+// What is told above is the walk as it was before that cure.
+//
 // PICK (BALANCE-feel.md l.248 says "soft repulsion", capped, and names no hard line): the test holds the
 // weakest reading, that the CENTRE of a guard walking to its post is never inside the Hierarch's body. To
 // undo: `inside` below.
@@ -92,7 +98,7 @@ describe('Land 8: the Hierarch\'s guards and the Hierarch\'s body, in each of it
     expect(ride.posted).toBeGreaterThan(0);
   });
 
-  it.fails('EXPECTED FAIL D7 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.170, game-plan/BALANCE-feel.md l.248; the cure is enemies_builder\'s, src/sim/enemies/index.ts, toPost): on no step of a fight of the Hierarch\'s does the centre of a guard that has a post lie inside the Hierarch\'s body', () => {
+  it('on no step of a fight of the Hierarch\'s does the centre of a guard that has a post lie inside the Hierarch\'s body', () => {
     const seen = cases.flatMap((c) => {
       const { inside } = ridden(c);
       const first = inside[0];

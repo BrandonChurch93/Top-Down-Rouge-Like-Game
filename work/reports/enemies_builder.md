@@ -1,5 +1,123 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 10:08 PM MT: FOUR ROWS IN ONE HEAD (O2466 Land 2's D9, O2428 Land 8's D7, O2450, O2421), code sha c495190173a24e564c309aa3015dbb8f8317601f
+
+Branch agent/enemies-runner, made from the level-4 record 28978bd8 (code 807f9be3), with Land 2's ONE head
+516d1b572c8d8bbaad2dea036fd921362e539806 merged under it (a6d2a902; never rebased). The data head 4e5452e1 is
+under it as under 28978bd8. Rows taken by my own pick (RULE 24 (6)) and named NEXT by the lead's en22 (8:59 PM).
+
+### What it holds, a row a line
+
+- O2466 (Land 2's D9): the far removal leaves a gold runner in its own escape sequence on ANY field
+  (ENEMIES-behaviours.md l.29, "Do not cull ... a Plunderer in its own escape sequence"; l.488).
+  src/sim/enemies/plunderer.ts `escaping`; src/sim/enemies/index.ts cleanUp. Red first: 5eb153a2
+  (tests/sim/enemies/plunderer-left-behind.test.ts: 7 tests, 5 failed, 2 passed without the cure; the runners
+  of LA1, LA2, LA3 and LA7 gone 241 ticks after they were seen). Cure 2669d98c. Land 2's mark and row lifted
+  in c608199a (R47, R53): tests/lands/la2/relic-stag-left-behind.test.ts and tests/tools/skips.list.ts.
+- O2428 (Land 8's D7): a guard with a post never has its centre inside the body it guards
+  (LA8-dawnreach-terrace.md l.170; BALANCE-feel.md l.248). Three clauses, each red first, in
+  tests/sim/enemies/post-round-boss.test.ts (12 tests):
+  (a) the walk: 782820fc red (3 failed of 7), cure 30701d25 (src/sim/enemies/post.ts `wayPast`; index.ts
+      `toPost`, `guarded`);
+  (b) the crowd's push: 0fcd9752 red (1 failed of 9), cure 30093ea8 (`keptOut`, read in `separate`);
+  (c) a waiting push (a weapon's): c97cef79 red (1 failed of 12), cure c4951901 (`roundShare`, read in
+      `takePush`).
+  Land 8's mark is NOT lifted here: its test is of its head 59aa287c, which is not under this one. Its owner
+  lifts it over this sha. PROBE (STATED): its two files (hierarch-guards.test.ts, hand.ts) laid untracked on
+  this tree with the mark written as a plain test: 10 passed; taken off again.
+- O2450: src/sim/enemies/lands/shared.ts reads the data's own names (proseNumber('LandRule.SiteRest'),
+  views.landRuleTargets) in place of the Alpha Dire Wolf's card. No number moves.
+  tests/sim/enemies/land-shared-source.test.ts (3 tests), green with the old read and the new (86d09fb2,
+  MEASURED with the old), so no red first is possible. Commit 31878ebb.
+- O2421: src/sim/director/tier.ts `firstPastPursuit` reads the data's `tougherTierFromS`. The same block on
+  all 80 levels: tests/sim/director/tier-start.test.ts (3 tests) holds the old read of the rows beside the
+  new, green with both. Commit 31878ebb.
+
+### What a player sees
+
+- A gold runner he rides away from on the Open Field no longer vanishes after the far removal's seconds. It
+  runs its escape clock out and leaves by its escape, with the escape's beat, on any field.
+- In the Hierarch's fights (LA8, levels 1, 4, 7 and 9) a guard going to its post, at the first walk and at
+  every turn of the square, walks round the Hierarch and not through it; the other guards do not shove it
+  into the Hierarch; a guard he knocks toward the Hierarch stops at it.
+- O2450 and O2421: nothing.
+
+### Picks (each with its reason, in the code as PICK)
+
+1. plunderer.ts `escaping`: the sequence starts on the tick the clock starts (seenAt), the reading l.488
+   gives ("starts when first seen on camera"). To undo: the one comparison.
+2. index.ts cleanUp: an elite gold runner keeps its re-entry as it was; l.29 names the Plunderer of the
+   ordinary kind and the elites' re-entry is another line's. To undo: drop `!isElite(e)`.
+3. post.ts `wayPast`: the walk is bent at the distance l.248 names for two centres (0.90 x the two radii),
+   on the nearer side as a body rounds a solid (l.25); on a tie the body's own side. Reason: l.248's
+   repulsion is capped under a gait and cannot hold a walker out, and the boss's body is no body of my
+   crowd. To undo: return the straight way.
+4. post.ts `wayPast`, a body already inside: out and round at once, at its gait, no leap.
+5. post.ts `keptOut`: the crowd's push gives way to the guarded body (l.26, heavy pushes light).
+6. post.ts `roundShare`: for a guard with a post the guarded body clips a waiting push as a solid does
+   (BALANCE-build.md l.112 names terrain and arena edges, no body). THIS ONE A PLAYER FEELS: a guard he
+   knocks at the Hierarch stops at it. It is what Land 8's test asks (never inside on any step, and its
+   hand's pushes put guards in: MEASURED by the probe, LA8.1 fight 1, tick 6925, guard 91 moved 0.387 L in
+   one tick from 0.904 L to 0.537 L of the Hierarch's middle, radius 0.6 L). To undo: return 1.
+RETIRED: the pick of the Alpha Dire Wolf's card (shared.ts), the tier's pick 1 (tier.ts).
+PICK count by the grep: 223 in 29 files (220 on 807f9be3: +2 O2466, +4 O2428, -1 O2450, -2 lines of O2421's
+comment).
+
+### MEASURED, alone on exactly c495190173a24e564c309aa3015dbb8f8317601f, 8:50:33 to 10:05:40 PM MT (1.25 h)
+
+Nothing beside it on my machine; every TREE line reads that sha (the one status line with settings.json
+is the view of 1.00, set and set back by the script).
+
+- tsc: exit 0.
+- own (tests/sim/enemies, tests/sim/director): 247 files. View 0.75: 6,435 passed, 0 failed, 2 skipped,
+  1 todo. View 1.00: 6,433 passed, 0 failed, 2 skipped, 1 todo.
+- build: exit 0 (built in 32.85 s).
+- others 7 files, 204 passed. clear 33 files, 425 passed, 1 skipped. marks 238 files, 3,913 passed.
+  readers 7 files, 91 passed. boss 16 files, 386 passed (1 file skipped, 3 skipped, 2 todo).
+- guards (every tests/sim/boss/warlord*.test.ts, integration/posts, runner-la8, roles-square): 33 files,
+  599 passed, 8 skipped, 2 todo.
+- lands (tests/lands, tests/tools/skips.test.ts): 31 files, 242 passed, 1 expected fail (Land 2's D8).
+- skips: PASS, 140 rows.
+- stored rides: 0 of 21 play (each refused: "This replay was made on the data set 0147251e...", here
+  1a474400...): the data head's known red, cured by the recording anew.
+- ride tests: 6 files failed, 46 tests. 45 are the known red of 807f9be3 word for word (players-ride 30,
+  ride-list 6, words-made 6, hand-pictures-played 2, numbers-cut 1). THE ONE MORE:
+  tests/bots/courtier-ride.test.ts, "the stored ride of the Lantern Courtier's fight > is the ride this
+  tree's rider rides: his inputs to the end of her fight are the file's" (the inputs part at tick 14906).
+  READ TO ITS CAUSE: MEASURED red (1 failed, 3 passed) on Land 2's head 516d1b57 ALONE and on the merge
+  a6d2a902 before any commit of mine; green on 807f9be3 (the measure of 7:04 PM). It comes with Land 2's ONE
+  head (the boss builder's head is under it), not with these cures; the ride is la7-5-all-seed-0, one of
+  the 21 to be recorded anew.
+
+### Moves
+
+- src/data/MANIFEST.json: not moved by this head (it moved by the data merge under 28978bd8 alone).
+- Stored rides: none plays on this data set, so none can be said moved or not by a measure. STATED: the
+  O2428 cures touch a body with a post alone (LA8's Hierarch; no stored ride is of LA8). The O2466 cure can
+  move any ride on which a gold runner is left behind while its clock runs: UNKNOWN which; all 21 are
+  recorded anew by the capture builder after the join.
+- Files outside my folders: tests/lands/la2/relic-stag-left-behind.test.ts and tests/tools/skips.list.ts
+  (D9's mark and row, by R47 and R53); what the merge of 516d1b57 brings is Land 2's.
+- Lands together with: Land 2's 516d1b57 (under it), the level-4 head 28978bd8, the data head 4e5452e1.
+
+### NOT RUN
+
+The whole `npm test` (only the lists above); the film; tests/lands/la8 of Land 8's head (the probe above is
+STATED); the lands' tests of Lands 1, 4, 5 and 8 (not in this tree).
+
+### Said to others
+
+- Land 2 (D8, "if the purse is yours to hand to field.place, say so"): it is not mine. enemies.kill hands the
+  body to field.drop with credit true (index.ts, the line under "if (!paysNothing(e))"), and what a body
+  leaves is the field's by the contract (modules.ts l.421, "For the enemies and the boss: what a body
+  leaves"); the field already lays the elite's pouch and the carried coin there.
+- Land 8: D7 is cured here; lift mark and row over this sha.
+
+### Next (the lead's en22, 8:59 PM MT)
+
+The elites difference, YES by ENEMIES-elites.md l.21: an elite felled by anything but the rider leaves no
+chest, no elite experience and no pouch. A failing test first, ONE sha, a row to the keeper.
+
 ## 8:18 PM MT, Dec 9, 2026 (clock read): LEVEL 4'S ORDER (row O2359), the lead's en19; and the answers to en20 and en21
 
 ONE code sha `807f9be33454ed348f599613567d8d6238c64099` on the new branch `agent/enemies-level4`, made from
