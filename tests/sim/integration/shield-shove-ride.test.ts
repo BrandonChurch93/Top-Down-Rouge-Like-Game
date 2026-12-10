@@ -40,15 +40,19 @@
 //     knight took a hit on that very step (the cone was spent on him);
 //   l.171, "without moving the feet anchor": the body stands on one place through its wind-up and its
 //     strike;
-//   and the bed's guards find no fault.
+//   the bed's guards find no fault;
+//   EXPECTED TO FAIL, l.167, "one active": on no step is more than one body in a Shield Shove.
 // WHEN A BODY IS HELD, as the watch reads it: a step where the state of the step before said a stun past
 // that step. How many such steps the ride met is printed.
-// A FAULT FOUND HERE AND NOT HELD (mailed to the lead, Dec 10, 2026; work/INTEGRATION.md): l.167, "one
-// active, with a second allowed from LA6 onward": on this level of the first land two bodies stand in the
-// wind-up of a Shield Shove at once, on every ride of these. The clause that sees it, "on no step of a
-// land before the sixth is more than one body in a Shield Shove", is red and stands outside the tree
-// until a round takes a cure. How many stood at once is printed and asked of nothing.
-// NOT HELD HERE: "one active" and the second "on a different rider approach angle"; the guard (l.163:
+// A FAULT FOUND HERE, HELD AS AN EXPECTED FAILURE (found Dec 10, 2026, 9:23 AM MT; the lead's ruling of
+// 9:50 AM MT, RULING 2: "a fault by ENEMIES-behaviours.md l.167 ... The cure is the enemies builders; hold
+// your clause as an expected failure with its row on your line; the keeper writes the row"): l.167, "one
+// active, with a second allowed from LA6 onward": on this level of the first land two bodies stand in a
+// Shield Shove at once, on every ride of these (src/sim/enemies/index.ts, `capOf`, gives the card the
+// Swarmer Hook's count). The clause is the last of each ride and is expected to fail; when the cure lands
+// it goes green, the expectation goes red, and the word `fails` is taken off it. The land a second may
+// stand from is read from the card's own words. How many stood at once is printed.
+// NOT HELD HERE: the second "on a different rider approach angle" from that land on; the guard (l.163:
 // the `GuardArc`, the half damage from the front, "guard down" in the recovery); "class-table push" (in
 // how many recoveries the body was moved is printed); "No forced rider movement"; that the knight who
 // turns away is missed (l.174) and what the Hit costs him (he is kept alive); the tougher tier (l.175:
@@ -91,6 +95,11 @@ const WORDS = enemyCards.find((c) => c.heading === SHOVE);
 function measure(field: string, unit: string, n: number): number {
   return WORDS?.fields[field]?.measures.filter((m) => m.unit === unit)[n]?.value ?? NONE;
 }
+/**
+ * l.167, "one active, with a second allowed from LA6 onward": the land a second may stand from, read from
+ * the card's own words (no view of the data names it); not a number where the words are not found.
+ */
+const SECOND_FROM = Number(/one active, with a second allowed from LA(\d+) onward/.exec(WORDS?.fields['When']?.raw ?? '')?.[ONCE]);
 /** l.167: the range, in L (the first length of the card's When). */
 const RANGE = measure('When', 'L', NONE);
 /** l.168, l.171, l.172: the three times of the card, in steps; l.167: its cooldown, in steps. */
@@ -255,6 +264,11 @@ describe('the plan\'s words of the Shield Shove', () => {
     expect(scaled(CLASS!, { land: LAND.number, level: ROW.level })).toBeGreaterThan(NONE);
   });
 
+  it('l.167 names the land a second Shield Shove may stand from, and the first land lies before it', () => {
+    expect(Number.isInteger(SECOND_FROM)).toBe(true);
+    expect(LAND.number).toBeLessThan(SECOND_FROM);
+  });
+
   it('and the roster of the first land names the body and the level it is first met on, which is a level of that land and not its first', () => {
     expect(ROSTERED).toBeDefined();
     expect(LAND.levels.some((r) => r.level === FIRST_MET)).toBe(true);
@@ -392,5 +406,9 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
 
   it('and the bed\'s guards find no fault', () => {
     expect(run.faults).toEqual([]);
+  });
+
+  it.fails('EXPECTED FAIL O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
+    expect(watcher.most).toBeLessThanOrEqual(ONCE);
   });
 });

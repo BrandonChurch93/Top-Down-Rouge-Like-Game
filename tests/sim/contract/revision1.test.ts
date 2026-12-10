@@ -95,10 +95,26 @@ describe('revision 1: rider.hurt asks weapons.block', () => {
     f.ctx.takeEvents();
     const hit = hitOf(f, SHARE);
     const before = { hp: f.state.rider.hp, safetyUntil: f.state.rider.safetyUntil, hits: f.state.stats.hitsTaken };
-    expect(rider.hurt(f.state, f.ctx, hit)).toEqual({ landed: false, taken: 0, waived: false });
+    // The block's word (the lead's ruling of Dec 10, 2026, 9:50 AM MT): the answer says that the block
+    // turned it, and nothing else of the answer or of the state moves by it.
+    expect(rider.hurt(f.state, f.ctx, hit)).toStrictEqual({ landed: false, taken: 0, waived: false, blocked: true });
     expect(spy.asked).toEqual([hit]);
     expect({ hp: f.state.rider.hp, safetyUntil: f.state.rider.safetyUntil, hits: f.state.stats.hitsTaken }).toEqual(before);
     expect(f.ctx.takeEvents().filter((e) => e.type === 'riderHit')).toEqual([]);
+  });
+
+  it('the block\'s word is absent, never false, on a hit that lands, on a hit a safety turns away and on a hit of the stub rider', () => {
+    const spy = blocking(false);
+    const f = makeFixture({ modules: { rider, weapons: spy.weapons } });
+    f.state.clock.tick += 1;
+    const landed = rider.hurt(f.state, f.ctx, hitOf(f, SHARE));
+    expect(landed.landed).toBe(true);
+    expect('blocked' in landed).toBe(false);
+    // The same tick, inside safety_after_hit_s: turned away before the block is asked.
+    const turned = rider.hurt(f.state, f.ctx, hitOf(f, SHARE));
+    expect(turned).toStrictEqual({ landed: false, taken: 0, waived: false });
+    const s = makeFixture({});
+    expect('blocked' in stubModules().rider.hurt(s.state, s.ctx, hitOf(s, SHARE))).toBe(false);
   });
 
   it('a hit that is not blocked lands as before, and a hit the safety window turns away is never asked', () => {
