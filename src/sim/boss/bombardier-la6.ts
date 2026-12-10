@@ -331,12 +331,13 @@ export function crossfire(): Signature<BombardierSeams> {
        * PICK (the ruling names no end of a walk that does not arrive; the role's own PICK of O1807 is the
        * ticks of a walk across the whole ring at its Walk, bombardier.ts `walkInTicks`): the Slam waits for
        * as many ticks of his walking; a tick a Freeze holds him is none of them (LR67).
-       * PICK (the same; ENEMIES-bosses.md l.145 "the plain attack ... in the place of" an attack that cannot
-       * be made fairly, and "If the plain attack itself would fail the check ..., the boss takes its rest
-       * instead"): when the ticks are used and he still stands too far out, the Slam is left out and what
-       * follows it follows (`skip`): no ring is laid outside the wall and the loop does not stop. The role's
-       * own end of O1807 is the Keg Lob in the Powder Ring's place; this seam has no answer that asks the
-       * plain attack. To undo: the plain attack, by an answer of the role's `before` that asks it.
+       * PICK (the same; ENEMIES-bosses.md l.144, l.145 "the plain attack ... in the place of" an attack that
+       * cannot be made fairly, and "If the plain attack itself would fail the check ..., the boss takes its
+       * rest instead"): when the ticks are used and he still stands too far out, the Keg Lob takes the Slam's
+       * place (`plain`, the role's own answer for a walk that did not arrive: row O1968; bombardier.ts,
+       * `before`), as the role's own walk before a Powder Ring ends (O1807): no ring is laid outside the wall,
+       * what follows the Slam follows the Lob and the loop does not stop. To undo: `skip`, the Slam left out
+       * and nothing in its place.
        */
       before(state, ctx, fight, _body, attack) {
         if (attack !== 'roll' && attack !== 'ring') return null;
@@ -354,7 +355,7 @@ export function crossfire(): Signature<BombardierSeams> {
         own.inward ??= kit.walkLs > 0 ? ctx.ticks((2 * fight.ring!.r) / kit.walkLs) : 0;
         if (own.inward <= 0) {
           delete own.inward;
-          return { skip: true };
+          return { plain: true };
         }
         if (state.clock.tick >= hammer.stunUntil) own.inward -= 1;
         return { at: null, openS: 0 };

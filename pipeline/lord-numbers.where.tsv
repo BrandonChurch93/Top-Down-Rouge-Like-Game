@@ -1,0 +1,221 @@
+card	key	read
+Fight, space and warnings	clearAt_s	Arrival#s2
+Fight, space and warnings	inside_L	Arena#L0
+Fight, space and warnings	ring_L	Arena#L1
+Fight, space and warnings	firstLoopExtra_s	Tell floors#s2
+Phases, loops, helpers and the wall	approach_s	Loops#s1
+V2. Gate Thrust, Castellan Vane	open_s	Recovery#s1
+V3. Pike Wall, Castellan Vane	gap_L	When#L0
+V4. Last Gate, Castellan Vane	pace_L	Strike#L1
+V4. Last Gate, Castellan Vane	pace_s	Strike#s1
+V4. Last Gate, Castellan Vane	open_s	Recovery#s1
+V6. To the Gate, Castellan Vane	aside_L	When#L0
+W1. Antler Rush, The Horned Warden	wide_L	Tell#L0
+W1. Antler Rush, The Horned Warden	fork_L	Tell#L1
+W1. Antler Rush, The Horned Warden	tip_L	Tell#L3
+W1. Antler Rush, The Horned Warden	notch_L	Tell#L4
+W1. Antler Rush, The Horned Warden	pace_L	Strike#L1
+W1. Antler Rush, The Horned Warden	pace_s	Strike#s1
+W2. Crooked Axe, The Horned Warden	within_L	When#L0
+W2. Crooked Axe, The Horned Warden	inner_L	Tell#L0
+W2. Crooked Axe, The Horned Warden	open_s	Recovery#s1
+W5. Cut Down the Trail, The Horned Warden	pace_L	Strike#L0
+W5. Cut Down the Trail, The Horned Warden	pace_s	Strike#s1
+W5. Cut Down the Trail, The Horned Warden	open_s	Recovery#s1
+W6. Crown in the Oak, The Horned Warden	wide_L	When#L0
+W6. Crown in the Oak, The Horned Warden	apart_deg	When#degree0
+W6. Crown in the Oak, The Horned Warden	pace_L	Strike#L1
+W6. Crown in the Oak, The Horned Warden	pace_s	Strike#s2
+W6. Crown in the Oak, The Horned Warden	open_s	Recovery#s1
+B1. Anchor Fall, The Drowned Baron	ahead_L	When#L1
+B1. Anchor Fall, The Drowned Baron	open_s	Recovery#s1
+B2. Bog Gates, The Drowned Baron	open_s	Recovery#s1
+B3. Mire Breath, The Drowned Baron	far_L	When#L0
+B3. Mire Breath, The Drowned Baron	nearEnd_s	Strike#s1
+B4. Undertow Mooring, The Drowned Baron	laneWide_L	When#L0
+B4. Undertow Mooring, The Drowned Baron	over_L	When#L1
+B4. Undertow Mooring, The Drowned Baron	turn1_deg	When#degree0
+B4. Undertow Mooring, The Drowned Baron	turn2_deg	When#degree1
+B4. Undertow Mooring, The Drowned Baron	pace_L	Strike#L1
+B4. Undertow Mooring, The Drowned Baron	pace_s	Strike#s2
+B5. The Toll Returns, The Drowned Baron	outEnd_s	Strike#s2
+B5. The Toll Returns, The Drowned Baron	backAt_s	Strike#s3
+B5. The Toll Returns, The Drowned Baron	open_s	Recovery#s1
+B6. Empty Basin, The Drowned Baron	stemLong_L	When#L1
+B6. Empty Basin, The Drowned Baron	barWide_L	When#L2
+B6. Empty Basin, The Drowned Baron	span_L	When#L3
+D1. Twin Pillar Sight, Pharaoh of Dust	wide_L	Tell#L0
+D1. Twin Pillar Sight, Pharaoh of Dust	seam_L	Tell#L1
+D1. Twin Pillar Sight, Pharaoh of Dust	open_s	Recovery#s1
+D2. Sandstorm Wall, Pharaoh of Dust	open_s	Recovery#s1
+D3. Beneath the Crown, Pharaoh of Dust	ahead_L	When#L0
+D3. Beneath the Crown, Pharaoh of Dust	most_L	When#L1
+D4. Sarcophagus Mouth, Pharaoh of Dust	cut_s	Strike#s1
+D5. Crossed Horizons, Pharaoh of Dust	ahead_L	When#L0
+D5. Crossed Horizons, Pharaoh of Dust	wide_L	When#L1
+D5. Crossed Horizons, Pharaoh of Dust	apart_deg	When#degree0
+D5. Crossed Horizons, Pharaoh of Dust	firstEnd_s	Strike#s2
+D6. The Two Sand Glasses, Pharaoh of Dust	away_L	When#L1
+D6. The Two Sand Glasses, Pharaoh of Dust	nearEnd_s	Strike#s1
+D6. The Two Sand Glasses, Pharaoh of Dust	linger_s	Recovery#s1
+D7. Pillars of the Last Door, Pharaoh of Dust	wide_L	When#L0
+D7. Pillars of the Last Door, Pharaoh of Dust	corridor_L	When#L1
+D7. Pillars of the Last Door, Pharaoh of Dust	turn_deg	When#degree0
+D7. Pillars of the Last Door, Pharaoh of Dust	firstEnd_s	Keys#s1
+D7. Pillars of the Last Door, Pharaoh of Dust	secondAt_s	Keys#s2
+D7. Pillars of the Last Door, Pharaoh of Dust	open_s	Recovery#s1
+F1. Boreal Sweep, The Winter Sovereign	left_deg	When#degree0
+F1. Boreal Sweep, The Winter Sovereign	right_deg	When#degree1
+F1. Boreal Sweep, The Winter Sovereign	full_deg	Tell#degree0
+F1. Boreal Sweep, The Winter Sovereign	reach_L	Tell#L0
+F1. Boreal Sweep, The Winter Sovereign	wide_L	Strike#L0
+F1. Boreal Sweep, The Winter Sovereign	strike_s	Strike#s0
+F2. Needles in the Snow, The Winter Sovereign	radius_L	Tell#L0
+F2. Needles in the Snow, The Winter Sovereign	aside_L	When#L0
+F2. Needles in the Snow, The Winter Sovereign	strike_s	Strike#s0
+F2. Needles in the Snow, The Winter Sovereign	hit_s	Strike#s1
+F2. Needles in the Snow, The Winter Sovereign	end_s	Strike#s2
+F3. Glacier Draws In, The Winter Sovereign	rim_L	Tell#L0
+F3. Glacier Draws In, The Winter Sovereign	strike_s	Strike#s0
+F4. Low Diamonds, The Winter Sovereign	wide_L	When#L0
+F4. Low Diamonds, The Winter Sovereign	long_L	When#L1
+F4. Low Diamonds, The Winter Sovereign	spread_deg	When#degree0
+F4. Low Diamonds, The Winter Sovereign	apart_L	When#L2
+F4. Low Diamonds, The Winter Sovereign	depth_L	Strike#L0
+F4. Low Diamonds, The Winter Sovereign	pace_L	Strike#L1
+F4. Low Diamonds, The Winter Sovereign	pace_s	Strike#s2
+F4. Low Diamonds, The Winter Sovereign	open_s	Recovery#s1
+F5. Glass Faults, The Winter Sovereign	hold_s	What changes#s0
+F5. Glass Faults, The Winter Sovereign	wide_L	When#L0
+F5. Glass Faults, The Winter Sovereign	long_L	When#L1
+F5. Glass Faults, The Winter Sovereign	strike_s	Strike#s0
+F5. Glass Faults, The Winter Sovereign	live_s	Strike#s1
+F6. Avalanche Gate, The Winter Sovereign	arc_deg	When#degree0
+F6. Avalanche Gate, The Winter Sovereign	outer_L	When#L0
+F6. Avalanche Gate, The Winter Sovereign	inner_L	When#L1
+F6. Avalanche Gate, The Winter Sovereign	gap_deg	When#degree1
+F6. Avalanche Gate, The Winter Sovereign	depth_L	Strike#L0
+F6. Avalanche Gate, The Winter Sovereign	strike_s	Strike#s0
+F6. Avalanche Gate, The Winter Sovereign	open_s	Recovery#s1
+F7. Crown of Rime, The Winter Sovereign	refuge_L	When#L0
+F7. Crown of Rime, The Winter Sovereign	wedge_deg	When#degree0
+F7. Crown of Rime, The Winter Sovereign	split_L	When#L1
+F7. Crown of Rime, The Winter Sovereign	strike_s	Strike#s0
+F7. Crown of Rime, The Winter Sovereign	outerOn_s	Keys#s0
+F7. Crown of Rime, The Winter Sovereign	outerOff_s	Keys#s1
+F7. Crown of Rime, The Winter Sovereign	innerOn_s	Keys#s2
+F7. Crown of Rime, The Winter Sovereign	innerOff_s	Keys#s3
+F7. Crown of Rime, The Winter Sovereign	open_s	Recovery#s1
+A1. Furnace Lance, The Ashen Monarch	far_L	When#L0
+A1. Furnace Lance, The Ashen Monarch	cone_deg	When#degree0
+A1. Furnace Lance, The Ashen Monarch	coneR_L	When#L1
+A1. Furnace Lance, The Ashen Monarch	wide_L	Strike#L0
+A1. Furnace Lance, The Ashen Monarch	pace_L	Strike#L2
+A1. Furnace Lance, The Ashen Monarch	pace_s	Strike#s2
+A1. Furnace Lance, The Ashen Monarch	sparks_s	Strike#s3
+A2. Iron Thurible, The Ashen Monarch	within_L	When#L0
+A2. Iron Thurible, The Ashen Monarch	full_deg	Tell#degree0
+A2. Iron Thurible, The Ashen Monarch	reach_L	Tell#L0
+A2. Iron Thurible, The Ashen Monarch	strike_s	Strike#s0
+A2. Iron Thurible, The Ashen Monarch	ball_L	Strike#L0
+A3. Bellows Close, The Ashen Monarch	outerFrom_L	Tell#L0
+A3. Bellows Close, The Ashen Monarch	outerTo_L	Tell#L1
+A3. Bellows Close, The Ashen Monarch	innerFrom_L	Tell#L2
+A3. Bellows Close, The Ashen Monarch	innerTo_L	Tell#L3
+A3. Bellows Close, The Ashen Monarch	strike_s	Strike#s0
+A3. Bellows Close, The Ashen Monarch	front_L	Strike#L0
+A3. Bellows Close, The Ashen Monarch	outerOff_s	Strike#s2
+A3. Bellows Close, The Ashen Monarch	innerOn_s	Strike#s3
+A3. Bellows Close, The Ashen Monarch	open_s	Recovery#s1
+A4. Rake the Furnace, The Ashen Monarch	long_L	When#L0
+A4. Rake the Furnace, The Ashen Monarch	wide_L	When#L1
+A4. Rake the Furnace, The Ashen Monarch	strike_s	Strike#s0
+A4. Rake the Furnace, The Ashen Monarch	depth_L	Strike#L0
+A4. Rake the Furnace, The Ashen Monarch	open_s	Recovery#s1
+A5. Ember Litany, The Ashen Monarch	radius_L	When#L0
+A5. Ember Litany, The Ashen Monarch	step_L	When#L1
+A5. Ember Litany, The Ashen Monarch	strike_s	Strike#s0
+A5. Ember Litany, The Ashen Monarch	firstOff_s	Strike#s2
+A5. Ember Litany, The Ashen Monarch	secondOn_s	Strike#s3
+A5. Ember Litany, The Ashen Monarch	hold_s	Recovery#s1
+A6. Hung Chain, The Ashen Monarch	diskR_L	When#L0
+A6. Hung Chain, The Ashen Monarch	full_deg	When#degree0
+A6. Hung Chain, The Ashen Monarch	reach_L	When#L1
+A6. Hung Chain, The Ashen Monarch	strike_s	Strike#s0
+A6. Hung Chain, The Ashen Monarch	diskOff_s	Keys#s1
+A6. Hung Chain, The Ashen Monarch	sweepOn_s	Keys#s2
+A6. Hung Chain, The Ashen Monarch	wedge_deg	Strike#degree0
+A7. Last Draught, The Ashen Monarch	apart_deg	When#degree0
+A7. Last Draught, The Ashen Monarch	rim_L	When#L0
+A7. Last Draught, The Ashen Monarch	mouth_L	When#L1
+A7. Last Draught, The Ashen Monarch	throat_L	When#L2
+A7. Last Draught, The Ashen Monarch	hub_L	When#L3
+A7. Last Draught, The Ashen Monarch	strike_s	Strike#s0
+A7. Last Draught, The Ashen Monarch	depth_L	Strike#L0
+A7. Last Draught, The Ashen Monarch	firstOff_s	Keys#s1
+A7. Last Draught, The Ashen Monarch	secondOn_s	Keys#s2
+A7. Last Draught, The Ashen Monarch	open_s	Recovery#s1
+G1. Thorn Courtesy, The Gloaming Queen	within_L	When#L0
+G1. Thorn Courtesy, The Gloaming Queen	reach_L	Strike#L1
+G2. Mirror Court, The Gloaming Queen	beside_deg	When#degree0
+G2. Mirror Court, The Gloaming Queen	pace_L	Strike#L0
+G2. Mirror Court, The Gloaming Queen	pace_s	Strike#s0
+G2. Mirror Court, The Gloaming Queen	linger_s	Strike#s2
+G3. Bad Ground for Dancing, The Gloaming Queen	gap_deg	When#degree0
+G3. Bad Ground for Dancing, The Gloaming Queen	band_L	Tell#L1
+G3. Bad Ground for Dancing, The Gloaming Queen	on_s	Strike#s1
+G3. Bad Ground for Dancing, The Gloaming Queen	off_s	Strike#s2
+G3. Bad Ground for Dancing, The Gloaming Queen	open_s	Recovery#s1
+G5. Kindly Lie, The Gloaming Queen	aside_L	When#L0
+G5. Kindly Lie, The Gloaming Queen	on_s	Strike#s1
+G5. Kindly Lie, The Gloaming Queen	off_s	Strike#s2
+G5. Kindly Lie, The Gloaming Queen	open_s	Recovery#s1
+G6. Thorn Through Glass, The Gloaming Queen	wide_L	When#L0
+G6. Thorn Through Glass, The Gloaming Queen	aside_L	When#L2
+G7. Silver Footfall, The Gloaming Queen	aside_L	When#L2
+G7. Silver Footfall, The Gloaming Queen	hold_s	Strike#s2
+G8. Last Court, The Gloaming Queen	full_deg	When#degree0
+G8. Last Court, The Gloaming Queen	reach_L	When#L0
+G8. Last Court, The Gloaming Queen	apart_deg	When#degree1
+G8. Last Court, The Gloaming Queen	refuge_L	When#L1
+G8. Last Court, The Gloaming Queen	seamFrom_L	When#L2
+G8. Last Court, The Gloaming Queen	firstOff_s	Keys#s1
+G8. Last Court, The Gloaming Queen	secondOn_s	Keys#s2
+G8. Last Court, The Gloaming Queen	open_s	Recovery#s1
+R2. Divide the Terrace, The Dawn Archon	turned_deg	When#degree0
+R2. Divide the Terrace, The Dawn Archon	countsFrom_L	When#L0
+R2. Divide the Terrace, The Dawn Archon	wide_L	Tell#L0
+R2. Divide the Terrace, The Dawn Archon	on_s	Strike#s1
+R3. Procession of Blades, The Dawn Archon	wide_L	When#L0
+R3. Procession of Blades, The Dawn Archon	off_L	When#L1
+R3. Procession of Blades, The Dawn Archon	open_s	Recovery#s1
+R4. Marble Sentence, The Dawn Archon	side_L	When#L0
+R4. Marble Sentence, The Dawn Archon	firstOff_s	Keys#s1
+R4. Marble Sentence, The Dawn Archon	secondOn_s	Keys#s2
+R5. The Three Edicts, The Dawn Archon	wide_L	Tell#L0
+R5. The Three Edicts, The Dawn Archon	firstOff_s	Strike#s1
+R5. The Three Edicts, The Dawn Archon	secondOn_s	Strike#s2
+R5. The Three Edicts, The Dawn Archon	secondOff_s	Strike#s4
+R5. The Three Edicts, The Dawn Archon	thirdOn_s	Strike#s3
+R5. The Three Edicts, The Dawn Archon	thirdOff_s	Strike#s6
+R5. The Three Edicts, The Dawn Archon	open_s	Recovery#s1
+R6. First Light, The Dawn Archon	full_deg	When#degree0
+R6. First Light, The Dawn Archon	firstOff_s	Strike#s2
+R6. First Light, The Dawn Archon	secondOn_s	Strike#s3
+R6. First Light, The Dawn Archon	handover_s	Strike#s5
+R6. First Light, The Dawn Archon	open_s	Recovery#s1
+R7. Hinge Line, The Dawn Archon	wide_L	When#L0
+R7. Hinge Line, The Dawn Archon	long_L	When#L1
+R7. Hinge Line, The Dawn Archon	pace_L	Strike#L1
+R7. Hinge Line, The Dawn Archon	pace_s	Strike#s2
+R8. A Terrace Apart, The Dawn Archon	full_deg	When#degree0
+R8. A Terrace Apart, The Dawn Archon	inner_L	When#L1
+R8. A Terrace Apart, The Dawn Archon	hold_s	Strike#s3
+R2. Divide the Terrace, The Dawn Archon	rays	Tell/^(\w+) radial/
+R2. Divide the Terrace, The Dawn Archon	turnedInPhase	When/In Phase (\w+) rotate/
+R3. Procession of Blades, The Dawn Archon	diagonalInPhase	What changes/In (\w+) use the diagonal/
+R4. Marble Sentence, The Dawn Archon	slabs	Tell/^(\w+) square/
+R5. The Three Edicts, The Dawn Archon	sides	Tell/^(\w+) /
+G7. Silver Footfall, The Gloaming Queen	windupKeys	Keys/^(\w+) wind-up keys/
+G7. Silver Footfall, The Gloaming Queen	stepFromKey	Wind-up/between the (\w+) and \w+ keys/
+G7. Silver Footfall, The Gloaming Queen	stepToKey	Wind-up/between the \w+ and (\w+) keys/

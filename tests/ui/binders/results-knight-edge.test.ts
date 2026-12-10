@@ -13,7 +13,7 @@
 // No number of the game is typed.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { makeCore, WINDOW_NAMES } from '../../app/helpers';
+import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { ART_OF, bind as bindResults } from '../../../src/ui/binders/results';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
@@ -22,7 +22,6 @@ import { carried, composedOf, G2_READS_FILES_MS, type Carried } from './g2-kit';
 const SCREEN = 'defeat';
 const RING = 'defeat_boss_ring';
 const ROWS_FORM = 'defeat_standard';
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** The window's edge, and less than the arithmetic's own. */
 const EDGE = 0;
@@ -37,7 +36,7 @@ function ended(): { state: State; ui: Ui } {
   const core = makeCore(WINDOW_NAMES[0]!);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   const state = core.state()!;
   expect(state.run.end).not.toBeNull();
   return { state: structuredClone(state), ui: core.ui() };

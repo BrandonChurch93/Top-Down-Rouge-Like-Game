@@ -1,0 +1,36 @@
+     ✓ (l) is measured in its 3 cells: the foot of a list that is cut through a painted thing (the first reader's P24; the phone held sideways) 919ms
+     ✓ (r) is measured in its 8 cells: the gate clock's word "Escaping" within its strip's lit flat face (the lead's row of 6:41 AM) 1887ms
+     ✓ (u) is measured in its 20 cells: the boss's name plate high enough for its name (the lead's rows of 8:38 AM; the readers' tables) 9533ms
+     ✓ (v) is measured in its 16 cells: the pale pill on a Level Up card high enough for its word (the lead's row of 8:40 AM; the sixth reader's C21) 8931ms
+     ✓ (w) is measured in its 48 cells: the chest's name plate high enough for its name (the lead's row of 8:40 AM; the sixth reader's C30 and P30) 23006ms
+     ✓ (x) is measured in its 16 cells: the pill under a boss's bar high enough for its word (the lead's row of 10:42 AM; the seventh reader's row 3) 14137ms
+     ✓ (k) is measured in its 2 cells: LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead's order of Dec 8, 12:12 AM) 852ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.portraits.test.ts > the pictures of the rider's and the mounts' places before a ride (O1502) > gives the rider's body no second file: the Loadout's plinth has the kit's own piece of the approved rider, and the rider's portrait is a square of that piece
+AssertionError: knight: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/world/kit/ui_kit.portraits.test.ts:205:32
+    203|       expect(parts[`${WHOLE}${id}`], id).toBeUndefined();
+    204|       const whole = Object.entries(binds).filter(([, b]) => b.piece ==…
+    205|       expect(whole.length, id).toBe(1);
+       |                                ^
+    206|       expect(parts[whole[0]!], whole[0]).toBeDefined();
+    207|       expect(parts[whole[0]!]!.size, id).toEqual([body.box![WIDTH], bo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 51 passed (52)
+      Tests  1 failed | 367 passed | 15 expected fail (383)
+   Start at  03:44:46
+   Duration  658.17s (tests 75%, import 24%, transform 1%)
+
+exit 1

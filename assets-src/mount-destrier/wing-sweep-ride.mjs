@@ -5,6 +5,8 @@
 // by this script: every step is the rules' own on the inputs a device would give, and the file it writes is the
 // rules' own replay of them (sim.replay()). The picks (the starter, the seed, where he stands still) are
 // wing-sweep-sheet.json, `ride`.
+// NO PLAYER'S RIDE: its facts say `playersRide: false` and what the ride was handed; what hangs on it says HAND-SET in
+// its first words (hand-set.json; hand-set.py lays the line into the committed records and the sheets' titles).
 //   node assets-src/mount-destrier/wing-sweep-ride.mjs
 // Writes out/work/rider/sweep/ride.json (the replay, scratch, not committed) and out/work/rider/sweep/ride-facts.json:
 // the tick and the step of every sweep of the wings (the rules' event weaponFired of the Holy line's id with the beat
@@ -69,7 +71,10 @@ try {
   const replay = run.replay();
   fs.mkdirSync(at(OUT), { recursive: true });
   fs.writeFileSync(at(`${OUT}/ride.json`), `${JSON.stringify(replay)}\n`);
-  const facts = { made: 'node assets-src/mount-destrier/wing-sweep-ride.mjs', from: pick.from, starter: pick.starter, seed: pick.seed, level: start.level, hz: data.stepHz, periodTicks: period, steps, tick: state.clock.tick, phase: state.run.phase, weapons: state.build.weapons.map((s) => [s.item, s.rank]), mutation: state.build.mutation, stages, halt, sweeps };
+  // THE FACTS LINE OF A RIDE THAT IS NO PLAYER'S (tests/sim/cards/outside-rides.list.ts, its head): what hangs on this
+  // ride says HAND-SET in its first words (hand-set.json, `words`) and carries this line and what the ride was handed.
+  const handed = { startOf: pick.from, starter: pick.starter, seed: pick.seed, said: `the whole start of ${pick.from} (its view, its level, its cap row) with ${pick.starter} in the place of its starter and the seed ${pick.seed} in the place of its own; the stick held by the automated rider of bots/policy.ts, who takes ${pick.holds} whenever a hand offers it, and let go from tick ${halt?.from} to tick ${halt?.to}; no state written by hand`, replay: `${OUT}/ride.json (scratch, never committed: made anew by node assets-src/mount-destrier/wing-sweep-ride.mjs)` };
+  const facts = { made: 'node assets-src/mount-destrier/wing-sweep-ride.mjs', playersRide: false, handed: { ...handed }, from: pick.from, starter: pick.starter, seed: pick.seed, level: start.level, hz: data.stepHz, periodTicks: period, steps, tick: state.clock.tick, phase: state.run.phase, weapons: state.build.weapons.map((s) => [s.item, s.rank]), mutation: state.build.mutation, stages, halt, sweeps };
   fs.writeFileSync(at(`${OUT}/ride-facts.json`), `${JSON.stringify(facts, null, 1)}\n`);
   console.log(`ride: ${steps} steps to tick ${state.clock.tick}; stages ${stages.map((s) => `${s.element}${s.stage}@${s.tick}`).join(' ')}; sweeps ${sweeps.map((s) => `${s.tick}/${s.step} speed ${s.speed.toFixed(2)} hp ${s.hp.toFixed(0)} ${s.lines.join('+')}`).join('; ')}`);
 } finally {

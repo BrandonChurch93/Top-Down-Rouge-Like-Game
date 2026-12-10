@@ -31,6 +31,7 @@ import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
 import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
 import { CAP_SHOWN } from '../../../scenes/level/ground-step';
+import * as groundStep from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -40,7 +41,7 @@ import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
-import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
@@ -48,7 +49,10 @@ import { flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
-import { wingOffer } from './wings';
+import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
+import { censerDrift as censerDriftPainter } from './drift';
+import type { DriftCurl, DriftOffer } from './drift';
+import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { PENNANT as PENNANT_WORDS, RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
@@ -95,15 +99,17 @@ import { COIN, coinAt, coinDropTicks, coinLifeTicks, coinStray, flickLeg, legAt,
 import type { LegLook } from './strays';
 import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+import { FALCON_CUT } from '../falcons';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
 import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
+import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { pyreRing } from '../pyre';
-import { BELL_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
+import { BELL_PART_SETTING, CENSER_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
 import { planWord } from '../../../sim/weapons/plan_words';
@@ -356,6 +362,11 @@ const glaiveWays = new Map<number, number>();
 const pennantLines = new Set<string>();
 /** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
 let groundAs: number | null = null;
+/**
+ * The label of the flat picture that shows the scene's SECOND texture, of the Censer's smoke outside a mark (src/scenes/level/ground-step.ts,
+ * SMOKE_SHOWN; view.ts, SMOKE_LAYER: kit/addenda/022 and 049), read by its name where the scene has one; null on a tree whose scene has none.
+ */
+const SMOKE_SHOWN_LABEL: string | null = ((): string | null => { const l = (groundStep as Record<string, unknown>)['SMOKE_SHOWN']; return typeof l === 'string' ? l : null; })();
 
 /** The game's own shaft, read once before the page sets another for a sheet (`quarrelsHere`, `shaft`). */
 const GAME_SHAFT_WIDE: number = GAME_QUARREL.shaftWide;
@@ -833,8 +844,13 @@ let sparkWords: Omit<SparkWords, 'foes'> | null = null;
  */
 type WingWords = { dx: number; dy: number; hx: number; hy: number; w: number; facing: number };
 const wingTwins = new Map<number, WingWords>();
+/** The Censer's look (weapons.ts) and the game's own painter of it, kept while an offer of `censerDrift` stands in its place. */
+const CENSER_LOOK = 'censer';
+let censerGame: WorldPainter | null = null;
 let wingWay: { paint: number; light: number; shape: 'game' | 'offer'; paintAlone: number } = { paint: 1, light: 1, shape: 'game', paintAlone: 1 };
 const wingOfferPainter = wingOffer(frameInfo, effects, settingNumber('rider_body_radius_L'));
+/** What the sheet's offer of the light begun at the wing last laid (dev/wings.ts, wingRooted; `wingsRooted` below): its root on the ground in L and its longest feather. */
+let wingRootedSaid: { x: number; y: number; reach: number } | null = null;
 /** A sink that lays the paint and the added light each at a share of what its painter lays. */
 function wingSink(sink: WorldSink, paint: number, light: number): WorldSink {
   if (paint === 1 && light === 1) return sink;
@@ -958,6 +974,82 @@ function withShuffleStand(st: State): State {
 }
 
 /**
+ * THE WILD HUNT'S MARK ON A FOE, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's fx26 of Dec 9, 2026, 3:23 PM MT: "Step one, YES now: a SHEET laid by hand,
+ * nothing built: your thin pale violet ring under a marked foe, at true size on the darkest floor and the palest paving, computer and upright phone, alone, in a
+ * crowd of marked and unmarked foes, and inside a foes danger mark (held down there by l.1208)"). The rules mark a falcon's target for `f_wildhunt_mark_s` and the
+ * arrows home on the marked (game-plan/BALANCE-weapons.md l.1122); they list NO shape for a mark, and the plan names no drawn form. So the page reads the marks
+ * the rules hold (the slot's own `marks`, src/sim/weapons/the_wild_hunt.ts) and lists, in a COPY of the state, a twin on the ground at each marked foe: a ring of
+ * the Pyre Nova's look, which the scene lists under the danger marks and the bodies today (kinds.ts, SHAPES_UNDER_THE_MARKS), as the tells' twins. A painter of
+ * the page lays the mark on the twin and says the word of a held look (WorldPainter.dimInMark), so that the scene's own sink holds it down inside a mark.
+ * THE RING IS BROKEN (game-plan/LEAD-RULINGS.md LR328 (1): "A harmless ring on the floor is separated segments"; LR290 (2): "no closed outline ... no glow and
+ * no flat fill, and it touches the body or floor feature that makes it"): separated arcs about his ground point, each a dark edge under a pale core (LR162:
+ * "neutral paired edges on floor segments"), no light added, no fill. `ring`: the mark painted; `twin`: the twin listed and painted by nothing (the sheet's
+ * twin picture). The rules' state is not written. Taken out when the weapons builder's shape and the scene's row stand, or when the lead rules no.
+ */
+const HUNT_LOOK = 'the_wild_hunt';
+const HUNT_MARK_BASE = Number.MAX_SAFE_INTEGER - 9000;
+/**
+ * THE SHEET'S PICKS, typed here and nowhere in the game (no plan line gives a mark a look): the arcs and each arc's half angle; the ring's radius in the
+ * foe's own body radii (just outside his feet, so that it touches him); the two widths in L; the dark edge the falcon's own violet (falcons.ts, FALCON_CUT), the
+ * core a pale violet. THE STRENGTH, two ways for the sheet to set side by side: `cap`, the plan's most for a ground effect (`weapon_ground_alpha_max`,
+ * game-plan/BALANCE-weapons.md l.1211, read by name), and `firm`, a pick of the sheet over that cap (the ring lies UNDER the danger marks, where it hides none),
+ * held under the edge of a danger mark by the sheet's own measure. The dark edge and the pale core are laid side by side, never one over the other, so that
+ * no place of the ring is stronger than the strength said.
+ */
+const HUNT_MARK = { arcs: 4, halfRad: 0.5, over: 1.2, edgeWideL: 0.075, coreWideL: 0.035, pale: 0xd9ccff, firm: 0.55 } as const;
+type HuntMarkWay = 'cap' | 'firm' | 'twin' | 'game';
+let huntMarkWay: HuntMarkWay | null = null;
+/**
+ * THE WAY `game` (Dec 9, 2026, 10:30 PM MT; the mark's own painter is built, ../hunt.ts huntMark, and waits on the rules' word reaching a main): the twin is
+ * listed as before, in the Pyre Nova's ring's layer, with the mark's own ticks and the foe's own body radius, and THE GAME'S OWN PAINTER is handed it with the
+ * rules' word, at the plan's cap. `huntMarkLeft`: for a sheet of the fade, the ticks the mark has left on the tick drawn (this one counted), laid by hand on
+ * every marked foe; null: the rules' own time left. Nothing of it in the game.
+ * THE MOMENT DRAWN: the page draws a tick at the END of its step (scene.draw(state, 1): the sink's tick is the state's and the share past it), so the painter
+ * sees less time left than the ticks laid, by that share; `huntMarkDrawn` holds what the game's painter was last handed (the sink's tick less the state's), for
+ * the sheet to say the moment it shows and not the one it was laid for (found Dec 9, 2026, 10:35 PM MT: the mark laid with one tick left was on no still).
+ */
+let huntMarkLeft: number | null = null;
+let huntMarkDrawn: number | null = null;
+const huntMarkLife = (): number => ticksOf(settingNumber('f_wildhunt_mark_s'));
+const gameHuntMark = huntMark(effects, settingNumber('weapon_ground_alpha_max'));
+let huntMarkBefore: { painter: WorldPainter | null } | null = null;
+const isHuntMark = (id: number): boolean => id <= HUNT_MARK_BASE && id > HUNT_MARK_BASE - 1000;
+/** The foes the rules hold marked on this tick: each with the tick its mark ends. */
+function huntMarked(st: State): { foe: State['enemies'][number]; until: number }[] {
+  const out: { foe: State['enemies'][number]; until: number }[] = [];
+  for (const slot of st.build.weapons) {
+    if (slot.item !== HUNT_LOOK) continue;
+    for (const m of ((slot.own as { marks?: [number, number][] }).marks ?? [])) {
+      const foe = st.enemies.find((e) => e.id === m[0]);
+      if (foe && m[1] > st.clock.tick) out.push({ foe, until: m[1] });
+    }
+  }
+  return out;
+}
+function withHuntMarks(st: State): State {
+  if (!huntMarkWay) return st;
+  const now = st.clock.tick;
+  const game = huntMarkWay === 'game', life = huntMarkLife();
+  const twins = huntMarked(st).map(({ foe, until }) => {
+    // the rules' `until` is the first tick the foe is marked no more (huntMarked reads `> now`): the mark's last tick is the one before
+    const last = game ? (huntMarkLeft !== null ? now + huntMarkLeft - 1 : until - 1) : now;
+    return { id: HUNT_MARK_BASE - (foe.id % 1000), slot: 0, weapon: PYRE_LOOK, form: 'base', from: game ? last - life + 1 : now, until: last, phase: 'live', shape: { kind: 'ring', x: foe.pos.x, y: foe.pos.y, rInner: 0, rOuter: game ? foe.radius : foe.radius * HUNT_MARK.over } };
+  });
+  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
+}
+/** The mark laid on a twin: the separated arcs, each a dark edge, a pale core and a dark edge side by side; as paint alone, at the strength said. */
+function paintHuntMark(item: WorldItem, sink: WorldSink, alpha: number): void {
+  const r = item.size;
+  if (!(r > 0) || !(alpha > 0)) return;
+  const quarter = (2 * Math.PI) / HUNT_MARK.arcs;
+  const half = HUNT_MARK.edgeWideL / 2, core = HUNT_MARK.coreWideL / 2;
+  // each band from its outer radius in to its inner: the outer edge, the core, the inner edge
+  for (const [colour, out, inn] of [[FALCON_CUT.violet, r + half, r + core], [HUNT_MARK.pale, r + core, r - core], [FALCON_CUT.violet, r - core, r - half]] as const) {
+    for (let i = 0; i < HUNT_MARK.arcs; i++) sink.add('sector', item.x, item.y, out, out, i * quarter, colour, alpha, HUNT_MARK.halfRad, inn / out);
+  }
+}
+
+/**
  * THE WING SWEEP'S LIGHT LASTING TOWARD THE WING'S SPREAD, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's order of Dec 7, 2026, 2:32 AM MT: "ONE SHEET,
  * nothing built: the light as built beside one or two offers that let it last toward the wings spread (a longer fade of the crescents, or a second fainter
  * pass), at the gallop and standing"). No ride of the page reaches the holy line, so the page lists the wings' two boxes as the rules lay them (src/sim/
@@ -1019,7 +1111,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state))));
+  const real = withHuntMarks(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state)))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1741,6 +1833,20 @@ const effectsDev = {
     return out;
   },
   /**
+   * The strength the smoke's own picture of the picture last shown is shown at (the scene's second texture: ground-step.ts, SMOKE_SHOWN), read
+   * back from the drawn tree; empty where no listed smoke stands or the scene has no such layer.
+   */
+  smokeShown(): number[] {
+    const out: number[] = [];
+    if (SMOKE_SHOWN_LABEL === null) return out;
+    const walk = (c: Container): void => {
+      if (c.label === SMOKE_SHOWN_LABEL && c.visible) out.push(c.alpha);
+      for (const child of c.children) walk(child as Container);
+    };
+    walk(top);
+    return out;
+  },
+  /**
    * The steel line's pulse, for a still alone. No ride of the page's rider reaches the stage that lays it
    * (work/reports/effects_painter.md, FX 14), so the page shows the scene a COPY of the state's list of shapes
    * with one more in it: the circle the rules lay (src/sim/weapons/mutation.ts l.265) at the knight, on this
@@ -1794,6 +1900,49 @@ const effectsDev = {
       const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: it.x, y: it.y }, { x: boot.x, y: boot.y }]);
       return { id: it.id, x: it.x, y: it.y, size: it.size, angle: it.angle, facing: it.facing, stateSince: it.stateSince ?? -1, t: it.t, flags: it.flags, age: st.clock.tick - (it.stateSince ?? st.clock.tick), atPx: atPx!, bootPx: bootPx!, radiusPx: it.size * k };
     });
+  },
+  /**
+   * THE WILD HUNT'S MARK, A SHEET'S STAND-IN (see `withHuntMarks`): `cap` and `firm` list the twins and paint the mark on them at that strength (HUNT_MARK), `game` hands them to the game's own painter (../hunt.ts) with `left` ticks left (null: the rules' own), `twin` lists them and paints nothing,
+   * null takes them away. Every other ring of the Pyre Nova's look goes to the painter it had.
+   */
+  /** The mark's whole time and the ticks of its fade, as the game's painter counts them (../hunt.ts, MARK.fadeLast): for a sheet's choice of the ticks left it lays. */
+  huntMarkTimes(): { life: number; fade: number } {
+    const life = huntMarkLife();
+    return { life, fade: Math.round(life * MARK_LOOK.fadeLast) };
+  },
+  /** The share of a step past the state's tick at which the game's painter of the mark was last handed its sink (see `huntMarkDrawn`); null where it was handed none. */
+  huntMarkDrawn(): number | null {
+    return huntMarkDrawn;
+  },
+  huntMarks(way: HuntMarkWay | null, left: number | null = null): void {
+    huntMarkWay = way;
+    huntMarkLeft = way === 'game' ? left : null;
+    const before = (huntMarkBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
+    if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
+    register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
+      if (!isHuntMark(item.id)) { before?.(item, sink); return; }
+      if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
+      else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
+      else if (huntMarkWay === 'game') { huntMarkDrawn = sink.now === undefined ? null : sink.now - need().state.clock.tick; gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink); }
+    }, { dimInMark: true as const }));
+  },
+  /**
+   * For a sheet's choice of its moments and its measure on the drawn still: the foes the rules hold marked on this tick, each with where his ground point falls
+   * in the picture just drawn (the scene's own camera, `pointsDrawn`), the mark's radius and its two widths in px, whether that point lies in a foe's danger
+   * mark as the scene's own sink reads it (in-mark.ts, inMark, on the list just drawn), and the bodies within `nearL` of him, the marked among them. Read only.
+   */
+  huntMarksSeen(nearL: number): { tick: number; pxPerL: number; foes: number; marked: { id: number; body: string; x: number; y: number; r: number; until: number; px: number; py: number; ringPx: number; edgePx: number; corePx: number; inMark: boolean; near: number; nearMarked: number }[] } {
+    const st = need().state;
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const marks = hazardsOf((scene as unknown as { model: { out: DrawItem[] } }).model.out, []);
+    const all = huntMarked(st);
+    const ids = new Set(all.map((m) => m.foe.id));
+    return { tick: st.clock.tick, pxPerL: k, foes: st.enemies.length, marked: all.map(({ foe, until }) => {
+      const [at] = effectsDev.pointsDrawn([{ x: foe.pos.x, y: foe.pos.y }]);
+      const near = st.enemies.filter((e) => e.id !== foe.id && Math.hypot(e.pos.x - foe.pos.x, e.pos.y - foe.pos.y) <= nearL);
+      return { id: foe.id, body: String(foe.body), x: foe.pos.x, y: foe.pos.y, r: foe.radius, until, px: at!.px, py: at!.py, ringPx: foe.radius * HUNT_MARK.over * k, edgePx: HUNT_MARK.edgeWideL * k, corePx: HUNT_MARK.coreWideL * k, inMark: marks.length > 0 && inMark(marks, foe.pos.x, foe.pos.y), near: near.length, nearMarked: near.filter((e) => ids.has(e.id)).length };
+    }) };
   },
   /**
    * A STAND-IN STEP (see `withShuffleStand`): one step laid `age` ticks ago, so far off the rider (in L), of the Ogre's own body radius as his painter of the
@@ -3294,6 +3443,27 @@ const effectsDev = {
   },
   /** The box last read by `riderBoxWatch`, on the ground in L, or null. */
   riderBoxSeen(): { x0: number; y0: number; x1: number; y1: number } | null { return riderBoxLast; },
+  /**
+   * THE CENSER'S CURLS LAID ONE BY ONE, THE OFFERS OF A SHEET (dev/drift.ts), nothing of it in the game: from here on the Censer's circle the SCENE lists is
+   * painted by the offer in the place of the game's own painter (0: the eight pieces as the game lays its one frame, the proof of the pieces); `null`: the
+   * game's own painter again. `curls`: what assets-src/fx-censer/drift_pack.py measured on the pack's frame (the copy of the pack holds the eight frames).
+   * It reads what the game's painter is handed, by name. Answers what it laid by and whether every frame is in the pack.
+   */
+  censerDrift(offer: DriftOffer | null, curls: readonly DriftCurl[] = []): { offer: DriftOffer | null; frames: number; turnTicks: number; tickTicks: number; most: number } {
+    censerGame ??= lookFor('shape', CENSER_LOOK, '');
+    const turnTicks = censerTurnTicks(), tickTicks = ticksOf(Math.max(...settingNumbers('w_censer_tick_s'))), most = settingNumber(CENSER_MOST_SETTING);
+    if (offer === null) {
+      if (censerGame) register('shape', CENSER_LOOK, ANY, censerGame);
+      return { offer, frames: 0, turnTicks, tickTicks, most };
+    }
+    const drift = censerDriftPainter(frameInfo, effects, settingNumber(CENSER_PART_SETTING), turnTicks, tickTicks, most, curls, offer);
+    // as the game's line (weapons.ts): the circle alone, and only while the rules list it; and SAYING WHAT THE GAME'S PAINTER SAYS (WorldPainter.dimInMark,
+    // the word of a listed look): the scene lays a smoke in its own layer, at the Censer's own setting, only where its painter says that word (view.ts,
+    // SMOKE_LAYER), and without it the offers would stand in the ground looks' layer, under the other cap, weaker than the game's smoke beside them.
+    const laid: WorldPainter = (item, sink) => { if (item.shape === 'circle' && item.endAt === undefined) drift(item, sink); };
+    register('shape', CENSER_LOOK, ANY, censerGame ? Object.assign(laid, censerGame) : laid);
+    return { offer, frames: curls.filter((c) => frameInfo(c.frame) !== null).length, turnTicks, tickTicks, most };
+  },
   /** For a sheet's measure alone: the knight's picture painted by nothing from here on, so that a still with him and a still without tell which pixels are his. */
   riderHidden(): void { register('rider', ANY, ANY, () => { /* nothing */ }); },
   /**
@@ -3327,6 +3497,29 @@ const effectsDev = {
     });
     const f = wayForward(need().state);
     return { way, at, spread, out, keptSteps: ticksOf(SHAPE_KEPT_S), second: WING_LAST.second, wayForward: { x: f.x, y: f.y } };
+  },
+  /**
+   * THE LIGHT BEGUN AT THE WING, ONE OFFER OF A SHEET (dev/wings.ts, wingRooted), nothing of it in the game: from here on the look of the Holy line's sweep is
+   * painted by the offer in the place of the game's own painter, on the very item the SCENE lists (its box, its `t`). The way he faces is read from the state
+   * (the item of a box says none: a build would ask it of the scene). `openShare`: the share of the listing's life at which his wing is spread, read from the
+   * knight painter's rig (`wing.beat`: the first part's share of the first two, the listing ending where the third begins). Answers what it holds and reads.
+   * `atReach`: the same offer grown out to the blow's own reach in the shape of a spread wing (dev/wings.ts, WING_AT_REACH: a film's third pane).
+   */
+  wingsRooted(atReach = false): { openShare: number; wingFrame: string; horseFrame: string; root: { x: number; y: number } | null; reachL: number | null; facing: number; atReach: boolean } {
+    const beat = (riderRigOfWing as unknown as { wing: { beat: [string, number][] } }).wing.beat;
+    const openShare = (beat[0]?.[1] ?? 0) / Math.max(1e-9, (beat[0]?.[1] ?? 0) + (beat[1]?.[1] ?? 0));
+    const rooted = wingRooted(frameInfo, effects);
+    register('shape', MUTATION_HOLY, ANY, (item, sink) => {
+      const said = rooted(item, sink, need().state.rider.facing, item.t, openShare, 1, atReach);
+      if (said) wingRootedSaid = { x: said.rootX, y: said.rootY, reach: said.reach };
+    });
+    return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing, atReach };
+  },
+  /** What the offer of `wingsRooted` last laid: its root in px of the drawn window and in L from his place, and the longest feather in L and px; or null. */
+  wingsRootedSeen(): { px: number; py: number; dxL: number; dyL: number; reachL: number; reachPx: number; facing: number } | null {
+    if (!wingRootedSaid) return null;
+    const st = need().state, v = st.view, k = Math.max(width / v.w, height / v.h);
+    return { px: width / 2 + (wingRootedSaid.x - v.x) * k, py: height / 2 + (wingRootedSaid.y - v.y) * k, dxL: wingRootedSaid.x - st.rider.pos.x, dyL: wingRootedSaid.y - st.rider.pos.y, reachL: wingRootedSaid.reach, reachPx: wingRootedSaid.reach * k, facing: st.rider.facing };
   },
   /**
    * THE KNIGHT'S WING PLAYING ITS BEAT, FOR A SCRATCH FILM ALONE (the lead's order of Dec 7, 2026, 3:45 AM MT), nothing of it in the game: the rider's
@@ -3642,6 +3835,9 @@ const effectsDev = {
       // since the scene's own texture (ground-cap.ts, Dec 5): the flat picture that shows it carries the strength; the page lays its own there for a sheet alone,
       // and only where it was asked (`groundShownAs`): with none asked the scene's own strength is left as the scene laid it
       if (c.label === CAP_SHOWN && groundAs !== null) c.alpha = shownAt;
+      // where the scene shows the Censer's smoke by a second texture (the ground looks' texture is drawn INTO it: view.ts, SMOKE_LAYER), NO ground look at all
+      // (`groundShownAs(0)`) is that picture at nothing too; any other strength asked leaves the smoke's picture as the scene laid it
+      if (SMOKE_SHOWN_LABEL !== null && c.label === SMOKE_SHOWN_LABEL && groundAs === 0) c.alpha = 0;
       for (const child of c.children) lay(child as Container);
     };
     lay(top);

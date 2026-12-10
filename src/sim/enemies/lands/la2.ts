@@ -5,8 +5,9 @@
 import { clipWalls, firstHit, solidGap } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
 import { landRuleAttackNumber } from '../../../data/index';
-import type { Host } from '../frame';
+import type { Host, LandRule, RuleEnd } from '../frame';
 import { NEUTRAL_CLASS } from '../reads';
+import { giantName, isGiant } from '../ruleland';
 import { carries, layEffect, siteRestSeconds } from './shared';
 
 const SNAGS = 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter';
@@ -20,6 +21,12 @@ export const SNAG = 'landrule.snag';
  * Pod"; l.539; l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
  */
 export const SNAG_CARRIERS: readonly string[] = ['Briar Thrall', 'Thorn Archer', 'Bramble Pod'];
+
+/**
+ * The giant that carries Briar Snags (ENEMIES-bosses.md l.612, LR74: "These giants carry it: Giant Briar
+ * Thrall (Briar Snags) ... The others carry none"), by the name the plan shows for it.
+ */
+export const SNAG_GIANT = 'Giant Briar Thrall';
 
 /** True for a body that leaves snags (l.539). */
 export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNAG_CARRIERS);
@@ -57,6 +64,11 @@ export function snagTimes(): { tell: number; live: number; rest: number } {
  */
 export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
   if (!carriesSnags(ctx, e)) return null;
+  return laySnag(state, ctx, host, e, at);
+}
+
+/** The snag of leaveSnag for a body whose carrying is already asked: a regular or an elite of the three, or the giant. */
+function laySnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
   const r = snagRadius();
   const walls = clipWalls(state);
   const inWall = (p: Vec): boolean => walls.some((w) => !(solidGap(w.shape, p.x, p.y) > 0));
@@ -104,3 +116,22 @@ export function snagsWhereShotsEnd(state: State, ctx: Ctx, host: Host): void {
     if (by) leaveSnag(state, ctx, host, by, { x: h.shape.x1, y: h.shape.y1 });
   }
 }
+
+/**
+ * Briar Snags as a rule of the module's list (rules.ts), for THE GIANT alone (game-plan/boss-cards/
+ * LA2-blackwood-weald.md l.190: "Briar Snags (LR74): A completed Giant Hook can leave the regular's snag at
+ * the giant fan tip. Use the unscaled rule ... including its timing and `LandRule.BriarSnagsCap` ... No snag
+ * from Warcry Rally, its helpers or a cancelled Hook"). The boss says the end of its giant's inherited
+ * attack once, completed, with the fan's tip (the contract's door, EnemiesModule.landRuleEnded; a Warcry
+ * Rally and a cancelled Hook are never said), and the snag is the regular's own in every measure
+ * (laySnag): one count with the regulars' under the cap, the same site, place and way out.
+ * A regular's or an elite's snag is left where its own hand ends its attack (leaveSnag), not here: this
+ * answers for no body of the module.
+ */
+export const snags: LandRule = {
+  rule: SNAG_RULE,
+
+  ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
+    if (isGiant(e) && giantName(ctx, e) === SNAG_GIANT) laySnag(state, ctx, host, e, end.at);
+  },
+};

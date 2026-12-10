@@ -1,4 +1,4 @@
-// Rails, the signature of the Sun-Coffer Chariot (game-plan/boss-cards/LA8-dawnreach-terrace.md l.197 to
+// Rails, the signature of the Treasury Chariot (game-plan/boss-cards/LA8-dawnreach-terrace.md l.197 to
 // l.202): one describe a line of its card, Sees, Happens, Can do, Never. Every expected number is read from
 // the data by its name, never from the role's kit or the signature's file.
 //

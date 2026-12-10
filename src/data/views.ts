@@ -14,11 +14,18 @@ export interface ProseValue { unit: string; raw: string; readFromProse: boolean;
 export type ProseValueName =
   | "CaptainBraceKnockback"
   | "CaptainRallyTargets"
+  | "GlamourAppear"
+  | "GlamourClearance"
+  | "GlamourDissolve"
+  | "GlamourOffset"
+  | "GlamourStep"
   | "GuardMultiplier"
+  | "HeavyTellFloor"
   | "HitFlash_lasts_s"
   | "HitFlash_s"
   | "LandRule.SiteRest"
   | "StartGap"
+  | "TellFloor"
   | "WarningBudget"
   | "bell_chain_jump_gap_s"
   | "boss_arena_band_L"
@@ -158,6 +165,8 @@ export type ProseValueName =
   | "tell_last_key_curve_x2"
   | "tell_last_key_curve_y1"
   | "tell_last_key_curve_y2"
+  | "titan.quake_gap_deg"
+  | "titan.quake_gaps"
   | "touch_knob_diameter_large_pt"
   | "touch_knob_diameter_medium_pt"
   | "touch_knob_diameter_small_pt"
@@ -591,13 +600,197 @@ export type LandRuleAttackMeasure =
   | "clearance_L"
   | "diameter_L"
   | "dissolve_s"
+  | "fileGap_L"
+  | "fileMost"
+  | "lessonCap"
   | "live_s"
   | "offset_L"
+  | "parallelLancers"
   | "recovery_s"
   | "release_L"
   | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
+export type LordNumberCard =
+  | "A1. Furnace Lance, The Ashen Monarch"
+  | "A2. Iron Thurible, The Ashen Monarch"
+  | "A3. Bellows Close, The Ashen Monarch"
+  | "A4. Rake the Furnace, The Ashen Monarch"
+  | "A5. Ember Litany, The Ashen Monarch"
+  | "A6. Hung Chain, The Ashen Monarch"
+  | "A7. Last Draught, The Ashen Monarch"
+  | "B1. Anchor Fall, The Drowned Baron"
+  | "B2. Bog Gates, The Drowned Baron"
+  | "B3. Mire Breath, The Drowned Baron"
+  | "B4. Undertow Mooring, The Drowned Baron"
+  | "B5. The Toll Returns, The Drowned Baron"
+  | "B6. Empty Basin, The Drowned Baron"
+  | "D1. Twin Pillar Sight, Pharaoh of Dust"
+  | "D2. Sandstorm Wall, Pharaoh of Dust"
+  | "D3. Beneath the Crown, Pharaoh of Dust"
+  | "D4. Sarcophagus Mouth, Pharaoh of Dust"
+  | "D5. Crossed Horizons, Pharaoh of Dust"
+  | "D6. The Two Sand Glasses, Pharaoh of Dust"
+  | "D7. Pillars of the Last Door, Pharaoh of Dust"
+  | "F1. Boreal Sweep, The Winter Sovereign"
+  | "F2. Needles in the Snow, The Winter Sovereign"
+  | "F3. Glacier Draws In, The Winter Sovereign"
+  | "F4. Low Diamonds, The Winter Sovereign"
+  | "F5. Glass Faults, The Winter Sovereign"
+  | "F6. Avalanche Gate, The Winter Sovereign"
+  | "F7. Crown of Rime, The Winter Sovereign"
+  | "Fight, space and warnings"
+  | "G1. Thorn Courtesy, The Gloaming Queen"
+  | "G2. Mirror Court, The Gloaming Queen"
+  | "G3. Bad Ground for Dancing, The Gloaming Queen"
+  | "G5. Kindly Lie, The Gloaming Queen"
+  | "G6. Thorn Through Glass, The Gloaming Queen"
+  | "G7. Silver Footfall, The Gloaming Queen"
+  | "G8. Last Court, The Gloaming Queen"
+  | "Phases, loops, helpers and the wall"
+  | "R2. Divide the Terrace, The Dawn Archon"
+  | "R3. Procession of Blades, The Dawn Archon"
+  | "R4. Marble Sentence, The Dawn Archon"
+  | "R5. The Three Edicts, The Dawn Archon"
+  | "R6. First Light, The Dawn Archon"
+  | "R7. Hinge Line, The Dawn Archon"
+  | "R8. A Terrace Apart, The Dawn Archon"
+  | "V2. Gate Thrust, Castellan Vane"
+  | "V3. Pike Wall, Castellan Vane"
+  | "V4. Last Gate, Castellan Vane"
+  | "V6. To the Gate, Castellan Vane"
+  | "W1. Antler Rush, The Horned Warden"
+  | "W2. Crooked Axe, The Horned Warden"
+  | "W5. Cut Down the Trail, The Horned Warden"
+  | "W6. Crown in the Oak, The Horned Warden";
+/** The keys of the lords' measures: _L in L, _s in seconds, _deg in degrees. */
+export type LordNumberName =
+  | "ahead_L"
+  | "apart_L"
+  | "apart_deg"
+  | "approach_s"
+  | "arc_deg"
+  | "aside_L"
+  | "away_L"
+  | "backAt_s"
+  | "ball_L"
+  | "band_L"
+  | "barWide_L"
+  | "beside_deg"
+  | "clearAt_s"
+  | "coneR_L"
+  | "cone_deg"
+  | "corridor_L"
+  | "countsFrom_L"
+  | "cut_s"
+  | "depth_L"
+  | "diagonalInPhase"
+  | "diskOff_s"
+  | "diskR_L"
+  | "end_s"
+  | "far_L"
+  | "firstEnd_s"
+  | "firstLoopExtra_s"
+  | "firstOff_s"
+  | "fork_L"
+  | "front_L"
+  | "full_deg"
+  | "gap_L"
+  | "gap_deg"
+  | "handover_s"
+  | "hit_s"
+  | "hold_s"
+  | "hub_L"
+  | "innerFrom_L"
+  | "innerOff_s"
+  | "innerOn_s"
+  | "innerTo_L"
+  | "inner_L"
+  | "inside_L"
+  | "laneWide_L"
+  | "left_deg"
+  | "linger_s"
+  | "live_s"
+  | "long_L"
+  | "most_L"
+  | "mouth_L"
+  | "nearEnd_s"
+  | "notch_L"
+  | "off_L"
+  | "off_s"
+  | "on_s"
+  | "open_s"
+  | "outEnd_s"
+  | "outerFrom_L"
+  | "outerOff_s"
+  | "outerOn_s"
+  | "outerTo_L"
+  | "outer_L"
+  | "over_L"
+  | "pace_L"
+  | "pace_s"
+  | "radius_L"
+  | "rays"
+  | "reach_L"
+  | "refuge_L"
+  | "right_deg"
+  | "rim_L"
+  | "ring_L"
+  | "seamFrom_L"
+  | "seam_L"
+  | "secondAt_s"
+  | "secondOff_s"
+  | "secondOn_s"
+  | "side_L"
+  | "sides"
+  | "slabs"
+  | "span_L"
+  | "sparks_s"
+  | "split_L"
+  | "spread_deg"
+  | "stemLong_L"
+  | "stepFromKey"
+  | "stepToKey"
+  | "step_L"
+  | "strike_s"
+  | "sweepOn_s"
+  | "thirdOff_s"
+  | "thirdOn_s"
+  | "throat_L"
+  | "tip_L"
+  | "turn1_deg"
+  | "turn2_deg"
+  | "turn_deg"
+  | "turnedInPhase"
+  | "turned_deg"
+  | "wedge_deg"
+  | "wide_L"
+  | "windupKeys"
+  | "within_L";
+export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
+/** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
+export type CueNumberCue =
+  | "B007"
+  | "B064"
+  | "B179"
+  | "B219"
+  | "B262"
+  | "B294"
+  | "B315"
+  | "B317"
+  | "B319"
+  | "B323"
+  | "B340"
+  | "B403"
+  | "B612"
+  | "B696";
+/** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
+export type CueNumberName =
+  | "entryKey"
+  | "lastSeconds"
+  | "lostInTheDustKey";
+export interface CueNumbers { cue: CueNumberCue; file: string; name: string; numbers: Partial<Record<CueNumberName, number>> }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =
@@ -744,6 +937,18 @@ export type RosterChildBody =
   | "Shattered Idol";
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A land that has a row in the plan's table of first meetings (views.firstMeetings), by its code. */
+export type FirstMeetingLand =
+  | "LA1"
+  | "LA2"
+  | "LA3"
+  | "LA4"
+  | "LA5"
+  | "LA6"
+  | "LA7"
+  | "LA8";
+/** The first-meeting entry of a level of a land: the cell's own words (raw), its regular roles in the order the words give them (the minute pattern's Lesson A is the first of them that is new, Lesson B the second: on level 1 minute zero teaches the first, so Lesson A is the one after it, by the clause Lesson slots), and, where the cell is an event of the land, the event's name and the role its bodies bear (then roles is empty: an event fills no regular slot). */
+export interface FirstMeeting { level: number; raw: string; roles: MinuteRole[]; event: { name: string; role: MinuteRole } | null }
 /** A roster body that raises bodies by the card Raise (views.rosterRaises). */
 export type RosterRaiseBody =
   | "Coven Hexer"
@@ -771,7 +976,9 @@ export type EliteMoveCard =
 /** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
 export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
 /** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
-export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string; second?: EliteMoveSecondCue }
+/** The second cue of an elite card played at a death, where the card's own block gives one: the trigger and the beat the rules say it by, one line a body under each cue of the card's first cue, and the plan's words of its sound (the plan's sound list gives it no level). */
+export interface EliteMoveSecondCue { trigger: SoundTriggerName; beat: string; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =
   | "Briar Snags"
@@ -834,6 +1041,10 @@ export type ComposeDefaultKey =
 export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
+/** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
+export interface EliteSummon { caster: string; land: string; child: string; batchFrom: number; batchTo: number; childClass: string | null; childGait: string | null; words: string }
+/** What a stat tag of a relic's card is filled with, by the cell Fills of its row: the setting, how it is read (the step from the rank before, the change new / old - 1 in whole hundredths, or named alone for a tag with no blank), the blank, the part of the setting the tag takes (found by the cell's own figure) and the figure of every rank (0 where the tag is left off). */
+export interface RelicTagFill { relic: RelicId; setting: SettingName; how: 'step' | 'change' | 'named'; blank: string | null; part: number | null; steps: number[] | null; raw: string }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -860,6 +1071,8 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
+  cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -882,9 +1095,19 @@ export interface Views {
   landMults: { lands: number[]; order: LandMultName[]; earlyLands: { from: number; to: number; value: number }; mults: Record<LandMultName, LandMult> };
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
+  /** What each summoning card of an elite raises (game-plan/ENEMIES-elites.md, the Strike line that says the clamped batch), by the card's heading. */
+  eliteSummons: { order: string[]; cards: Record<string, EliteSummon> };
+  /** What each tag line of a relic's card is filled with (game-plan/GAME-PLAN-text.md, the column Fills of the relic cards). */
+  relicTagFills: { textFile: string; order: RelicId[]; ranks: number; tags: Record<string, RelicTagFill> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  /** From which minute of a level the tougher forms are shown (game-plan/ENEMIES-behaviours.md, the bullet of the level of ofSetting: the sentence that opens From minute): the minute, the clock and the start in seconds of the minute pattern's row of that minute, the sentence's own words, and the setting of the beat between two first showings. */
+  tougherTierStart: { ofSetting: SettingName; level: number; fromMinute: number; clock: string; fromS: number; words: string; beatSetting: SettingName };
+  /** The bosses that share one bar (game-plan/ENEMIES-bosses.md, the one bullet of "What the HUD shows"): the names in its round brackets, each one boss card of the data with its land. */
+  oneBarBosses: { words: string; heading: string; kind: string; names: string[]; cards: { land: string; name: string }[] };
+  firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
   eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
@@ -1204,6 +1427,24 @@ export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAtt
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
+export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
+/** True when the card of the lords' file holds this key. */
+export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boolean { return views.lordNumbers.cards[card].numbers[name] !== undefined; }
+/** One measure of a card of the lords' file by its key. Throws when the card holds none. */
+export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
+  const v = views.lordNumbers.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the cue's row of the plan's sound list names this number. */
+export function cueNumberHas(cue: CueNumberCue, name: CueNumberName): boolean { return views.cueNumbers.cues[cue].numbers[name] !== undefined; }
+/** One number a cue's row of the plan's sound list names in its words, by its key. Throws when the row names none. */
+export function cueNumber(cue: CueNumberCue, name: CueNumberName): number {
+  const v = views.cueNumbers.cues[cue]?.numbers[name];
+  if (v === undefined) throw new Error('the cue ' + cue + ' names no ' + name);
+  return v;
+}
 /** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */
 export function inheritedAttack(card: InheritedAttackCard): InheritedAttack { return views.inheritedAttacks.cards[card]; }
 /** One number of a giant's inherited move by its key. Throws when the card holds none. */
@@ -1232,6 +1473,17 @@ export function kitNumber(code: string, field: string, name: string): number {
   if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
 }
+/** What a summoning card of an elite raises, by the card's heading; null for a card that raises none. */
+export function eliteSummon(heading: string): EliteSummon | null {
+  return (views.eliteSummons.cards as Record<string, EliteSummon | undefined>)[heading] ?? null;
+}
+/** The figure a tag line of a relic's card shows at a rank, by the plan's own cell Fills: 0 where the tag is left off that card, null for a tag with no blank (it shows as it is). It stops for a key that is no tag of a relic and for a rank the relics do not hold. */
+export function relicTagStep(key: string, rank: number): number | null {
+  const tag = (views.relicTagFills.tags as Record<string, RelicTagFill | undefined>)[key];
+  if (!tag) throw new Error('the relics hold no tag line named ' + key);
+  if (!Number.isInteger(rank) || rank < 1 || rank > views.relicTagFills.ranks) throw new Error('the relics hold no rank ' + rank + ' (the tag ' + key + ')');
+  return tag.steps === null ? null : tag.steps[rank - 1]!;
+}
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
 export function relicCardLineKeys(id: RelicId): TextKey[] {
   const r = views.relicCardLines.relics[id];
@@ -1256,6 +1508,24 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
 }
+/** True for the name of a boss card whose boss shares one bar, by the plan's own bullet of the HUD (views.oneBarBosses). */
+export function sharesOneBar(card: string): boolean {
+  return views.oneBarBosses.names.includes(card);
+}
+/** The second of the wave clock from which a level of the tougher tier shows its tougher forms: the start of the minute pattern's row of the minute the plan names. */
+export function tougherTierFromS(): number {
+  return views.tougherTierStart.fromS;
+}
+/** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
+export function firstMeeting(land: string, level: number): FirstMeeting | null {
+  const e = (views.firstMeetings.lands as Record<string, { levels: FirstMeeting[] } | undefined>)[land];
+  if (!e) throw new Error('the table of first meetings has no row for the land ' + land);
+  return e.levels.find((l) => l.level === level) ?? null;
+}
+/** The regular roles a level of a land first shows, in the order the plan writes them (the lessons of the minute pattern follow this order, less a role minute zero teaches); empty where the entry is an event alone or the table has no column for the level. */
+export function firstMeetingRoles(land: string, level: number): MinuteRole[] {
+  return firstMeeting(land, level)?.roles ?? [];
+}
 /** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
 export function rosterRaise(body: string): RosterRaise | null {
   return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
@@ -1268,6 +1538,14 @@ export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
 export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
   for (const card of views.eliteMoveSounds.onDeath.order) {
     const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
+}
+/** The lines that start a cue at the second cue of an elite card played at its body's death (views.eliteMoveSounds.onDeath, the card's second): a beat of the card's own attack, one line a body; the plan gives the second's sound in words alone (second.words) and no level; none for a cue of no such card. */
+export function eliteMoveSecondLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.second?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
     if (lines) return lines;
   }
   return [];

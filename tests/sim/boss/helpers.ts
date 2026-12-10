@@ -4,9 +4,10 @@
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
 import { SOUND_KEY_JOIN, catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters, soundCues, soundTriggers } from '../../../src/data/index';
-import { RIDER_PASSING, addEnemy, isHoled, makeFixture, solidGap, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
+import { addEnemy, isHoled, makeFixture, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, HazardShape, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
+import { field } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
 import type { BossOwn, BossPhase } from '../../../src/sim/boss/index';
 import { readKitFromPlan } from './plan-kit';
@@ -45,7 +46,17 @@ const STUB_XP_NEED = 12;
 /** The weapon a test hits with: any id; the boss passes it on and reads nothing of it. */
 export const TEST_WEAPON: DataId = 'test-weapon';
 
-export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): BossFixture {
+/**
+ * `field: true` (THE READ, F5; row O2097): the real field's five readers that the stub has not, laid over the
+ * stub as `rider: true` lays the real rider: solidsWindow, solidsNear, gatesNear, freePlace, freePlaceAlong
+ * (src/sim/field/index.ts). The boss reads solidsNear, freePlace and freePlaceAlong guarded, so without it a
+ * test rides the side of a field that has no solid to answer for. With them goes what the real field's init
+ * writes for those readers (src/sim/field/index.ts, init): the bounds of a walled map (the walls are laid from
+ * state.field.bounds) and the window of the solids for the view as it stands; `fieldStep` writes the window
+ * again each tick, as the field's step 15 does. The view is the test's to set: the stub rider moves none.
+ * Every other door of the field stays the stub's: no gem, coin or chest is laid, no barrier is the real field's.
+ */
+export function bossFixture(with_: { rider?: boolean; level?: LevelId; field?: boolean } = {}): BossFixture {
   const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, withdrawnAt: [], resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
@@ -97,20 +108,8 @@ export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): B
       drop() {
         calls.fieldDrops += 1;
       },
-      // The contract's S1 as the field keeps it, where the stub notes nobody: a knight who overlaps a barrier
-      // laid to be passed until clear passes it (Barrier.passing holds RIDER_PASSING). See `fieldStep`.
-      raise(state, ctx, ask) {
-        const id = stubs.field.raise!(state, ctx, ask);
-        const laid = (state.field.barriers ?? []).find((b) => b.id === id);
-        if (laid && ask.passUntilClear) {
-          // As the field notes them (src/sim/field/barriers.ts): the bodies under it in the list's order, then the knight.
-          const passing: number[] = [];
-          for (const e of state.enemies) if (!e.gone && solidGap(laid.shape, e.pos.x, e.pos.y, e.radius) < 0) passing.push(e.id);
-          if (solidGap(laid.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L')) < 0) passing.push(RIDER_PASSING);
-          if (passing.length > 0) laid.passing = passing;
-        }
-        return id;
-      },
+      // Who passes a barrier is the stub's own note (stubs.ts, raise and cleanUp, by the contract's one measure,
+      // liesInSolid; THE READ, F2): no copy of it stands here.
     },
     chests: {
       ...stubs.chests,
@@ -121,13 +120,27 @@ export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): B
       },
     },
   };
+  if (with_.field) {
+    const real = field;
+    modules.field = {
+      ...modules.field!, solidsWindow: real.solidsWindow, solidsNear: real.solidsNear, gatesNear: real.gatesNear,
+      freePlace: real.freePlace, freePlaceAlong: real.freePlaceAlong,
+    };
+  }
   // The ring's wall is the rider module's (its step 5): a test of the wall takes the real one.
   if (with_.rider) modules.rider = rider;
   // Without it the rider is the stub, who is moved by nothing; the way out from under the boss's body is the
   // real rider's all the same (addendum 008 rule 3: one function, read by the check, copied nowhere), so that
   // a check with the knight over the body is the game's check in every fixture.
   else modules.rider = { ...stubs.rider, shoveWay: rider.shoveWay } as Modules['rider'];
-  return { ...makeFixture(with_.level === undefined ? { modules } : { modules, start: { level: with_.level } }), calls, xpNeed: STUB_XP_NEED };
+  const made: BossFixture = { ...makeFixture(with_.level === undefined ? { modules } : { modules, start: { level: with_.level } }), calls, xpNeed: STUB_XP_NEED };
+  if (with_.field) {
+    // As the real field's init: the legal ground of a walled map (absent on an Open Field), then the window.
+    const bounds = field.bounds(made.state, made.ctx);
+    if (bounds !== null) made.state.field.bounds = bounds;
+    field.solidsWindow(made.state, made.ctx);
+  }
+  return made;
 }
 
 /**
@@ -233,29 +246,58 @@ export function own(f: BossFixture): BossOwn {
   return bossOwn(f.state.boss!);
 }
 
-/** One world tick as the boss sees it: the clock moves on, step 6 calls boss.move and the field ends its barriers. */
+/**
+ * One world tick as the boss sees it: the clock moves on, step 6 calls boss.move and the field ends its barriers.
+ * EVERY TICK OF EVERY TEST ON THIS FIXTURE IS HELD TO ONE STRETCH OF OPEN (`oneBossOpenATick`).
+ */
 export function tick(f: BossFixture): void {
+  const heard = f.ctx.events.length;
   f.state.clock.tick += 1;
   boss.move(f.state, f.ctx);
   fieldStep(f);
+  oneBossOpenATick(f, heard);
 }
 
 /**
- * The field's share of a barrier's life, which the stub leaves out (the contract's S1, types.ts, Barrier):
- * "the field takes it off in step 15 of the first tick at or past" its `until`, and a knight who passes it
- * passes it "until he is once clear of it". A stand-in of the fixture for the field's own step.
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a stretch
+ * of open and one false at its end, none between while state.boss.open stays true"; the sound asks the open
+ * cue at each true, src/sound/signals.ts). Held of what one tick of the boss sent, the events from `heard`
+ * on: at most one `bossOpen`, and where one was sent and its fight still stands, the fight's `open` is what
+ * it said. A tick that breaks it throws, in whatever test rides it. What a test does to the boss beside the
+ * tick (a hit that kills it in its opening) is not read here.
+ * HELD OF A GIANT AND A BREAKER, whose one writer is the frame's (src/sim/boss/index.ts, setOpen). A role
+ * writes its own (src/sim/boss/role.ts, the roles builder's): a fight a role runs is not read here. Found
+ * with this guard over every fight, Dec 9, 2026: the Bombardier sends false and true on one tick (LA6.1 the
+ * Twin Forge-Wardens, tick 981 of the fixture; LA3.6 the stronger Marsh-Gas Ferryman, tick 1185), and so
+ * does the Runner of land 3, the Toadback Smuggler, with the rider at its side (tick 731 of raw.test.ts):
+ * named to the roles builder. To hold the roles too: drop the line of `kind`.
+ */
+function oneBossOpenATick(f: BossFixture, heard: number): void {
+  const sent: { fight: number; open: boolean }[] = [];
+  for (let i = heard; i < f.ctx.events.length; i++) {
+    const e = f.ctx.events[i]!;
+    if (e.type === 'bossOpen') sent.push({ fight: e.fight, open: e.open });
+  }
+  if (sent.length === 0) return;
+  const fight = f.state.boss;
+  if (fight !== null && bossOwn(fight).kind === 'role') return;
+  const said = sent.map((e) => `${e.open} (fight ${e.fight})`).join(', ');
+  if (sent.length > 1) throw new Error(`one stretch of open: tick ${f.state.clock.tick} carries ${sent.length} bossOpen: ${said}`);
+  if (fight !== null && fight.fight === sent[0]!.fight && fight.open !== sent[0]!.open) {
+    throw new Error(`one stretch of open: tick ${f.state.clock.tick} sent bossOpen ${said} and the fight's open is ${fight.open}`);
+  }
+}
+
+/**
+ * The field's step 15 for the fixture: the stub's own cleanUp (THE READ, F4; stubs.ts, stubField.cleanUp, held
+ * beside the real field by tests/sim/integration/stub-beside-real.test.ts). A barrier at or past its `until`
+ * is taken off and told once (`barrierEnded`, 'spent'); of one that is passed until clear, a body gone or
+ * once clear and the knight once clear pass it no longer. A fixture that laid the real field's readers
+ * (bossFixture, `field: true`) has the window of the solids written again, as the real step does.
  */
 export function fieldStep(f: BossFixture): void {
-  const barriers = f.state.field.barriers;
-  if (!barriers || barriers.length === 0) return;
-  const knight = f.state.rider.pos;
-  const body = f.data.number('rider_body_radius_L');
-  for (const b of barriers) {
-    if (b.passing?.includes(RIDER_PASSING) && solidGap(b.shape, knight.x, knight.y, body) >= 0) b.passing = b.passing.filter((who) => who !== RIDER_PASSING);
-    // A body that is once clear of it passes it no more (the field's own step does the same).
-    if (b.passing) b.passing = b.passing.filter((who) => who === RIDER_PASSING || f.state.enemies.some((e) => e.id === who && !e.gone && solidGap(b.shape, e.pos.x, e.pos.y, e.radius) < 0));
-  }
-  f.state.field.barriers = barriers.filter((b) => f.state.clock.tick < b.until);
+  f.ctx.modules.field.cleanUp(f.state, f.ctx);
+  f.ctx.modules.field.solidsWindow?.(f.state, f.ctx);
 }
 
 export function ticks(f: BossFixture, n: number): void {

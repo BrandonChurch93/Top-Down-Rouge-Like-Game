@@ -21,6 +21,7 @@ import { stepSeconds } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, Tick, Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { forward, run, runWhile, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
+import { MARK } from '../../../src/sim/weapons/shape_hits';
 import { HITS_MS, rideBed } from './hits_before';
 import type { HitsRow } from './hits_before';
 
@@ -128,8 +129,11 @@ for (const [id, form] of FLOCKS) {
           last.set(keyOf(d), now);
           if (now >= d.flyAt) flying += 1;
         }
-        // Nothing else: a circle that stands is a dive's own shape, or the tell of a dive that has not struck.
-        expect(circles(fx).length, `the circles at tick ${now}`).toBe(dives.length + dives.filter(out).length);
+        // Nothing else: a circle that stands is a dive's own shape, or the tell of a dive that has not struck, or
+        // it holds the contract's word (WeaponShape.what) and that word is the mark's (the_wild_hunt.ts; its
+        // count and its place are held in the_wild_hunt_mark.test.ts).
+        expect(circles(fx).filter((s) => !('what' in s)).length, `the circles at tick ${now}`).toBe(dives.length + dives.filter(out).length);
+        for (const s of circles(fx).filter((x) => 'what' in x)) expect(s.what, `a circle with a word at tick ${now}`).toBe(MARK);
       }
       // The case is the one named: dives began and struck in the ride, and a tell stood through a flight.
       expect(struck.size).toBeGreaterThan(1);

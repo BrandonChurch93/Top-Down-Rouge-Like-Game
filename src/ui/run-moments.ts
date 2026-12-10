@@ -110,6 +110,22 @@ export interface RunFacts {
    * what it said before the order.
    */
   endKeeps?: number;
+  /**
+   * WHAT THE RESTART THAT BEGAN THIS RIDE KEPT (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (2);
+   * game-plan/SCREENS-run.md l.1100; game-plan/GAME-PLAN-exact-rules.md l.114, "show retained amount briefly"):
+   * the gold the rules banked for the ride the Restart ended (their event `runEnded { bankedGold }`), kept by
+   * the app for the passing notice of the new ride (src/ui/kept-notice.ts). Null or absent: the ride began
+   * otherwise or the Restart kept nothing (the lead's ruling of Dec 9, 2026, 8:56 AM MT), and no notice stands.
+   */
+  restartKept?: number | null;
+  /**
+   * THE WORLD'S TICK THE FOUND BANNER'S STAY COUNTS FROM (rule PN, SCREENS-run.md l.89: "one at a time ... Two
+   * that arise together are shown in the order they arose"; l.1100: "where the level also has a Found banner the
+   * kept line goes first (LR367)"): set by the app on a Restart to the tick the kept notice is gone; absent, the
+   * banner counts from the level's start as before. Read by src/ui/binders/found_banner.ts (two lines, by the
+   * third screens helper's YES of Dec 9, 2026, 3:47 AM MT).
+   */
+  foundFrom?: number;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

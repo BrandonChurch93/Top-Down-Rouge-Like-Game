@@ -4,6 +4,7 @@
 // LAND at its highest count into the ledger as a measured row, as the row of the page is, judged against 290 MB
 // on the iPad; the sum stays the ceiling and nothing is taken out of it by hand."
 // tests/doorways/heavy-ride.test.ts holds the judging on made counts.
+import { FALL, FALL_ON, PAUSE, RESUME } from './end-road.mjs';
 import { heldOfFiles } from './land-held.mjs';
 
 /** The moments the ruling names, each by the id of its screen: the ride must have stood on every one. */
@@ -15,18 +16,24 @@ export const RIDING = 'ride';
  * The doors of the ride, by the ids the app gives them: the screens of a chest, of Pause and of Defeat (the
  * end of the road), Pause's control (a screen of live play offers it under the screen's own id), the control
  * of Pause that opens the Settings over the paused ride, how the controls of the Settings' rail begin, the
- * way back, and the presses from Pause to the end of the ride, each with the screen it is pressed on (the
- * road of tests/doorways/stand-in-check.mjs). tests/doorways/heavy-ride.test.ts holds the Settings' three to
- * the app's own file.
+ * way back, and the road from Pause to the end of the ride, each press with the screen it is pressed on.
+ * THE ROAD TO DEFEAT IS A FALL (tests/doorways/end-road.mjs): End the run leaves to the Main menu since the
+ * screens app builder's road c21f4cb6 (the plan's exact-rules l.113, l.224 J18), where no land is held and
+ * nothing of a ride stands to be measured beside it. So the paused ride is taken up again (`road`) and the
+ * knight falls by the check's own hand (`fall`: the fields of the rider laid to nothing), and the rules end
+ * the ride by the route of a death: Defeat, over the land still held.
+ * tests/doorways/heavy-ride.test.ts holds the Settings' three to the app's own file; end-road.test.ts walks
+ * the road and the fall on the app's own core.
  */
 export const DOORS = Object.freeze({
   chest: 'chest',
-  pause: 'pause',
-  defeat: 'defeat',
+  pause: PAUSE,
+  defeat: FALL_ON,
   settings: 'run.pause.settings',
   tab: 'menu.settings.group_',
   back: 'back',
-  road: [['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']],
+  road: Object.freeze([[PAUSE, RESUME]]),
+  fall: FALL,
 });
 
 /**
@@ -35,8 +42,9 @@ export const DOORS = Object.freeze({
  * run at a time and drawn and counted at its first frame and after every `stop` seconds of live play. A hand
  * that opens (a level up, a chest, whatever the rules deal) is drawn and counted as it stands and answered by
  * its first open control, until a chest has been opened and closed and the ride goes again. Then Pause, the
- * Settings over the paused ride with each group of their rail, back, and the road of Pause to the end of the
- * ride: Defeat. Every screen it stands on is drawn and counted. No wait stands in it (the lead's rule of Dec
+ * Settings over the paused ride with each group of their rail, back, the paused ride taken up again (`road`)
+ * and the knight's fall by the check's own hand (`fall`), stepped until Defeat stands (at most the app's own
+ * limit of a hand, `far` times). Every screen it stands on is drawn and counted. No wait stands in it (the lead's rule of Dec
  * 4, 2026, 12:37 PM MT: "NO WAIT INSIDE A RIDE"): the ride is stepped, never waited for.
  * `live` are the screens of live play, `level` the level to ride, `steps` the steps of a second, `far` how
  * many times the app's own limit of a hand (`handLimitSteps`) the ride is stepped at most before it is given
@@ -48,7 +56,7 @@ export const DOORS = Object.freeze({
  * `rest`, where given, is A MACHINE MADE SLOW (the check's flag --slow, a check of the check): so many ms
  * after every count. The check's own run gives none, and the rule above stands.
  */
-export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road, rest = 0, oldMs }) {
+export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road, fall = [], rest = 0, oldMs }) {
   const g = window.game;
   const counts = [];
   let stepped = 0;
@@ -115,7 +123,17 @@ export async function heavyRide({ steps, live, level, far, stop, from, chest, pa
       stepped += 1;
       await count();
     }
-    for (let i = 0; i < far && g.screen().id !== defeat; i++) { g.advance(steps); stepped += steps; await count(); }
+    // The fall: the rider's fields the road names are laid to nothing, and the ride is stepped until Defeat
+    // stands. A hand that opens on the way is answered as in the ride (under it the field takes no step).
+    const riding = g.state();
+    if (riding === null) return told({ fault: `No ride stands after the road (on ${g.screen().id}): nothing can fall.`, tabs });
+    for (const field of fall) riding.rider[field] = 0;
+    for (let waited = 0; waited < limit && g.screen().id !== defeat; waited += steps) {
+      if (!live.includes(g.screen().id)) { const answer = g.controls().find((c) => c.enabled && c.id !== pause); if (answer) g.pressControl(answer.id); }
+      g.advance(steps);
+      stepped += steps;
+      await count();
+    }
     return told({ tabs, end: g.screen().id });
   } catch (e) { return told({ fault: String(e.message ?? e) }); }
 }

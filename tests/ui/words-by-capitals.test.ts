@@ -266,3 +266,75 @@ describe('the words of a row over its slider stand together in the middle of the
     expect(label.rect.y).toBe(266);
   }, LIMIT_MS);
 });
+
+// MEASURED on the built page of 230a272bf over main 988badfcc, Dec 9, 2026, 11:44 AM MT (upright phone, Settings, Text 125 and 150): a toggle's row whose label
+// takes a line of its own over its value and its switch stood 2.2 to 2.7 px HIGH on the row's painted face, the label, the value and the switch read as one group
+// (the lead's ruling of Dec 9, 2026, 6:47 AM MT: "The lines and a picture that stands over them, or beside one of them and taller, are ONE GROUP, and the group is
+// what stands in the middle"; the group's body runs from the first line's capitals' top to the picture's foot, tests/ui/words-middle.mjs).
+describe('the label of a row over its switch stands so that the group, the label with the switch, is in the middle of the row\'s painted face', () => {
+  const ROW: Rect = { x: 100, y: 100, width: 600, height: 300 };
+  /** The row's face as painted, inside its band (the kit's `frame`). */
+  const FACE = { top: 110, foot: 390 };
+  const TRACK: Rect = { x: 500, y: 260, width: 180, height: 80 };
+  const KNOB: Rect = { x: 590, y: 265, width: 70, height: 70 };
+  const VALUE: Rect = { x: 380, y: 260, width: 100, height: 80 };
+  const LABEL: Rect = { x: 120, y: 124, width: 400, height: 72 };
+  const foot = (r: Rect): number => r.y + r.height;
+  /** How near two middles are that are one: what a sum of laid lengths may add, far under a pixel. */
+  const HAIR_PX = 1e-6;
+  const switched = (row: Item, track: Item, face: { top: number; foot: number } | null): PlateWords => ({ ...kit(new Map()), frame: (item) => (item === row ? face : null), toggle: (item) => item === track });
+  /** Where the label's middle stands when the body, its capitals' top to the switch's foot, has its middle on the middle of the face. */
+  const LAID = FACE.top + FACE.foot - foot(TRACK) + CAPS / 2;
+
+  it('a label of one line over the switch, the value beside the switch: the label is moved, and the value and the switch stay', () => {
+    const [row, track, knob] = [thing('made.frame', ROW), thing('made.track', TRACK), thing('made.knob', KNOB)];
+    const label = word('ABC', { ...LABEL }, { align: 'left' });
+    const value = word('ON', { ...VALUE }, { align: 'right' });
+    capsOnPlates([row, label, value, track, knob], switched(row, track, FACE));
+    expect(LAID).not.toBe(middle(LABEL));
+    expect(Math.abs(middle(label.rect) - LAID)).toBeLessThan(HAIR_PX);
+    expect([value.rect.y, track.rect.y, knob.rect.y]).toEqual([VALUE.y, TRACK.y, KNOB.y]);
+  }, LIMIT_MS);
+
+  it('a label on two lines is moved by the same law: over a switch whose foot stands lower, the block stands as much higher', () => {
+    const LOWER = 10;
+    const laid = (down: number): number => {
+      const [row, track] = [thing('made.frame', ROW), thing('made.track', { ...TRACK, y: TRACK.y + down })];
+      const label = word('ABC DEF', { ...LABEL, height: 96 }, { lines: 2, told: ['ABC', 'DEF'], caps: undefined, align: 'left' });
+      capsOnPlates([row, label, track, thing('made.knob', { ...KNOB, y: KNOB.y + down })], switched(row, track, FACE));
+      return label.rect.y;
+    };
+    expect(laid(0) - laid(LOWER)).toBe(LOWER);
+  }, LIMIT_MS);
+
+  it('a label beside its switch, on the switch\'s own rows, is no label over it: left as the file lays it', () => {
+    const [row, track] = [thing('made.frame', ROW), thing('made.track', TRACK)];
+    const label = word('ABC', { ...LABEL, y: TRACK.y, height: TRACK.height }, { align: 'left' });
+    capsOnPlates([row, label, track, thing('made.knob', KNOB)], switched(row, track, FACE));
+    expect(label.rect.y).toBe(TRACK.y);
+  }, LIMIT_MS);
+
+  it('a row whose painted face the kit does not tell is left as the file lays it', () => {
+    const [row, track] = [thing('made.frame', ROW), thing('made.track', TRACK)];
+    const label = word('ABC', { ...LABEL }, { align: 'left' });
+    capsOnPlates([row, label, track, thing('made.knob', KNOB)], switched(row, track, null));
+    expect(label.rect.y).toBe(LABEL.y);
+  }, LIMIT_MS);
+
+  it('a row that holds another piece beside the switch is left as the file lays it', () => {
+    const [row, track] = [thing('made.frame', ROW), thing('made.track', TRACK)];
+    const label = word('ABC', { ...LABEL }, { align: 'left' });
+    capsOnPlates([row, label, track, thing('made.knob', KNOB), thing('made.picture', { x: 120, y: 280, width: 40, height: 40 })], switched(row, track, FACE));
+    expect(label.rect.y).toBe(LABEL.y);
+  }, LIMIT_MS);
+
+  it('a label that the move would bring onto the switch\'s rows is left as the file lays it', () => {
+    // The switch's foot stands high in the row, so the body's middle is far over the face's: the law would lay the label's baseline under the switch's top.
+    const HIGH: Rect = { ...TRACK, y: 200, height: 40 };
+    const [row, track] = [thing('made.frame', ROW), thing('made.track', HIGH)];
+    const label = word('ABC', { ...LABEL }, { align: 'left' });
+    capsOnPlates([row, label, track, thing('made.knob', { ...KNOB, y: HIGH.y + 5, width: 30, height: 30 })], switched(row, track, FACE));
+    expect(FACE.top + FACE.foot - foot(HIGH) + CAPS).toBeGreaterThan(HIGH.y);
+    expect(label.rect.y).toBe(LABEL.y);
+  }, LIMIT_MS);
+});

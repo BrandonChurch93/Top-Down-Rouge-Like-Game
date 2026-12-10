@@ -12,7 +12,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { mutationLines, weaponLines } from '../../../src/world/effects/index';
-import { FROST_PART, PULSE_PART, SPARKS } from '../../../src/world/effects/mutations';
+import { PULSE_PART, SPARKS } from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { flareLaid } from '../../../src/world/effects/flare';
 
@@ -71,7 +71,7 @@ function all(painter: WorldPainter, look: string, flashing: string | undefined):
 /**
  * Every line as the game names it, once over a book that holds every frame and once more for each part whose
  * frames the line lays, over a book that lacks that part: where a painter falls back on another's picture
- * (the frost line's breath on the Horn's gust, the steel line's pulse on the Bulwark's wave) the rule holds too.
+ * (the steel line's pulse on the Bulwark's wave) the rule holds too.
  */
 function cases(): { name: string; look: string; painter: WorldPainter }[] {
   const out: { name: string; look: string; painter: WorldPainter }[] = [];
@@ -98,7 +98,9 @@ const LAYS_LIGHT = [
   'mutation_fire', 'mutation_storm', 'mutation_holy',
 ] as const;
 /** The lines that lay a light where a pack lacks their own pictures: the look, the part that is lacking. */
-const LAYS_LIGHT_LACKING = [['mutation_frost', FROST_PART], ['mutation_steel', PULSE_PART]] as const;
+// (Until Dec 10, 2026 the frost line was named here too: without its keys it laid the Frost Horn's gust. That
+// fall-back is gone, O2533: without its keys the breath lays nothing, tests/world/effects/keys.test.ts.)
+const LAYS_LIGHT_LACKING = [['mutation_steel', PULSE_PART]] as const;
 
 /**
  * The lines whose paint is laid STRONGER under `reduced` and `off` than with `on`, by name (the lead's ruling of
