@@ -2,6 +2,133 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:08 AM (clock read) MT: pr24 (2) on main 57b00891: the two gates of land 1 on the BUILT site in the four windows, one sheet; the hour's runs of the second making
+
+THE LEAD'S pr32 of 5:43 AM (STATED): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c: the third round landed
+at 5:10 AM MT (36 pieces) ... Your next ONE head stands over this main by ONE merge of main, never a rebase, never
+force." And pr24 (2): "the look at the two gates of land 1 on the BUILT site in the four windows ... stills with the
+interface and without it at the upper and the lower gate, one sheet, what you measured and what not. A working look
+under the guard."
+
+THE HEAD: one merge of main 57b00891 under my line (e6f6900b, parents 62810a3e and 57b00891), made 5:44 to 5:45 AM.
+ONE conflict, tests/tools/skips.list.ts, resolved as main's file whole (my three rows were out of it on both sides);
+`node tools/skips.mjs --check` PASS, 149 of 149. The tree of the merge is main's tree but for this record. Then this
+commit over it. No file of another owner is changed; no file of the game is changed.
+
+"UNDER THE GUARD", AS I READ IT (my pick, RULE 24: the lead's word names no other guard to me): the disk line (no
+whole build under 1,600 MB free: 13,100 MB free before the build, 12,728 MB after all of it, MEASURED by df), the
+rides niced, and no other build, test or ride of mine beside them. NOT STRICTLY ALONE: text, mails, `date`, reads of
+files and of the stills by python ran beside the rides. The tool reads no clock of the machine for a picture, so a
+still does not hang on the machine's load (STATED by the tool's head; not proven by me).
+
+WHAT WAS RUN (MEASURED):
+- `npm run build` on the merge: EXIT 0, ended 5:47:52 AM; dist 1,013 files, 160,878,186 bytes (/tmp/k1-build57.log).
+- the floors builder's tool AS IT STANDS (no line of it changed):
+  `node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows <window> --in 2.4 --wait <s> --interface off [--lower] --out <folder>`
+  It serves dist/ and reads the page through window.showcase alone; browser 159.0.8154.6, software drawing
+  (SwiftShader). First all four windows at --wait 1.5 for each gate (5:49:09 to 5:50:52 AM, EXIT 0), then single
+  windows at other waits (below), 5:53 to 6:02 AM.
+- `python3 tests/doorways/proof/gates-built-stills.py` (mine, new): picks for each gate and window the still that
+  lies far enough after a hit; writes out/work/k1-gates/picked.json.
+- `python3 tests/doorways/proof/gates-built-sheet.py out/work/k1-gates/picked.json "main 57b00891" tests/doorways/proof/gates-built-sheet.faults.txt`
+  (mine, new): proves, measures, writes the sheet and tests/doorways/proof/gates-built-sheet.json.
+
+THE SHEET: tests/doorways/proof/`Dusk Knight - Working - The two gates of land 1 on the built site, LA1.3, the four
+windows, with the interface and without it, main 57b00891 - 2136x6854.jpg`, 2,865,726 bytes (under 3 MB), JPEG
+quality 78, sha256 52f09845b48e439b2789f3df7a43d1933b30c9a2aa2668afe9f207dd943173d0. Eight rows (two gates by four
+windows); in each the whole window with the interface (reduced, the scale on it) and the gate at TRUE SIZE with the
+interface and without it, the same cut of the same tick. LOOKED AT by me whole, in five parts at the sheet's own
+size: no word clipped, no label over a picture (two were, in the first making: moved under the pictures).
+
+A THING FOUND ON THE WAY, AND MY PICK (RULE 24). The tool's rider STANDS at the gate and the boars hit him; a hit
+shakes and rolls the whole picture. The built page gives no call that reads the scene's shake (the floors builder's
+sheet 50 read it on his dev page), so on the built site the shake is NOT READ. What can be read is the state's
+safetyUntil: the tick of the last hit taken is safetyUntil less the data's safety_after_hit_s (0.5 s, 30 ticks at
+sim_step_hz 60). The scene's own arithmetic (src/scenes/level/model.ts: each tick the trauma keeps 1 - 1/ticks of
+camera_shake_decay_s, and is 0 once under the end share of src/scenes/level/standin-style.ts) ends a shake from its
+ceiling (camera_shake_trauma_max) in 63 ticks: computed by the script from the data and the source, no number typed.
+The data gives the knight's own weapon hits a shake of 0 (camera_shake_light_hit_min_L and _max_L, overridden to 0;
+asserted), and LA1.3 has no boss's slam at these ticks. PICK: a still is used only if it lies 63 ticks or more after
+the last hit taken. Of the first eight stills (all at --wait 1.5) FIVE lay nearer (3, 20, 52, 12 and 61 ticks) and
+were thrown away for a stand of another length. My first scan asked for 120 ticks, a number of my own with no
+ground: stopped at 5:58 AM and made again with the game's own 63. A SECOND CHECK, MEASURED: the middle of the iron
+found in the picture lies within 0.5 px of the place the state gives the gate in all eight stills; a shake of a hit
+would move it by px (the rider's hit, camera_shake_rider_hit_L 0.14 L at the view's zoom of 0.75, is up to 11 px
+in the wide window at the tick of the hit and less each tick after: ARITHMETIC of mine, not measured).
+
+MEASURED (asserted by the script on the PNG stills, then read off; the frames are the script's own, not the game's):
+
+| the gate | the window | tick (--wait) | ticks after the last hit | iron found, px (columns; rows) | iron, L broad | px from the iron to the window's edge (top for the upper, foot for the lower) | iron's middle less the state's, px | px of the iron's box the interface changes | rows between the iron and the interface over it | columns the interface changes in the iron's rows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| upper | wide 1920x1080 | 322 (1.5) | 158 | 869 to 1051; 166 to 271 | 1.71 | 166 | +0 | 0 | 64 | 432 |
+| upper | ipad 2048x1536 | 292 (1) | 120 | 912 to 1136; 315 to 444 | 1.70 | 315 | +0 | 0 | 140 | 528 |
+| upper | phoneUpright 1179x2556 | 322 (1.5) | 120 | 480 to 699; 595 to 721 | 1.70 | 595 | +0 | 0 | 91 | 0 |
+| upper | phoneSideways 2556x1179 | 262 (0.5) | 103 | 1168 to 1388; 134 to 261 | 1.71 | 134 | +0 | 625 (2.2%) | 0 | 1,314 |
+| lower | wide 1920x1080 | 352 (2) | 82 | 854 to 1065; 945 to 1038 | 1.98 | 42 | -0.5 | 0 | no px of it under the iron | 0 |
+| lower | ipad 2048x1536 | 322 (1.5) | 158 | 893 to 1154; 1370 to 1485 | 1.99 | 51 | -0.5 | 0 | no px of it under the iron | 0 |
+| lower | phoneUpright 1179x2556 | 292 (1) | 124 | 462 to 716; 2393 to 2506 | 1.98 | 50 | -0.5 | 0 | no px of it under the iron | 0 |
+| lower | phoneSideways 2556x1179 | 352 (2) | 91 | 1150 to 1405; 1016 to 1129 | 1.98 | 50 | -0.5 | 0 | no px of it under the iron | 0 |
+
+Also asserted for every row: each still is the file its FACTS name (sha256) and has the window's size; the still
+with the interface and the still without it are of one tick of one ride (tick, hp, safetyUntil, rider, view, gates
+equal) and differ px for px; the ride stands at its goal, the run not over, no overlay open; the iron-coloured px
+in a box about the state's place of the gate are 3 times or more those in the two bands beside it (5,743 to 9,260
+against 0 to 3); the iron stands whole inside the window. The interface changes 5.7% (upright phone) to 8.4% (iPad)
+of the window's px. Layout by the page: computer, ipad, upright_phone, sideways_phone, scale 1 in each.
+
+NOT MEASURED: the shake itself (inferred, above). A real card or a real device (software drawing). Motion, sound,
+a touch. The two side gates (ids 17 and 19). Any other level or land; a window of another size. The phone's and
+the iPad's own cap rows: all four windows rode the cap row "computer", the tool's default (--row), which I left as
+the floors builder's sheet 51 has it. Whether the iron rule (blue-grey: mean under 150 of 255, blue 10 over red and
+not under green) finds every px of the iron: it is a frame of mine, checked by eye on the sheet's thin frames, and
+it took a stone pillar beyond the upper wall for iron until the rows were grown from the gate's rail (the floors
+builder's way in his sheet 50).
+
+WHAT A FRESH EYE WOULD FAULT (on the sheet in these words; tests/doorways/proof/gates-built-sheet.faults.txt):
+1. THE SIDEWAYS PHONE, THE UPPER GATE: the clock of the top bar lies ON the gate's top (625 px of the iron's box,
+   no row between). In the other three windows no px of the interface lies in the iron's box.
+2. THE WIDE WINDOW, THE IPAD AND THE SIDEWAYS PHONE: the panel of the twelve slots lies over the upper wall left of
+   the gate (the nearest 387, 324 and 414 px left of the iron). Not on the upright phone.
+3. THE LOWER GATE STANDS AT THE WINDOW'S FOOT in all four windows: 42 to 51 px under its iron, against 134 to 595
+   px over the upper gate's.
+4. THE TWO GATES ARE NOT ONE PICTURE: the lower's iron 1.98 L broad, the upper's 1.71 L; capped piers at the upper,
+   ivy and no cap at the lower. Whether it is meant is the walls' owner's word.
+5. Beyond the upper gate a stone pillar stands in the gate's own line, the clock over it in three windows.
+6. A dark wedge before the knight toward the gate in every cut: I have not read what it is.
+7. The sheet's own: five different ticks, hp 78.8 to 94.7, the whole windows reduced to x0.22 to x0.31, JPEG loss,
+   the PNG stills not committed (out/, made again by the commands), the cap row "computer" throughout.
+These are for the owners of the interface and of the walls to weigh; I change nothing of theirs (pr25).
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a
+store or given a copyright line before Brandon's word in writing.
+
+THE SECOND MAKING OF THE PACK CURE, WHO RAN IT AND WHAT IT GAVE (pr31; all STATED by the seats' mails, their df):
+
+| the seat | when | free before to after, MB | what the script said | terms |
+|---|---|---|---|---|
+| keeper | 4:41 AM | 1,221 to 16,032 | the copy made; 3,018 packs to 4; one blob kept whole | met |
+| rider field builder | 4:50 AM | 2,458 to 13,165 | HELD 10,721 files, 244 MB; WIN 10,745 MB; 121 packs go, 3 after | met; he ran `git worktree prune -v` first (three stale records) |
+| effects painter | 4:50 AM | 1,629 to 2,480 | NO ROOM (4,067 MB checked out); 140 packs stay; WIN 895 MB; 143 packs after | met; two commits since, no fetch |
+| scaffold builder | 5:09 AM | 2,663 to 2,735 | NO ROOM (6,401 MB checked out); WIN 109 MB | term 2 NOT met, said by him plainly (a local name wip-o1851 unpushed) |
+| floor reader 3 | 5:44 AM, CURE_FLOOR_MB=1500 by the lead's yes | 1,691 to 1,725 (lists of 91 MB still there), lowest 1,580 | KEPT WHOLE 42 packs (2,703 blobs no line of the remote reaches; his remote names are old, he fetches by sha); NO ROOM (6,250 MB checked out); 34 packs stay; WIN 104 MB; 49 packs after | met; status clean, fsck clean |
+| bodies builder | asked 6:05 AM (1,388 MB free, 11,795 MB in 824 packs); answered 6:06 AM: the default floor 600, worth one run when his still job has ended | not run yet | |
+| floors builder | 3,274 MB free, over the line | no word | |
+
+THE KIT BUILDER'S READING (5:34 AM, on the FIRST script, superseded): a checkout of another head fetched 548 MB;
+his first and second plain commits fetched nothing; 14,032 to 12,750 MB free during a vitest of tests/tools/parts,
+`npm run parts -- --check` and `npm run marks`: cause UNKNOWN.
+
+WHAT THE SECOND MAKING DOES NOT GUARD (found by the seats; NOT CURED, said to each seat that asks):
+- a stale worktree record stops its step 1 (`git -C` on a folder that is gone): `git worktree prune -v` first;
+- the room of its own lists (.git/cure-lists, about 110 MB a million in-pack objects) is not weighed;
+- where a seat's checkout is larger than its free room the win is small (104 to 895 MB): the proven order for that
+  shape is NOT MADE. My pick, told to the lead at 5:43 AM: a third making that takes the clone in rounds. NOT STARTED.
+The loose objects: no cure proven; they stay as they are (pr29).
+
+TWO TIMES OF MINE THAT WERE NOT READ (said here as the rule asks): the five seat mails and the lead's mail headed
+"4:47 AM" went at about 4:46:40; my mail to floor reader 3 was headed "5:47 AM (clock not read)" and went at about
+5:45:50.
+
 ## Dec 10, 2026, 4:46 AM (clock read) MT: pr31: the second making open to every seat under 3,000 MB free, carried by me; the keeper's first commit after his cure fetched nothing
 
 THE KEEPER'S FIRST PLAIN COMMIT AFTER THE CURE (STATED by his mail of 4:43 AM, his clock read): `git add` of one
