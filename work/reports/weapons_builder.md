@@ -1,3 +1,67 @@
+## O2532: A RECORD A WEAPON KEEPS HOLDS WHAT IT TOOK WHEN IT WAS SENT (game-plan/BALANCE-build.md l.30) ON fireball.ts, thunder_bell.ts, storm_falcons.ts, stormward_snares.ts, RED FIRST (its own head); AND THE JOIN'S RED OF steel_pulse_loop.test.ts (its own sha, 01f49d05)
+
+Written at 04:45:00 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: 5 OF THE 21 LINES OF THE REPLAY TOOL MOVE under this head (3 of them from equal to unequal), and 8 tests of 6 ride-reading files go red by it; each is named below. The row: the keeper's O2532; the lead's wb40 ("Next: O2410, then O2532") and wb42 ("Next O2532").
+
+- THE SHA MEASURED: 86793c97abe2ddc39280768676ff76a2a5dcfa7e, on 469457bf166e7b443065aea5c55bcddfdb4bf3f0 (O2410; taken by the lead in wb42), main 988badfcc1f3260a6bc346f61221a67cef699955 under it, not merged anew (the lead's main is 817cc4b7e9933ebde92fd85ac76a8306f95982e7; no order to merge it, and this piece does not need it). Two commits over 469457bf, then this record.
+- RED FIRST: c0af0d09acad306785d769fab03c1e9237a63592, tests/sim/weapons/launch_values_landed.test.ts new (26 tests): 18 failed, 8 passed on that commit, as meant (MEASURED on the file alone, tsc 0). The 8 that passed before the cure: clause (3) on its 3 rows; clause (4) on storm_falcons.ts (2 rows) and on stormward_snares.ts; one row of clause (2) and one of clause (5).
+- THE CURE: 86793c97a, four files of src/sim/weapons/; 26 of 26 on it (MEASURED on the file alone, tsc 0). No line of a file moves; each note stands at its file's end.
+  fireball.ts: `burst` l.65 calls `sent` (new, at the file's end) on each blast; a blast that holds no `gain` takes this tick's radius, the row's hit, the build's Damage, the row's push and its Burn; l.67, l.75, l.77, l.84 to l.86 read them from the blast. comet_flail.ts is NOT TOUCHED (the lead's l.39 NO CURE stands): its blasts pass through `burst` and take theirs there.
+  thunder_bell.ts: a bolt takes `damage, gain, radius, shock, chain, range` in `land` (l.25, l.26, l.55); `jump` (l.66, l.73, l.76) and `tick` (l.99 to l.121) read them from the bolt.
+  storm_falcons.ts: a dive takes `gain` where `flock` makes it (l.35, l.224); its hits read it (l.157, l.168). the_wild_hunt.ts calls `flock` (l.156): its dives take it by the same lines.
+  stormward_snares.ts: a bolt takes `gain` in `call` (l.33, l.59); its hits read it (l.73, l.115).
+
+WHAT THE ROW ASKED. The keeper's O2532: four files read the build or the row on the tick of the hit and not on the tick the thing is sent. BALANCE-build.md l.30: "Active projectile hit, speed and shape values snapshot at launch". The shapes with `flight` were held by F-b (63b62048); these four keep records in the slot that are no shape with `flight`.
+
+HELD BY tests/sim/weapons/launch_values_landed.test.ts (FILE_MS 120,000; beds at the view of 1 BY NAME; every loop under helper.ts's `bound`; every expected number is the number of another ride of the same bed, or that number doubled; no number of the game typed). THE THINGS: `blasts` of fireball.ts and comet_flail.ts, `bolts` of thunder_bell.ts, `dives` of storm_falcons.ts, `bolts` of stormward_snares.ts; each file's first row and last. THE WINDOW: from the first tick the slot holds a record, where a hand is laid once, to the tick the slot holds no record made before the hand. (1) the build's Damage doubled: the window's hits are those of a plain ride; the first hit after the window is twice the plain ride's. (2) the slot laid from the first row to the last (fireball.ts, thunder_bell.ts, storm_falcons.ts): the window's hits are those of the first row; the first hit after the window is that of the last row. (3) Projectile speed doubled (fireball.ts, comet_flail.ts): the window's hits land on the plain ride's ticks. (4) Area doubled: the records' circles are as wide, tick for tick, as in the plain ride. (5) as (2): each body's `status` after each tick of the window is that of the first row. (6) as (2), fireball.ts: the push asked of each body is that of the first row.
+
+PICKS (inside my files; rule 24):
+- P1 (l.30 says "projectile"; the plan lists no kinds): the things are the records a file keeps in its slot from the tick a thing is sent to the tick its last hit is over, also where the record is no shape with `flight`. To undo: the THINGS table of the test.
+- P2 (l.30 names "launch"; thunder_bell.ts has no flight): a bolt is sent on the tick it lands, and its hit span and its jump read what it took then. To undo: thunder_bell.ts l.55.
+- P3 (fireball.ts, comet_flail.ts): the ball is sent at the cast, the tick its record is made and its spot and landing tick are chosen. To undo: `sent` at the end of fireball.ts.
+- P4: the chance of a critical hit is read on the tick of the hit, as PICK L4 of longbow.ts. stormward_snares.ts has one row: its jump share, range and return share are settings, read where used.
+
+WHAT A PLAYER SEES: a ball of fireball.ts or comet_flail.ts in the air, a live bolt of thunder_bell.ts, a dive of storm_falcons.ts or the_wild_hunt.ts under way and a bolt of stormward_snares.ts keep the hit, the size and what they leave of the tick they were sent, when a rank or a card is taken meanwhile. The next one sent has the new values.
+
+MEASURED on 86793c97, alone on the machine but for the wait for its end (a sleep of 25 s in a loop):
+- node tools/replay.mjs: 03:00:35 to 03:09:36, exit 1; 1 of 21 equal at every checkpoint and at the end (on the base 469457bf: 4 of 21).
+- the 168 files (/tmp list: the 167 of O2410 and the new test) as the data stands, field_zoom_start 0.75: 03:09:36 to 03:15:59, exit 0, 168 files, 6,710 passed and 4 expected fail, 378.43 s.
+- the same 168 with the ONE line 1.00 laid over src/data/settings.json l.2758 and put back (tree clean after): 03:15:59 to 03:21:33, exit 0, 168 files, 6,707 passed and 4 expected fail, 330.92 s.
+- npx tsc --noEmit: exit 0 (03:21:34 to 03:22:04). node tools/plan-values.mjs --check: exit 0. npm run build: exit 0 (03:22:05 to 03:22:54).
+- npx vitest run tests/sim/weapons: 03:22:55 to 03:43:29, exit 0, 138 files, 5,815 passed and 1 skipped, 1,231.18 s.
+- the 28 ride-reading files: 03:43:29 to 04:03:56, exit 1, 8 files failed and 20 passed; 29 tests failed, 407 passed, 3 skipped (on the base: 5 files, 21 tests). The 21 reds of the base are red as before; 8 are new, below.
+- A RUN THROWN AWAY: the same chain started at 02:21:56 on 86793c97 was stopped by me at 02:26:51 for the join's red (below); nothing of it is used.
+
+THE STORED RIDES THAT MOVE (the replay tool's 21 lines on 86793c97 against those on 469457bf, `diff`: 5 lines differ, 16 equal):
+- replays/la1-1-death-revive.json: equal at 46 of 46 on the base; here unequal from checkpoint 5 of 46; end hash b5cfd29d7610cb9c to 6a0fa978af50b29b.
+- replays/la1-1-death.json: equal at 41 of 41 on the base; here unequal from checkpoint 4 of 41; end hash b4b21d3bb77745a8 to 949a137edfa6916e.
+- judged/la1-8-none-seed-20261206-phone-upright.json: equal at 35 of 35 on the base; here unequal from checkpoint 9 of 35; end hash 8cf9f72002f2485c on both.
+- judged/la1-1-none-seed-20261203-wide.json: unequal on both; first unequal checkpoint 57 of 121 on the base, 11 of 121 here; end hash f801f8a901a561ed on both.
+- judged/la1-8-none-seed-20261203-wide.json: unequal on both; first unequal checkpoint 40 of 42 on the base, 13 of 42 here; end hash f7419d253be96693 on both.
+WHY (STATED, a probe's figures, /tmp/reads/fb/probe8.mjs, not committed; both trees played, 04:25:37 to 04:43:38): a record now holds more fields, so the state's hash differs on every tick a record of these files lives. With those fields and the state's own list of checkpoint hashes taken out, a hash of the state every 600 steps and at the end is equal on 19 of the 21 rides. On 2 it is not: replays/la1-1-death-revive.json and replays/la1-1-death.json, where a blast of fireball.ts was in the air on 31 record-steps under a Damage other than the build's of that tick: there the play itself moves, as l.30 asks. On judged/la1-1-none-seed-20261203-wide.json records lived under another Damage too (fireball.ts 47 record-steps, thunder_bell.ts 8) and the hashes so taken are equal at all 67 marks. 10 of the 21 carry one of the files (fireball.ts 7, thunder_bell.ts 5); storm_falcons.ts, stormward_snares.ts, comet_flail.ts and the_wild_hunt.ts's flock are carried by none.
+
+THE 8 NEW REDS OF THE RIDE-READING FILES (each reads one of the three rides that were equal on the base; none is cut, none touched; they are other owners' tests and the stored files are the lead's pen):
+- tests/capture/players-ride.test.ts: "judged/la1-8-none-seed-20261206-phone-upright.json passes the guard, played whole"; "replays/la1-1-death-revive.json passes the guard, played whole"; "replays/la1-1-death.json passes the guard, played whole".
+- tests/sim/director/walls-ride.test.ts: "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end".
+- tests/sim/integration/stored-rides.test.ts: "the shortest stored ride of this tree's data set, played anew, meets every checkpoint of its file with the same hash, and its end, ...".
+- tests/ui/hand-pictures-played.test.ts: "la1-1-death.json in the window ipad: the ride is of this tree's data and was played whole".
+- tests/ui/ride-list.test.ts: "la1-1-death.json in the window ipad > is of this tree's data and is played whole".
+- tests/ui/words-made.test.ts: "la1-1-death.json in the window ipad: the words new on the stage, a picture ...".
+THE CURE OF THESE IS A RENEWAL OF THE STORED RIDES, not a change of my files: a record that holds what it took is in the state, and the state is what a checkpoint hashes. ASKED of the lead (rule 24, 2). On main 817cc4b7 the stored rides are other files than these; which of them carry the four files is UNKNOWN (not measured there).
+
+THE JOIN'S RED OF tests/sim/weapons/steel_pulse_loop.test.ts (the landing builder's mail of 2:25 AM MT; mailed as wb43 at 2:55 AM; the lead's wb44 of 2:57 AM):
+- THE SHA: 01f49d054a1719b0f1027a309b1b87ed4b21d2a7 (agent/weapons-ring-join), ONE commit over 4fe61d6b, one file: RING_LAND 7 to 6 and its note. Not under this head (a sibling of 469457bf); this record alone tells of it here.
+- MEASURED on abe04afd (a local merge of 01f49d05 with the join 01ed7086e1347ff52c001c4fe75c6e49fc3c19a4, not pushed), alone, 02:40:40 to 02:53:38: the file exit 0, 11 of 11, 774.84 s; the longest test 281,749 ms. Its ring ride, LA6.10 seed 20261202: capsules 93; in a locked ring 1; in the air 3.
+- STATED (a probe on 01ed7086, four rides at a time, the scratch file deleted): the eight last levels with the bed's first seed; capsules; ring; air: LA1 44;5;0. LA2 55;12;0. LA3 83;12;0. LA4 55;1;0. LA5 67;0;0. LA6 93;1;3. LA7 95;77;0. LA8 136;0;2.
+- THIN: the ring's witness on LA6.10 stands on one body. RULED by the lead in wb44: the sturdier form (the two witnesses over two rides, each where its count is not thin; a second seed for a witness on fewer than five bodies; proven to bite both sides; the file's cost in seconds said) as a piece for the round after the third, one head over the new main when the third round has landed. NOT DONE YET; mine, next after that landing.
+- For that measure my working tree left assets-src out (a line in .git/info/sparse-checkout, taken out again after; 5,741 MB of the working tree): a full checkout of 01ed7086 would have drawn about 700 MB of blobs (605 MB of assets-src by the sizes of the host's tree listing) and as much again in the tree. tsc on that tree: exit 1, 105 lines, all in tests/world/effects for modules of assets-src; tsc whole on the join is NOT MEASURED by me.
+
+FINDINGS:
+- the_wild_hunt.ts's dives (own.flock.dives) take `gain` by storm_falcons.ts l.224 and l.157, l.168; no test of this head rides the_wild_hunt.ts for it (the test's THINGS read a list of the slot by one key). NOT DONE, a row for my list.
+- the keeper's O2588 (frostfire_maelstrom.ts l.57 under a laid rate): NOT IN THIS HEAD.
+- the lead's wb40: tests/capture/players-ride.test.ts on judged/la1-8-none-seed-20261203-wide.json is red by 4fe61d6b until the renewal of round C; not cut, not touched.
+
+NOT RUN on this sha: the whole `npm test` (the test files outside the 168, the folder and the 28), npm run bots, the play proof; no picture rate of the replay tool (--all-rates, --twice). Not measured on main 817cc4b7 nor on the join 01ed7086.
+
 ## O2410: game-plan/BALANCE-weapons.md l.79 HELD ON src/sim/weapons/pyre_nova.ts UNDER A RATE LAID BY HAND; ONE CURE BY IT, RED FIRST (its own head)
 
 Written at 02:08:44 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES. The row: the keeper's O2410; the lead's wb38 ("next O2481, then O2410") and wb40 of 1:08 AM ("Next: O2410, then O2532").
