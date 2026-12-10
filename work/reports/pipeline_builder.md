@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 6:28 AM MT: the menus' music starts at the six screens the plan's row names beside the Title and Main (O2602, asked by the weapons' helper on the lead's ruling wh13). Main 57b00891 laid under this line once. THE DATA SET MOVES: `e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67` to `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477`.
+
+**Why.** STATED (the lead's wh13, as the weapons' helper quotes it): "a rule of the pairing and a test; no generated sound". The plan's row of S027 (game-plan/SOUND.md l.2319; game-plan/sound/coverage.tsv l.4066 to l.4083) names Upgrades, the Codex, the Stable, the Outfitter, the Loadout and Settings beside the Title; the pairing started the piece at `title` and `main` alone.
+
+**What.** Six `hand` rows of `pipeline/sound-triggers.where.tsv` (l.246 to l.251): S027 at `app.screen` `upgrades`, `codex`, `stable`, `outfitter`, `loadout`, `settings`. PICK (asked by the weapons' helper, 6:19 AM MT): the Codex is ONE key, `codex`, as `main` and `map` are short keys of their screens and the plan's row writes the Codex as one thing; his map of the app sends the three Codex screens under it. To undo: three rows of the three ids in the place of the one. Made again: `src/data/sound-triggers.json` (lines 2186 to 2192), its provenance (the where lines after l.245 move by six), `src/data/sound-ends.json` (lines 244 to 274: the loops S024, S026, S028, S029 and S033 end at the six screens, by the rule that stood), `src/data/MANIFEST.json`.
+
+**MEASURED.** Red first (e289b9d0d): `node --test pipeline/tests/soundtriggers.test.mjs` 13 tests, 1 fail. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 312 of 312; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 139 files, 901 passed. The test types no name: it reads from the plan's map the members of a cue that are one name of a screen.
+
+**RED ON THIS HEAD ALONE, not mine to cure (MEASURED).** The sound's mirror: of seven files of tests/sound, 6 failed, 70 passed: `tests/sound/pairing.test.ts` 2, `tests/sound/callers.test.ts` 2, `tests/sound/ends.test.ts` 2 (three of them stood from O2601). The weapons' helper has asked the sound's owner for the mirror and joins it with this head under his ONE head; this head is handed to him, not to a list.
+
+**NOT DONE.** The whole of tests/sound (its rides) not run. Remap keys, the Resume panel and the save views of the plan's row have no key: no other piece starts there, so the piece that plays goes on (not measured in the game). S032 is no loop and has no ends.
+
 ## Dec 10, 2026, 5:09 AM MT: the reveal of a mount is paired only for a mount a land gives (O2601, asked by the weapons' helper on the lead's ruling pm179). THE DATA SET MOVES: `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5` to `e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67`.
 
 **Why.** STATED (the lead's pm179, as the keeper quotes it in OWED rev 240): "the line of app.mountWon mount_destrier struck from the pairing, a test that no mount outside WON is paired". The mount of the start is given by no land, the screen of the mount won is never shown for it, and its pair could never be sent.
