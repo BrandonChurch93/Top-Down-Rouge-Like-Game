@@ -16,6 +16,7 @@ import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edg
 import type { SafeRect, Side } from './edge-marker';
 import { GATE_MARKER, gateMarks } from './gate-marks';
 import { chevronsBeside } from './lane-entry';
+import { markerAside } from './marker-aside';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
 
@@ -72,13 +73,18 @@ function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, 
  * PICK (BALANCE-feel.md l.127 names the marks and no order among them): a gate's mark lies under the boss's
  * marker and over a chevron where they meet; a gate's mark that would lie over the boss's marker stands beside
  * it (besideMarker above); the app's `clearOfHud` moves each off the HUD as before. To undo: the order below.
+ * `settle`: how the page settles the boss's marker clear of the HUD (the app's `clearOfHud`), told so that the
+ * marker gives way to his own mark from where it will stand (`markerAside`); as handed where none is told.
  */
-export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number): LayoutElement[] {
+export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m): LayoutElement[] {
   const share = barShown ? undefined : row;
-  const marker = barShown ? bossMarker(form, state, lay) : null;
+  const bare = barShown ? bossMarker(form, state, lay) : null;
   const gates = gateMarks(form, state, lay, share);
-  if (marker === null) return [...entryChevrons(form, state, lay, share), ...gates];
+  if (bare === null) return [...entryChevrons(form, state, lay, share), ...gates];
   const safe = bossSafe(state.view, share);
+  // O1811: the lord's marker stands aside from the start of his own mark (floor reader 6's src/ui/marker-aside.ts);
+  // `settle` is where the page brings a marker clear of the HUD, so the marker is judged where it will stand.
+  const marker = markerAside(bare, state, lay, safe, settle) ?? bare;
   // O1371: a chevron on the lord's marker, or nearer it than the plan's inset, stands beside it along its own border (src/ui/lane-entry.ts `chevronsBeside`).
   return [...chevronsBeside(entryChevrons(form, state, lay, share), marker, state, lay, safe), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
 }

@@ -1063,7 +1063,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const barShown = screen.id === 'boss_bar';
       const row = hudRowShare(lay, pct);
       // The chevrons, the gates' marks and the boss's marker, in their order (src/ui/border-danger.ts; rows O877, O1372).
-      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row));
+      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row, (marker) => clearOfHud([marker], laid.elements, lay, state.view)[0]!));
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
