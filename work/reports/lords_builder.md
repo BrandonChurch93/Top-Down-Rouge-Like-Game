@@ -3,6 +3,94 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE LORDS' NINE ROWS that wait on nothing (the keeper's rev 240; the lead's ld5u of 4:45 AM MT, Dec 10): eight of them, branch agent/lords-nine
+
+Written 5:24 AM MT, Dec 10, 2026 (clock read). Over my Land 5 head 208142ca (a child of the third round's
+join 01ed7086; main is 817cc4b7 by `git ls-remote` at 5:00 AM MT). The ninth row, O2565 (the card), is the
+two commits above this section's, red then cure, with its own section above this one: THE SHA THIS SECTION
+IS COMMITTED IN MOVES NO RULE AND NO HASH (O397 reads the same measures by another road; the rest is tests
+and this report). No MANIFEST moved; no stored ride made anew.
+
+THE ROWS
+- O397, BUILT (RED 4ddb2dfd, cure b116902d). The six files the row names (numbers.ts, cards.ts, vane.ts,
+  warden.ts, baron.ts, pharaoh.ts of src/sim/boss/lords) read 55 measures by `measure(heading, field, unit,
+  place)`. They now read each by its card's key in the data's view of the lords' cards (views.lordNumbers,
+  src/data/views.ts; the keys' list pipeline/lord-numbers.where.tsv; held by tests/data/lord-numbers.test.ts,
+  the data builder's): numbers.ts `keyed(heading, key)` and `hasKey(heading, key)`. Each key was looked up
+  from the list by its card and its read (the field, the unit, the place), by a script, not by eye.
+  cards.ts `timesOf`: the open recovery is the card's key `open_s` where the card has it.
+  `measure` and `measureCount` stay in numbers.ts for the later lords' four files (sovereign.ts, monarch.ts,
+  queen.ts, archon.ts: the keeper's row O375, not this row; they hold 135 reads by `PLACE.` today, counted).
+  tests/sim/boss/lords/reads-by-name.test.ts (55 tests): the six files hold no call of `measure(` and no
+  `PLACE.`; every key they name is a key of its card in the view; the open recovery of every card that has
+  the key is the one the fight reads. RED on 4ddb2dfd: 6 failed, 49 passed. numbers.test.ts: its four reads
+  by place of V3, V4 and V6 are by key now (my own file).
+- O126, MY PICK STANDS, no code (RULE 24; my QUESTION 1 of Rev 24, below): a call is said once off the lord's
+  body (`hazard: -1`, class 'none') though its entry marks are hazards now. THE REASON: the events' contract
+  words a beat as one event a hazard that hurts; an entry mark hurts nobody (ENEMIES-lords.md l.41
+  "non-damaging", l.32), the sound's and the scene's pairings read the one beat off the body, and to say each
+  mark by its id would move those pairings for no thing a player sees or hears. HELD by
+  tests/sim/boss/lords/neutral-marks.test.ts l.104 (a calling card a test: V6, W4, G4), on main. To undo:
+  that test's clause and the three calls' beats.
+- O1289, CLOSED BY THE LEAD'S RULING, no code: "if no lock shows, O1289 closes for Phase 2 with the count of
+  rides and the word UNKNOWN whether such a lock can be reached there, and no further riders" (the lead,
+  10:11 PM MT, Dec 4, as LORD 36 below has it). Land 3: no lock in 34 rides of 34; UNKNOWN whether rule 6's
+  lock can be reached there. The riders are tests/sim/boss/lords/over-loop.test.ts (18 tests; on main, LORD
+  36 14a96d77 under 817cc4b7 by ancestry); green in this head's run of the folder.
+- O1374, LANDED, no code: LORD 39 `agent/lords-ipad` 11b6dbf4 is under main 817cc4b7 (MEASURED by ancestry).
+  The line: work/CAMERA.md l.76, under ruling 6. The test: tests/sim/boss/lords/ipad-lord-camera.test.ts (7
+  tests; green in this head's run of the folder). The still is named in LORD 39 below (the iPad, LA1.10,
+  tick 65415) and is in no folder of the repo; whether it reached the lead by mail is in no line I hold
+  now: UNKNOWN. The line's file and the test's are the same on this head as on main (git diff). What is left is the lead's: the matter put to
+  Brandon once with the two levers.
+- O1415, MEASURED: the edge markers of BALANCE-feel.md l.137 DO show on the upright phone when a lord is
+  beyond an edge. By tests on main, run on this head: (a) tests/sim/boss/lords/lord-marker-in-rectangle.test.ts
+  (17 tests; the four windows; its print for the upright phone: "2401 places, a marker at 597, over the
+  rectangle at 0"); (b) lord-ride-by-play.test.ts clause (2) "beyond", the short ride: "beyond: 596 steps, 596
+  with a marker (596 HUD-safe; left)"; (c) the same clause on the whole ride by play of the first lord's level
+  (LORD_RIDE=all, below): "beyond: 2283 steps, 2283 with a marker (2283 HUD-safe; left right), ticks 61261 to
+  89434". The first lord's level alone is ridden; lands 2 to 8 on the upright phone are NOT RIDDEN.
+- O1520, THE FOUR WHOLE RIDES RUN on this head's code; the rest MY PICK: NOT OWED (RULE 24). Of the builder's
+  list of what the file does not hold: the probe's two ticks are held since (the file's l.432, the upright
+  phone's phase I); `clearOfHud`, lands 2 to 8 and the text sizes other than the first stay not held. THE
+  REASON: the clauses the file holds are of the camera, the strip and the marker, which read the window and
+  the lord's block and nothing of a land; no order asks more ("asked by nobody", the row), and a whole ride a
+  land a window is some thirteen minutes of four. If a lord of another land is found out of clear view with
+  no marker, that is a fault and gets its own red test.
+- O1773, MY PICK STANDS AND IS HELD NOW (RULE 24): the head of A6 Hung Chain does NOT turn by the side the
+  rider is on. ENEMIES-lords.md l.533 names "the far edge" and no side; monarch.ts `hungChain` turns the head
+  with the state's growing angle on every lock. So `sweep.against.head` is kept by the contract with no
+  writer owed. NEW: tests/sim/boss/lords/head-turn.test.ts (18 tests; 197cc0d7): the rider on four sides of
+  the lord at the lock and on either side of him after it; the fan's word is 'sweep.head' on every tick; the
+  head grows from the fan's one side to the other; no file of src/sim/boss/lords writes the other word. THE
+  CONTROL (MEASURED, not committed): with the turn of `hungChain` set the other way, 8 failed, 10 passed.
+- O1925, MADE AND MAILED ON DEC 6; MY LINE TO THE KEEPER OF 12:43 AM MT, DEC 10 ("NOT DONE, a look") WAS
+  WRONG, said from memory. The look the lead ordered at 9:00 PM MT, Dec 6 is the section "THE LOOK of a
+  lord's strike that stays after its hit: V1 and F1 filmed through a hit" below (written 9:44 PM MT, Dec 6;
+  commit 9bc23826, under main 817cc4b7 by ancestry): "THE SIX SHEETS (mailed; ...)". The line the row reads
+  ("THE LOOK OWED ..., in work") is an older line of LORD 65's section under it. The six sheets still lie in
+  /tmp/scratch/look65/sheets on my machine and go to the lead again with this rev's mail. What is left is the
+  lead's look. Nothing is painted or generated anew.
+
+MEASURED (each run alone; times by the clock)
+- tests/sim/boss/lords whole and tests/data/lord-numbers.test.ts on b116902d, 4:53:15 to 4:55:48 AM MT: 101
+  files, 100 passed, 1 skipped (live-shape.measure.test.ts); 1576 tests, 1557 passed, 19 skipped, 0 failed;
+  149.82 s. head-turn.test.ts, added above it, alone on 197cc0d7: 18 passed.
+- tests/lands/la5 and tests/tools/skips.test.ts on 197cc0d7, 5:02:50 to 5:08:37 AM MT: 16 files passed; 394
+  tests, 392 passed, 2 expected fail, 0 failed; 342.66 s.
+- THE FOUR WHOLE RIDES BY PLAY on 197cc0d7 (`LORD_RIDE=all npx vitest run
+  tests/sim/boss/lords/lord-ride-by-play.test.ts`), 5:08:44 to 5:23:21 AM MT: 63 passed, 14 skipped, 0
+  failed; 872.44 s. Each window's ride ends "clear" with "steps off the boss's bar 0; faults none": wide
+  79815 steps, lock tick 60328, zoom at the lock 1.25; ipad 90295, 60906, 1.25; phoneUpright 90591, 60760,
+  1; phoneSideways 89660, 60610, 1.25.
+- tsc --noEmit on b116902d and on 197cc0d7: no error outside tests/world/effects (the sparse clone holds no
+  assets-src; those are not mine).
+NOT RUN: the whole npm test; the build; plan-values --check; tests/world; the rest of tests/sim and
+tests/lands; tests/capture/players-ride.test.ts (NOT PLAYED).
+PICKS in code: none new. Picks on rows, each with its reason above: O126, O1520, O1773 (and O1289 by the
+lead's own ruling). None in work/PICKS.md.
+DISK: 6,225 MB free at 5:23 AM MT.
+
 ## LORD 69: the second T55 head merged under my piece; the stored rides played (the lead's order of 11:33 PM MT)
 
 Written 11:45 PM MT, Dec 6 (clock read). NO CODE OF MINE MOVED. The merge: 66e0ebc15be07594a0f42d5a8b6c6f425b6831a1,
