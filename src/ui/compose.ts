@@ -609,11 +609,13 @@ function highlit(el: LayoutElement, plain: boolean): Highlit | null {
 
 /**
  * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
- * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
- * given. This will not change."). Its one home is src/ui/own-words.ts (G3's, typed there for the fit, dk/measure.py
- * l.1497; the lead's ruling of Dec 3, 2026, 12:29 PM MT: it stands typed until the data lays a row). It sets where
- * a word at its room's top or foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM
- * MT: at 1 a word at the top stood a tenth of its size high).
+ * (research/round7/compose/SCHEMA.md l.134 and l.270: the schema's default of `line_height`, "This will not
+ * change."). Its one home is src/ui/own-words.ts (G3's), which reads it from the data by name:
+ * `composeDefault('line_height')` of src/data, the view `composeDefaults` (work/OWED.md O654; held by
+ * tests/ui/line-height-by-name.test.ts). The lead's ruling of Dec 3, 2026, 12:29 PM MT let it stand typed there
+ * until the data laid a row; the row is laid and nothing types it now. It sets where a word at its room's top or
+ * foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM MT: at 1 a word at the top
+ * stood a tenth of its size high).
  */
 export { LINE_HEIGHT };
 

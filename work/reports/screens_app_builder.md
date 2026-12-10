@@ -1,3 +1,36 @@
+## THE HANDS' HEAD: THE LENT HANDS' FINISHED PIECES LAID OVER MAIN 817cc4b7, AND MY OWED LINES, RED FIRST (Dec 10, 2026, 2:44 AM MT, clock read; a record in the making, the hand-in's mail names the head)
+
+Line agent/screens-t62-hands, over my O1666 head 360d0f6d230b65eaffd83e71f8c6b77be943359b. By the lead's sa41 (1:54 AM): each hand built on its own line over main 817cc4b7, a failing test first, and handed me ONE head; I measure and lay.
+src/data/MANIFEST.json: moved by the merge of main alone (main's own), by no commit of mine or of a hand. Stored rides: the same. parts/PARTS.json and pipeline/PICTURE-MEMORY.tsv: made again by their own tools at the merge of main (c7c5430f), no number typed.
+
+### 1. MINE, red first
+- 568b3848 RED, 8fe02343 GREEN: `setScreenShake(pct)` on the app's Game (the capture's builder's ask of 2:00 AM) and `edgeCues()` (row O920, the elites' builder's five lines); tests/app/page-check.mjs asks both and the line of the Guide arrows is strict (O920 gap (a)). MEASURED `only=live`: 80 PASS 8 FAIL before, 88 PASS 0 FAIL after; tsc, build, hostcheck 0.
+- (a red of 8 failed), 0a3b4bd9: the two calls over floor reader 6's readers. `entryChevrons` asks `bossLaneEntry`; new src/ui/border-danger.ts `dangerOnBorder` (chevrons, gates' marks, the boss's marker on top) and src/app/game.ts asks it alone. PICK marked there: the order among the marks (BALANCE-feel.md l.127 names none). MEASURED: 6 files, 101 tests passed.
+- 12e25f35: tests/app/screen-stand-ins.test.ts under the tools builder's guard (met first on the joined tree).
+- dc3311ef: the words over LINE_HEIGHT in src/ui/compose.ts (the sample mapper's, a comment alone).
+
+### 2. THE HANDS' HEADS LAID, each a merge of its own, in this order
+| hand | head | rows | what moved |
+|---|---|---|---|
+| floor reader 5 | 09cd9dee | O2425 | src/app/review-door.ts, two tests |
+| floor reader 10 | 9c092984 | O2423 | src/ui/hud-top.ts (the data's reader of one bar), one test; `node tools/picks.mjs --check` goes 0 to 1 by it (his finding; work/PICKS.md is the lead's) |
+| sample mapper | 83b6fe8a | O2183, O654, O2184 | src/ui/compose.ts `cut`, own-words.ts l.52 and strip-words.ts `capsOnPlates` (the third helper's YES), three tests |
+| tools builder | 739327eb, ede2a08b | O884 (the guard), O1600 | tests alone: tests/ui/patience.test.ts and its kept list (19 files left, each named to its owner), element-line-rules, limits |
+| floor reader 6 | 4b32714a | O877, O1372 | new src/ui/lane-entry.ts, src/ui/gate-marks.ts, three tests; the gate's mark is a WORKING LOOK (the boss's marker with the kit's icon.gate), not finished before the look sample |
+| floor reader 9 | 8c2ba1a0 | O72 (a) | src/app/inputs/keyboard.ts, gamepad.ts, intents.ts, one test; J and L are in by GAME-PLAN-settings.md l.295 (a slip of my brief, set right) |
+| floor reader 7 | e350f1b0 | O2448, O1844 | src/ui/card-lines.ts, line-break.ts `broken`, compose.ts (the trial's closure), strip-words.ts and got-away-wide.test.ts (the third helper's YES); 2 composed files of 3,471 move (the got-away notice, upright phone, Text 125 and 150) |
+No merge met a conflict. NOT LAID: floor reader 9's e9b52e77 (the reds of O2223 and O495: their cures are lines of src/app/core.ts, held by the scaffold builder, to whom they went with my picks).
+
+### 3. MEASURED on the joined tree, my machine, each run alone and niced
+- npx tsc --noEmit 0 after every merge.
+- At 0a3b4bd9: 10 files, 79 tests passed (readers 5 and 10's, the sample mapper's, the tools builder's); npm run build 0; hostcheck PASS.
+- At fcc69c2e: 23 files, 257 tests passed (every hand's own tests and the files beside them); the guard 1 failed (my file, cured in 12e25f35), then 5 of 5 with tests/app/screen-stand-ins 6 of 6.
+- The picture ledger at the merge of main: peak 298.9 MB of 300 MB (main 297.1; my third head 292.9): 1.1 MB under the danger line.
+NOT RUN on this line yet: the quick list, the whole page check, the whole npm test; a gate's mark seen in the page.
+
+### 4. SLIPS OF MINE, said plainly
+Three mails of this stretch carried a time not read from the clock: to floor reader 6 "2:46 AM" (sent 2:33), to floor reader 9 and to the tools builder "2:31 AM (READ)" (the clock read 2:33 two minutes after). Nothing in them hangs on the time. The clock is read in the same command before each mail again.
+
 ## O1666, THE LATE MENU AFTER A SHORT RIDE: THE MENUS' BYTES ARE ASKED FIRST, THE LEVEL AFTER WHEN THEY HAVE COME. RED FIRST. (Dec 10, 2026, 2:16 AM MT, clock read)
 
 src/data/MANIFEST.json: NOT MOVED. Stored rides: NOT MOVED, none recorded (`git diff --name-only 4d2c51aa HEAD -- src/data/MANIFEST.json replays judged`: 0 lines). src/ui/layouts, src/data/ui, assets-src/ui-kit: NOT MOVED.
