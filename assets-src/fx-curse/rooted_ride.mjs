@@ -65,6 +65,8 @@ try {
   const covered = [];
   let steps = 0;
   let lastForm = null;
+  let lastHeld = null;
+  const carried = [];
   let died = null;
   const chests = [];
   while (state.run.end === null && steps < until) {
@@ -79,6 +81,10 @@ try {
     const slot = state.build.weapons.find((w) => w.item === weapon) ?? null;
     const form = slot ? `${slot.form}/${slot.rank}` : 'none';
     if (form !== lastForm) { forms.push({ step: steps, tick: state.clock.tick, form }); lastForm = form; }
+    // What the knight carries beside it, each time it changes: the picker of a cell where the starter is ALONE
+    // (assets-src/fx-arsenal/arsenal_moments.py) reads it; a cell cut later says what else is in it.
+    const held = state.build.weapons.map((w) => `${w.item}:${w.form}/${w.rank}`).join(' ');
+    if (held !== lastHeld) { carried.push({ step: steps, held }); lastHeld = held; }
     const rider = state.rider;
     const v = state.view;
     track.push([r5(rider.pos.x), r5(rider.pos.y), r5(v.x), r5(v.y), r5(v.w), r5(v.h)]);
@@ -95,7 +101,7 @@ try {
     const name = `${weapon}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}${set !== null ? `-set-${set}` : ''}`;
     mkdirSync(at(out), { recursive: true });
     if (set === null) writeFileSync(at(out, `${name}.json`), JSON.stringify(run.replay()));
-    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, set, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, chests, build: { weapons: state.build.weapons.map((w) => ({ item: w.item, form: w.form, rank: w.rank })), relics: state.build.relics.map((r) => ({ item: r.item, rank: r.rank })) }, track, covered, lines }));
+    writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, weapon, set, until: Number.isFinite(until) ? until : null, steps, end: state.run.end, forms, carried, chests, build: { weapons: state.build.weapons.map((w) => ({ item: w.item, form: w.form, rank: w.rank })), relics: state.build.relics.map((r) => ({ item: r.item, rank: r.rank })) }, track, covered, lines }));
     console.log(`rooted ride: ${weapon} ${level} ${windowName}: ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape; chests collected ${chests.filter((c) => c.type === 'chestCollected').length}, relics at the end ${state.build.relics.map((r) => `${r.item}/${r.rank}`).join(' ') || 'none'}`);
   }
 } finally {
