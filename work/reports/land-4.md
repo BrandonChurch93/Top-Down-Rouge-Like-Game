@@ -4,6 +4,79 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 5:19 PM (clock read) MT: the differences carried as expected fails (the lead's R47, R53); D2 cured; D5 new; mail 2
+
+THE RULES. R47 (the lead's pr8, his clock 3:42 PM): "a land head rides a round only green. Each difference is an
+expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is): what it holds, in the form Land 2
+wrote; each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure; lifts:
+the row of the keeper), and node tools/skips.mjs --check exit 0 is named in the mail. The owner of the cure takes
+mark and row out in the sha of the cure." R53 (his pr10, his clock 4:26 PM): "The join never holds a mark beside
+its cure. The riders 6b83ebfc ... is TAKEN for B2. If your head holds an expected fail whose cure it is, merge it
+under your line and take mark and row out in the same sha." These change my pick P4 in that one thing; P5 and
+P6 stand ("yours").
+
+WHAT THE HEAD HOLDS over mail 1's 3789b715
+- D1, tests/lands/la4/lessons-order.test.ts: the level whose entry is "Flier, Summoner" is the expected fail;
+  the other levels of two lessons stay plain tests; one plain test more holds that the entry D1 names stands in
+  the plan's table of this land (so the expected fail cannot go missing without a red). Row O2359, owner
+  enemies_builder.
+- D2, tests/lands/la4/riders-loan.test.ts: CURED. The riders builder's 6b83ebfc776b1153c629f098d7b5b259f7ceba24
+  (agent/riders-t62, over his 80837e56; fetched by its full sha at 6,149 MB free; "riderStart lays
+  RunStart.loan by loanAt as src/app/core.ts does") is merged under the land's line (merge dacda3ba8); the
+  clause is a plain test again and holds no row (the keeper's O2357). THE TABLE tests/lands/la4/rides/LA4.3.md
+  WAS RIDDEN BEFORE THE CURE, by a knight without the lent Cinder Hatchets: NOT RIDDEN AGAIN on this head
+  (said, not measured: with the loan its none and all lines may read otherwise; the clause of the loan itself is
+  held green by the test).
+- D3, tests/lands/la4/giants-ridges.test.ts: one expected fail a giant (two tests, one place in the code). Row
+  O2378, owner sandbox_prober (the cure is mine, in ridges.ts by the lords builder's loan).
+- D4, tests/lands/la4/sandkhan-outriders.test.ts: the Outriders' test is the expected fail; the guards' test
+  stays plain. Row O2379, owner sandbox_prober (my warlord-la4.ts, once the seam of warlord.ts names a land
+  card's helpers).
+- D5 NEW, tests/lands/la4/sunarcher-mirrors.test.ts: the two sun-mirrors of the Jackal Sun-Archer say no word to
+  the field. THE CONTRACT: src/sim/contract/types.ts T49 (l.1848 to l.1859 on main 988badfc): "'stake',
+  'mirror', the Marksman's lands' (marksman-la2, marksman-la4)"; the plan: boss-cards/LA4-scorched-wastes.md
+  l.70. BUILT: src/sim/boss/marksman-la4.ts l.151, `stand`, asks field.raise with no `what`, so the scene gets
+  a nameless solid. Found by the team of Land 2 (READ by them, their own D5 is the stake's). Two tests: the
+  mirrors stand as the boss's barriers (plain, holds); each says 'mirror' (the expected fail). Row O2431,
+  owner sandbox_prober (the cure is mine, in marksman-la4.ts, over the boss builder's round B head).
+- tests/tools/skips.list.ts (BY THE LEAD'S ORDER, the one file outside my folder): 4 rows and a note.
+- NO EXPECT IS MOVED OR LOOSENED: each expected fail asserts what the plan asks and fails for its own reason.
+
+MEASURED on this head
+- `nice -n 15 npx vitest run tests/lands/la4 tests/tools/skips.test.ts tests/bots`, 5:12:58 to 5:18:09 PM,
+  alone: EXIT 0: 43 files, 448 passed, 0 failed, 5 expected fail (D1 one, D3 two, D4 one, D5 one). Each expected
+  fail fails for its own reason, read in the run's own lines: D3 "20 ends of its inherited attack said to the
+  land's rules, 0 Sand Ridges told for its body"; D4 "call 1 Outriders [Sand Skitterer, Jackal Raider] ... call
+  2 Outriders [Jackal Raider, Sandstone Golem]"; D5 "2 mirrors kept by the signature, 2 of them barriers of the
+  field; they say [undefined, undefined]" (on LA4.3). D2's clause is green as a plain test.
+- `node tools/skips.mjs --check`: EXIT 0, 5:18 PM: "tests/ holds 142 places ... the kept list holds 142 rows ...
+  PASS: the kept list holds every one, and every row of it stands in the code".
+- `nice -n 15 npx tsc --noEmit -p .`: EXIT 0, 5:18:41 to 5:19:15 PM, with `assets-src/**/*.json` checked out (the
+  75 lines of mail 1 were my checkout's want of them, not the head's).
+- NOT RUN on this head: whole `npm test`; `node tools/build.mjs`; any bot ride (the ten tables are those of mail
+  1, ridden on 3789b715's code with the riders' 80837e56).
+
+THE LINES TO THE OWNERS (one a difference, with this head's sha)
+- D1 to /root/enemies_builder (the director). His word of 3:25 PM: the order of level 4's two new roles, all
+  eight lands, waits for the data's view on main.
+- D2: none owed; the riders builder cured it before my line reached him (his mail of 4:00 PM). Owed to him
+  still, a correction: my first mail to him today was stamped "1:58 PM" with no read of the clock; it went at
+  about 1:53 PM.
+- D3: the cure is mine by the lords builder's loan; one line to him when the cure's sha stands.
+- D4 to /root/boss_roles_builder (the seam of src/sim/boss/warlord.ts); the keeper's word of 5:09 PM: he holds no
+  line of mine yet and the row waits on it.
+- D5: the cure is mine; a word of thanks owed to the team of Land 2.
+
+PICKS (mine)
+- P7. D2's cure is taken by a merge of the riders builder's sha under my line and the mark taken out in my own
+  sha, since he had not read my test. Reason: R53, "the join never holds a mark beside its cure".
+- P8. D5 is asked by the contract's own list (T49) and the card's l.70, not by a plan line that names the word:
+  the plan names no word for the scene. Reason: T49 is the lead's yes of Dec 5, 11:11 AM, and names
+  marksman-la4 for 'mirror'.
+
+A FAULT OF MINE, said: my rows mail to the keeper was stamped "3:56 PM (clock read 3:55)" with no read of the
+clock; by this machine it went between 3:38:47 and 3:48:41 PM. Corrected to him at 4:47 PM.
+
 ## Dec 9, 2026, 3:33 PM (clock read) MT: the rides of the land, the differences, and what each part needs
 
 The head of `agent/land-4` that holds this section (its full sha is in the mail) holds what it says. `src/data/MANIFEST.json` is NOT moved; no
