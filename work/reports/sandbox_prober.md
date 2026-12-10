@@ -2,6 +2,33 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 4:13 AM (clock read) MT: pr30 (4): a MERGE after the cure, measured in a scratch clone: after the second making it fetches what the same merge fetches with no cure, and one old file more
+
+THE LEAD'S pr30 of 4:10 AM, (4): "NOT MEASURED stays said: a merge after the cure; measure one on scratch when you
+have a quiet quarter hour". Also ruled there: the terms of pr29 pass to the second making as they stand; the first
+script is run by no seat; a heavy seat narrows first only by its own word on what it needs, and no seat that rides
+a whole build or a whole test list narrows without the lead's word; the first use is the keeper's, between two revs
+(the steps mailed to him at 4:11 AM). NOTHING OF THE GAME IS TOUCHED; this record alone.
+
+THE SCRATCH (MEASURED 4:11 to 4:13 AM): a fresh blobless clone of origin, sparse lines /src/ /kit/ /config/ /tools/
+/public/; the last main before Dec 3 (573aad23) checked out, then a local line scratch/m on the last main before
+Dec 8 (1835652e) with one commit of one small file, never pushed: 5 packs, objects 131,522 KB, 5,474 files checked
+out; main 817cc4b7 differs from 1835652e in 648 files under those lines. Three copies; in each ONE plain
+`git merge --no-edit origin/main`, traced by GIT_TRACE2_EVENT, the objects of each fetch read from its index-pack line.
+| the run | objects before the merge | what the merge fetched | objects after | the merge |
+|---|---|---|---|---|
+| M0. no cure | 131,522 KB | one fetch of 543 objects | 205,034 KB | exit 0, 3.6 s, status clean, two parents |
+| M1. THE FIRST SCRIPT | 21,129 KB | 543 objects, AND 5,107 objects (the rest of the checkout), and 1 | 129,442 KB | exit 0, 5.6 s, clean, two parents |
+| M2. THE SECOND MAKING ("HELD IN THE NEW PACK: 5459 files' content, 103 MB") | 127,473 KB | 543 objects and 1 | 201,058 KB | exit 0, 3.2 s, clean, two parents |
+So a merge asks as a commit does (the source said so; now MEASURED): after the first script it takes the whole
+checkout back; after the second making it fetches the new content of the files the other line changed, which the
+merge with no cure fetches too, and here one object more (an old version the merge read and the cure had let go;
+which file, NOT READ). The win of the second making was 3 MB in this scratch (the two old mains differ little under
+these lines): the run measures the merge, not the win.
+
+NOT MEASURED: a merge with a conflict after the cure; a cherry-pick, a stash, a rebase (never run here by rule);
+the second making on another seat (the keeper's run is asked).
+
 ## Dec 10, 2026, 4:05 AM (clock read) MT: row O1927, pr24 (1): the five checks of the page run on the tree of main 817cc4b7, all exit 0: the stand-in check, the lost-context check, the page check, the draw cost, the played ride without its writing
 
 THE LEAD'S pr24 (1) of 1:53 AM: "your row that waits on nothing by the keepers rev 235 ... by your own pick". PICK
@@ -120,7 +147,7 @@ in the clone, the last lines mailed to me):
 NOT MEASURED, NOT DONE: the second making on another seat's clone; a clone with a multi-pack-index (it stops); the
 case "no room" on a clone of hundreds of packs (in the scratch clone of 7 packs it won nothing; how the checked-out
 content is spread over 316 packs is UNKNOWN); a merge after the cure (the source says it asks as a commit does;
-NOT RUN); the loose objects (the lead's pr29: they stay as they are until a cure is proven; NOT STARTED).
+NOT RUN then; MEASURED since, the entry above); the loose objects (the lead's pr29: they stay as they are until a cure is proven; NOT STARTED).
 
 TWO TIMES TYPED UNREAD (my slip, again): my mails headed "3:33 AM" (to the floors builder) and "3:35 AM" (to the
 tools builder and the lead) were sent about 3:30 to 3:31 AM by the clock; the heads were typed, not read.
