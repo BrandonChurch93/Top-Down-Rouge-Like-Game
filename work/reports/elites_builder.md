@@ -2,6 +2,21 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 73: the one elite's name typed in play.ts held to the plan's sentence in the data; the Rally ruled NOT BOUND (10:29 AM MT, Dec 10, 2026)
+
+STATE: the one elite's name typed in my own play.ts (`ON_COOLDOWN`, l.1792; a side line of the keeper's row O2704, found by the data's builder) is now held to the plan's sentence in the data by a test of my folder. A hold, not a red: as built the hand agrees with the plan. The typed name stays until the data's view names when a band is kept; asked of the pipeline's builder in one line at 10:24 AM, not waited on. No file of src is changed.
+
+- RULED by the lead, el23 of 10:26 AM (STATED): "YES, NOT BOUND stands for the Captains Rally"; "The head goes in the list of the round after: name it to the landing builder in one line"; "NOT HELD stays with you as rows through the keeper (the Captain off the screen above the top; how often)".
+- The typed name: `const ON_COOLDOWN: readonly string[] = ['Houndmaster']` for "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (game-plan/ENEMIES-elites.md l.67). READ: views.eliteBodies gives a band's two numbers (and `retreatInside_L` where the plan names it) and no word of when the band is kept, so the hand cannot read it by name; the Class words stand in src/data/enemy-cards.json in the plan's own words. My reads.ts says of itself "none by the card's words", so I did not make the hand read the sentence: the word belongs in the view.
+- The test: tests/sim/enemies/elites/band-on-cooldown.test.ts. No elite's name is typed in it. Of every elite the data gives a band (five, found by `eliteBand`), the Class words either keep the band "on cooldown" or do not, and the hand acts so on one tick with every move ready, no card let to start and the rider inside the band: 'free' for the cooldown's elite, 'busy' for each other.
+- MEASURED, the file alone, niced, 10:24:06 to 10:24:09 AM: 1 file, 6 passed.
+- THAT EACH SIDE FAILS FOR ITS OWN REASON, MEASURED 10:24:09 to 10:24:14 AM, the typed list changed in my checkout for one run each, committed nowhere, put back by `git checkout --` and compared equal to a kept copy: the list emptied: 1 failed, 5 passed ("Houndmaster ... expected 'busy' to be 'free'"); a second name added: 1 failed, 5 passed ("Elder Briar Witch ... expected 'free' to be 'busy'").
+- MEASURED on this tree, niced, alone, 10:24:38 to 10:28:44 AM, tests/sim/enemies/elites with tests/engine-math.test.ts (the lead's el11): 68 files passed, 2,869 tests passed, 0 failed, 1 skipped. tsc --noEmit exit 0 and node tools/skips.mjs --check exit 0, after the run. NOT RUN on this tree: tests/lands/la2 (green at 1956ca34 before it, 10:01:55 to 10:19:35 AM; no file of src moved since), the whole npm test, the build.
+- TWO FAULTS OF MY FIRST WRITING, neither committed: (1) the first run, 10:23:41 to 10:23:44 AM, was red for a wrong reason, 2 failed of 6: I asked for the one sentence that names `RitualBand`, and the Sun-Priestess's Class words name her band by its numbers alone ("Holds 2.80 to 4.60 L range while staying near her planted standard", l.265); the whole field is read now. (2) tsc was red once (the bed's `says` may be null; the reader's type said string): mended in the type alone, while the folder's run was under way; the test's code did not move.
+- NOT DONE: the swap of the typed name for a read (waits on the view's word); the two rows the lead leaves with me through the keeper (a Captain off the screen above the top; how often a Rally begins under the strip).
+
+Free disk 7,334 MB at the run's end.
+
 ## ELITES 72: O2014's failing test, ruled to bind; O1035, the Captain's Rally under the strip held as built in the real module (10:20 AM MT, Dec 10, 2026)
 
 STATE: the keeper's pairing to the enemies' builder (O2704, O1035, O2014; the lead's el20: "after the keys") is worked through. O2014 has its failing test, alone, red by design, on a branch of its own. O1035 has a test of the real hand in my own folder: it holds the thing AS BUILT (not bound) and is green; my pick for the lead is in its head. No file of src is changed by either.
