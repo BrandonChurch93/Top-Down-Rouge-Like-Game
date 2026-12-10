@@ -1655,8 +1655,8 @@ export function ownList<T extends Json>(own: JsonObject, name: string): T[] {
 
 export type { SettingName };
 
-// THE BUILD'S GAIN OF A SHOT IN FLIGHT (HitOptions.gain; BALANCE-build.md l.30, "Active projectile hit, speed and sha
-// pe values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b).
+// THE BUILD'S GAIN OF A SHOT IN FLIGHT (HitOptions.gain; BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b).
 // A weapon whose shot is in flight (a shape it lists with the contract's `flight`: longbow.ts,
 // cinder_hatchets.ts, rime_glaive.ts, rune_stones.ts, the_wild_hunt.ts) writes the build's gain of Damage into
 // the shot's record on the tick it leaves and hands it to `hit` as `gain`; `hit` then multiplies the row's hit

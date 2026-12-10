@@ -131,8 +131,8 @@ export const longbow: WeaponDef = {
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
 
-// THE VALUES AN ARROW TAKES AT ITS RELEASE (BALANCE-build.md l.30, "Active projectile hit, speed and sha
-// pe values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of an arrow
+// THE VALUES AN ARROW TAKES AT ITS RELEASE (BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of an arrow
 // holds, from the tick it leaves: `damage`, the row's hit; `gain`, the build's gain of Damage (frame.ts,
 // HitOptions.gain); `big`, the row's bonus on a big target (0 where the row has none); `chill`, the row's Chill
 // stacks (0: none); `freeze`, whether the row freezes; `step`,

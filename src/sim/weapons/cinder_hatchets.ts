@@ -156,8 +156,8 @@ export const cinderHatchets: WeaponDef = {
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
 };
 
-// THE VALUES A HATCHET TAKES AT ITS THROW (BALANCE-build.md l.30, "Active projectile hit, speed and sha
-// pe values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of a hatchet
+// THE VALUES A HATCHET TAKES AT ITS THROW (BALANCE-build.md l.30, "Active projectile hit, speed and
+// shape values snapshot at launch"; the lead's ruling of Dec 9, 2026, 6:26 PM MT, on the weapons builder's finding F-b). The record of a hatchet
 // holds, from the tick it leaves: `damage`, the row's hit; `gain`, the build's gain of Damage (frame.ts,
 // HitOptions.gain); `burn`, whether the row lays Burn; `step`,
 // its way a tick (the build's Projectile speed); `radius`, its size (the build's Area); `burst`, the row's share
