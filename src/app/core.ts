@@ -3,6 +3,7 @@
 // and the headless checks drive it as it is.
 import { frameStallPauseS } from '../data/index';
 import { boughtOf } from './bought';
+import { CODE_DEED, CODE_SCREEN, codeRead, laidIn } from './code-in';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
@@ -44,6 +45,7 @@ import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
 import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
+import type { ImportView } from '../ui/binders/import_save';
 import type { SettingsView } from '../ui/binders/settings';
 import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
@@ -1353,6 +1355,19 @@ export function createCore(options: CoreOptions): Core {
       store.setHasSave(false);
       return true;
     }
+    if (deed.type === CODE_DEED.confirm) {
+      // IMPORT, on the preview (exact-rules l.133, H8: "Confirm replaces atomically, returns to Title and
+      // preserves no unfinished local ride"): the save reads the code again and replaces the profile by it; the
+      // account is the code's at once. A page with no save and a page that reads only import nothing (l.129, H6).
+      if (saves === null || readsOnly() || !saves.previewCode(String(deed.code)).ok) return false;
+      void saves.confirmImport(String(deed.code));
+      // The account's settings are the code's; the device's stay. The lessons this page showed out were the
+      // old profile's, and the Title is the new profile's by its own rides.
+      savedSettings?.reread();
+      seenLessons.clear();
+      store.setHasSave(false);
+      return true;
+    }
     if (deed.type === KEPT_RIDE.discard) {
       // DISCARD RUN, confirmed (exact-rules l.135, H9: "a deliberate discard with no invented run value"): the
       // ride goes from the store, and nothing is paid. A page that reads only discards nothing (l.129, H6).
@@ -1438,6 +1453,15 @@ export function createCore(options: CoreOptions): Core {
           heard.deed(step.deed);
           shown(showing, 'ending');
           return toMap(null);
+        }
+        // CONTINUE of Import Save (SCREENS-menus.md l.547: "`CONTINUE` checks the code: a bad code stays on the
+        // entry view with its line under the box and changes nothing; a good one opens the preview"): the save
+        // reads the code, and nothing is changed. Where there is no save, or the page reads only, none is read.
+        if (step.deed.type === CODE_DEED.preview) {
+          if (saves === null || readsOnly()) return 'none';
+          if (!stand(id, road, codeRead(step.view as ImportView, saves.previewCode(String(step.deed.code))), menu.moment)) return 'none';
+          heard.deed(step.deed);
+          return 'screen';
         }
         if (!done(step.deed)) return 'none';
         heard.deed(step.deed);
@@ -2624,7 +2648,12 @@ export function createCore(options: CoreOptions): Core {
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     bindings: () => handed(),
-    paste: () => false,
+    paste(text) {
+      if (halted || fixed !== null || landAsked || wanted !== null || sim !== null || menu.id !== CODE_SCREEN) return false;
+      const road = roads[menu.id]!;
+      const next = laidIn((menuView ?? seen(menu.id, road, undefined)) as ImportView, text);
+      return next !== null && stand(menu.id, road, next, menu.moment);
+    },
     heard(key) {
       if (halted || fixed !== null || landAsked || wanted !== null || (sim !== null && !aside)) return 'none';
       const road = roads[menu.id];

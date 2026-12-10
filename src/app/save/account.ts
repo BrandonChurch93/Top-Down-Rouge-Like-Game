@@ -518,6 +518,8 @@ export interface Preview {
   version: number;
   lands: number;
   clears: number;
+  /** The levels cleared in each land that has one, by the land's code (SCREENS-menus.md l.547: the preview names the furthest open land and its clears). */
+  cleared: Record<string, number>;
   gold: number;
   mounts: string[];
   weapons: string[];
@@ -529,6 +531,7 @@ export function previewOf(account: Account): Preview {
     version: account.account_schema_version,
     lands: lists.filter((l) => l.length > 0).length,
     clears: lists.reduce((n, l) => n + l.length, 0),
+    cleared: Object.fromEntries(Object.entries(account.clears).filter(([, l]) => l.length > 0).map(([land, l]) => [land, l.length])),
     gold: account.gold,
     mounts: [...account.unlocks.mounts],
     weapons: [...account.unlocks.weapons],
