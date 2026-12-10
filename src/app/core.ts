@@ -6,7 +6,7 @@ import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
+import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
@@ -70,7 +70,7 @@ import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/result
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
-import { landCode } from './save/index';
+import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
@@ -707,6 +707,8 @@ export function createCore(options: CoreOptions): Core {
 
   /** Whether the first chest's lesson stood on the step before (`chestLessonStep`). */
   let chestLessonStood = false;
+  /** The ride's true kills by the body killed, as the rules told them (`slay`); a ride taken up begins with its record's. */
+  let slain: Record<string, number> = {};
   /**
    * After a step: the first chest's lesson (kit/addenda/030, rule 13: "`run.teach.first_chest` stands through
    * the moving moments of the first chest, where Skip is"). The binder lays its plate wherever
@@ -835,6 +837,7 @@ export function createCore(options: CoreOptions): Core {
     sinceEnd = null;
     riseSteps = null;
     chestLessonStood = false;
+    slain = {};
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -1026,6 +1029,8 @@ export function createCore(options: CoreOptions): Core {
     try { taken = resumeSim(read.state, modules(), { data }); } catch { return; }
     const { start, seed, capRow } = read.state.meta;
     begin(start, seed, capRow.name, undefined, taken);
+    // The kills of before the ride was left (OWED O354): the count its record holds.
+    slain = { ...read.tallies.slain };
     if (packs !== null) packThings = packs.runStarts();
     ours = true;
     steering = { x: 0, y: 0 };
@@ -1051,7 +1056,8 @@ export function createCore(options: CoreOptions): Core {
     const state = ended.state;
     ended.step([...(state.run.pause === null ? [{ type: PAUSED } as InputBody] : []), { type: 'prompt', prompt: 'endRun', answer: 'ask' }, { type: 'prompt', prompt: 'endRun', answer: 'confirm' }]);
     if (state.run.end === null) return null;
-    void saves.settle(settlementOf(state, state.run.end));
+    // Its tallies with it (OWED O354; l.101, G5, "on every terminal route"): the kills its record counted.
+    void saves.settle(settlementOf(state, state.run.end, read.tallies));
     return saves.account().receipts[read.runId]?.gold ?? null;
   }
   /**
@@ -2074,6 +2080,7 @@ export function createCore(options: CoreOptions): Core {
     deaf.stepped(stood, state.run.pause !== null && state.run.end === null);
     // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
     earnDoors(report.events, stages);
+    slay(report.events);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -2313,6 +2320,23 @@ export function createCore(options: CoreOptions): Core {
     void saves.changeAccount((draft) => { draft.doors.push(...won); });
   }
 
+  /**
+   * THE RIDE'S TRUE KILLS, BY BODY (OWED O354; l.99, G4: "Enemy types recorded in the Bestiary add one slain
+   * count per true kill"; "Boss helper deaths count ... not lifetime kills, Bestiary"). The rules' state holds
+   * no kill by body, so they are counted here from the events of each step, by the contract's one word of what
+   * a leaving is (`killKind`); a body the Bestiary does not record is not counted. The count is settled with
+   * the ride (src/app/settle.ts). At a step whose events tell a checkpoint the save is told the count as it
+   * stands, before that checkpoint is written, so the record's count is its state's (l.121, H2) and a ride
+   * taken up again begins with it (`takeUp`). NOT DONE, no line asks it: a page with no save tallies nothing.
+   */
+  function slay(events: readonly SimEvent[]): void {
+    for (const event of events) {
+      if (event.type !== 'enemyKilled' || killKind(event) !== 'kill' || !knownIds().bestiary.has(event.body)) continue;
+      slain[event.body] = (slain[event.body] ?? 0) + 1;
+    }
+    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain });
+  }
+
   function away(): { state: State; why: string } | null {
     // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
     if (halted) return null;
@@ -2376,7 +2400,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    const end = settlementOf(state, state.run.end);
+    const end = settlementOf(state, state.run.end, { slain });
     settledRun = null;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });

@@ -114,7 +114,7 @@ import type { SaveRules } from './numbers';
 import { keysOf, nameOfKey, placesOf, slot } from './record';
 import type { Kept, Placed, Slot } from './record';
 import { readRun, runBody, runIdIn, runIdOf } from './run-save';
-import type { RunRead } from './run-save';
+import type { RideTallies, RunRead } from './run-save';
 import { initialSettings, settingRules, settingsFault } from './setting-rules';
 import type { SettingValue } from './setting-rules';
 
@@ -236,6 +236,13 @@ export interface Saves {
   rides(): number;
   /** A ride begins: count it, name it, and keep its first state before play unfreezes (I1). */
   beginRun(state: State): Promise<Saved & { runId: string }>;
+  /**
+   * What the page counted of the ride under way beside the rules' state (OWED O354; ./run-save, `RideTallies`),
+   * as it stands with the state the page hands next: every write of the ride from now on carries it, and the
+   * ride read back (`run`) hands it again. It is copied here; told for no ride, it is kept for none. A ride
+   * begun, settled or discarded holds no count; a ride read from the store holds its record's until told another.
+   */
+  counted(tallies: RideTallies): void;
   /** Keep the rules' state of a checkpoint (the rules' Sim.saved()), with the reason the rules gave. */
   checkpoint(state: State, why: string): Promise<Saved>;
   /**
@@ -725,6 +732,8 @@ export function createSaves(options: SavesOptions): Saves {
   let accountDirty = false;
   let runPending: string | null = null;
   let runClearPending = false;
+  /** What the page counted of the ride under way (`counted`); undefined where it told none. */
+  let tallies: RideTallies | undefined;
   /** Keys under this page's name that hold a record of another ride than the account's: removed with the next commit (addendum 015, rule 8). */
   let runStrays: string[] = [];
   let devicePending = false;
@@ -970,6 +979,7 @@ export function createSaves(options: SavesOptions): Saves {
     account = newAccount(rules);
     device = initialSettings(false);
     activeRun = null;
+    tallies = undefined;
     run = { kind: 'none' };
     held = false;
     unread = undefined;
@@ -1033,6 +1043,8 @@ export function createSaves(options: SavesOptions): Saves {
           // record of another ride is passed over and removed.
           run = ride.kept === null ? { kind: 'corrupt', why: 'the ride\'s record does not read whole' } : readRun(ride.kept.body, rules);
           runStrays = ride.strays;
+          // The count the record holds is the ride's until the page tells another (`counted`).
+          if (run.kind === 'ready') tallies = run.tallies;
         }
       }
     } catch {
@@ -1150,6 +1162,7 @@ export function createSaves(options: SavesOptions): Saves {
   function replaceProfile(next: Account): void {
     account = next;
     activeRun = null;
+    tallies = undefined;
     lastRun = null;
     run = { kind: 'none' };
     held = false;
@@ -1224,22 +1237,28 @@ export function createSaves(options: SavesOptions): Saves {
       account = { ...account, rides: begun + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
       accountDirty = true;
+      tallies = undefined;
       runPending = runBody(runId, 'rideStart', state, rules);
       runClearPending = false;
       run = { kind: 'none' };
       return queued(async () => ({ ...(await commitAll()), runId }));
     },
 
+    counted(told) {
+      if (activeRun === null || refuses()) return;
+      tallies = { slain: { ...told.slain } };
+    },
+
     checkpoint(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       // The text is made now: the state given may move on before a slow store answers.
-      runPending = runBody(activeRun, why, state, rules);
+      runPending = runBody(activeRun, why, state, rules, tallies);
       return queued(commitAll);
     },
 
     leave(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
-      const body = runBody(activeRun, why, state, rules);
+      const body = runBody(activeRun, why, state, rules, tallies);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
       // not that: it is written here, now.)
@@ -1279,6 +1298,7 @@ export function createSaves(options: SavesOptions): Saves {
     discardRun() {
       if (refuses()) return Promise.resolve({ saved: false });
       activeRun = null;
+      tallies = undefined;
       run = { kind: 'none' };
       accountDirty = true;
       runPending = null;
@@ -1303,6 +1323,7 @@ export function createSaves(options: SavesOptions): Saves {
       mustBeAccount(draft);
       account = draft;
       activeRun = null;
+      tallies = undefined;
       lastRun = runId;
       run = { kind: 'none' };
       accountDirty = true;

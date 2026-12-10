@@ -3,6 +3,15 @@
 // reads nothing of it but the seed and the data set it was made on. The wrapper beside it carries the
 // run's version marker (H9: "Store separate version markers"), so that the state's hash and the committed
 // replays do not move.
+//
+// THE PAGE'S COUNT OF THE RIDE (OWED O354; l.99, G4: "Enemy types recorded in the Bestiary add one slain count
+// per true kill"; l.125, H4). The rules' state holds no kill by body (src/sim/contract/types.ts, `Stats`), and
+// the contract is frozen; what the page counted of the ride beside the state (`RideTallies`) rides in the
+// wrapper under `tallies`, so a ride taken up again settles with the kills of before. PICK (H9 l.135, and no
+// line names this key): the key is written only where something is counted and a record without it reads as a
+// ride with no count, so the records of before this key read whole and `run_schema_version` does not move (it
+// is the plan's number, GAME-PLAN-settings.md l.333). To undo: a version of the run and a migrator that adds
+// the key.
 import { DATA_SET_HASH } from '../../data/index';
 import type { State } from '../../sim/contract/index';
 import { versionOf } from './account';
@@ -20,14 +29,38 @@ import type { SaveRules } from './numbers';
  */
 export type RunRead =
   | { kind: 'none' }
-  | { kind: 'ready'; runId: string; why: string; state: State }
+  | { kind: 'ready'; runId: string; why: string; state: State; tallies: RideTallies }
   | { kind: 'newer' | 'corrupt' | 'otherData'; why: string };
 
 export { rideOf, runIdOf } from './run-id';
 
+/**
+ * What the page counted of a ride beside the rules' state. `slain`: the true kills, by the body killed (the
+ * ids the Bestiary names), each a whole count of one or more; a body not killed has no key.
+ */
+export interface RideTallies { slain: Record<string, number> }
+
+/** A ride's count with nothing in it. */
+export const noTallies = (): RideTallies => ({ slain: {} });
+
+/** The count as its own copy, or null where it is no table of whole counts of one or more. */
+function talliesOf(value: Json | undefined): RideTallies | null {
+  if (value === undefined) return noTallies();
+  if (!isObject(value)) return null;
+  const slain = value['slain'];
+  if (!isObject(slain)) return null;
+  const read: Record<string, number> = {};
+  for (const [body, count] of Object.entries(slain)) {
+    if (typeof count !== 'number' || !Number.isInteger(count) || count <= 0) return null;
+    read[body] = count;
+  }
+  return { slain: read };
+}
+
 /** The run's record body. The state is written as it stands (the rules' own order of keys). */
-export function runBody(runId: string, why: string, state: State, rules: SaveRules): string {
-  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, state });
+export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies): string {
+  const counted = tallies !== undefined && Object.keys(tallies.slain).length > 0;
+  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain } } : {}), state });
 }
 
 /** The id a record body names, when it can be read at all. */
@@ -54,5 +87,7 @@ export function readRun(body: string, rules: SaveRules): RunRead {
   const state = o['state'];
   if (typeof o['run_id'] !== 'string' || typeof o['why'] !== 'string' || !isObject(state) || !isObject(state['meta'])) return { kind: 'corrupt', why: 'the ride lacks its id or its state' };
   if (o['data'] !== DATA_SET_HASH || state['meta']['dataHash'] !== DATA_SET_HASH) return { kind: 'otherData', why: `the ride was made on the data set ${String(o['data'])}; the data set here is ${DATA_SET_HASH}` };
-  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State };
+  const tallies = talliesOf(o['tallies']);
+  if (tallies === null) return { kind: 'corrupt', why: 'the ride\'s count of its kills is no table of whole counts' };
+  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State, tallies };
 }

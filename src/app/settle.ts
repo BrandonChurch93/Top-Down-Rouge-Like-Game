@@ -16,18 +16,38 @@
 // gives the last lord none to open (src/sim/boss/lords/numbers.ts, `lordSection`: `opensLand` null). So his
 // first Clear is owed with its ending, and the road that shows it is the core's (src/app/core.ts, `ending`).
 //
-// NOT DONE here, each owed with the screens that show it: the tallies (the Bestiary's counts, the records,
-// the deeds), the doors of Main earned, the NEW badge of a mount won (`fresh`: no screen takes a mount out
-// of it yet).
+// THE TALLIES (OWED O354; l.99, G4; l.101, G5: "Record actual kills, Bestiary, Longest survived ... on every
+// terminal route"; l.224, J18: "Both record the wave time, true kills"; l.127, H5: committed with the receipt).
+//  - LONGEST SURVIVED (G4: "keeps the greater of the saved best and this run's wave-clock time"): the level's
+//    record rises where the ride's wave clock is past it; a tie keeps what stood. PICK, THE UNIT (the plan says
+//    "time" and names no unit; the save takes any amount, src/app/save/account.ts): SECONDS of the wave clock,
+//    the rules' ticks over the step rate, so that the record means the same in a build whose step rate is
+//    another. The other reading (the rules' ticks, whole) would move with the rate. A ride that survived no
+//    time writes none. Kept on a Clear too (G5, "every terminal route"); that the map shows Cleared in its
+//    place after the first clear is the map's (G4).
+//  - THE BESTIARY (G4: "Enemy types recorded in the Bestiary add one slain count per true kill"; "Boss helper
+//    deaths count ... not lifetime kills, Bestiary"; "a Runner escape increments ... not its slain count"): the true kills by
+//    body. The rules' state holds no kill by body (src/sim/contract/types.ts, `Stats`), so the page counts them
+//    from the events as they are told (src/app/core.ts, `slay`) and hands the count here (the save's `RideTallies`,
+//    which rides in the ride's record so that a ride taken up again keeps it: src/app/save/run-save.ts); a
+//    body the Bestiary does not record is counted nowhere.
+//
+// NOT DONE here, each owed with the screens that show it: the Runner's escape record (G4), the lord's best of
+// a lost fight (l.105, G7), the deeds' progress and their grants (G5), the NEW badge of a mount won (`fresh`:
+// no screen takes a mount out of it yet). The doors of Main earned are the core's (`earnDoors`).
+import { stepHz } from '../sim/contract/index';
 import type { RunEnd, State } from '../sim/contract/index';
-import { landCode } from './save/index';
-import type { Json, Settlement } from './save/index';
+import { knownIds, landCode } from './save/index';
+import type { Json, RideTallies, Settlement } from './save/index';
 
 /** The route of a level won, as the rules name it (src/sim/contract/types.ts, EndRoute). */
 export const CLEAR: RunEnd['route'] = 'clear';
 
-/** The settlement of an ended ride. `state` is the rules' state at the end (its `run.end` is the report). */
-export function settlementOf(state: State, end: RunEnd): Settlement {
+/**
+ * The settlement of an ended ride. `state` is the rules' state at the end (its `run.end` is the report);
+ * `tallies` what the page counted of the ride, none where it counted nothing.
+ */
+export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): Settlement {
   const start = state.meta.start;
   const land = landCode(state.meta.level.land);
   const level = state.meta.level.level;
@@ -40,19 +60,22 @@ export function settlementOf(state: State, end: RunEnd): Settlement {
     mountUsedId: start.loadout.mount,
     end: structuredClone(end) as unknown as Json,
     ...(won !== null && won.mount !== '' ? { mountAwardedId: won.mount } : {}),
-    // A level won is a level cleared, once (the save refuses a level named twice).
-    ...(end.route === CLEAR && land !== null
-      ? {
-        also: (draft, receipt) => {
-          const done = draft.clears[land] ?? [];
-          if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
-          if (won === null) return;
-          if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) draft.unlocks.mounts.push(won.mount);
-          // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
-          if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
-        },
+    also: (draft, receipt) => {
+      // The tallies, on every terminal route (G5).
+      const name = String(start.level), survived = state.clock.wave / stepHz();
+      if (knownIds().levels.has(name) && survived > (draft.records.longest[name] ?? 0)) draft.records.longest[name] = survived;
+      for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
+        if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
       }
-      : {}),
+      // A level won is a level cleared, once (the save refuses a level named twice).
+      if (end.route !== CLEAR || land === null) return;
+      const done = draft.clears[land] ?? [];
+      if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
+      if (won === null) return;
+      if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) draft.unlocks.mounts.push(won.mount);
+      // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
+      if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
+    },
   };
 }
 
