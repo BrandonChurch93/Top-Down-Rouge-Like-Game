@@ -4,7 +4,7 @@ the look sample). It reads the stills and records of work/reports/look-sample-sh
 each row and each of the four judged windows the part as the game draws it at true size, a part of it at 300
 percent, and the approved picture beside it where one shows the same thing, with one line on how it was reached.
 It judges nothing. Everything is read and written OUTSIDE the repo but the layouts and the kit's register:
-  python3 work/reports/look-sample-sheet.py <folder of the stills> <folder of the approved pictures> <sheet.jpg>
+  python3 work/reports/look-sample-sheet.py <folder of the stills> <folder of the approved pictures> <sheet.jpg> [the main's sha]
 Where a part lies is read from the carried layout of its moment (src/ui/layouts) and the window's size; the fill's
 colour from the kit's register (by_code). No number of the game is typed. The boxes on the approved pictures are
 set by eye by the keeper and are bounds of this sheet alone."""
@@ -12,6 +12,7 @@ import json, sys
 from PIL import Image, ImageDraw, ImageFont
 
 STILLS, REFS, OUT = sys.argv[1:4]
+MAIN = sys.argv[4] if len(sys.argv) > 4 else '988badfc'  # the main whose built page the stills were taken on
 L = 'src/ui/layouts/'
 REG = json.load(open('public/assets/ui/kit/register.json'))
 SHAPE = {'wide': 'computer', 'ipad': 'ipad', 'phoneUpright': 'upright_phone', 'phoneSideways': 'sideways_phone'}
@@ -146,7 +147,7 @@ for line in LINES:
     blocks.append((line, cells))
 status = lambda part: REG['by_code'][part].get('status', 'no status in the register')
 HEAD = [
-    'The five by-code rows of the kit as the game draws them. Built page of main 988badfc, the four judged windows at their true size. NOT JUDGED HERE: the look is the lead\'s.',
+    'The five by-code rows of the kit as the game draws them. Built page of main ' + MAIN + ', the four judged windows at their true size. NOT JUDGED HERE: the look is the lead\'s.',
     'In each cell: LEFT the part at true size (where it is wider than the cell, the stretch about the fill\'s end); MIDDLE a part of it at 300 percent, pixel for pixel; RIGHT the approved picture where one shows the same thing, fitted to the height of the middle.',
     'Reached by a judged tape of level 1 where one reaches it; else by the page\'s own door openScreen at the carried moment (the fixed state of that moment), named under each. Keeper of the look sample, Dec 9, 2026.',
 ]
