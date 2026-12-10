@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 2:39 AM MT: O1992 MEASURED, WITH ITS EXPECTED FAIL; TWO TEST FILES OFF VITEST'S OWN LIMIT; A CURE OF MINE WITHDRAWN (THE TAG, ROW CP2, G2'S); LENDS GIVEN (over 0e4d4220e, main 817cc4b7e under it)
+
+THE ORDER: rule 24 (6), the next open row of my unit by my own pick: O1992 (`Level clear` under a boss's bar against the strip). No src file moves in this entry.
+
+O1992, MEASURED by tests/ui/clear-in-strip.test.ts (new, 5 clauses, commit 9e3fd7c80; 4 passed, 1 expected fail)
+- WHAT IS READ: 80 levels, 69 names of a last fight (by kind of bar: plain 29, a stronger form's 31, a lord's 8, the Twins' 1); each name bound into the bar's file of its kind with the clear on, in the four windows at the three Text sizes; the clear's block against the strip's foot of that kind (src/ui/hud-top.ts `stripBottomPx`).
+- UNDER A LORD the clear ends no lower than his strip, every name, every window, every size: held by a clause.
+- UNDER EVERY OTHER BOSS the clear hangs under the strip, the same px at the three Text sizes: the plain bar 59.5 (computer), 97 (iPad), 34.5 (upright phone), 87 (sideways phone); a stronger form's 12.5, 38, none on one line and 33 on two lines on the upright phone, 27; the Twins' 1.5 and 1 on the computer and the iPad, none on the phones. By window, laid under their strip: computer 183 of 183, iPad 180 of 183, upright phone 96 of 183, sideways phone 180 of 183.
+- THREE NAMES STAND ON TWO LINES, on the upright phone alone: Dread Bloodfen Mosquito Queen, Dread Sand-Khan of the Jackals, Dread Seraph of the Long Watch (9 laid). A clause holds that no name sets the clear farther under its strip than the file's own name stands under the plain bar's in that window at that size (33 against 34.5).
+- THE EXPECTED FAIL (`it.fails`, by the lead's ruling of Dec 7, 9:56 AM MT, "where the main of today already breaks it, the test names those cases as expected to fail, with the figure"): "under a boss that is no lord the clear's block ends no lower than the strip the rules and the camera hold". Its row is in tests/tools/skips.list.ts (owner screens_helper_3, lifts with row O1992); `node tools/skips.mjs --check` PASS, 165 rows.
+- NOT CURED, AND WHY: src/ui/hud-top.ts at `barKindOf` says it in the app builder's words: "under a boss that is no lord its row may end below the strip the camera was fitted to [...] on Brandon's list, not the build's to mend". The cure is a rule a player feels outside my piece (the strip the rules and the camera hold, or where the clear stands): the lead's, by rule 24 (2). PICK for the question, when it is asked: the clear takes the place of the name's line in the strip (the fight is over; the name has said its word), so no strip grows and no camera moves; reason: the lord's file already does so with its caption.
+
+TWO TEST FILES OF MINE OFF VITEST'S OWN 5,000 ms (commit 8fe45ac69): tests/ui/carried-blanks.test.ts (4 tests) and tests/ui/part-edges-size.test.ts (1) take tests/ui/fit/limit-files as their first import. Named by the tools builder at 2:33 AM (measured by him on main 817cc4b7; his guard tests/ui/patience.test.ts, ede2a08b, not on main: when it is under my line, the two lines of its KEPT list are struck in that commit). No expect moved.
+
+A CURE WITHDRAWN (commits 273dae1fd red, 2b8d2786d cure, taken back by the commit after them; never pushed)
+- The keeper of the look sample named me at 2:26 AM a finding on a judged ride of main 817cc4b7 (upright phone, step 39760): on the choice of two changes the second card's tag `Evolution` stands on the plate cut for `Fusion`. SEEN by me on a still of that step. CAUSE, read in the files: every choice_two_changes file lays card 1's tag as wide as `Evolution` and card 2's as wide as `Fusion`; the binder changed the word and left the plate.
+- I cured it (a red test of 6 clauses, 2 failed; then 6 passed) and told the lead in one line at 2:33 AM. THEN I read G2's head for another ask and found the same fault cured there: the row CP2, named his by the lead, src/ui/binders/g2/badge-plate.ts (17af5a858, e77aa2b3e, in his 5293cdbe held for round C), with what stands beside the tag moved too. Two cures in one binder clash at the join (a trial merge of the file: 1 conflict, `KEY_BADGE` twice). Mine is withdrawn; I took the line back to the lead at 2:38 AM and told the keeper of the look sample and G2.
+- WHAT I DID NOT DO: read what CP2 was when G2 wrote me at 12:23 AM that his next head adds three CP2 lines to my binder. A row named to me in my own file is read before I cure anything near it.
+- The page measure at Text 100 and 125 that I had started at 2:20:10 AM on the frozen copy of 0e4d4220e was stopped by me at 2:27:35 AM for this and is thrown away (both times named); it is started anew after this head.
+
+LENDS GIVEN, each with its bounds in my mail (the hand is the asker's; the full sha comes to me at the hand-in)
+- The keeper of the look sample, 2:05 AM: src/ui/own-words.ts l.52 (O654, `LINE_HEIGHT` read from the composer's default) and src/ui/strip-words.ts `capsOnPlates` (O2184, `stand`). His sha 83b6fe8a34a25095c286fb5da0bce67173657f82. STATED by him: the composer's answer for 3,471 carried files byte for byte the same. A page measure over it is owed by me.
+- Floor reader 7, 2:18, 2:21 and 2:26 AM: src/ui/strip-words.ts `noticePlates` and `SentenceWide.partsIn?` (O1844, a plate grows a line for a hyphened name whole) and tests/ui/got-away-wide.test.ts (`count`, `parts`, the filter; no expect line). His sha e350f1b00b09c7c4f66e880d333625e3d599959e. STATED by him: got-away-wide 9 of 9, three mutants red; 2 carried files move (bar_runner_got_away_upright_phone_t125, _t150).
+- Floor reader 8, 2:33 AM: src/ui/kit-register.ts `KitRegister.list_fade?` and its reading in `readRegister` (O1740). No sha yet.
+- G2, 2:38 AM: tests/ui/binders/change-light.test.ts l.189 to l.191 and one optional last argument of `inWindow` in tests/ui/binders/screens3_helpers.ts (his row O2568: a card for every ready change; a third card stands past a window that scrolls). His head 529fefa2.
+
+TAKEN FROM G2, FOR AFTER THE MEASURE: O2522 (the price of the selected row reads 5 px low under a prompt on buy_confirm and upgrade_rank, 0 on single_purchase). His measure says the taller prompt lies over more of the row's foot; then my judge reads the middle of the part of the face left bare. The check is mine; a change of it is shown failing first on that case, no tolerance widened.
+
+THE STRIPS' CAUSE: still UNKNOWN. A guess, untested, written so it is not lost: the software renderer counts a texture's coordinates in 65,536ths of the texture's size, so the same crop read from a texture of another size is sampled a part of a texel elsewhere. The trial that would say: one picture in a canvas of its own size against the same picture laid into a larger one, the same crops at the same places.
+
+MEASURED, whole, alone on this head: written under this line after the run.
+
 ## Dec 10, 2026, 1:47 AM MT: O2549, MOUNT WON'S STAND-IN OF THE REVEAL'S PAINTING AFTER THE PANEL'S FRAME: A PROOF, NO FAULT OF THE LOOK; MAIN 817cc4b7e MERGED UNDER (over c2ce29c35, piece 7)
 
 THE ORDER: the screens' app builder's mail of 1:24 AM ("BY THE LEAD'S sa39 OF 1:08 AM", "O2549 IS YOURS", "A failing test first, one head, to the lead. If it lies outside your reach (a carried file, the second helper's), say whose in one line to me."). The row, the keeper's rev 234: "the placeholder of the reveal's painting is laid after a panel.frame, the same order as the Stable's (row O2495): likely the same look of square corners on the corner plates"; "the look is not seen".
