@@ -26,6 +26,14 @@ export const WAY_BACK = Object.freeze([]);
  */
 export const FALL_ON = 'defeat';
 export const FALL_BACK = Object.freeze([[FALL_ON, 'run.result.main_menu']]);
+/**
+ * THE STORED RIDE THAT ENDS IN A DEATH, for a check that plays the page by the clock and wants the Defeat screen
+ * to stand as a player comes to it (tests/doorways/stand-in-check.mjs; row O2440): the file, and the word its
+ * end carries. The ride is the capture builder's (his word of Dec 9, 2026, 6:53 PM MT: R59 (c) "stands on
+ * replays/la1-1-death.json, no new ride"); it is read and never written here. tests/doorways/stand-in-roads.test.ts
+ * plays it back on the app's own core.
+ */
+export const FALL_RIDE = Object.freeze({ file: 'replays/la1-1-death.json', route: 'death' });
 /** The press that takes a paused ride up again. */
 export const RESUME = 'run.pause.resume';
 /**
