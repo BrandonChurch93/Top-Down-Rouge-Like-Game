@@ -3,6 +3,62 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BN: LENT TO THE CAPTURE BUILDER (rb6, order 2): HIS CURE OF THE JUDGED RIDER'S START READ, AND HIS SEVEN TRIALS OF LANDS 2 TO 8 RIDDEN, 7 OF 7 PASS (Dec 10, 2026, 3:57 AM MT)
+
+The record alone: no file of the game, of bots/ or of a test moves in this commit. The lead took RIDERS-BM
+6007f3d468c6d3dbf1f3ae6d5389377dcac6aad2 at 2:12 AM (rb7) "for the round after the third".
+
+**The cure read (STATED, not run by me).** 16312517c43941c30ae3346e65870d2a6ded122b on agent/capture-cures,
+read by the diff of tools/lib/judged-ride.mjs to main 817cc4b7 and the head of tests/capture/judged-rider.test.ts
+(`gh api ... contents/PATH?ref=SHA`). THE RIDER'S START IS RIGHT: a new `expectedGold(bots, io, data, level)`
+hands riderStart, for the rider `expected` alone, the banked gold of readLandArrival (the corrected copy's
+output, the land of levelFactsOf), the buy order of readBuyOrder and rodeBefore true, and `{}` at the first
+land: the same three values from the same two files and readers as bots/command.ts and riderStartOfLand
+(RIDERS-BM). It is the only call of riderStart under tools/ (MEASURED by rg). Open and his: the line after it
+sets `firstRun = true` when asked, after the start is made; no tool of his asks it today (his word, STATED) and
+he makes it a refusal. Said in one line to him and to the lead at 2:11 AM.
+
+**Also seen, not mine and not his (STATED, by rg on main).** src/scenes/level/dev/ground-cap.mjs l.67,
+ground-textures.mjs l.209 and dim-proof.mjs l.58 call `bots.riderStart(riderAsk, ...)` with no gold; their
+rider is `all` unless `--rider` names another, so only a hand that asks `--rider expected` past Land 1 would
+meet the old fault there. `bots.riderStartOfLand(riderAsk, {...}, read)` is the one-line cure when its owner wants it.
+
+**The trials he asked (MEASURED).** His tree 16312517 fetched by its id alone and checked out detached; each
+command alone on this machine (4 cores), nothing else of mine beside it; `git status` clean after; my line
+checked out again at 3:56 AM. `node tools/judged.mjs --set land-N --tries 20 --jobs 4 --trial out/work/lands/land-N`
+(a trial: the replays and the views file go under out/, which git ignores). Data 1a4744002388, first seed
+20261202. Each unit rides LA<N>.5 in phoneUpright and in wide and LA<N>.1 in phoneUpright by the rider
+`expected` on one seed, and LA<N>.10 on the ipad by the rider `all` apart.
+
+| Unit | Began | Exit | Seconds | Last line | LA.5 phoneUpright, expected | LA.5 wide, expected | LA.1 phoneUpright, expected | LA.10 ipad, all |
+|---|---|---|---|---|---|---|---|---|
+| land-7 | 2:11:15 AM | 0 | 969 | PASS, 1 unit set from 4 rides | clear, step 55211 | clear, step 55683 | clear, step 47141 | clear, step 65874 |
+| land-2 | 2:27:24 AM | 0 | 656 | PASS, 1 unit set from 4 rides | death, step 22902 | death, step 19771 | clear, step 47827 | clear, step 62108 |
+| land-3 | 2:38:20 AM | 0 | 833 | PASS, 1 unit set from 4 rides | death, step 19298 | death, step 19377 | clear, step 49872 | clear, step 61601 |
+| land-4 | 2:52:13 AM | 0 | 870 | PASS, 1 unit set from 4 rides | death, step 20108 | death, step 24876 | clear, step 46854 | clear, step 63084 |
+| land-5 | 3:06:43 AM | 0 | 894 | PASS, 1 unit set from 4 rides | clear, step 56124 | clear, step 57385 | clear, step 46815 | clear, step 64101 |
+| land-6 | 3:21:37 AM | 0 | 978 | PASS, 1 unit set from 4 rides | death, step 25266 | clear, step 54945 | clear, step 44445 | clear, step 64400 |
+| land-8 | 3:37:55 AM | 0 | 1096 | PASS, 1 unit set from 4 rides | clear, step 53203 | clear, step 53782 | clear, step 42318 | clear, step 65083 |
+
+Every ride of `expected` is on seed 20261202 (no seed passed over in any land); every LA.10 of `all` is on
+20261203, the first seed after it; every ride's checkpoints play equal from its file (the command's own words).
+The last ended at 3:56:11 AM. Before the cure, by the head of his test (STATED): on LA7.1 7 rides of 7 and on
+LA7.5 32 of 32 ended in death and no seed of 20 held the unit.
+
+**What these fourteen and seven rides are and are not.** They are ONE seed a level and window, ridden to set
+views: no clear rate, and no reading against a band of game-plan/BALANCE.md. What they show: with the gold of
+the model's arrival the rider `expected` clears the first level of every land from 2 to 8 on the first seed,
+and the fifth level in lands 5, 7 and 8; he dies on the fifth level in both windows in lands 2, 3 and 4 (near
+320 to 415 s of the level) and in the upright phone in land 6. Why the lands with fewer ranks lose LA.5 and the
+lands with more do not is UNKNOWN here (one seed; the model's own first-attempt clear of L5 is 98, 90, 85, 75,
+92, 72, 78 per cent for lands 2 to 8, its table l.12 to l.18); it is a row for the table of R50, after the
+lead's word. The test rider's blindness to a wind-up with no mark holds for these riders as for every rider of bots/.
+
+**NOT RUN:** his tests (tests/capture/**), the whole `npm test`, a build, `--check`, any ride of a land twice.
+
+Kept on this machine, not in the repo: /tmp/t66/land-N.log (15 lines each), /tmp/t66/run.log, and
+out/work/lands/land-N/ (8 MB in all). Free disk 3,795 MB.
+
 ## RIDERS-BM: ROW O2419, THE RIDER EXPECTED STARTS EVERY LEVEL RIDDEN ALONE WITH THE GOLD HIS LAND IS COME TO WITH (Dec 10, 2026, 2:08 AM MT)
 
 The lead's rb6 of 1:53 AM MT: "(1) your one row that waits on nothing by the keepers rev 235
