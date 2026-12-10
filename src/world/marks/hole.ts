@@ -751,7 +751,8 @@ export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, m
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
     cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most, bar);
   };
-  out.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+  // A picture is not cut: every word of it goes on as it came (MARKS 218: the twelfth, `cutFoot`, was dropped here).
+  out.picture = (...words) => sink.picture(...words);
   if (sink.wash) {
     out.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
       cut((s, px, py, psx, psy, prot, q0, q1) => sink.wash!(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, lap, most);
