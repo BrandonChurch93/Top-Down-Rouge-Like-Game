@@ -4,6 +4,75 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 6:16 PM (clock read) MT: D3 cured (the giants' Sand Ridges); mail 3
+
+BY WHOSE LEAVE. src/sim/enemies/ridges.ts is the lords builder's; his loan of 3:25 PM MT: "YES, YOU WRITE IT ...
+your failing test first; no expect of my ridge tests moved (tests/sim/enemies/ridges*.test.ts, sand-ridges*);
+the cap, the site and the way out stay the frame's (lands/shared.ts is the enemies builder's); a giant raises a
+ridge only where its regular's card does". The door and the names are the ones he named: `landRuleEnded`,
+`isGiant` and `giantName` of ruleland.ts, as formation.ts and glamour.ts read a giant.
+
+THE PLAN'S LINES. game-plan/ENEMIES-bosses.md l.612 (LR74): "These giants carry it: ... Giant Jackal Raider and
+Giant Sandstone Golem (Sand Ridges) ... The others carry none." game-plan/boss-cards/LA4-scorched-wastes.md
+l.233 and l.254: "carries LA4 **Sand Ridges** per LR74, raising a 0.70 s warned, 2.00 s solid crosswise sand
+crest at the strike endpoint". game-plan/ENEMIES-behaviours.md l.561: "Anchor at the actual stopped feet for a
+rush or the Cone tip for the shove."
+
+WHAT THE HEAD HOLDS over mail 2's da4864a2, three commits
+- e07641553, RED FIRST: tests/sim/enemies/giants.ridges.test.ts, a new file of mine named for the giants, four
+  clauses, a test each: the two giants carry the rule; the land's third giant (the Giant Sand Skitterer) carries
+  none and the end of its attack tells no ridge; after a Giant Cut-in the bracket is told for the giant's body
+  with its near face the giant's radius and the card's step ahead of the stopped feet, its tell and its solid
+  time the card's; after a Giant Shield Shove the near face is the card's step ahead of the cone's tip. MEASURED
+  red before the cure: 3 failed, 1 passed (the one that passed is "the others carry none", true before and
+  after).
+- c989a4703, THE CURE in ridges.ts: `RIDGE_GIANTS` (the two shown names); `carriesRidges` answers for a giant by
+  `giantName`, for every other body as before by landrule.ts `carries`; `ridgeAt` asks one new word, `shoves`,
+  which reads the roster for a regular and the shown name for a giant (the data holds no roster body for a
+  giant's id). Nothing else of the file moved: the ground's tests, the cap (`LandRule.SandRidgesCap`), the site,
+  the land's place and the way out are asked through `layRule` as for a regular. No file of the frame, of the
+  boss or of the contract is touched. In the same sha (R47): the two marks of EXPECTED FAIL D3 in
+  tests/lands/la4/giants-ridges.test.ts are plain tests (`it` for `it.fails`, no expect moved) and the row of
+  the place is out of tests/tools/skips.list.ts.
+- this record.
+
+MEASURED on c989a4703's tree (this record alone is over it), each run alone on the machine, niced
+- `npx vitest run tests/lands/la4 tests/sim/enemies tests/sim/boss tests/tools/skips.test.ts tests/bots`, 5:30:52
+  to 5:53:08 PM: EXIT 0. Files 537: 532 passed, 0 failed, 5 skipped. Tests 11,270: 11,215 passed, 0 failed, 3
+  expected fail (D1, D4, D5), 41 skipped, 11 todo. The loop's own lines: "Giant Jackal Raider on LA4.1: 20 ends
+  of its inherited attack said to the land's rules, 14 Sand Ridges told for its body"; "Giant Sandstone Golem on
+  LA4.4: 20 ends ..., 11 Sand Ridges told for its body" (before the cure: 0 and 0). The ends that told none are
+  the frame's refusals (cap, site, ground, way out): which of them, UNKNOWN, not counted.
+- `npx vitest run tests/sim/integration tests/sim/field`, 5:54:02 to 6:16:03 PM: EXIT 0. Files 106 passed. Tests
+  1,232: 1,191 passed, 0 failed, 37 skipped, 4 todo (the stored rides' replay stands here and in tests/bots).
+- `npx tsc --noEmit -p .`: EXIT 0. `node tools/skips.mjs --check`: EXIT 0, 141 places, 141 rows (one fewer).
+- No stored ride and no MANIFEST moved: the six files of replays/ are of LA1.1, LA1.5 and LA7.5, where no body
+  of RIDGE_GIANTS stands; `git diff --stat da4864a2 HEAD` names four files (ridges.ts, the two tests, the list)
+  and this record.
+- Free disk 6092 MB.
+
+NOT RUN on this head: the whole `npm test` (the two runs above are 643 files of it); `node tools/build.mjs`; any
+bot ride. THE TABLES OF tests/lands/la4/rides/ of the levels whose fights are these giants' (LA4.1 and LA4.4 by
+the loop test's own lines) WERE RIDDEN BEFORE THE CURE: a fight of either giant now holds short solids the bots
+did not meet. NOT RIDDEN AGAIN (said, not measured).
+
+PICKS
+- P9 (ENEMIES-bosses.md l.612; boss cards l.233, l.254): the rule asks nothing of the card's name at a giant's
+  end. The boss says an end for the giant's inherited attack alone (src/sim/boss/index.ts, ruleEnded: `move ===
+  inheritedOf(own)`), which is the regular's card made large; a second test of the card here would be the
+  boss's rule held twice. To undo: test `end.card` in `ended`.
+- P10 (ENEMIES-behaviours.md l.561, "one source body radius plus 0.05 L forward of the stopped feet"): the
+  giant's ridge stands its own, larger, radius ahead of its feet, as the line reads for any source; the ridge's
+  own measures are the regular's (boss cards l.233 and l.254 name the regular's tell and solid time and say "as
+  in `game-plan/ENEMIES-behaviours.md`"). To undo: `ridgeAt`.
+- P11 (R47, "takes mark and row out in the sha of the cure"; the loan, "your failing test first"): the red
+  test stands in a commit of its own under the cure (e07641553), so the head's history holds one red commit
+  that was never handed in; the handed sha is green.
+
+OWED BY THIS PIECE: the keeper's O2378 (told to him at this sha). D4: the boss roles builder's seam stands at
+ef37a44daa0fd3f93ba1cbafdd466955e397543f (his mail of 5:35 PM, "lay your cure over it only when he names it");
+D5 over the boss builder's fac5da5b; both land after round B.
+
 ## Dec 9, 2026, 5:19 PM (clock read) MT: the differences carried as expected fails (the lead's R47, R53); D2 cured; D5 new; mail 2
 
 THE RULES. R47 (the lead's pr8, his clock 3:42 PM): "a land head rides a round only green. Each difference is an
