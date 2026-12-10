@@ -145,6 +145,23 @@ export interface LevelScene {
    */
   setGuideArrows?(on: boolean): void;
   /**
+   * What the page covers the field with this frame, in two lists of boxes: `figures`, the boxes the scene
+   * holds its damage figures from under (the boss warning's banner; the keeper's row O893 (iii)), and
+   * `standing`, the boxes under which it draws its standing pictures thin (the run's clock; the keeper's
+   * row O2577). A box is in the canvas's device pixels, as `resize` has them, from the window's top left:
+   * `x` and `y` its top left corner, `w` and `h` its size. null or an empty list takes a list back;
+   * `standing` left out is as null. Told by the page (src/app/) at a frame and by no tick: it is of the
+   * window and not of the rules, nothing of src/sim reads it, and no number of the rules and no stored
+   * ride moves by it. The scene's draw side alone reads it; a scene that is never told draws as before.
+   * It is the page's word and stands through `reset()`. The lists are the page's own: the scene copies
+   * what it keeps. Absent on a scene that holds nothing from under a box. (The app's ask of Dec 10, 2026,
+   * 5:06 AM MT and the scene's of 5:34 AM MT; the lead's yes of 5:43 AM MT.)
+   */
+  setCovered?(
+    figures: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null,
+    standing?: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null,
+  ): void;
+  /**
    * The ids (`Enemy.id` of the rules' state) of the bodies the scene itself cues at the edge in the pictures
    * of the last `tick()`: every body whose edge cue of the scene's own those pictures list (an elite coming
    * on; one soon going off where the scene lists its cue at the edge), and no other; none before a first

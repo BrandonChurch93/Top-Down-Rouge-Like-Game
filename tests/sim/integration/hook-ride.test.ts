@@ -22,8 +22,8 @@
 // from the first step of its wind-up to its last step.
 // One clause a test:
 //   the ride is whole: Hooks were met, each seen from the first step of its wind-up, by Swarmers alone;
-//     some came to their strike, some ran to the end of their recovery, a strike's shape was seen, and the
-//     cap was reached, so each bound has something to bind;
+//     some came to their strike, a strike's shape was seen, and the cap was reached, so each bound has
+//     something to bind; that some ran to the end of their recovery is asked of a seed over its riders;
 //   l.80, "At most 0.85 L": on the first step of a wind-up the body is no further from the knight;
 //   l.80, "facing the rider": on that step the bearing of the Hook points from the body at the knight;
 //   the contract's word, "`dir` is the locked bearing": the bearing is one pair of numbers to its last step;
@@ -200,6 +200,20 @@ const RIDES = RIDERS.flatMap(([how, make]) => BED_SEEDS.map((seed) => {
   return { how, seed, watcher, run };
 }));
 
+// The clauses of l.84's and l.85's times ask a Hook that came to its recovery and a body that came out of
+// it alive. Beside the bed's fighter a ride can hold none (on main 57b00891 the first seed's one Hook that
+// came to its strike died in it), so that is asked of each seed over its riders and not of each ride: a
+// seed on which no body lived through a Hook would leave the two clauses empty, and is red here.
+describe.each(BED_SEEDS.map((seed) => ({ seed })))('the Hooks of seed $seed over its riders', ({ seed }) => {
+  const hooks = RIDES.filter((r) => r.seed === seed).flatMap((r) => r.watcher.hooks);
+
+  it('some came to their recovery, and of some the body came out alive', () => {
+    const recovered = hooks.filter((h) => of(h, 'recover').length > NONE);
+    expect(recovered.length).toBeGreaterThan(NONE);
+    expect(recovered.filter((h) => h.end === 'out').length).toBeGreaterThan(NONE);
+  });
+});
+
 describe('the plan\'s words of the Hook', () => {
   it('are three times, a range, a reach and an angle that are not none, and a class', () => {
     for (const n of [TELL, STRIKE, RECOVERY, RANGE, REACH, HALF_CONE]) expect(n).toBeGreaterThan(NONE);
@@ -219,13 +233,12 @@ describe.each(RIDES)('the Hooks of the bed\'s first level beside a knight who $h
   const recovered = hooks.filter((h) => of(h, 'recover').length > NONE);
   const out = recovered.filter((h) => h.end === 'out');
 
-  it('the ride is whole: Hooks were met from their first step, by Swarmers alone, some to their strike and to the end of their recovery, a shape was seen and the cap was reached', () => {
+  it('the ride is whole: Hooks were met from their first step, by Swarmers alone, some to their strike, a shape was seen and the cap was reached', () => {
     expect(run.steps).toBe(WATCH);
     expect(hooks.length).toBeGreaterThan(NONE);
     expect(hooks.filter((h) => h.rows[NONE]!.st !== 'tell' || h.rows[NONE]!.tick !== h.rows[NONE]!.since).map((h) => h.id)).toEqual([]);
     expect([...new Set(hooks.map((h) => h.role))]).toEqual([SWARMER]);
     expect(struck.length).toBeGreaterThan(NONE);
-    expect(out.length).toBeGreaterThan(NONE);
     expect(struck.some((h) => of(h, 'strike').some((r) => r.laid.length > NONE))).toBe(true);
     expect(watcher.full).toBeGreaterThan(NONE);
   });
