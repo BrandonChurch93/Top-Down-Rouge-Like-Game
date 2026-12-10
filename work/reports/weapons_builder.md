@@ -1,3 +1,35 @@
+## CURE O2481: src/sim/weapons/thunder_bell.ts l.38 AND src/sim/weapons/the_wild_hunt.ts l.189 AGAINST game-plan/BALANCE-weapons.md l.75, RED FIRST (its own head)
+
+Written at 00:54:36 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the keeper's O2481; the lead's wb34 of Dec 9, 8:00 PM ("yours to cure by the same ruling, a failing test first, in the order you choose; the stored rides that move named with each").
+
+- THE SHA MEASURED: 43a1b2eba61e9d4a6c4c85ca73c1a19d01057315, on the head of F-b 63b62048b37c1f472142d1bf26199c411f48877c (handed in wb37, not yet taken by a line I hold), 14e03ea5, 775e0ae0, 40ec45d0 and main 988badfcc1f3260a6bc346f61221a67cef699955 under it. Two commits over 63b62048; this record is the commit after them and moves no code.
+- RED FIRST: 95a5fb6a0, tests/sim/weapons/aim_hold_windup.test.ts new (21 tests: three clauses on each of the 6 rows of thunder_bell.ts and the 1 row of the_wild_hunt.ts): 7 failed, 14 passed on that commit, as meant (MEASURED on the file alone at 00:53, tsc 0): clause (2) on every row.
+- THE CURE: 43a1b2eba, one line in each file. thunder_bell.ts l.38: `if (targets.length === 0) { f.own['nextAt'] = f.now; return; }` in the place of `if (targets.length === 0) return;`. the_wild_hunt.ts l.189: `else f.own['nextAt'] = f.now;` after the line's `if`. No line of either file moves: the note of the pick stands at each file's end. The clock of the dives in the_wild_hunt.ts is not touched.
+
+HELD BY tests/sim/weapons/aim_hold_windup.test.ts (FILE_MS 120,000; beds at the view of 1 BY NAME; every loop a count of ticks; no number typed: the period, the wind-up and the reaches read from src/data): (1) the premise: a body in reach: the beat of the leaving is said one wind-up after each start, the starts a period apart; (2) the body moved by hand a hair past every reach before the tick the wind-up ends and back inside that period (the next tick; a share of the period): the next leaving is one wind-up after the tick it is back, the one after it a period later; (3) the body back only after the period is over: the leaving is one wind-up after the tick it is back.
+
+PICK G5 (BALANCE-weapons.md l.75, `aim_hold_when_empty`: the line names the attack's start and not the tick its wind-up ends), as built in rime_glaive.ts l.83 and ruled by the lead for longbow.ts on Dec 9, 8:56 AM (BALANCE-weapons.md l.312): where nothing is in reach on the tick the wind-up ends, nothing leaves and no cooldown is spent; the next attack starts on the first tick a body is in reach. To undo: the one line of each file as it stood.
+
+WHAT A PLAYER SEES: an attack of thunder_bell.ts, or a volley of the_wild_hunt.ts, whose bodies all left the reach while it wound up no longer costs a whole period. The next one starts on the first tick a body is in reach.
+
+MEASURED on 43a1b2eb, nothing beside the run on the machine but the wait for its end:
+- 166 files (the 165 of the measure of F-b and aim_hold_windup.test.ts: 54 of tests/sim/weapons, 112 outside it) at the view of the data (0.75): exit 0, 166 files, 6,624 passed, 4 expected fail (23:45:59 to 23:51:28);
+- the same with the ONE line 1.00 laid over src/data/settings.json l.2758, committed nowhere and put back (git status clean after): exit 0, 166 files, 6,621 passed, 4 expected fail (23:51:29 to 23:56:17);
+- npx tsc --noEmit exit 0 (23:56:20 to 23:56:37); node tools/plan-values.mjs --check exit 0; npm run build exit 0 (23:56:37 to 23:57:15);
+- npx vitest run tests/sim/weapons: exit 0, 136 files, 5,729 passed, 1 skipped (23:57:16 to 00:31:04; the run's own Duration 2,025 s). THE CLOCK OF THIS BLOCK IS LONG BY MY WAIT: from 00:01:37 to 00:30:26 I waited with three sleeps of 9.5 minutes in a tool that runs outside the machine; the machine's load of the last 5 minutes read 0.54 at 00:30:30, so it stood still for most of that span. No test went red by it. I wait inside the machine from here on.
+- the 28 test files outside the 166 that read replays/ or judged/: exit 1, 5 files failed, 23 passed; 21 tests failed, 415 passed, 3 skipped (00:31:04 to 00:53:05). 20 of the 21 are the 20 that fail on 14e03ea5 and on 6a33eae1 (the record of F-b below), by name. ONE TEST IS RED BY THIS HEAD THAT IS GREEN ON ITS BASE: tests/capture/players-ride.test.ts, "judged/la1-8-none-seed-20261203-wide.json passes the guard, played whole": the ride moves (below). Not cut, not touched: the test and the ride are other owners'.
+
+THE STORED RIDES, MEASURED with node tools/replay.mjs on 43a1b2eb (23:21:01 to 23:30:22; a test file of the next row was written into tests/sim/weapons while it played, which the tool does not read; the file is not in this head): exit 1, 4 of 21 equal at every checkpoint and at the end; on its base 2e6b5659b: 5 of 21 (the record of F-b). 18 rides end in the same hash and stand at the same checkpoint on both.
+- THREE MOVE BY THIS HEAD, all of judged/, all carrying thunder_bell.ts: judged/la1-8-none-seed-20261203-wide.json (42 of 42 checkpoints equal on the base; first unequal checkpoint 40 of 42 on the head); judged/la1-1-none-seed-20261203-phone-upright.json (first unequal checkpoint 57 of 121 on the base, 12 of 121 on the head); judged/la1-10-all-seed-20261203-ipad.json (64 of 191, then 10 of 191). No ride of replays/ moves by this head. No ride is stored by this head; the pen of the stored rides is not mine.
+- STATED (my probe, all 21 rides played on 43a1b2eb, 708,441 steps, 23:11:31 to 23:20:41): thunder_bell.ts is carried in 5 rides (the three above, judged/la1-1-none-seed-20261203-wide.json and judged/la1-8-none-seed-20261204-phone-sideways.json, whose end hashes do not move), the_wild_hunt.ts in 0. Here the play itself moves: the next attack of thunder_bell.ts starts earlier.
+
+FINDINGS:
+- as in the record of F-b: on main 988badfc under my heads 20 tests of 5 files that read stored rides are red before my heads.
+- the keeper's O2532 (storm_falcons.ts, stormward_snares.ts, fireball.ts, thunder_bell.ts read the build at the hit or the landing): NOT IN THIS HEAD.
+- O2410: NOT IN THIS HEAD; next.
+
+NOT RUN on this sha: the whole `npm test` (the test files outside the 166, the folder and the 28), npm run bots, the play proof; no picture rate of the replay tool (--all-rates, --twice).
+
 ## CURE F-b / O2467: A SHOT IN FLIGHT KEEPS WHAT IT TOOK AT ITS LAUNCH (game-plan/BALANCE-build.md l.30), RED FIRST (its own head)
 
 Written at 23:01:32 MT, Dec 9, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. The row: the lead's ruling of 6:26 PM ("F-b IS RULED BY THE PLAN (game-plan/BALANCE-build.md l.30 ...): the cure in its own head, a failing test first, the moved stored rides measured and named, the round after B2"); the keeper's O2467.
