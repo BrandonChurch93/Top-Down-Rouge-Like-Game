@@ -2,6 +2,56 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 4: `src/sim/boss/bombardier-la8.ts`
+
+Written Dec 10, 2026, 8:14 AM MT (clock read). No line of the source is changed (the pipeline builder's loan of
+`fileOfCard`, his head 29698a06 for O2615, is not on main and not under this line). Method as in pieces 2 and
+3. 133 mutants, 109 killed, 24 live.
+
+- THE FIRST SWEEP (MEASURED, 7:49:08 to 7:57:52 AM MT) against the file's three test files
+  (`tests/sim/boss/bombardier-la8.test.ts`, `bombardier-la8-files.test.ts`, `bombardier-la8-lattice.test.ts`,
+  47 tests): 90 killed, 43 lived. No test, build or ride ran beside it; I read source files and the lead's
+  mail beside it and sent two lines of mail.
+- WHAT THE 43 SHOWED (holes of the tests, no fault found in the rule): the kit's first mark leads in down one
+  axis, so a file was only ever asked down that axis, and a tie of two axes never; the clearance and "ahead
+  of the mark" never on their bounds; the marks left over never against the room; the chain always lay down
+  one axis of the floor (the knight waits in the ring's middle), so the half of `across` that reads the
+  other axis stood unasked; a stride was never long enough for "where it meets the chain's line" to differ
+  from where he stood; the far end of the chain, the tick after a Rise again, and a second loop's haul-back
+  after a snag were not asked.
+- THE TESTS WRITTEN (no old test changed; `bowl` of the first file takes one more optional word, where the
+  knight waits for the lock):
+  - `bombardier-la8-files.test.ts`, six more (13 now): a file down each of the four axes and on the four
+    diagonals, the tie taken by the compass's order; the clearance's bound itself heads a file and a knight
+    level with the mark heads none; the marks left over take the room the files leave and no more; no ring,
+    no file; the word is given by both numbers of the place, down either axis; a place two files hold gives
+    the first's word alone.
+  - `bombardier-la8.test.ts`, a new group of six (40 now): a chain off the floor's axes crossed from either
+    side; riding along it, round the censer and behind his hand cross nothing; a long stride is judged where
+    it meets the chain's line (both ways, on a straight and on a slanted chain); the chain's far end is the
+    chain's; a stride over the chain on the tick after a Rise again snags nothing; a second loop's haul-back
+    after a snag is found as its own hazard and snags too.
+- THE 43 RUN AGAIN on the tests as committed (MEASURED, 8:10:00 to 8:12:55 AM MT, alone): 19 killed, 24 live.
+- THE 24 LEFT, each with its reason (line numbers read at this head):
+  - 16 are `+ 0` made `- 0` (l.109 two, l.203 two, l.319, l.320, l.350 four, l.351 two, l.364 four): a
+    negative nought alone.
+  - l.138, three (the guard of `fileOfCard` against a card that names no body, count or spacing): no data
+    holds such a card; and the line is rewritten by the pipeline builder's loan (O2615). Left to that head.
+  - l.190 `room <= 0` made `<`: the same program (no room lays no place, and no file is null all the same).
+  - l.236 `file.id < 0` made `<=`: differs only for a helper whose id is the machine's greatest whole number.
+  - l.379 `haul.id < 0` made `<=`: differs only for a hazard numbered nought, and then finds the same one.
+  - l.382 `!laid || !clock` made `&&`: the same program (`laid` is found only among the ground's own, so its
+    clock is always found).
+  - l.380, the last `&&` made `||` (any hazard of the role's ground would pass for the haul-back's): NOT
+    HELD. It differs only where another mark of the role's ground stands in the list before the haul-back on
+    the tick after the burst; none does in two loops of the fixture. UNKNOWN whether a fight can hold one.
+- MEASURED at the end, alone, 8:13:12 to 8:13:48 AM MT: `npx tsc --noEmit` 105 lines, none outside
+  `tests/world/effects`; the three files, `tests/lands/la8/called-marks-ride` and the six scanners: 10 files,
+  144 passed and 2 expected fail (D8's two).
+- NOT RUN: the whole `npm test`; a build; any stored ride; the other bombardier files of `tests/sim/boss/`.
+  `src/data/MANIFEST.json`, the stored rides and every source file do not move. Free disk
+  5046 MB.
+
 ## D8 (FOUND, A FAILING TEST, NOT CURED): THE MARKS OF THE GIANT'S CALL STAND EMPTY AFTER THE BIRTH. PICK (2) RULED. THE DOOR'S YES
 
 Written Dec 10, 2026, 8:04 AM MT (clock read).
@@ -27,7 +77,7 @@ Written Dec 10, 2026, 8:04 AM MT (clock read).
 - THE TEST: `tests/lands/la8/called-marks-ride.test.ts`, new: two plain tests (the call is told by its
   marks, Acolytes are born, some stand off every mark) and EXPECTED FAIL D8 on both seeds (on the step of the
   birth no mark is told that no body of the call stands on), with its row in `tests/tools/skips.list.ts`
-  (owner: the boss builder; lifts: the keeper's row, asked). PICK in the test: the weakest reading of the
+  (owner: the boss builder; lifts: the keeper's row O2695, given 8:07 AM MT). PICK in the test: the weakest reading of the
   term, the step of the birth alone; the steps after are not held.
 - MEASURED, each alone: the expected fail read with its mark off, 2 failed for the reason named (4 and 3
   marks told empty), the mark set back; `npx tsc --noEmit` 8:03:34 to 8:03:53 AM MT, 105 lines, none outside
@@ -39,7 +89,9 @@ Written Dec 10, 2026, 8:04 AM MT (clock read).
 - THE DOOR (O2391): the enemies' builder's YES came at 7:58 AM MT (STATED by him: on the lines as my mail
   named them, the files not read by him yet; a thing to mend would come as one line and does not hold the
   hand-in).
-- THE ONE NOT HELD of piece 2 (l.318 of formation.ts) is named to the keeper as a row (7:57 AM MT), by ld8y.
+- THE ONE NOT HELD of piece 2 (l.318 of formation.ts) is named to the keeper as a row (7:57 AM MT), by ld8y:
+  his O2696, mine. The enemies' builder read the door's lines at 8:04 AM MT: nothing to mend, his yes
+  stands unqualified (STATED by him; my tests not run by him).
 
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
 
