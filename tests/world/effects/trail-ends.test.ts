@@ -304,7 +304,7 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
   }
   it('the narrow pieces are crops of the same picture, nothing scaled: a strip is the middle of its square px for px, a narrow triangle and wedge no more than the picture', () => {
     expect(ends.thinBy).toBe(TRAIL_ENDS.thinBy);
-    const pieces = ends.pieces as Record<string, { size: number[]; paintedColumns: number[]; columnsOfTrail: number[]; rowsOfTrail: number[]; anchor: number[]; high?: number }>;
+    const pieces = ends.pieces as unknown as Record<string, { size: number[]; paintedColumns: number[]; columnsOfTrail: number[]; rowsOfTrail: number[]; anchor: number[]; high?: number }>;
     for (const h of ['a', 'b']) {
       const square = pieces[`side-${h}`]!, side = square.size[0]!;
       for (const [n, by] of [[`side-${h}-thin`, ends.thinBy], [`side-${h}-slim`, ends.slimBy], [`tri-${h}-thin`, ends.thinBy]] as const) {
