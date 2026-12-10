@@ -33,7 +33,7 @@ import { escapes, escaping, gatePass, gateRunner, passesGates } from './plundere
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
-import { keptOut, onPost, outward, postOf, wayPast } from './post';
+import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
 import type { Post, Round } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
@@ -1315,7 +1315,10 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  // And, for a guard with a post, at the body it guards (row O2428; ./post.ts, roundShare).
+  const round = postOf(e) ? guarded(state, ctx, e) : null;
+  const clip = clipShare(state, e, shared.push, solids);
+  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * (round === null ? clip : Math.min(clip, roundShare(e.pos, shared.push, round)));
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }

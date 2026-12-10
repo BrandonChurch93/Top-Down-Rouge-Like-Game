@@ -119,3 +119,30 @@ export function keptOut(from: Vec, to: Vec, round: Round): Vec {
   if (far === 0) return from;
   return { x: round.x + (tx / far) * least, y: round.y + (ty / far) * least };
 }
+
+/**
+ * How much of a push a walker may take beside a round place it keeps out of: a share from 0 to 1 of the
+ * displacement, along its own line, as the clip of a push reads a solid (./clip.ts; BALANCE-build.md l.112,
+ * "clip displacement along the line away from the source against terrain or arena edges"). The body stops
+ * on the line where its centre comes to the place's edge; one that stands inside the edge already and is
+ * pushed farther in takes nothing; a push that leads away from the middle, or passes the place by, is whole.
+ * PICK (BALANCE-build.md l.112 names terrain and arena edges and no body; boss-cards/LA8-dawnreach-terrace.md
+ * l.170 sets the guards round the Hierarch, never in it): for a guard with a post the body it guards clips a
+ * push as a solid of the field does. To undo: return 1.
+ */
+export function roundShare(from: Vec, push: Vec, round: Round): number {
+  const a = push.x * push.x + push.y * push.y;
+  if (a === 0) return 1;
+  const px = from.x - round.x;
+  const py = from.y - round.y;
+  const b = px * push.x + py * push.y;
+  if (b >= 0) return 1;
+  const stood = px * px + py * py;
+  // |p + t push| = r: a t^2 + 2 b t + c = 0, the first root; standing on the edge or inside it, c is not over 0.
+  const c = stood - round.r * round.r;
+  if (c <= 0) return 0;
+  const disc = b * b - a * c;
+  if (disc <= 0) return 1;
+  const t = (0 - b - Math.sqrt(disc)) / a;
+  return t >= 1 ? 1 : t;
+}
