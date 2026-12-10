@@ -101,6 +101,156 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: A CALL TO ARMS TELLS NO ENTRY MARK WHERE A GUARD CANNOT STAND (the keeper's row O2753; EXPECTED FAIL D6 of Land 3; the lead's br172 of 11:56 AM MT, Dec 10, 2026: "then the cure of the Warlords entry marks as ONE head over it, failing test first; it leads the round after, and its mail says whether a stored ride moves"; written 2:33 PM MT)
+
+Two commits and this record over b67c5f04b7a8df1c6271f7502f3c191918eb4a3c (O783, LISTED by the lead's br173 of
+1:16 PM MT), no merge of main into it. The head that holds this record is the hand-in. **A MOVER**: two stored
+rides more than b67c5f04 moves (below). The data set (src/data, MANIFEST.json) is not touched.
+
+| sha | what |
+| --- | --- |
+| 135da584 | RED: `tests/sim/boss/warlord-marks-free.test.ts`, new (18 failed, 14 passed of 32) |
+| ea3ee94d | GREEN: `src/sim/boss/warlord.ts`, `entryMarks` (32 passed of 32) |
+
+### What was there (READ on b67c5f04, the same on main 57b00891)
+
+- `warlord.ts`, `entryMarks`: the marks of card W1 were laid at equal steps round the ring's wall and only the
+  rider's clearance was asked of each. Where a solid of the field stood on such a point the mark was told on
+  it, and the guard was born at the field's nearest free place BESIDE the mark that was told
+  (`src/sim/enemies/index.ts`, `spawn`; contract 2, `FieldModule.freePlace`).
+- THE COUNT, by a script before the cure (the lead's br168: "First a count by a script"). STATED, a probe of my
+  own not committed: 32 ridden Warlord fights (8 lands, both forms, the bed's two seeds, 6 or 7 calls each;
+  the largest guard's radius by the data's name): about 29 of about 748 marks told lay under a solid (Land 1:
+  11 of 112, at LA1.6 and LA1.9; Land 3: 4 of 112; Lands 2, 4, 5, 6, 7: 2 to 4 each; Land 8: 1 of 32), and a
+  guard was seen born up to 0.82 L off its mark with the knight 7.5 L away (LA1.9, seed 20261203).
+- MEASURED by the failing test on 135da584 (1:06 to 1:13 PM MT, alone, 445.94 s): 18 of 32 red: both forms of
+  clauses 1 and 2, and 14 of the 28 ridden games (1 to 5 wrong marks or guards in each of them).
+
+### What stands now
+
+- `entryMarks(state, ctx, fight, kit, aim)`: a mark's own point is laid as it always was (the same words: no
+  bit of a ride moves where no mark is covered). A mark nearer the rider than the card's length on its own
+  point is left out as before. A mark whose point is no free place for the land's largest guard (the field's
+  own word, `freePlace`, asked with the largest radius of the land's guards) is tried round the wall from its
+  point, a guard's radius of wall at a step, to the one side and the other by turns, and stands at the first
+  point that is free and no nearer the rider than the card's length. It stays inside its own share of the
+  wall, one step short of the share's end. With no such point the mark is left out.
+- Its two callers hand `ctx`: `startCall`, and the role's `helpers` of a beat before the first call.
+- NOT TOUCHED, by name: a call whose marks a land's signature lays itself (`WarlordSeams.marksOf`: Land 4,
+  `warlord-la4.ts` l.142; one line to that team's seat, 1:26 PM MT, and the row to the keeper); a beat's own
+  points (`Beat.helpers.at`); the frame's `entryOf`, which moves a mark the knight stands too near (the
+  bosses' builder's); the giant's warcry marks (`src/sim/boss/index.ts` l.2741 to l.2747, the bosses'
+  builder's: READ as laid the same way, not measured; one line to him, 1:26 PM MT).
+
+### PICKS (1; written where it stands)
+
+1. `src/sim/boss/warlord.ts`, `entryMarks`: the walk round the wall inside a mark's own share, and the mark
+   left out where the share holds no free point (ENEMIES-bosses.md l.490 "at four points of the ring, at least
+   2 L from the rider" and l.108 "Helpers enter ... on an entry mark" name no rule for a solid on such a
+   point; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"; the frame's own walk for the boss's
+   entry, `index.ts`, `entryPlace`). To undo: `stands` answers true.
+
+### What the test holds (`tests/sim/boss/warlord-marks-free.test.ts`; its time limit a named 240,000 ms)
+
+1. On the role's fixture with a field of the test's own (one round post), both forms: with a post on the point
+   of a mark, as many marks are told as with none; the others stand where they stood; the mark of the post is
+   on the ring's wall, a free place for the largest guard, in its own share, no nearer the rider than the
+   card's length; the guards are asked at the points told.
+2. With a post over a mark's whole share that mark is left out and the others stand.
+3. In a ridden game (the real loop, every real module, the bed's rider and both its seeds), every land and
+   form with a Warlord but Land 4 (28 rides): every mark of a call of the role's own is a free place for the
+   land's largest guard, and every guard that steps in at such a call, farther from the knight than
+   `boss_helper_clearance_L` and its own body, stands on a point the call told.
+
+### MEASURED on ea3ee94d92fbe9ada006983d37766eeab2d4550f (tree clean; one whole run, ALONE, niced, 1:23:46 to 2:32:38 PM MT; beside it only file reads, mails and the writing of this record outside the tree)
+
+| what | result | time |
+| --- | --- | --- |
+| `tsc --noEmit` | exit 0 | 1:23:46 to 1:24:01 |
+| `npm run build` | exit 0 (dist removed after) | 1:24:01 to 1:24:26 |
+| `node tools/replay.mjs` | 14 of 23 equal; 9 MOVED: the 7 of b67c5f04 as there, and 2 NEW (below) | 1:24:26 to 1:42:34 |
+| vitest: `tests/sim/boss`, `tests/lands` whole, `tests/tools/skips.test.ts`, `tests/scenes/level/stampede`, `lane-ride`, `seam-marks`, `tests/world/marks/ring-fence-wired` | 429 files: 424 passed, 5 skipped (the five measures ridden only when asked); 7,542 tests: 7,400 passed, 0 failed, 2 expected fail, 131 skipped, 9 todo; 3,000.81 s | 1:42:34 to 2:32:37 |
+| `node tools/skips.mjs --check` | exit 0 | 2:32:38 |
+
+Against the same run on fbcf1f9e (O783, above): one file and 32 tests more, all of the new file; nothing else
+changed in the counts. Free disk 4,782 MB at the run's end, 4,937 MB with dist removed.
+Before it, each ALONE: the new file red on 135da584 (1:06 to 1:13 PM MT) and green on the cure's tree (1:15 to
+1:23 PM MT, 483.65 s, 32 of 32).
+
+### THE MOVED RIDES (`node tools/replay.mjs` on ea3ee94d; record in /tmp, not committed)
+
+NEW with this head, 2:
+
+| ride | first checkpoint that differs | the end |
+| --- | --- | --- |
+| judged/la1-8-none-seed-20261204-wide.json | 35 of 37 (world tick 14581) | not said to differ (death at tick 15642, the same end hash) |
+| judged/la1-8-none-seed-20261205-phone-sideways.json | 34 of 37 (world tick 13200) | death at tick 14488 as recorded, the same gold, level and kills; the end hash differs |
+
+LA1.8's first fight is a Warlord (the data's levels, read); both rides part inside it. Land 1 is where the
+count found the most covered marks. The seven of b67c5f04 (six of la1-5, la7-5-all-seed-0) differ at the same
+checkpoints as on fbcf1f9e: this head moves them no further, by the record's own words. The stored rides are
+not made anew by me (the lead's: once, on his join).
+
+### NOT RUN
+
+- The whole `npm test` (the lead's T51); `tests/world` beyond the marks' ring-fence-wired, `tests/scenes`
+  beyond the three files named, `tests/sim/integration`, `tests/sim/enemies`, the bots; every test that
+  decodes pictures (my sparse clone holds none of assets-src).
+- The three rides of Land 3 that carry D6 on the join of t64 are green in the run above, but they were green
+  on this line before the cure too (the weapons' head of the trial is what moved them onto the fault): whether
+  they are green on a tree that holds both is NOT MEASURED. What is measured of Land 3 here is the new file's
+  clause 3: LA3.4 seed 20261203 and LA3.8 seed 20261202 red before, green after.
+- No measure of Land 4's own marks, of the giant's marks, or of a beat's own points.
+
+### What a player sees (one sheet)
+
+- Before (by the count above, STATED): about one entry mark in twenty-five of a Call to Arms was painted on
+  a rock, a pillar or a wall piece of the field, and the guard then stepped out beside the mark, a third of a
+  length to most of a length from the grey mark that had told him.
+- Now: such a mark is painted a little along the ring's wall, on open floor, and the guard steps out on it.
+  Where a mark's whole stretch of wall is blocked the call tells one mark fewer, and no guard steps out there.
+- Nothing else of the call changes: its count, its tell, its clearance from the knight, its guards.
+- A LOOK (the lead's ld3o) is NOT MADE: no picture of a moved mark was taken. The mark's paint is the same
+  mark at another point of the wall; what a look can add is one still of a call at LA1.6, LA1.8 or LA1.9 with
+  a mark that was moved. Asked of a floor reader with the hand-in; NOT LOOKED AT until he answers.
+
+### THE MARK OF D6 (R47, R53)
+
+`tests/lands/la3/level.ts` (`HELPERS_OWED`, the `it.fails` of EXPECTED FAIL D6 and the test beside it) and the
+row of `tests/tools/skips.list.ts` stand only on b79ec92ff6da0fe4caffa2aacfa098b6840aaa16 (the join of trial
+t64), not on this line. They cannot come out in this sha: this head does not hold them. TO FLIP IT where the
+two meet: empty `HELPERS_OWED`, take the two tests of the `owed` arm and the row out. My pick, said to the
+lead: one commit of tests alone, mine, over the join that holds both, named when he names the join.
+
+## J2: THE LOOK OF O783, READ BY FLOOR READER 3 (his sheet o783_lanes_look.md of 1:57 PM MT, Dec 10, 2026, on b67c5f04 beside main 57b00891, rider all, seed 0, window wide; the lead's ld3o: "A LOOK IS OWED before the piece is called finished"; the lead's ruling br174 of 1:44 PM MT; written 2:33 PM MT)
+
+All of it STATED here, MEASURED by him (stills by `tools/view.mjs`, compared by `cmp`; shapes by a probe of his).
+
+- THE HAUL-BACK of Land 8 (LA8.6), TOLD: the state is the box, 7.0 L by 1.0 L where the capsule stood; the
+  picture is byte for byte the same on main and on the head (3 of 3 stills). The paint rounds a box's corners
+  as it rounded the capsule's: no square corner is seen. It reads as a lane, by his eye. No chain is drawn on
+  either tree.
+- THE HAUL-BACK, LIVE: THE ONE CHANGE TO THE EYE. Main draws a small missile with a shadow on the lane's line;
+  the head draws a filled pink block, round cornered, as wide as the told lane and as long as it is wide,
+  travelling. THE CAUSE, read: `src/scenes/level/footprint.ts`, `isShot`, takes a live hazard spent by its first
+  hit, with no mark, for a missile only when its shape is a capsule; the box is laid as ground. By my grep it is
+  the one ground of the game that travels as a roll with no mark of its own (`bombardier-la8.ts` l.356 to l.365).
+- RULED by the lead (br174): "YOUR PICK STANDS: the block stands for this round as a stand-in, what is painted
+  is what hurts; b67c5f04 stays listed as it is. THE LASTING LOOK is Land 8s, a row through the keeper: its haul
+  asks the lane mark of the role so the lane is printed, the censers own picture travels back along it over the
+  leading band, and the head words of bombardier-la8.ts l.30 to l.35 are mended; the scenes isShot is not
+  changed." I build neither.
+- S1 SWOOP and Bo2 FUSE ROLL on LA1.5, the stored ride replays/la1-5-all-seed-0.json played on each tree: the
+  stills at steps 13470, 13560, 28960, 29380, 29420 are byte for byte equal, 5 of 5. At those steps what moved
+  is the state's words, not the picture. The first moved checkpoint (46, world tick 13200) lies in the
+  Bombardier's Fuse Roll (told at world 13089), not in the Swoop.
+- The rider all made anew on the head rides LA1.5 in 41,997 steps against the stored 41,988; its second Swoop
+  takes another lane.
+- BESIDE IT, the same on main and not this head's: the lane's fill and the block are 1.42 L across at his 80 px
+  per L where the state says 1.0 L; why is UNKNOWN to him and to me (the marks' painter's paint).
+- NOT LOOKED AT, by his list: the other five moved rides of la1-5, the ride's end, any window but wide, a
+  rider's middle on a corner while a lane is live.
+
 ## J2: WHAT A LANE HURTS IS ITS CARD'S RECTANGLE, THE CONTRACT'S BOX (the keeper's row O783, the part left of it; the lead's br170 of 7:54 AM MT, Dec 10, 2026: "YES to your pick: after the three places of the cue, failing test first, named A MOVER if a ride moves"; written 12:51 PM MT)
 
 Five commits over 3ba694ef942487fd1b3a6295e6539b38ed7b7dfb (LISTED by the lead's br171 of 8:47 AM MT), no
