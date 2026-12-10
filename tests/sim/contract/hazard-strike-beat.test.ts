@@ -143,6 +143,31 @@ describe('Hazard.strikeBeat: which beat of its card\'s strike a mark strikes on'
     expect(said).toContain('ENEMIES-lords.md');
   });
 
+  it('a mark that strikes on more than one beat says none: the picture lays its signs by the mark\'s card (the lead\'s ruling ct43 on B5)', () => {
+    // The plan's one card of such a mark: B5 The Toll Returns, one ring that strikes outward and then inward,
+    // "both visible from lock" (its Tell). The lords' builder lays ONE mark for the ring and writes no beat.
+    const said = sentenceOver(TYPES, RULES_LINE);
+    const tell = 'both visible from lock';
+    const heading = 'B5. The Toll Returns';
+    expect(planLine(heading)).toBeLessThan(planLine(tell));
+    const bounds = [
+      'Absent: a card of one beat, and a maker that says none; a reader then lays no sign of a beat',
+      'A mark that strikes on more than one beat says none',
+      `the lead's ruling of Dec 9, 2026, 11:53 PM MT; l.${planLine(tell)}, ${heading.replace('.', '')}, "${tell}"`,
+      'the picture lays its signs by the mark\'s card (Hazard.card), not by this key',
+      'To undo: the clause',
+      'Hashed where given',
+    ];
+    for (const bound of bounds) expect(said, bound).toContain(bound);
+    const places = bounds.map((bound) => said.indexOf(bound));
+    expect(places).toEqual([...places].sort((p, q) => p - q));
+    // Such a mark, with its card said and no beat, does not stray; with a beat it is held as every mark is.
+    const h = mark(makeFixture({}));
+    h.card = heading;
+    expect('strikeBeat' in h).toBe(false);
+    expect(strikeBeatStrays(h)).toBe(false);
+  });
+
   it('the key stands once in the Hazard, right behind figures and before seen', () => {
     const lines = fs.readFileSync(path.join(ROOT, TYPES), 'utf8').split('\n');
     expect(lines.filter((l) => l === RULES_LINE)).toEqual([RULES_LINE]);
