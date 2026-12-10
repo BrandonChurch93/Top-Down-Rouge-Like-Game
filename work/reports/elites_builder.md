@@ -2,6 +2,215 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 56: the second card after the first, six cards; the Judicator's arrival is his March once made (Dec 9, 2026, 8:28 PM MT, clock read)
+
+THE ORDERS: the lead's ld2h (7:35 PM MT) and ld2i (7:58 PM MT), from the finding of the team of Land 8 (6:50 PM):
+THE JUDICATOR OF THE GATE HAD NO CARD FOR A KNIGHT WHO KEEPS AT HIS FEET. The Cross was built as "the March is
+on its cooldown" (the look's `cool`); the March cannot begin inside its least range, so its cooldown never ran
+again and the Cross never came again.
+RULING 1 (7:35 PM, of game-plan/ENEMIES-elites.md l.518 and l.450): "after the first card means once that card
+has been made in this fight; from then the second card comes whenever its own When holds and its own Cooldown
+is over; where both cards hold, the first goes first, as the plan lists them"; "the same read for every card
+built with that word".
+RULING 2 (7:58 PM, on my measure): "the Judicator's arrival is a march by the plan's own words (l.502) ..., so
+it counts as the March once made for the When of the Cross (l.518). From the end of his arrival the Cross comes
+whenever its own When holds and its own Cooldown is over; where the March's When holds too, the March goes
+first. No number is invented; the March's own Cooldown is not begun by the arrival." For the other cards: "the
+same measure ...: one line each to me, no cure before my word" (mailed 8:14 PM; the lines are below).
+
+THE CURE, ONE sha, src/sim/enemies/elites/cards.ts and play.ts (no number typed; no value of the data read anew):
+- `Card.after`: the place of the card that must have been MADE once in this fight before this one may begin
+  by its own When. The hand asks it where a card would begin (play.ts, `made`: the card's cooldown was written
+  once; the hand writes a cooldown only as a recovery ends). The When of the card no longer reads the look's
+  `cool`. The start loop tries the cards in the plan's order as before: the first goes first.
+- `Card.arrives`: the body's arrival is a making of this card. True on the Judicator's Cardinal Bastion March
+  alone (l.502). The hand asks `made` only where the host lets a card begin (the grace is over), so the Cross
+  is free from the arrival's end. The March's own cooldown is not touched.
+- A body that leaves and returns (l.19): a first card never made is still never made when it is back (its
+  cooldown stays unwritten where another card waits on it); every other value as before.
+SEVEN cards were built with the word. One line each:
+- Judgement Halberd-Cross (l.518, "after Cardinal Bastion March or while March is on cooldown"): `after` the
+  March, and the March `arrives`. To undo: `after` and `arrives` out, `look.cool(0)` back into its When.
+- Chain-Snare Orbit (l.450, "after Glamour Spear-Vault or while Spear-Vault is on cooldown"): `after` the
+  Spear-Vault. To undo: `after` out, `look.cool(0)` back.
+- X-Cleave Finish (l.383, "fires standalone when rider is inside 2.20 L while Rush is on cooldown"; the card
+  the lead named, cards.ts l.1219 then): `after` the Rush; the chain from the Rush's stop asks nothing of it.
+  To undo: the same.
+- Belly Belch (l.185, "remains within 2.10 L after Acid Stampede Recovery or closes inside 1.80 L while
+  Stampede is on cooldown"): `after` the Stampede; its second clause no longer reads `cool`. To undo: the same.
+- Horn-Toss Fissure (l.251, "while Lance-Charge is on cooldown"): `after` the Lance-Charge. To undo: the same.
+- Frost-Wake Drag (l.317, "while Glacial Cleave is on cooldown"): `after` the Cleave. The Cleave names no
+  least range (l.306), so no place holds the Drag's When and not the Cleave's: where both cooldowns are over
+  the Cleave goes first, as before. To undo: the same.
+- Pack Snarl (l.119, "while Triple Briar Lunge is on cooldown"): LEFT AS BUILT. PICK (l.119), said to the
+  lead: its When names no rider (a Weald regular inside its range), so under `after` the Alpha howls every
+  time its own cooldown is over for a knight who keeps BEYOND the Lunge's reach too, which is no part of the
+  fault ruled on. MEASURED with the Snarl under `after` (the seven-card form, 7:55 to 8:10 PM, the level files
+  of tests/lands/la2, three side by side): 13 files exit 0; level-1-kiter 5 failed (the kiter reaches the cap:
+  72,000 steps, the first fight begun on tick 18180 and never ended, 3 kills, 0 hands; before the cure 55,414
+  steps to a Clear, 1,280 kills, 5 hands); level-7-kiter 2 failed (the cap, the third fight never ended, 1,176
+  kills; before the cure a Clear on step 71,594, 1,235 kills); level-5-ride and level-7-ride 1 failed each
+  ("the Hart linked a wall on this ride: expected 0 to be greater than 0"; before, one wall each). To give
+  the Snarl the read: `after: other` in `rallyCard` and `cool` out of its When (one line), and the four files
+  of Land 2 above move.
+
+THE TEST: tests/sim/enemies/elites/second-card-after-first.test.ts, 16 tests, hand set rides on the bed of one
+elite, every place and time made of the cards' own numbers by their keys; a time limit of its own (60,000 ms).
+- RED FIRST (8:13 PM MT, the test on a copy of the tree with cards.ts and play.ts of bcedab0e): 12 failed, 4
+  passed, each for its own reason: "Crosses begun with the knight at his feet: expected 0 to be greater than
+  0" (plain and veteran); the knight of the measure, 9 wrongs each of plain and veteran (seven approaches "no
+  Cross in 2064 ticks", the eighth a March first and too few Crosses); the arrival's card "expected [] to deeply equal [ Array(1) ]"; the six cards' list, 13 wrongs; four
+  second cards "begun with the first not on its cooldown: expected 0 to be greater than 0"; the two leave and
+  return tests "expected 0 to be greater than 1". The 4 that pass hold before and after: the first goes first
+  where both hold; a knight on an axis in the March's range meets the March first (4 axes, 2 places); the
+  measure of the others (no second card before the first was made); the Jarl's Cleave names no least range.
+- GREEN on the cure (8:13 PM): 16 passed.
+WHAT IT HOLDS: the Judicator, plain and veteran, one March made and the knight at his feet: no March, and a
+Cross each time its own cooldown is over to the ride's end; the knight who comes in between two axes and keeps
+at his feet, no March made (8 approaches, each a part of a stride farther out): the first card he meets is a
+Cross, and it comes again each cooldown (6 Crosses plain, 5 veteran in 2,064 ticks, 0 Marches); a knight on
+an axis in the March's range meets the March first; the arrival is a making of a card for the March alone; the
+six cards name their first card and their When asks no cooldown, the Snarl is as built; Troll, Scarab-Guard,
+Champion, Huntsman: the second card comes again at the feet with the first not on its cooldown; a body that
+leaves and returns keeps what it had made (Dread Champion: never made frees nothing; Judicator: his arrival
+still frees the Cross).
+NOT HELD: on a real loop (the bed's host lets a card begin from the first tick); the ride of LA8 by a bot (the
+team of Land 8's, to follow); the warning budget and the land's place under the more frequent second cards.
+
+THE MEASURES ASKED, the test's own log (STATED until a test holds them; the two the test holds are named):
+- The Judicator before any cure (7:53 PM, on bcedab0e's rule and on ruling 1 alone, the same): the knight who
+  comes in between two axes and keeps at half the March's least range, 8 approaches, 2,064 ticks each, plain
+  and veteran: 7 of 8, NO CARD AT ALL; the eighth (a tick on the thin ring where the March's When holds on
+  that bearing): 1 March, then 1 Cross as built, 5 Crosses under ruling 1. After ruling 2 (held by the test): 8
+  of 8 meet a Cross first, on tick 64.
+- The others (8:13 PM; (a) the knight at the feet from the first tick, (b) he comes in at his own speed from
+  twice the first card's range and keeps at the feet):
+  Dread Champion, X-Cleave Finish (l.383), feet 0.6 L: (a) no card at all in 1,824 ticks; (b) 1 Rush, 6 X-Cleaves.
+  Huntsman of the Glade, Chain-Snare Orbit (l.450), feet 0.75 L: (a) no card in 2,016 ticks; (b) 1 Vault, 5 Orbits.
+  Bile-Belly Troll, Belly Belch (l.185), feet 0.6 L: (a) no card in 2,160 ticks; (b) 1 Stampede, 5 Belches.
+  Obsidian Scarab-Guard, Horn-Toss Fissure (l.251), feet 1.15 L: (a) no card in 1,920 ticks; (b) 1 Lance-Charge, 6 Fissures.
+  Alpha Dire Wolf, Pack Snarl (l.119, as built), feet 0.55 L, a regular beside him: (a) no card in 2,568 ticks;
+  (b) 1 Lunge, 1 Snarl, then no card to the ride's end.
+  Frost Giant Jarl: no such knight (the Cleave names no least range).
+  No cure made for (a): the lead's word is awaited.
+
+MEASURED on the tree of this sha (Dec 9, 2026, each run alone, niced):
+- tsc exit 0 (8:12 PM). node tools/skips.mjs --check exit 0 (8:25 PM).
+- tests/sim/enemies/elites whole (8:14 PM): 60 files, 2765 passed, 1 skipped, 0 failed.
+- tests/sim/enemies outside elites/ (the enemies builder's; 8:19 to 8:24 PM): 140 files, 3071 passed, 1 todo,
+  0 failed.
+- Land 2 does not move: the four level files that moved under the seven-card form, ridden again (8:15 to 8:19
+  PM): level-1-kiter 13 passed, level-7-kiter 11 passed, level-5-ride 10 passed, level-7-ride 10 passed, each
+  ride to the step of before the cure (55,414; 71,594; 44,063; 45,368).
+- the other lands' tests on this head and the other readers of the elites (8:25 to 8:28 PM; tests/lands/la3,
+  la6, la7; tests/sim/integration/cross-snap-ride, director/veteran-word, field/keg-staff, contract/mark-sweep;
+  tests/tools/picks-unnamed, gate2, skips; tests/scenes/level/warning-seen, aura-clear-of-bar;
+  tests/world/bodies/big; tests/sound/links, glamour; tests/data/sound-triggers): 68 files, 1321 passed, 4
+  expected fail, 20 skipped, 0 failed.
+THE STORED RIDES: named in the next entry above this one (the 22 files are being played as this is written;
+none is recorded by me). Before the cure, on bcedab0e, 17 of the 22 already differed from their record.
+NOT RUN: the 13 other level files of tests/lands/la2 and its other tests on the final tree (ridden 7:55 to 8:10
+PM on the seven-card form: 13 files exit 0); tests/lands/la2 at a view of 1.00 of the start; the rest of
+tests/sim, tests/scenes, tests/capture, the bots; the whole npm test; npm run build.
+PICKS: 2. Pack Snarl left as built (l.119; src/sim/enemies/elites/cards.ts, `rallyCard`); the test's time
+limit, the least the rule names for a reader (no line of the plan; the test file, LIMIT_MS).
+
+## ELITES 55, second half: D6 CURED, the glyph's site rests with the module (Dec 9, 2026, 6:55 PM MT, clock read)
+
+OVER WHAT: the enemies builder's ONE sha 2e38a8a59eec77807fd60c078df157a1c2320568 (agent/enemies-lands),
+merged under agent/land-2 at fa723e9e (the lead's ld2f and ld2g; the join as the enemies builder worded it at
+6:34 PM MT). His sha lifted the D6 mark and row of tests/lands/la2/level-6-kiter.test.ts; this sha lifts the
+mark and row of my own test.
+THE CURE: src/sim/enemies/elites/play.ts, seedPatch: a patch that is not the land's rule's own (the Elder
+Briar Witch's Hex-Cross Root Glyph) lays its site's rest with the module too, by the land's own `restSite`
+(src/sim/enemies/landrule.ts, now from lands/shared.ts), under the glyph's name, from the glyph's end. The
+bag's note stays (her own next glyph reads it). One line of code and its comment; no number typed (the
+rest's length is the module's).
+THE TESTS: tests/sim/enemies/elites/glyph-site-rest.test.ts is a plain test (name without EXPECTED FAIL, row
+out of tests/tools/skips.list.ts). tests/sim/enemies/elites/bed.ts gains `restsOf`; module.test.ts,
+soak.test.ts and sixteen-loop.test.ts count a site at rest apart from a live hazard where they counted the
+elite's hazards (the rest is a hazard of the state that shows, slows and hurts nothing).
+MEASURED (6:38 to 6:54 PM MT, on the tree of this sha and the next one together, one run after the other):
+- tsc exit 0.
+- tests/sim/enemies/elites whole: 59 files, 2749 passed, 1 skipped, 0 failed (6:38 to 6:39 PM).
+- the nine files that read a site's rest or a patch (tests/sim/contract/mark-patch-cross, tests/sim/enemies/
+  host-rest, land-frame, lingering-bile, patch-word, sand-ridges, toad, tests/world/marks/footprints, patch)
+  with tests/tools/skips.test.ts, writers-named, plunderer and three of tests/lands/la2: 15 files, 195
+  passed, 2 expected fail (D8 and D9 of Land 2, new), 0 failed.
+- the 17 level files of tests/lands/la2, three side by side: 17 files exit 0, 165 passed, 1 expected fail (D2,
+  level 4's order), 0 failed; level-6-kiter 7 passed with the D6 clause plain.
+- node tools/skips.mjs --check exit 0.
+NOT RUN: the rest of tests/sim/enemies, tests/scenes, tests/capture, the bots, the whole npm test, build.
+UNKNOWN: whether a stored ride holds a cast of the glyph: the rest is one more hazard of the state from the
+glyph's end, so a stored hash of a ride with a glyph moves. No stored file is touched here. Told to the
+capture builder.
+
+## ELITES 55, first half: D6's failing test of its own, as an expected fail until the cure (Dec 9, 2026, 5:46 PM MT, clock read)
+
+THE DIFFERENCE (D6 of Land 2, the keeper's row O2392; game-plan/ENEMIES-behaviours.md l.523,
+ENEMIES-elites.md l.143): the site of the Elder Briar Witch's Hex-Cross Root Glyph rests in her bag alone
+(play.ts `seedPatch`), where only her own next glyph reads it; the land's rule asks the module's reader
+(src/sim/enemies/landrule.ts `siteFree`), which reads the module's mark of a site at rest (`restSite`). So
+a regular's Briar Snag is taken on the glyph's site inside the site's rest.
+
+THE TEST: tests/sim/enemies/elites/glyph-site-rest.test.ts, 2 tests on a bed of the hand (one cast, then on
+to the rest's end): (1) on every tick from the glyph's end for the rest's length, `siteFree` says no to a
+snag's disc on the glyph's middle and to one that only meets it, yes to one clear of it, and yes on the
+middle on the tick the rest is over; (2) the rest shows nothing, slows nothing, hurts nothing and takes no
+slot of the snags' count. MEASURED as a plain test (between 5:31 and 5:45 PM MT by the la2 ride's log; no clock read at the run): (1) RED for its own reason ("a snag on the
+glyph's middle, 0 ticks after the glyph's end (the rest is 90): expected true to be false"); (2) passes
+(nothing rests today, so it guards the cure and proves nothing yet). COMMITTED AS AN EXPECTED FAIL (R47),
+EXPECTED FAIL D6, with its row in tests/tools/skips.list.ts (owner elites_builder, lifts O2392): the lead's
+order puts the cure after the enemies builder's one sha (D1, D3, D4) is under this line, because that sha
+lifts the D6 mark of tests/lands/la2/level-6-kiter and a cure before it would red that mark.
+
+MEASURED: the file and tests/tools/skips.test.ts: 2 files passed, 15 passed, 1 expected fail; node
+tools/skips.mjs --check exit 0 (157 rows); tsc --noEmit exit 0. Over 649470c3 (ELITES 54), 5:29 to 5:44 PM
+MT, niced, three lanes: tests/lands/la2 17 files, 17 exit 0; 132 tests: 115 passed, 17 expected fails, 0
+failed, 0 skipped (as on 08ce9852).
+NOT DONE: the cure (one call of `restSite` where the glyph is laid). NOT RUN: the whole elites folder over
+this commit (a new test file and a row; no file of src moved), the whole npm test, build.
+NOTED, not done (the data builder's mail of 5:29 PM, no order): the six summoned children's names typed in
+cards.ts can be read from views.eliteSummons once agent/data-views 4e5452e1 is on main; a sha of its own.
+
+## ELITES 54: the two readers that filled a hazard's hole (the keeper's row O2022), and the lanes' pick written with its reason (row O317) (Dec 9, 2026, 5:28 PM MT, clock read)
+
+THE ROW (O2022, the keeper's words, STATED): "to say, for each of the two readers, whether it stays filled
+by its why and which test holds it with a shape that has a hole, or to turn it red first". Both are in
+src/sim/enemies/elites/play.ts; the contract's word is src/sim/contract/shapes.ts `wholeOf`.
+
+1. `placeOf` (where a mark's beat is heard, the middle of the mark): STAYS FILLED. Its why: "the hole
+   moves no middle". No card of this hand lays a holed shape today (STATED by reading cards.ts: every
+   `make` gives an AnyShape), but Hazard.shape is the contract's field and may be holed while a mark
+   stands. HELD NOW by tests/sim/enemies/elites/hole-readers.test.ts (new, 1 test, a time limit of its
+   own): the plain Judgement Halberd-Cross on twin beds, each arm of one twin given a hole round its own
+   middle on the tick it is laid; each strike beat's place is the whole arm's middle and is the plain
+   twin's. MEASURED: green as the file stands; RED with the fill taken out of `placeOf` for one run
+   ("the strike of hazard 1: its place, x: expected undefined to be close to ..."), then put back.
+2. `shown` (whether a tell lies whole in the window): TURNED. It is asked only of shapes this hand makes
+   itself before they are hazards (`paintedOf`, a pool, a felled veteran's ring). It and `paintedOf` now
+   take and give an AnyShape and it fills nothing; tsc holds that no holed shape reaches it. There is no
+   run of it with a hole, so no test of a hole: the type is what holds it. No behaviour moved (MEASURED
+   only as: the folder's tests below pass unchanged).
+
+MEASURED (5:26 to 5:28 PM MT, niced): tests/sim/enemies/elites/ 58 files, 58 passed; 2748 tests: 2747
+passed, 0 failed, 1 skipped (the one of glamour-pair that stood before); tsc --noEmit exit 0.
+NOT RUN: the whole npm test, npm run build, the riders' expected file, the stored rides, the app's rides.
+No number of the game typed; no pick of the game; the test's time limit is a pick of the test (the least
+the lead's rule names for a reader, marked in the file).
+
+ROW O317 (the lanes), the keeper's word: "YOUR PICK STANDS: build on it and write it with its reason in
+your record". THE PICK, as built since ELITES 5 (code e015b10f; cards.ts `lane`): every lane, strip and
+lash of the sixteen cards is a capsule as wide as its card's width, SET IN by half that width at both
+ends. ITS REASON: a card's plan line gives a length and a width from the elite's body, and a mark may
+hurt nowhere the plan's length does not reach: set in, the capsule reaches nothing behind its origin and
+nothing past the card's far end (measured in the section "MEASURED by me, by a test file made for the
+measure" below: 0.0000 L past either end, tell and life), while a capsule not set in would reach half a
+width past both. What it costs, said there too: the four corners fall short of the card's rectangle by
+(the root of two less one) times half the width. The shots are disks and not lanes (BUILD-28, 2). What
+undoes it: a hazard that may hold the contract's box for a lane, square at its ends; one function
+(`lane`) is the place. Nothing of work/PICKS.md written by me.
+
 ## ELITES 53: the veteran Judicator's Star-Turn after a Cross that landed, found by Land 8 (Dec 9, 2026, 4:37 PM MT, clock read)
 
 FOUND BY the team of Land 8 (/root/cards_chests_builder, 4:10 PM; their tests/lands/la8/judicator-ride.test.ts

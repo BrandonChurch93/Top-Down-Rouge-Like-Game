@@ -130,6 +130,14 @@
 // tests/sim/boss/giant-added-in-range (work/OWED.md row O2430: a giant's added move is told at a rider in its
 // range): the measure of every giant's fight whose added move has a range, on each seed of the bed, ridden only
 // when asked.
+// TAKEN OUT (Dec 9, 2026, the team of Land 2, in the sha of D5's cure, src/sim/boss/marksman-la2.ts): the row of
+// D5, its mark gone from tests/lands/la2/level-1-kiter.test.ts.
+// TAKEN OUT (Dec 9, 2026, the team of Land 2, the elites' builder, in the sha of D6's cure,
+// src/sim/enemies/elites/play.ts): the row of tests/sim/enemies/elites/glyph-site-rest.test.ts, its mark gone.
+// ADDED (Dec 9, 2026, the team of Land 2, by the lead's rule R47, on the way of the keeper's row O2397): 2 places
+// new, D8 (a killed gold runner leaves no purse; tests/lands/la2/relic-stag-purse.test.ts, the field's) and D9
+// (on the Open Field the far removal takes a gold runner whose escape clock runs;
+// tests/lands/la2/relic-stag-left-behind.test.ts, the enemies'). The owner of the cure takes mark and row out.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -145,7 +153,8 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
-  { file: 'tests/lands/la2/level-1-kiter.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (game-plan/boss-cards/LA2-blackwood-weald.md l.59, l.60, and the contract\\\'s T49, src/sim/contract/types.ts l.1848 to l.1859; the cure is the land\\\'s team\\\'s, in src/sim/boss/marksman-la2.ts, after the boss builder\\\'s round B head is merged under its line): Thorn Stakes: every stake says what it is, the contract\\\'s word for it', owner: 'elites_builder', lifts: 'O2386, the keeper\'s row of Land 2\'s D5 (sent to phase1_mapper as R10, Dec 9, 2026)' },
+  { file: 'tests/lands/la2/relic-stag-left-behind.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D9 (game-plan/ENEMIES-behaviours.md l.29, l.488, BALANCE.md l.197; the cure is in the folder of enemies_builder, src/sim/enemies/index.ts cleanUp): ridden away from at full tilt, the Stag is not gone before its clock is over', owner: 'enemies_builder', lifts: 'O2466 (the keeper\'s row of Land 2\'s D9, phase1_mapper rev 224, Dec 9, 2026)' },
+  { file: 'tests/lands/la2/relic-stag-purse.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D8 (game-plan/BALANCE.md l.197, l.398, BALANCE-build.md l.127, ENEMIES-behaviours.md l.488; the cure is in the folder of rider_field_builder, src/sim/field/index.ts drop): killed by a hit, the Stag leaves one coin of the line purse on the ground, holding the purse of the data', owner: 'rider_field_builder', lifts: 'O2465 (the keeper\'s row of Land 2\'s D8, phase1_mapper rev 224, Dec 9, 2026)' },
   { file: 'tests/lands/la8/helper-files-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\\\'s team\\\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\\\'s that is not built yet): the file\\\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', owner: 'cards_chests_builder', lifts: 'O2391 (the keeper\'s row of Land 8\'s D6, phase1_mapper\'s numbers by mail, Dec 9, 2026, 4:13 PM MT)' },
   { file: 'tests/lands/la8/hierarch-guards.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D7 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.170, game-plan/BALANCE-feel.md l.248; the cure is enemies_builder\\\'s, src/sim/enemies/index.ts, toPost): on no step of a fight of the Hierarch\\\'s does the centre of a guard that has a post lie inside the Hierarch\\\'s body', owner: 'enemies_builder', lifts: 'O2428 (the keeper\'s row, phase1_mapper by mail, Dec 9, 2026, 5:57 PM MT): a guard walks through the middle of the Hierarch of the Host' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },

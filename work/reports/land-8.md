@@ -126,6 +126,37 @@ come again each 4.40 s. The plan names no rule that an elite must have a card fo
 test is written: the reading is the elites builder's file and the plan's owner's word. One row to the keeper,
 one line to the elites builder, and it is said to the lead.
 
+### The Judicator's cure under this line, and the test of the rides written to it (Dec 9, 2026, 9:03 to 9:11 PM MT)
+
+RULED by the lead (ld8g, 7:35 PM MT; ld8h): the second reading of l.518; his arrival counts as the March once
+made; where both cards hold the March goes first. CURED by the elites builder's
+5aeb729c8a1c97b6c9da82b0e2e17e5bc0f2c597 on agent/land-2, merged under this line (`tests/tools/skips.list.ts`
+met by hand: every row that stands in the code kept, by the tool's check). MEASURED on the join, the ten
+rides of `judicator-ride.test.ts` as they were (no levels): 6 Crosses in each of the eight rides of Levels 6
+to 9, 2 and 1 on Level 10; a Star-Turn in 9 of the 10 (2 to 5 a ride; none on LA8.10, seed 20261202). On that
+one ride the Cross's When holds to the end and the way out is refused (the same line of print, taken out
+again; 137 bodies on the field at its end). With 30 levels given (a trial, not kept): 4 or 5 Crosses in every
+ride, a Star-Turn in the eight of Levels 6 to 9 and in neither ride of Level 10 (there the pivot's way out
+was refused at each of the 8 Crosses; lock, lane, sight and whole shape held). UNKNOWN: what on Level 10
+closes the way out at his feet; not sought.
+THE TEST: "the rides together tell a Star-Turn" is gone; two stand in its place, each asked of the greater
+part of the rides and of no one of them: the Cross is struck again after its first; a Star-Turn is told. The
+keeper's row of 6:29 PM is answered so far: the case is driven by the cure and the keep-by rider in 9 rides of
+10, and not in every ride.
+
+MEASURED on the join, each run alone on the machine (written Dec 9, 2026, 9:28 PM MT, clock read):
+`npx vitest run tests/lands/la8/ tests/tools/skips.test.ts` exit 0, 9 files, 111 passed, 2 expected fail
+(D6, D7), 184 s; `npx vitest run tests/sim/boss/ tests/sim/enemies/formation*.test.ts` exit 0, 320 files
+passed, 5 skipped, 5,361 tests passed, 137 skipped, 10 todo, 749 s. Against the same run at 4831984f (5,366
+passed, 131 skipped): one test more (the elites builder's in `lane-marks.test.ts`) and six more skipped, all
+six the stored rides of `tests/sim/boss/runner-wall-what.test.ts` (1) and
+`tests/sim/boss/skylord-block-what.test.ts` (5), each an `it.skipIf(!ofThisDataSet(...))` with its row in the
+kept list: STATED from the two files, the rides were stored over the data set before the data head 4e5452e1
+that 28978bd8 brought under. They are the boss builder's; nothing of this line touches them.
+`node tools/skips.mjs --check` exit 0. `npx tsc --noEmit -p .` exit 1 with the 75 lines of the sparse clone,
+none under src/sim, tests/sim, tests/lands or tests/tools. NOT RUN: the other lands' tests, tests/sim/enemies
+beyond the five formation files, the whole npm test, the build, the pre-push.
+
 ### The Star-Turn: no rider found that makes every ride tell one (the row given to the keeper at 6:29 PM MT)
 
 Tried, MEASURED, ten rides each unless said: the rider who keeps by him with no levels: 3 of 10 tell a
