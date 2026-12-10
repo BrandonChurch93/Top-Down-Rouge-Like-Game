@@ -89,8 +89,27 @@
 //   (b) "a frozen body lands no strike": no `riderHit` names a body that stands frozen on that step with
 //     an attack that is not a touch (`RiderHit.attack`, 'contact' "for a body's touch",
 //     src/sim/contract/modules.ts). A touch is ruled no fault and is counted as before.
-// On the cure each reports "expected to fail but passed": that is the cure's green, and `it.fails` then
-// turns to `it` in the head that carries it.
+// On the cure each reports "Expect test to fail": that is the cure's green, and `it.fails` then turns to
+// `it` in the head that carries it.
+// THE STAGE (added Dec 10, 2026, 1:36 PM MT, a fault of my own design set right: the four rides met (a)
+// on one ride alone, by one Phial, and under another seat's cure that ride changed and met none, so the
+// expected failure passed with the fault uncured). A fifth ride, the first level on the bed's first seed,
+// on which THE TEST'S HAND lays the Phial's Freeze, by the very call the field makes at a Phial's touch
+// (`weapons.freeze` on every living body whose circle reaches `state.view`, the Phial's three settings
+// and its name, after the field's `collect`, the step of the pickups), each time no hold of its own
+// stands and the field holds what a clause needs: two regulars or elites in no part of a card, with no push
+// waiting, closer than the separation keeps them (`enemy_sep_factor` times the sum of their radii), or a
+// soft body in the strike of its card with a live hazard of its own. A staged body, for the two clauses,
+// is one the hand froze, while it is held: from the first move, whether it shows the Freeze yet or not
+// ("the freeze holds from the step it lands", the same ruling). The two clauses are asked of the four
+// rides and of the stage together; a clause of its own asks that the stage laid what they need. The stage
+// writes the state by its hand and is asked nothing else: no guard, no hash. On the stage (a) is asked of
+// "a regular or an elite" (LR80's words: the forms `regular`, `elite`, `namedElite`) and of a move
+// farther than the slack of a sum of floats. A body of an event (the form `event`) that the stage froze
+// and that moved is COUNTED and asked nothing: MEASURED 1:46 PM MT under a throwaway that lets `separate`
+// move no held body, 1,210 such moves stayed, one body the same 0.066 L a step along one line, more than
+// the separation's cap: something that is not the separation carries it, not traced, and it is before
+// the lead.
 // NOT HELD HERE: the multiplier of a mutation's Freeze under its cap; the two stacks of Chill a body takes
 // in its immunity; that a hard body in a committed tell takes the slow in the Freeze's place (the moves
 // of a hard body at that very slow are counted); how the immunity runs for a Freeze the Phial laid over
@@ -138,6 +157,10 @@ const FREEZE_S = data.number('status_freeze_s');
 const IMMUNE = ticksOf(data.number('status_freeze_immunity_s'));
 const PHIAL_S = data.number('phial_freeze_s');
 const SHARE = data.number('boss_freeze_resistance');
+/** The Phial's two settings of a hard body (l.125), and how near the separation lets two centres come, in sums of their radii (l.248), read. */
+const PHIAL_SLOW = data.number('phial_hard_body_slow');
+const PHIAL_SLOW_S = data.number('phial_hard_body_slow_s');
+const KEPT_APART = data.number('enemy_sep_factor');
 const MUTATION_MOST_S = data.numbers('mutation_cc_cap').slice(-ONCE)[NONE]!;
 /** The speed a hard body keeps under the slow that stands for a Freeze it resists (l.110), read. */
 const HARD_SLOWED = ONCE - data.number('hard_body_control_slow');
@@ -157,6 +180,8 @@ const LEVELS: readonly LevelId[] = [FIRST_MET, STRONGER].flatMap((row) => (row =
 /** The forms the plan's LR80 speaks of ("a regular or an elite") and LR67's hard bodies that the levels hold. */
 const SOFT: readonly string[] = ['regular', 'event', 'elite', 'namedElite'];
 const HARD: readonly string[] = ['giant', 'boss'];
+/** LR80's "a regular or an elite", the forms the stage asks the ruling's (a) of. */
+const ASKED: readonly string[] = ['regular', 'elite', 'namedElite'];
 
 /** A hazard of a body as the watch keeps it. */
 interface Kept { phase: string; liveAt: number; endAt: number; shape: string; once: boolean }
@@ -291,7 +316,7 @@ function watched(): { modules: Modules; seen: Seen } {
             } else if (far !== NONE) {
               seen.partedMoves += ONCE;
               seen.partedFarthest = Math.max(seen.partedFarthest, far);
-              seen.crowd.push(`${who}: moved ${far} L with no push waiting`);
+              if (far > SLACK && ASKED.includes(b.form)) seen.crowd.push(`${who}: moved ${far} L with no push waiting`);
               if (far > PARTED + SLACK) seen.parted.push(`${who}: moved ${far} L with no push waiting, the separation's cap of a step is ${PARTED} L`);
             }
           }
@@ -420,6 +445,94 @@ function watched(): { modules: Modules; seen: Seen } {
   return { modules, seen };
 }
 
+/** What the stage saw: the layings of the hand, the bodies they held, what the field held at a laying, the moves and the hits of a staged body, and the two clauses' finds. */
+interface Staged { lays: number; bodies: number; pairs: number; strikes: number; moves: number; touches: number; dust: number; eventMoves: number; eventFarthest: number; crowd: string[]; struck: string[] }
+const pushWaits = (e: Enemy): boolean => (e.status as { push?: unknown } | undefined)?.push !== undefined;
+/** The stage: the real modules, and the test's hand that lays the Phial's Freeze after the field's `collect`. */
+function staged(): { modules: Modules; seen: Staged } {
+  const real = buildModules();
+  const seen: Staged = { lays: NONE, bodies: NONE, pairs: NONE, strikes: NONE, moves: NONE, touches: NONE, dust: NONE, eventMoves: NONE, eventFarthest: NONE, crowd: [], struck: [] };
+  /** The bodies the hand froze, and the step the last of its holds ends on. */
+  const mine = new Set<number>();
+  let standsTo = NONE;
+  let before: { id: number; form: string; part: string; x: number; y: number; pushed: boolean }[] = [];
+  const stagedNow = (state: State, e: Enemy): boolean => !e.gone && mine.has(e.id) && state.clock.tick < e.stunUntil && SOFT.includes(e.form);
+  const modules: Modules = {
+    ...real,
+    enemies: {
+      ...real.enemies,
+      move(state, ctx) {
+        before = state.enemies.filter((e) => stagedNow(state, e)).map((e) => ({ id: e.id, form: e.form, part: partOf(e), x: e.pos.x, y: e.pos.y, pushed: pushWaits(e) }));
+        real.enemies.move(state, ctx);
+      },
+    },
+    boss: {
+      ...real.boss,
+      move(state, ctx) {
+        real.boss.move(state, ctx);
+        for (const b of before) {
+          const e = state.enemies.find((x) => x.id === b.id);
+          if (e === undefined || e.gone) continue;
+          seen.moves += ONCE;
+          const far = hypot(e.pos.x - b.x, e.pos.y - b.y);
+          if (b.pushed || far === NONE) continue;
+          if (!(far > SLACK)) seen.dust += ONCE;
+          else if (!ASKED.includes(b.form)) {
+            seen.eventMoves += ONCE;
+            seen.eventFarthest = Math.max(seen.eventFarthest, far);
+          } else seen.crowd.push(`the step ${state.clock.tick}, body ${b.id}, ${b.form}, in ${b.part}, frozen by the stage: moved ${far} L with no push waiting`);
+        }
+        before = [];
+      },
+    },
+    field: {
+      ...real.field,
+      collect(state, ctx) {
+        real.field.collect(state, ctx);
+        const freeze = real.weapons.freeze;
+        const tick = state.clock.tick;
+        if (freeze === undefined || state.run.phase !== 'live' || tick < standsTo) return;
+        const v = state.view;
+        const inView = state.enemies.filter((e) => !e.gone && Math.abs(e.pos.x - v.x) <= v.w / TWO + e.radius && Math.abs(e.pos.y - v.y) <= v.h / TWO + e.radius);
+        const free = inView.filter((e) => SOFT.includes(e.form) && !(tick < e.stunUntil));
+        const loose = free.filter((e) => ASKED.includes(e.form) && partOf(e) === 'none' && !pushWaits(e));
+        let pairs = NONE;
+        loose.forEach((a, i) => {
+          for (const b of loose.slice(i + ONCE)) if (hypot(b.pos.x - a.pos.x, b.pos.y - a.pos.y) < (a.radius + b.radius) * KEPT_APART - SLACK) pairs += ONCE;
+        });
+        const strikes = free.filter((e) => partOf(e) === 'strike' && [...hazardsOf(state, e.id).values()].some((h) => h.phase === 'live')).length;
+        if (pairs === NONE && strikes === NONE) return;
+        seen.lays += ONCE;
+        seen.pairs += pairs;
+        seen.strikes += strikes;
+        for (const e of inView) freeze(state, ctx, e.id, PHIAL_S, PHIAL_SLOW, PHIAL_SLOW_S, PICKUP.phial);
+        for (const e of inView) {
+          if (!(tick < e.stunUntil) || !SOFT.includes(e.form)) continue;
+          mine.add(e.id);
+          seen.bodies += ONCE;
+          standsTo = Math.max(standsTo, e.stunUntil);
+        }
+      },
+    },
+    rider: {
+      ...real.rider,
+      takeHits(state, ctx) {
+        const sent = (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
+        const from = sent.length;
+        real.rider.takeHits(state, ctx);
+        for (const event of sent.slice(from)) {
+          if (event.type !== 'riderHit') continue;
+          const e = state.enemies.find((x) => x.id === event.from);
+          if (e === undefined || !stagedNow(state, e)) continue;
+          if (event.attack === TOUCH) seen.touches += ONCE;
+          else seen.struck.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}, frozen by the stage: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
+        }
+      },
+    },
+  };
+  return { modules, seen };
+}
+
 /** The bed's start with a level in its place, no save's first run, a view of 1 by name, the knight kept alive. */
 function startOn(level: LevelId): RunStart {
   return { ...start, level, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE };
@@ -435,6 +548,14 @@ const RIDES = LEVELS.flatMap((level) => BED_SEEDS.map((seed) => {
   const run = bedRun(`a Freeze on ${level}, the bed's fighter, seed ${seed}`, seed, new FightRider(), { start: startOn(level), capSteps: watchOf(level), modules: watch.modules });
   return { level, seed, seen: watch.seen, run };
 }));
+/** The stage: the first level on the bed's first seed, the bed's fighter, the same half, the test's hand laying the Phial's Freeze. */
+const STAGE = (() => {
+  const level = LEVELS[NONE]!;
+  const seed = BED_SEEDS[NONE]!;
+  const stage = staged();
+  const run = bedRun(`a Freeze laid by the test's hand on ${level}, the bed's fighter, seed ${seed}`, seed, new FightRider(), { start: startOn(level), capSteps: watchOf(level), modules: stage.modules });
+  return { level, seed, seen: stage.seen, run };
+})();
 /** The last ride again on the plain modules, ridden once. */
 let plain: BedRun | null = null;
 function plainOf(): BedRun {
@@ -576,13 +697,28 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
   });
 
   const EXPECTED = 'EXPECTED FAIL (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
-  const all = (of: (seen: Seen) => readonly string[]): string => RIDES.flatMap((ride) => of(ride.seen).slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
+  /** The first finds of a clause on each of the four rides and on the stage, each with its ride. */
+  const all = (of: (seen: Seen | Staged) => readonly string[]): string => [...RIDES, STAGE].flatMap((ride) => of(ride.seen).slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
 
-  it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no push waiting on it, stands after the move where it stood`, () => {
+  it('the stage is whole: the test\'s hand laid the Phial\'s Freeze on two regulars or elites closer than the separation keeps them and on a soft body in its strike with a live hazard, and a staged body stood through a move', () => {
+    const seen = STAGE.seen;
+    console.log(
+      `the stage on ${STAGE.level}, seed ${STAGE.seed}: ${STAGE.run.steps} steps; layings ${seen.lays}, soft bodies they held ${seen.bodies}`
+      + `; at a laying, pairs in no part of a card closer than the separation keeps them ${seen.pairs}, bodies in a strike with a live hazard ${seen.strikes}`
+      + `; moves a staged body was held on ${seen.moves}, of them with no push waiting: a regular or an elite moved ${seen.crowd.length}, a body of an event moved ${seen.eventMoves} (the farthest ${seen.eventFarthest} L), moved no farther than the floats' slack ${seen.dust}; hits on the knight that name a staged body: a touch ${seen.touches}, a strike ${seen.struck.length}`
+      + `; the four rides: parted moves ${sum((s) => s.crowd.length)}, strikes ${sum((s) => s.struck.length)}`,
+    );
+    expect(STAGE.run.steps).toBe(watchOf(STAGE.level));
+    expect(seen.pairs, 'a pair closer than the separation keeps them, frozen by the stage').toBeGreaterThan(NONE);
+    expect(seen.strikes, 'a body in its strike with a live hazard, frozen by the stage').toBeGreaterThan(NONE);
+    expect(seen.moves, 'a move a staged body was held on').toBeGreaterThan(NONE);
+  });
+
+  it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood`, () => {
     expect(all((s) => s.crowd)).toBe('');
   });
 
-  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
+  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
     expect(all((s) => s.struck)).toBe('');
   });
 
