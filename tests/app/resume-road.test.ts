@@ -28,7 +28,10 @@ import { createSaves, memoryDoor, readSaveRules } from '../../src/app/save/index
 import type { SaveRules, Saves } from '../../src/app/save/index';
 import { settingNumbers } from '../../src/data/index';
 import { hashState } from '../../src/sim/index';
-import type { Modules, State } from '../../src/sim/index';
+import type { Modules, RunStart, State } from '../../src/sim/index';
+import type { Moves } from '../../src/sound/count';
+import { SoundSession } from '../../src/sound/session';
+import type { Signal } from '../../src/sound/triggers';
 import { shownItem } from '../../src/ui/item-art';
 import { ACTION, abandonMoment } from '../../src/ui/binders/abandon_confirm';
 import type { AbandonView } from '../../src/ui/binders/abandon_confirm';
@@ -73,12 +76,30 @@ const withGold = (): Modules => {
 
 interface Page { saves: Saves; core: Core; map: Map<string, string>; door: ReturnType<typeof faultyDoor> }
 /** A page on a store: the save opened, and the app's core over it. */
-async function page(map: Map<string, string> = new Map(), with_: { rules?: SaveRules; tabs?: ReturnType<ReturnType<typeof browser>['tab']> } = {}): Promise<Page> {
+async function page(map: Map<string, string> = new Map(), with_: { rules?: SaveRules; tabs?: ReturnType<ReturnType<typeof browser>['tab']>; sounds?: SoundSession } = {}): Promise<Page> {
   const door = faultyDoor(memoryDoor(map));
   const saves = createSaves({ door, ...(with_.rules === undefined ? {} : { rules: with_.rules }), ...(with_.tabs === undefined ? {} : { tabs: with_.tabs }) });
   await saves.open();
-  return { saves, map, door, core: createCore({ window: windowOf('wide'), seed: SEED, saves, modules: withGold }) };
+  return { saves, map, door, core: createCore({ window: windowOf('wide'), seed: SEED, saves, modules: withGold, ...(with_.sounds === undefined ? {} : { sounds: with_.sounds }) }) };
 }
+/** A count of the sound that keeps what it was sent (tests/app/sound-lines.test.ts), and the rides it was told begun. */
+class Kept extends SoundSession {
+  readonly sent: Signal[] = [];
+  readonly begun: RunStart[] = [];
+  override signal(signal: Signal): Moves {
+    this.sent.push(signal);
+    return super.signal(signal);
+  }
+  override runBegins(start: RunStart): Moves {
+    this.begun.push(start);
+    return super.runBegins(start);
+  }
+}
+/** The signal of a destructive confirm (game-plan/SOUND.md l.2213, U020), as the app's map names it (src/app/sound-signals.ts). */
+const DESTRUCTIVE = 'app.destructiveConfirm';
+/** The signal of a plain press (src/app/sound-signals.ts). */
+const PRESS = 'app.press';
+const confirms = (kept: Kept): number => kept.sent.filter((signal) => signal.trigger === DESTRUCTIVE).length;
 /** Everything asked of the store so far has been answered: the save answers its asks in their order. */
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
 const live = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
@@ -120,8 +141,8 @@ async function saveAndLeave(at: Page): Promise<void> {
   core.step();
 }
 /** A page whose ride was saved and left: Main stands with the card. */
-async function left(map: Map<string, string> = new Map()): Promise<{ at: Page; state: State }> {
-  const at = await page(map);
+async function left(map: Map<string, string> = new Map(), sounds?: SoundSession): Promise<{ at: Page; state: State }> {
+  const at = await page(map, sounds === undefined ? {} : { sounds });
   const state = await paused(at);
   await saveAndLeave(at);
   expect(at.core.screen()).toEqual({ id: 'main_menu', moment: 'saved' });
@@ -410,6 +431,31 @@ describe('OWED O1360, G6 l.103, l.115, SCREENS-menus.md l.579: Abandon', () => {
     expect(Object.values(again.saves.account().receipts)).toHaveLength(1);
   });
 
+  it('SOUND.md l.2213, U020, "menu.abandon.action ABANDON (confirm of the Abandon prompt ...)": the confirm taken tells the destructive confirm once; the asking and a CANCEL tell none', async () => {
+    const sounds = new Kept();
+    const { at } = await left(new Map(), sounds);
+    openPanel(at.core);
+    at.core.act(ABANDON);
+    at.core.act(CANCEL);
+    at.core.act(ABANDON);
+    expect(confirms(sounds), 'nothing is confirmed yet').toBe(0);
+    const before = sounds.sent.length;
+    expect(at.core.act(ACTION)).toBe('screen');
+    expect(at.core.screen().id).toBe('main_menu');
+    expect(confirms(sounds)).toBe(1);
+    expect(sounds.sent.slice(before).map((signal) => signal.trigger), 'the confirm sounds as no plain button').not.toContain(PRESS);
+  });
+
+  it('SOUND.md l.2200, U007: a ride taken up is told to the sound as a ride begun, once', async () => {
+    const sounds = new Kept();
+    const { at, state } = await left(new Map(), sounds);
+    const before = sounds.begun.length;
+    openPanel(at.core);
+    expect(at.core.act(RESUME)).toBe('screen');
+    expect(at.core.state()).not.toBeNull();
+    expect(sounds.begun.slice(before)).toEqual([state.meta.start]);
+  });
+
   it('what the Abandon pays is what the rules bank for End the run on the same state (l.113, l.115: "Death share only")', async () => {
     const ended = await left();
     openPanel(ended.at.core);
@@ -504,10 +550,10 @@ describe('OWED O1360 and O2563, G6 l.103: "If starting a new Ride would replace 
 
 describe('OWED O1360, H9 l.135, SCREENS-menus.md l.578: a saved ride this build cannot read', () => {
   /** A page of a build whose ride version is one under the stored ride's: the ride reads as newer. */
-  async function unread(): Promise<Page> {
+  async function unread(sounds?: SoundSession): Promise<Page> {
     const { at } = await left();
     const rules = readSaveRules();
-    const again = await page(new Map(at.map), { rules: { ...rules, runVersion: rules.runVersion - 1 } });
+    const again = await page(new Map(at.map), { rules: { ...rules, runVersion: rules.runVersion - 1 }, ...(sounds === undefined ? {} : { sounds }) });
     expect(again.saves.run().kind).toBe('newer');
     expect(again.core.act(TO_MAIN)).toBe('screen');
     return again;
@@ -580,6 +626,21 @@ describe('OWED O1360, H9 l.135, SCREENS-menus.md l.578: a saved ride this build 
     expect(at.core.act(RIDE_OUT)).toBe('screen');
     expect(at.core.state()).not.toBeNull();
     expect(at.saves.hasRun()).toBe(true);
+  });
+
+  it('SOUND.md l.2213, U020, "menu.resume.discard_btn DISCARD": the discard confirmed tells the destructive confirm once; the asking and a CANCEL tell none', async () => {
+    const sounds = new Kept();
+    const at = await unread(sounds);
+    askedToRide(at.core);
+    at.core.act(DISCARD);
+    at.core.act(CANCEL);
+    at.core.act(DISCARD);
+    expect(confirms(sounds), 'nothing is confirmed yet').toBe(0);
+    const before = sounds.sent.length;
+    expect(at.core.act(DISCARD_GO)).toBe('screen');
+    expect(at.saves.hasRun()).toBe(false);
+    expect(confirms(sounds)).toBe(1);
+    expect(sounds.sent.slice(before).map((signal) => signal.trigger), 'the confirm sounds as no plain button').not.toContain(PRESS);
   });
 });
 
