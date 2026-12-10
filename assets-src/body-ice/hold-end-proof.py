@@ -54,19 +54,18 @@ SAID = 'out/work/bodies/HOLD-END.json'
 STEM = "Dusk Knight - Ice of a long hold tells its end, tick by tick, with motion and under Reduce Motion, on land 1's painted floor"
 ZOOM = P.ZOOM
 # the rows of the sheet: the window, the floor, the body, the mode, the way, what the row is, how many of the turns are set
-# (None: every one; a count: the last so many, where the tremble is widest) and whether the row is set larger
+# (None: every one; a count: the last so many, where the tremble is widest; under Reduce Motion a count: the calm hold and the
+# change's end alone) and whether the row is set larger
 ROWS = (
-    ('phoneUpright', 'palest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES: the ice trembles sideways, ever wider; the body stands', None, False),
+    ('phoneUpright', 'palest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES: the ice trembles sideways, ever wider; the body stands', 6, False),
     ('phoneUpright', 'palest', 'regular', 'built', 'calm', 'THE SAME UNDER REDUCE MOTION: nothing moves; the ice thins once and stays', None, False),
-    ('phoneUpright', 'darkest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', None, False),
-    ('phoneUpright', 'darkest', 'elite', 'built', 'move', 'AN ELITE BOAR RAIDER (its rim), THE PAINTED PIECES', 4, False),
-    ('phoneUpright', 'darkest', 'five', 'built', 'move', 'FIVE SIDE BY SIDE TELL ON ONE TICK, THE PAINTED PIECES', 2, False),
-    ('wide', 'palest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', None, False),
-    ('wide', 'darkest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', None, False),
-    ('wide', 'darkest', 'five', 'built', 'calm', 'FIVE SIDE BY SIDE UNDER REDUCE MOTION, THE PAINTED PIECES', None, False),
-    ('wide', 'palest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', 4, True),
+    ('phoneUpright', 'darkest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', 4, False),
+    ('phoneUpright', 'darkest', 'elite', 'built', 'move', 'AN ELITE BOAR RAIDER (its rim), THE PAINTED PIECES', 2, False),
+    ('phoneUpright', 'darkest', 'five', 'built', 'move', 'FIVE SIDE BY SIDE TELL ON ONE TICK, THE PAINTED PIECES: every second body\'s ice goes the other way', 1, False),
+    ('wide', 'darkest', 'regular', 'code', 'move', "A REGULAR BOAR RAIDER, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack)", 4, False),
+    ('wide', 'darkest', 'five', 'built', 'calm', 'FIVE SIDE BY SIDE UNDER REDUCE MOTION, THE PAINTED PIECES: the calm hold, and the end of the one change', 1, False),
+    ('wide', 'palest', 'regular', 'built', 'move', 'A REGULAR BOAR RAIDER, THE PAINTED PIECES', 3, True),
     ('wide', 'palest', 'regular', 'built', 'calm', 'THE SAME UNDER REDUCE MOTION', None, True),
-    ('wide', 'palest', 'regular', 'code', 'move', "A REGULAR BOAR RAIDER, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack)", 4, True),
 )
 
 
@@ -140,7 +139,13 @@ def main():
 
     def cells_of(w, floor, body, mode, way, turns, large):
         tt = ticks[way]
-        shown = tt if turns is None or way == 'calm' else [tt[0], tt[1], *tt[2:-1][-turns:], tt[-1]]
+        if turns is None:
+            shown = tt
+        elif way == 'calm':
+            # the calm hold and the end of the one still change
+            shown = [tt[0], tt[-2]]
+        else:
+            shown = [tt[0], tt[1], *tt[2:-1][-turns:], tt[-1]]
         cells = []
         for t in shown:
             s = stills[(body, mode, way, t, w, floor)]
