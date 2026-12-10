@@ -4,6 +4,44 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 9:06 PM (clock read) MT: D1 lifted on the land's ONE head (the lead's pr15 of 8:59 PM)
+
+THE ORDER: "merge 28978bd8 under your Land 4 head, write D1 as a plain test, take its row out of the kept list
+by the tool, your lands tests alone, and the new ONE head to me with your free disk."
+`src/data/MANIFEST.json` MOVES in the merge fcb6a79493b5c5a18250897b3667fb06aeeb765d (the data head 4e5452e1
+lies under the enemies builder's cure). No stored ride is moved or made.
+
+WHAT THE HEAD HOLDS (the sha of this record is in the mail): the land's line as it stood (c828643b: the taken
+f3954fb3, the boss builder's fac5da5b under it, D5's cure 444d6421, the measure of O2454, four tables ridden
+anew), and over it the merge of 28978bd8f70ebde7ad75e84954862ff7dca93d1d (agent/enemies-level4: the cure
+807f9be3 and its record) with the lift in the same sha: tests/lands/la4/lessons-order.test.ts, `it` for
+`it.fails` ("D1, cured (...)"), no expect moved; the row of D1 out of tests/tools/skips.list.ts, held by
+`node tools/skips.mjs --check` (the tool writes no file; the row is taken out by hand and the tool is the
+judge). One conflict, tests/tools/skips.list.ts: every note of both sides kept.
+
+MEASURED, alone on the machine, on fcb6a794:
+- `nice -n 15 npx vitest run tests/lands/la4 tests/tools/skips.test.ts`, 9:04:03 to 9:05:22 PM: EXIT 0; 7 files
+  passed; 30 tests passed, 1 expected fail (D4). D1's line: "LA4.4: the entry "Flier, Summoner"; the first
+  Flier at 60.0 s of the wave, the first Summoner at 180.0 s" (before the cure: 180.2 s and 60.0 s).
+- `nice -n 15 npx tsc --noEmit -p .`, 9:05:30 to 9:05:56 PM: EXIT 0.
+- `node tools/skips.mjs --check`: EXIT 0, 141 places, 141 rows (18 fails).
+- THE RED OF THE JOIN BEFORE THE LIFT was measured on the side tree (f3954fb3 with 807f9be3, 8:23 PM): 1 failed
+  of 6, the mark's "Expect test to fail".
+
+NOT RUN ON THIS HEAD, by the order's "your lands tests alone": every test outside tests/lands/la4 and
+tests/tools/skips.test.ts; the build; no ride.
+KNOWN RED UNDER THIS HEAD, not run here: tests/bots/courtier-ride.test.ts l.139, of the boss builder's fac5da5b
+(MEASURED by me at 0e9308e9 and on fac5da5b alone, 7:12 to 7:14 PM; by him on e30821102), red until the
+capture builder records replays/la7-5-all-seed-0.json anew (the lead's pr14).
+THE SIDE SHA ac1d553664bae9b54a4c3e902d28ec972c6672fb (`agent/land-4-d1`, my pick P13 of 8:33 PM) IS NOT
+HANDED IN and is superseded by this head: the lead's order names the land's head. A wide run of mine on it
+(tests/lands, tests/sim/enemies, director, boss, field, contract, integration, tests/scenes/level, tests/data,
+tests/bots; begun 8:32:02 PM, alone) was KILLED by me at 9:03 PM unfinished, to run the order's tests alone: it
+is no measure.
+THE TABLES of tests/lands/la4/rides/ were ridden before this merge: LA4.4's lessons come in the other order
+now, so its table is of the old order; the ten are owed anew (the record below).
+Free disk: 6019 MB.
+
 ## Dec 9, 2026, 8:33 PM (clock read) MT: four levels ridden anew after the cures of D2, D3 and D5; D1's cure met on a side sha
 
 NOT HANDED IN (this head stands over D5's, which waits for the main that holds B2, the lead's pr14 of 7:35 PM).
