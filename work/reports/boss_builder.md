@@ -1,5 +1,87 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 118: O2623 LAID IN (LAND 2, THE CROSSED GRAFT: A SEAM AFTER EVERY QUAKE STOMP), BUILT BY THE ELITES BUILDER ON A LENT LINE; ONE FAULT OF IT MENDED (ENGINE MATHEMATICS IN THE RULES)
+
+WRITTEN 5:05 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
+over df20fef8b (J 118, the mend), c7c739c2a (the merge), over 199381963 (the head of origin before this
+push). The lent line: agent/elites_builder-lent-j 3da46733daa9beac20e48868564131a251aad331, three commits
+(c71db6142 red first; 0f5381516 red first, the fixture's place mended; 3da46733d the cure). Laid in by ONE
+merge, by the lead's bb27 (4:45 AM). Never rebased, never forced.
+
+### WHY THIS PIECE
+
+The keeper's row O2623 (rev 239, from my reading 2 of land 2, ruled within the card by the lead's bb25): the
+seam was tried at two places only, so no seam was drawn after 70 of 231 Quake Stomps on the real loop. The
+elites builder offered at 4:12 AM to build it on a lent line (the lead's el9); I said yes at 4:16 AM; the
+lead's bb27 orders the merge.
+
+### WHAT A PLAYER SEES
+
+After every Quake Stomp of the Sentinel a seam is drawn wherever one can lie round the rider. By the wall,
+or with the Sentinel close, it lies to a side of him, where before none was drawn.
+
+### THE CURE (his; src/sim/boss/breaker-la2.ts, seamFor and the new waysRound)
+
+First the two ways tried before, in their order, so a seam offered before lies where it lay. Then the ways
+round the rider, evenly, no more than one rider's body radius apart at the seam's distance, the smallest
+turn from the way beyond him first; of the two of one turn, first the one whose middle is nearer the ring's
+middle. Every check of a place is as it was (the wall, the Sentinel's body, the solids, the reach: card LA2
+l.32 and l.35). I read it line by line: the two first ways give the same two ends and the same turn as
+before, to the bit.
+
+### THE FAULT, AND ITS MEND (J 118, df20fef8b)
+
+waysRound called Math.cos and Math.sin. The rules may not (tests/engine-math.test.ts: those are the
+engine's own approximations, and the state must be the same bit for bit in Node and in every browser). That
+test lies outside the boss folder, so neither his run nor my folder run met it. FOUND by reading the lent
+head before the merge; MEASURED red at the merge c7c739c2a: 1 failed, 13 passed, naming breaker-la2.ts l.177
+and l.178. THE MEND: cos and sin of src/core/math. Named to the lead at 4:46 AM. The elites builder owns the
+slip in his mail of 4:57 AM. FROM NOW the folder's run of a hand-in of mine takes tests/engine-math.test.ts
+with it.
+
+### MEASURED
+
+- BEFORE (199381963, his run): 161 seams over 231 Quake Stomps, 70 bare. RED FIRST (his): 22 failed, 43
+  passed of 65.
+- AFTER, on df20fef8b, my run (engine-math, breaker-la2, crossed-graft-can-do): 3 files, 79 passed, 0
+  failed. 232 seams over 232 Quake Stomps, none bare: the knight who returns 57 of 57, the one who turns at
+  the line 60 of 60, the one who crosses once 58 of 58, the one who stands 57 of 57. No hit in 40 rides.
+- The nine Land 2 ride files that meet the Sentinel (tests/lands/la2/level-2, 5, 7, 9, 10-ride and level-2,
+  5, 7, 9-kiter), run by the elites builder with the mend laid by hand on his tree, 4:48 to 4:57 AM: 9
+  files, 88 passed, 0 failed; the rides' printed lines equal line for line to his run before the mend. NOT
+  run by me.
+- The folder with the two tests beside it (tests/sim/boss, tests/tools/skips.test.ts,
+  tests/engine-math.test.ts), on df20fef8b: 332 files; 327 passed, 0 failed, 5 skipped; 5547 tests passed,
+  131 skipped, 10 todo; 939.01 s; ENDED 0. (The run before: 331 files, 5531 passed; the difference is the 14
+  of engine-math and his 2 new of breaker-la2.)
+- tsc: exit 0. plan-values --check: 0. skips --check: 0. build: exit 0.
+- picks --check: exit 1, as on a branch. New by this head: breaker-la2.ts l.158 (waysRound) and l.192 (the
+  reworded pick of seamFor) in the code and not in the file; l.149 in the file and no more in the code.
+  work/PICKS.md is the lead's and is not touched.
+
+### WHAT MOVES
+
+A ride that meets the Sentinel moves from its first recovery that was bare: a fill is added to the loop.
+Which stored rides of another owner that touches is UNKNOWN; none was run but the nine above.
+
+### WORKING PICKS (rule 24), each with its undo
+
+1. (his, kept) The ways round the rider and their order (waysRound). To undo: the list of the two ways
+   alone.
+2. One seen by him, not a fault yet: tests/lands/la2/level-10-ride.test.ts took 250,152 ms as a file among
+   nine (243,589 ms before); every case passed inside its own limit.
+
+### A SLIP OF MINE
+
+My note to the elites builder after his hand-in was stamped 4:44 AM with no clock read; the clock read 4:40
+AM after it. Said to him at 4:47 AM. No harm; a mail is stamped only with a clock read.
+
+### NOT DONE
+
+- The lead's bb26 (land 5): built and green on the side, red seen first; the next commit on this branch.
+- O2624 (land 3), mine, after it.
+- The whole npm test was not run. The wider list and the stored rides of other owners were not run.
+
 ## J 111 to J 117: THE "CAN DO" OF THE BREAKERS OF LANDS 2 TO 7 HELD ON THE REAL LOOP, ONE LAND A COMMIT. TWO FAULTS CURED (THE LIP'S REACH OF LAND 3, LATENT; THE SEAM'S CROSSING OF LAND 2, BY THE LEAD'S RULING); FOUR LANDS WITH NO FAULT
 
 WRITTEN 4:18 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
