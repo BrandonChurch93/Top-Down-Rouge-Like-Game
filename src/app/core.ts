@@ -1389,19 +1389,20 @@ export function createCore(options: CoreOptions): Core {
       // l.307: the key is the slot's, and the one of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
       // The controller's list the same, in the family of caps that stands (src/app/inputs/gamepad.ts,
-      // `boundButton`). The keys are the account's, written at once (OWED O355); a page that reads only
-      // writes none (exact-rules l.129, H6), and a page with no save holds them while it stands.
+      // `boundButton`). The keys are the account's, written at once (OWED O355); the save of a page that
+      // reads only writes none (exact-rules l.129, H6; src/app/save/saves.ts, `setSetting`), and a page with no
+      // save holds them while it stands.
       if (deed.device === KEY_DEVICES[1]) bindings = { ...bindings, controller: boundButton(bindings.controller, capsFamily(), String(deed.action), Number(deed.slot), String(deed.key)) };
       else if (deed.device === KEY_DEVICES[0]) bindings = { ...bindings, keyboard: bound(bindings.keyboard ?? ownKeys(), String(deed.action), Number(deed.slot), String(deed.key)) };
       else return false;
-      if (saves !== null && !readsOnly()) keepKeys(saves, bindings);
+      if (saves !== null) keepKeys(saves, bindings);
       return true;
     }
     if (deed.type === RESET_KEYS) {
       const { [String(deed.device) as keyof Bindings]: _gone, ...rest } = bindings;
       void _gone;
       bindings = rest;
-      if (saves !== null && !readsOnly()) keepKeys(saves, bindings);
+      if (saves !== null) keepKeys(saves, bindings);
       return true;
     }
     const after = change(account(), deed);
