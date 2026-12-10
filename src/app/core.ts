@@ -730,6 +730,9 @@ export function createCore(options: CoreOptions): Core {
   let slain: Record<string, number> = {};
   /** The ride's every true kill, of whatever body (`slay`; OWED O2722); a ride taken up begins with its record's. */
   let kills = 0;
+  /** The weapons evolved (each by its base weapon's id) and the fusions made in the ride, each once (`slay`; OWED O2722). */
+  let evolved: string[] = [];
+  let fused: string[] = [];
   /**
    * After a step: the first chest's lesson (kit/addenda/030, rule 13: "`run.teach.first_chest` stands through
    * the moving moments of the first chest, where Skip is"). The binder lays its plate wherever
@@ -869,6 +872,8 @@ export function createCore(options: CoreOptions): Core {
     chestLessonStood = false;
     slain = {};
     kills = 0;
+    evolved = [];
+    fused = [];
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -1064,6 +1069,8 @@ export function createCore(options: CoreOptions): Core {
     slain = { ...read.tallies.slain };
     // Every true kill of before (OWED O2722); a record of before that count holds its kills by body alone, and they stand for it.
     kills = read.tallies.kills ?? Object.values(slain).reduce((sum, count) => sum + count, 0);
+    evolved = [...(read.tallies.evolved ?? [])];
+    fused = [...(read.tallies.fused ?? [])];
     if (packs !== null) packThings = packs.runStarts();
     ours = true;
     steering = { x: 0, y: 0 };
@@ -2426,11 +2433,14 @@ export function createCore(options: CoreOptions): Core {
    */
   function slay(events: readonly SimEvent[]): void {
     for (const event of events) {
+      // The forms made, as the rules tell them (the deeds' evidence, src/app/deeds.ts): each id once.
+      if (event.type === 'evolved' && !evolved.includes(event.item)) evolved.push(event.item);
+      if (event.type === 'fused' && !fused.includes(event.into)) fused.push(event.into);
       if (event.type !== 'enemyKilled' || killKind(event) !== 'kill') continue;
       kills += 1;
       if (knownIds().bestiary.has(event.body)) slain[event.body] = (slain[event.body] ?? 0) + 1;
     }
-    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain, kills });
+    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain, kills, evolved, fused });
   }
 
   function away(): { state: State; why: string } | null {
@@ -2496,7 +2506,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    const end = settlementOf(state, state.run.end, { slain, kills });
+    const end = settlementOf(state, state.run.end, { slain, kills, evolved, fused });
     settledRun = null;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });

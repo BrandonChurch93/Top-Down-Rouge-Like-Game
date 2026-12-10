@@ -103,7 +103,7 @@ import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, pendingMoved, previewOf, readAccount, ridesBegun } from './account';
 import { pageTimer } from './claim';
 import type { PageTimer, TabLine, WriterClaim } from './claim';
-import type { Account, Preview, Receipt } from './account';
+import type { Account, Evidence, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
 import { exportCode, encodeCode, readCode } from './export-code';
 import type { CodeFault } from './export-code';
@@ -182,6 +182,8 @@ export interface Settlement {
   mountAwardedId?: string;
   /** The rules' report of the end, kept whole in the receipt. */
   end: Json;
+  /** The ride's evidence for the deeds that count over all rides (src/app/save/account.ts, Evidence), kept in the receipt; left out where the settlement tells none. */
+  evidence?: Evidence;
   /** The tallies, result, unlocks and pending presentations of the same commit (H5: "together"). */
   also?: (draft: Account, receipt: Receipt) => void;
 }
@@ -1246,7 +1248,12 @@ export function createSaves(options: SavesOptions): Saves {
 
     counted(told) {
       if (activeRun === null || refuses()) return;
-      tallies = { slain: { ...told.slain }, ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}) };
+      tallies = {
+        slain: { ...told.slain },
+        ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}),
+        ...(told.evolved !== undefined && told.evolved.length > 0 ? { evolved: [...told.evolved] } : {}),
+        ...(told.fused !== undefined && told.fused.length > 0 ? { fused: [...told.fused] } : {}),
+      };
     },
 
     checkpoint(state, why) {
@@ -1313,7 +1320,7 @@ export function createSaves(options: SavesOptions): Saves {
       if (paidBefore !== undefined) return queued(async () => ({ ...(await commitAll()), receipt: paidBefore, paid: false }));
       const draft = copy(account);
       const gold = Math.max(0, Math.min(end.gold, rules.walletMax - draft.gold));
-      const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end) };
+      const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end), ...(end.evidence === undefined ? {} : { evidence: { evolved: [...end.evidence.evolved], fused: [...end.evidence.fused], rises: end.evidence.rises } }) };
       // A page that reads only pays nothing (H6: "including a second settlement"): the receipt answered is
       // not kept, the wallet does not move, and `paid` is false.
       if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });

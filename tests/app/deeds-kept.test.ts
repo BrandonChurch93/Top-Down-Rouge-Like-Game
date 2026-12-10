@@ -418,18 +418,21 @@ describe('OWED O2722, G5 l.101: the deeds as the settlement of one ended ride la
 describe('OWED O2722: the forms made in a ride reach its receipt through the page that rode it', () => {
   const [WEAPON] = [...knownIds().weapons] as [string];
   const [FUSION] = Object.keys(fusions) as [string];
-  /** A quiet field whose enemies tell, once, an evolution and a fusion as the rules tell them (src/sim/contract/events.ts). */
-  const told = (): Modules => {
+  /**
+   * A quiet field whose enemies tell, once, an evolution and a fusion as the rules tell them
+   * (src/sim/contract/events.ts). `said` is who remembers the telling: the page makes its rules anew at each
+   * ride begun, so one `said` over a page tells in its first ride alone.
+   */
+  const telling = (said: { done: boolean }) => (): Modules => {
     const quiet = quietField();
-    let done = false;
     return {
       ...quiet,
       enemies: {
         ...quiet.enemies,
         move(state, ctx) {
           quiet.enemies.move(state, ctx);
-          if (done) return;
-          done = true;
+          if (said.done) return;
+          said.done = true;
           ctx.emit({ type: 'evolved', item: WEAPON, into: `${WEAPON} (evolved, of a test)` });
           ctx.emit({ type: 'evolved', item: WEAPON, into: `${WEAPON} (evolved, of a test)` });
           ctx.emit({ type: 'fused', parents: [], into: FUSION });
@@ -437,6 +440,8 @@ describe('OWED O2722: the forms made in a ride reach its receipt through the pag
       },
     };
   };
+  /** Each ride begun tells anew. */
+  const told = (): Modules => telling({ done: false })();
   const heardForms = (at: Page): void => {
     let heard = 0;
     const count = at.core.onStep;
@@ -452,6 +457,24 @@ describe('OWED O2722: the forms made in a ride reach its receipt through the pag
     await endToMain(at);
     const [receipt] = Object.values(at.saves.account().receipts) as [Receipt];
     expect(receipt.evidence).toEqual({ evolved: [WEAPON], fused: [FUSION], rises: 0 });
+    expect(countOf(at.saves, FORGE)).toBe(1);
+    expect(countOf(at.saves, UNION)).toBe(1);
+  });
+
+  it('a second ride begun on the same page holds none of the first\'s: its receipt names no form, and the deeds count no more', async () => {
+    const at = await page(new Map(), telling({ done: false }));
+    expect(at.core.act(RIDE)).toBe('screen');
+    heardForms(at);
+    await endToMain(at);
+    const [first] = Object.values(at.saves.account().receipts) as [Receipt];
+    at.core.rideAt(first.level);
+    at.core.step();
+    expect(at.core.state()!.run.end, 'a new ride stands').toBeNull();
+    await endToMain(at);
+    const receipts = Object.values(at.saves.account().receipts);
+    expect(receipts).toHaveLength(2);
+    const second = receipts.find((receipt) => receipt.run_id !== first.run_id)!;
+    expect(second.evidence).toEqual({ evolved: [], fused: [], rises: 0 });
     expect(countOf(at.saves, FORGE)).toBe(1);
     expect(countOf(at.saves, UNION)).toBe(1);
   });

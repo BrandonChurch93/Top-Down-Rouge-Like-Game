@@ -44,7 +44,8 @@
 //    one line here and the map's reader.
 //
 // THE DEEDS' PROGRESS AND THEIR GRANTS (OWED O2722; l.101, G5) are laid last, by src/app/deeds.ts, on the
-// account as the lines below leave it: six of the nine deeds; the three it does not build are named there.
+// account as the lines below leave it, and the ride's EVIDENCE for the deeds that count over all rides (the
+// forms made, the rises) is handed to the save for the receipt.
 //
 // NOT DONE here, owed with the screens that show it: the Runner's escape record (G4). The NEW mark of a mount
 // won is written here (`fresh`); no screen shows it on a mount or takes it out yet (the Stable's, its binder's
@@ -103,6 +104,8 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
     mountUsedId: start.loadout.mount,
     end: structuredClone(end) as unknown as Json,
     ...(won !== null && won.mount !== '' ? { mountAwardedId: won.mount } : {}),
+    // The ride's evidence for the deeds that count over all rides, on every route (catalogue l.156); a ride with none says so.
+    evidence: { evolved: [...(tallies?.evolved ?? [])], fused: [...(tallies?.fused ?? [])], rises: state.stats.rises ?? 0 },
     also: (draft, receipt) => {
       lay(draft, receipt);
       // The deeds last: they read the tallies, the clears and the receipts as this settlement leaves them (G5).

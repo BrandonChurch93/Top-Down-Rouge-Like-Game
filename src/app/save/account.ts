@@ -80,7 +80,19 @@ export interface Receipt {
   mount_awarded_id: string;
   /** The run's end as the rules reported it, whole. */
   end: Json;
+  /** The ride's evidence for the deeds (below); absent in a receipt of before the key, which is evidence of nothing. */
+  evidence?: Evidence;
 }
+
+/**
+ * What a settled ride tells the deeds that count different ids over all rides (OWED O2722;
+ * game-plan/GAME-PLAN-catalogue.md l.156: "Treat an ID set as a distinct count, not the number of events. Add
+ * committed run evidence at settlement, once per run receipt"). `evolved`: the weapons evolved in the ride,
+ * each by its base weapon's id, once (Forge Master). `fused`: the fusions made, each once (Bound in Union).
+ * `rises`: the rises of the ride by any source (the Unbroken Oath: "zero Revive uses in that run"). The save
+ * keeps the names as the page told them; who counts a deed reads them against the data (src/app/deeds.ts).
+ */
+export interface Evidence { evolved: string[]; fused: string[]; rises: number }
 
 /**
  * A Victory whose earned presentation is not seen to its end (exact-rules l.89, F6; l.127, H5). What has
@@ -275,9 +287,20 @@ function shapeFault(what: string, value: unknown, parts: Record<string, (v: unkn
   return null;
 }
 
+function evidenceFault(what: string, value: unknown): string | null {
+  const names = (v: unknown): boolean => Array.isArray(v) && v.every(isName) && new Set(v).size === v.length;
+  return shapeFault(`the evidence of ${what}`, value, {
+    evolved: (v) => (names(v) ? null : `${what} holds no list of different weapons evolved`),
+    fused: (v) => (names(v) ? null : `${what} holds no list of different fusions made`),
+    rises: (v) => (isCount(v) ? null : `${what} holds no whole count of rises`),
+  });
+}
+
 function receiptFault(id: string, value: unknown, known: KnownIds): string | null {
   const what = `the receipt ${id}`;
   return shapeFault(what, value, {
+    // Left out in a receipt of before the key (the interface above).
+    ...(isObject(value) && 'evidence' in value ? { evidence: (v: unknown) => evidenceFault(what, v) } : {}),
     run_id: (v) => (v === id ? null : `${what} is kept under another run's id`),
     level: (v) => (typeof v === 'string' && known.levels.has(v) ? null : `${what} names the unknown level ${JSON.stringify(v)}`),
     route: (v) => (isName(v) ? null : `${what} names no end`),
