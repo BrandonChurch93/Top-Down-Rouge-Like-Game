@@ -5,6 +5,95 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 134, THE SAVED RUN'S LAND HAS ITS PICTURE ON THE CARD AND ON THE PANEL: SEVEN CARD-SIZE COPIES OF THE APPROVED KEY PICTURES, O2616 IN PART (written 9:42 AM MT by the clock, Dec 10, 2026); measured sha 2a3de280651126f538260161e264380274e46635, the handed sha is its second child: 65ae5dfb (assets-src/ui-kit/RECIPE.md, the section KIT 134, words alone) and then this block alone; branch agent/world-kit-lands
+
+STANDING, as before: no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (it ran, exit 0: "base table: 133 files, 59826956 bytes loaded, whole"). NEW STANDING of the same kind: no test of `npm test` holds that a land's copy is what assets-src/ui-kit/lands/make.py makes of its take NOW (the making needs python3 with Pillow); the record's hashes hold the take and the copy byte for byte, and `python3 assets-src/ui-kit/lands/make.py --check` is in assets-src/ui-kit/join/checks.sh, run before every hand-in (it ran, exit 0).
+
+THE ORDER: the lead's kt38 (7:54 AM): "O2616: YES to your order (a) then (b): you build the seven lands only on a checkout that holds KIT 132; Mount won waits on O2591 and on room". WHAT IS BUILT IS LESS THAN THAT ORDER AND IS MY PICK, NOT YET ANSWERED: my question to the lead of 8:09 AM, way (A), "I build on (A) ... unless you say no". No answer had come when this was written. If the lead says (B), this head is not to be merged and nothing of it stands.
+
+A SLIP OF MINE, OWNED: at 7:06 AM I forecast the seven paintings at their own size as "+4.6 MB" of picture memory. That counted the files' kept bytes alone. The ledger counts a picture of the menus LOADED, beside every other picture of the menus: seven of 1672 by 941 are 7 x 6,293,408 B = 44.1 MB loaded, the menus' side would pass the land's side and the peak would stand near 335 MB of 300 (my sum from the ledger's own parts, not the tool's figure). The sheets' builder said the same at 8:06 AM ("none of it fits `menus`"). The full paintings therefore are NOT in this head.
+
+WHAT IT HOLDS:
+- Seven rows of the kit, `picture.LA2` to `picture.LA8`: each the approved key picture of its land whole (a byte copy of references/approved/, held to references/approved/MANIFEST.sha256 l.90 to l.96), reduced ONCE (Lanczos) to the largest draw of the saved run's place in the judged windows, 494 x 278 px (the largest place is 291 x 277.5 px, abandon_confirm/abandon_sideways_phone.json; 171 places in the carried files; the size is read from the carried files and src/data/ui/rules.json `shapes.<shape>.px_per_pt`, no number typed), WebP quality 90. A piece held with the menus (`hold: menus`), status "not approved", waited for by abandon_confirm, main_menu, resume_panel, save_notices, the four screens whose carried files lay the saved run's land.
+- The files ship as public/assets/ui/kit/picture.land2.webp to picture.land8.webp, NOT under the land's code: the ledger of picture memory counts a path that holds a land's code with that land (src/app/doorways/picture-memory.mjs `groupOf`; MEASURED before the name was changed: "assets/ui/kit/picture.LA2.webp: marked menus and counted with LA2: a picture of the menus is released when a land is loaded and is never counted beside one", seven such lines and four of pipeline/art/LEVELS.tsv). The row keeps the code, as the page asks it (src/ui/menu-pictures.ts `rowAddress`). pipeline/art/ui_kit.mjs: `shippedName`, `rowOfShipped`.
+- The red first: 89816848 (tests/world/kit/ui_kit.lands.test.ts, 6 failed of 6 on the join a41559e7; its output under assets-src/ui-kit/red/).
+- The proof sheet and its script (assets-src/ui-kit/proof_lands.py), which proves the stills differ before it writes.
+
+THE COMMITS over the join a41559e7 (KIT 132 56a8b028 merged into KIT 133 affb4532; ONE knot in that merge, this file: both blocks kept, 133 above 132), the oldest first:
+1. 89816848 THE RED.
+2. 53c5840e THE CURE: the seven originals, lands/make.py and its seven copies and record, the seven rows of binds.json, the seven rows of LAID_BY_CODE and the shipped name in pipeline/art/ui_kit.mjs, kit.json by `--take`, BASE-TABLE.md, owed/ICONS-OWED.md, join/checks.sh (`lands` joins the list), src/ui/part-edges.json (seven rows, by `python3 tests/ui/fit/part-edges.py`, no hand), tests/world/kit/ui_kit.lands.test.ts, tests/world/kit/ui_kit.test.ts (the list of pieces bound from a kept take).
+3. 2df5e2d6 THE PACK, public/assets/ui alone.
+4. 359717fe THE PROOF.
+5. 2a3de280 the lands' test rides everywhere: a test that ran only where python3 with Pillow answer was a place not ridden with no row in tests/tools/skips.list.ts (`node tools/skips.mjs --check`: "skips: RED: 1 new without a row", MEASURED on 359717fe); it is taken out, see the standing above. THE MEASURED SHA.
+6. 65ae5dfb assets-src/ui-kit/RECIPE.md alone, the section KIT 134 (where the seven come from, how a copy is made, the facts a row of ASSETS.md needs: model `gpt-image`, the OpenAI Media Service API, made Nov 27 11:19 PM MT for LA2 to LA6 and Nov 28 3:36 PM MT for LA7 and LA8, as references/approved/ says). On it ran: tests/world/kit/ui_kit.status.test.ts and ui_kit.treasure.test.ts (the two that read the recipe), 2 files, 10 passed, 0 failed; `npm run marks` again (9:36 to 9:39 AM), the same last line as on 2a3de280.
+7. This block alone.
+
+MEASURED, ALONE (nothing beside it on my machine), on 2a3de280651126f538260161e264380274e46635, Dec 10, 2026 MT; disk 12,145 MB free at the start, 12,147 MB at the end:
+- 9:01 to 9:26 AM: the kit's list assets-src/ui-kit/join/checks.sh: 38 checks, 36 exit 0, 2 exit 1 (the two known, below). Of the 36: "ui kit: 264 parts on 262 pictures, 7 by code, 0 lacking, 267 files, 29467387 bytes, whole"; "base table: 133 files, 59826956 bytes loaded, whole"; "part-edges: 242 parts, as carried"; lands/make.py --check "ok    assets-src/ui-kit/lands/lands.json"; "skips: PASS: the kept list holds every one, and every row of it stands in the code".
+- tsc (npx tsc --noEmit): exit 0.
+- My tests, tests/world/kit, one file at a time: 57 files, 398 passed, 1 failed, 14 expected fail, 0 skipped. The one failed is row (f) of ui_kit.lay.test.ts, below. ui_kit.lands.test.ts: all passed.
+- 9:26 to 9:30 AM: 28 files of others that read the kit (tests/app/defeat-art, results-rise, results, title-art; tests/world/rider/title-rider; tests/ui/bar-in-strip, beside-ink, binders/codex_bestiary, binders/g2-row-ink, binders/item-ink, binders/results-knight-edge, boss-name-one-line, boss-name-wide, boxed-plates, caps-on-plates, coin-figure, head-room, line-frames, paint-kit, part-edges-size, plate-groups, seat, stacked-words, strip-backdrop, strip-centred, tall-kinds, words-middle, words-tall): 444 passed, 0 failed, 3 skipped.
+- 9:31 to 9:35 AM: the three tests of the menus' pictures in tests/ui (menu-pictures*): 3 files, 19 passed, 1 failed (the fill test, below); tests/tools/parts, 9 files, 73 passed, 0 failed; the parts tool's --check exit 0, "parts: PASS: parts/PARTS.json and the data agree by kind, part by part."; `npm run marks` EXIT 1 (below); the build (npm run build) exit 0, "build: dist/ holds 1020 files, 160743698 bytes (153.30 MiB)".
+- 9:40 to 9:41 AM, on 65ae5dfb, two files of OTHER heads run as scratch copies under tests/world/kit and deleted after (nothing of them is in this head): the app builder's tests/ui/menu-pictures-fill.test.ts as it stands in his 1bfb3ea9 (two import paths changed for the folder, no other byte): 8 passed of 8; the sheets' builder's tests/world/sheets/kit-base-when.test.ts as it stands in his e97230f6 (no byte changed): 10 passed of 10.
+- A whole run before it, 8:33 to 8:58 AM on 359717fe, is superseded by this one (it found the skips' red that 2a3de280 cures) and is not counted.
+
+THE PEAK OF PICTURE MEMORY, by `node src/app/doorways/picture-memory.mjs --check`, MEASURED: on the join a41559e7 294.5 MB of 300 (the menus 102.3 MB); on this head 295.0 MB of 300 (the menus 105 pictures, 106.2 MB); played 254.8 MB of the tripwire of 290, unmoved. So the seven cost 0.5 MB of the peak (their kept bytes, 478,296 B together; 3,845,296 B loaded, on the menus' side, which is not the heavier side). The tool exits 1 on one line alone, as before: "pipeline/PICTURE-MEMORY.tsv is not current: make it again" (its keeper's file, made anew at the join; not made by me).
+
+KNOWN REDS on this head, word for word:
+- NEW, CAUSED BY THIS HEAD, NOT MINE TO EDIT, CURED IN THE APP BUILDER'S HEAD: tests/ui/menu-pictures-fill.test.ts as it stands under this head, 1 failed of 8: "AssertionError: no carried file names a land the pack does not hold: expected undefined to be defined" (l.133 to l.138: the test looks in the tree for a land no pack holds, and now every land is held). Its output: "assets-src/ui-kit/red/KIT 134 the screens test of a land no pack holds, 1 failed of 8 with the cure in the tree, tests-ui menu-pictures-fill.txt". Told to the screens' app builder at 9:02 AM; his word of 9:30 AM: the test is turned in his head 1bfb3ea95e739b76e5ba494ccb49eb5f3be87878 (his commit 5dc266fd, that one file, +8 -7: the lacking row is made by the test). MEASURED by me as a scratch copy on this tree: 8 of 8. THIS HEAD MUST LAND TOGETHER WITH, OR AFTER, THAT HEAD.
+- NEW, CAUSED BY THIS HEAD, THE CURE IS THE LEAD'S PEN: `npm run marks` EXIT 1, twice (on 2a3de280 and on 65ae5dfb), last line: "marks: FAIL  1233 pictures read of this tree (1195 named by a row of ASSETS.md, 38 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1044 with a block, 189 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 408 files under public/assets/, 0 pictures that ship from elsewhere, 408 traced to marked originals or to code; 7 faults; record: out/work/marks/marks.json". The seven faults are one each for the seven picked originals: "an original of public/assets/ui/kit/picture.land<n>.webp has no row in the table Pictures of ASSETS.md". The seven rows want writing in ASSETS.md (not my pen); their facts are in RECIPE.md, the section KIT 134, and the sha256 of each file is below.
+- tests/world/kit/ui_kit.lay.test.ts row (f): "codex_achievements/list_save_a wide: no ink of "Dawnbringer count" is found (the two stills are one in its box)". The Codex fault of the app builder's line, cured in his 87192a57 (witnessed by me before KIT 134; not under this head).
+- `node pipeline/assets-rows.mjs --check` exits 1: "ASSETS.md: 1143 table rows; 1 stand more than once, 1 lines too many". The app builder's cure by the lead's kt38; not cured by me.
+- The ledger's line above.
+
+THE NEW FILES, each with its sha256 (the rows of ASSETS.md are the lead's pen):
+- a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png
+- a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png
+- 3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png
+- 01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png
+- 615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png
+- 21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png
+- 3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59  assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png
+- a01774115177e348d08ba9c54b951a58039a1ffa1f618f568d2736e9d9bed3d3  assets-src/ui-kit/lands/lands.json
+- ad6ed41a6c0176237b11b0bcb40fe638ea56abf7653cc902f59200f6487cb176  assets-src/ui-kit/lands/make.py
+- fa2982c902007d7d38bfcad5eb9817b15243e61f248d95e3d9892ff17e3b6cac  assets-src/ui-kit/lands/picture.LA2.webp
+- c4ba64ec2f4a167347ce0c792b3094d153a4296cb31f30268d228a4245f51fbe  assets-src/ui-kit/lands/picture.LA3.webp
+- 296510a7396531a2df2e49daf715bba23d60bb16991aea2039a7a7321845613f  assets-src/ui-kit/lands/picture.LA4.webp
+- 89fd5e7e1a5656e70a2963808e5154051c38da2b3c3ffaa6622cccb28831363c  assets-src/ui-kit/lands/picture.LA5.webp
+- ac54ae4ca8d44e7c61d9e48820a410c2ec12313ab3fd70c534ce1d265ef851cb  assets-src/ui-kit/lands/picture.LA6.webp
+- 2383cc39bde91b1fe1bbfbe9fef4f9c4be21a1e0612bdff57365c1a06218ebda  assets-src/ui-kit/lands/picture.LA7.webp
+- f95651e3f3ba2432f4ef49c5f8a70661f346d4c7c1b82a8047e841ef5d26061d  assets-src/ui-kit/lands/picture.LA8.webp
+- fa2982c902007d7d38bfcad5eb9817b15243e61f248d95e3d9892ff17e3b6cac  public/assets/ui/kit/picture.land2.webp
+- c4ba64ec2f4a167347ce0c792b3094d153a4296cb31f30268d228a4245f51fbe  public/assets/ui/kit/picture.land3.webp
+- 296510a7396531a2df2e49daf715bba23d60bb16991aea2039a7a7321845613f  public/assets/ui/kit/picture.land4.webp
+- 89fd5e7e1a5656e70a2963808e5154051c38da2b3c3ffaa6622cccb28831363c  public/assets/ui/kit/picture.land5.webp
+- ac54ae4ca8d44e7c61d9e48820a410c2ec12313ab3fd70c534ce1d265ef851cb  public/assets/ui/kit/picture.land6.webp
+- 2383cc39bde91b1fe1bbfbe9fef4f9c4be21a1e0612bdff57365c1a06218ebda  public/assets/ui/kit/picture.land7.webp
+- f95651e3f3ba2432f4ef49c5f8a70661f346d4c7c1b82a8047e841ef5d26061d  public/assets/ui/kit/picture.land8.webp
+- 28200f7d1ae3524325279a1d49b85d66f4f5f4560390b31c543c228ae2806cd6  assets-src/ui-kit/proof_lands.py
+- fe32391a4c40966022c359544011d54996febf3560fd28c20ddcd90068fde271  assets-src/ui-kit/proof/Dusk Knight - the saved run land picture on its card and panel in the four windows, before and after, and the seven copies as shipped, not approved, KIT 134 2df5e2d6 over main 57b00891 - 2120x4136.webp
+- dc37a5da404116b254e61879574793dc44021adfd013420f6d45eecd55cdb33d  tests/world/kit/ui_kit.lands.test.ts
+
+THE PROOF, a working picture, NOT APPROVED: "assets-src/ui-kit/proof/Dusk Knight - the saved run land picture on its card and panel in the four windows, before and after, and the seven copies as shipped, not approved, KIT 134 2df5e2d6 over main 57b00891 - 2120x4136.webp" (1,201,258 B). THE TOOL'S TRIAL, NOT A MOMENT OF THE GAME: no moment of the game shows a run saved in a land past the first (the fixtures save one in LA1 alone, and a moment opened from outside is the carried file as it lies), so the carried file is drawn by the game's own composer and painter with the one change the binder makes (`stills.mjs --source --lay`). MEASURED by the script before it wrote: at every place shown the two stills differ, and 0 px differ outside the places (its lines are in the sheet's head). Land shown: LA5. The land's NAME beside the picture is the file's own ("Borderland Keep") and is left as it lies. The other six lands are shown as the files alone, not in their place.
+
+SEEN BY ME ON THE SHEET, a look not judged: at the card's size each land reads as its own (snow, mire, sand, ash, the fae green, the white court); the picture covers its box with the middle in view, so the ends of the wide painting are cropped away on every card (as LA1's are today).
+
+DOES A RIDE'S HASH OR src/data/MANIFEST.json MOVE: no file of src/data moves. Of src/ one file moves, src/ui/part-edges.json (seven rows, the helper's own tool). No hash of a ride was computed by me (UNKNOWN beyond that).
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json (by `python3 tests/ui/fit/part-edges.py`), and this report. I READ, and did not write, src/app/doorways/picture-memory.mjs (the lands' test imports its `groupOf`).
+LANDS TOGETHER WITH: KIT 132 and KIT 133 (both under it); the app builder's head 1bfb3ea95e739b76e5ba494ccb49eb5f3be87878 (it holds KIT 133 affb4532 by his word; its turned fill test); seven rows of ASSETS.md by the lead for the picked originals (else `npm run marks` fails with 7 faults).
+
+ONE LINE FOR kit/REQUESTS.md (nothing built on it): src/ui/binders/land_view.ts names the land's OWN picture in `backdrop (painted art)` once a pack holds the paintings at their own size; today the Land view lies on LA1 under every land.
+
+WHAT LEAVES THE KIT LATER: when the pack `pictures` (the sheets' builder's) holds `picture.LA<n>` at the paintings' own size behind the hold by screen (O1722, O1723, the app builder's loader), the seven rows leave the kit in that rev: the lands' test holds that each land is in ONE pack alone, so it goes red if both hold one.
+
+QUESTIONS, each with my pick:
+- The seven are held "not approved": each is a reduced, lossy copy of an approved picture that nobody has judged in its place. MY PICK: it stays so until Brandon has seen the sheet.
+- Way (A) itself (my 8:09 AM): MY PICK stands as built.
+
+NOT DONE: the paintings at their own size on the Land view, the World Map and Mount won (wait on the hold by screen and on room; the sheets' builder's pack by his pick of 8:06 AM, the lead to rule); Mount won (waits on O2591 and on room, kt38); the map's paintings (none without the lead's word); my one line each on O1446 and O1450 for the keeper; KIT 124 and KIT 125 over a newer main. O1385 is lent to the sheets' builder with my yes (9:01 AM, the keeper's pairing by the lead's pm186); no file of mine moves for it.
+
+NOT RUN: npm test whole; the page check; anything of tests/ui, tests/app, tests/doorways beyond the 28 others and the three of the menus' pictures named above; nothing on a tree that holds the app builder's 1bfb3ea9 or the sheets' builder's e97230f6 whole (one file of each alone, as a scratch copy); tsc, the build and my 57 files were not run again on the two children (65ae5dfb: one file of words, two reading tests and the marks ran; this block: nothing).
+
 ## KIT 133, THE KEEPER'S REGISTER MADE ANEW ON THE APP BUILDER'S 3f875a44 (MAIN 57b00891 UNDER IT), THE OWED LIST MADE ANEW, LAY ROW (l) MARKED CURED, THE CODEX FAULT SEEN AND PLACED (written 7:01 AM MT by the clock, Dec 10, 2026); measured sha d297a56678854b78a4b6b24aef0d54cf654ddd35, the handed sha is its one child with this block alone; branch agent/world-kit-parts
 
 STANDING, as before: no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in (it ran, exit 0: "base table: 133 files, 59826956 bytes loaded, whole").
