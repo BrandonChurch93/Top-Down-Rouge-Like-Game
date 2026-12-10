@@ -1,5 +1,179 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE TWO ROWS OF THE GIANTS' PAINTER BUILT (A RING THROUGH AN EAGER LIST FOUND WITHOUT A BUILD; THE BUILT PAGE OPENED FOR A HEAD THAT MOVES A READ); THE QUICK LIST ON THE APP BUILDER'S ONE HEAD GREEN; O459'S WALK; WHAT WAITS (Dec 10, 8:54 to 11:10 AM MT)
+
+Why: the lead's tb174 (9:50 AM: "TWO ROWS of kit/REQUESTS.md from the giants painter go to you ... a test that
+walks the imports and finds a ring through eager lists ... and a build with the built page opened for every
+head that changes an import"), and the app builder's ask for my count of the quick list on his one head.
+This entry lies on agent/tools-record, the report file alone. The code is a head of its own, agent/tools-rings
+7c47e91147c4adbdce772a99996ae9226e04e326, three commits over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c:
+RED 0269d25bfa7afe1a9a782bd6f97dcdb085120bd1 (the two tests alone), 7507261f3a488f8805050586ab0eb44f0a7ef875
+(the two tools), 7c47e911 (one row of the register in tools/lib/git-hold.mjs). Files: tests/tools/import-rings.test.ts,
+tests/tools/page-opens.test.ts, tools/lib/import-rings.mjs, tools/page-opens.mjs, tools/lib/git-hold.mjs.
+src/data/MANIFEST.json and the stored rides did not move. It shares no file with agent/tools-o387 ca95c053.
+
+### 1. Row one: a ring of imports through an eager list, found without a build
+
+The fault it is built from (the giants' painter's report at b2c81cf3, STATED by him): the built page stopped
+with "Cannot read properties of undefined (reading 'BODIES')"; the world's door read bodies/big/index before
+bodies/index, a file under big/ reached the bodies' list by the effects' door, so the list's code ran while
+big/index was still open and its eager glob of that file held nothing. Tests and dev pages were green.
+
+tools/lib/import-rings.mjs:
+- `readsOf(file, text)`: a file's reads in the order the page runs them, read with the build's own parser
+  (`parseSync` of vite, no pattern over the text): its eager globs first, then its imports and `export ... from`
+  lines as they stand, then what it reads at play (`import(...)`, a glob that is not eager). A read of types
+  alone (`import type`, `export type`) is marked and left out; `import { type A }` stays a read, as
+  tsconfig.json's verbatimModuleSyntax keeps it (a clause reads that word of tsconfig.json).
+- `pageWalk(tree, entries)`: the walk from the file index.html names, in the language's order (a file that is
+  read is run to its end before the next line, but for a file that is open already, which is passed by). A
+  FAULT is an eager list read while a file of it is still open, with the road from that file to the list.
+  It also gives the order, the eager lists of code, and every read that names no file (`lost`).
+- `entriesOf(html)`, `fileOf`, `filesOfGlob`, `memoryTree`, `diskTree`, `withBefore`, `faultWords`, `readLinesOf`.
+
+tests/tools/import-rings.test.ts, 16 clauses, time limit 60,000 ms named in the file:
+- the giants' shape in memory is found with its road; his cure (the painter reads a file that does not reach
+  the list) is not; the same ring entered at the list is not (the order the tests met); a road of types alone
+  is not; a list read at play is not; a list of many files is found at the one file that was open.
+- this tree: walked from index.html's file, no read lost, the bodies' list of big/index.ts among its lists, NO
+  RING; and a control: at every eager list of the tree, a read of the list laid in memory at the top of its
+  first file, with that file read first by the page, IS found with the road [file, list].
+- It lies in tests/tools, so it rides at every `node tools/pre-push.mjs`, of every builder.
+
+MEASURED:
+- `npx vitest run tests/tools/import-rings.test.ts tests/tools/page-opens.test.ts` at RED 0269d25b with the two
+  tools moved away: exit 1, "Test Files 2 failed (2)", each "Cannot find module".
+- The same with the tools: exit 0, 2 files, 30 tests (16 and 14).
+- A trial of the test (never committed): the fault's line of `pageWalk` made deaf; 3 of 16 red (the giants'
+  fault, the list of many files, the control on this tree); restored, byte for byte (`cmp`).
+- The walk on main 57b00891: 597 files of code read by the page, 3 eager lists of code (src/ui/bound.ts, 43
+  binders; src/world/bodies/index.ts and src/world/bodies/top.ts, big/index.ts), 0 rings, 0 reads lost, 3.2 s.
+- THE REAL FAULT, FOUND: the giants' painter's faulty painter.ts (of his head 4dfafa41, read by gh api, no
+  pack) laid in memory over main's tree: the walk finds 1 fault, "src/world/bodies/index.ts gathers
+  ./big/index.ts and is read while src/world/bodies/big/index.ts is still open", the road big/index.ts ->
+  big/carried.ts -> big/painter.ts -> effects/index.ts -> bodies/index.ts (his own road names painter.ts
+  straight from big/index.ts; the walk names the first road in reading order). A figure of my own probe: no
+  clause holds it, since it would tie this test to the effects' door reading the bodies' list.
+
+STATED, not measured: the walk is the order the language gives. It does not model how the build packs files
+into chunks; Vite's laying of an eager glob's imports before the file's own was read in
+node_modules/vite/dist/node/chunks/node.js ("if (staticImports.length) s.prepend"), the build's native
+transform was not read. Row two is the measure of the page itself.
+
+### 2. Row two: the built page opened for a head that moves a read
+
+tools/page-opens.mjs `<main> [--always]`:
+- reads the diff from where the head and the named main part (as tools/after-push.mjs does) and the working
+  tree's changed paths, every git call with GIT_NO_LAZY_FETCH=1; walks the head's page; of the changed files it
+  reads those the page reads, and index.html and vite.config.ts whole; compares each file's reads at main and
+  in the head (`readLinesOf`): a read new, a read gone, the same reads in another order (the giants' door). A
+  text the clone does not hold is counted as moved and said NOT READ.
+- where none moved: "PASS: this head moves no read of the page: nothing built, no page opened", exit 0.
+- where one moved, or the walk found a ring, or `--always`: refuses under 1,600 MB free; `node tools/build.mjs`;
+  the built site served on this machine and opened at the config's first game window three ways, the giants'
+  painter's own three: a player's page (no word in the address), the capture page of the game (the play
+  proof's SEAM.url), the capture page alone. Each waits `window.showcase.ready` for at most 60,000 ms; a page
+  not ready, a fault of the page or of its console, or a request that left the machine is FAIL, exit 1.
+- It writes dist/ and nothing else, and pushes nothing.
+
+tests/tools/page-opens.test.ts, 14 clauses, time limit 60,000 ms named: the words of the step and its refusal
+(the step started to its refusal alone); which changed files are read; the moved reads with their why; the
+three addresses read back by src/app/mode.ts (`parseAddress`, `parseGameAsk`): live with the game, capture
+with the game in the driven drive, capture without; the lines of the verdict, the giants' own words among them.
+No clause builds or starts a browser.
+
+MEASURED (each alone, niced 15, nothing of the build's tools beside by the step's own line):
+- `node tools/page-opens.mjs 817cc4b7e9933ebde92fd85ac76a8306f95982e7` on main 57b00891 with the rev's files
+  untracked (the diff is main's last landing), 10:58:38 to 10:59:32 AM, 54 s, exit 0: 87 changed files of the
+  page read, 12 left out which the page does not read, 24 move a read (13 of them NOT READ at main: my clone
+  holds no blob of them); build exit 0 after 36 s; "PASS  a player's page ... ready in 5644 ms", "PASS  the
+  capture page of the game ... ready in 2909 ms", "PASS  the capture page alone ... ready in 393 ms";
+  "PASS: the built page opens 3 ways". Disk 1,923 MB before, 1,768 with dist/ (156 MB), 1,924 after its removal.
+- `node tools/page-opens.mjs 57b00891ece29f0883179de1aeb3f2093a1a3a6c` on 7c47e911, clean tree: 0 changed files
+  of the page; "nothing built, no page opened"; exit 0.
+- the same with `--always` on 7c47e911, 11:07:57 to 11:09:00 AM, 62 s, exit 0: build exit 0 after 45 s (dist/
+  1,013 files, 160,878,186 bytes, the landing builder's own figure for main); three ways PASS (5,397 ms,
+  3,189 ms, 537 ms).
+- `node tools/page-opens.mjs` with no main: one line, REFUSED, exit 1.
+
+NOT MEASURED: the step's FAIL on a built page that does not open. It needs a faulty tree; the giants' faulty
+head does not pass `tsc` on main alone (his report), and a trial line in src/world is not mine to lay. Asked
+of the lead with my pick (one line at the top of src/world/bodies/big/index.ts in my working tree, never
+committed, restored at once, measured alone). Until then the FAIL stands on `verdictOf`'s clauses alone.
+
+### 3. A red the whole pre-push found, and its cure
+
+`node tools/pre-push.mjs` on 7507261f, 11:01:08 to 11:03:18 AM: REFUSED, 1 red, tests/tools/git-reads.test.ts
+("tools/page-opens.mjs calls git for an object by name (l.221 cat-file) and has no row in GIT_READERS"). I had
+run the two new files and `tsc`, not the folder. Cure 7c47e911: the row, a `not` row (it reads a changed file's
+text at main by its blob with GIT_NO_LAZY_FETCH=1, fetches nothing, counts a text the clone lacks as moved);
+no list of the gate changes. MEASURED on 7c47e911, clean tree, alone: `node tools/pre-push.mjs` 11:05:09 to
+11:07:13 AM, 124 s, "PASS: the push may go": tests/tools 42 files, 781 tests; tests/sim/contract 123 files,
+907 tests; the guards 4 files, 47 tests; the data set EQUAL. `tsc --noEmit` exit 0 (11:07 AM).
+`npx vitest run tests/*.test.ts` 8 files, 62 tests green. `node tools/after-push.mjs 57b00891...` printed
+alone: "TO RIDE: 0 folders"; tests/tools/build-same.test.ts and the proof build of the packs NOT RUN.
+
+### 4. PICKS of this rev (each marked PICK in its file)
+
+- tools/lib/import-rings.mjs, `pageWalk` (mail tb174 names no order for what the page reads at play): a read
+  made at play is walked when every file before it is closed, in the order the files name them.
+- tools/page-opens.mjs, `PAGE_OPENS.whole` (the row says "changes an import" and names no file): index.html and
+  vite.config.ts changed are counted as a moved read without reading what changed in them.
+- tools/page-opens.mjs, `readOf` (the same row): an import of a file the page does not read (a builder's own
+  script under src/) is not counted.
+- WHO RUNS THE STEP is not settled by the row and is not built: `node tools/pre-push.mjs` names no main and
+  "writes nothing in the repo", a build writes 156 MB and wants 1,600 MB free, package.json is not mine. My pick
+  for the lead: each builder runs `node tools/page-opens.mjs <main's sha>` alone before a hand-in (about one
+  second where no read moved, about a minute where one did) and names its last line in his mail.
+
+### 5. The quick list on the app builder's one head 1bfb3ea95e739b76e5ba494ccb49eb5f3be87878 (agent/screens-t64-slot)
+
+MEASURED on a clean detached checkout of it: `nice -n 15 npx vitest run tests/*.test.ts tests/ui tests/app
+tests/sim/integration tests/scenes tests/bots/bar-view.test.ts tests/world/rider/page-view.test.ts --exclude
+tests/app/level-up-show.test.ts`, 9:32:23 to 10:53:27 AM, 4,861 s, exit 0: "Test Files 919 passed | 1 skipped
+(920)", "Tests 9027 passed | 8 expected fail | 46 skipped | 6 todo (9087)". No red. The guard in it:
+tests/ui/patience.test.ts 5 tests, 193,835 ms; "551 test files, 6354 tests asked; 77 tests in 17 files hold less
+than 60000 ms; the kept list names 17 files". Disk 1,929 MB before, lowest 1,917, 1,922 after. Beside it on my
+machine: reads alone (rg, sed, gh api, two git ls-files, three node one-liners under a second); no test, no
+build, no write in the clone. NOT RUN: tests/app/level-up-show.test.ts, the whole npm test, any gate.
+
+The strike of the fourteen KEPT lines: NOT LAID. MEASURED 9:31 AM: 1bfb3ea9 does not hold helper 2's cure
+62385046 (compare: diverged; 14 of 14 files differ in bytes and lack the one import of the limits); the app
+builder's pick (a), 9:33 AM: the head goes as it is, the guard stands with 17 kept, the strike waits for the
+first head of his that holds the helper's line by a merge, which he names to me.
+
+### 6. O459, the walk (STATED by the landing builder, 9:29 AM, his seat)
+
+`nice -n 5 node tools/walk.mjs` on main 57b00891, 9:17:15 to 9:29:20 AM, 725 s, exit 0: "walk: PASS  1153
+stills of 47 of the 47 composed screens in 4 windows, 0 failed"; dist/ 1,013 files, 160,878,186 bytes; disk
+7,505 to 3,675 MB: the walk took 3,830 MB in 1,155 files. A SEAT FOR THE WALK NEEDS 4 GB FREE, not the "about
+2 GB" I wrote before. The folder was removed by him.
+
+### 7. Smaller things
+
+- O387: ca95c053 is in the round that began 9:37 AM (the lead, tb174); the app builder's YES for the seam row
+  of tests/app/hidden-page-check.mjs (9:30 AM). Nothing done to it since.
+- O1096 (8:54 AM, one line to the keeper and the lead): `gather()` of tools/picks.mjs, read alone, gives
+  src/app/frame-pace.ts two picks, l.16 and l.23 (GAME-PLAN-settings.md l.42). My pick: no test is written; the
+  measure on a real display stays open.
+- tests/tools/skips.list.ts, rows laid by the floors' builder under my yes (STATED by him, none run by me):
+  f233a24b (two rows), 1fcbc130, d254202f on agent/floors_builder-lent; e645f3c4, 0cebe059, 5afef45c, 938cbaaf
+  on agent/floors_builder-o2702-turn, `node tools/skips.mjs --check` PASS 152 of 152 there. My standing yes
+  (8:36 AM): the row is the line `node tools/skips.mjs --rows` prints, untouched, in its place by file, `--check`
+  PASS on that head run by him, the cure's owner told and the row named in his hand-in.
+- Floor reader 6 (10:59 AM, STATED by him): O1615 is cured on his head d550e7fd; the sheets' builder's head
+  ab47e34b added two rows of the skips list (l.452, l.453 there) for two it.fails that his head makes plain
+  clauses. Where the two heads meet those two rows name no skip: whoever joins them strikes the two rows (his
+  patch against ab47e34b's list is in his mail). NOT DONE by me: neither head is under mine.
+- The prober's lines of 10:45 and 11:04 AM (pr38, pr39): my clone holds no picture of my making; every git
+  call of tools/page-opens.mjs that reads a tree or a blob carries GIT_NO_LAZY_FETCH=1 and reads no history.
+
+### 8. NOT DONE
+
+The step's FAIL on a real faulty build (section 2). Who runs the step (section 4). The strike of the fourteen
+(section 5). tests/tools/build-same.test.ts, the proof build of the packs, the whole npm test, any gate, a real
+device: NOT RUN.
+
 ## O1934'S FIRST REAL RIDE (NARROW) GREEN; O387: A PICK OF MINE WAS WRONG, CORRECTED, AND THE APP'S HIDDEN-PAGE CHECK JOINS THE SEAM (Dec 10, 7:54 to 8:53 AM MT)
 
 Why: the lead's tb173 (7:54 AM: the narrow ride of O1934, then O387 in my own order) and the floors builder's
