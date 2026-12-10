@@ -5,7 +5,7 @@
 //     of a heal is laid higher than his collar (his neck: over it are his helm and his plume), on any key of
 //     his gallop or of his halt (../../../src/world/rider/rig.json: the seat of a key and the collar from it).
 //   WHAT: a cloud of round dots is spores; a heal twinkles. Beside its motes it lays the four-pointed glint of
-//     its own part (fx-rings/pickup, a piece of the kept take that no look lays today; no new take).
+//     its own part (fx-rings/pickup, a piece of the kept take that no ring's look lays today (the gold status mark lays it in gold, status.ts STATUS_PIECES); no new take).
 //   WHICH GREEN: the gold mote in a green whose red is over its blue is a yellow-green, the sick green. The
 //     heal's green leans to blue: its red is the least of the three.
 // Nothing of the rules is read or changed: a painter is a function of its item.

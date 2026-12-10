@@ -278,8 +278,9 @@ describe('under Reduce Motion (the bit on the item; the lead\'s order of Dec 3, 
       const seen = new Map<string, string>();
       for (const t of SHARES) {
         still(look, t).forEach((p, i) => {
-          // a mote is known by its place of birth (its x), the other pieces by their order
-          const key = p.frame.endsWith('/spark') || p.frame.endsWith('/chip') ? `${p.frame}@${p.x}` : `${p.frame}#${i}`;
+          // a mote is known by its place of birth (its x), the other pieces by their order; a heal's glint (the
+          // piece `pickup`, O2735) is a mote too: born one after another, each at its own place
+          const key = p.frame.endsWith('/spark') || p.frame.endsWith('/chip') || p.frame.endsWith('/pickup') ? `${p.frame}@${p.x}` : `${p.frame}#${i}`;
           const where = JSON.stringify([p.x, p.y, p.sx, p.sy, p.rot]);
           if (seen.has(key)) expect(where, `${look} ${key} at ${t}`).toBe(seen.get(key));
           else seen.set(key, where);
@@ -315,9 +316,10 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
   it('none lays the unbroken ring of the first take: no closed loop', () => {
     for (const look of ON_KNIGHT) for (const t of SHARES) for (const p of at(look, t)) expect([`${RINGS_PART}/heal`, `${RINGS_PART}/level`], `${look} at ${t}`).not.toContain(p.frame);
   });
-  it('a heal is green motes alone; a level the starburst and gold motes; a revive the starburst and gold motes, and on the floor under him the dashes alone', () => {
+  it('a heal is green motes and green glints alone (O2735: the four-pointed glint beside the motes, tests/world/effects/heal-reads.test.ts); a level the starburst and gold motes; a revive the starburst and gold motes, and on the floor under him the dashes alone', () => {
     const names = (look: RingLook, t: number): string[] => [...new Set(at(look, t).map((p) => p.frame.slice(RINGS_PART.length + 1)))];
-    expect(names('heal', 0.2)).toEqual(['spark']);
+    expect(names('heal', 0.2).sort()).toEqual(['pickup', 'spark']);
+    expect(new Set(at('heal', 0.2).map((p) => p.tint))).toEqual(new Set([RINGS.heal.tint]));
     // a heal's motes are the gold mote in a green: less red and less blue than green; a level's and a revive's as painted
     const ch = (c: number, at: number): number => (c >> at) & 0xff;
     expect(ch(RINGS.heal.tint, 8)).toBeGreaterThan(ch(RINGS.heal.tint, 16));

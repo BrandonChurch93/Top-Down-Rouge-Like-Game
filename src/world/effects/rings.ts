@@ -104,7 +104,18 @@ export const RINGS = {
    * "Redrawn inside LR290"): his place is the ground under the horse; the horse's body, his breast and the tip
    * of his plume stand about 1.7, 2.7 and 4.2 of his radius above it.
    */
-  heal: { piece: 'spark', count: 10, stagger: 0.35, across: 0.9, spread: 1.6, from: 0.8, to: 3.6, rise: 1.4, alpha: 1, tint: 0x7dff6a },
+  /**
+   * A HEAL READS AS A HEAL ON HIM (O2735; tests/world/effects/heal-reads.test.ts). Before, ten yellow-green motes
+   * rose to five of his radii, over his plume: a cloud over a head is the sign of a sickness. PICKS, mine, by
+   * Rule 24, a working look: (1) nothing of a heal stands over his collar (the rig's own mark, src/world/rider/
+   * rig.json `collar` over `seat`, at its lowest over his gallop and his halt): from + (to - from) + rise is under
+   * it for the motes and the glints both; it is on his body and his horse, where the hurt was. (2) its green leans
+   * to blue and not to yellow (red the least of the tint). (3) beside the motes, `healGlints`: the four-pointed
+   * glint of the part (the piece `pickup` of the kept take, which no ring's look laid; the gold status mark lays it in gold, status.ts STATUS_PIECES), fewer and larger, rising as the
+   * motes do: a twinkle is a thing made whole, a round dot of green a spore.
+   */
+  heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.4, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
+  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0 },
   level: { piece: 'spark', count: 14, stagger: 0.5, across: 0.8, spread: 1.6, from: 0.6, to: 3.2, rise: 1.8, alpha: 1, tint: 0xffffff },
   revive: { piece: 'spark', count: 18, stagger: 0.6, across: 0.9, spread: 1.8, from: 0.4, to: 3.2, rise: 2, alpha: 1, tint: 0xffffff },
   /** The starburst on the knight's breast at a level and a revive: its middle `lift` above his place, `across` from tip to tip, gone by `ends` of the life. */
@@ -247,6 +258,7 @@ export function ringLight(look: RingLook, book: FrameBook, settings: SettingsOf,
         return;
       case 'heal':
         motes(sink, book, item, RINGS.heal, t, brightness, still);
+        motes(sink, book, item, RINGS.healGlints, t, brightness, still);
         return;
       case 'level':
         across(sink, book, 'burst', lifted(item, RINGS.levelBurst.lift), RINGS.levelBurst.across, 0, fade(t / RINGS.levelBurst.ends) * brightness);
