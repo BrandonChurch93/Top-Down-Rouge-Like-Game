@@ -28,6 +28,28 @@ export type Lane = SeenHazard & { shape: Capsule };
 export type Ring = SeenHazard & { shape: Round };
 export const isLane = (h: SeenHazard): h is Lane => (h.shape as { kind?: string }).kind === 'capsule';
 export const isRing = (h: SeenHazard): h is Ring => (h.shape as { kind?: string }).kind === 'circle';
+/** The contract's word of a mark in its tell (Hazard.phase). No number of the game. */
+const TELL = 'tell';
+
+/**
+ * Whether a mark's blast came, by what the watcher saw of it: it was seen live; or IT LANDED ON ITS FIRST
+ * LIVE TICK. The watcher reads between two steps, and a `once` mark that turns live and lands on the rider
+ * in one step is spent in that step (src/sim/rider/index.ts, takeHits: "if (h.once) spend(h)") and cleaned:
+ * it is never seen live. Such a mark was last seen in its tell on the tick before its live tick, stood in
+ * the list no more on the read of its live tick, and the rider's count of hits taken rose over that one
+ * step (ride.ts, SeenHazard.lastHits, leftTick, leftHits). A mark gone sooner, or gone then with no hit
+ * counted (its maker took it off), had no blast.
+ * MEASURED Dec 10, 2026, 10:44 to 10:50 AM MT on trial/t64-join 932aadc7: the last ring of the Rotcap
+ * Sporemother's lob laid on tick 53223 of the kiter's ride of the third level (live and spent on clock
+ * 53331, last seen in its tell on 53330). burst-sign.test.ts holds each side.
+ * NOT TOLD APART by what the watcher sees: a mark its maker took off on its live tick in the very step a
+ * hit of another's landed on the rider. It reads as a blast.
+ */
+export function burstSeen(m: SeenHazard): boolean {
+  if (m.liveSeen !== NO_TICK) return true;
+  return m.lastPhase === TELL && m.lastTick === m.liveAt - ONE && m.leftTick === m.liveAt && m.leftHits > m.lastHits;
+}
+
 /** A capsule's spine from end to end. */
 export const spine = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
 

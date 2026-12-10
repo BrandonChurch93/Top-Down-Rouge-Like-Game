@@ -2,6 +2,46 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 75: t64's red of tests/lands/la2/level-3-kiter.test.ts was a fault of my own test; the sign that a mark's blast came, cured failing test first (10:58 AM MT, Dec 10, 2026)
+
+THE RED (the landing builder's line of 10:38 AM MT): on trial/t64-join 932aadc7, level-3-kiter.test.ts l.65, "the lob laid on tick 53223, 3 rings of 3, its last never seen live: its clouds: expected 1 to be +0". Green on main and on my names' head f118f65e (ELITES 74).
+
+MEASURED on 932aadc7 (detached in my clone by the landing builder's yes of 10:43 AM; changes of my checkout for a run, committed nowhere, put back, git status clean after each):
+- the marks printed (10:44:20 to 10:46:38 AM): the lob's last ring, hazard 1144, laid tick 53271, liveAt 53331, endAt 53340, last seen by the watcher on 53330 in its tell, never live; its cloud, hazard 1145, laid 53340 on the ring's round, to end 53511.
+- a trap on the mark's phase (10:47:47 to 10:50:07 AM): hazard 1144 "live on clock 53331", "spent from live on clock 53331", the caller `spend` (src/sim/rider/words.ts l.52) from `takeHits` (src/sim/rider/index.ts l.2431, "if (h.once) spend(h)"). The blast landed on the kiter on its first live tick; the ring was live and spent in one step.
+- So the game is right there (game-plan/boss-cards/LA2-blackwood-weald.md l.87: "The last Bo1 ring's 1.4 L radius remains a cloud ... from impact") and my test was wrong: the watcher reads between two steps, and l.63 took "never seen live" for "never burst". Any head that moves the kiter's ride of LA2.3 so that a last ring lands on its first live tick brings the red; which head of the cut did is UNKNOWN and not sought.
+
+THE CURE (tests/lands/la2 only; no file of src):
+- ride.ts: the watcher writes down, of each mark, the rider's count of hits taken (state.stats.hitsTaken) at its last sight, and the tick and that count on the first read it stood in the list no more (SeenHazard.lastHits, leftTick, leftHits).
+- signs.ts, `burstSeen`: a mark's blast came when it was seen live, or when it was last seen in its tell on the tick before its live tick, stood no more on the read of its live tick, and the rider's hits rose over that step.
+- level-3-kiter.test.ts l.63: reads `burstSeen` in place of "seen live". No expect is looser: such a lob was asked no cloud and is now asked its one cloud with every clause of a whole lob (its round, its class, its tick, its life).
+- NOT TOLD APART by what the watcher sees: a mark its maker took off on its live tick in the very step a hit of another's landed on the rider; it reads as a blast (written at the sign).
+- level-2-ride.test.ts l.41 reads liveSeen too (READ): a Giant Hook that lands on its first live tick is left out of a list the test only asks to hold one or more of; it can hold less, it cannot be red by it. Left as it is.
+
+FAILING TEST FIRST: tests/lands/la2/burst-sign.test.ts (a made ring of the lob's own tell, strike, size and class in the enemies' bed, read by the land's own watcher, the rider's part played by his own word `spend` and his count):
+- with the sign as the test read it before (seen live only), 10:53:58 to 10:54:02 AM: 1 failed, 5 passed ("its blast came: expected false to be true"; the clauses before it, never seen live, gone on the read of its live tick, one hit counted, passed).
+- with the cure, 10:54:32 AM: 1 file, 6 passed.
+- ON THE JOIN 932aadc7 with the four files of the cure laid over (they differ from the join's by the cure alone, READ by git diff --stat), 10:55:02 to 10:57:23 AM: tests/lands/la2/level-3-kiter.test.ts and burst-sign.test.ts: 2 files, 16 passed, 0 failed; "6 lobs, 6 whole with the last ring burst in the fight, a cloud each". Before the cure the same file on the same head: 1 failed (twice, above).
+
+GUARDS on this tree: tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+NOT RUN on this tree at the time of this entry: tests/lands/la2 whole, tests/sim/enemies/elites whole, tests/engine-math.test.ts, the whole npm test, npm run build.
+
+## ELITES 74: O502, one cap of Briar Snags across the regulars and the Alpha Dire Wolf held in the real module; two reds of trial t64 measured green on my names' head (10:43 AM MT, Dec 10, 2026)
+
+THE KEEPER'S WORD (10:28 AM MT): "is the Alpha Dire Wolf's half met on main, and by which test of main; or what is left".
+- BUILT on main 57b00891 (READ): the Wolf's snag is the slow patch of src/sim/enemies/elites/play.ts (the cap asked there by the card's `snagCap`, `snagCapLater`, `snagCapLaterFromLevel`; the hazard names the land's rule under `own.rule`, so the regulars' count reads it).
+- HELD on main in the hand's own bed (MEASURED, niced, alone, 10:31:04 to 10:31:09 AM): tests/sim/enemies/elites/patches.test.ts (18), tests/sim/enemies/briar-snags.test.ts (22), tests/sim/enemies/host-rest.test.ts (4), tests/sim/enemies/elites/alpha-dire-wolf.test.ts (3): 4 files, 47 passed, 0 failed.
+- LEFT, and written on this head: no test of main rode the two hands together in the real module. tests/sim/enemies/elites/snag-one-cap-real-module.test.ts does (a hold, no file of src): the Wolf's card played by the real hand on a level of Land 2, the regulars' snag left by the land's own `leaveSnag`; on the last level before the later cap and on the level it begins at, both by the card's number. Alone, 10:35:04 to 10:35:06 AM: 1 file, 7 passed.
+- CONTROL (my checkout, one run, put back; git status clean after): the cap's line of play.ts made never to refuse: 1 failed, 6 passed, for its own reason ("the Wolf lays none: the lunge brakes with no snag: expected [...] to have a length of +0 but got 1"). The control of the regulars' side (src/sim/enemies/lands/la2.ts, the enemies' builder's) NOT RUN.
+- FIRST RUN RED FOR A WRONG REASON, mended before the commit: the Wolf laid at the middle of his card's range lays no card in the real module (the pursuit has him inside the card's least range before his arrival is over; BUILD-31, 7b, play.ts `switches.backOffToLeastRange` off, ruled). The bed lays him at the far edge of the range.
+
+TRIAL t64 (the landing builder's two lines of 10:35 and 10:38 AM; trial/t64-join 932aadc7, 39 heads over main):
+- tests/sim/enemies/elites/second-card-real-loop.test.ts l.165 red on the join. MEASURED on my names' head f118f65e alone, niced, 10:35:15 to 10:38:18 AM: 1 file, 2 passed. READ: the guard of l.146 passed before l.165 on the join, so the Troll's Acid Stampede began by its own When with the knight not yet at his feet, on tick 5480; on my head the first card is the Belly Belch on tick 5512 with the rider 0.05 L of him. A head that moves the seeded ride of LA3.1; which is UNKNOWN.
+- tests/lands/la2/level-3-kiter.test.ts l.65 red on the join. MEASURED on f118f65e alone, niced, 10:39:18 to 10:41:44 AM: 1 file, 10 passed ("6 lobs, 6 whole with the last ring burst in the fight, a cloud each"). Three readings, none measured: the role lays a cloud for a ring that never burst; the ring was live on a tick the watcher did not read; a cloud of the lob before falls in this lob's window (then l.62 of my test is at fault).
+
+GUARDS on this tree: tsc --noEmit exit 0; node tools/skips.mjs --check exit 0.
+NOT RUN on this tree at the time of this entry: the folder tests/sim/enemies/elites whole, tests/engine-math.test.ts, tests/lands/la2, the whole npm test, npm run build.
+
 ## ELITES 73: the one elite's name typed in play.ts held to the plan's sentence in the data; the Rally ruled NOT BOUND (10:29 AM MT, Dec 10, 2026)
 
 STATE: the one elite's name typed in my own play.ts (`ON_COOLDOWN`, l.1792; a side line of the keeper's row O2704, found by the data's builder) is now held to the plan's sentence in the data by a test of my folder. A hold, not a red: as built the hand agrees with the plan. The typed name stays until the data's view names when a band is kept; asked of the pipeline's builder in one line at 10:24 AM, not waited on. No file of src is changed.
