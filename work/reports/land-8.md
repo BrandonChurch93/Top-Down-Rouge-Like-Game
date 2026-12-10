@@ -2,6 +2,41 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE (the lead's ld8x of 5:43 AM MT, Dec 10, 2026). PIECE 1: `called` AND `wayThrough` OF `src/sim/enemies/formation.ts`
+
+Written Dec 10, 2026, 6:06 AM MT (clock read). No line of a source file is changed in this piece: each mutant
+was written into `src/sim/enemies/formation.ts` by a script outside the clone, the tests run, and the file set
+back by `git checkout --` before the next (MEASURED at the end of each sweep: `git status` names no source file).
+
+- THE MUTANTS: 36, written by hand, one change each: 2 of `wayThrough` (l.773), 34 of `called` (l.817): each
+  guard taken out, each comparison turned or moved by its edge, each sign turned, each number of the data
+  moved by one, each `break` taken out or made a `continue`, each line that sets a place or a word taken out.
+- THE FIRST SWEEP (MEASURED, 5:53:28 to 6:00:00 AM MT, alone), against the three files that hold the call
+  (`tests/sim/enemies/formation.giant-call.test.ts`, `tests/sim/enemies/land-rule-door.test.ts`,
+  `tests/lands/la8/helper-files-ride.test.ts`, 22 tests): 21 killed, 15 lived.
+- THE TESTS WRITTEN FOR THOSE THAT LIVED (`tests/sim/enemies/formation.giant-call.test.ts`, 7 new, 14 in the
+  file): the tie of two axes (the first of GRID_AXES); a body gone, the boss's own, or in a file already is
+  passed over; a caller that is no giant of a fight; a march that leads no nearer the knight, abreast of him
+  and past him (pick 3); a place exactly the clearance away is taken ("at least", ENEMIES-bosses.md l.108)
+  and no place is a negative zero; a place the field denies ends the file and the helper left over heads the
+  next on its own mark (pick 4); each body holds a word of its own.
+- THE SECOND SWEEP, the 15 that lived, against the file with its new tests (MEASURED, 6:03:41 to 6:04:23 AM
+  MT, alone): 13 killed, 2 live. Both are the same program as the source, said why:
+  - "the first body holds the word object itself, not a copy": every other body of the file holds a copy, so
+    no two bodies share one object either way (the new test of the words holds that).
+  - "the guard of an empty list taken out": the loop below it does not turn on an empty list.
+- So: 34 of 36 killed, 2 that are no other program.
+
+MEASURED after the tests were written, each alone: `npx tsc --noEmit` 6:04:34 to 6:05:16 AM MT, exit 1, 105
+lines, 0 outside `tests/world/effects/` (assets-src absent); the nine files (`tests/no-clock.test.ts`,
+`tests/engine-math.test.ts`, `tests/tools/picks.test.ts`, `tests/tools/picks-unnamed.test.ts`,
+`tests/data/picks.test.ts`, the three of the call, `tests/tools/skips.test.ts`) 6:05:24 to 6:05:42 AM MT, exit
+0, 112 passed. NOT RUN: the whole `npm test`, `tests/sim/enemies/` whole at this head (one test file alone
+moved since ec20193c, where it was green).
+
+What the sweep found that is no fault: none of the 15 that lived showed a wrong answer of the rule; each was
+an edge no test held.
+
 ## AFTER THE HAND-IN OF D6: MAIN LAID UNDER, THE RULINGS, THE STILL OF PICK (2) (the lead's ld8x of 5:43 AM MT, Dec 10, 2026)
 
 Written Dec 10, 2026, 5:51 AM MT (clock read). The hand-in c81dc9d0b0f9a9387246fa188a00b38fbbe5ba7b stays as
