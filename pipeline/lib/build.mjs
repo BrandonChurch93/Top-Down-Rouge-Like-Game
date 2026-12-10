@@ -43,6 +43,10 @@ import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs'
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readFirstMeetings, FirstMeetingsError } from './firstmeetings.mjs';
+import { readTougherStart, TougherStartError } from './tougherstart.mjs';
+import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
+import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
+import { readEliteSummons, EliteSummonsError } from './elitesummons.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -53,7 +57,7 @@ import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
-import { readProseSettings } from './prosesettings.mjs';
+import { readProseSettings, holdLandsOfProseSettings, ProseSettingError } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
@@ -226,6 +230,9 @@ export function buildData(root, opt = {}) {
   const wherePath = 'pipeline/first-run.where.tsv';
   const firstRun = readFirstRun(mds, planDir, settings, { path: wherePath, text: fs.readFileSync(path.join(root, wherePath), 'utf8') });
   for (const n of firstRun.notParsed) notParsed.push(n);
+  // A setting of the plan's words that is a value a land (a row of pipeline/settings.prose.tsv with <lands>) names
+  // every land of the rosters once and no other: held here, where the rosters are read.
+  try { holdLandsOfProseSettings(proseSettings.provenance, settings, firstRun.rosterLands.map((land) => land.code)); } catch (e) { if (e instanceof ProseSettingError) throw new BuildError(e.message); throw e; }
   const levels = readLevels(firstRun.byPath, planDir, firstRun.rosterLands, settings);
   for (const n of levels.notParsed) notParsed.push(n);
   const catalogue = readCatalogue(firstRun.byPath, planDir, settings);
@@ -360,6 +367,13 @@ export function buildData(root, opt = {}) {
     views.values.relicCardLines = cardLines.value;
     views.provenance.relicCardLines = cardLines.provenance;
     views.counts.views++;
+    // What each tag of a relic's card is filled with: the cell "Fills" of its row (views.relicTagFills).
+    try {
+      const fills = readRelicTagFills(cardLines.value, words.strings, words.provenance, textMd.md.lines, settings);
+      views.values.relicTagFills = fills.value;
+      views.provenance.relicTagFills = fills.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof RelicTagFillsError) throw new BuildError(e.message); throw e; }
     const sizesWhere = 'pipeline/field-numbers.where.tsv';
     const record = new Map();
     const sizes = readFieldNumberSizes((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); }, Object.keys(ui.rules.shapes ?? {}),
@@ -480,6 +494,35 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof FirstMeetingsError) throw new BuildError(e.message); throw e; }
+  // From which minute of a level the tougher forms are shown: one sentence of the bullet of that level, the
+  // second by the minute pattern's own row (views.tougherTierStart).
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view tougherTierStart: the plan holds no file ${behavioursFile}`);
+    const r = readTougherStart({ file: behavioursFile, lines: md.lines, headings: md.headings }, settings, views.values.minutePattern, views.provenance.minutePattern);
+    views.values.tougherTierStart = r.value;
+    views.provenance.tougherTierStart = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof TougherStartError) throw new BuildError(e.message); throw e; }
+  // What a summoning card of an elite raises: the brackets and the words of its Strike line (views.eliteSummons).
+  try {
+    const r = readEliteSummons(enemyCards.values.cards, enemyCards.provenance.cards, firstRun.rosters.values, settings);
+    views.values.eliteSummons = r.value;
+    views.provenance.eliteSummons = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof EliteSummonsError) throw new BuildError(e.message); throw e; }
+  // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
+  try {
+    const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
+    if (!md) throw new BuildError(`view oneBarBosses: the plan holds no file ${bossesFile}`);
+    const r = readOneBarBosses({ file: bossesFile, lines: md.lines, headings: md.headings }, levels.cards.values);
+    views.values.oneBarBosses = r.value;
+    views.provenance.oneBarBosses = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof OneBarBossesError) throw new BuildError(e.message); throw e; }
   // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
   // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
   const roleCaps = (() => {

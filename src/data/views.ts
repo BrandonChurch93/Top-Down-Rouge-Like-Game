@@ -14,11 +14,18 @@ export interface ProseValue { unit: string; raw: string; readFromProse: boolean;
 export type ProseValueName =
   | "CaptainBraceKnockback"
   | "CaptainRallyTargets"
+  | "GlamourAppear"
+  | "GlamourClearance"
+  | "GlamourDissolve"
+  | "GlamourOffset"
+  | "GlamourStep"
   | "GuardMultiplier"
+  | "HeavyTellFloor"
   | "HitFlash_lasts_s"
   | "HitFlash_s"
   | "LandRule.SiteRest"
   | "StartGap"
+  | "TellFloor"
   | "WarningBudget"
   | "bell_chain_jump_gap_s"
   | "boss_arena_band_L"
@@ -998,6 +1005,10 @@ export type ComposeDefaultKey =
 export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
+/** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
+export interface EliteSummon { caster: string; land: string; child: string; batchFrom: number; batchTo: number; childClass: string | null; childGait: string | null; words: string }
+/** What a stat tag of a relic's card is filled with, by the cell Fills of its row: the setting, how it is read (the step from the rank before, the change new / old - 1 in whole hundredths, or named alone for a tag with no blank), the blank, the part of the setting the tag takes (found by the cell's own figure) and the figure of every rank (0 where the tag is left off). */
+export interface RelicTagFill { relic: RelicId; setting: SettingName; how: 'step' | 'change' | 'named'; blank: string | null; part: number | null; steps: number[] | null; raw: string }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -1047,10 +1058,18 @@ export interface Views {
   landMults: { lands: number[]; order: LandMultName[]; earlyLands: { from: number; to: number; value: number }; mults: Record<LandMultName, LandMult> };
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
+  /** What each summoning card of an elite raises (game-plan/ENEMIES-elites.md, the Strike line that says the clamped batch), by the card's heading. */
+  eliteSummons: { order: string[]; cards: Record<string, EliteSummon> };
+  /** What each tag line of a relic's card is filled with (game-plan/GAME-PLAN-text.md, the column Fills of the relic cards). */
+  relicTagFills: { textFile: string; order: RelicId[]; ranks: number; tags: Record<string, RelicTagFill> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
   /** The first meetings of a level in their written order: the plan's table of the lands by the levels (game-plan/ENEMIES-behaviours.md, "First meetings in the ten levels of each land"); the sentence that makes a cell's comma an order is orderWords. */
+  /** From which minute of a level the tougher forms are shown (game-plan/ENEMIES-behaviours.md, the bullet of the level of ofSetting: the sentence that opens From minute): the minute, the clock and the start in seconds of the minute pattern's row of that minute, the sentence's own words, and the setting of the beat between two first showings. */
+  tougherTierStart: { ofSetting: SettingName; level: number; fromMinute: number; clock: string; fromS: number; words: string; beatSetting: SettingName };
+  /** The bosses that share one bar (game-plan/ENEMIES-bosses.md, the one bullet of "What the HUD shows"): the names in its round brackets, each one boss card of the data with its land. */
+  oneBarBosses: { words: string; heading: string; kind: string; names: string[]; cards: { land: string; name: string }[] };
   firstMeetings: { heading: string; orderWords: string; columns: { name: string; level: number; words: string }[]; order: FirstMeetingLand[]; lands: Record<FirstMeetingLand, { land: FirstMeetingLand; levels: FirstMeeting[] }> };
   rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
   /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
@@ -1409,6 +1428,17 @@ export function kitNumber(code: string, field: string, name: string): number {
   if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
 }
+/** What a summoning card of an elite raises, by the card's heading; null for a card that raises none. */
+export function eliteSummon(heading: string): EliteSummon | null {
+  return (views.eliteSummons.cards as Record<string, EliteSummon | undefined>)[heading] ?? null;
+}
+/** The figure a tag line of a relic's card shows at a rank, by the plan's own cell Fills: 0 where the tag is left off that card, null for a tag with no blank (it shows as it is). It stops for a key that is no tag of a relic and for a rank the relics do not hold. */
+export function relicTagStep(key: string, rank: number): number | null {
+  const tag = (views.relicTagFills.tags as Record<string, RelicTagFill | undefined>)[key];
+  if (!tag) throw new Error('the relics hold no tag line named ' + key);
+  if (!Number.isInteger(rank) || rank < 1 || rank > views.relicTagFills.ranks) throw new Error('the relics hold no rank ' + rank + ' (the tag ' + key + ')');
+  return tag.steps === null ? null : tag.steps[rank - 1]!;
+}
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
 export function relicCardLineKeys(id: RelicId): TextKey[] {
   const r = views.relicCardLines.relics[id];
@@ -1432,6 +1462,14 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** True for the name of a boss card whose boss shares one bar, by the plan's own bullet of the HUD (views.oneBarBosses). */
+export function sharesOneBar(card: string): boolean {
+  return views.oneBarBosses.names.includes(card);
+}
+/** The second of the wave clock from which a level of the tougher tier shows its tougher forms: the start of the minute pattern's row of the minute the plan names. */
+export function tougherTierFromS(): number {
+  return views.tougherTierStart.fromS;
 }
 /** The first-meeting entry of a level of a land, by the land's code as the plan's table writes it: the roles in their written order; null for a level the table has no column for (no role is first met there). It stops for a land the table has no row for. */
 export function firstMeeting(land: string, level: number): FirstMeeting | null {

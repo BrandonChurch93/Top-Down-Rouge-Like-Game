@@ -6711,6 +6711,78 @@
     "rate": 0.89,
     "trigger": "attackBeat"
   },
+  "eliteSummons": {
+    "cards": {
+      "Briar Ring Call, Elder Briar Witch": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Elder Briar Witch",
+        "child": "Briar Thrall",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA2",
+        "words": "1 to 3 Briar Thralls"
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Brimstone Warlock",
+        "child": "Ash Thrall",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA6",
+        "words": "1 to 3 Ash Thralls matching the marked circles"
+      },
+      "Drift Summon, Blizzard Caller": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Blizzard Caller",
+        "child": "Frost Draugr",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA5",
+        "words": "1 to 3 Frost Draugr matching the marked circles"
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "batchFrom": 0,
+        "batchTo": 3,
+        "caster": "Coven Mire-Witch",
+        "child": "Bog Drowned",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA3",
+        "words": "0 to 3 Bog Drowned matching the marked circles"
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Armillary Countess",
+        "child": "Redcap Cutthroat",
+        "childClass": "Fodder",
+        "childGait": "Walk",
+        "land": "LA7",
+        "words": "1 to 3 Redcap Cutthroats matching the marked circles"
+      },
+      "Kennel Call, Houndmaster": {
+        "batchFrom": 1,
+        "batchTo": 3,
+        "caster": "Houndmaster",
+        "child": "Gargoyle Hound",
+        "childClass": "Fodder",
+        "childGait": "Run",
+        "land": "LA1",
+        "words": "1 to 3 Gargoyle Hounds"
+      }
+    },
+    "order": [
+      "Kennel Call, Houndmaster",
+      "Briar Ring Call, Elder Briar Witch",
+      "Drowned Toll, Coven Mire-Witch",
+      "Drift Summon, Blizzard Caller",
+      "Cinder Muster, Brimstone Warlock",
+      "Fairy Ring Snare, Armillary Countess"
+    ]
+  },
   "eliteTimes": {
     "rows": [
       {
@@ -12935,6 +13007,20 @@
       "War Banner"
     ]
   },
+  "oneBarBosses": {
+    "cards": [
+      {
+        "land": "LA6",
+        "name": "Twin Forge-Wardens"
+      }
+    ],
+    "heading": "What the HUD shows",
+    "kind": "Twin bosses",
+    "names": [
+      "Twin Forge-Wardens"
+    ],
+    "words": "Twin bosses (the Twin Forge-Wardens) share one bar"
+  },
   "picks": {
     "order": [
       "elite_boar_raider_weapon_hand",
@@ -13004,11 +13090,47 @@
       "unit": "",
       "value": 6
     },
+    "GlamourAppear": {
+      "raw": "A thin teal-white outline threads in over `GlamourAppear` 0.25 s, then matches the carrier's approach gait",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.25
+    },
+    "GlamourClearance": {
+      "raw": "twice the carrier's body radius plus `GlamourClearance` 0.10 L.",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.1
+    },
+    "GlamourDissolve": {
+      "raw": "release its cap place immediately. For `GlamourDissolve` 0.20 s,",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.2
+    },
+    "GlamourOffset": {
+      "raw": "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.75
+    },
+    "GlamourStep": {
+      "raw": "lock the copy's current ground point for a separate `GlamourStep` 0.22 s.",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.22
+    },
     "GuardMultiplier": {
       "raw": "reduces eligible direct frontal damage to half (`GuardMultiplier`)",
       "readFromProse": true,
       "unit": "",
       "value": 0.5
+    },
+    "HeavyTellFloor": {
+      "raw": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.8
     },
     "HitFlash_lasts_s": {
       "raw": "`HitFlash` lasts 0.05 s; no global freeze",
@@ -13033,6 +13155,15 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.25
+    },
+    "TellFloor": {
+      "raw": "`TellFloor` is at least 0.60 s regular and 0.70 s elite",
+      "readFromProse": true,
+      "unit": "s",
+      "values": [
+        0.6,
+        0.7
+      ]
     },
     "WarningBudget": {
       "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",
@@ -14314,6 +14445,260 @@
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
   },
+  "relicTagFills": {
+    "order": [
+      "relic_whetstone",
+      "relic_barding",
+      "relic_gilded_spurs",
+      "relic_quiver",
+      "relic_hourglass",
+      "relic_grimoire",
+      "relic_reliquary",
+      "relic_fletching",
+      "relic_trolls_heart",
+      "relic_lodestone",
+      "relic_gamblers_bones",
+      "relic_scholars_crown"
+    ],
+    "ranks": 5,
+    "tags": {
+      "card.relic.barding.armour": {
+        "blank": "n",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_barding` step, n = 1 at start values",
+        "relic": "relic_barding",
+        "setting": "relic_barding",
+        "steps": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "card.relic.fletching.pierce": {
+        "blank": "n",
+        "how": "step",
+        "part": 1,
+        "raw": "`relic_fletching` step, n = 1 at ranks 1, 3 and 5 at start values",
+        "relic": "relic_fletching",
+        "setting": "relic_fletching",
+        "steps": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "card.relic.fletching.proj_speed": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_fletching` step, pct = 12 at start values",
+        "relic": "relic_fletching",
+        "setting": "relic_fletching",
+        "steps": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "card.relic.gamblers_bones.chests": {
+        "blank": null,
+        "how": "named",
+        "part": null,
+        "raw": "`gamblers_bones_chest_shift`",
+        "relic": "relic_gamblers_bones",
+        "setting": "gamblers_bones_chest_shift",
+        "steps": null
+      },
+      "card.relic.gamblers_bones.crit": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_gamblers_bones` step, pct = 2 at start values",
+        "relic": "relic_gamblers_bones",
+        "setting": "relic_gamblers_bones",
+        "steps": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "card.relic.gilded_spurs.mount_speed": {
+        "blank": "s",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_gilded_spurs` step, s = 2.5 at start values",
+        "relic": "relic_gilded_spurs",
+        "setting": "relic_gilded_spurs",
+        "steps": [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ]
+      },
+      "card.relic.grimoire.area": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_grimoire` step, pct = 8 at start values",
+        "relic": "relic_grimoire",
+        "setting": "relic_grimoire",
+        "steps": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "card.relic.hourglass.attack_speed": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_hourglass` step, pct = 6 at start values",
+        "relic": "relic_hourglass",
+        "setting": "relic_hourglass",
+        "steps": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "card.relic.lodestone.pickup": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_lodestone` step, pct = 20 at start values",
+        "relic": "relic_lodestone",
+        "setting": "relic_lodestone",
+        "steps": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      "card.relic.quiver.extra_damage": {
+        "blank": "pct",
+        "how": "change",
+        "part": null,
+        "raw": "`quiver_extra_hit_share` change from the rank before (new / old - 1): pct = 10 at rank 2, 9 at rank 4 (`BALANCE-build.md`)",
+        "relic": "relic_quiver",
+        "setting": "quiver_extra_hit_share",
+        "steps": [
+          0,
+          10,
+          0,
+          9,
+          0
+        ]
+      },
+      "card.relic.quiver.projectiles": {
+        "blank": "n",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_quiver` step, n = 1 at ranks 1, 3 and 5 at start values",
+        "relic": "relic_quiver",
+        "setting": "relic_quiver",
+        "steps": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "card.relic.reliquary.duration": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_reliquary` step, pct = 10 at start values",
+        "relic": "relic_reliquary",
+        "setting": "relic_reliquary",
+        "steps": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "card.relic.scholars_crown.experience": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_scholars_crown` step, pct = 5 at start values",
+        "relic": "relic_scholars_crown",
+        "setting": "relic_scholars_crown",
+        "steps": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "card.relic.trolls_heart.health": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_trolls_heart` step, pct = 10 at start values",
+        "relic": "relic_trolls_heart",
+        "setting": "relic_trolls_heart",
+        "steps": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "card.relic.trolls_heart.mend": {
+        "blank": "s",
+        "how": "step",
+        "part": 1,
+        "raw": "`relic_trolls_heart` step, s = 0.1 at start values. A no-break space (U+00A0) stands before health, so the figure and its unit stay on one line (the lead's mails of 9:43 PM and 10:22 PM MT, Dec 1, 2026): copy this row, do not retype it",
+        "relic": "relic_trolls_heart",
+        "setting": "relic_trolls_heart",
+        "steps": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "card.relic.whetstone.damage": {
+        "blank": "pct",
+        "how": "step",
+        "part": 0,
+        "raw": "`relic_whetstone` step, pct = 8 at start values",
+        "relic": "relic_whetstone",
+        "setting": "relic_whetstone",
+        "steps": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "textFile": "game-plan/GAME-PLAN-text.md"
+  },
   "roleCaps": {
     "capstoneBlockRoles": 4,
     "capstoneLevels": {
@@ -14755,6 +15140,15 @@
         "times": 0.8
       }
     }
+  },
+  "tougherTierStart": {
+    "beatSetting": "tier_first_beat_s",
+    "clock": "3:00",
+    "fromMinute": 3,
+    "fromS": 180,
+    "level": 6,
+    "ofSetting": "tier2_from_level",
+    "words": "show the tougher version of one previously learned role at a time"
   },
   "unlocks": {
     "cell": "Opened by",

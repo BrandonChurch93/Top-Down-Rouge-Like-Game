@@ -12199,6 +12199,38 @@
     "where": "pipeline/elite-move-sounds.where.tsv",
     "words": "a playback rate of 0.89, about"
   },
+  "eliteSummons": {
+    "cards": {
+      "Briar Ring Call, Elder Briar Witch": {
+        "cardLine": 149,
+        "line": 154
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "cardLine": 413,
+        "line": 418
+      },
+      "Drift Summon, Blizzard Caller": {
+        "cardLine": 347,
+        "line": 352
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "cardLine": 204,
+        "line": 209
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "cardLine": 470,
+        "line": 475
+      },
+      "Kennel Call, Houndmaster": {
+        "cardLine": 72,
+        "line": 77
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the Strike line of each card that says \"the clamped batch (<n> to <n> <body>)\": the child is the body of the rosters whose name opens the words after the counts (held to the caster's land; the caster is the heading's words after its last comma); the class is the line's one word the settings hold a health for, the gait the one word of a speed the line says with \"speed\" after it, else its one word of a speed",
+    "label": "Strike",
+    "line": 77
+  },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
@@ -17841,6 +17873,12 @@
     "supportsLine": 645,
     "where": "pipeline/minute-pattern.where.tsv"
   },
+  "oneBarBosses": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "headingLine": 88,
+    "how": "the one bullet \"- <Kind> bosses (the <name>) share one bar ...\" under the heading \"What the HUD shows\"; the names are the ones in its round brackets; each held equal to the name of one boss card of the data, with that card's land",
+    "line": 98
+  },
   "picks": {
     "file": "pipeline/picks.where.tsv",
     "how": "a word laid by an order, with its source beside it and marked PICK, by its row of pipeline/picks.where.tsv; no line of the plan gives it; the words of the plan it completes are found on their one line each",
@@ -17957,11 +17995,47 @@
         "line": 42,
         "words": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars"
       },
+      "GlamourAppear": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"A thin teal-white outline threads in over `GlamourAppear` <n> s, then matches the carrier's approach gait\" (pipeline/views.where.tsv line 145)",
+        "line": 595,
+        "words": "A thin teal-white outline threads in over `GlamourAppear` 0.25 s, then matches the carrier's approach gait"
+      },
+      "GlamourClearance": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"twice the carrier's body radius plus `GlamourClearance` <n> L.\" (pipeline/views.where.tsv line 144)",
+        "line": 594,
+        "words": "twice the carrier's body radius plus `GlamourClearance` 0.10 L."
+      },
+      "GlamourDissolve": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"release its cap place immediately. For `GlamourDissolve` <n> s,\" (pipeline/views.where.tsv line 147)",
+        "line": 598,
+        "words": "release its cap place immediately. For `GlamourDissolve` 0.20 s,"
+      },
+      "GlamourOffset": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Offset is the greater of `GlamourOffset` <n> L or twice the carrier's body radius\" (pipeline/views.where.tsv line 143)",
+        "line": 594,
+        "words": "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius"
+      },
+      "GlamourStep": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"lock the copy's current ground point for a separate `GlamourStep` <n> s.\" (pipeline/views.where.tsv line 146)",
+        "line": 595,
+        "words": "lock the copy's current ground point for a separate `GlamourStep` 0.22 s."
+      },
       "GuardMultiplier": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 14)",
         "line": 163,
         "words": "reduces eligible direct frontal damage to half (`GuardMultiplier`)"
+      },
+      "HeavyTellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards\" (pipeline/views.where.tsv line 149)",
+        "line": 723,
+        "words": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards"
       },
       "HitFlash_lasts_s": {
         "agreesWith": "HitFlash_s",
@@ -17987,6 +18061,12 @@
         "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 113)",
         "line": 38,
         "words": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"
+      },
+      "TellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`TellFloor` is at least <n> s regular and <n> s elite\" (pipeline/views.where.tsv line 148)",
+        "line": 723,
+        "words": "`TellFloor` is at least 0.60 s regular and 0.70 s elite"
       },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
@@ -19253,6 +19333,62 @@
       }
     }
   },
+  "relicTagFills": {
+    "column": "Fills",
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the cell \"Fills\" of each tag's row: the setting in code marks, then \"step\" (the part of the setting whose steps from rank to rank are the cell's figure at the ranks it names, every rank where it names none), \"change from the rank before (new / old - 1)\" (whole hundredths, held equal to the cell's figures) or the setting alone (a tag with no blank)",
+    "line": 948,
+    "tags": {
+      "card.relic.barding.armour": {
+        "line": 953
+      },
+      "card.relic.fletching.pierce": {
+        "line": 967
+      },
+      "card.relic.fletching.proj_speed": {
+        "line": 966
+      },
+      "card.relic.gamblers_bones.chests": {
+        "line": 975
+      },
+      "card.relic.gamblers_bones.crit": {
+        "line": 974
+      },
+      "card.relic.gilded_spurs.mount_speed": {
+        "line": 955
+      },
+      "card.relic.grimoire.area": {
+        "line": 962
+      },
+      "card.relic.hourglass.attack_speed": {
+        "line": 960
+      },
+      "card.relic.lodestone.pickup": {
+        "line": 972
+      },
+      "card.relic.quiver.extra_damage": {
+        "line": 957
+      },
+      "card.relic.quiver.projectiles": {
+        "line": 958
+      },
+      "card.relic.reliquary.duration": {
+        "line": 964
+      },
+      "card.relic.scholars_crown.experience": {
+        "line": 977
+      },
+      "card.relic.trolls_heart.health": {
+        "line": 969
+      },
+      "card.relic.trolls_heart.mend": {
+        "line": 970
+      },
+      "card.relic.whetstone.damage": {
+        "line": 951
+      }
+    }
+  },
   "roleCaps": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",
@@ -19753,6 +19889,13 @@
     "file": "game-plan/BALANCE-feel.md",
     "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
     "line": 271
+  },
+  "tougherTierStart": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headingLine": 701,
+    "how": "the sentence \"From minute <n>, <words>.\" of the bullet \"- **Level <n>**\" under the heading \"First meetings in the ten levels of each land\"; the level held equal to tier2_from_level; the second by the minute pattern's row of that clock; the beat by the setting the line names in code marks",
+    "line": 717,
+    "rowLine": 656
   },
   "unlocks": {
     "file": "game-plan/GAME-PLAN-catalogue.md",
