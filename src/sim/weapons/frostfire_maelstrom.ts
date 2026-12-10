@@ -56,7 +56,9 @@ function tick(f: Fire): void {
     if (into < 0 || into >= span) continue;
     const { inner, outer } = bandAt(last, into, span);
     // For the scene (contract 3, W1): the ring's band as it stands on this tick, for the ring's whole growth.
-    show(f, `${r.fire ? 'fire' : 'ice'}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at, until: r.at + span - 1 });
+    // The two rings are one kind of shape: each says which it is (src/sim/contract/types.ts, WeaponShape.what;
+    // BALANCE-weapons.md l.1115, "an ice ring, then a fire ring"). The tell above is a circle and says none.
+    show(f, `${r.fire ? 'fire' : 'ice'}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at, until: r.at + span - 1, what: r.fire ? 'fire' : 'ice' });
     strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
     for (const e of foes(f.state)) {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;

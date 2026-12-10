@@ -16,7 +16,7 @@ gap before the second bite (the jaws open, the pull running), the second bite's 
 life a hand of cards or a chest stands in is left out, as is one whose place leaves the window. No number of
 the game is typed here: every size is read from the scan, every time by name from src/data/settings.json.
 
-  python3 assets-src/fx-snare/snare_moments.py <scan.json> [<another scan of the same level and window> ...] [--skip <id,id>]
+  python3 assets-src/fx-snare/snare_moments.py <scan.json> [<another scan of the same level and window> ...] [--skip <id,id>] [--open]
 """
 import json
 import os
@@ -30,6 +30,7 @@ AFTER = 3      # the last column: this many steps after the snare's last (the sc
 EDGE = 1.6     # the place stays this many snap radii inside the window's edges on every step shown
 TOP = 3 / 10   # ... and under this share of the window's height at its top: the interface's bars and slots stand there
 WAIT = 20      # the armed column: this many steps after it arms, or the middle of its wait where it waits less than twice that
+OPEN_PICK = False  # --open: see lives()
 COLUMNS = ['landing', 'armed', 'sprung-1', 'sprung-2', 'sprung-3', 'sprung-4', 'after']
 
 
@@ -66,6 +67,19 @@ def lives(scan):
         # armed: where a foe's mark lies over the trap while it waits, the last such step (nearest its snap); else a short while after it arms
         under = [a for a in armed if a[1]['marks']]
         wait = under[-1] if under else armed[min(WAIT, len(armed) // 2)]
+        if OPEN_PICK:
+            # --open (the sheet of rev 2: the scene lists the snares on the ground, under every body): the armed step on which the nearest body,
+            # a foe or the knight, stands farthest from the trap's middle (no farther counted than NEAR radii: beyond it nothing covers the trap);
+            # among equals the last under a mark, else the first after the short wait.
+            reach = NEAR * armed[0][1]['r']
+            free = lambda a: min(reach, min([a[1]['gaps'][0]] if a[1]['gaps'] else [reach]), ((a[1]['x'] - a[0]['x']) ** 2 + (a[1]['y'] - a[0]['y']) ** 2) ** 0.5)
+            if under:
+                best = max(free(a) for a in under)
+                wait = [a for a in under if free(a) == best][-1]
+            else:
+                late = armed[min(WAIT, len(armed) // 2):]
+                best = max(free(a) for a in late)
+                wait = [a for a in late if free(a) == best][0]
         picks = {'landing': tell[len(tell) // 4], 'armed': wait, 'sprung-1': four[0], 'sprung-2': four[1], 'sprung-3': four[2], 'sprung-4': four[3]}
         after = lines.get(live[-1][0]['step'] + AFTER)
         if after is None:
@@ -133,6 +147,9 @@ def pick(scans):
 
 
 if __name__ == '__main__':
+    if '--open' in sys.argv:
+        OPEN_PICK = True
+        sys.argv.remove('--open')
     # --skip <id,id>: lives left out (seen on their stills to stand under another weapon's flare or the interface)
     skip = set()
     if '--skip' in sys.argv:

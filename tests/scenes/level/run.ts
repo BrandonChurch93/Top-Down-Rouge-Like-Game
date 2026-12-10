@@ -11,7 +11,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
 import { DIM_TURN } from '../../../src/scenes/level/dim';
 import { CAP_SHOWN, CAP_TURN, SMOKE_SHOWN, SMOKE_TURN } from '../../../src/scenes/level/ground-step';
-import { SHAPE_REACH } from '../../../src/scenes/level/kinds';
+import { SHAPE_LIVE, SHAPE_REACH, WEAPON_SHAPE_PHASES, isGroundShape } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { rowOf } from '../../../src/scenes/level/table';
 import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
@@ -183,4 +183,13 @@ export function madeRun(window: string = PHASE_1_WINDOWS[0]): MadeRun {
       return events;
     },
   };
+}
+
+/**
+ * The phase a shape of that look is laid in where a test asks of the ground: the phase it hits in, and for a
+ * look that leaves the ground in it (kinds.ts, isSprungSnare: a snare that has sprung) the last of the rules'
+ * phases it lies on the ground in. A look that is no ground look by the look alone: the phase it hits in.
+ */
+export function groundPhase(look: string): (typeof WEAPON_SHAPE_PHASES)[number] {
+  return [...WEAPON_SHAPE_PHASES].reverse().find((p) => isGroundShape(look, undefined, undefined, p)) ?? SHAPE_LIVE;
 }

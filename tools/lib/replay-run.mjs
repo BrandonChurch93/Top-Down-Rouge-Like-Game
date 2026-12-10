@@ -6,7 +6,9 @@
 //
 // No number of the game is typed here: the picture rates are read from game-plan/STORES.md, section 4, the
 // step rate and the clamp from the data through the loop's own frameRules().
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { relative } from 'node:path';
 import { at } from '../lib.mjs';
 import { openTs } from '../load-ts.mjs';
 
@@ -248,4 +250,175 @@ export function knownWords(a, words, { tool, bare = 0, head }) {
     if (kind === 'alone' && value !== true) throw new Error(`--${word} takes no value, and "${value}" was given.`);
   }
   return a;
+}
+
+// THE STORED RIDES PLAYED IN PARTS (Dec 9, 2026, MT). The two commands that play every committed replay
+// (tools/replay.mjs, tools/determinism.mjs --replays-only) play one ride after another in one process, on one
+// core: 35.5 minutes for the 21 rides played twice (MEASURED Dec 9, 2026, 4:46 to 5:21 PM MT, four cores, three
+// of them idle). Two words, the same on both commands:
+//   --part k/n   the command plays the k-th of n parts of its list and no other ride: for a machine that plays
+//                a part. Its record lies beside the whole's under a name that says which part it is
+//                (partRecord), so nothing that reads the whole's record takes a part for the whole.
+//   --jobs n     the command starts itself n times, each with --part k/n, all at once, and gathers the parts'
+//                records in the list's order into the whole's record; its lines are the plain run's lines.
+// What is proven of a ride is what the command proved before: a part IS the command, on fewer files.
+// PICK (no line of the plan or the kit names how many processes play a ride; kit/07-QUALITY-BAR.md M4 names
+// what is proven): with neither word the command plays in one process, as before, so the gate's line is the
+// one it was; the gate's owner takes --jobs when he wants its time. To undo: the two words are not said.
+
+/**
+ * A list of rides dealt into n parts, even by the rides' steps: the longest ride first, each to the part that
+ * holds the fewest steps so far (the first of them where several hold as few), so no part is longer than the
+ * shortest by more than the longest ride; each part then in the list's own order. The same parts whatever the
+ * order the list is handed in, so that two machines that name the same rides deal the same parts.
+ * @param {readonly { file: string, steps: number }[]} rides
+ * @param {number} n how many parts
+ * @returns {string[][]}
+ */
+export function partsOf(rides, n) {
+  if (!Number.isInteger(n) || n < 1) throw new Error(`The count of parts is a whole number from 1 up, got ${n}.`);
+  const seen = new Set();
+  for (const ride of rides) {
+    if (seen.has(ride.file)) throw new Error(`${ride.file} is named twice in the list: a ride is played by one part.`);
+    seen.add(ride.file);
+  }
+  const dealt = [...rides].sort((x, y) => y.steps - x.steps || (x.file < y.file ? -1 : 1));
+  const sums = Array.from({ length: n }, () => 0);
+  const part = new Map();
+  for (const ride of dealt) {
+    const least = sums.indexOf(Math.min(...sums));
+    part.set(ride.file, least);
+    sums[least] += ride.steps;
+  }
+  return sums.map((_sum, i) => rides.filter((ride) => part.get(ride.file) === i).map((ride) => ride.file));
+}
+
+/**
+ * The rides of a list with their steps, as partsOf deals them. A file that cannot be read counts no step: it
+ * is dealt to a part all the same, and the part that plays it says what is wrong with it, as the command does.
+ * @param {readonly string[]} files
+ */
+export function ridesWithSteps(files) {
+  return files.map((file) => {
+    try {
+      const steps = readReplay(file).replay.steps;
+      return { file, steps: Number.isInteger(steps) && steps > 0 ? steps : 0 };
+    } catch {
+      return { file, steps: 0 };
+    }
+  });
+}
+
+/**
+ * The word --part read: null when it is not said, else { part, of }, the k-th of n counted from 1.
+ * @param {unknown} word
+ * @returns {{ part: number, of: number } | null}
+ */
+export function partAsked(word) {
+  if (word === undefined) return null;
+  const m = typeof word === 'string' ? word.match(/^(\d+)\/(\d+)$/) : null;
+  const [part, of] = m ? [Number(m[1]), Number(m[2])] : [0, 0];
+  if (m === null || of < 1 || part < 1 || part > of) throw new Error(`--part is k/n, the k-th of n parts of the list counted from 1 (--part 2/4), got "${String(word)}".`);
+  return { part, of };
+}
+
+/**
+ * The word --jobs read: how many processes play the list at once; 1 when it is not said.
+ * @param {unknown} word
+ * @param {{ part: number, of: number } | null} [part] the part asked beside it, if one is
+ */
+export function jobsAsked(word, part = null) {
+  if (word === undefined) return 1;
+  const n = typeof word === 'string' && /^\d+$/.test(word) ? Number(word) : 0;
+  if (n < 1) throw new Error(`--jobs is a whole number from 1 up, the processes that play the list at once (--jobs 4), got "${String(word)}".`);
+  if (part !== null) throw new Error('--part and --jobs do not go together: a part is played by one process.');
+  return n;
+}
+
+/**
+ * Where a part's record lies: beside the whole's, its name saying which part of how many.
+ * @param {string} whole the whole's record, a *.json
+ * @param {{ part: number, of: number }} part
+ */
+export function partRecord(whole, part) {
+  if (!whole.endsWith('.json')) throw new Error(`The record ${whole} is no .json: a part's record is named after it.`);
+  return `${whole.slice(0, -'.json'.length)}-part-${part.part}-of-${part.of}.json`;
+}
+
+/**
+ * The parts' results gathered: one result a ride, in the list's order. Refused by name: a ride no part played,
+ * a ride two parts played, a result of a ride that is none of the list.
+ * @template {{ file: string }} R
+ * @param {readonly string[]} files the list, each ride as its result names it
+ * @param {readonly (readonly R[])[]} parts each part's results
+ * @returns {R[]}
+ */
+export function gatherParts(files, parts) {
+  const of = new Map();
+  for (const results of parts) {
+    for (const result of results) {
+      if (!files.includes(result.file)) throw new Error(`${result.file} is no ride of the list: a part played another list than the whole's.`);
+      if (of.has(result.file)) throw new Error(`two parts played ${result.file}: the parts were not dealt from one list.`);
+      of.set(result.file, result);
+    }
+  }
+  return files.map((file) => {
+    const result = of.get(file);
+    if (result === undefined) throw new Error(`no part played ${file}: its part's record does not name it.`);
+    return result;
+  });
+}
+
+/** A ride as its result names it: the file's path from the repo's top, or the name as given where no such file is. */
+export function shownName(file) {
+  try {
+    return relative(at('.'), readReplay(file).path);
+  } catch {
+    return file;
+  }
+}
+
+/**
+ * A command started once for each part, all at once, each with `--part k/n` after the command's own words;
+ * waits for all and gives each part's record as it was written, in the parts' order. A part's lines are not
+ * shown (the caller says the gathered lines, which are the plain run's); what a part said on its error stream
+ * is kept for the refusal. The parts' records are removed once read: they are in the whole's.
+ * Refused by name: a part ended by a signal or with another exit code than 0 (all passed) or 1 (a ride failed),
+ * and a part that wrote no record.
+ * @param {{ tool: string, words: readonly string[], of: number, whole: string, say?: (line: string) => void }} ask
+ *   `tool`, the command's file from the repo's top; `words`, its words without --part and --jobs; `whole`,
+ *   the whole's record, beside which each part writes its own
+ * @returns {Promise<any[]>}
+ */
+export async function playParts(ask) {
+  const { tool, words, of, whole } = ask;
+  const say = ask.say ?? (() => {});
+  const ended = await Promise.all(Array.from({ length: of }, (_none, i) => new Promise((done) => {
+    const part = { part: i + 1, of };
+    const file = at(partRecord(whole, part));
+    rmSync(file, { force: true });
+    const child = spawn(process.execPath, [at(tool), ...words, '--part', `${part.part}/${of}`], { cwd: at('.'), stdio: ['ignore', 'ignore', 'pipe'] });
+    let errors = '';
+    child.stderr.on('data', (chunk) => { errors = (errors + String(chunk)).slice(-2000); });
+    child.on('error', (e) => done({ part, file, code: null, signal: null, errors: String(e.message ?? e) }));
+    child.on('close', (code, signal) => {
+      say(`part ${part.part} of ${of} has ended (${signal ? `signal ${signal}` : `exit code ${code}`})`);
+      done({ part, file, code, signal, errors });
+    });
+  })));
+  const records = [];
+  const faults = [];
+  for (const end of ended) {
+    const last = end.errors.trim().split('\n').at(-1) ?? '';
+    if (end.signal || (end.code !== 0 && end.code !== 1)) { faults.push(`part ${end.part.part} of ${of} ended by ${end.signal ? `the signal ${end.signal}` : `exit code ${end.code}`}${last ? `: ${last}` : ''}`); continue; }
+    if (!existsSync(end.file)) { faults.push(`part ${end.part.part} of ${of} wrote no record (${relative(at('.'), end.file)}; exit code ${end.code})${last ? `: ${last}` : ''}`); continue; }
+    try {
+      records.push(JSON.parse(readFileSync(end.file, 'utf8')));
+    } catch (e) {
+      faults.push(`the record of part ${end.part.part} of ${of} is no JSON: ${e.message}`);
+    }
+  }
+  if (faults.length) throw new Error(`The parts were not all played: ${faults.join('; ')}.`);
+  for (const end of ended) rmSync(end.file, { force: true });
+  return records;
 }

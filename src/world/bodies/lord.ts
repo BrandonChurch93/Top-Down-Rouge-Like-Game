@@ -167,6 +167,14 @@ export interface LordMoment {
   readonly until?: number | undefined;
   readonly card?: string | undefined;
   readonly hitAt?: number | undefined;
+  /**
+   * The tick of the hit that began the flinch in course (the lead's ruling of Dec 9, 2026, 12:24 PM MT, his order
+   * sc42: "a hit inside a flinch in course does not begin it anew"; the scene's `flinchAt`, src/scenes/level/kinds.ts
+   * at the scene builder's 467fea40): a hit inside the flinch from it moves `hitAt` and not this. Absent: an item
+   * that does not say it. Read from the item by lordMomentOf (the contract's word: src/contracts/world.ts at the
+   * contract builder's 074740b1).
+   */
+  readonly flinchAt?: number | undefined;
   readonly speed?: number | undefined;
   /** The tick the rules ended him (the scene's item of a dead body); absent while he lives, his death's six keys included. */
   readonly deadAt?: number | undefined;
@@ -179,9 +187,18 @@ export function lordMomentOf(item: WorldItem): LordMoment {
   return {
     id: item.id, state: item.state, phase: typeof picture === 'number' && picture >= 1 ? Math.floor(picture) : 1,
     stateSince: item.stateSince, until: item.until, card: item.card !== undefined && item.card !== '' ? item.card : undefined,
-    hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt, open: (item.flags & FLAG.open) !== 0,
+    hitAt: item.hitAt, flinchAt: (item as FlinchSaid).flinchAt, speed: item.speed, deadAt: item.deadAt, open: (item.flags & FLAG.open) !== 0,
   };
 }
+
+/**
+ * The item's own word of the flinch in course (src/contracts/world.ts, `flinchAt`: `readonly flinchAt?: number |
+ * undefined;`, the contract builder's 074740b1, Dec 9, 2026, 2:16 PM MT). PICK (the contract builder's word of
+ * 1:19 PM MT: "a reader written against that today will stand"): read by this type of the same line, so this file
+ * builds on a tree whose contract does not yet hold the word and on one that does. To undo, once main's contract
+ * holds it: `item.flinchAt` in lordMomentOf and this type gone.
+ */
+type FlinchSaid = WorldItem & { readonly flinchAt?: number | undefined };
 
 /** A pose: the frame's name within the part, and what the code adds. */
 export interface LordPose {
@@ -233,8 +250,13 @@ export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: nu
   // a hit's two flinch keys, where he rests or walks. PICK (l.40 "A small flinch inside a hold does not restart
   // the schedule"; the giants' painter's of a boss, big.ts): in a tell, a strike, a recovery, a break and the
   // death the key stays the step's own, and the hit shows as the flash.
+  // THE FLINCH RUNS FROM THE HIT THAT BEGAN IT (`flinchAt`), not from the last hit: under a weapon that hits
+  // often his rest was the flinch's first key again and again (the mapper's row O1604). PICK (the ruling names
+  // the item that says the tick; an item of a scene that says none is not named): where `flinchAt` is absent,
+  // from his last hit, as before. To undo: `at.flinchAt` alone, and such an item shows no flinch.
   const flinched = (): LordPose | null => {
-    const n = keys(`${P}-flinch`), since = at.hitAt !== undefined ? now - at.hitAt : -1;
+    const from = at.flinchAt ?? at.hitAt;
+    const n = keys(`${P}-flinch`), since = from !== undefined ? now - from : -1;
     return n > 0 && since >= 0 && since < T.flinch ? { frame: `${P}-flinch-${Math.min(Math.floor((since * n) / T.flinch), n - 1) + 1}`, squash: 0 } : null;
   };
   // a step that plays one set from a tick: each key stands `every` ticks, the last to the step's end. Where the
