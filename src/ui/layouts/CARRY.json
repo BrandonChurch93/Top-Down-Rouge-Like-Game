@@ -25,7 +25,8 @@
       "locked_row_tooltip",
       "locked_row_tooltip_codex",
       "view_victory",
-      "second_tab"
+      "second_tab",
+      "saved_unreadable"
     ],
     "land_view": [
       "level_open",
@@ -142,7 +143,9 @@
       "tooltip_codex_new_not_approved",
       "cannot_save_new_not_approved",
       "cannot_save_tooltip_new_not_approved",
-      "cannot_save_tooltip_codex_new_not_approved"
+      "cannot_save_tooltip_codex_new_not_approved",
+      "cannot_save_unreadable_not_approved",
+      "other_tab_unreadable_not_approved"
     ],
     "banish_confirm": [
       "banish_carried_not_approved",
