@@ -165,6 +165,12 @@
 // the cure is the boss roles' builder's (his yes of 4:25 PM MT), who takes mark and row out in its sha.
 // The keeper's number for it: O2432 (his mail of 5:09 PM MT), written into the row.
 //
+// ADDED (Dec 10, 2026, screens helper 3, with the measure of the keeper's row O1992, by the lead's ruling of
+// Dec 7, 9:56 AM MT: "where the main of today already breaks it, the test names those cases as expected to
+// fail, with the figure"): 1 place new, a fails of tests/ui/clear-in-strip: `Level clear` under the bar of a
+// boss that is no lord hangs under the strip the rules and the camera hold (known: src/ui/hud-top.ts at
+// `barKindOf`, "on Brandon's list, not the build's to mend").
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -289,6 +295,7 @@ export const KEPT = [
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'every copy equals its source: the planning\\\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'where both sources hold a file of one name the planning\\\'s is the copy (skipped where research/ is not checked out)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/carry.test.ts', how: 'it.skip', name: 'the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', owner: 'screens_app_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
+  { file: 'tests/ui/clear-in-strip.test.ts', how: 'it.fails', name: 'EXPECTED FAIL: under a boss that is no lord the clear\\\'s block ends no lower than the strip the rules and the camera hold', owner: 'screens_helper_3', lifts: 'the keeper\\\'s row O1992: the sha that lays the clear in its strip or tells the rules a strip for it (src/ui/hud-top.ts at barKindOf: on Brandon\\\'s list)' },
   { file: 'tests/ui/frame-faces.test.ts', how: 'it.skipIf', name: 'the carried table is what the script reads from the kit\\\'s own pictures', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/frame-faces.py reads the pictures of the kit; the row was owed by the hand-in that brought the test and is laid by the lead over the second cut of T61, Dec 8, 2026)' },
   { file: 'tests/ui/kit-register/strips-readers.test.ts', how: 'describe.skipIf', name: 'the readers of the kit\\\'s pictures on a copy of the kit with rows written as strips (R210)', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the tests ride where python3 with Pillow answers; tests/ui/fit/part-edges.py and tests/ui/frame-faces.py read a copy of the kit with rows packed by tests/ui/kit-register/packed-kit.py)' },
   { file: 'tests/ui/kit-register/strips.test.ts', how: 'it.skipIf', name: 'THE SCRIPT THAT WRITES A PACK AND `stripBoxes` TELL ONE SHAPE: the same boxes; a made picture packed and read again is the picture px for px; a side strip lies turned with the clock (its top end at the right of the pack, its left side at the top); the px beside a strip stands in its apron, and beyond the picture\\\'s edge the edge\\\'s own px again (what a picture drawn whole reads beyond its edge); a middle that is not clear is refused', owner: 'screens_helper_3', lifts: 'none: a bound of the host (the test rides where python3 with Pillow answers; tests/ui/kit-register/strips.py writes and reads a pack of a made picture)' },
