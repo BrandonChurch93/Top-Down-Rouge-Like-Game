@@ -10,6 +10,7 @@ import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, wordFaults } 
 import * as reducer from '../../../src/ui/binders/delete_save';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 const SCREEN = 'delete_save';
 const files = everyFile(SCREEN);
@@ -34,7 +35,7 @@ describe('the binder of Delete Save', () => {
       expect(mine.length).toBeGreaterThan(0);
       for (const { file } of mine) {
         const elements = boundBy(bind, SCREEN, file);
-        expect(elements).toEqual(file.elements);
+        expect(elements).toEqual(ruled(file.elements));
         expect(byKey(elements, TITLES[step]).length).toBe(1);
         expect(byKey(elements, GO_ON[step]).length).toBe(1);
         expect(byKey(elements, CANCEL).length).toBe(1);

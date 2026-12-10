@@ -2,6 +2,7 @@
 // and `divider.star`, laid arm, star, arm mirrored in the rule's own box): how the carried files hold its
 // stand-in, and what the three parts must be. No number of the game: the star's shape is the register's own.
 import { each, kids } from '../../../src/ui/bind';
+import { layLights } from '../../../src/ui/change-light';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { layPlainRule } from '../../../src/ui/plain-rule';
@@ -71,5 +72,19 @@ export function ruled(elements: LayoutElement[]): LayoutElement[] {
 export function plainRuled(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
   for (const card of [...each(copy)].filter((el) => el.name.startsWith('card '))) for (const el of each([card])) if (el.name === 'rule') layPlainRule(el);
+  return copy;
+}
+/**
+ * A tree as carried, every sample card of it drawn as a ride draws a card: the cut taken off every picture but
+ * the mount's cue, and a light behind each such picture (src/ui/binders/evolve_fuse_choice.ts `dressSample`):
+ * what the binder of the choice of a change leaves of a card it tells nothing.
+ */
+export function sampleDressed(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  const isCue = (el: LayoutElement): boolean => el.name.startsWith('mount cue');
+  for (const card of [...each(copy)].filter((el) => el.name.startsWith('card '))) {
+    for (const el of each([card])) if (el.picture !== undefined && !isCue(el)) delete el.crop;
+    layLights(card, (picture) => !isCue(picture));
+  }
   return copy;
 }

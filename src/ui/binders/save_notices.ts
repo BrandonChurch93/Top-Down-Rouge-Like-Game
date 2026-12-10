@@ -8,6 +8,7 @@ import { saveA } from './fixtures/account';
 import { UNREADABLE, show as showResume } from './resume_panel';
 import type { ResumeView } from './resume_panel';
 import type { Step } from '../road';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['save_notices'] as const;
 
@@ -63,7 +64,12 @@ export function shownView(): ResumeView {
   return { wallet: a.wallet, open: a.open, run: a.run ?? UNREADABLE };
 }
 
-export const bind: Binder = (elements) => show(elements, shownView());
+export const bind: Binder = (elements) => {
+  show(elements, shownView());
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), after the view.
+  layPointedRules(elements);
+};
 
 /** What a notice is: the trouble, and the view it lies on. */
 export interface NoticeView { trouble: Trouble; ground: Ground }

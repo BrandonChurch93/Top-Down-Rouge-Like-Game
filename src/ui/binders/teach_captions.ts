@@ -12,6 +12,7 @@ import type { State } from '../../sim/contract/types';
 import { ticksOf } from '../../sim/contract/ticks';
 import { bind as bindWarning, hudKeys } from './boss_warning';
 import { newAccountLessons } from './fixtures/account';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['teach_captions'] as const;
 
@@ -198,6 +199,10 @@ export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
  */
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), before all else, so that a file shown with no
+  // run on hand wears it too.
+  layPointedRules(elements);
   if (state === null) return;
   if (state.boss !== null && state.boss.stage === 'warning') bindWarning(elements, ctx);
   else { hudKeys(elements); bindHud(elements, state); }

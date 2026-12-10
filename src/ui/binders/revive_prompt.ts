@@ -8,6 +8,7 @@ import { bindHud, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { hudKeys } from './boss_warning';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['revive_prompt'] as const;
 
@@ -41,6 +42,10 @@ export function sublineVars(state: State): { pct: number; n: number } {
 }
 
 export const bind: Binder = (elements, { state }) => {
+  // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
+  // mirrored in the rule's own box), before all else, so that a file shown with no
+  // run on hand wears it too.
+  layPointedRules(elements);
   if (state === null) return;
   // The file was composed on a fixture with no values of the HUD (hudKeys): the run's own are shown.
   hudKeys(elements);
