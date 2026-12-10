@@ -31,6 +31,7 @@ import { GateLeavers } from './gate-leaving';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
+import { RALLY_LOOK, RALLY_ROUND, isRallyOutline, rallyShapeOf } from './rally-outline';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
@@ -975,6 +976,8 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
+  /** The shape word of a War Banner's outline on the run's level's land (rally-outline.ts, rallyShapeOf): read once a level, with the land's code. */
+  private rallyShape: string = RALLY_ROUND;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -2732,6 +2735,7 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
+      this.rallyShape = rallyShapeOf(this.landCode);
       this.landId = id;
     }
     return this.landCode;
@@ -5734,6 +5738,17 @@ export class SceneModel {
       // neutral mark the marks' painter draws in toward its centre. To undo: this one line.
       spawn = printed !== null && printed.kind === SPAWN_MARK && h.owner === 'boss' && s.kind === 'circle';
       if (spawn) it.look = ENTRY_MARK_LOOK;
+      // The War Banner's outline (rally-outline.ts; kit/REQUESTS.md R129, the mapper's row O1315): the look
+      // of its own and the shape word of the level's land, where a painter answers the look. Its place among
+      // the marks is the hazard's (underMarks: under every other); every other field is as on any mark.
+      // PICK (R131's rule of the pennant, kinds.ts, STATUS_RALLIED: "lists it only where a painter answers
+      // it"; the look is no look of WARNING_LOOKS, which tests/world/marks/looks.test.ts holds equal to the
+      // marks' painter's cases): with no painter for it the outline stays the look `neutral`, as before, and
+      // the scene builds no stand-in of the outline's own. To undo: drop the ask of lookFor.
+      else if (isRallyOutline(h) && lookFor('warning', RALLY_LOOK, h.phase)) {
+        it.look = RALLY_LOOK;
+        it.shape = this.rallyShape;
+      }
     } else if (!shot && isNeutralHazard(h)) {
       // A mark that hurts nobody and has no effect (kinds.ts, isNeutralHazard: it deals nothing): the
       // warning of an event (the director's ground mark), drawn as a notice. The ring's gap is read from the
