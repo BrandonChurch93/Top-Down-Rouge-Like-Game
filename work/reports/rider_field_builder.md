@@ -1,3 +1,109 @@
+## Dec 9, 2026, 10:15 PM MT: D8 (O2465), A CAUGHT GOLD RUNNER LEAVES ITS PURSE; and O2268 SET RIGHT: `field.gates` IS KEPT, `nearestGate` ALONE GOES
+
+Branch `agent/rider-field-purse`, over 4aa533ac5b0ac500a2a612bb20861afb3afbab08 (the sweep) and main
+988badfcc1f3260a6bc346f61221a67cef699955 (T61); main is not merged under anew (the lead, 6:26 PM). The head of
+the code and the tests is 4a9653ba01daec8784f8f518cd94ab20edfc975f (tree
+e200301e3a2d17875aa4c17c4aa467560d5cbcaa); this entry rides the commit over it and moves no other file.
+MANIFEST not moved. No stored ride moved (MEASURED below; none is recorded by me). Free disk 3002 MB
+(MEASURED 10:15 PM). This one head holds both pieces; `agent/rider-field-gates-one-door` (f7e04909) is behind
+it and is NOT a hand-in (see O2268 below).
+
+### D8 (the keeper's row O2465; found by the Land 2 team's elites builder, 6:57 PM; the lead's rf30 of 7:35 PM: one sha, a failing test first, for the round after B2)
+
+THE FAULT: a killed gold runner (the Plunderer of a land) left its gem and no purse, in every land. The plan:
+BALANCE.md l.197 ("its gem plus a purse of 50 gold x the land's gold factor if killed, no chest ...; nothing
+if it escapes"), l.398 ("Gold runner's purse, if caught | 50 | `purse`"); BALANCE-build.md l.127 ("caught
+ordinary gold runner purse"; "Credit land/gold multipliers on earning"); ENEMIES-behaviours.md l.488 ("Escape
+pays nothing; a kill drops its ordinary class experience gem and a gold pile, never an upgrade chest"); LR45.
+`drop` of src/sim/field/index.ts named the line `purse` and laid no coin of it.
+
+THE CURE (dca60c03fd5fca3641dffc5e6d0dc289c22da2a0, one line of `drop`): where the body handed is an ordinary
+body of the role Plunderer and `credit` is true, one coin of the line `purse`, of the setting `purse` raw
+gold, where it fell, beside its gem. The land's factor and the Gold gain are credited at the touch, as for
+every coin. No chest. An escape hands no body to `drop` (the enemies remove it `silent`): nothing.
+
+RED FIRST: d943706979afdf36de5a95e9a8d100f613304d6b, tests/sim/field/purse.test.ts, MEASURED 8:21 PM: 4
+failed, 2 passed (the two that pass hold what must stay away). After the cure: 6 passed. Each clause seen red
+on a throwaway change of the cure's line, put back, cmp equal (MEASURED between 8:21 and 8:23 PM): `credit` out: (3),
+(5b) red; `!elite` out: (4) red; the role out: (4) red; the pouch's amount for the purse's: (1), (2), (5a)
+red; the pouch's line for the purse's: (1), (2), (3), (5a) red.
+ (1) one coin of the line purse, of `purse` raw gold, where it fell, beside its class's gem;
+ (2) touched, credited by the land's factor and the Gold gain on its own line, in every land that has one;
+ (3) no purse without the catch; (4) none of another body; (5a), (5b) the real loop with the real enemies in
+ each land whose roster holds a Plunderer (the data's: LA1, LA2, LA3, LA7), on the level of his lesson:
+ killed by a hit, one purse and one gem and no chest; removed `silent` (an escape), nothing; cleared on
+ screen, its gem and no purse.
+
+PICKS (2, both marked `PICK` in src/sim/field/index.ts, `drop`; for the keeper):
+ - BALANCE.md l.398, "if caught": only with `credit` (the rider's kill). A Plunderer the field clearing
+   takes, or one dead of no hit of the rider's (the enemies' `fall`), leaves its gem as every body does
+   (ruling O14) and no purse. Why: the plan names the catch; a clearing is neither a catch nor an escape.
+   To undo: take `credit` out of the line.
+ - BALANCE-build.md l.127, "one elite pouch, caught ordinary gold runner purse"; ENEMIES-behaviours.md l.500,
+   "No scheduled elite or giant": an elite of this role (the plan has none) pays its pouch and no purse.
+   To undo: take `!elite` out of the line.
+
+THE STORED RIDES: none moves. MEASURED: `node tools/replay.mjs` on dca60c03 (9:23 to 9:42 PM) and again on
+4a9653ba (9:56 to 10:14 PM): 21 of 21 equal at every checkpoint and at the end. So no stored ride kills a
+Plunderer; my word of 7:05 PM to the lead ("a stored ride in which a Plunderer is killed MOVES") holds for
+none of the 21. A ride recorded after this that catches one will hold its purse.
+
+THE LAND 2 TEAM'S MARK: their test tests/lands/la2/relic-stag-purse.test.ts (agent/land-2,
+516d1b572c8d8bbaad2dea036fd921362e539806) carries D8 as `it.fails` with a row in tests/tools/skips.list.ts.
+Neither file is on this main nor mine: I cannot take the mark and the row out in this sha (R47). Joined with
+this cure, that `it.fails` turns red by passing: the mark and the row come out at the join, by their owner
+or by the lead's order. Said to both. My test (5a) asks the same of LA2's Relic Stag on this tree: green.
+
+A FIRST RIDE: STATED from the data (src/data/rosters.json read by node, 7:50 PM): LA1's Plunderer (Camp
+Looter) is first met on level 6, so a first ride of level 1 meets no gold runner: no fault of the first ten
+minutes. Not measured by a ride.
+
+WHAT A PLAYER SEES: from level 6 of a land that has a gold runner, a runner he catches now drops a pile of
+gold beside its gem: the scene's purse (its working picture of loose gold of `purse` or more, kinds.ts
+coinLook; not judged, the guard of 1:51 PM stands). Riding over it adds the purse, times the land's factor
+and his Gold gain, to his gold. One that gets away pays nothing, as before.
+
+### O2268 SET RIGHT (the entry below this one is corrected here)
+
+The entry below took both calls out. MEASURED on dca60c03 at 9:23 PM: tests/sim/integration/
+stub-beside-real.test.ts (another owner's) went red: it lists every door of the real field that the stub does
+not hold, and names `gates` beside `walls`: "the field's own, no door of the contract: its tests read it".
+Taking `field.gates` out moved another owner's expect: that reaches beyond my piece (rule 24 (2)), and that
+owner has already written the call down as the field's own. MY PICK NOW: KEEP `field.gates` (put back as it
+stood, with its three expects in tests/sim/field/maps.test.ts); TAKE OUT `nearestGate` of the maps alone (no
+caller under src, no test of another folder). 4a9653ba01daec8784f8f518cd94ab20edfc975f does it; the row's
+test in tests/sim/field/gates.test.ts now holds: no `nearestGate`, and `field.gates` reads the maps' own
+list (its first form was seen red at 3cb1e2c4 before the removal). The Bridge's clause stays asked of
+`gatesOf`; the Courtyard's nearest-gate test goes with the call it asked. What I did not run before that
+entry: any test outside my two folders but five gate files; the red was found by the wider run for D8, before
+any mail named 90616cd1 as a hand-in. src/sim/field/index.ts now differs from the sweep's by D8 alone.
+
+### MEASURED on this head
+
+ - 8:23:56 to 9:42:06 PM, niced, ALONE, on dca60c03 (D8 over the first O2268): plan-values exit 0; tsc exit
+   0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/enemies tests/sim/director
+   tests/sim/integration tests/data tests/bots` and 19 more files that name the Plunderer, the purse or the
+   gates' passer (tests/app 3, tests/scenes/level 5, tests/sim/boss 1, tests/sim/contract 3,
+   tests/sim/weapons 4, tests/ui 3): 610 files, 606 passed, 4 failed; 11818 tests passed, 8 failed, 1
+   expected fail, 38 skipped, 5 todo; 3542.55 s. The 4: stub-beside-real (above, MINE, cured in 4a9653ba);
+   tests/data/chest-show-ground (ENOENT research/round7/compose/styles.json), tests/data/mutation-pictures
+   (git hash-object of assets-src/mutations/original/*.png fails), tests/data/weapon-mark-colour-in-play
+   (ENOENT assets-src/fx-bell/pieces/bolt.png): files outside my sparse checkout (kit rule 1), red on this
+   clone whatever the head. `npm run build` exit 0; skips PASS; replay 21 of 21.
+ - 9:43:28 to 10:14:35 PM, niced, ALONE, on 4a9653ba: plan-values exit 0; `npx tsc --noEmit` exit 0;
+   `npx vitest run tests/sim/rider tests/sim/field` with stub-beside-real, tests/sim/enemies/gate,
+   tests/sim/contract/gate, tests/sim/contract/world-cast-gates, tests/sim/integration/gates,
+   tests/sim/director/walled-levels, tests/data/gold-runner-in-play: 131 files, 2566 passed, 1 expected fail,
+   1 todo, 0 failed, 723.37 s; `npm run build` exit 0 (dist 1008 files); `node tools/skips.mjs --check` PASS
+   (138 places, 138 rows); replay 21 of 21 equal. `git status` clean at the end.
+ - Trailer check over 988badfc..HEAD: no empty middle field.
+NOT RUN: a whole `npm test` as one call (the entry below: on this clone it cannot be green, the pictures of
+assets-src and the files of research are outside my checkout); on 4a9653ba the 479 files of the wider set
+were not run again (it differs from dca60c03 by the door put back and my two tests); the folders tests/sim/boss,
+tests/sim/weapons, tests/sim/contract, tests/scenes, tests/app, tests/ui, tests/world beyond the files
+named; no ride (npm run bots). UNKNOWN: whether any test of those folders kills a Plunderer and counts the
+coins after.
+
 ## Dec 9, 2026, 8:20 PM MT: O2268, THE FIELD'S STAND-IN GATE CALLS TAKEN OUT (`field.gates`, `nearestGate`): ONE DOOR, `gatesNear`
 
 Branch `agent/rider-field-gates-one-door`, over 4aa533ac5b0ac500a2a612bb20861afb3afbab08 (the sweep) and main
