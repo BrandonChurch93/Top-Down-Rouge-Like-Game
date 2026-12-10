@@ -92,7 +92,7 @@ describe('O355: Import Save goes through the save (SCREENS-menus.md l.547; exact
   });
 
   it('a code in the box lights CONTINUE, and nothing is changed by the pasting', async () => {
-    const { code, purse } = await givenCode();
+    const { code } = await givenCode();
     const { saves, core } = await atImport();
     const before = saves.exportCode();
     paste(core, code);
@@ -130,7 +130,7 @@ describe('O355: Import Save goes through the save (SCREENS-menus.md l.547; exact
   });
 
   it('CANCEL on the preview leaves the screen and brings nothing', async () => {
-    const { code, purse } = await givenCode();
+    const { code } = await givenCode();
     const { saves, core } = await atImport();
     const before = saves.exportCode();
     paste(core, code);
