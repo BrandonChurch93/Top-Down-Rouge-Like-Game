@@ -4,6 +4,52 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE STAND-INS THAT ARE FALLBACKS IN ONE LAND: LA1, 9 IDS (the keeper's ask of Dec 9, 4:06 PM MT, his row O2369) (written Dec 9, 5:00 PM MT by my clock)
+
+The head of the code is b34a66a3b7d: the red test 45371e482d6 and the cure, over
+94a8769f2da3773411deedcebc2959e26a7c21a3 (TAKEN, the lead's sc50 of 4:26 PM), main
+988badfcc1f3260a6bc346f61221a67cef699955 under all. src/data/MANIFEST.json does not move. No ride is stored.
+No stored ride and no stored picture moves. parts/PARTS.json does not move.
+
+- src/scenes/level/standins.ts: FALLBACKS_BY_LAND, a land a line, in the form pipeline/parts.mjs of the keeper's
+  9ba6603663eb46823093167a1de2bc5b587add00 reads (his fallbacksByLand; his two patterns tried on my file's
+  text: the list found, LA1 with 9 ids, each a line of the file).
+  LA1: level.prop, level.gem, level.coin, level.pickup, level.chest, level.enemy, level.enemy.form,
+  level.enemy.flash, level.elite.going. No other land has a line: 3 lands have no committed pack; the packs la4,
+  la5, la7, la8 hold 3 bodies each and take no line off a whole land.
+- src/scenes/level/STAND-INS.md: written again from the code (scratch out/work/scene/rows/standins-md.mjs), a
+  heading for the list.
+- tests/scenes/level/fallbacks-by-land.test.ts (2 tests): land by land, the painters of no land's pack named,
+  then those of the land's own committed pack standing whole; the ids that leave the land's list by the pack
+  are the list's and no other; each has left every level of the land.
+- NOT DONE HERE: the register's states by land (`npm run parts -- --state scene_stand_in:<id>@LA1=fallback`, 9
+  lines). The keeper's tool is not under this head; they move once his 9ba66036 and this list meet.
+- level.enemy.health leaves with no land's pack (fallbacks.test.ts, NOT_YET_SAID) and is in no land's line.
+
+PICKS.
+- The list is what the measure gives (9), not the one id of the keeper's example. To undo: an id off the line;
+  the test is then red on it.
+- THE LIMIT of the test: the land's pack stands whole, every group of it. That a level's own groups hold every
+  look the level shows is held by level-list.test.ts and the sheets' tests. To undo: nothing; a limit said.
+
+MEASURED.
+- RED (45371e482d6): tests/scenes/level/fallbacks-by-land.test.ts, 1 of 2 fails. tsc on it: exit 0.
+- CURE (b34a66a3b7d): the 2 pass. tests/scenes/level, tests/world/marks, tests/world/sheets,
+  tests/world/effects, tests/app/guide-arrows-scene.test.ts, tests/tools, tests/sim/cards: 477 files, 6,494
+  passed, 0 failed, 5 expected fail, 4 skipped, exit 0. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+  `npm run parts -- --check`: PASS.
+NOT RUN: the whole npm test; a ride; a still (nothing of the drawing moves).
+
+WHAT A PLAYER SEES: nothing new. A list for the register's reader; no drawing, no rule and no look moves.
+
+A FAULT NAMED, NOT MINE TO CURE BY CODE (4:43 PM to the contract builder; his answer of 4:55 PM; the lead's
+sc52 of 4:55 PM): on 25420c13c1a546c34822640d2a5e7615770cd56f alone, tests/scenes/level/numbers-cut.test.ts
+fails 1 of 2 (l.133, chest choice 0 steps): replays/la1-1-none-seed-0.json made again gives 25,995 steps of
+the field, hand 2,902, chest reveal 41, chest choice 0, chest summary 9,188. It comes with the enemies'
+d4f13ee6 (the contract builder's measure: 16 of 21 stored rides move). This head does not stand on 25420c13:
+the first build of this piece stood on it (merge 5b6f10ae3ad, never pushed) and showed the one red; the piece
+was laid again over 94a8769f and measured anew.
+
 ## A PART IS LISTED WHERE A MAKER BEARS ONE, IN EVERY LAND (rows O2273, O2272; Rule 24 (6), my own pick) (written Dec 9, 4:15 PM MT by my clock)
 
 The head of the code is 695bd701f0d: the red test 2b4cebcb469 and the cure, over
