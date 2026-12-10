@@ -1,6 +1,6 @@
 {
  "main": "6a8f69df5b3a9cef473b20550ac0c6ff488c35e1 (by the knight's painter's head; no main merged by me)",
- "tree": "4d60c5e796585f602a6935c6c9841aa7a8be9a95, 0 uncommitted file(s) of src/ or assets-src/",
+ "tree": "a071bb9c1b7f7367a95b032b4a4b346133646676, 0 uncommitted file(s) of src/ or assets-src/",
  "windows": {
   "wide": {
    "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
@@ -85,20 +85,20 @@
   {
    "window": "wide",
    "file": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, computer, today beside the layer - 3574x1703.jpg",
-   "bytes": 1042705,
-   "sha256": "dc491df7c1314efb1aefd5458aa06ae40dc1652d2c949ca3d9bb7e37098c24cd",
+   "bytes": 1043073,
+   "sha256": "98dad4c2783a578570b2e272ab3493cecf63e4ddcb6a462557485037cc68d280",
    "coding": "JPEG, quality 92"
   },
   {
    "window": "phoneUpright",
    "file": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, upright phone, today beside the layer - 3582x1561.jpg",
-   "bytes": 1527709,
-   "sha256": "2f994accf4aa390f1173fae4f4ee3c5658fc6936bb98df3335dc9f8b828b0ca3",
+   "bytes": 1527700,
+   "sha256": "705f7df5279320b3b567a3558dfb02b4f6521e057332ffd23b5db3f0e504b1f7",
    "coding": "JPEG, quality 92"
   }
  ],
  "fall": {
-  "folder": "out/work/giants/coins-fall",
+  "folder": "out/work/giants/coins-wide",
   "strips": {
    "1x": {
     "strip": "strip-wide-1x.png",
