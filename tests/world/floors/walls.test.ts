@@ -191,13 +191,18 @@ describe('the map wall\'s working painter', () => {
   it('stands the land\'s things past the wall under the dusk: laid before the first box, each past the run\'s own picture and inside the wall\'s box, none on the legal ground', { timeout: SUMS_MS }, () => {
     // The test's own pack with every thing of WALL_LOOK.past in it, each of the test's own size.
     const THING = { wL: 0.5, hL: 0.75, ax: 0.5, ay: 0.5 };
+    // How much taller the side wall's ground is at each end, in L: the test's own.
+    const TALLER = 6;
     const things = [...new Set<string>(WALL_LOOK.past.frames)].map((f) => `floor-la1/${f}`);
     const pack = { ...PACK, pack: 'walls-test-things', frames: { ...PACK.frames, ...Object.fromEntries(things.map((f) => [f, frame(THING)])) } };
     hold(pack as never);
     try {
       for (const side of ['y0', 'x0'] as const) {
         const laid: Laid[] = [];
-        painter(side)(wall(side), sinkOf(laid));
+        // The side wall on a taller ground of the test's own: on GROUND the one thing of the left wall stood in
+        // the way of its gate, which is kept clear now (the test below).
+        const ground: Bounds = side === 'x0' ? { ...GROUND, y0: GROUND.y0! - TALLER, y1: GROUND.y1! + TALLER } : GROUND;
+        painter(side)(wall(side, ground), sinkOf(laid));
         const stood = laid.filter((p) => things.includes(p.what));
         expect(stood.length, side).toBeGreaterThan(0);
         // under the dusk: every one of them before the first box
@@ -216,8 +221,8 @@ describe('the map wall\'s working painter', () => {
             expect([p.ax, p.ay]).toEqual([0.5, 0.5]);
             expect(p.x + THING.wL / 2).toBeLessThan(GROUND.x0! - RUN_LEFT.wL * RUN_LEFT.ax);
             expect(p.x + THING.wL / 2).toBeGreaterThan(GROUND.x0! - 2 * HALF);
-            expect(p.y).toBeGreaterThanOrEqual(GROUND.y0!);
-            expect(p.y).toBeLessThanOrEqual(GROUND.y1!);
+            expect(p.y).toBeGreaterThanOrEqual(ground.y0!);
+            expect(p.y).toBeLessThanOrEqual(ground.y1!);
           }
         }
       }
