@@ -11,7 +11,7 @@ import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKin
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
-import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
+import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
@@ -21,7 +21,7 @@ import type { Lane } from './lane';
 import { footingOf, isPart } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
-import type { BreakerLee, BreakerNow, BreakerSignature } from './breaker';
+import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 import { runnerGatePoints, runnerLeaves } from './runner';
 
@@ -771,7 +771,7 @@ function bandShape(boss: Enemy, own: BossOwn, q: { innerL: number; outerL: numbe
  * the last bit. The Quake with no strip is as it was, the kit's edge in both. To undo: `short` and its
  * one caller, once the rider's reading of a band's side does not move with the band's radii.
  */
-function quakeBand(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean, short: boolean): Shape {
+function quakeBand(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean, short: boolean): Shape & { kind: 'sector' } {
   const q = kit.breaker.quake;
   const outer = q.innerL + (q.outerL - q.innerL) * share;
   const inner = whole ? q.innerL : Math.max(q.innerL, outer - q.bandL);
@@ -825,6 +825,39 @@ function quakeMark(band: Shape, hole: BoxShape | null): HazardShape {
  */
 function quakePrint(band: Shape, from: number): HazardMark {
   return { kind: 'ticks', shape: { ...band }, from };
+}
+
+/**
+ * The fans of a Quake's band between the gaps of a land's own gap set (breaker.ts, BreakerSeams.gaps;
+ * LA8-dawnreach-terrace.md l.52 "four gaps of 40 degrees, one on each compass point from its feet",
+ * "replaces the one turning gap"): one fan from each gap's far side round to the next gap's near side, in
+ * the order of their bearings, each the kit's band whole (quakeBand's radii) about the Breaker. With one gap
+ * it is the kit's form: one fan that points away from the gap.
+ * A fault of the answer throws: no gap, a width not above nothing, or two gaps that meet.
+ */
+function quakeFans(boss: Enemy, kit: Kit, gaps: BreakerGaps): Shape[] {
+  const q = kit.breaker.quake;
+  if (gaps.mids.length === 0) throw new Error('a Quake\'s gap set holds no gap');
+  if (!(gaps.width > 0)) throw new Error('the width of a Quake\'s gaps is not above nothing');
+  const mids = gaps.mids.map((mid) => wrap(mid)).sort((a, b) => a - b);
+  const fans: Shape[] = [];
+  for (let i = 0; i < mids.length; i++) {
+    const from = mids[i]! + gaps.width / 2;
+    // The next gap round the turn: the first again after the last, a whole turn on.
+    const to = (i + 1 < mids.length ? mids[i + 1]! : mids[0]! + 2 * Math.PI) - gaps.width / 2;
+    if (!(to > from)) throw new Error('two gaps of a Quake\'s gap set meet');
+    fans.push({ kind: 'sector', x: boss.pos.x, y: boss.pos.y, rInner: q.innerL, rOuter: q.outerL, dir: wrap((from + to) / 2), halfAngle: (to - from) / 2 });
+  }
+  return fans;
+}
+
+/**
+ * The further hazards of a Quake laid as a cast of fans (quakeFans): those that name its first hazard in
+ * their own bag (beats.ts, PIECE_OF), in the order they were laid. None for the kit's Quake, one hazard.
+ */
+function quakePieces(state: State, first: Hazard): Hazard[] {
+  if (first.group === undefined) return [];
+  return state.hazards.filter((h) => h.owner === 'boss' && h.own[PIECE_OF] === first.id);
 }
 
 function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shape {
@@ -1468,6 +1501,20 @@ function gapMark(boss: Enemy, gap: number, mid: number): (fromDamage: number) =>
         return e1.x * vy - e1.y * vx >= fromDamage - EDGE && vx * e2.y - vy * e2.x >= fromDamage - EDGE;
       },
     };
+  };
+}
+
+/**
+ * The gaps of a land's own gap set as one mark of the way-out check (breaker.ts, BreakerSeams.gaps; LR29,
+ * LA8-dawnreach-terrace.md l.52 "a place in a gap at least `boss_safe_gap_L` wide must be reachable"): a
+ * place counts where it counts in any one of the gaps, each read as the kit's one gap is (gapMark). The
+ * gaps do not meet, so the nearest place of them all is the nearest of one of them: no corner of two.
+ */
+function gapsMark(boss: Enemy, gaps: BreakerGaps): (fromDamage: number) => Kept {
+  const marks = gaps.mids.map((mid) => gapMark(boss, gaps.width, mid));
+  return (fromDamage) => {
+    const each = marks.map((mark) => mark(fromDamage));
+    return { edges: each.flatMap((kept) => kept.edges), corners: each.flatMap((kept) => kept.corners), counts: (p) => each.some((kept) => kept.counts(p)) };
   };
 }
 
@@ -2694,6 +2741,22 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       break;
     }
     case 'quake': {
+      // The land's own gap set, where its signature answers one (breaker.ts, BreakerSeams.gaps): it takes
+      // the place of the kit's one turning gap, and the way out is checked on it as answered, a place in
+      // any of its gaps (LA8 l.52: "if none is, the kit swaps in B1"). The band is laid as one cast, the
+      // fans between the gaps (quakeFans; layTell). The bag's gapMid is not read by such a Quake and is
+      // left as it stands.
+      // PICK (LA8-dawnreach-terrace.md l.52 names the four gaps and LA7-gloaming-glade.md l.53 the strip,
+      // each of its own land; no card holds both): `shelter` is not asked of a Quake whose gaps were
+      // answered, and it has no strip. To undo: ask leeOf here and lay each fan with the hole.
+      const gaps = own.kind === 'breaker' ? signOf(state)?.seams.gaps?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own)) ?? null : null;
+      if (gaps !== null) {
+        const fans = quakeFans(boss, kit, gaps);
+        if (!wayOut(state, ctx, fight, kit, rider, tellS, gapsMark(boss, gaps))) return startTell(state, ctx, fight, boss, plainOf(own));
+        own.lee = null;
+        layTell(state, ctx, fight, boss, card, fans[0]!, tellS, strikeS, null, fans[0]!, fans.slice(1));
+        return;
+      }
       // The way-out check (LR29): the gap turns toward the rider until he can reach it; if he cannot reach
       // even a gap on his own line, the Ogre plays its plain attack with its own full tell.
       const mid = quakeGap(state, ctx, fight, boss, kit, rider, tellS);
@@ -2741,8 +2804,18 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
  * it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). The frame's own rules do not read the
  * mark; a land's signature reads the lane off it (lane.ts, laneOfMark).
  * A Quake's band (`ticks`: the Quake Stomp alone) is kept the same way under the word `ticks` (quakePrint).
+ * The further fans of a Quake with a land's own gap set (`more`: quakeFans, all but the first) are laid with
+ * it, before the signature is told of the mark: ONE cast, every hazard of it under the first's id as its
+ * Hazard.group (the contract's H2, "The number is its maker's ... a hazard id of the cast serves"), each
+ * further one naming the first in its own bag (beats.ts, PIECE_OF: one tell, one strike and one end are
+ * said), each with its own fan as its shape and its printed footprint, the same ticks as the first.
+ * PICK (src/sim/contract/types.ts, Hazard.pieceOf, "a piece of the one drawn thing", is the picture's word
+ * for a bent mark laid in pieces that join end to end; LA8-dawnreach-terrace.md l.52 words a ring "with
+ * four gaps", fans that do not join): no fan says Hazard.pieceOf, and each is painted as a mark of its own
+ * under the word `ticks`. To undo: write `pieceOf` beside PIECE_OF below.
  */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null, ticks: Shape | null = null): void {
+const NO_FANS: readonly Shape[] = Object.freeze([]);
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null, ticks: Shape | null = null, more: readonly Shape[] = NO_FANS): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -2754,6 +2827,15 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
     ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: laneBox(printed), from: tick } } : {}),
     ...(ticks ? { tellAt: tick, mark: quakePrint(ticks, tick) } : {}),
   });
+  if (more.length > 0) {
+    hazard.group = hazard.id;
+    for (const fan of more) {
+      addHazard(state, {
+        ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: fan, liveAt, endAt, once: false,
+        raw: rawOf(state, ctx, card.class), own: { [PIECE_OF]: hazard.id }, group: hazard.id, tellAt: tick, mark: quakePrint(fan, tick),
+      });
+    }
+  }
   own.hazard = hazard.id;
   own.phase = 'tell';
   own.until = liveAt;
@@ -3387,6 +3469,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // A crouch of a Pounce Chain ends as the next lane's tell does: its lunge begins.
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'live';
+      // A Quake laid as a cast of fans: every fan goes live with the first (quakePieces).
+      if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'live';
       own.phase = 'strike';
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
@@ -3422,6 +3506,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
+      // A Quake laid as a cast of fans ends whole (quakePieces).
+      if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
       own.hazard = -1;
       own.lee = null;
@@ -3689,7 +3775,19 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       } else if (own.attack === 'quake') {
         // The band of this tick with the hole its tell was laid with: the hazard's own, to the bit (quakeHole).
         // Its printed footprint goes with it: the band of this tick, whole (quakePrint).
-        if (hazard) {
+        const pieces = hazard ? quakePieces(state, hazard) : [];
+        if (hazard && pieces.length > 0) {
+          // A cast of fans (a land's own gap set): the kit's band of this tick on every fan, each its own
+          // fan as its tell laid it, to the bit; each fan's printed footprint goes with it.
+          const reach = quakeBand(boss, own, kit, share, false, false);
+          for (const piece of [hazard, ...pieces]) {
+            const fan = wholeOf(piece.shape);
+            if (fan.kind !== 'sector') continue;
+            const band: Shape = { ...fan, rInner: reach.rInner, rOuter: reach.rOuter };
+            piece.shape = band;
+            if (piece.mark !== undefined) piece.mark = quakePrint(band, piece.mark.from);
+          }
+        } else if (hazard) {
           const hole = isHoled(hazard.shape) ? hazard.shape.hole : null;
           const band = quakeBand(boss, own, kit, share, false, hole !== null);
           hazard.shape = quakeMark(band, hole);
@@ -4313,8 +4411,9 @@ function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: 
   if (mem === undefined) return;
   const body = fight.enemyId >= 0 ? enemyById(state, fight.enemyId) : undefined;
   if (mem.who === null && body) mem.who = { id: body.id, body: body.body };
-  // No hazard of the frame is a further piece of another's mark (the Quake's band is one hazard, the strip
-  // its hole), so none is silent and the bag holds no list of them.
+  // No hazard of the frame is silent by a list: the kit's Quake is one hazard, the strip its hole, and the
+  // further fans of a Quake with a land's own gap set name their first in their own bag (PIECE_OF, layTell),
+  // by which the look says them as one mark. The bag holds no list of them.
   sayMarks(state, ctx, mem, [], hit);
   if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
 }

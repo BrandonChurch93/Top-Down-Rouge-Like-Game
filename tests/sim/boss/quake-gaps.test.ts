@@ -19,10 +19,12 @@
 //  - each piece carries the mark `ticks` with its own fan (the Quake's word, quake-ticks.test.ts);
 //  - the cast says ONE tell (the further pieces are silent, beats.ts);
 //  - the pieces travel together through the strike, the kit's band on every tick, and end together;
+//  - a knight at the place the way-out check counted, in a gap, is not hurt, and one in a fan is;
 //  - LR29 is checked on the gaps as answered: with gaps too narrow to hold a place boss_safe_gap_L wide
 //    anywhere in the ring, no Quake is told and the kit's plain attack stands in its place;
-//  - with no answer the Quake is the kit's, one hazard, and the fight's bag holds no key of a cast (a key more
-//    in the bag would move the hash of every stored ride with a Breaker).
+//  - with no answer the Quake is the kit's, one hazard under no group, and the fight's bag holds the same
+//    keys with a cast as without (a key more in the bag would move the hash of every stored ride with a
+//    Breaker): the cast is kept on its own hazards (their group; beats.ts, PIECE_OF).
 //
 // No number of the game is typed: the bearings are the compass points (a quarter of a turn apart: geometry),
 // the width is a number the data holds (the kit's own gap, `breaker.quake.gap_deg`), the radii are the plan's.
@@ -31,7 +33,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { at, bossBody, bossFixture, enter, events, inside, own, planNumber, radians, tick, untilPhase } from './helpers';
+import { at, bossBody, bossFixture, enter, events, inside, own, planNumber, radians, rideTo, tick, tickWithHits, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** What the test's `gaps` answers, set by each test before its fight; and how often it was asked. */
@@ -55,8 +57,6 @@ vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The Quake's card in the kit (ENEMIES-bosses.md l.277, "Card B3: Quake Stomp"): a name, no number of the game. */
 const QUAKE_CARD = 'B3';
-/** The key of the fight's bag that holds a cast of gaps (index.ts, BossOwn.cast): there with a cast alone. */
-const CAST_KEY = 'cast';
 /** The land whose card asks the gap set (LA8-dawnreach-terrace.md l.52): its number, read off the plan's file name. */
 const LAND = 8;
 /** A quarter of a turn: from one compass point to the next. Geometry. */
@@ -67,12 +67,13 @@ const BETWEEN = POINTS.map((a) => a + QUARTER / 2);
 /** Shares of a length, for the places a fan or a gap is sampled at: limits of the test. */
 const SHARES = [0.1, 0.3, 0.5, 0.7, 0.9];
 
-/** The land's Breaker in its ring: the first such fight of the land. */
-function breaker(land: number): BossFixture {
+/** The land's Breaker in its ring: the first such fight of the land. With `rider` the rider's module is the real one (helpers.ts, tickWithHits). */
+function breaker(land: number, rider = false): BossFixture {
   for (const lv of levels.find((l) => l.number === land)!.levels) {
     const fight = lv.fights.findIndex((x) => x.role === 'Breaker');
     if (fight < 0) continue;
-    const f = bossFixture({ level: `LA${land}.${lv.level}` as LevelId });
+    const level = `LA${land}.${lv.level}` as LevelId;
+    const f = bossFixture(rider ? { level, rider } : { level });
     enter(f, fight);
     expect(own(f).kind).toBe('breaker');
     return f;
@@ -155,7 +156,6 @@ describe('a Quake Stomp with a land\'s own gap set (breaker.ts, BreakerSeams.gap
     const width = ask.gaps.width;
     const ids = cast(f).map((p) => p.id);
     expect(ids.length).toBe(POINTS.length);
-    expect(CAST_KEY in own(f)).toBe(true);
     const first = structuredClone(cast(f));
     while (own(f).phase === 'tell') {
       expect(cast(f)).toEqual(first);
@@ -199,9 +199,40 @@ describe('a Quake Stomp with a land\'s own gap set (breaker.ts, BreakerSeams.gap
     }
     expect(strikes).toBeGreaterThan(0);
     expect(reach).toBe(planNumber('breaker.quake.outer_L'));
-    // The strike is over: no piece of the cast stands, and the bag's key of it is gone.
+    // The strike is over: no piece of the cast stands.
     expect(cast(f)).toEqual([]);
-    expect(CAST_KEY in own(f)).toBe(false);
+  });
+
+  it('a knight who stands where the way-out check found his place, in a gap, is not hurt by the Quake; one who stands in a fan is', () => {
+    // In a gap: the place the frame's own check counted (index.ts, WayOut.place), ridden to in the tell.
+    ask.gaps = null;
+    const f = breaker(LAND, true);
+    ask.gaps = fourGaps(f);
+    untilPhase(f, 'tell', 'quake');
+    const quake = cast(f)[0]!.attack;
+    const way = own(f).way;
+    if (way === null) throw new Error('the way-out check kept no place for a Quake it told');
+    expect(cast(f).some((p) => inside(p.shape, way.place))).toBe(false);
+    rideTo(f, way.place);
+    const before = events(f, 'riderHit').length;
+    while (own(f).phase === 'tell' || own(f).phase === 'strike') tickWithHits(f);
+    expect(events(f, 'riderHit').slice(before).filter((e) => e.type === 'riderHit' && e.attack === quake)).toEqual([]);
+
+    // In a fan: the middle of the band on a bearing between two gaps, where that lies in the ring.
+    ask.gaps = null;
+    const g = breaker(LAND, true);
+    ask.gaps = fourGaps(g);
+    untilPhase(g, 'tell', 'quake');
+    const ring = g.state.boss!.ring;
+    if (!ring) throw new Error('the fight has no ring');
+    const boss = bossBody(g);
+    const middle = (planNumber('breaker.quake.inner_L') + planNumber('breaker.quake.outer_L')) / 2;
+    const spots = BETWEEN.map((mid) => at(boss.pos, mid, middle)).filter((p) => Math.hypot(p.x - ring.x, p.y - ring.y) < ring.r - g.data.number('rider_body_radius_L'));
+    expect(spots.length).toBeGreaterThan(0);
+    rideTo(g, spots[0]!);
+    const was = events(g, 'riderHit').length;
+    while (own(g).phase === 'tell' || own(g).phase === 'strike') tickWithHits(g);
+    expect(events(g, 'riderHit').slice(was).filter((e) => e.type === 'riderHit' && e.attack === quake).length).toBeGreaterThan(0);
   });
 
   it('LR29 is checked on the gaps as answered: with no gap wide enough anywhere in the ring no Quake is told, and the plain attack stands in its place', () => {
@@ -224,7 +255,7 @@ describe('a Quake Stomp with a land\'s own gap set (breaker.ts, BreakerSeams.gap
     expect(cards.size).toBeGreaterThan(0);
   });
 
-  it('with no answer the Quake is the kit\'s: one hazard with the kit\'s one gap, and no key of a cast in the fight\'s bag', () => {
+  it('with no answer the Quake is the kit\'s: one hazard with the kit\'s one gap under no group, and the fight\'s bag holds the same keys with a cast as without', () => {
     ask.gaps = null;
     ask.asked = 0;
     const f = breaker(LAND);
@@ -236,10 +267,12 @@ describe('a Quake Stomp with a land\'s own gap set (breaker.ts, BreakerSeams.gap
     const s = pieces[0]!.shape;
     if (s.kind !== 'sector') throw new Error('the kit\'s Quake is no fan');
     expect(s.halfAngle).toBeCloseTo(Math.PI - radians(f.data.number('breaker.quake.gap_deg')) / 2, 9);
-    // The bag's key of a cast (index.ts, BossOwn.cast) is not there, through the tell and the strike.
-    while (own(f).phase === 'tell' || own(f).phase === 'strike') {
-      expect(CAST_KEY in own(f)).toBe(false);
-      tick(f);
-    }
+    expect(pieces[0]!.own).toEqual({});
+    // The same fight with a cast: the bag's keys at the tell's first tick are the kit's, no key more.
+    const g = breaker(LAND);
+    ask.gaps = fourGaps(g);
+    untilPhase(g, 'tell', 'quake');
+    expect(cast(g).length).toBe(POINTS.length);
+    expect(Object.keys(own(g)).sort()).toEqual(Object.keys(own(f)).sort());
   });
 });
