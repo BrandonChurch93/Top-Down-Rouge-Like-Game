@@ -10,10 +10,11 @@
 // THE COUNT (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"):
 // a Ram the rule gave its axis is one place of the rule's cap on every tick from its tell until the boss
 // says its end (EnemiesModule.landRuleEnded, heard here by a wrap of the door that hands every word on).
-// A RAM CUT SHORT (the map's row O1627; ENEMIES-bosses.md l.196, a Rise again: "every tell and strike of its
-// own is spent"; the seam says an end "never for a cancelled one"): the knight rises again while a Ram the
-// rule gave its axis travels (the rider's own call, BossModule.rest, with the data's rest). The boss says no
-// end of it; the pattern is over all the same, and the rule counts the giant on no tick after the Rise.
+// A RAM CUT SHORT (the map's row O1627; ENEMIES-bosses.md l.196, a Rise again: "every enemy attack in flight
+// ... is removed ... The boss returns to its rest pose"; the seam says an end "never for a cancelled one"):
+// the knight rises again while a Ram the rule gave its axis travels (the rider's own call, BossModule.rest,
+// with the data's rest). The boss says no end of it; the pattern is over all the same, and the rule counts
+// the giant on no tick after the Rise.
 import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, LevelId, Vec } from '../../../src/sim/index';
