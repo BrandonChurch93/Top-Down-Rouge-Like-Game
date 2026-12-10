@@ -21,7 +21,7 @@ import * as lists from '../../src/app/inputs/lists';
 import { READS_FILES_MS } from '../ui/fit/patience';
 
 type Places = Record<string, number>;
-interface Like { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string }
+interface Like { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string; bringsTo?: { list: string; reach: number } }
 type PressedAt = (id: string, controls: readonly Like[], at: Readonly<Places>) => Places | null;
 const pressedAt = (lists as unknown as { pressedAt: PressedAt }).pressedAt;
 
@@ -31,6 +31,8 @@ const CHIPS = 'chips';
 const AT: Places = { [ROWS]: 0, [CHIPS]: 0 };
 const ROW_ASKS = 640;
 const CHIP_ASKS = 96;
+/** Where the made-up head of a section stands at the list's top: between the list's rest and where the tile asks. */
+const HEAD_AT = 512;
 /** A tile far down its list, a chip outside every list, a chip of a row that pans and is cut. */
 const tile: Like = { id: 'tile', list: ROWS, reach: ROW_ASKS };
 const whole: Like = { id: 'whole', list: ROWS };
@@ -65,5 +67,33 @@ describe('the word the page asks after a press: a control that brings another (t
   it('(5) where the one brought stands whole, the answer is the pressed one\'s own', () => {
     expect(pressedAt('chip', [{ id: 'chip', brings: whole.id }, whole], AT)).toBeNull();
     expect(pressedAt('chip', [{ id: 'chip', list: CHIPS, reach: CHIP_ASKS, brings: whole.id }, whole], AT)).toEqual({ ...AT, [CHIPS]: CHIP_ASKS });
+  }, READS_FILES_MS);
+
+  // THE SECOND PIECE (the screens app builder's yes of Dec 10, 2026, 3:07 PM MT: "one more word read by
+  // `pressedAt`"): the place the composer worked out for what the control brings (`Control.bringsTo`,
+  // src/ui/compose.ts; tests/ui/control-brings-to.test.ts): the section's head at the list's top.
+  it('(6) a control in no list that carries a place of a list: that list stands at the place, and nothing else moves', () => {
+    const chip: Like = { id: 'chip', bringsTo: { list: ROWS, reach: HEAD_AT } };
+    expect(pressedAt(chip.id, [chip, tile], AT)).toEqual({ ...AT, [ROWS]: HEAD_AT });
+  }, READS_FILES_MS);
+
+  it('(7) a control that carries a place and brings a control too: the place stands, not where the one brought asks', () => {
+    const chip: Like = { id: 'chip', brings: tile.id, bringsTo: { list: ROWS, reach: HEAD_AT } };
+    expect(pressedAt(chip.id, [chip, tile], AT)).toEqual({ ...AT, [ROWS]: HEAD_AT });
+  }, READS_FILES_MS);
+
+  it('(8) a control of a row that pans, cut by its edge, that carries a place: its own row stands where it asks and the list at the place', () => {
+    const chip: Like = { id: 'chip', list: CHIPS, reach: CHIP_ASKS, bringsTo: { list: ROWS, reach: HEAD_AT } };
+    expect(pressedAt(chip.id, [chip, tile], AT)).toEqual({ [CHIPS]: CHIP_ASKS, [ROWS]: HEAD_AT });
+  }, READS_FILES_MS);
+
+  it('(9) the list at the place already and the pressed one whole: nothing moves', () => {
+    const chip: Like = { id: 'chip', bringsTo: { list: ROWS, reach: HEAD_AT } };
+    expect(pressedAt(chip.id, [chip, tile], { ...AT, [ROWS]: HEAD_AT })).toBeNull();
+  }, READS_FILES_MS);
+
+  it('(10) the list moved elsewhere: a press brings it back to the place, from above and from below', () => {
+    const chip: Like = { id: 'chip', bringsTo: { list: ROWS, reach: HEAD_AT } };
+    for (const from of [0, ROW_ASKS]) expect(pressedAt(chip.id, [chip, tile], { ...AT, [ROWS]: from }), String(from)).toEqual({ ...AT, [ROWS]: HEAD_AT });
   }, READS_FILES_MS);
 });
