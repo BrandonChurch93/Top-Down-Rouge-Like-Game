@@ -6,20 +6,20 @@
 // bearing and where. Pure parts, with no state of their own; the waves call them (./index.ts, runWaves).
 // The march, the release, the bracket and the rule's cap are the enemies' (src/sim/enemies/formation.ts),
 // which reads the word each body of a file is born with: `ai.file = { id, x, y }`.
+import { landRuleAttackNumber } from '../../data/index';
 import type { DataId, LevelData, SimData, Vec } from '../contract/index';
 import { taughtBodies } from './plan-of-level';
-import { COUNT_WORDS } from './sweep';
 
 /** The card of the rule. */
 export const FILE_CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 /** The key of the word a body of a file is born with, in its bag (Enemy.ai): `{ id, x, y }`. */
 export const FILE_KEY = 'file';
 
-/** The card's When, as the plan words it. */
-function when(data: SimData): { raw: string; lengths: number[] } {
+/** The card's When, as the plan words it: read for the body's name alone (`fileBody`); no number is read off it. */
+function when(data: SimData): { raw: string } {
   const field = data.tables.enemyCards.find((c) => c.heading === FILE_CARD)?.fields['When'];
   if (!field) throw new Error(`The data holds no card "${FILE_CARD}" with a When`);
-  return { raw: field.raw, lengths: field.measures.filter((m) => m.unit === 'L').map((m) => m.value) };
+  return { raw: field.raw };
 }
 
 /**
@@ -34,19 +34,22 @@ export function fileBody(data: SimData, level: LevelData): { name: string; id: D
   return body ? { name, id: body.id } : null;
 }
 
-/** "0.80 L apart along the grid bearing": the first length of the card's When, read by its place. */
-export function fileGapL(data: SimData): number {
-  const gap = when(data).lengths[0];
-  if (gap === undefined) throw new Error(`The card "${FILE_CARD}" names no length in its When`);
-  return gap;
+/**
+ * "0.80 L apart along the grid bearing" (l.605): asked of the data by its name (views.landRuleAttacks,
+ * `landRuleAttackNumber`, `fileGap_L`; the map's row O2540), not read by its place in the card's When
+ * (tests/sim/director/reads-by-name.test.ts). The number is the data's own, the same for every ride: the
+ * argument is kept for the callers' sake and is not read.
+ */
+export function fileGapL(_data?: SimData): number {
+  return landRuleAttackNumber(FILE_CARD, 'fileGap_L');
 }
 
-/** "up to three bodies per file": the count, by its word on the card. */
-export function fileMost(data: SimData): number {
-  const word = /up to (\w+) bodies per file/.exec(when(data).raw)?.[1];
-  const count = COUNT_WORDS.findIndex((w) => w === word);
-  if (count < 0) throw new Error(`The card "${FILE_CARD}" names no count of bodies a file`);
-  return count;
+/**
+ * "up to three bodies per file" (l.605): asked of the data by its name (`fileMost`; the map's row O2540), not
+ * read by a pattern and a list of count words. The argument is kept for the callers' sake and is not read.
+ */
+export function fileMost(_data?: SimData): number {
+  return landRuleAttackNumber(FILE_CARD, 'fileMost');
 }
 
 /**

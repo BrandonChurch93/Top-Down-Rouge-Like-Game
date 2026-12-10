@@ -611,6 +611,13 @@ export type LandRuleAttackMeasure =
   | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
+/** A land rule's own card that holds a word the view reads by a key of pipeline/landrule-words.where.tsv. */
+export type LandRuleWordCard =
+  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger";
+/** The keys of the land rules' words: each the name of a body of the rosters, as the card writes it. */
+export type LandRuleWordName =
+  | "fileBody";
+export interface LandRuleWords { heading: LandRuleWordCard; file: string; words: Partial<Record<LandRuleWordName, string>> }
 /** A card of the lords' file (a lord's card, or a shared card above them) whose measures the view names by the keys of pipeline/lord-numbers.where.tsv. */
 export type LordNumberCard =
   | "A1. Furnace Lance, The Ashen Monarch"
@@ -769,6 +776,23 @@ export type LordNumberName =
   | "windupKeys"
   | "within_L";
 export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
+/** A lord's card that holds a word the view reads by a key of pipeline/lord-words.where.tsv. */
+export type LordWordCard =
+  | "A5. Ember Litany, The Ashen Monarch"
+  | "D6. The Two Sand Glasses, Pharaoh of Dust"
+  | "G7. Silver Footfall, The Gloaming Queen"
+  | "R8. A Terrace Apart, The Dawn Archon";
+/** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
+export type LordWordName =
+  | "followUp";
+export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
+/** An elite's card that lists bodies in brackets the view reads by a key of pipeline/elite-names.where.tsv. */
+export type EliteNameCard =
+  | "Pack Snarl, Alpha Dire Wolf";
+/** The keys of the elites' lists of bodies: each the names a card lists in brackets, in the card's order. */
+export type EliteNameKey =
+  | "rallyBodies";
+export interface EliteNames { heading: EliteNameCard; file: string; caster: string; land: string; lists: Partial<Record<EliteNameKey, string[]>> }
 /** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
 export type CueNumberCue =
   | "B007"
@@ -1071,7 +1095,10 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
+  landRuleWords: { order: LandRuleWordCard[]; names: LandRuleWordName[]; cards: Record<LandRuleWordCard, LandRuleWords> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
+  lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
+  eliteNames: { order: EliteNameCard[]; names: EliteNameKey[]; cards: Record<EliteNameCard, EliteNames> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
@@ -1427,6 +1454,12 @@ export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAtt
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** One word of a land rule's own card by its key: the name of a body of the rosters as the card writes it (views.landRuleWords). Throws when the card holds none. */
+export function landRuleAttackWord(card: LandRuleWordCard, name: LandRuleWordName): string {
+  const v = views.landRuleWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
+  return v;
+}
 /** A card of the lords' file: its measures by key and the damage class of its strike (null: no direct damage, or a shared card). */
 export function lordNumbers(card: LordNumberCard): LordNumbers { return views.lordNumbers.cards[card]; }
 /** True when the card of the lords' file holds this key. */
@@ -1435,6 +1468,22 @@ export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boole
 export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
   const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the lord's card holds this word. */
+export function lordWordHas(card: LordWordCard, name: LordWordName): boolean { return views.lordWords.cards[card].words[name] !== undefined; }
+/** One word of a lord's card by its key: the code of another card of the same lord as the card writes it (views.lordWords). Throws when the card holds none. */
+export function lordWord(card: LordWordCard, name: LordWordName): string {
+  const v = views.lordWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
+  return v;
+}
+/** True when the elite's card holds this list of bodies. */
+export function eliteNameListHas(card: EliteNameCard, key: EliteNameKey): boolean { return views.eliteNames.cards[card].lists[key] !== undefined; }
+/** One list of bodies of an elite's card by its key: the names the card lists in brackets, in the card's order (views.eliteNames). Throws when the card holds none. */
+export function eliteNameList(card: EliteNameCard, key: EliteNameKey): readonly string[] {
+  const v = views.eliteNames.cards[card].lists[key];
+  if (v === undefined) throw new Error('the card ' + card + ' names no list ' + key);
   return v;
 }
 /** True when the cue's row of the plan's sound list names this number. */
