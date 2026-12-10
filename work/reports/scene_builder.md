@@ -4,6 +4,28 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O2331 (b): A TEST HOLDS THE HOLD OF A NARROW FIELD (written Dec 9, 7:24 PM MT by my clock)
+
+The head of the code is 779ea617e1ec8090afbaaca69db344f703000763, over the record 2db83a1c45afc46a9c743daa5025e2191c4166a5;
+main under it 988badfcc1f3260a6bc346f61221a67cef699955. src/data/MANIFEST.json does not move. No ride is stored or moved.
+Files moved (MEASURED, git diff-tree): tests/scenes/level/coming-hold.test.ts (one case more);
+src/scenes/level/model.ts (the comment of comingHold alone, l.383 to l.386; no line of code).
+
+- The point (the marks' painter's, by the lead's mail of 11:14 AM MT): in a field narrower than its two holds
+  the function gives the middle, "which no test holds". PICK (Rule 24 (1)): the function stays; a test holds it.
+  To undo: the case out.
+- THE CASE: "a field narrower than its two holds gives the place midway between them, across and down, wherever
+  he stands": four windows, both ways, three widths, five places each. The two holds are read off the function
+  on a whole field; no inset is typed.
+- WHAT THE READ FOUND: the comment said "its middle". Down, the hold under the top and the hold over the foot
+  differ, so the place is midway between the two HOLDS, not the field's own middle; across the two are alike
+  and it is both. The comment says so now.
+- MEASURED: tests/scenes/level/coming-hold.test.ts 3 of 3; with the far hold in the place of the middle
+  (heldBetween, by hand, not committed) 1 of 3 fails. tests/scenes/level/coming*.test.ts and cued*.test.ts:
+  10 files, 52 passed, 0 failed. `npx tsc --noEmit -p .`: exit 0.
+- NOT RUN: the whole suite; the build; no still (nothing new is drawn).
+- A player sees: nothing new.
+
 ## ROW O2332 READ: WHY A CUE COMES AND GOES IN A THIRD OF A SECOND; AND THE POOL OVER THE PALISADE, ASKED (written Dec 9, 7:19 PM MT by my clock)
 
 No code moves. The head read is 54d82d84c0aea0f9dfca969b2abf61dec9934c5f (code d2d8b8b22c7bf7fc9ac1ceea947d9ac39dea5c7a),
