@@ -1,0 +1,545 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The giants of lands 1 and 4 the added attack's recovery into the opening in every order of its painted keys, the dev page's cells laid by the sheet, 100 percent of the wide window, main 988badfc - 2474x2441.jpg",
+ "bytes": 1954661,
+ "sha256": "a7576fa93a67f9b358724175a80b7a6bc201a09a3e44c542408e5573c7cb453f",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "tree": "TREE: e4cb445a291575859684f21dbeae030dea96211a, no uncommitted file of src/ or assets-src/",
+ "pack": "out/work/giants/la6/pack",
+ "eachPixelTimes": 1,
+ "tolShareOfTheWalk": 0.05,
+ "giants": [
+  {
+   "look": "enemy_la1_giant_boar_raider",
+   "name": "Giant Boar Raider",
+   "land": 1,
+   "card": "warcry",
+   "keys": 3,
+   "high": [
+    132,
+    131,
+    140,
+    128,
+    129,
+    128,
+    129,
+    141
+   ],
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-1",
+    "opening 75: open-1",
+    "opening 105: open-1",
+    "then the walk: move-3"
+   ],
+   "walk": 141,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 11,
+     "overShare": 0.078
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 2,
+     "overShare": 0.014,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 3,
+     "overShare": 0.021
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "2f90b2b18557e010a8f4367618b7450f6b9dd87472404474a384d0d92c666078"
+  },
+  {
+   "look": "enemy_la1_giant_gargoyle_hound",
+   "name": "Giant Gargoyle Hound",
+   "land": 1,
+   "card": "pounce",
+   "keys": 3,
+   "high": [
+    86,
+    88,
+    88,
+    88,
+    90,
+    88,
+    90,
+    92
+   ],
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-1",
+    "opening 75: open-1",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "walk": 92,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": -2,
+     "overShare": -0.022,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": -2,
+     "overShare": -0.022
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": -4,
+     "overShare": -0.043
+    }
+   ],
+   "pick": {
+    "way": "A",
+    "kept": 3
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "9f3337d1d201ef198e51a31c8a845d5c9759578137a88363f5cce7f2c8f655af"
+  },
+  {
+   "look": "enemy_la1_giant_battering_rammer",
+   "name": "Giant Battering Rammer",
+   "land": 1,
+   "card": "wallbreaker",
+   "keys": 3,
+   "high": [
+    140,
+    140,
+    141,
+    121,
+    116,
+    121,
+    116,
+    140
+   ],
+   "labels": [
+    "recovery 12: breaker-recovery-1",
+    "recovery 36: breaker-recovery-2",
+    "recovery 60: breaker-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-1",
+    "opening 75: open-1",
+    "opening 105: open-1",
+    "then the walk: move-4"
+   ],
+   "walk": 140,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 20,
+     "overShare": 0.143
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 19,
+     "overShare": 0.136,
+     "pick": true,
+     "eye": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 19,
+     "overShare": 0.136
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": {
+    "way": "C",
+    "kept": 2
+   },
+   "curedByTheOrder": false,
+   "sha256": "8e3418f96d761483d239896a5507f9b873fb40545f34a7e4998d1146a786eac3"
+  },
+  {
+   "look": "enemy_la4_giant_sand_skitterer",
+   "name": "Giant Sand Skitterer",
+   "land": 4,
+   "card": "warcry",
+   "keys": 3,
+   "high": [
+    85,
+    79,
+    78,
+    82,
+    70,
+    82,
+    70,
+    84
+   ],
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-2"
+   ],
+   "walk": 84,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": -4,
+     "overShare": -0.048,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": -3,
+     "overShare": -0.036
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 3,
+     "overShare": 0.036
+    }
+   ],
+   "pick": {
+    "way": "A",
+    "kept": 3
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "7e052150ebe1630e8f962e3592e2c3527bb7e5b02111b5db92940100a0e928ea"
+  },
+  {
+   "look": "enemy_la4_giant_jackal_raider",
+   "name": "Giant Jackal Raider",
+   "land": 4,
+   "card": "pounce",
+   "keys": 3,
+   "high": [
+    127,
+    117,
+    99,
+    94,
+    114,
+    94,
+    114,
+    134
+   ],
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "walk": 134,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": -15,
+     "overShare": -0.112,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 3,
+     "overShare": 0.022
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 13,
+     "overShare": 0.097
+    }
+   ],
+   "pick": {
+    "way": "A",
+    "kept": 3
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "b641f1829c669707587f87091ba237bdf85b879d68d4769330fc363b4dd40afa"
+  },
+  {
+   "look": "enemy_la4_giant_sandstone_golem",
+   "name": "Giant Sandstone Golem",
+   "land": 4,
+   "card": "bulwark",
+   "keys": 3,
+   "high": [
+    121,
+    128,
+    138,
+    110,
+    123,
+    110,
+    123,
+    130
+   ],
+   "labels": [
+    "recovery 10: slam-recovery-1",
+    "recovery 30: slam-recovery-2",
+    "recovery 50: slam-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-3"
+   ],
+   "walk": 130,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 15,
+     "overShare": 0.115
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 5,
+     "overShare": 0.038,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": -2,
+     "overShare": -0.015
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "b48e0446c8725129ea92b2b5adb272971b568502af17646f867d2f2a89e57162"
+  }
+ ],
+ "asBuiltStands": [
+  "enemy_la1_giant_gargoyle_hound",
+  "enemy_la4_giant_sand_skitterer",
+  "enemy_la4_giant_jackal_raider"
+ ],
+ "anotherOrder": [
+  "enemy_la1_giant_boar_raider",
+  "enemy_la4_giant_sandstone_golem"
+ ],
+ "notCuredByTheOrder": [
+  "enemy_la1_giant_battering_rammer"
+ ],
+ "factsSha256": "a55fa3fa11d13d11ba6af97231f73359e852aab9b66baa4d9a66469577ce144b"
+}
