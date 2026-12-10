@@ -8,6 +8,140 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 9, 2026, 12:50 PM MT, CASTELLAN VANE'S KEYS IN HIS OWN LEVEL, HELD BY A TEST, FOUR WINDOWS (the mapper's row O1604; the lead's b4 of Dec 9, 12:24 PM MT, point 4)
+
+Code and record: 0d5ec5a69689e5ab2b82c909f62ae0b0134fa386 on agent/world-bodies-lord-pulse, over 5d9bb5fb, over main 988badfc.
+Two commits: 12710a9d (assets-src/body-common/lord-proof.py) and 0d5ec5a6 (record, test, four sheets).
+
+WHAT IT HOLDS
+- assets-src/body-common/lord-proof.py: writes assets-src/body-common/proof/lord-level.json, one window a run, merged; height and top read from the pack's frame; removes only this run's windows' old sheets.
+- assets-src/body-common/proof/lord-level.json: level LA1.10, seed 20261202, card Castellan Vane; 4 windows, 29 stills a window; each still: phase, step, tick, card, key, foot point, height, top, px a L, pulse on or off. Made on tree 12710a9d.
+- tests/world/bodies/lord-level.test.ts: 7 tests.
+- 4 sheets for main 988badfc in assets-src/body-common/proof/; the 2 sheets for main 5c604899 removed.
+
+MEASURED (in /tmp/wt-x, alone, niced)
+- Red first, record moved aside: lord-level.test.ts 7 failed of 7. With the record: 7 passed of 7.
+- 0d5ec5a6, 12:40:38 PM to 12:50:10 PM: tsc 0; tests/world/bodies 101 files, 1,797 passed, 0 failed, 53 skipped; quick list 24 files, 330 passed; six heavy files 104 passed; skips file 14 passed; build 0.
+- NOT RUN: the whole npm test.
+
+FIGURES OF THE RECORD (MEASURED by the browser; the test holds them to the pack and config/showcase.json)
+- Keys laid on every window: entry-1; tell, strike, recovery of V1 (phase 1), V3 (phase 2), V5 (phase 3); open recovery of V2, V2, V4; gate1-1 to 3; gate2-1 to 3; death-1 to 6 in order.
+- wide 1920x1080: ticks 63,842 to 78,549; 269 steps; 64 to 79.97 px a L; height 36 to 235 px; pulse on 3 stills; end's foot at y 606.
+- iPad 2048x1536: ticks 62,805 to 86,370; 446 steps; 88.07 to 98.52 px a L; height 49 to 289 px; pulse on 4; top in the fight as low as 14 px; end's foot at y 155.
+- sideways phone 2556x1179: ticks 63,014 to 86,757; 452 steps; 77.15 to 96.41 px a L; height 43 to 283 px; pulse on 4; end's foot at y 438.
+- upright phone 1179x2556: ticks 63,335 to 86,794; 444 steps; 96.44 px a L; height 54 to 283 px; pulse on 5; end's foot at y 1,229.
+- Outside the window: the entry still alone. wide top -242, foot -8; iPad top -188; sideways top -314, foot -31; upright none.
+- A rest or approach still in a flinch key: wide 3, iPad 2, sideways 2, upright 2. This is O1604's first thing; it waits on the scene's field (sc42). Nothing built on it.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md l.7)
+- empty or unfinished area: on 3 windows the entry still holds him cut by the window's top.
+- one thing reads as another: on iPad the fight stands 14 px under the top edge, under the game's top counter in 2 cuts of phase 3.
+- one thing reads as another: the page's rider and the scene's marks lie over him in many cuts.
+- does not match the approved picture: a rest still shows the flinch key (counts above).
+- Where he stands in the window is the scene's camera, not this folder.
+
+LOOKED AT: wide, sideways phone, upright phone sheets whole; iPad sheet whole and 2 tiles at true size.
+NOT LOOKED AT at true size: the other tiles of the 4 sheets.
+
+Takes this stretch: 0. Free disk 1,498 MB. Working minutes 8826; start Dec 3, 12:53 AM MT.
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## Dec 9, 2026, 11:57 AM MT, THE LORD'S HIT IN THE PULSE'S COLOUR, TYPED NOWHERE (the mapper's row O1604; the lead's ruling of Dec 8, 5:22 PM MT and his b3 of Dec 9, 11:14 AM MT: go on with what needs neither O1808 nor O1815). Branch agent/world-bodies-lord-pulse, over 659db406 (the sheets builder's 7f2f2a0d and main 988badfc under it). Working minutes 8773. Takes 0 made, 0 kept.
+
+WHAT MOVED: src/world/bodies/lord.ts, tests/world/bodies/hit-colour.test.ts, this report.
+
+WHAT WAS FOUND, MEASURED by the test:
+- As a line of the register Castellan Vane is of the form boss, a capped form. With Flashing on he was laid the softer pulse already: the setting's colour at the reduced strength (0.35). That was right before this commit.
+- His painter asked by itself, under no form of the register, laid the whole shape in a typed white (16777215 against the setting's 16774366). That was the fault of l.346.
+- In the game he is drawn as a line of the register. So no player saw the typed white: STATED by reading index.ts, not by a played level.
+
+THE CHANGE: lord.ts reads plan.ts's hitPulseRgb() once a painter and lays the whole shape in it. The comment says so. The untinted white of his own picture (l.338, l.340) is no pulse and stays.
+
+RED FIRST, MEASURED 11:46 AM MT on 659db406 with the new test: hit-colour.test.ts 2 failed, 5 passed of 7.
+- "each lord lays his hit in the setting's colour": expected 16777215 to be 16774366.
+- "no file of the four types a colour for the pulse": the line of lord.ts named WHITE.
+- My first draft of the test asked the whole shape of the register's line and was wrong (0.35 is right there); mended before the red was read.
+
+MEASURED on 50c3096f (the code's commit), alone, niced, 11:48 to 11:56 AM MT:
+- tsc 0.
+- tests/world/bodies: 100 files, 1,790 passed, 0 failed, 53 skipped.
+- The six heavy files: 6 files, 104 passed. tests/tools/skips: 1 file, 14 passed.
+- Quick list (tests/world/sheets, engine-math, no-clock): 24 files, 330 passed.
+- npm run build 0.
+NOT RUN: the whole npm test. No sheet made: the change shows in no picture of the game.
+Free disk 1,661 MB.
+
+O1604, WHAT IS LEFT (four things):
+- Under a weapon that hits often his rest is the flinch's first key again and again. The item says the last hit's tick alone, so the painter cannot tell a flinch in course. ASKED of the lead (see the mail).
+- His death at the window's top edge on the wide window, and the short cut. Not looked at anew.
+- The lord's top. Not begun.
+- His height on the picture not measured; the probe's figures held by no test of a played level.
+
+## Dec 9, 2026, 11:42 AM MT, THE RECORD'S SCRIPT LETS THE DANGER LINE THROUGH ON THE TWO-LAYERED SIDE (the lead's b3 of Dec 9, 11:14 AM MT: YES to my pick). Branch agent/world-bodies-ledger-lay, ONE commit over 1c61f75b21b9366c5a7ef07f2400c1e359cc1916. Working minutes 8758. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/baked-ledger.sh (15 lines in, 2 out) and this report. No other file.
+
+THE CHANGE:
+- The picture ledger's words go to out/work/baked-ledger-pictures.log.
+- On the two-layered side alone, where its every fault is the peak at or over the danger line, the script goes on.
+- It prints LET THROUGH with the picture ledger's own sentence: the figure, the line, the plan's file and line. No number is typed.
+- On the baked side, on the last pack, and for any other fault or a fall with no fault said: STOPPED, exit 1, as before.
+
+NO TEST READS THE SCRIPT: MEASURED by a search of the tree for its name (references/ and research/ not searched). So no failing test first.
+
+THE WHOLE SCRIPT RUN, MEASURED, alone, niced, 11:16:49 to 11:41:54 AM MT (25 min 5 s), exit 0:
+- Run on a trial commit not pushed, 76617772: 1c61f75b and this script. The handed commit holds the same script (sha256 d208ebec...) and this report besides.
+- It printed: LET THROUGH on the two-layered side, the peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175).
+- It ended: 15 parts; baked land 1 187,274,576 B, peak 287.8 MB; two-layered land 1 202,906,128 B, peak 301.4 MB.
+- The record it wrote equals the committed one but for the two lines of the tree's sha. I put the committed record back: it says 7f2f2a0d, where it was made.
+- After it git status named the record alone: public/assets/, packs.json, LEVELS.tsv, STAGES.tsv, PICTURE-MEMORY.tsv as git holds them.
+
+THE STRICT SIDES, STATED (my own probe, held by no test): the script's two functions under stand-ins for npm, node and python3, 12 cases.
+- baked and the last pack: pass 0; danger line 1; danger line and another fault 1; a fall with no word 1.
+- two-layered: pass 0; danger line 0 with LET THROUGH; danger line and another fault 1; a fall with no word 1.
+- NOT MEASURED on a real tree: the baked side over the line. No such tree stands.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc, the two quick tests). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies.
+Free disk 1,664 MB.
+
+## Dec 9, 2026, 11:02 AM MT, THE BAKED EDGE'S RECORD MADE ANEW OVER THE TIGHTER LAY (the lead's order b2 of Dec 9, 10:31 AM MT). Branch agent/world-bodies-ledger-lay, ONE commit over the sheets builder's 7f2f2a0d40d9cc76be2e4188d365bdd75da1679c (main 988badfc under it). Working minutes 8718. Takes 0 made, 0 kept.
+
+WHAT MOVED: assets-src/body-common/proof/baked-ledger.json and this report. No other file.
+
+RED FIRST, MEASURED on 7f2f2a0d, 10:33 AM MT: tests/world/bodies/baked.test.ts 1 failed, 25 passed, at l.284.
+- The red is the stored figures of the lay alone: MEASURED by a reading of the pack against the old record, part by part.
+- 15 parts held; frames and edge frames equal on all 15; 6 parts cut at the record's size, each with other bytes; 9 cut finer than the record (131.379261 px a L against 98.534446), which l.284 does not hold.
+
+THE SIX FIGURES, baked side, bytes of the part's sheets, before -> after (MEASURED; after equals the sheets builder's six):
+- body-la1-boar-raider-elite 5,865,472 -> 5,550,912
+- body-la1-brigand-crossbowman-elite 2,260,992 -> 2,092,480
+- body-la1-gargoyle-hound-elite 4,079,616 -> 3,829,760
+- body-la1-ogre-knight-elite 7,012,352 -> 6,656,000
+- body-la1-brigand-crossbowman-tougher 512,000 -> 448,000
+- body-la1-warhorn-herald-tougher 753,664 -> 670,144
+The same six, two-layered side: 7,798,784 -> 7,361,536; 4,341,760 -> 4,136,832; 5,488,640 -> 5,131,840; 9,797,632 -> 9,045,248; 966,656 -> 855,680; 1,392,640 -> 1,307,840.
+
+THE NINE REGULAR PARTS, now recorded at the finer cut (baked; two-layered), MEASURED:
+- Boar Raider 456,192; 874,368. Brigand Crossbowman 783,360; 1,516,032. Camp Looter 697,856; 1,387,776.
+- Carrion Crow-Swarm 325,248; 619,200. Gargoyle Hound 503,808; 946,176. Ogre-Knight 2,365,440; 4,661,312.
+- Rookery Gargoyle 645,632; 1,231,872. Siege Sapper 496,640; 955,968. Warhorn Herald 1,194,816; 2,316,160.
+
+THE WHOLE, MEASURED by the pack and the picture ledger (record of Dec 6 on 76b5123e -> this tree):
+- Baked: land 1 192,239,760 -> 187,274,576 B; peak 280.3 -> 287.8 MB of 300.
+- Two-layered: land 1 205,874,320 -> 202,906,128 B; peak 291.4 -> 301.4 MB of 300.
+- Baked saves 15,631,552 B of land 1 and 13.6 MB of the peak.
+
+A FAULT OF MY SCRIPT, said and not cured here (the order moves two files only):
+- assets-src/body-common/baked-ledger.sh stopped at "the picture ledger (two)", exit 1, 10:51 AM MT.
+- Cause, MEASURED: on the two-layered tree the picture ledger says FAIL, peak 301.4 MB at or over the danger line of 300 MB (game-plan/STORES.md l.175), and exits 1. It wrote its table first.
+- The two-layered tree is no tree of the game: it is the record's other side. The baked tree's picture ledger passed, 287.8 MB.
+- What I did: the script's own steps by hand from where it stopped (bake.py --undo of the 15 parts, baked-proof.py ledger two on the two-layered pack and table already made, sha256 of that pack.json b57b3978..., the sources back by git, npm run art, the levels, the picture ledger: exit 0).
+- After it: git status names the record alone. public/assets/, packs.json, LEVELS.tsv, STAGES.tsv and PICTURE-MEMORY.tsv are as 7f2f2a0d holds them.
+- OWED: one line in baked-ledger.sh that lets the picture ledger's exit through on the two-layered side and says so. My pick: a commit of its own after the lead's yes.
+
+MEASURED on the commit: see the mail (baked.test.ts, tsc). NOT RUN: the whole npm test, the build, the rest of tests/world/bodies, the quick list.
+TIMES: script 10:34:37 to 10:51:00 AM; the rest by hand 10:52:50 to 11:00:24 AM MT. Free disk 1,664 MB.
+
 ## Dec 8, 2026, 5:07 PM MT, THE BODIES' ONE RIDE AND THE PHIAL'S RECORD MADE ANEW FOR T60 (the lead's BD4 to BD7; choice (a) of 4:00 PM MT). Branch agent/world-bodies-t60-ride-2, over the capture builder's making 53802fe8 (over the cured head 8d3a343f). Working minutes 7643. Takes 0 made, 0 kept.
 
 WHAT IT HOLDS, two commits and this report:

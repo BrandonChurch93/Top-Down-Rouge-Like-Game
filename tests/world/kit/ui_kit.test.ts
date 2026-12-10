@@ -576,16 +576,18 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const STATUS = ['icon.status.bleed', 'icon.status.burn', 'icon.status.chill', 'icon.status.rot', 'icon.status.shock'];
     // KIT 118: the six land badges of the found weapons are six more, the kit's own coin of the flame badge with the dark shape of the weapon's own shipped icon; the `take` of each is the kit's own picture of the flame badge (ui_kit.land_badges.test.ts).
     const BADGES = ['icon.land_badge.falcon', 'icon.land_badge.glaive', 'icon.land_badge.hatchet', 'icon.land_badge.mire', 'icon.land_badge.ray', 'icon.land_badge.snare'];
+    // KIT 120: the chest's ribbon with no rivets is one more, the tall chest ribbon with the field of another stretch of itself over each stud; its `take` is the tall ribbon's, the kit's own picture (ui_kit.bare.test.ts).
+    const BARE = ['section.strip.iron.tall.bare'];
     const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
     const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
     const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS, ...STATUS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the lock's cut's and a land badge's.
-      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the bare ribbon's, the lock's cut's and a land badge's.
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || BARE.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;

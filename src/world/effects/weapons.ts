@@ -79,6 +79,12 @@ export interface ShapePainters {
   snare(settings: SettingsOf): WorldPainter;
   /** The Plague Mire's pool and the Drowned Fen's surface, their welling and their bubbles (mire.ts): it reads what is left of its shape itself. */
   mire(settings: SettingsOf): WorldPainter;
+  /** The Comet Flail (comet.ts): the ball's circle is the comet's; every other circle of the look goes to `blast`, the Fireball's own painters. */
+  comet(settings: SettingsOf, blast: WorldPainter): WorldPainter;
+  /** The Cathedral of Dawn's smoke (cathedral.ts): the look's circle at the knight. */
+  cathedralSmoke(settings: SettingsOf): WorldPainter;
+  /** The Cathedral of Dawn's star (cathedral.ts): a box a beam. */
+  cathedralStar(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -131,6 +137,14 @@ function reachOr(fill: WorldPainter, cut: WorldPainter): WorldPainter {
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
 function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
+}
+
+/** The Cathedral of Dawn's two kinds of shape, each to its own painter: the circle the smoke, a box a beam (src/sim/weapons/cathedral_of_dawn.ts). */
+function cathedralOf(smoke: WorldPainter, beam: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'circle') smoke(item, sink);
+    else if (item.shape === 'box') beam(item, sink);
+  };
 }
 
 /** The phase of a shape that cannot hit yet (src/sim/contract/types.ts, WeaponShape.phase; the item's `state`). */
@@ -267,12 +281,16 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
  * AND THE SAINT'S RAY, the same line's "Saint's Ray", since Dec 9, 2026 (ray.ts): WHOLE, both forms, as the plan's
  * words name it with nothing in brackets.
  * AND THE PLAGUE MIRE, the same line's "Plague Mire", since Dec 9, 2026 (mire.ts): WHOLE, both forms.
- * OF THE PLAN'S LIST NOT HERE TODAY: five of the six fusions
- * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail): this folder names no line
+ * AND THE COMET FLAIL, the second of the six fusions here, since Dec 9, 2026 (comet.ts): WHOLE, the comet and
+ * the fireball of each full circle.
+ * AND THE CATHEDRAL OF DAWN, the third, since the same day (cathedral.ts): WHOLE, the smoke and the star's beams
+ * (the smoke lies with the scene's ground looks, which the scene holds down inside a mark as they lie).
+ * OF THE PLAN'S LIST NOT HERE TODAY: three of the six fusions
+ * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt): this folder names no line
  * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
  * the day its painter is named.
  */
-export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire'];
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
 
 /**
  * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
@@ -283,6 +301,12 @@ export const FALCON_HELD_FORM = 'evolved';
 
 /** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
 export const UNBROKEN_CHARGE = 'unbroken_charge';
+
+/** The Cathedral of Dawn's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const CATHEDRAL_OF_DAWN = 'cathedral_of_dawn';
+
+/** The Comet Flail's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const COMET_FLAIL = 'comet_flail';
 
 /** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
 function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
@@ -372,6 +396,15 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
     // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
     { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
+    // THE COMET FLAIL (the fusion of the Flail and the Fireball; game-plan/BALANCE-weapons.md l.1134; the lead's
+    // order of Dec 9, 2026, 3:57 AM MT): the ball's circle the comet on its chain with its tail (comet.ts); the
+    // circle of each fireball hurled THE FIREBALL'S OWN, laid as the look `fireball` lays it (fireballOf).
+    { look: COMET_FLAIL, painter: of.comet(settings, fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts)) },
+    // THE CATHEDRAL OF DAWN (the fusion of the Censer and the Saint's Ray; game-plan/BALANCE-weapons.md l.1126; the
+    // lead's order of Dec 9, 2026, 3:57 AM MT): the circle at the knight the smoke, for as long as the rules list it
+    // (smoke is where the rules say and nowhere after); a box a beam of the star, on its flash and for as long as
+    // the scene lists it on; the beams the next flash will be, in the phase `tell`, are not drawn (notTell).
+    { look: CATHEDRAL_OF_DAWN, painter: notTell(cathedralOf(whileListed(of.cathedralSmoke(settings)), of.cathedralStar(settings))) },
   ];
   return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

@@ -48,9 +48,11 @@ export const RAY = {
   /**
    * The gold glow, layer by layer from the widest: `wide` a share of the box that hits (the first is the box's
    * own width: what glows is what hits), `alpha` the layer's strength. Laid over each other they are strongest
-   * on the beam's own line.
+   * on the beam's own line. The widest alone, out at the box's edge, is no fainter than the plan's most of a
+   * ground look (weapon_ground_alpha_max; tests/world/effects/ray.test.ts holds it by name): WHAT IS SEEN IS
+   * WHAT HITS. At 0.2 the eye read the beam half as wide as its box (my fault 5 of rev 1, Dec 9, 2026).
    */
-  glow: [{ wide: 1, alpha: 0.2 }, { wide: 0.62, alpha: 0.38 }, { wide: 0.38, alpha: 0.6 }],
+  glow: [{ wide: 1, alpha: 0.36 }, { wide: 0.62, alpha: 0.44 }, { wide: 0.38, alpha: 0.6 }],
   /** The pale core ("thin", catalogue l.27): a share of the box's width, laid last. */
   core: { wide: 0.18, alpha: 0.95 },
   /** The share of the beam's length, from the knight, over which every layer rises out of nothing: the knight is not painted over. */
@@ -65,9 +67,10 @@ export const RAY = {
   /**
    * The light behind the beam: `steps` sectors from the beam back against its turn, the widest `ofTurn` of a
    * circle and never wider than the beam has turned, each at `alpha`: laid over each other they are strongest
-   * at the beam and stay under the plan's cap of a ground look (BALANCE-weapons.md l.1211).
+   * at the beam and stay under the plan's cap of a ground look (BALANCE-weapons.md l.1211). Six steps and not
+   * three: three flat wedges showed as bands (my fault 2 of rev 1, Dec 9, 2026).
    */
-  after: { steps: 3, ofTurn: 1 / 12, alpha: 0.1 },
+  after: { steps: 6, ofTurn: 1 / 12, alpha: 0.05 },
 } as const;
 
 const TURN = Math.PI * 2;

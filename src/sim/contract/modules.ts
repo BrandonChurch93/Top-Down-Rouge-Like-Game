@@ -490,9 +490,9 @@ export interface FieldModule {
    * Contract 3 (S1; ENEMIES-behaviours.md l.510, l.562, l.564; ENEMIES-elites.md l.242, l.253;
    * ENEMIES-bosses.md l.444; ENEMIES-lords.md l.87), for the enemies, the boss and the director: lay a solid
    * for a time, which blocks and never hurts (a Barrier of state.field.barriers), and give its id. At the
-   * raise the field moves the gems, coins, pickups and props under it to the nearest free place, and with
-   * `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it off at `until` in step 15.
-   * solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
+   * raise the field moves the gems, coins, pickups, props and the chests not yet opened under it to the
+   * nearest free place, and with `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it
+   * off at `until` in step 15. solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
    * T49: the field copies the ask's `what` onto the barrier and writes the tick of the raise (Barrier.from).
    */
   raise?(state: State, ctx: Ctx, ask: BarrierAsk): number;

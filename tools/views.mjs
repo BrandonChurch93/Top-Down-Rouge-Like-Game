@@ -28,7 +28,7 @@ import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:f
 import { dirname, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, afterEndSaid, call, keepStill, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
@@ -677,9 +677,62 @@ const ROUTE_PRESSES_MOST = 8;
  * on a `clock` of the page's toTick (step, world, wave). `file`: another name for the view's file under `out`.
  * `anyWindow`: the replay may be one recorded in another window's shape (said in the record as `ownWindow`).
  * `headless`: headlessHashes(rules), for a replay whose checkpoints the page can not meet (see there).
+ * `own`: launches a browser for one view and gives { browser }: A VIEW OF NO STORED RIDE (a screen's still, a
+ * route's clip) IS DRAWN IN A BROWSER OF ITS OWN, launched for it and closed after it (see pagesOf). With no
+ * `own`, or where the launch fails, such a view is a fault by name and no picture of `browser`.
  * Gives a record a view, with what it cost in seconds; a view that could not be written carries `fault`.
+ * @param {(() => Promise<{ browser: any }>) | null} [own]
  */
-export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, keepFrames, headless = null) {
+export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, keepFrames, headless = null, own = null) {
+  const done = [];
+  for (const page of pagesOf(jobs)) {
+    if (page.some((j) => j.replay !== null)) {
+      done.push(...await writePage(browser, baseUrl, window, page, hz, fps, out, keepFrames, headless));
+      continue;
+    }
+    const fault = (why) => page.map((j) => ({ name: j.entry.name, kind: j.entry.kind, window: window.name, fault: why }));
+    let launched;
+    try {
+      if (own === null) throw new Error('none was given to the engine (writeWindow, own)');
+      launched = await own();
+    } catch (e) {
+      done.push(...fault(`a view of no stored ride is drawn in a browser of its own, and it was not launched: ${String(e.message ?? e).split('\n')[0]}`));
+      continue;
+    }
+    try {
+      done.push(...await writePage(launched.browser, baseUrl, window, page, hz, fps, out, keepFrames, headless));
+    } finally {
+      await launched.browser.close();
+    }
+  }
+  return done;
+}
+
+/**
+ * THE PAGES A WINDOW'S VIEWS ARE DRAWN ON (the lead's ruling of Dec 9, 2026, 10:08 AM MT: "a page of its own
+ * for each screens still"). The views of stored rides on one page: those of one replay together in the order
+ * of their places, so the page steps one way only. Then EACH VIEW OF NO STORED RIDE (a screen's still, a
+ * route's clip) ON A PAGE OF ITS OWN, in the order given, AND THAT PAGE IN A BROWSER OF ITS OWN (writeWindow):
+ * a screen's picture differed by up to 12 pixels of 1 part in 255 by what its browser did before it, a page
+ * opened and closed without a picture included, and by how long ago (MEASURED on title/first_ride in the
+ * upright phone, cause UNKNOWN: tests/capture/view-pages.test.ts has the figures). A page of its own in the
+ * browser of the other views did not cure it; in a browser that did nothing before the picture is one.
+ * PICK (the ruling says "a page of its own"; the page alone was built first and measured not to cure): the
+ * browser of its own. To undo: hand writeWindow's `browser` to writePage for these pages as well.
+ * PICK (the ruling names a screen's still): a route's clip, which begins at a screen too, has its own browser
+ * as well, so that no still follows a route's walk. To undo: lay the route's job with the rides.
+ * Gives the pages in their order, each the list of its jobs; the jobs are the ones handed, none made anew.
+ * @param {{ entry: { view: { second?: number, tick?: number } }, replay: { path: string } | null }[]} jobs
+ */
+export function pagesOf(jobs) {
+  const place = (j) => j.entry.view.second ?? j.entry.view.tick ?? 0;
+  const rides = jobs.filter((j) => j.replay !== null).sort((a, b) => a.replay.path.localeCompare(b.replay.path) || place(a) - place(b));
+  return [...(rides.length ? [rides] : []), ...jobs.filter((j) => j.replay === null).map((j) => [j])];
+}
+
+/** One page of a window's views (pagesOf), opened, its views written in the order given, closed: writeWindow's record of each. */
+async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFrames, headless) {
+  const jobs = order;
   const done = [];
   let opened;
   const openedAt = process.hrtime.bigint();
@@ -691,9 +744,6 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
   const openSeconds = secondsSince(openedAt);
   try {
     const layout = await call(opened.page, 'layout');
-    const place = (j) => j.entry.view.second ?? j.entry.view.tick ?? 0;
-    // The views of one replay in the order of their places, so the page steps one way only; screens last.
-    const order = [...jobs].sort((a, b) => (a.replay === null ? 1 : 0) - (b.replay === null ? 1 : 0) || (a.replay?.path ?? '').localeCompare(b.replay?.path ?? '') || place(a) - place(b));
     let loaded = null;
     let diagnostic = 'none';
     let flashing = null;
@@ -750,7 +800,9 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         const sameRow = replay.capRow === layout.capRow;
         const ownWindow = sameRow && (replay.start.view === undefined || replayFitsWindow(replay, window));
         if (!ownWindow && job.anyWindow !== true) throw new Error(sameRow ? `${path} was recorded in a field of ${replay.start.view.w} by ${replay.start.view.h}, which is not the shape of the window ${window.name}` : `${path} was recorded on the cap row ${replay.capRow}; the window ${window.name} plays on ${layout.capRow}`);
-        if (loaded !== path) { await call(opened.page, 'loadReplay', replay); loaded = path; }
+        // Loaded and drawn once before any step (tools/lib/game-page.mjs, loadRide): the steps are taken when
+        // what the page asked for at the load has come, so a step's picture is one picture, run after run.
+        if (loaded !== path) { await loadRide(opened.page, replay, picture); loaded = path; }
         // The view's place: a second of the steps' clock, or a tick the page goes to on the clock named.
         let step;
         if (view.tick !== undefined) step = (await call(opened.page, 'toTick', view.tick, view.clock ?? 'step')).step;
@@ -798,7 +850,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
           if (hand !== null) await turnBack(hand, turned);
           const proof = await stateProof(opened.page, path, replay, step, headless);
           const flashingTold = await toldFlashing(opened.page, job.flashing);
-          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          done.push({ ...base, ...from, flashingTold, run: now, screen, ...proof, ...(turned === null ? {} : { scroll: view.scroll, turns: turned.turns, ...(turned.place === undefined ? {} : { wheelAt: turned.place }), plainSha256: turned.first }), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         // The clip: its pictures one after another, then the encoder.
@@ -943,7 +995,7 @@ export async function main(a = args()) {
       const headless = headlessHashes(rules);
       try {
         for (const window of windowsAsked([...new Set(toWrite.map((j) => j.window.name))], cfg)) {
-          const written = await writeWindow(launched.browser, site.url, window, toWrite.filter((j) => j.window.name === window.name), hz, fps, out, Boolean(a['keep-frames']), headless);
+          const written = await writeWindow(launched.browser, site.url, window, toWrite.filter((j) => j.window.name === window.name), hz, fps, out, Boolean(a['keep-frames']), headless, () => launch({ gpu: Boolean(a.gpu) }));
           for (const w of written) {
             const job = toWrite.find((j) => j.entry.name === w.name);
             results.push(job && job.replay ? { ...w, replayCommitted: job.committed } : w);
