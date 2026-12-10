@@ -3,6 +3,7 @@
 
     python3 tests/ui/fit/part-edges.py            writes src/ui/part-edges.json
     python3 tests/ui/fit/part-edges.py --check    writes nothing; exit 1 if the file on hand differs
+    python3 tests/ui/fit/part-edges.py --check --kit=<folder>    the same of another kit's folder (a test's copy)
 
 The lead's rule of Dec 6, 2026, 1:48 and 1:50 AM MT (Brandon named the top strip first): a word stands in the
 middle of the room THE EYE SEES, "from the ink to the nearest other thing at each side", and "the room's ends
@@ -51,6 +52,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, 'src', 'ui', 'part-edges.json')
 KIT = os.path.join('public', 'assets', 'ui')
+# The kit's folder: the game's own, or another named by --kit=<folder> (a test's copy; the table is then only checked, never written).
+KIT_DIR = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--kit=')), os.path.join(ROOT, KIT))
 SEEN = 128                                  # a pixel is painted from this alpha up
 OFF = 48                                    # a channel this far off the ground is no longer the ground
 THIRD = 3
@@ -270,16 +273,19 @@ def flat_ends(im, face, row):
 
 
 def main():
-    register = json.load(open(os.path.join(ROOT, KIT, 'kit', 'register.json'), encoding='utf-8'))
+    if KIT_DIR != os.path.join(ROOT, KIT) and '--check' not in sys.argv[1:]:
+        print('part-edges: a table is written from the game\'s own kit only; name --check with --kit')
+        sys.exit(1)
+    register = json.load(open(os.path.join(KIT_DIR, 'kit', 'register.json'), encoding='utf-8'))
     parts = {}
     # The dark grounds the strip's icons and seal lie on: the middle of each of its dark plates.
     darks = {}
     for plate_name in DARK_PLATES:
-        dark_im = Image.open(os.path.join(ROOT, KIT, register['parts'][plate_name]['file'])).convert('RGBA')
+        dark_im = Image.open(os.path.join(KIT_DIR, register['parts'][plate_name]['file'])).convert('RGBA')
         darks[plate_name] = dark_im.getpixel((dark_im.size[0] // 2, dark_im.size[1] // 2))
     for name in sorted(register['parts']):
         row = register['parts'][name]
-        path = os.path.join(ROOT, KIT, row.get('file', ''))
+        path = os.path.join(KIT_DIR, row.get('file', ''))
         if not isinstance(row.get('file'), str) or not os.path.isfile(path) or row.get('turned') is True: continue
         im = Image.open(path).convert('RGBA')
         if list(im.size) != list(row.get('size', [])): continue
@@ -303,7 +309,7 @@ def main():
                     out.setdefault('lit_on', {})[plate_name] = {'lit': other, **({'lit_rows': other_rows} if other_rows is not None else {})}
         elif paint_rows is not None: out['paint_rows'] = paint_rows
         if row.get('kind') == 'plate':
-            rim = os.path.join(ROOT, KIT, row['rim']) if isinstance(row.get('rim'), str) else None
+            rim = os.path.join(KIT_DIR, row['rim']) if isinstance(row.get('rim'), str) else None
             cut = Image.open(rim).convert('RGBA') if rim is not None and os.path.isfile(rim) else None
             face, face_rows = hole(cut, row) if cut is not None and cut.size == im.size else plate(im, row)
             if face is not None: out['face'] = face

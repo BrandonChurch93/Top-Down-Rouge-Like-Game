@@ -3,6 +3,7 @@
 
     python3 tests/ui/frame-faces.py            writes src/ui/frame-faces.json
     python3 tests/ui/frame-faces.py --check    writes nothing; exit 1 if the file on hand differs
+    python3 tests/ui/frame-faces.py --check --kit=<folder>    the same of another kit's folder (a test's copy)
 
 src/ui/part-edges.json (tests/ui/fit/part-edges.py) tells the face of a PLATE and the paint of a PIECE; of a part the
 register calls a frame (a row of the settings, plate.row) it tells nothing, so a word on a frame could be laid by
@@ -25,7 +26,9 @@ import sys
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-KIT = os.path.join(ROOT, 'public', 'assets', 'ui')
+OWN_KIT = os.path.join(ROOT, 'public', 'assets', 'ui')
+# The kit's folder: the game's own, or another named by --kit=<folder> (a test's copy; the table is then only checked, never written).
+KIT = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--kit=')), OWN_KIT)
 REGISTER = os.path.join(KIT, 'kit', 'register.json')
 OUT = os.path.join(ROOT, 'src', 'ui', 'frame-faces.json')
 
@@ -81,6 +84,9 @@ def face(im, row):
 
 
 def main():
+    if KIT != OWN_KIT and '--check' not in sys.argv[1:]:
+        print('src/ui/frame-faces.json is written from the game\'s own kit only: name --check with --kit.')
+        sys.exit(1)
     with open(REGISTER, encoding='utf8') as f:
         register = json.load(f)
     parts = {}
