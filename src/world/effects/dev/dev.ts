@@ -3340,7 +3340,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3353,7 +3353,10 @@ const effectsDev = {
     };
     // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
+    // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
+    // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
+    const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
   },
   /**
    * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's
