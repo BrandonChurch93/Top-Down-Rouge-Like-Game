@@ -112,7 +112,7 @@ describe('the packs\' notice on Main (row O206; PACKS.md l.170)', () => {
     expect(cases).toBeGreaterThan(FILES.length);
     expect(over).toEqual([]);
     expect([...onRider].filter((name) => name !== '')).toEqual([]);
-    console.info(`O206: ${seen} notices laid on ${cases} bound files; on the title's lettering in ${[...onLogo].join(', ') || 'none'}; on the rider under a taller column: ${onRider.has('')} ${[...ridden].sort().join(', ')}`);
+    console.info(`O206: ${seen} notices laid on ${cases} bound files; over the title's lettering in ${onLogo.size} kinds of file, over the rider's picture in ${ridden.size}, each of a taller column`);
   });
 
   it('(4) a press on Main puts it away; it stays while Main stands unpressed; it goes as Main is left', () => {
