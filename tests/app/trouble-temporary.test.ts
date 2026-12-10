@@ -1,0 +1,137 @@
+// A PAGE THAT READS ONLY AND HOLDS TEMPORARY PROGRESS OFFERS ITS EXPORT (the keeper's row O2531, found by the
+// scaffold's builder: "today no control of the page reaches the kept code"; src/app/trouble.ts,
+// src/app/core.ts `offered` and `actInMenu`).
+//
+// THE PLAN (game-plan/GAME-PLAN-exact-rules.md l.131, H7): "If shared progress changed while blocked, do not
+// overwrite it automatically; offer export of temporary progress or return to the existing saved profile."
+// And l.129, H6, of the pages beside the one that writes: "can view the last saved menu and settings read-only;
+// starting, resuming, buying, importing, exporting new progress or deleting is disabled there."
+//
+// THE PAGE OF THE ROW is both: it could not save (H7's banner stood on it), it changed in memory, and then its
+// profile went to another page (a Take over). The save's half is built and held (row O1131;
+// src/app/save/saves.ts `lose`, `temporaryExport`; tests/app/save/tabs.test.ts, "keeps what the store lacks
+// as a code, for the export (H7)"): the page reads only, shows the stored profile (the lead's ruling of 11:44 PM
+// MT, Dec 9, 2026: "the stored wallet shows") and keeps what it held beyond the store as a code. THE APP'S
+// HALF IS NOT: READ on main 57b00891, the banner of a page that reads only offers Take over alone
+// (src/ui/binders/save_notices.ts OFFERS.other_tab), the Settings' Export is shut on such a page
+// (src/app/core.ts `shut`, `actInMenu`), and no line of src outside src/app/save names `temporaryExport`.
+// And Take over, the one offer, is the return to the saved profile: the code is gone with it.
+//
+// PICK (the two lines pull two ways on this page, and no line says which holds; floor reader 6, Dec 10, 2026):
+// H7 holds for the progress this page made while blocked, since H7 names this very case ("if shared progress
+// changed while blocked") and commands an offer, and the save keeps the code for it; H6 holds for everything
+// else of the page (its Export of the stored account stays shut, as tests/app/no-dead-control.test.ts has it).
+// WHERE the offer stands is NOT picked here: the test presses every offer of the banner the page shows but
+// the return, and the Settings' Export, and asks only that one of them hands the page the temporary code.
+// To undo: the lead's word that H6 holds whole on this page; this file is then struck.
+//
+// A RED, written before its cure: the cure is the app's builder's (src/app/core.ts and what the banner offers).
+// The first, third and fourth clauses stand today and hold what the cure must keep.
+// No number of the game is typed here.
+import '../ui/fit/limit-files';
+import { describe, expect, it, vi } from 'vitest';
+import { createCore, SETTINGS } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
+import { exportCode } from '../../src/app/save/index';
+import type { Saves } from '../../src/app/save/index';
+import { bannerOf, NOTICE_DEED } from '../../src/app/trouble';
+import { OFFERS, press as pressNotice } from '../../src/ui/binders/save_notices';
+import { composed, SEED, windowOf } from './helpers';
+import { faultyDoor, lastingStore } from './save/kit';
+import { browser, openPage, rules, within } from './save/web';
+
+/** The limit of a test of this file, in milliseconds: it reads carried files and rides no loop (a named number of its own). */
+const TEST_MS = 60_000;
+/** The window of the test: the trouble's own tests ride this one (tests/app/trouble.test.ts). */
+const WINDOW = 'wide';
+/** The Settings' own Export, by its control (game-plan/SCREENS-menus.md l.577; tests/app/no-dead-control.test.ts has the same). */
+const EXPORT = 'menu.settings.export';
+/** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same): what the store holds, and what memory held beyond it. */
+const STORED = 1;
+const BEYOND = 2;
+
+const live = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
+/** The deed an offer of the banner asks, on the Title. */
+const deedOf = (banner: keyof typeof OFFERS, offer: string): unknown => {
+  const step = pressNotice({ trouble: banner, ground: 'title' }, offer);
+  return step !== null && step.kind === 'deed' ? step.deed.type : null;
+};
+
+interface Lost { a: Saves; b: Saves; core: Core; given: string[] }
+
+/**
+ * A page that could not save, changed in memory, and whose profile then went to another page (as
+ * tests/app/save/tabs.test.ts makes it): with `beyond` it held more than the store when the claim went.
+ */
+async function lost(beyond: boolean): Promise<Lost> {
+  const store = lastingStore();
+  const web = browser();
+  const door = faultyDoor(store.door());
+  const a = await openPage(door, web.tab());
+  await a.saves.changeAccount((draft) => { draft.gold = STORED; });
+  if (beyond) {
+    door.failWrites = true;
+    expect((await a.saves.changeAccount((draft) => { draft.gold = BEYOND; })).saved).toBe(false);
+    expect(a.saves.status()).toBe('cannotSave');
+  }
+  const b = await openPage(store.door(), web.tab());
+  expect((await within(b.saves.takeOver())).status).toBe('saved');
+  expect(a.saves.status()).toBe('elsewhere');
+  const core = createCore({ window: windowOf(WINDOW), seed: SEED, saves: a.saves });
+  const given: string[] = [];
+  core.onExport = (code) => given.push(code);
+  return { a: a.saves, b: b.saves, core, given };
+}
+
+describe('a page that reads only and holds temporary progress (O2531; exact rules H7, l.131, beside H6, l.129)', () => {
+  it('THE PAGE: it reads only, shows the stored wallet under the other tab\'s banner, and holds what it had beyond the store as a code', async () => {
+    const { a, b, core } = await lost(true);
+    expect(a.account().gold).toBe(STORED);
+    expect(a.exportCode()).toBe(b.exportCode());
+    expect(a.temporaryExport()).toBe(exportCode({ ...b.account(), gold: BEYOND }, rules));
+    expect(a.temporaryExport()).not.toBe(a.exportCode());
+    const banner = bannerOf(a.status())!;
+    for (const offer of OFFERS[banner]) expect(live(core), offer).toContain(offer);
+  }, TEST_MS);
+
+  it('THE RED, H7 "offer export of temporary progress": an offer of the banner other than the return, or the Settings\' Export, hands the page the temporary code', async () => {
+    const { a, core, given } = await lost(true);
+    const temporary = a.temporaryExport();
+    expect(temporary).not.toBeNull();
+    const banner = bannerOf(a.status())!;
+    // Every offer of the banner the page shows but the return to the saved profile (Take over: the code goes with it).
+    const pressed: string[] = [];
+    for (const offer of OFFERS[banner]) {
+      if (deedOf(banner, offer) === NOTICE_DEED.takeOver) continue;
+      core.act(offer);
+      pressed.push(offer);
+    }
+    // The Settings' own Export, from the gear.
+    expect(core.act(SETTINGS)).toBe('screen');
+    core.act(EXPORT);
+    pressed.push(EXPORT);
+    expect(given, `the codes handed to the page by ${JSON.stringify(pressed)}; the temporary progress is still held: ${a.temporaryExport() !== null}`).toContain(temporary);
+  }, TEST_MS);
+
+  it('H7 "or return to the existing saved profile": the banner\'s Take over is that return: the page writes again, holds the stored wallet, and the temporary code is gone', async () => {
+    const { a, core } = await lost(true);
+    const banner = bannerOf(a.status())!;
+    const back = OFFERS[banner].filter((offer) => deedOf(banner, offer) === NOTICE_DEED.takeOver);
+    expect(back.length, 'the offers of the banner that take over').toBeGreaterThan(0);
+    for (const offer of back) expect(core.act(offer), offer).toBe('screen');
+    await vi.waitFor(() => expect(a.status()).not.toBe('elsewhere'));
+    expect(a.account().gold).toBe(STORED);
+    expect(a.temporaryExport()).toBeNull();
+  }, TEST_MS);
+
+  it('H6 "exporting new progress ... is disabled there": a page that reads only and holds nothing beyond the store hands no code, and its Settings\' Export is shut', async () => {
+    const { a, core, given } = await lost(false);
+    expect(a.temporaryExport()).toBeNull();
+    const banner = bannerOf(a.status())!;
+    for (const offer of OFFERS[banner]) if (deedOf(banner, offer) !== NOTICE_DEED.takeOver) core.act(offer);
+    expect(core.act(SETTINGS)).toBe('screen');
+    expect(core.shut(EXPORT)).toBe(true);
+    expect(core.act(EXPORT)).toBe('none');
+    expect(given).toEqual([]);
+  }, TEST_MS);
+});
