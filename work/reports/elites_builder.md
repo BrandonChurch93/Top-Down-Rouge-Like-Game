@@ -70,6 +70,14 @@ O2550), its log line saying the body hits too; one function levelOf for both. No
 MEASURED (3:00:13 to 3:08:29 PM, alone, niced): the file with engine-math: 2 files, 21 passed; tsc 0; skips
 0. Mailed as el48 at 3:09 PM; the data builder laid it clean at 3:19 PM (his mail, STATED).
 
+AFTER THE LEAD'S el31 (3:24 PM; written 3:24 PM MT, clock read): b8298e15 and bcced742 are LISTED for the round
+after, bcced742 in place of both 229bcb38 and 6a4a5de7. RULED: no sound at a far return now (l.18 names an
+arrow and a grace); whether the plan's L003 (SOUND.md l.500) sounds again at a return is a row for the keeper,
+ruled when the sound map is laid: sent to him in one line at 3:25 PM. The wall of one disc: no least count,
+BUILD-22 stands, a look for Brandon's list: sent to the keeper in the same mail. My two picks in signs.ts
+stand as working picks. A row of the lords' builder for me (the grace of a return, read in
+elite-cards.test.ts) is to come by the keeper: not yet in hand.
+
 ## ELITES 81: the knight at the feet held for the Obsidian Scarab-Guard too; the body hits said in the log (Dec 10, 2026, written 2:22 PM Mountain Time)
 
 By the lead's el29 (2), my own pick by rule 24, named to the keeper at 2:03 PM. Beside O2499 (a plan's question
