@@ -8,24 +8,22 @@
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
 import * as bodies from '../bodies/index';
-import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import type { WorldKind, WorldPainter } from '../../contracts/world';
+import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingNumber, settingNumbers } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
-import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
-import { KEEP } from '../floors/look';
 import { eliteClipTable, regularClipTable } from '../bodies/plan';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
-import type { DeathFacts, EffectSettings, FrameBook } from './steel';
+import type { DeathFacts, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from './muster';
 import { greatswordReach, lanceBand } from './reach';
-import { bigDeathSpray as steelBigSpray, bigDeathSprayWith as steelBigSprayWith, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import type { BigWords } from './steel';
+import { guardSpark, hitSpark, PART, steelDeath } from './steel';
+import { PER_CENT, STONE, effects, packedUpToL, paintedForL } from './said';
 import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant, statusMark } from './status';
@@ -65,23 +63,13 @@ import type { ShapeFacts, ShapeLine } from './weapons';
 export const PACK = 'common';
 /** The look of a spark of a hit a guard halved (src/scenes/level/kinds.ts, SPARK_GUARD). */
 export const GUARD = 'guard';
-/** Whole hundredths in one: a unit of share, not a number of the game. */
-const PER_CENT = 100;
 
-/** The radius the pieces were painted for: the setting part.json names as the part's size. */
-export function paintedForL(): number {
-  return settingNumber('enemy_fodder_body_radius_L');
-}
-
-/** The largest radius the pack keeps the pieces' pixels for: the setting part.json names as `upTo`. */
-export function packedUpToL(): number {
-  return settingNumber('enemy_elite_body_radius_L');
-}
-
-/** The two settings at their start, as the plan gives them (src/data/settings.json). */
-export function settingsAtStart(): EffectSettings {
-  return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT, dust: dustKept(settingWord('graphics_quality')) };
-}
+// What the player's settings say to the effects, the sizes the shared pieces were painted for and the bodies of
+// stone stand in said.ts, and the spray at the end of a big body's death in big.ts: two files that do not come
+// back to the bodies' list (src/world/bodies/index.ts), so that a body's painter may read them
+// (tests/world/effects/big-offer.test.ts holds why). They are given on from here as before.
+export { STONE, dustKept, effects, packedUpToL, paintedForL, setEffects, settingsAtStart } from './said';
+export { bigDeathSpray, bigDeathSprayWith } from './big';
 
 /** The radius the Greatsword's pieces were bent for: the setting assets-src/fx-greatsword/part.json names. */
 export function swingPaintedForL(): number {
@@ -91,24 +79,6 @@ export function swingPaintedForL(): number {
 /** The arcs of the Greatsword the data names, each once, rising: the pieces are bent for these (cut.py reads the same two settings). */
 export function arcsOfTheData(): number[] {
   return [...new Set([...settingNumbers('w_greatsword_arc_deg'), settingNumber('w_greatsword_arc_deg_evolved')])].sort((a, b) => a - b);
-}
-
-/**
- * The spray at the end of a big body's death (the Giant Boar Raider's), for the big bodies' painter to call
- * after its last death key: with the body's own item, x and y = where the spray rises, size = the body's
- * radius, t = the share of the spray's life, facing = the body's. It is no row of the seam (the scene lists a
- * burst at the tick of the death and for its own short life; a giant's spray comes after the hitstop and the
- * keys, which only the body's painter knows). Lays nothing until the pack `common` is entered.
- */
-export function bigDeathSpray(book?: FrameBook): WorldPainter {
-  const pack = book ?? (world as Sheets).frameInfo;
-  return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL(), STONE);
-}
-
-/** bigDeathSpray under the words given (steel.ts, BigWords): a sheet's offer on the dev page; the game calls bigDeathSpray. */
-export function bigDeathSprayWith(words: BigWords, book?: FrameBook): WorldPainter {
-  const pack = book ?? (world as Sheets).frameInfo;
-  return steelBigSprayWith(words, pack ?? (() => null), effects, paintedForL(), packedUpToL(), STONE);
 }
 
 /**
@@ -205,55 +175,6 @@ export function greatswordPainter(book: FrameBook): WorldPainter {
   return greatswordCut(book, effects, arcsOfTheData(), swingPaintedForL());
 }
 
-let current: EffectSettings = settingsAtStart();
-const shareOfPct = (pct: number): number => { const share = pct / PER_CENT; return share < 0 ? 0 : share > 1 ? 1 : share; };
-/**
- * The player's choice of `blood_effects` and `vfx_brightness_pct` (in hundredths, as the setting is written),
- * said here by whoever holds the player's settings while the seam's sink does not carry them. Since
- * kit/REQUESTS.md R14 the sink does (`sink.blood`, `sink.brightnessPct`, src/contracts/world.ts l.179 to
- * l.184): what the sink says is read first, and this is what stands where the sink says nothing.
- */
-export function setEffects(blood: boolean, brightnessPct: number, quality?: string): void {
-  // The setting's own range (GAME-PLAN-settings.md l.34) is kept where the player sets it; here only a share.
-  // The word of `graphics_quality` is the sink's (`sink.quality`); said here it stands where the sink has none.
-  current = { blood, brightness: shareOfPct(brightnessPct), dust: quality !== undefined ? dustKept(quality) : current.dust };
-}
-/**
- * The settings a painter reads for the picture it lays into `sink`: the sink's own word of each (R14), each
- * for itself; where the sink has none, what `setEffects` said last; where nobody said anything, the plan's
- * start (src/data/settings.json).
- */
-export function effects(sink?: Pick<WorldSink, 'blood' | 'brightnessPct' | 'quality'>): EffectSettings {
-  if (!sink || (sink.blood === undefined && sink.brightnessPct === undefined && sink.quality === undefined)) return current;
-  return {
-    blood: sink.blood ?? current.blood,
-    brightness: sink.brightnessPct !== undefined ? shareOfPct(sink.brightnessPct) : current.brightness,
-    dust: sink.quality !== undefined ? dustKept(sink.quality) : current.dust,
-  };
-}
-
-/**
- * The share of the cosmetic dust and the loose embers a word of `graphics_quality` keeps
- * (game-plan/GAME-PLAN-settings.md l.41; the plan names no share). PICK: the shares the floors' painter
- * picked for the ground's decals (`KEEP`, src/world/floors/look.ts l.50), read from there and typed nowhere
- * else, so that one word thins the ground and the dust alike; a word nobody knows keeps all.
- */
-export function dustKept(quality: string): number {
-  return KEEP[quality] ?? 1;
-}
-
-/**
- * The bodies of stone: they throw grit, never blood, whatever the setting (kit/REQUESTS.md R16 gives a burst
- * its body's id of the data).
- * PICK (game-plan/ENEMIES-rosters.md l.52 "grey carved-stone hound", l.38 the Giant Gargoyle Hound's "mossy
- * stone body", l.100 the Rookery Gargoyle's "grey stone winged beast"; game-plan/ENEMIES-bosses.md l.695 the
- * Battlement Gargoyle, "a winged moss-stone gargoyle"; the plan names no field for what a body
- * is made of, and the bodies' painter asked grit for the hound, Dec 3, 2026, 3:08 AM MT): the gargoyles of the
- * land of the look sample, by their ids of the data.
- */
-export const STONE: ReadonlySet<string> = new Set([
-  'enemy_la1_gargoyle_hound', 'enemy_la1_giant_gargoyle_hound', 'enemy_la1_rookery_gargoyle', 'enemy_la1_battlement_gargoyle',
-]);
 /**
  * The share of a death's shown burst the death itself takes: the shortest death of the plan's Clip table
  * (game-plan/ENEMIES-behaviours.md l.629, the row Death: a regular's and an elite's) against the life the scene
