@@ -2,9 +2,9 @@
 
 BUILT here means "every listed piece is a painted piece of the pack": every item of the screen that carries a part, in every carried file of it, is laid by the kit as a picture that is in the site, or drawn by a by-code row of the kit's register that is judged final. It says nothing of the lay, the words' fit or Brandon's eye: a screen whose pieces are all painted may still be laid wrong. A word and a plain shape name no part and are counted on neither side; the lines of screen_stand_in are not ruled and stay stand-ins.
 
-THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 44. TWO, not built by by-code rows not judged final alone: 2 (resume_panel, codex_armoury); the rows: icon.arrow (no status) 69 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
+THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3531 carried files, 145885 pieces listed, 145771 laid painted; 114 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3531 carried files, 145885 pieces listed, 145885 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | defeat | 36 | 910 of 910 | 0 | 0 | every listed piece painted | - |
 | title | 96 | 1218 of 1218 | 0 | 0 | every listed piece painted | - |
 | main_menu | 192 | 5007 of 5007 | 0 | 0 | every listed piece painted | - |
-| resume_panel | 66 | 6232 of 6256 | 24 | 0 | 24 of 6256 listed pieces are not painted pieces | icon.arrow, by code, no status: 24 |
+| resume_panel | 66 | 6256 of 6256 | 0 | 0 | every listed piece painted | - |
 | abandon_confirm | 36 | 3703 of 3703 | 0 | 0 | every listed piece painted | - |
 | settings | 284 | 8083 of 8083 | 0 | 0 | every listed piece painted | - |
 | remap_keys | 156 | 4237 of 4237 | 0 | 0 | every listed piece painted | - |
@@ -47,7 +47,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | refund_confirm | 24 | 1534 of 1534 | 0 | 0 | every listed piece painted | - |
 | upgrades | 144 | 7659 of 7659 | 0 | 0 | every listed piece painted | - |
 | stable | 156 | 8987 of 8987 | 0 | 0 | every listed piece painted | - |
-| codex_armoury | 66 | 3173 of 3263 | 90 | 0 | 90 of 3263 listed pieces are not painted pieces | icon.arrow, by code, no status: 45; icon.plus, by code, no status: 45 |
+| codex_armoury | 66 | 3263 of 3263 | 0 | 0 | every listed piece painted | - |
 | codex_bestiary | 140 | 4369 of 4369 | 0 | 0 | every listed piece painted | - |
 | codex_achievements | 42 | 1561 of 1561 | 0 | 0 | every listed piece painted | - |
 | mount_won | 96 | 720 of 720 | 0 | 0 | every listed piece painted | - |
