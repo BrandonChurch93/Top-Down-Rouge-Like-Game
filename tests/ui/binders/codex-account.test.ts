@@ -5,7 +5,7 @@
 // Every expectation is read from the data, the fixture or the binder's own doors; no word and no number of the game is typed.
 import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { count, named } from '../../../src/ui/bind';
+import { count, each, named } from '../../../src/ui/bind';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import type { Kept } from '../../../src/ui/binders/g2/account';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
@@ -13,7 +13,7 @@ import * as achievements from '../../../src/ui/binders/codex_achievements';
 import * as armoury from '../../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../../src/ui/binders/codex_bestiary';
 import { freshRunUi } from '../../../src/ui/flow';
-import { READS_FILES_MS } from '../fit/patience';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../fit/patience';
 import { everyFile, said } from './screens3_helpers';
 
 /** A purse that is not the fixture's: one coin more. */
@@ -150,5 +150,89 @@ describe('a file the account can reach lays the account (O2687)', () => {
     });
     expect(wrong).toEqual([]);
     expect(laid).toBe(files);
+  }, READS_FILES_MS);
+});
+
+// THE FILE THE ROAD FIRST STANDS ON (the scaffold builder's find of Dec 10, 2026, 9:08 AM MT, with the three rows of
+// src/app/roads.ts laid over `viewOf`: on the computer and the iPad the Bestiary's grid holds a body's page beside
+// it, the Boar Raider's; an account that has not met him was laid as Save A whole: "1,997", "5 of 176 met", his
+// name and his lore). With nothing opened and nothing chosen each tab stands on one moment; every file of it lays
+// the account, whoever the account has met.
+describe('the file a tab opens on lays the account, whoever it has met (O2687)', () => {
+  const tallyOf = (elements: Parameters<typeof bestiary.bind>[0]): string | undefined => named(elements, 'count')?.vars?.['met'] as string | undefined;
+  /** The Bestiary's first files (the grid, with a page beside it where the family holds one), bound for a view: what is wrong, by file. */
+  const firstFiles = (view: bestiary.BestiaryView): { files: number; wrong: string[] } => {
+    const wrong: string[] = [];
+    let files = 0;
+    for (const { moment, family, size, file } of everyFile('codex_bestiary')) {
+      if (moment !== bestiary.viewMoment(view, !bestiary.pagedIn(family))) continue;
+      files += 1;
+      const elements = structuredClone(file.elements);
+      bestiary.bind(elements, { screen: 'codex_bestiary', state: null, ui: freshRunUi(), file, view });
+      const at = `${moment} ${family}${size}`;
+      if (said(named(elements, 'wallet')!) !== count(GOLD)) wrong.push(`${at}: the purse says ${said(named(elements, 'wallet')!)}`);
+      if (tallyOf(elements) !== count(view.met.length)) wrong.push(`${at}: ${tallyOf(elements)} met`);
+      // No word of a body the account has not met: its name is said nowhere on the screen.
+      const sample = bestiary.entryIn(structuredClone(file.elements));
+      if (sample !== null && !view.met.includes(sample) && [...each(elements)].some((el) => el.hidden !== true && el.name_id === sample)) wrong.push(`${at}: the name of ${sample}, a body not met, is said`);
+    }
+    return { files, wrong };
+  };
+  it('the Bestiary, an account that has met nobody: the purse and the tally are its own, and no body\'s name is said', () => {
+    const { files, wrong } = firstFiles(bestiary.viewOf(poor()));
+    expect(wrong).toEqual([]);
+    expect(files).toBeGreaterThan(0);
+  }, READS_FILES_MS);
+  it('the Bestiary, an account that has met one body, the last of the list: the same', () => {
+    const last = bestiary.bodyIds().at(-1)!;
+    const { files, wrong } = firstFiles(bestiary.viewOf(withBodies(poor(), { [last]: GOLD })));
+    expect(wrong).toEqual([]);
+    expect(files).toBeGreaterThan(0);
+  }, READS_FILES_MS);
+  it('the Bestiary, WHEREVER THE ROAD STANDS: nobody met, one body met or every body; no land chosen or any land; nothing opened or any body: the file of the view\'s moment lays the view\'s purse and tally', () => {
+    const bodies = bestiary.bodyIds();
+    const lands = [...new Set(bodies.map((id) => bestiary.landOf(id)!))];
+    const accounts = [poor(), withBodies(poor(), { [bodies.at(-1)!]: GOLD }), withBodies(poor(), Object.fromEntries(bodies.map((id) => [id, GOLD])))];
+    const files = everyFile('codex_bestiary');
+    const wrong = new Set<string>();
+    let laid = 0;
+    for (const family of new Set(files.map((f) => f.family))) {
+      const own = files.filter((f) => f.family === family && f.size === '');
+      const moments = [...new Set(own.map((f) => f.moment))];
+      for (const account of accounts) {
+        const base = bestiary.viewOf(account);
+        for (const land of [undefined, ...lands]) {
+          for (const opened of [undefined, ...bodies.filter((id) => land === undefined || bestiary.landOf(id) === land)]) {
+            const view: bestiary.BestiaryView = { ...base, ...(land === undefined ? {} : { land }), ...(opened === undefined ? {} : { opened }) };
+            const moment = bestiary.viewMoment(view, !bestiary.pagedIn(family), moments);
+            const of = own.find((f) => f.moment === moment);
+            if (of === undefined) continue;
+            const elements = structuredClone(of.file.elements);
+            const at = `${moment} ${family}, ${base.met.length} met, ${land === undefined ? 'no land' : 'a land'}, ${opened === undefined ? 'nothing opened' : base.met.includes(opened) ? 'a body met opened' : 'a body not met opened'}`;
+            try { bestiary.bind(elements, { screen: 'codex_bestiary', state: null, ui: freshRunUi(), file: of.file, view }); } catch (e) { wrong.add(`${at}: ${String(e).slice(0, 60)}`); continue; }
+            laid += 1;
+            if (said(named(elements, 'wallet')!) !== count(GOLD)) wrong.add(`${at}: the purse says ${said(named(elements, 'wallet')!)}`);
+            const tally = tallyOf(elements);
+            if (tally !== undefined && tally !== count(base.met.length)) wrong.add(`${at}: ${tally} met`);
+          }
+        }
+      }
+    }
+    expect([...wrong]).toEqual([]);
+    expect(laid).toBeGreaterThan(0);
+  }, RIDES_LOOP_MS);
+  it('the Armoury, an account that has revealed nothing: the purse is its own on every file of the moment it opens on', () => {
+    const view = armoury.viewOf(poor());
+    const wrong: string[] = [];
+    let files = 0;
+    for (const { moment, family, size, file } of everyFile('codex_armoury')) {
+      if (moment !== armoury.SHAPES.evolve) continue;
+      files += 1;
+      const elements = structuredClone(file.elements);
+      armoury.bind(elements, { screen: 'codex_armoury', state: null, ui: freshRunUi(), file, view });
+      if (said(named(elements, 'wallet')!) !== count(GOLD)) wrong.push(`${moment} ${family}${size}: the purse says ${said(named(elements, 'wallet')!)}`);
+    }
+    expect(wrong).toEqual([]);
+    expect(files).toBeGreaterThan(0);
   }, READS_FILES_MS);
 });
