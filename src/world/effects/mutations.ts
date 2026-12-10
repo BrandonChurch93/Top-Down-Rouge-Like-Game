@@ -24,7 +24,7 @@
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareLaid } from './flare';
-import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
+import { BELL_PART, CENSER, CENSER_PART } from './open';
 import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
 import frostPlaces from './frost.json';
@@ -415,21 +415,19 @@ export const PUFF = {
   /**
    * At a death: what the rot leaves on the floor under the curls, a faint dark stain (BUILD-47 2, the manager, by
    * the lead's mail of Dec 4, 2026, 6:12 AM MT: "What lies on the floor beyond, the stain and the spread's curls,
-   * stays in the capped layer"; the approved FX5-6, kit/06-ASSETS.md l.130 to l.132, moment 3). The Blight Curse's
-   * strike as a shape, in `stainTint`, laid flat (`stainFlat` of its painted height), at the most as large as the
-   * pack holds it (`most`), at `stain` of the curls' own most opacity, in by `stainBy` of the shown life and out
-   * with it; with the curls under it never over the plan's most for a ground effect. Paint, once; no light.
+   * stays in the capped layer"; the approved FX5-6, kit/06-ASSETS.md l.130 to l.132, moment 3). The stain of the
+   * part fx-rot (`STAIN_FRAME`, `stainOwn` below), laid flat (`stainFlat` of its painted height), at the most as
+   * large as the pack holds it (`most`), in by `stainBy` of the shown life and out with it; with the curls under
+   * it never over the plan's most for a ground effect. Paint, once; no light. (Until Dec 10, 2026 a book without
+   * the part was answered with the Blight Curse's strike as a dark shape; that fall-back is gone: O2533.)
    */
-  stain: 0.6,
-  /** A dark moss, no red in it: never the danger colour (game-plan/BALANCE-weapons.md l.1212). A colour, not a number of the game. */
-  stainTint: 0x22331a,
   stainFlat: 0.55,
   stainBy: 0.35,
   /**
-   * The stain of the part fx-rot (take 1's piece, in its own colours, `STAIN_FRAME`), where the pack holds it:
+   * The stain of the part fx-rot (take 1's piece, in its own colours, `STAIN_FRAME`):
    * this share of the plan's most for a ground effect at its strongest (the keys' sheet laid it up to that most;
    * the lead's ruling of Dec 4, 2026, 9:21 AM MT: "the Rot's three with take 1's stain"). With the curls it is
-   * held at or under the most, as the shape of before.
+   * held at or under the most.
    */
   stainOwn: 1,
   most: 1,
@@ -457,7 +455,7 @@ export const PUFF_FRAME = `${CENSER_PART}/curls-inked`;
  * the circle's middle; size = its radius; x2, y2 = the knight's shown place (kit/REQUESTS.md R48); t = the
  * share of the shown life. `radiusL`: the radius the curls end at as painted (the Censer's part.json).
  * The curls are thrown out to the rules' radius in the blight's green and thin to nothing: paint, once. Where the
- * circle is not the knight's own (a death's; `PUFF.own`), a faint dark stain is left in its middle (`PUFF.stain`).
+ * circle is not the knight's own (a death's; `PUFF.own`), a faint dark stain is left in its middle (`PUFF.stainOwn`).
  * `mostAlpha`: the plan's most opacity of a ground effect (game-plan/BALANCE-weapons.md l.1211): the curls lie
  * on the floor and are laid at `PUFF.body` of it on the tick they are laid and at less after, and the stain over
  * them is held so that the two together stay at or under it.
@@ -484,21 +482,14 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     // the stain: in as the bright moment on the body goes, out with the shown life; under the cap with the curls
     const shown = clamp01(t / PUFF.stainBy) * (1 - t) * Math.min(1, settings(sink).brightness);
     const room = curls < most ? (most - curls) / (1 - curls) : 0;
+    // take 1's stain, in its own colours: up to the plan's most for a ground effect with the curls, no more.
+    // A book without it lays no stain: no other part's picture stands in (tests/world/effects/held-by.test.ts).
     const own = book(STAIN_FRAME);
-    if (own && own.wL > 0) {
-      // take 1's stain, in its own colours: up to the plan's most for a ground effect with the curls, no more
-      const a = Math.min(shown * most * PUFF.stainOwn, room);
-      if (!(a > 0)) return;
-      const k = Math.min(PUFF.most, (2 * item.size) / own.wL);
-      sink.picture(STAIN_FRAME, item.x, item.y, own.wL * k, own.hL * k * PUFF.stainFlat, 0, WHITE, a, own.ax, own.ay, false);
-      return;
-    }
-    const strike = book(STRIKE_FRAME);
-    if (!strike || !(strike.wL > 0)) return;
-    const stain = Math.min(shown * most * PUFF.body * PUFF.stain, room);
-    if (!(stain > 0)) return;
-    const s = Math.min(PUFF.most, (2 * item.size) / strike.wL);
-    sink.picture(STRIKE_FRAME, item.x, item.y, strike.wL * s, strike.hL * s * PUFF.stainFlat, 0, PUFF.stainTint, stain, strike.ax, strike.ay, false);
+    if (!own || !(own.wL > 0)) return;
+    const a = Math.min(shown * most * PUFF.stainOwn, room);
+    if (!(a > 0)) return;
+    const fit = Math.min(PUFF.most, (2 * item.size) / own.wL);
+    sink.picture(STAIN_FRAME, item.x, item.y, own.wL * fit, own.hL * fit * PUFF.stainFlat, 0, WHITE, a, own.ax, own.ay, false);
   };
 }
 
@@ -510,8 +501,6 @@ export type BodyBoxOf = (look: string, form: string) => BodyBox | null | undefin
 /** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
 const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
-/** The frame of the rot's burst and of its stain until the pack carries the part fx-rot: the Blight Curse's strike (open.ts, curseVine). */
-const STRIKE_FRAME = `${CURSE_PART}/strike`;
 /** The frames of the part fx-rot (assets-src/fx-rot/cut.py): take 3's splash in its three keys (bursting, whole, sinking), and the stain. */
 const ROT_BURSTING = `${ROT_PART}/splash-burst`, ROT_WHOLE = `${ROT_PART}/splash-whole`, ROT_SINKING = `${ROT_PART}/splash-sink`;
 const STAIN_FRAME = `${ROT_PART}/stain`;
@@ -541,19 +530,11 @@ export const ROT_KEYS = {
 
 // PICKS of the rot's burst at a death: shares (of the body's box, of the burst's shown life, of an opacity).
 export const ROT_BURST = {
-  /** The flash is this share of its size on the first picture and whole when it is gone; its size is the largest that fits the body's box, at the most as the pack holds it. */
-  from: 0.7,
-  /** The flash on the body is gone at this share of the burst's shown life (the approved FX5-6: bright in moments 1 and 2 of 3). */
-  flashGone: 0.6,
-  /** The flash's second lay, as light on the body that bursts (LR328 (3): light sits on a thing or a body). */
-  glow: 0.45,
-  /** The splash at the feet: its opacity on the first picture; it thins to nothing at the end of the burst. */
+  /** The splash at the feet under Flashing off: the sinking key's opacity on the first picture; it thins to nothing at the end of the burst. */
   splash: 0.85,
-  /** The splash lies flat: this share of the strike's painted height. */
-  splashFlat: 0.4,
   /**
    * Under `flashing` reduced (GAME-PLAN-settings.md l.36, "caps luminance pulses and drops bright strike flares"):
-   * the light is dropped and the flash's paint is held at or under this opacity.
+   * the key is held at or under this opacity.
    */
   reducedCap: 0.5,
 } as const;
@@ -570,16 +551,14 @@ export const ROT_BURST = {
  * WITHIN THE BODY'S PICTURE: `boxOf` gives the box of the dying body's picture about its place at facing 1;
  * the burst item carries no facing, so the narrower of the box's two sides is taken for both, which holds
  * whichever way the body faced. Null (a big body, a stand-in): the disc of the item's radius, as a square.
- * Two pieces, both the Blight Curse's strike, neither turned, neither larger than the pack holds it:
- * the splash, flat at the foot of the box, paint; over it the flash on the middle of the box, as paint and then
- * as light (`glow`), gone at `flashGone`.
- * NO LONGER THAN THE DEATH: it is laid only while the scene lists the burst, which is no longer than the
- * shortest death of the plan's table (tests/world/effects/flashes.test.ts keeps the two numbers together).
+ * NO LONGER THAN THE DEATH: it is laid only while the scene lists the burst, and over the death's share of that
+ * (`clipShare`; tests/world/effects/keys.test.ts keeps the two numbers together).
  * The player's settings: every opacity is multiplied by `vfx_brightness_pct` (game-plan/BALANCE-weapons.md
- * l.1209); `flashing` reduced drops the light and caps the flash's paint, off drops the flash whole and leaves
- * the splash, which is paint that only thins. The strike's green is the blight's, never the danger colour (l.1212).
- * FROM ITS KEYS (the part fx-rot, take 3; the lead's word of Dec 4, 2026, 11:16 AM MT), where the pack holds
- * them, in place of the two pieces above. O1056's measure from that word on: "no wider than 2.13 of the dying
+ * l.1209). The splash's green is the blight's, never the danger colour (l.1212).
+ * FROM ITS KEYS (the part fx-rot, take 3; the lead's word of Dec 4, 2026, 11:16 AM MT). Until Dec 10, 2026 a
+ * book without the keys was answered with two pieces of the Blight Curse's strike (a splash and a flash); that
+ * fall-back is gone (O2533): a book without the keys lays nothing, so that no line that is no weapon's asks a
+ * weapon's picture. O1056's measure: "no wider than 2.13 of the dying
  * body's box, its widest row on the box's foot, no longer than the death". ONE picture a moment, in its own
  * colours, paint and no light: nothing until `ROT_KEYS.from` of the burst's shown life (the death's white flash
  * thins first), the bursting key until `ROT_KEYS.lowUntil`, the whole key until `ROT_KEYS.sagFrom`, then the
@@ -608,54 +587,32 @@ export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf
     const half = box ? Math.min(box.left, box.right) : r, up = box ? box.up : r, down = box ? box.down : r;
     const high = up + down;
     if (!(half > 0) || !(high > 0)) return;
-    // THE KEYS (the part fx-rot, take 3), where the pack holds them: ONE picture a moment, at one scale for all of them
+    // THE KEYS (the part fx-rot, take 3): ONE picture a moment, at one scale for all of them. A book without them
+    // lays nothing: no other part's picture stands in (tests/world/effects/held-by.test.ts).
     const bursting = book(ROT_BURSTING), whole = book(ROT_WHOLE), sinking = book(ROT_SINKING);
-    if (bursting && whole && sinking) {
-      let widest = 0;
-      for (const k of [bursting, whole, sinking]) {
-        if (!(k.wL > 0) || !(k.hL > 0)) return;
-        if (k.wL > widest) widest = k.wL;
-      }
-      // the widest key ROT_KEYS.wide widths of the body's box, and never larger than the pack holds it
-      const across = box ? box.left + box.right : 2 * r;
-      if (!(across > 0)) return;
-      const fit = Math.min(1, (ROT_KEYS.wide * across) / widest);
-      const word = sink.flashing;
-      let name = ROT_SINKING, key = sinking, alpha = ROT_BURST.splash * (1 - t * t);
-      if (word !== FLASHING_OFF) {
-        if (t < ROT_KEYS.from) return;
-        if (t < ROT_KEYS.lowUntil) { name = ROT_BURSTING; key = bursting; alpha = 1; }
-        else if (t < ROT_KEYS.sagFrom) { name = ROT_WHOLE; key = whole; alpha = 1; }
-        else { const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom); alpha = 1 - u * u; }
-        if (word === FLASHING_REDUCED) alpha = Math.min(alpha, ROT_BURST.reducedCap);
-      }
-      alpha *= bright;
-      if (!(alpha > 0)) return;
-      // the key's anchor (the middle of its widest row) on the body's place across and on the foot of its box
-      sink.picture(name, item.x, item.y + down, key.wL * fit, key.hL * fit, 0, WHITE, alpha > 1 ? 1 : alpha, key.ax, key.ay, false);
-      return;
+    if (!bursting || !whole || !sinking) return;
+    let widest = 0;
+    for (const k of [bursting, whole, sinking]) {
+      if (!(k.wL > 0) || !(k.hL > 0)) return;
+      if (k.wL > widest) widest = k.wL;
     }
-    const f = book(STRIKE_FRAME);
-    if (!f || !(f.wL > 0) || !(f.hL > 0)) return;
-    // a picture's place for its box to stand with its left at x0 and its top at y0, whatever the frame's anchor
-    const lay = (x0: number, y0: number, w: number, h: number, alpha: number, add: boolean): void => {
-      if (alpha > 0) sink.picture(STRIKE_FRAME, x0 + f.ax * w, y0 + f.ay * h, w, h, 0, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, add);
-    };
-    // 1. the splash at the feet: as wide as the box allows, flat, its lower edge on the box's
-    const wide = Math.min(1, (2 * half) / f.wL, high / (f.hL * ROT_BURST.splashFlat));
-    const sw = f.wL * wide, sh = f.hL * wide * ROT_BURST.splashFlat;
-    lay(item.x - sw / 2, item.y + down - sh, sw, sh, ROT_BURST.splash * (1 - t * t) * bright, false);
-    // 2. the flash on the body: on the middle of the box, the largest that fits it
+    // the widest key ROT_KEYS.wide widths of the body's box, and never larger than the pack holds it
+    const across = box ? box.left + box.right : 2 * r;
+    if (!(across > 0)) return;
+    const fit = Math.min(1, (ROT_KEYS.wide * across) / widest);
     const word = sink.flashing;
-    if (word === FLASHING_OFF || t >= ROT_BURST.flashGone) return;
-    const u = t / ROT_BURST.flashGone;
-    const fit = Math.min(1, (2 * half) / f.wL, high / f.hL) * (ROT_BURST.from + (1 - ROT_BURST.from) * (1 - (1 - u) * (1 - u)));
-    const fw = f.wL * fit, fh = f.hL * fit;
-    const fx = item.x - fw / 2, fy = item.y + (down - up) / 2 - fh / 2;
-    const lit = (1 - u * u) * bright;
-    if (word === FLASHING_REDUCED) { lay(fx, fy, fw, fh, Math.min(lit, ROT_BURST.reducedCap), false); return; }
-    lay(fx, fy, fw, fh, lit, false);
-    lay(fx, fy, fw, fh, lit * ROT_BURST.glow, true);
+    let name = ROT_SINKING, key = sinking, alpha = ROT_BURST.splash * (1 - t * t);
+    if (word !== FLASHING_OFF) {
+      if (t < ROT_KEYS.from) return;
+      if (t < ROT_KEYS.lowUntil) { name = ROT_BURSTING; key = bursting; alpha = 1; }
+      else if (t < ROT_KEYS.sagFrom) { name = ROT_WHOLE; key = whole; alpha = 1; }
+      else { const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom); alpha = 1 - u * u; }
+      if (word === FLASHING_REDUCED) alpha = Math.min(alpha, ROT_BURST.reducedCap);
+    }
+    alpha *= bright;
+    if (!(alpha > 0)) return;
+    // the key's anchor (the middle of its widest row) on the body's place across and on the foot of its box
+    sink.picture(name, item.x, item.y + down, key.wL * fit, key.hL * fit, 0, WHITE, alpha > 1 ? 1 : alpha, key.ax, key.ay, false);
   };
 }
 
@@ -696,7 +653,7 @@ function flashT(item: WorldItem, sink: Pick<WorldSink, 'now'>, facts: MutationFa
   return t < 1 ? (t < 0 ? 0 : t) : -1;
 }
 
-/** The frost line's breath: the gust's painter (open.ts, `hornGust`: x, y, size, angle, arc, t) on the rules' sector, its `t` counted as `flashT` says. */
+/** The frost line's breath: its painter (`frostBreath`: x, y, size, angle, arc, t) on the rules' sector, its `t` counted as `flashT` says. */
 export function breathOf(gust: WorldPainter, facts: MutationFacts): WorldPainter {
   return (item, sink): void => {
     if (item.shape !== 'sector') return;
@@ -846,10 +803,11 @@ export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly
  * `FROST.outBy` the whole key comes in under the front; from `FROST.tailFrom` the whole key thins under the
  * tail. The second picture's opacity is what is wanting for the two AS ONE to be the opacity meant, so at no
  * moment and in no place is the cone over `FROST.most`; the fall has paint where the cone's keys have none
- * (measure.py). Paint, once; no light is added: a body in the breath is read through it. `gust`: what is laid
- * where the book does not hold the part (the Frost Horn's gust, as before).
+ * (measure.py). Paint, once; no light is added: a body in the breath is read through it. A book without the
+ * keys lays nothing (until Dec 10, 2026 it was answered with the Frost Horn's gust; that fall-back is gone, O2533:
+ * no line that is no weapon's asks a weapon's picture).
  */
-export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter, places: { readonly muzzleL: readonly number[] } = FROST_PLACES): WorldPainter {
+export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], places: { readonly muzzleL: readonly number[] } = FROST_PLACES): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (stages.length === 0) return;
     const asked = (item.arc * 2) / DEG;
@@ -857,7 +815,7 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     for (const s of stages) if (Math.abs(s.deg - asked) < Math.abs(stage.deg - asked)) stage = s;
     const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}`, fall: `${FROST_PART}/fall-${stage.deg}` };
     const whole = book(names.whole), front = book(names.front), tail = book(names.tail), fall = book(names.fall);
-    if (!whole || !front || !tail || !fall) { gust(item, sink); return; }
+    if (!whole || !front || !tail || !fall) return;
     if (!(item.size > 0) || !(item.arc > 0) || !(stage.lengthL > 0)) return;
     const t = item.t < 0 ? 0 : item.t;
     // the whole of its life is a picture too: the last tick a scene that names `keptUntil` lists it (R94), the far part alone; past it nothing

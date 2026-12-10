@@ -1,0 +1,59 @@
+KIT 121, the child over main c0a13e39: the last test of tests/world/kit/ui_kit.hands.test.ts on 45c1defd68e03d45b2b7628143aeee57d3e6f7fb with the two approved pictures the hands' scripts read moved out of the tree (as a sparse clone that was not told to hold them stands), before the cure. Found by the second screens helper in his clone, his mail of Dec 9, 2026, 7:07 PM MT. The command: npx vitest run tests/world/kit/ui_kit.hands.test.ts; exit 1.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts (6 tests | 1 failed) 205ms
+   ❯ the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) (6)
+     ✓ builds with no fault; each row is of the hand's own file as it lies in his folder, of his kind, not approved 4ms
+     ✓ each row says what the hand's own record says of the picture: its size, its ends or its slices 1ms
+     ✓ THE SWAP: the panel's frame drawn anew stands under the ONE row panel.frame, in the place of the record's faulty picture, which leaves the pack; what lies behind it is the record's row's own 3ms
+     ✓ the plain rule is of the arm's take; the card's ribbon stands in the place of the record's own picture of that name, a fault, and has a measured face 0ms
+     ✓ NO CODE LAYS ONE OF THE THREE NEW ROWS YET, its screens wait for it: the one a ride's screen waits for and that stays let go stands on the list and in the table of a ride's base as let go alone; the one taken off ahead is of a run and the table counts it; the one of the menus alone stands on no list 1ms
+     × each hand's own script finds his picture what it makes now, where python3 with Pillow answers 194ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.hands.test.ts > the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) > each hand's own script finds his picture what it makes now, where python3 with Pillow answers
+AssertionError: panel.frame: Traceback (most recent call last):
+  File "assets-src/ui-kit-hand/panel.frame/make.py", line 486, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "assets-src/ui-kit-hand/panel.frame/make.py", line 450, in main
+    px, ends = draw()
+               ~~~~^^
+  File "assets-src/ui-kit-hand/panel.frame/make.py", line 233, in draw
+    src = source()
+  File "assets-src/ui-kit-hand/panel.frame/make.py", line 60, in source
+    raw = path.read_bytes()
+  File "/usr/local/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png'
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/world/kit/ui_kit.hands.test.ts:188:65
+    186|     for (const name of NAMES) for (const [script, ...words] of HANDS[n…
+    187|       const ran = spawnSync('python3', [join(ROOT, HANDS[name].folder,…
+    188|       expect(ran.status, `${name}: ${ran.stdout}${ran.stderr}`).toBe(0…
+       |                                                                 ^
+    189|     }
+    190|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  02:19:44
+   Duration  3.10s (import 92%, tests 7%)
+

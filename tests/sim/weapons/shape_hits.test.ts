@@ -44,6 +44,7 @@ const PICTURES: { weapon: string; word: string; flight?: true; why: string }[] =
   { weapon: 'blight_curse', word: 'thread', why: 'a strike of a curse as a thread: two ends and no width' },
   { weapon: 'storm_falcons', word: 'dive', flight: true, why: 'a falcon in flight hits nothing until it lands' },
   { weapon: 'the_wild_hunt', word: 'dive', flight: true, why: 'the Hunt\'s falcon in flight hits nothing until it lands' },
+  { weapon: 'the_wild_hunt', word: 'mark', why: 'the circle of a mark on a marked body: it shows which body the arrows home on and hits nothing' },
 ];
 
 /** The name a weapon gave a shape of the list: the weapons keep it beside the shape's id (build.own.shapeIds, frame.ts). */

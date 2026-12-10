@@ -10,13 +10,15 @@
 // (GIT_NO_LAZY_FETCH=1):
 //   1. the blobs of the named paths are listed from the commit's trees (`git ls-tree -r`);
 //   2. the clone is asked which of them it lacks (`git cat-file --batch-check`);
-//   3. those alone are fetched, by the names of the blobs, in one call (`git fetch origin --stdin`).
+//   3. those alone are fetched, by the names of the blobs, in one call (`git fetch origin --stdin`), asked
+//      again for what is still missing where the remote cut it (fetchByName).
 // A copy is then laid from what the clone holds (`git cat-file --batch`), with no call to the remote.
 // (The lead's rule of Dec 4, 2026, 8:57 PM MT, and ruling of Dec 5, 2026, 1:06 AM MT, (a): "the named paths
 // alone, no lazy fetch".)
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { HOST_TRIES } from './host-listing.mjs';
 
 /** The words of the one call that fetches blobs by name: no tag, no FETCH_HEAD, no "have" lines, no gc. */
 export const FETCH_BY_NAME = ['-c', 'gc.auto=0', '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', 'origin', '--no-tags', '--no-write-fetch-head', '--recurse-submodules=no', '--filter=blob:none', '--stdin'];
@@ -25,6 +27,56 @@ const BUFFER = 1024 * 1024 * 1024;
 const quiet = () => ({ ...process.env, GIT_NO_LAZY_FETCH: '1' });
 const lastLine = (text) => String(text ?? '').trim().split('\n').pop()?.slice(0, 200) ?? '';
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * One call of the remote for blobs by their names: `git fetch` with the words above, the names on its input.
+ * @param {string} root the clone
+ * @param {string[]} shas the blobs asked for
+ * @returns {{ status: number | null, word: string }} git's exit code and the last line it said
+ */
+export function askOrigin(root, shas) {
+  const got = spawnSync('git', FETCH_BY_NAME, { cwd: root, input: `${shas.join('\n')}\n`, maxBuffer: BUFFER, env: quiet() });
+  return { status: got.status, word: lastLine(got.stderr) || got.error?.message || 'no word' };
+}
+
+/**
+ * The blobs a clone lacks, fetched by name, and the call asked again for what is still missing alone.
+ *
+ * WHY (work/OWED.md O2510): each hold of the gate's first minutes was one call asked once, and a call the
+ * remote cut left its blobs missing: the line that reads them said FAIL hours later by the clone alone. On
+ * Dec 9, 2026, 10:04 PM MT the host cut one answer of its listing and answered whole a moment later, so a
+ * call that leaves a blob missing is asked again.
+ * PICK (kit/07-QUALITY-BAR.md l.47, M15: "No key or password is tracked"; no line of the plan says how often a
+ * remote that cuts a call is asked again). The listing's own count (tools/lib/host-listing.mjs, HOST_TRIES),
+ * no wait between the tries, and no telling apart of a cut call from a blob the remote does not hold: both
+ * are asked again. To undo: `tries: 1`, and a cut call is a fault at once, as it was.
+ * @param {{ root: string, shas: string[], tries?: number, ask?: typeof askOrigin }} m
+ *   shas: the blobs the clone lacks; ask: one call of the remote (the tests hand in a remote of their own)
+ * @returns {{ missing: string[], fetched: number, calls: number, said: string, again: string, fault: string | null }}
+ *   missing: what the clone still lacks after the last call; calls: how many were made; said: the last call's
+ *   exit code and word, with the count where it was asked more than once; again: the words of the gate's note
+ *   where a later call brought what an earlier one did not, else empty; fault: where the clone could not be
+ *   asked what it holds
+ */
+export function fetchByName({ root, shas, tries = HOST_TRIES, ask = askOrigin }) {
+  let missing = [...shas];
+  let calls = 0;
+  let first = '';
+  let last = '';
+  while (missing.length && calls < tries) {
+    const got = ask(root, missing);
+    calls += 1;
+    last = `git fetch exit code ${got.status ?? 'none'}: ${got.word}`;
+    if (calls === 1) first = last;
+    const after = missingOf(root, missing);
+    if (after.fault !== null) return { missing, fetched: shas.length - missing.length, calls, said: last, again: '', fault: after.fault };
+    missing = after.missing;
+  }
+  const fetched = shas.length - missing.length;
+  const said = calls > 1 ? `${last}; asked ${calls} times` : last;
+  const again = calls > 1 && missing.length === 0 ? ` (asked ${calls} times: the first call said "${first}")` : '';
+  return { missing, fetched, calls, said, again, fault: null };
+}
 
 /**
  * The blobs of the named paths of a commit, from its trees: no blob is read.
@@ -59,17 +111,19 @@ export function missingOf(root, shas) {
 
 /**
  * The clone is made to hold the blobs of the named paths of a commit: those it lacks are fetched by name, in
- * one call, and no other blob of the tree is asked for.
- * @param {{ root: string, rev?: string, paths: string[], only?: ((path: string) => boolean) | null, fetch?: boolean }} m
+ * one call that is asked again where it leaves a blob missing (fetchByName), and no other blob of the tree is
+ * asked for.
+ * @param {{ root: string, rev?: string, paths: string[], only?: ((path: string) => boolean) | null, fetch?: boolean, ask?: typeof askOrigin }} m
  *   only: which of the listed files are wanted (a file that is checked out need not be held); fetch false:
- *   nothing is asked of the remote, and what is missing is said.
- * @returns {{ entries: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, fault: string | null }}
+ *   nothing is asked of the remote, and what is missing is said; ask: one call of the remote (the tests')
+ * @returns {{ entries: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, again: string, fault: string | null }}
+ *   again: the words of the gate's note where the call was asked again and then brought every blob, else empty
  */
-export function holdBlobs({ root, rev = 'HEAD', paths, only = null, fetch = true }) {
+export function holdBlobs({ root, rev = 'HEAD', paths, only = null, fetch = true, ask = askOrigin }) {
   const listed = entriesOf(root, rev, paths);
   const entries = only ? listed.entries.filter((e) => only(e.path)) : listed.entries;
   const asked = new Set(entries.map((e) => e.sha)).size;
-  const out = { entries, asked, missing: 0, fetched: 0, fault: listed.fault };
+  const out = { entries, asked, missing: 0, fetched: 0, again: '', fault: listed.fault };
   if (listed.fault !== null && listed.entries.length === 0) return out;
   const before = missingOf(root, entries.map((e) => e.sha));
   if (before.fault !== null) return { ...out, fault: before.fault };
@@ -77,36 +131,37 @@ export function holdBlobs({ root, rev = 'HEAD', paths, only = null, fetch = true
   if (before.missing.length === 0) return out;
   const of = `${before.missing.length} of ${count(asked, 'blob')} of ${count(paths.length, 'named path')} are not in this clone`;
   if (!fetch) return { ...out, fault: `${of} (nothing was fetched: the first is ${before.missing[0]})` };
-  const got = spawnSync('git', FETCH_BY_NAME, { cwd: root, input: `${before.missing.join('\n')}\n`, maxBuffer: BUFFER, env: quiet() });
-  const after = missingOf(root, before.missing);
-  out.fetched = before.missing.length - after.missing.length;
-  if (after.fault !== null || after.missing.length) {
-    return { ...out, fault: `${of} and could not be fetched by name (git fetch exit code ${got.status ?? 'none'}: ${lastLine(got.stderr) || got.error?.message || 'no word'}); ${after.missing.length} still missing, the first is ${after.missing[0] ?? 'not said'}` };
+  const got = fetchByName({ root, shas: before.missing, ask });
+  out.fetched = got.fetched;
+  out.again = got.again;
+  if (got.fault !== null || got.missing.length) {
+    return { ...out, fault: `${of} and could not be fetched by name (${got.said}); ${got.missing.length} still missing, the first is ${got.missing[0] ?? 'not said'}` };
   }
   return out;
 }
 
 /**
  * The clone is made to hold blobs named by their own names (a reader that asks `git cat-file blob <name>` for
- * a text as an older commit held it names no path): those it lacks are fetched by name, in one call.
- * @param {{ root: string, shas: string[], fetch?: boolean }} m fetch false: nothing is asked of the remote
- * @returns {{ entries: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, fault: string | null }}
+ * a text as an older commit held it names no path): those it lacks are fetched by name, in one call that is
+ * asked again where it leaves a blob missing (fetchByName).
+ * @param {{ root: string, shas: string[], fetch?: boolean, ask?: typeof askOrigin }} m fetch false: nothing is asked of the remote
+ * @returns {{ entries: { mode: string, sha: string, path: string }[], asked: number, missing: number, fetched: number, again: string, fault: string | null }}
  *   entries: a blob a line, its `path` the blob's name, so that a row of blobs is said as a row of paths is
  */
-export function holdShas({ root, shas, fetch = true }) {
+export function holdShas({ root, shas, fetch = true, ask = askOrigin }) {
   const asked = [...new Set(shas)];
-  const out = { entries: asked.map((sha) => ({ mode: '', sha, path: `blob ${sha}` })), asked: asked.length, missing: 0, fetched: 0, fault: /** @type {string | null} */ (null) };
+  const out = { entries: asked.map((sha) => ({ mode: '', sha, path: `blob ${sha}` })), asked: asked.length, missing: 0, fetched: 0, again: '', fault: /** @type {string | null} */ (null) };
   const before = missingOf(root, asked);
   if (before.fault !== null) return { ...out, fault: before.fault };
   out.missing = before.missing.length;
   if (before.missing.length === 0) return out;
   const of = `${before.missing.length} of ${count(asked.length, 'blob')} named by their own names are not in this clone`;
   if (!fetch) return { ...out, fault: `${of} (nothing was fetched: the first is ${before.missing[0]})` };
-  const got = spawnSync('git', FETCH_BY_NAME, { cwd: root, input: `${before.missing.join('\n')}\n`, maxBuffer: BUFFER, env: quiet() });
-  const after = missingOf(root, before.missing);
-  out.fetched = before.missing.length - after.missing.length;
-  if (after.fault !== null || after.missing.length) {
-    return { ...out, fault: `${of} and could not be fetched by name (git fetch exit code ${got.status ?? 'none'}: ${lastLine(got.stderr) || got.error?.message || 'no word'}); ${after.missing.length} still missing, the first is ${after.missing[0] ?? 'not said'}` };
+  const got = fetchByName({ root, shas: before.missing, ask });
+  out.fetched = got.fetched;
+  out.again = got.again;
+  if (got.fault !== null || got.missing.length) {
+    return { ...out, fault: `${of} and could not be fetched by name (${got.said}); ${got.missing.length} still missing, the first is ${got.missing[0] ?? 'not said'}` };
   }
   return out;
 }

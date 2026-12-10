@@ -28,7 +28,7 @@
 //
 // No number of the game is typed: the radii, the gap and the times are the data's and the plan's.
 import { describe, expect, it, vi } from 'vitest';
-import { levels } from '../../../src/data/index';
+import { cardOverride, levels } from '../../../src/data/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { hashState, wholeOf } from '../../../src/sim/contract/index';
 import type { DangerMarkKind, Hazard, HazardMark, LevelId } from '../../../src/sim/contract/index';
@@ -66,6 +66,11 @@ function copyOf(mark: HazardMark | undefined): HazardMark | undefined {
   return mark === undefined ? undefined : structuredClone(mark);
 }
 
+/** True where the Breaker's own card sets a gap set for its Quake in place of the kit's one turning gap (LA8-dawnreach-terrace.md l.52, `breaker.quake.gaps`). */
+function gapSet(f: BossFixture): boolean {
+  return cardOverride(bossBody(f).body, QUAKE_CARD, 'breaker.quake.gaps') !== null;
+}
+
 /** The lands that hold a Breaker, by the data. */
 const LANDS = levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Breaker'))).map((l) => l.number);
 
@@ -97,7 +102,20 @@ describe('the Quake Stomp\'s mark says ticks (ENEMIES-bosses.md l.280, way A of 
       expect({ x: band.x, y: band.y }).toEqual({ x: b.pos.x, y: b.pos.y });
       expect(band.rInner).toBe(planNumber('breaker.quake.inner_L'));
       expect(band.rOuter).toBe(planNumber('breaker.quake.outer_L'));
-      expect(band.halfAngle).toBeCloseTo(Math.PI - radians(f.data.number('breaker.quake.gap_deg')) / 2, 9);
+      const cast = f.state.hazards.filter((p) => p.owner === 'boss' && p.card === QUAKE_CARD && p.phase !== 'spent');
+      if (!gapSet(f)) {
+        // The kit's Quake: one hazard, the whole turn less the kit's one gap.
+        expect(cast.map((p) => p.id)).toEqual([h.id]);
+        expect(band.halfAngle).toBeCloseTo(Math.PI - radians(f.data.number('breaker.quake.gap_deg')) / 2, 9);
+      } else {
+        // A land's own gap set (breaker.ts, BreakerSeams.gaps; the Titan's four, breaker-la8-gaps.test.ts,
+        // which holds the gaps' places and width): one cast of fans, every one with the word and its own fan.
+        expect(cast.length).toBeGreaterThan(1);
+        for (const p of cast) {
+          expect(p.group).toBe(h.id);
+          expect(p.mark).toEqual({ kind: TICKS, shape: wholeOf(p.shape), from: h.tellAt });
+        }
+      }
     });
 
     it(`land ${land}: the mark stands unmoved through the tell, and through the strike it is the band where it is at that moment`, () => {
@@ -170,10 +188,14 @@ describe('the Quake Stomp\'s mark says ticks (ENEMIES-bosses.md l.280, way A of 
       }
       expect(own(f).loop).toBeGreaterThan(loop);
       const worded = [...seen.values()].filter((h) => h.mark?.kind === TICKS);
-      expect(worded.length).toBe(2);
+      const quakes = [...seen.values()].filter((h) => h.card === QUAKE_CARD);
+      // Two Quakes: each one hazard, or, with a land's own gap set, one cast of fans under one group.
+      expect(new Set(quakes.map((h) => h.group ?? h.id)).size).toBe(2);
+      if (gapSet(f)) expect(quakes.length).toBeGreaterThan(2);
+      else expect(quakes.length).toBe(2);
+      expect(worded.length).toBe(quakes.length);
       expect([...new Set(worded.map((h) => h.card))]).toEqual([QUAKE_CARD]);
-      expect([...seen.values()].filter((h) => h.card === QUAKE_CARD).length).toBe(2);
-      expect(seen.size).toBeGreaterThan(2);
+      expect(seen.size).toBeGreaterThan(quakes.length);
     });
   }
 });

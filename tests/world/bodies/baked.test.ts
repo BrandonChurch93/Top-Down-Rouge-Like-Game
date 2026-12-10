@@ -188,7 +188,6 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
   // The knight painter's four folders came off on Dec 6, 2026 (the lead's ruling of 9:58 AM MT): baked in his agent/knight-t53 b2ab5f53, merged into the sha that takes them off.
   const OWED: Record<string, string> = {
-    'body-la1-battering-rammer': 'Dec 6, 2026, 1:32 AM MT, the giants painter\'s word: he bakes the Rammer on his own branch (bake.py --again) after his test rev, and takes this line off in the sha that bakes it',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);

@@ -4,7 +4,9 @@ Kept by giants_painter (Q3B) by the lead's word of Dec 5, 2026, 5:11 AM MT: "The
 
 The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE, Dec 5, 2026, 8:28 AM MT: 3 KEYS cut from 1 kept sheet; the sheet for the lead made (`proof/`). A WORKING PICTURE: Brandon has not seen it. The dark edge and the flash are derived (`derive.py`: `edge/`, `flash/`, `marks.json`; the dark edge alone, no pale line, at the Powder-Badger's pixels a L), because tests/world/bodies/outline-guard.test.ts lets no part hold cut keys without baked outline frames. NO `part.json` stands, no pack holds it and no code lays it: that waits on the lead's word on the sheet.
+STATE, Dec 9, 2026, 6:03 PM MT: `part.json` STANDS (`make-part.py`): the three keys and, beside each, its dark edge, six frames, in the Powder-Badger's pack and at his scale, with no look (the barrel is no body of the rules) and no flash frame (nothing strikes it). The effects' painter lays it by the third of the tell, frame by name (`src/world/effects/great.ts`, `greatBarrel`; the lead's ruling of Dec 5, 2026, 4:07 PM MT: "THE STANDING BARREL: yours to lay from the giants painters three keys by the third of the tell, yes"); `tests/world/bodies/big/great-barrel.test.ts` holds the part to what he asks. NO PACK OF THE GAME HOLDS IT: the pack is the sheets' builder's alone, in the round the lead names, and until then the game lays a regular keg in its place and the pack's check names the part's files as missing. No edge file changed with it (`derive.py` run again on Dec 9 wrote the same bytes). A WORKING PICTURE: Brandon has not seen it.
+
+STATE BEFORE, Dec 5, 2026, 8:28 AM MT: 3 KEYS cut from 1 kept sheet; the sheet for the lead made (`proof/`). A WORKING PICTURE: Brandon has not seen it. The dark edge and the flash are derived (`derive.py`: `edge/`, `flash/`, `marks.json`; the dark edge alone, no pale line, at the Powder-Badger's pixels a L), because tests/world/bodies/outline-guard.test.ts lets no part hold cut keys without baked outline frames. NO `part.json` stands, no pack holds it and no code lays it: that waits on the lead's word on the sheet.
 
 ## What it is in the plan and in the rules
 
@@ -31,6 +33,8 @@ STATE, Dec 5, 2026, 8:28 AM MT: 3 KEYS cut from 1 kept sheet; the sheet for the 
 2. `make-prompts.py`: `original/prompts.json`.
 3. `cut-keys.py`: the Powder-Badger's script. The scale figure sets the sheet's factor; each key stands on its base, the middle of its base on one column. Writes `keys/` and `keys/index.json`. The keys' paint, width by height on the keys' canvas: `fuse-3` 219 by 385, `fuse-2` 219 by 371, `fuse-1` 211 by 354.
 4. `first-sheet.py <window> <still> <px a L> <top strip's share> <the still in words>`: the sheet of `proof/`.
+5. `derive.py`: `edge/` and `flash/` from `keys/`, and `marks.json`.
+6. `make-part.py`: `part.json` from `keys.json` and `keys/index.json`; the size is read from the Powder-Badger's part.json, typed nowhere.
 
 ## PICKS
 
@@ -41,7 +45,7 @@ STATE, Dec 5, 2026, 8:28 AM MT: 3 KEYS cut from 1 kept sheet; the sheet for the 
 
 ## NOT DONE
 
-- `part.json`; the pack; the code that lays it by the rules' blast (`attack: 'barrel'`) and its marks burnt.
+- The pack (the sheets' builder's, in the round the lead names). The part and the code that lays it stand: `part.json` here, `src/world/effects/great.ts` the effects' painter's.
 - The ring and the three fuse marks on the ground: the marks' painter's (the lead, 5:11 AM MT). The burst: the effects'.
 - The barrel on the stronger Badger's back and his seven poses of the tell: with his keys (EN9-3).
 

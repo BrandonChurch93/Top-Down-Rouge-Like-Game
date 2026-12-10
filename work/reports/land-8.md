@@ -2,6 +2,119 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE CHEST'S STATES ON THE BUILT PAGE (the keeper's row O1865; the lead's order of 10:32 PM MT, Dec 9, 2026)
+
+Written Dec 9, 2026, 11:32 PM MT. The order: "the proof on the built page for a chest of five, the choice with
+Not now, Redraw unused, used and dimmed, and a war chest, as checks that hold the states. Its stills are
+working pictures alone, nothing called finished (the guard)."
+
+THE GUARD: no still of this piece is finished or judged. They are working pictures of the wide window.
+
+### CP1 AND CP2 CURED: both marks out, one head over the cure (the lead's orders LD8P and LD8Q of 1:08 and 1:12 AM MT, Dec 10, 2026)
+
+Written Dec 10, 2026, 1:19 AM MT. The second screens' helper cured both in
+5293cdbed7e9a6d037231dff05575458553f1762 (taken by the lead for round C; the keeper's rows O2534 and O2535).
+That sha is MERGED under this line (it holds the old main c0a13e39; the new main 817cc4b7 is not under this
+line). Two files met by hand at the join: `tests/tools/skips.list.ts` (every comment of each side kept) and
+`work/reports/enemies_builder.md`, not mine (both sides had added at its top; every line of each side kept,
+his entry of 9:19 AM MT Dec 9 laid in its place by its hour, as his own entry asks: "at the join the two
+entries are laid one over the other by hand").
+
+- MEASURED at the join before the marks came out: both `it.fails` stopped with "Expect test to fail".
+- Done: both are plain tests now (`war-line.test.ts`, `choice-badge.test.ts`); their two rows are out of
+  `tests/tools/skips.list.ts`; `WAR_LINE_OWED` and the OWED line are out of `states-check.mjs`, which asks
+  every war chest for its line plainly (WAR 4).
+- MEASURED, each alone, on the merged tree with the page built anew by hand at 1:11 AM MT: the page check,
+  1:11:29 to 1:15:25 AM MT, exit 0, PASS, the same rides (LA1.7 seed 4, LA1.3 seed 4, handed as below); the
+  war chest of 3 places now lies on `chest_war_chest` and shows "War chest: +390" once. `npx vitest run
+  tests/app/chest-show/ tests/tools/skips.test.ts`, 1:15:32 to 1:15:54 AM MT, exit 0, 7 files, 233 passed, no
+  expected fail. `npx vitest run tests/lands/la8/`, 1:15:59 to 1:19:08 AM MT, exit 0, 8 files, 98 passed, 1
+  expected fail (D6). `node tools/skips.mjs --check` exit 0, 146 rows. tsc: 102 lines, all of `tests/world`
+  (the sparse clone).
+- NOT RUN: the whole `npm test`; the second screens' helper's own tests; `tests/app/chest-show-check.mjs`.
+
+What stands below is the piece as it was handed in on Dec 9, before the cure.
+
+### What was built
+
+- `tests/app/chest-show/states-check.mjs` (new): rides the built page (`dist/`) in a browser and holds five
+  states, each reached by a ride the check drives itself. It steers the knight to a chest that lies and else
+  at the middle boss, takes the first card of each reward, and presses the chest's own controls of the page.
+  No chest is set by hand. No number of the game is typed: counts, charges, odds, words and levels are read
+  from `src/data`. Last line `chest-states: PASS` or `FAIL`; `--stills=DIR` writes the working pictures.
+- `tests/app/chest-show/war-line.test.ts` and `choice-badge.test.ts` (new): the two differences the page's
+  rides found, each an expected fail under Node with its row in `tests/tools/skips.list.ts` (below).
+
+### What each ride was handed (every figure and still below is of these, none HAND-SET)
+
+- Both: the wide window (`config/showcase.json`), the START of the stored ride `replays/la1-1-all-seed-0.json`
+  (its loadout, ranks and view) with three things changed: the level and seed below, `keptAlive: true`,
+  `firstRun: false`, and `purchases.chestRedraw: true` (Redraw bought). A kept-alive knight does not die, so a
+  ride reaches its late chests: it is no player's ride. Reduce Motion off, Quick Chests off.
+- The boss ride: LA1.7, seed 4. The war ride: LA1.3, seed 4. The seeds are the check's own first seeds (found
+  by riding: at seeds 1, 2 and 3 of LA1.3 the Runner got away, MEASURED at 11:06 to 11:15 PM MT).
+- The page: `dist/` built by hand from 26e86115 at 10:33 to 10:34 PM MT (`node tools/plan-values.mjs`,
+  `node node_modules/vite/bin/vite.js build`, the replays copied into `dist/replays/`), because `npm run
+  build` stops at tsc in this sparse clone (75 lines, all of `tests/world`, MEASURED 11:31 PM MT). No file of
+  `src`, `public` or `config` is newer than that page (MEASURED 11:23 PM MT): nothing of this piece is in it
+  but tests.
+
+### MEASURED: the whole check, alone (nothing beside it on this machine), 11:23:42 to 11:27:37 PM MT, exit 0, PASS
+
+| State | Where the ride met it | What was held |
+|---|---|---|
+| UNUSED | LA1.7 seed 4, chest 1 (elite, 3 places, step 6869) | The word `Redraw (1)`, the charges a bought Redraw gives; the control live; no reason beside it |
+| USED | the same chest, then chest 2 (elite, 3 places, step 12220) | Redraw taken: one charge less, the same 3 places, another allocation; the control dim, `Redraw (0)`, "Used this run"; a second press changed nothing in 240 steps (the page refused it); at the next chest dim again with the same reason |
+| CHOICE | LA1.7 seed 4, chest 3 (boss, 5 places, 2 changes ready, step 14906) | The show came to the choice after lands and lid, before a place locked; Not now with its line, the title, a control for each change; it STOOD 240 steps with no press; Not now taken: 5 places, none a change; the rest of the show played 360 steps, a lock for each place in order, the peak |
+| FIVE | the same chest | The page's word said the count 5 on all 468 steps of the show; locks 0 to 4 in order; the rays on 120 of 120 steps of the peak and on no other; the summary holds 5 places and a row for the 1 that gave a rank (4 paid gold), Collect live |
+| WAR | LA1.3 seed 4, chest 6 (war, 3 places, step 29106), the caught Fox Plunder-Rider's | A count of `war_chest_odds` (3 or 5); the show by that count, locks 0 to 2 and the peak; a row for each of the 2 places that gave a rank, Collect live. The war chest's line: OWED (CP1, below) |
+
+Also told, asked of no ride: Redraw dim WITH a charge left showed its reason ("Nothing to redraw in this
+chest") at chests 2 to 6 of the war ride. The page threw nothing.
+
+Also MEASURED, each alone: `npx vitest run tests/app/chest-show/ tests/tools/skips.test.ts`, 11:28:09 to
+11:28:32 PM MT, exit 0, 7 files, 231 passed and 2 expected fails; `npx vitest run tests/lands/la8/`, 11:28:37
+to 11:31:36 PM MT, exit 0, 8 files, 98 passed and 1 expected fail (D6); `node tools/skips.mjs --check`, exit 0,
+149 rows.
+
+### What the check does NOT hold
+
+- How anything LOOKS. The stills are read by no check.
+- A war chest of five places (15 in 100 by `war_chest_odds`): no ride tried met one. A war chest of the
+  stronger Runner: none dropped in my 4 scratch rides of LA1.7 (seeds 1 to 4) nor in the 8 of LA1.6 (seeds 1
+  to 8) under Node at 10:42 to 11:00 PM MT (their logs read again at 11:33 PM MT), nor on the page's boss ride.
+- A chest of five that is no boss's. The amount of any line of gold. The other three windows, the Text sizes,
+  Reduce Motion and Quick Chests (the first check and the Node tests of the folder hold those for the show).
+- A player's own ride: both rides are a kept-alive knight's.
+
+### Two differences the page's rides found (each an expected fail; the cure is not mine)
+
+| Mark | The plan | The game | Where |
+|---|---|---|---|
+| CP1 | `game-plan/GAME-PLAN-text.md` l.207: `War chest: +{amount}`, "only for a war chest"; `game-plan/LEAD-RULINGS.md` l.479, LR356: "a war chest by one line", so "the player who caught a Runner sees what the catch paid"; l.653, LR494 (2)(d). No line keeps it to a chest of five | A war chest of 3 places (85 in 100) shows the whole gold and no line of the war chest: the pill stands on the files of the five-place form alone (`src/ui/binders/chest.ts` l.1464, "on the files that hold its pill") | MEASURED on the page (LA1.3 seed 4, chest 6: `+618`, no line) and under Node in the four windows: `tests/app/chest-show/war-line.test.ts`. In the page check the line of a smaller war chest is OWED: no failure while it is missing, a FAIL once it is shown and the mark still stands |
+| CP2 | `game-plan/SCREENS-run.md` l.1073, l.1074: the sample's first card wears `Evolution`, its second `Fusion`, each on a plate its word asks; `src/ui/own-words.ts` l.294: "a pill of one line takes its word's width and its padding as composed" (STATED through the game's comment; the kit's file is not in this clone) | With two Evolutions ready, the second card's word `Evolution` stands on the plate laid for `Fusion` and runs past its ends: the binder sets the word by the kind and keeps the file's plate (`src/ui/binders/evolve_fuse_choice.ts` l.104). Computer: plates 168 and 128 wide | Seen in the stills of LA1.7 seed 4, chest 3, at 03:30 of the ride, still so after 240 steps. MEASURED under Node in the four windows: `tests/app/chest-show/choice-badge.test.ts`. The page check does not hold it |
+
+Neither is a fault of a new player's first ten minutes by my reading: a war chest needs a caught Runner
+(first at Level 3 of Land 1) and two Evolutions need two weapons at the rank cap with their relics.
+
+OWNERS: CP1's row names `screens_helper_2` (READ from `work/reports/screens_helper_2.md`, which works in
+`src/ui/binders/chest.ts`; not confirmed by him; the lead, 11:44 PM MT: "the second screens helper, as you
+read it; he says so if it is not his"). CP2's row named `UNKNOWN` at 9a699c7e; the lead NAMED its owner (his
+mail ld8n of 11:44 PM MT, Dec 9, STATED): "I NAME the second screens helper the owner of
+src/ui/binders/evolve_fuse_choice.ts for this row ...; the layout file he asks of the app builder if it is not
+his. Write him into the row." Written into the row and the mark's name in the next commit. 9a699c7e was
+TAKEN by the lead in the place of 26e86115 for the round after B2, and the picks below stand (rule 24).
+
+### Picks of this piece
+
+- PICK: the marks are named CP1 and CP2 ("chest on the page") and take the form of R47 (an expected fail with
+  its row), though the rule was written for a land's folder. Easiest to undo: rename, or move the two files.
+- PICK: the page check prints a missing war line of a smaller war chest as OWED and passes, so the check is
+  green while the mark stands and red the day the cure lands beside the mark (R60's "never a mark beside its
+  cure", read onto a page check).
+- PICK: the rides are a kept-alive knight's with Redraw bought, on LA1.7 and LA1.3 at seed 4: the nearest
+  levels and seeds that met the states. No plan line names which ride proves a chest's states.
+
 ## LAND 8, PIECE 4: three cures, and the tests written anew to drive their own cases (the lead's orders of 4:55 PM and 5:23 PM MT, Dec 9, 2026; R53, R60)
 
 Merged under this line: the boss head for B2 (057571cc), the boss roles builder's helper seam (e48cc4a8) and
@@ -33,7 +146,8 @@ rule is changed. Four files ride by it: `chariot-rails-ride` (every fight of the
 `judicator-ride` (every level that brings the veteran, 6 to 10, with a rider who keeps by him),
 `helper-files-ride` and `card-overrides-ride` (the two fights each of Level 4 and of the land's first level
 with the Titan and the Bearer; these two were not among the six and leaned the same way).
-`tests/lands/la8/ride.ts` (the whole-level ride) is used by no test now; it stays for row O2428.
+`tests/lands/la8/ride.ts` (the whole-level ride) is used by no test now: rows O2428 (D7) and O2430 (the
+giants) were made with the hand too.
 
 What still leans: "the rides together tell a Star-Turn" asks one Star-Turn of the ten rides of the Judicator
 together (MEASURED: 3 of 10 tell one; every ride strikes one Cross). The case itself is driven without a ride
@@ -48,9 +162,18 @@ by the elites' own test (`tests/sim/enemies/elites/judicator-star-after-hit.test
   and `fileWord` on the seams `calls` and `called` of e48cc4a8; `src/sim/enemies/formation.ts`, A FILE A FIGHT
   CALLS; `tests/sim/boss/bombardier-la8-files.test.ts`, `tests/sim/enemies/formation.called.test.ts`).
 
-Four expected fails stand: D1 one (the enemies builder's), D4 two (the Quake's gaps: the boss builder's seam
-`BreakerSeams.gaps` is in his 742e171d, not landed; he says `breaker-la8.ts` is his and waits on a datum for
-the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not in the contract yet).
+D1 IS CURED (Dec 9, 2026) by the enemies builder's 807f9be33454ed348f599613567d8d6238c64099 on
+agent/enemies-level4 (the director; row O2359), merged under this line by its record
+28978bd8f70ebde7ad75e84954862ff7dca93d1d on the lead's order ld8i of 8:59 PM MT: the mark and the row left in
+the join's sha (R53). That merge brings the data head 4e5452e1: `src/data/MANIFEST.json` moves by it, by no
+line of this team's.
+Two expected fails stand: D7 one (below), D6 one (the giant's called
+Acolytes: the boss builder's seam `landRuleCalled` stands in his J 103, and no module answers it yet).
+D4 IS CURED (Dec 9, 2026, 7:40 PM MT) by the boss builder's J 104, 9a6d0eedbcc58f640652d32da12308e058f32c39
+on agent/boss-39, merged under this line: the seam `gaps` and its answer in `breaker-la8.ts` (his file by the
+lead's ruling ld8f; the width a stand-in read of the card's cell until the pipeline names it). The test reads
+the cast by its group (the told mark and every hazard whose group is its id). MEASURED at the join: with the
+marks still on, both tests of D4 failed to fail; the two marks and the two rows left in the join's sha (R53).
 
 ### The picks of this piece (each a PICK comment in its file)
 
@@ -67,6 +190,21 @@ the width), D6 one (the giant's called Acolytes: his seam `landRuleCalled`, not 
 - The hand: 30 levels given, as the lords' suite; none for the Judicator, so that he is not felled before
   his cards; the limit of a test by the hand is 240,000 ms; the rider who keeps by a body.
 
+### D7, the keeper's row O2428: a guard walks through the middle of the Hierarch (found, a failing test, not cured)
+
+LEVEL AND TICKS (MEASURED 6:22 PM MT, the Hierarch's fights ridden by the test's hand, health kept full): in
+all four fights of the Hierarch (Levels 1, 4, 7, 9) on both bed seeds a guard that has a post has its centre
+inside the Hierarch's body: 257 to 1,090 steps a fight with 30 levels given. One by its ticks (LA8.9, third
+fight, seed 20261202, no level given): the square's first turn is over at tick 877; guard 3 is inside from
+tick 862 to 876 (0.02 L from the Hierarch's centre at the nearest), guard 2 from 877 to 888, guard 4 from 889
+to 916 (0.003 L). It happens at the first walk from the entry marks too, before any turn.
+THE CAUSE (STATED, read): the Hierarch stands in the middle of its square and a guard walks straight to its
+post, rounding solids alone (`src/sim/enemies/index.ts`, `toPost`); at a half turn two posts go to the side
+across. The plan: boss card l.170 (the posts, the walk), `BALANCE-feel.md` l.248 (enemy centres kept apart).
+THE TEST: `tests/lands/la8/hierarch-guards.test.ts`, EXPECTED FAIL D7 with its row (owner: the enemies
+builder, whose file the walk is; lifts: O2428). PICK: the test holds the weakest reading of l.248, that the
+centre of a guard with a post is never inside the Hierarch's body.
+
 ### The Chariot's circling after its tilt (row O2429)
 
 Read again in rides of the cure. MEASURED before the join, in whole rides of Levels 3, 5 and 7 by the test
@@ -76,6 +214,140 @@ or a leave (3, 2 and 3 inner legs; the longest stay on the inner rail 118, 107 a
 cure Level 7 said 207 tells, 200 of them running. MEASURED on the join, the six rides of the test's hand: 12
 to 15 tells a fight, none on two steps running, none with the chariot standing. So the circling is not seen
 in the cured rides; of what was seen before the cure I hold no figure beyond the 200 tells.
+
+### The Judicator stands with no card at a knight who keeps by him (found Dec 9, 2026, between 6:34 and 6:49 PM MT, both read from the clock; a question of the plan, no test)
+
+Found while a rider was sought that makes each ride of the veteran tell a Star-Turn. MEASURED, HAND-SET rides
+(`rideElite` of the hand, the rider who keeps by the Judicator, health kept): in all ten rides with no levels
+and in all ten with 30 levels (Levels 6 to 10, both bed seeds) the Judicator tells ONE Cardinal Bastion March
+and ONE Judgement Halberd-Cross in his first 400 ticks, and then no beat of his is said to the end of the ride
+(2,581 to 3,661 steps; the knight 0.00 to 1.39 L from him all that while). One March and one
+Cross too in four rides of a rider set to stop 2 L off (Levels 6 and 7, no levels). MEASURED by a line of
+print put into `src/sim/enemies/elites/play.ts` for one of those four and taken out again (LA8.6, seed
+20261202; he did not hold his 2 L there): the March is off its cooldown from tick 480 and the Cross from tick
+720, the `when` of both answers no at every reading from then to the end, the knight 0.02 to 0.07 L away.
+THE CAUSE (STATED, read): the March's When is "Rider within 1.20 to 3.40 L" (game-plan/ENEMIES-elites.md
+l.507; the data's 1.2), and the Cross's When is "Rider within 2.60 L after Cardinal Bastion March or while
+March is on cooldown" (l.518), built as `look.cool(0)`, the March on its cooldown
+(`src/sim/enemies/elites/cards.ts` l.1405). The March's cooldown is 4.20 s and the Cross's 4.40 s, and the
+Cross comes after the March: when the Cross is ready again the March's cooldown has run out, and inside
+1.20 L the March cannot begin to start it anew. So a knight who stays nearer than 1.20 L is hit by the
+Judicator's body alone.
+WHAT IT IS: not a difference I can prove. The build does what l.518 says under one reading ("after the March"
+= while its cooldown runs); under the other ("after a March has been made" = from then on) the Cross would
+come again each 4.40 s. The plan names no rule that an elite must have a card for a knight at its feet. No
+test is written: the reading is the elites builder's file and the plan's owner's word. One row to the keeper,
+one line to the elites builder, and it is said to the lead.
+
+### D7 cured and lifted; the three rows that wait on nothing (ld8k, ld8l), written Dec 9, 2026, 10:14 PM MT (clock read)
+
+D7 (O2428), THE GUARD INSIDE THE HIERARCH: CURED by the enemies' builder, b1c4043b2ba1b07cf0bcb9492e5a8bd5bc102d8e
+on agent/enemies-runner (his mail of 10:09 PM MT; taken by the lead, ld8l), merged under this line. The mark
+of the expected fail is out of `tests/lands/la8/hierarch-guards.test.ts` and its row out of the kept list
+(R53), by hand at the merge's one conflict (`tests/tools/skips.list.ts`: his line had lifted Land 2's D9, this
+line lifts D7; Land 2's D8 kept in the words of the newer of its two rows, the elites' builder's of 5aeb729c;
+D6 kept). One expected fail stands: D6 (O2391).
+
+O2455, WHAT CLOSES THE WAY OUT AT THE JUDICATOR'S FEET ON LA8.10: MEASURED, no difference. The rides: LA8.10,
+slot 1, seeds 20261202 and 20261203, the knight given 30 levels, the rider who keeps by him (the hand of
+`judicator-ride.test.ts` but for the levels). Read by a print line in the elites' builder's
+`src/sim/enemies/elites/play.ts` at the pivot's asking (taken out again, `git status` clean after), which
+asked the rider's own `wayOut` again with parts of the field set aside for the asking alone:
+- at all 8 pivots (4 a ride) the way out is refused as the field stands;
+- with the Judicator alone on the field it is open at 7 of the 8 (at the eighth the hazards standing shut
+  it by themselves: open once they are set aside);
+- with the bodies of health class Heavy other than him set aside it is open at 6 of the 8; at the other 2
+  there is no way out with nothing laid at all (hazards of the crowd standing, 5 of them) and it opens when
+  those hazards are set aside;
+- within 2 L of the knight stand 8 to 25 Heavy Shieldbearers (radius 0.34 L), 1 to 5 of them touching him.
+The same line on LA8.9 (slot 3, both seeds, 30 levels): no Heavy within 2 L at any of the 10 pivots, the way
+out open at 6 of them. WHY THE LEVEL DIFFERS, MEASURED by `minutePlan` of the director on the data: the
+Judicator of LA8.10 comes in its minute 4, whose mix is Swarmer 45, Heavy Shieldbearer 30, Pack Flanker 25 in
+100 (minute 5: 75 and 25); the Judicator of LA8.9 comes in its minute 6, Swarmer 45, Telegraphed Charger 30,
+Pack Flanker 25, no Heavy. So the refusal is the rule's own: the way out is asked "at the rider's actual
+speed after any crowd yield" (ENEMIES-behaviours.md l.39) and a Heavy the knight's circle overlaps slows him
+on a bearing that rides into it (BALANCE-feel.md l.250, read by `src/sim/rider/way-out.ts`, paceAt), and l.525
+gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. NOT MEASURED: the one
+ride with no levels (LA8.10, seed 20261202) where the Cross itself is refused after its first; Levels 6 to 8
+by this line. The two tests stay asked of the greater part of the rides (the lead's yes, ld8k).
+
+O1974, THE TWO STALE COMMENTS OF `warlord-la3.ts` AND `warlord-la4.ts`: ALREADY MENDED, on main. MEASURED:
+4361f1bedf57e2d84ddbc612b647fc9c9a879a32 ("Warlord LA3 and LA4: the guards' walk and pause wait no more")
+lies under main c0a13e39 (GitHub's compare: ahead, behind by 0) and under this line; on main c0a13e39 l.49 of
+`src/sim/boss/warlord-la3.ts` and l.41 of `src/sim/boss/warlord-la4.ts` end "Nothing of it waits here", and
+neither file holds the words "wait for a word" or "waits for a word". Nothing moved by this line.
+
+O1865, THE CHEST'S OTHER SHOWS ON THE BUILT PAGE: MY PICK by rule 24: the five sheets of Dec 6 are OVERTAKEN
+and judged by no one; the row is closed as it stood. They were made on main 6315bbcc, of a show of still
+pictures; since then the Treasure show was built (addendum 045: a58847fc504a42cf00dbc49203bac39d49416bde and
+what follows it, `src/app/chest-show-paint.ts`, `src/ui/cross-fade.ts`; MEASURED by git: under this line). The
+faults I listed on Dec 6 are of the show that is gone; whether one holds in today's is UNKNOWN. Under Node the
+states are held (MEASURED at 93d17010, before this merge, `npx vitest run tests/app/chest-show/`: exit 0, 4 files, 215 passed,
+19 s: every count, the choice and Not now, Skip, Quick Chests, Reduce Motion). On the BUILT PAGE today's show
+is held for the first chest of a ride alone (`tests/app/chest-show-check.mjs`, STATED from its head: one
+chest, moving and calm). NOT DONE, named, mine: the same proof on the built page for a chest of five, the
+choice with Not now, Redraw unused, used and dimmed, and a chest of source war. Not begun: it needs the built
+page and rides of some twenty minutes each to a second and third chest, and its stills are a look, which is
+not this land's piece; I take it up at the lead's word.
+
+MEASURED on the join over b1c4043b, each run alone on the machine (written Dec 9, 2026, 10:26 PM MT, clock read):
+`npx vitest run tests/lands/la8/ tests/tools/skips.test.ts` exit 0, 9 files, 112 passed, 1 expected fail
+(D6), 179 s; `npx vitest run tests/sim/boss/ tests/sim/enemies/formation*.test.ts
+tests/sim/enemies/post-round-boss.test.ts` exit 0, 321 files passed, 5 skipped, 5,373 tests passed, 137
+skipped, 10 todo, 717 s; `node tools/skips.mjs --check` exit 0; `npx tsc --noEmit -p .` exit 1 with the 75
+lines of the sparse clone, none under src/sim, tests/sim, tests/lands or tests/tools. NOT RUN: the other
+lands' tests, the rest of tests/sim/enemies and tests/sim/director, the whole npm test, the build, the
+pre-push, any stored ride.
+
+### The Judicator's cure under this line, and the test of the rides written to it (Dec 9, 2026, 9:03 to 9:11 PM MT)
+
+RULED by the lead (ld8g, 7:35 PM MT; ld8h): the second reading of l.518; his arrival counts as the March once
+made; where both cards hold the March goes first. CURED by the elites builder's
+5aeb729c8a1c97b6c9da82b0e2e17e5bc0f2c597 on agent/land-2, merged under this line (`tests/tools/skips.list.ts`
+met by hand: every row that stands in the code kept, by the tool's check). MEASURED on the join, the ten
+rides of `judicator-ride.test.ts` as they were (no levels): 6 Crosses in each of the eight rides of Levels 6
+to 9, 2 and 1 on Level 10; a Star-Turn in 9 of the 10 (2 to 5 a ride; none on LA8.10, seed 20261202). On that
+one ride the Cross's When holds to the end and the way out is refused (the same line of print, taken out
+again; 137 bodies on the field at its end). With 30 levels given (a trial, not kept): 4 or 5 Crosses in every
+ride, a Star-Turn in the eight of Levels 6 to 9 and in neither ride of Level 10 (there the pivot's way out
+was refused at each of the 8 Crosses; lock, lane, sight and whole shape held). UNKNOWN: what on Level 10
+closes the way out at his feet; not sought.
+THE TEST: "the rides together tell a Star-Turn" is gone; two stand in its place, each asked of the greater
+part of the rides and of no one of them: the Cross is struck again after its first; a Star-Turn is told. The
+keeper's row of 6:29 PM is answered so far: the case is driven by the cure and the keep-by rider in 9 rides of
+10, and not in every ride.
+
+MEASURED on the join, each run alone on the machine (written Dec 9, 2026, 9:28 PM MT, clock read):
+`npx vitest run tests/lands/la8/ tests/tools/skips.test.ts` exit 0, 9 files, 111 passed, 2 expected fail
+(D6, D7), 184 s; `npx vitest run tests/sim/boss/ tests/sim/enemies/formation*.test.ts` exit 0, 320 files
+passed, 5 skipped, 5,361 tests passed, 137 skipped, 10 todo, 749 s. Against the same run at 4831984f (5,366
+passed, 131 skipped): one test more (the elites builder's in `lane-marks.test.ts`) and six more skipped, all
+six the stored rides of `tests/sim/boss/runner-wall-what.test.ts` (1) and
+`tests/sim/boss/skylord-block-what.test.ts` (5), each an `it.skipIf(!ofThisDataSet(...))` with its row in the
+kept list: STATED from the two files, the rides were stored over the data set before the data head 4e5452e1
+that 28978bd8 brought under. They are the boss builder's; nothing of this line touches them.
+`node tools/skips.mjs --check` exit 0. `npx tsc --noEmit -p .` exit 1 with the 75 lines of the sparse clone,
+none under src/sim, tests/sim, tests/lands or tests/tools. NOT RUN: the other lands' tests, tests/sim/enemies
+beyond the five formation files, the whole npm test, the build, the pre-push.
+
+### The Star-Turn: no rider found that makes every ride tell one (the row given to the keeper at 6:29 PM MT)
+
+Tried, MEASURED, ten rides each unless said: the rider who keeps by him with no levels: 3 of 10 tell a
+Star-Turn; the same with 30 levels: 4 of 10; a rider who stops 2 L off, no levels, Levels 6 and 7: 3 of 4.
+Each ride holds one Cross (above), so one chance. Where it was refused (LA8.6, both seeds, by the same line of
+print): at the pivot the lock, the lane, the sight and the whole shape in view all hold and the way out
+(`hasRoom`, ENEMIES-behaviours.md l.39, "Keep a way out") does not: the plan's own "if ... safe route holds"
+(l.525). So the refusals are the rule's, the field's doing, and no rider of mine drives the case in every
+ride. The test of the rides together stays as it is; the row stays owed.
+
+### The file of the fights' called Acolytes: the enemies builder's answer (his mail of 6:47 PM MT, STATED)
+
+Asked at 4:10 PM for D6 of the giant. His answer: the five parts of `src/sim/director/file.ts` stay as they
+are, but no module outside the director may import them; a file's id is the director's own count
+(`src/sim/director/index.ts`, sendFile), so a second sender would hand out a number twice. His pick: the
+fight's file is sent by the director through one door of its module, one new word of the contract, asked by
+whoever owns the seam; he builds the director's side when the lead names it. Until then the stand-in on this
+side sends no file. It waits with D6 of the giant on the boss builder's `landRuleCalled` (742e171d, after B2).
 
 ## LAND 8, PIECE 3: what each part of unit land-8 needs to be built (the lead's order of 1:51 PM MT, Dec 9, 2026, point 4)
 
@@ -117,13 +389,13 @@ keeper's mail of 4:13 PM MT, STATED).
 
 ### The three giants (each reads `built` in the register; I did not look at their pictures)
 
-- `enemy_la8_giant_brazen_eye_wheel` (Level 1). Behaviour: 12 Giant Cut-ins in the ride; Pounce Chain never said: the kept-alive rider stood 1.73 to 1.90 L away at its slot and the move's When reads "2 to 6 L". Needs: a ride that stands in its range before it is called built or not (UNKNOWN today). Data: stands.
-- `enemy_la8_giant_dawn_lancer` (Level 2). Behaviour: 7 Giant Rams (3 of them on a floor axis); Wall Breaker never said: the rider stood 2.21 to 2.29 L away and its When reads "3 L or more". Needs: the same (UNKNOWN today). Data: stands.
+- `enemy_la8_giant_brazen_eye_wheel` (Level 1). Behaviour: 12 Giant Cut-ins in the ride; Pounce Chain never said: the kept-alive rider stood 1.73 to 1.90 L away at its slot and the move's When reads "2 to 6 L". By the hand with a kiter (`giants-ride.test.ts`, MEASURED, both bed seeds): Pounce Chain IS told, first 396 and 370 ticks into the fight, the rider 5.13 and 4.04 L away. So the move is built and is told in range; the kept-alive rider stands too near to ask it (a rider's way, row O2430). Needs: nothing of the rules. Data: stands.
+- `enemy_la8_giant_dawn_lancer` (Level 2). Behaviour: 7 Giant Rams (3 of them on a floor axis); Wall Breaker never said: the rider stood 2.21 to 2.29 L away and its When reads "3 L or more". By the hand with a kiter (the same file, MEASURED): Wall Breaker IS told, first 442 and 687 ticks into the fight, the rider 5.11 L away on both seeds. Needs: nothing of the rules. Data: stands.
 - `enemy_la8_giant_marble_acolyte` (Level 4). Behaviour: Giant Hook and Warcry Rally said; 30 Acolytes called, none as a file (D6); the giant's own entry as a file is NOT BUILT (the PICK at `src/sim/enemies/formation.ts` l.50). Needs: both, after the seam where the giant's helpers are born (the boss builder's). Data: stands.
 
 ### The six bosses and the lord (each reads `stand-in`; `src/data/levels.json` says "to be drawn" of each boss)
 
-- `enemy_la8_gold_seam_titan` (Breaker; Levels 3, 6, 8, 9, 10). Behaviour: Breaker Charge, Overhead Smash, Quake Stomp; Twin Charge on the stronger fights (8, 9, 10). Needs: the Quake's four gaps on the compass points (D4: a seam in `breaker.ts`, the boss builder's, then `breaker-la8.ts`, mine). The Loose Drum was seen as a moment, not read number by number. Picture: later.
+- `enemy_la8_gold_seam_titan` (Breaker; Levels 3, 6, 8, 9, 10). Behaviour: Breaker Charge, Overhead Smash, Quake Stomp; Twin Charge on the stronger fights (8, 9, 10). The Quake's four gaps on the compass points stand since the boss builder's J 104 (D4, cured). The Loose Drum was seen as a moment, not read number by number. Picture: later.
 - `enemy_la8_arbiter_of_rays` (Marksman; 2, 5, 6, 8). Behaviour: Fan Volley of five lines 45 degrees apart on the compass bearings, Tracking Burst on bearings, Fall Back; Bolt Wall on the stronger fights (6, 8). Needs: nothing found; the sidestep and the jam were not read number by number. Picture: later.
 - `enemy_la8_smoke_chain_bearer` (Bombardier; 4, 6, 8, 10). Behaviour: Keg Lob, Fuse Roll, Powder Ring, Snag the Chain (haul-back told 54 steps; a snag cancelled the haul once); Great Barrel on the stronger fights (8, 10). Needs: the Lattice on the compass points (D5: `bombardier-la8.ts`, mine); its called Acolytes as files (D6: the seam `calls`/`called` of `bombardier.ts`, taken by its owner at 4:14 PM MT, then mine). Picture: later.
 - `enemy_la8_seraph_of_the_long_watch` (Skylord; 3, 5, 7, 9). Behaviour: Block Drop, Swoop, Rookery Call; Cross Swoop on the stronger fights (7, 9); the dive lanes turn 45 degrees each time and pass through the ring's centre. Needs: nothing found; Keep the Head was not read number by number. Picture: later.
@@ -166,10 +438,10 @@ four ride tests no longer ride a whole level. The table below is as it was hande
 
 | | What the plan says | What the ride showed (MEASURED) | The test | Who cures |
 |---|---|---|---|---|
-| D1 | `ENEMIES-behaviours.md` l.714, l.703: Level 4 teaches "Flier, War Banner", the comma is order | the director teaches "War Banner, Flier" | `first-meetings.test.ts` (1 red of 3) | the enemies builder |
+| D1 | `ENEMIES-behaviours.md` l.714, l.703: Level 4 teaches "Flier, War Banner", the comma is order | the director teaches "War Banner, Flier" | `first-meetings.test.ts` (1 red of 3; CURED by the enemies builder's 807f9be3, mark out) | the enemies builder |
 | D2 | `ENEMIES-elites.md` l.521, l.525: the Halberd-Cross strikes Heavy once; the veteran adds a Star-Turn, told and struck | Level 6, twice of twice: the Cross's strike beats name marks that no longer stand; the Star-Turn's tells name marks that never stand; it is never struck. Cause UNKNOWN | `judicator-ride.test.ts` (3 red of 4) | the elites builder |
 | D3 | boss card l.198, l.201: a junction gives a single glint; the chariot drives only on the rails | Level 7: the Rails tell said 207 times, 200 of them on steps 33563 to 33762 running while the chariot stood still on the outer rail (26 on Level 5, 6 on Level 3). Cause not verified | `chariot-rails-ride.test.ts` (2 red of 3) | me (`runner-la8.ts`), after round B |
-| D4 | boss card l.52: four gaps of 40 degrees, one on each compass point | Level 8: each of 6 Quakes is one band with the kit's one gap of 70 degrees, on no compass point; no code reads `breaker.quake.gaps` | `card-overrides-ride.test.ts` (2 red) | the boss builder (a seam), then me |
+| D4 | boss card l.52: four gaps of 40 degrees, one on each compass point | Level 8: each of 6 Quakes is one band with the kit's one gap of 70 degrees, on no compass point; no code reads `breaker.quake.gaps` | `card-overrides-ride.test.ts` (2 red; CURED by the boss builder's J 104 9a6d0eed, marks out) | the boss builder |
 | D5 | boss card l.108: the Lattice is turned to the compass points, not his facing | Level 8: the four rings lie 6, 23 and 17 degrees off the compass | `card-overrides-ride.test.ts` (1 red) | me (`bombardier-la8.ts`), after round B |
 | D6 | boss card l.117, l.219, l.220; behaviours l.517: the Acolytes these two fights call use the land's rule | Level 4: 12 called by the Bearer and 30 by the giant, the file's cue said of none (Levels 6, 8, 10 the same) | `helper-files-ride.test.ts` (2 red of 3) | the owners of the helpers' birth (a seam each), then me |
 
@@ -215,4 +487,6 @@ levels were ridden two and three side by side.
   row's whole answer, and no code changes for it. The reason: they showed each state as the built page drew
   it and no fault was found in them; the one state not reached by a hand-set tape (a chest of source war)
   stays named as not reached.
+  OVERTAKEN (the lead, 10:32 PM MT, Dec 9): "YES, your pick, the five sheets of Dec 6 are overtaken and closed;
+  AND I TURN IT": the proof on the built page, the first section of this record.
 - My two flash picks ride as working picks until the lead rules them (his word of Dec 8).

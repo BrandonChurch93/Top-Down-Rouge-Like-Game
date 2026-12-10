@@ -1,0 +1,362 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_sharp.py",
+ "tree": "5c3ea6fbf768a99b93a6acb02151683950e2c416",
+ "the_stills_tree": "5c3ea6fbf768a99b93a6acb02151683950e2c416",
+ "main": "main d84a114e (T57, Dec 7, 2:13 PM MT)",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+ "the_steps": {
+  "mild": {
+   "folder": "out/work/floors/sharp-mild",
+   "pack": "out/work/floors/sharp-mild-pack",
+   "files": [
+    "base.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_sharp.py mild <folder>",
+   "part": "floor-la1",
+   "offer": "base, sharpened by script",
+   "step": "mild",
+   "blur_px": 1.2,
+   "times": 0.9,
+   "take": "none: the tile in use, by script",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_sha256": "f4cc17210bb56852687cec75edfd58fcebdf2a417551f2465b37321692faf595",
+   "base_bytes": 2377843,
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "base_in_use_bytes": 2033600,
+   "px_that_differ_from_the_tile_in_use": 1098568,
+   "px_of_the_tile": 1196836,
+   "fine_step": {
+    "in_use": 6.062,
+    "offered": 9.557
+   },
+   "mean_rgb": {
+    "in_use": [
+     130.4,
+     124.5,
+     40.7
+    ],
+    "offered": [
+     130.4,
+     124.5,
+     40.7
+    ]
+   },
+   "px_at_the_ends_of_the_scale": {
+    "in_use": 37,
+    "offered": 1697
+   },
+   "repeats_by_itself": true,
+   "frames_added": 0
+  },
+  "stronger": {
+   "folder": "out/work/floors/sharp-stronger",
+   "pack": "out/work/floors/sharp-stronger-pack",
+   "files": [
+    "base.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_sharp.py stronger <folder>",
+   "part": "floor-la1",
+   "offer": "base, sharpened by script",
+   "step": "stronger",
+   "blur_px": 1.2,
+   "times": 1.6,
+   "take": "none: the tile in use, by script",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_sha256": "4770259cfb6e5e547dcb7db26b89a07a564bb9a728dbf07c54bf5ff44acd3e35",
+   "base_bytes": 2557535,
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "base_in_use_bytes": 2033600,
+   "px_that_differ_from_the_tile_in_use": 1141692,
+   "px_of_the_tile": 1196836,
+   "fine_step": {
+    "in_use": 6.062,
+    "offered": 12.35
+   },
+   "mean_rgb": {
+    "in_use": [
+     130.4,
+     124.5,
+     40.7
+    ],
+    "offered": [
+     130.4,
+     124.5,
+     40.7
+    ]
+   },
+   "px_at_the_ends_of_the_scale": {
+    "in_use": 37,
+    "offered": 8347
+   },
+   "repeats_by_itself": true,
+   "frames_added": 0
+  }
+ },
+ "the_tile_px": [
+  1094,
+  1094
+ ],
+ "nothing_packed_no_file_of_the_game": true,
+ "windows": {
+  "ipad": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -4.322903732061257,
+    "w": 15.588457268119896,
+    "h": 11.691342951089922
+   },
+   "px_a_L": 131.38,
+   "the_tiles_side_L": 8.327036999999999,
+   "the_tiles_side_on_the_window_px": 1094.0,
+   "one_px_of_the_tile_is_drawn_over_px_of_the_window": 1.0,
+   "the_knight_on_the_still_px": [
+    1024.0,
+    836.7
+   ],
+   "px_of_the_window": 3145728,
+   "px_that_differ": {
+    "today and mild": 2703514,
+    "today and stronger": 2797323,
+    "mild and stronger": 2646047
+   },
+   "px_equal_in_all_three": 329564,
+   "the_still_with_no_picture_laid_sha256_in_all_three_runs": "eebbcd849c16d18237dc6d63a0ea3d41a07ef53d93c8e690048eb294be090053",
+   "the_box_of_the_plainest_grass": [
+    26,
+    702,
+    312,
+    892
+   ],
+   "the_tiles_place_on_the_still_px": [
+    0.0,
+    4.375
+   ],
+   "read_back": {
+    "today": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 1.07,
+      "mild": 4.6,
+      "stronger": 7.35
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 5.22
+    },
+    "mild": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 4.52,
+      "mild": 1.12,
+      "stronger": 3.85
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 8.17
+    },
+    "stronger": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 7.23,
+      "mild": 3.77,
+      "stronger": 1.16
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 10.51
+    }
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/sharp-today/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "0868991d3671fb4ab2ae640566efbedd64f77043bd13ec61117715f751fd8fb6"
+    },
+    "mild": {
+     "file": "out/work/floors/sharp-mild-stills/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "cb66176a5183447fa8240e2a9d4b1f3872e90e6ae7ce3ee43bcbc14a8a5469fa"
+    },
+    "stronger": {
+     "file": "out/work/floors/sharp-stronger-stills/courtyard-ipad-at-data-through-the-door.png",
+     "sha256": "0e74e79b5d5ee7f00c4ba12155e4e683b9a0f70eed829c8685befbf063c18ba2"
+    }
+   },
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     0,
+     182,
+     286,
+     372
+    ],
+    "shares_paving_earth_grass_today": [
+     0.171,
+     0.162,
+     0.668
+    ],
+    "mean_step_between_neighbours": {
+     "today": 8.84,
+     "mild": 10.74,
+     "stronger": 12.26
+    }
+   }
+  },
+  "phoneUpright": {
+   "tick": 59,
+   "clock_s": 0.98,
+   "the_view": {
+    "x": 0,
+    "y": -3.258931153670189,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "px_a_L": 128.59,
+   "the_tiles_side_L": 8.327036999999999,
+   "the_tiles_side_on_the_window_px": 1070.8,
+   "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.979,
+   "the_knight_on_the_still_px": [
+    589.5,
+    1208.4
+   ],
+   "px_of_the_window": 3013524,
+   "px_that_differ": {
+    "today and mild": 2600734,
+    "today and stronger": 2692055,
+    "mild and stronger": 2544861
+   },
+   "px_equal_in_all_three": 302691,
+   "the_still_with_no_picture_laid_sha256_in_all_three_runs": "0e0e140e4cf601dd38570dad54b4f84c5c71f735dd509d309ca49cc88a7b3fc1",
+   "the_box_of_the_plainest_grass": [
+    624,
+    2158,
+    910,
+    2348
+   ],
+   "the_tiles_place_on_the_still_px": [
+    0.0,
+    4.25
+   ],
+   "read_back": {
+    "today": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 0.27,
+      "mild": 3.6,
+      "stronger": 6.33
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 4.63
+    },
+    "mild": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 3.59,
+      "mild": 0.39,
+      "stronger": 2.83
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 7.4
+    },
+    "stronger": {
+     "far_from_each_tile_laid_there_of_255": {
+      "today": 6.3,
+      "mild": 2.82,
+      "stronger": 0.49
+     },
+     "mean_step_between_neighbours_in_the_grass_box": 9.61
+    }
+   },
+   "stills": {
+    "today": {
+     "file": "out/work/floors/sharp-today/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "b8defc9a690c395b39ad7fdf02c7cd4d6d54f1ba60962f23ce1c47a1c0b43e55"
+    },
+    "mild": {
+     "file": "out/work/floors/sharp-mild-stills/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "f98f05e92a1f80034bdc3f4740ace9bb5188f5c511e66956baa7f8ff15645157"
+    },
+    "stronger": {
+     "file": "out/work/floors/sharp-stronger-stills/courtyard-phoneUpright-at-data-through-the-door.png",
+     "sha256": "a4bee652a5e4b266f827a20875a71ef1dcfd910cd48dcc36b5195ee69d027a2b"
+    }
+   },
+   "the_box_of_the_wear_and_the_paving": {
+    "box": [
+     416,
+     52,
+     702,
+     242
+    ],
+    "shares_paving_earth_grass_today": [
+     0.175,
+     0.644,
+     0.18
+    ],
+    "mean_step_between_neighbours": {
+     "today": 5.46,
+     "mild": 6.15,
+     "stronger": 6.76
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The grass sharpened by script, today beside a mild step and one step stronger, LA1.3, at the closer start at true size, page 1 of 2, the iPad, main d84a114e (T57, Dec 7, 2:13 PM MT) - 2244x3174.jpg",
+   "bytes": 2337328,
+   "quality": 92,
+   "size": [
+    2244,
+    3174
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The grass sharpened by script, today beside a mild step and one step stronger, LA1.3, at the closer start at true size, page 2 of 2, the upright phone, main d84a114e (T57, Dec 7, 2:13 PM MT) - 2244x3222.jpg",
+   "bytes": 2313153,
+   "quality": 92,
+   "size": [
+    2244,
+    3222
+   ]
+  }
+ ],
+ "fault": "(1) TODAY, BLURRY WHERE IT SHOULD BE SHARP (the fault of row O1842, both windows, seen at true size): the grass is a soft haze of green under a knight, slabs and flowers drawn hard; the ground looks out of focus beside what stands on it. (2) THE MILD STEP IS HALF A CURE (blurry where it should be sharp): the blades now read as blades, but the worn earth is other files (the five pieces of wear), not sharpened, so its brown patches stay smooth and their borders cloudy beside the crisper grass, and the small tan glimpses inside the tile hold little fine detail to raise; the pillar's and the stones' soft shadows are as before. (3) ONE STEP STRONGER MAKES NOISE (one thing reads as another): the pale seeds and blade tips turn into bright flecks with a dark rim round them (at 300 percent the pale V in the lower left gets a hard white core); at true size the grass glitters like grit and begins to take the eye from the knight; the grass is then harder than the slabs' worn rims, so the order of sharpness turns over. (4) NO NEW DETAIL (does not match the approved picture): the script raises what the take holds and paints nothing; the blades get darker rims, not finer strokes. The approved land painting's grass is made of small separate strokes; neither step is that. (5) THE SHEET'S OWN CUTS: the box of \"plainest grass\" on the iPad holds a tuft of flowers (the script takes the greenest box, not the emptiest); the iPad's panel of the wear and the paving cuts a pillar at its left edge; both pages show one place and one tick, no enemy, no mark. (6) NOT SHOWN, NOT LOOKED FOR: a ride in motion and the whole view (view 1), where the tile is drawn at three quarters of its px and a sharpened tile may shimmer as the view moves (flicker or pop: UNKNOWN); the computer and the sideways phone; any level but LA1.3; land 2's ground, not sharpened. On the upright phone the tile is drawn a little under its own px (0.979), so each step is softened a little there. (7) THE STILLS ARE DRAWN BY SOFTWARE (SwiftShader) and the page is a JPEG of quality 92; a device's screen is finer to the eye than this page at 100 percent on a monitor, so both steps will read milder in the hand than here.",
+ "seen": "TODAY the grass is soft and the knight sits on it like a cut-out. THE MILD STEP: the blades and tufts read, the field stays calm and one green, the knight still leads the eye; the earth patches stay soft. ONE STEP STRONGER: crisper again, but pale flecks and dark rims show and the field grows busy. MY PICK, for the lead's word: THE MILD STEP, if either; the stronger buys its crispness with glitter. THE COST, MEASURED ON THE TILE'S FILE ALONE: the px and the picture memory are the same to the byte (1094 by 1094, RGB), no frame is added; the tile's own PNG grows (2,033,600 B today; 2,377,843 B mild; 2,557,535 B stronger), so the pack's file would grow by about as much: the pack was not kept and its file not measured. Nothing is packed and nothing is in the game.",
+ "the_panels_cuts": {
+  "ipad": {
+   "about_the_knight": [
+    664,
+    465,
+    1384,
+    1065
+   ],
+   "the_wear_and_the_paving": [
+    0,
+    87,
+    720,
+    467
+   ],
+   "the_grass_at_300_percent": [
+    49,
+    722,
+    289,
+    872
+   ]
+  },
+  "phoneUpright": {
+   "about_the_knight": [
+    230,
+    836,
+    950,
+    1436
+   ],
+   "the_wear_and_the_paving": [
+    199,
+    0,
+    919,
+    380
+   ],
+   "the_grass_at_300_percent": [
+    647,
+    2178,
+    887,
+    2328
+   ]
+  }
+ }
+}

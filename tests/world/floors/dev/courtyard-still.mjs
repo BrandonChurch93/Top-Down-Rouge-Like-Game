@@ -67,6 +67,12 @@
 //                    pngNoSlabs): the same state drawn as the bare field (-bare) and as the bare field with the
 //                    paving's slabs left out, its worn earth kept (-earth): the px in which the two differ are the
 //                    slabs' own, as drawn. Then the whole once more, which must be the still to the byte.
+//   --motion 6       THE GROUND WHILE THE VIEW MOVES (courtyard-ride.ts, rideOn; the lead's word of Dec 9, 2026,
+//                    4:37 PM MT): after the still, the knight rides ON toward the same pillars, and after EACH step
+//                    of the rules the state is drawn through the same door as the bare field (-motion-<k>-bare: no
+//                    enemy, no solid; the knight stays), as many steps as named. FACTS names each step's tick, the
+//                    knight's place and the view, from which assets-src/floor-la1/proof_motion.py reads how far the
+//                    ground moved between two stills. Nothing is drawn again after them: the run has moved on.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
@@ -103,6 +109,9 @@ const onWay = ON !== null ? JSON.parse(readFileSync(at('tests/world/floors/dev/c
 const AT = (!a.crowd && typeof a.view === 'string' ? `-at-${a.view}` : '') + (BESIDE !== null ? '-beside' : '') + (ON !== null ? `-${ON}-on-shadow` : '');
 /** --mark: the wide ring before it is the crowd's closer way's, for the window. */
 const markFirst = MARK !== null || ON === 'foe' ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd-closer.json'), 'utf8')) : null;
+/** --motion N: stills at N steps of the rules one after the other while the knight rides on (the tool's own count; no number of the game). */
+const MOTION = typeof a.motion === 'string' ? Number(a.motion) : 0;
+if (!Number.isInteger(MOTION) || MOTION < 0) { console.error(`courtyard still: --motion is a whole count of steps, not "${a.motion}"`); process.exit(1); }
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
@@ -358,13 +367,31 @@ try {
       if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after the paving's own px is not the still (${again} against ${whole})`); }
       else console.log(`courtyard still: ${name}: the whole drawn again after the paving's own px is the still to the byte`);
     }
+    // The ground while the view moves: the knight rides on, and each step of the rules is drawn through the same door.
+    if (MOTION > 0) {
+      let last = got;
+      const tile = await page.evaluate(() => window.courtyardDev.tileL());
+      for (let k = 1; k <= MOTION; k++) {
+        const step = await page.evaluate(([ids]) => window.courtyardDev.rideOn(ids, 1), [toward]);
+        if (step.end !== 'steps' || step.tick !== last.tick + 1) { failed = true; console.error(`courtyard still: ${name}: the ride on made no single step (${step.end}, tick ${last.tick} to ${step.tick})`); break; }
+        // The bare field alone (no enemy, no solid; the knight stays): the ground is what is asked of, and the disk is short.
+        for (const part of ['bare']) {
+          const bytes = pngBytes(await page.evaluate(([p, id]) => window.courtyardDev.pngOf(0.5, p, id), [part, toward[0]]));
+          const file = `${OUT}/courtyard-${name}${AT}-motion-${k}-${part}.png`;
+          writeFileSync(at(file), bytes);
+          facts.push({ file, window: name, width, height, seed, level: started.level, tick: step.tick, clockS: step.clockS, bodies: step.enemies, rider: { x: step.x, y: step.y }, view: step.view, zoom: started.view.zoom, tileL: tile, kind: `the ground while the view moves: step ${k} of ${MOTION}, the bare field`, step: k, sha256: createHash('sha256').update(bytes).digest('hex') });
+        }
+        console.log(`courtyard still: ${name}: step ${k} of ${MOTION}, tick ${step.tick}: the knight at ${step.x.toFixed(4)}, ${step.y.toFixed(4)}; the view at ${step.view.x.toFixed(4)}, ${step.view.y.toFixed(4)} (moved ${(step.view.x - last.view.x).toFixed(4)}, ${(step.view.y - last.view.y).toFixed(4)} L)`);
+        last = step;
+      }
+    }
     console.log(`courtyard still: ${name}: pillars of the plan ${after.pillars.length}, of them in the field's window ${after.pillars.filter((p) => p.inField).length}; the door ${JSON.stringify(door)}`);
     if (errors.length) { failed = true; console.error(`courtyard still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     console.log(`courtyard still: ${name}: requests to another site: ${outside.length}`);
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} ${BESIDE !== null ? `--beside ${BESIDE}` : `--share ${share}`} --seconds ${seconds}${typeof a.view === 'string' && !a.paving ? ` --view ${a.view}` : ''}${MARK !== null ? ` --mark ${MARK}` : ''}${ON !== null ? ` --on-shadow ${ON}` : ''}${typeof a.shadow === 'string' ? ` --shadow ${a.shadow}` : ''}`}${a.paving ? `${typeof a.view === 'string' ? ` --view ${a.view}` : ''} --paving` : ''}${offer !== null ? ` --offer ${offer}` : ''}${KEPT ? ' --packed' : ''}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${wayAll ? (CLOSER ? '--crowd closer' : '--crowd') : `--toward ${toward.join(',')} ${BESIDE !== null ? `--beside ${BESIDE}` : `--share ${share}`} --seconds ${seconds}${typeof a.view === 'string' && !a.paving ? ` --view ${a.view}` : ''}${MARK !== null ? ` --mark ${MARK}` : ''}${ON !== null ? ` --on-shadow ${ON}` : ''}${typeof a.shadow === 'string' ? ` --shadow ${a.shadow}` : ''}`}${a.paving ? `${typeof a.view === 'string' ? ` --view ${a.view}` : ''} --paving` : ''}${MOTION > 0 ? ` --motion ${MOTION}` : ''}${offer !== null ? ` --offer ${offer}` : ''}${KEPT ? ' --packed' : ''}`, way: wayAll, offer: offered, packed: KEPT ? 'the packs of the run before' : 'packed by this run', browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;

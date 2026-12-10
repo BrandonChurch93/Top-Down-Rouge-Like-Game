@@ -14,6 +14,10 @@
 // to him, as he told it): the Stormward Snares say `bolt` on a bolt's circle, which the scene would else
 // draw as a snare's. The sentence and the README name it; that the weapon says it is held by the weapons'
 // own tests/sim/weapons/shape_what.test.ts, which comes with his sha and is not under this head.
+// A FOURTH WORD (the weapons' builder's mail of Dec 9, 2026, 9:03 PM MT, by the lead's fx26 and fx29 to him, as
+// he told it): the Wild Hunt says `mark` on the circle of a mark on a marked body, a picture that hits nothing.
+// The sentence and the README name it; that the weapon says it is held by the weapons' own
+// tests/sim/weapons/the_wild_hunt_mark.test.ts, which comes with his 14e03ea5 and is not under this head.
 // No number of the game is typed: the one length is a setting of the plan, the id is a count of this file.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,6 +40,8 @@ const NONE = 0;
 const WORDS = ['ice', 'fire'] as const;
 /** The word the Stormward Snares say on a bolt's circle (the lead's yes wb28 of Dec 9, 2026, 3:52 PM MT to the weapons' builder, as he told it at 5:17 PM MT). */
 const BOLT = 'bolt';
+/** The word the Wild Hunt says on the circle of a mark on a marked body (the weapons' builder's mail of Dec 9, 2026, 9:03 PM MT, his 14e03ea5; by the lead's fx26 and fx29 to him, as he told it). */
+const MARK = 'mark';
 /** The painter's line for kit/REQUESTS.md, word for word from his mail of Dec 9, 2026, 2:34 PM MT. */
 const PAINTERS_LINE = 'Q7 asks: a word on a weapon\'s shape for which of its shapes it is where a weapon lays two of one kind (WeaponShape.what?: string, said by the weapon: the Frostfire Maelstrom says `ice` and `fire`; absent on every other shape; no rule reads it), carried by the scene as it is to the item\'s `what` on kind shape.';
 
@@ -157,6 +163,28 @@ describe('WeaponShape.what: which of its shapes a weapon\'s shape is', () => {
     expect(lines.length, words).toBe(ONE);
     expect(said, words).toContain(words);
     expect(said, words).toContain(`BALANCE-weapons.md l.${lines[NONE]}`);
+  });
+
+  it('the sentence over WeaponShape says the Wild Hunt\'s word on the circle of a mark, a picture that hits nothing, with the plan\'s line of the mark', () => {
+    const said = sentenceOver('src/sim/contract/types.ts', 'export interface WeaponShape {');
+    for (const words of [`the Wild Hunt says ${MARK} on the circle of a mark on a marked body and nothing on a falcon's or an arrow's`, 'the circle is a picture and hits nothing', 'Absent on every other shape']) expect(said, words).toContain(words);
+    const plan = fs.readFileSync(path.join(ROOT, 'game-plan/BALANCE-weapons.md'), 'utf8').split('\n');
+    const words = 'A falcon dive marks its target';
+    const lines = plan.map((row, i) => (row.includes(words) ? i + ONE : NONE)).filter((line) => line > NONE);
+    expect(lines.length, words).toBe(ONE);
+    expect(said, words).toContain(words);
+    expect(said, words).toContain(`BALANCE-weapons.md l.${lines[NONE]}`);
+    const order = [`the Stormward Snares say ${BOLT}`, `the Wild Hunt says ${MARK}`, 'Absent on every other shape'].map((bound) => said.indexOf(bound));
+    expect(order).toEqual([...order].sort((p, q) => p - q));
+  });
+
+  it('the README names the Wild Hunt\'s word beside the others, and the weapon\'s file that says it', () => {
+    const readme = fs.readFileSync(path.join(ROOT, 'src/sim/contract/README.md'), 'utf8');
+    const from = readme.indexOf('### Which of its shapes a weapon\'s shape is: `WeaponShape.what`');
+    expect(from, 'the section of the word in the README').toBeGreaterThan(-ONE);
+    const next = readme.indexOf('\n### ', from + ONE);
+    const section = readme.slice(from, next < NONE ? undefined : next).replace(/`/g, '');
+    for (const words of [`the Wild Hunt says ${MARK} on the circle of a mark on a marked body`, 'src/sim/weapons/the_wild_hunt.ts']) expect(section, words).toContain(words);
   });
 
   it('the README names the Snares\' word beside the Maelstrom\'s two, and the weapon\'s file that says it', () => {
