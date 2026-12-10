@@ -3,6 +3,27 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## JOURNAL: the sled's heading (the rider and field's builder's red in boss-cards-ride-2); branch agent/la5-heading over the shards head 89fbdf36
+
+- 3:32 PM MT, Dec 10, 2026 (clock read by the shell), after a turn the platform ended about 3:30 PM MT. READ OFF
+  THE TREE AND THE LOGS of /tmp/scratch/caltrop.
+  THE RED, MEASURED on his join f3fb1df8 alone: boss-cards-ride-2, the Ice-Caltrop Toss, one ring 75 degrees
+  off the sled's heading. READ: after its Ram the Sled-Robber stood open from tick 31600 to 31689. The Toss
+  began at 31690. The ring was laid behind the way the sled stood. On that same tick the sled stepped off
+  another way. My watch read the heading from that step. A PIN OF MINE, not the boss.
+  THE CURE, tests alone: tests/lands/la5/boss-cards.ts `headingAt` reads the last stride before the tick, a
+  stand looked through. NEW tests/lands/la5/sled-heading.test.ts, six tests on made fights. RED FIRST
+  (c9e6dc03): 3 failed, 3 passed. On the cure (6f14136e): 6 passed.
+  MEASURED on 6f14136e, my head alone: tests/lands/la5 with tests/tools/skips.test.ts, 17 files passed; 402
+  passed, 2 expected fail, 0 failed. skips --check exit 0. tsc clean outside tests/world/effects.
+  MEASURED on his f3fb1df8 with the cure laid on by hand (not committed): boss-cards-ride-2 and
+  sled-heading, 75 passed, 0 failed.
+  MEASURED on a scratch join, never pushed (this head and his f3fb1df8): tests/lands/la5 with skips.test.ts:
+  2 files FAILED, 15 passed; 4 tests FAILED, 398 passed, 2 expected fail. The four: elite-cards.test.ts, the
+  Caller's band and the return; tests/tools/skips.test.ts, two. UNKNOWN yet for each: a pin, a fault, or a
+  matter of the join. NEXT: read the four.
+  DISK: 5680 MB free.
+
 ## THE SHARDS OF A CARRIER THAT DIES INSIDE THEIR WARNING (the lead's ld5zc): handed in; branch agent/shards-death over agent/lords-named c1248b72
 
 Written 3:07 PM MT, Dec 10, 2026 (clock read by the shell). The journal below holds the pieces. This is the close.
