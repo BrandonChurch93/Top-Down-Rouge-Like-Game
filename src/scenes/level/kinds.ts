@@ -1830,13 +1830,12 @@ export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
  */
 export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
 /**
- * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
- * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
- * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
- * comparison of a list whose type cannot hold the word (TS2367). The narrow type comes back when that test
- * no longer names it.
+ * The list as other parts read it, typed by its own words (RingLook). It stood widened to plain words while
+ * the effects' painter's test compared each word of it with `riderHit` (strict tsc refuses the comparison
+ * of a list whose type cannot hold the word, TS2367); that test names the word no more
+ * (tests/world/effects/rings.test.ts), so the narrow type is back.
  */
-export const RING_LOOKS: readonly string[] = RING_LOOK_WORDS;
+export const RING_LOOKS: readonly RingLook[] = RING_LOOK_WORDS;
 
 /**
  * The look, on the kind `ring`, of the gold cue of an elite going off at a boss's warning (kit/REQUESTS.md
