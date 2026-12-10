@@ -33,6 +33,15 @@ function boggart(strong = false, land = LAND, rider = false): BossFixture {
   throw new Error(`land ${land} has no ${strong ? 'stronger' : 'plain'} Breaker`);
 }
 
+/**
+ * Two lengths are one length: no farther apart than NEAR. (Not `toBeCloseTo(want, NEAR)`: its second word is a
+ * count of digits, and NEAR, a length, read as one let two lengths half an L apart pass. Row O2712: found by
+ * the Land 8 builder, Dec 10, 2026, who mended the like in tests/sim/boss/breaker-la8.test.ts.)
+ */
+function sameLength(got: number, want: number): void {
+  expect(Math.abs(got - want), `the length ${got} against ${want}: how far apart`).toBeLessThanOrEqual(NEAR);
+}
+
 function s(f: BossFixture) {
   return standingStoneOwn(f.state.boss!);
 }
@@ -229,8 +238,8 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(Math.hypot(mark.x - ring.x, mark.y - ring.y) + half(f)).toBeGreaterThan(ring.r);
     untilPhase(f, 'strike', 'smash');
     const st = stone(f).shape;
-    expect(Math.hypot(st.x - ring.x, st.y - ring.y) + half(f)).toBeCloseTo(ring.r, NEAR);
-    expect(st.y).toBeCloseTo(ring.y, NEAR);
+    sameLength(Math.hypot(st.x - ring.x, st.y - ring.y) + half(f), ring.r);
+    sameLength(st.y, ring.y);
   });
 
   it('a knight who stands where it is driven in passes it until he is clear of it', () => {
@@ -281,8 +290,8 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     }, 'the Charge\'s recovery');
     const b = stone(f);
     expect(b.shape.kind).toBe('circle');
-    expect(b.shape.x).toBeCloseTo(end.x1, NEAR);
-    expect(b.shape.y).toBeCloseTo(end.y1, NEAR);
+    sameLength(b.shape.x, end.x1);
+    sameLength(b.shape.y, end.y1);
     expect(b.shape.r).toBe(half(f));
     // The Boggart's front is at the lane's end: its body is in the stone, and it passes its own stone.
     const body = bossBody(f);
@@ -367,13 +376,13 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     const body = bossBody(f);
     // The lane is told up to where the Boggart's body meets the stone.
     expect(own(f).lane).toBeLessThan(open.lane);
-    expect(own(f).lane).toBeCloseTo(st.x - half(f) - body.radius - body.pos.x, NEAR);
+    sameLength(own(f).lane, st.x - half(f) - body.radius - body.pos.x);
     expect(own(f).toWall).toBe(false);
     until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike' || own(f).run === 1, 'the end of the first run');
     // No Wall Stun: the first run ended and the Twin goes on.
     expect(own(f).phase).not.toBe('wallStun');
     expect(f.state.boss!.open).toBe(false);
-    expect(solidGap(st, body.pos.x, body.pos.y, body.radius)).toBeCloseTo(0, NEAR);
+    sameLength(solidGap(st, body.pos.x, body.pos.y, body.radius), 0);
     expect(stone(f).shape).toEqual(st);
   });
 
@@ -389,12 +398,12 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     expect(own(f).run).toBe(1);
     expect(own(f).phase).toBe('tell');
     const stop = { ...body.pos };
-    expect(solidGap(st, stop.x, stop.y, body.radius)).toBeCloseTo(0, NEAR);
+    sameLength(solidGap(st, stop.x, stop.y, body.radius), 0);
     const mark = laneOf(hazard(f));
     // From the Boggart's front where it stopped, along its aim at him.
     const aim = Math.atan2(f.state.rider.pos.y - stop.y, f.state.rider.pos.x - stop.x);
-    expect(mark.x0).toBeCloseTo(stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);
-    expect(mark.y0).toBeCloseTo(stop.y + Math.sin(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);
+    sameLength(mark.x0, stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'));
+    sameLength(mark.y0, stop.y + Math.sin(aim) * f.data.number('enemy_boss_hurt_radius_L'));
   });
 });
 
