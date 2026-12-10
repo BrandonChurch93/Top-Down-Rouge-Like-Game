@@ -11,6 +11,8 @@ import { MARCH_CARD, PACK, installEffects, pennantFacts } from '../../../src/wor
 import { BONE } from '../../../src/world/effects/banner';
 import { PENNANT, PENNANT_CLOTH, PENNANT_STAFF, RALLIED_LOOK, STATUS_KIND, iconSizeL, pulseOf, rallyPennant } from '../../../src/world/effects/status';
 import type { PennantFacts } from '../../../src/world/effects/status';
+import { paintNumbers } from '../../../src/world/marks/numbers';
+import { widths } from '../../../src/world/marks/paint';
 
 type Part = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
 
@@ -208,6 +210,32 @@ describe('the cloth carries the mark', () => {
     expect(staff(parts).sy).toBeCloseTo(size * 0.675, 9);
     expect(bodies(parts)[0]!.sx + cloths(parts)[0]!.sx).toBeCloseTo(size * 0.6, 9);
     expect(bodies(parts)[0]!.sy).toBeCloseTo(size * 0.6 * 0.6, 9);
+  });
+  // O2505 (the keeper's row of Dec 9, 2026, 10:17 PM MT; my own fault 4 of FX36's sheet, `assets-src/fx-banner/pennant_cure_faults.txt`:
+  // "small dark barbs at the tails' points"). THE CAUSE: each tail's cloth was its outline shrunk toward the foot, so past the cloth's point
+  // the outline ran on by the whole mitre of its sharp point: 3.5 dark edges of the cloth on the upper tail, 2.1 on the lower, all graphite.
+  it('O2505, no dark barb at a tail\'s point: the outline\'s point stands PENNANT.tip of the cloth\'s dark edge past the cloth\'s point and no farther, on both tails, at rest and at the swing\'s ends; the cloth\'s foot is as wide as it was', () => {
+    expect((PENNANT as Record<string, number>)['tip']).toBe(1);
+    const tip = (PENNANT as Record<string, number>)['tip']!;
+    const end = (p: Part, way: 1 | -1): { x: number; y: number } => ({ x: p.x + (way * Math.cos(p.rot) * p.sx) / 2, y: p.y + (way * Math.sin(p.rot) * p.sx) / 2 });
+    for (const { pointL } of SIZES) {
+      const edge = widths(paintNumbers(undefined, undefined), pointL, false, undefined).dark * PENNANT.clothEdge;
+      for (const now of [0, REAL.beatTicks / 4, (REAL.beatTicks * 3) / 4]) {
+        const [o1, o2, i1, i2] = cloths(run({}, now, pointL, REAL));
+        for (const [o, i] of [[o1!, i1!], [o2!, i2!]] as const) {
+          // the same foot, the same way
+          expect(i.rot).toBe(o.rot);
+          expect(Math.hypot(end(i, -1).x - end(o, -1).x, end(i, -1).y - end(o, -1).y)).toBeLessThan(1e-9);
+          // the point: one edge of graphite past the cloth's, as along its sides, where the mitre was longer
+          const mitre = (2 * edge * Math.hypot(o.sx, o.sy / 2)) / o.sy;
+          expect(mitre).toBeGreaterThan(edge * tip);
+          expect(Math.hypot(end(i, 1).x - end(o, 1).x, end(i, 1).y - end(o, 1).y)).toBeCloseTo(edge * tip, 9);
+          // the foot as it was: its two free sides in by the edge
+          expect(i.sy).toBeCloseTo(o.sy - (2 * edge * Math.hypot(o.sx, o.sy / 2)) / o.sx, 9);
+          expect(i.sy).toBeGreaterThan(0);
+        }
+      }
+    }
   });
 });
 
