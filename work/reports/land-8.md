@@ -2,6 +2,45 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## D8 (FOUND, A FAILING TEST, NOT CURED): THE MARKS OF THE GIANT'S CALL STAND EMPTY AFTER THE BIRTH. PICK (2) RULED. THE DOOR'S YES
+
+Written Dec 10, 2026, 8:04 AM MT (clock read).
+
+- THE RULING ON PICK (2) (the lead's ld8y of 7:54 AM MT, STATED): pick (2) of `src/sim/enemies/formation.ts`
+  (`called`: the first of a file enters on its mark, the others leave theirs for their places behind it)
+  STANDS, and the six marks of the tell stand. ONE TERM: "from the step of the birth on a mark is drawn only
+  where a body stands on it or enters by it; the marks of the followers that left for their places behind
+  their first end at the birth step, so that no empty mark stands and promises an entry."
+- AS BUILT (MEASURED 8:00:19 to 8:00:26 AM MT, alone, by a scratch test under `tests/lands/la8/`, removed
+  after; the fight of the Giant Marble Acolyte of LA8.4 ridden on the real loop by the hand of
+  `tests/lands/la8/hand.ts` on both bed seeds; what the ride is handed is said in that file: the fights
+  before written down as done, the wave clock one tick before the fight's mark, the knight's levels): on the
+  step six Acolytes are born the fight tells six marks; no body touches four of them on seed 20261202 and
+  three on seed 20261203; the key stands 30 steps on from the birth (the card's Strike, ENEMIES-bosses.md
+  l.630) with those marks in it. That is not "within a few steps of the birth".
+- WHERE IT IS (STATED, read): the key is the frame's, `src/sim/boss/index.ts`: written whole at the tell
+  (l.2885), kept through the call's hazard by `keepMarks` (l.4330), the helpers born in `callHelpers`
+  (l.3153) at the tell's end, the rule told after the last is born (l.3174). No line of mine writes or
+  draws a mark. The cure is the boss builder's to choose (rule 24); the scene reads the key.
+- UNKNOWN: why, on seed 20261202, four marks are untouched where five of the six born carry a file's word (a
+  body in no file touches no mark either); I did not look into the frame's placing.
+- THE TEST: `tests/lands/la8/called-marks-ride.test.ts`, new: two plain tests (the call is told by its
+  marks, Acolytes are born, some stand off every mark) and EXPECTED FAIL D8 on both seeds (on the step of the
+  birth no mark is told that no body of the call stands on), with its row in `tests/tools/skips.list.ts`
+  (owner: the boss builder; lifts: the keeper's row, asked). PICK in the test: the weakest reading of the
+  term, the step of the birth alone; the steps after are not held.
+- MEASURED, each alone: the expected fail read with its mark off, 2 failed for the reason named (4 and 3
+  marks told empty), the mark set back; `npx tsc --noEmit` 8:03:34 to 8:03:53 AM MT, 105 lines, none outside
+  `tests/world/effects`; the new file with `tests/tools/skips`, `picks`, `picks-unnamed`, `tests/data/picks`,
+  `tests/no-clock`, `tests/engine-math`: 7 files, 85 passed and 2 expected fail; `node tools/skips.mjs
+  --check` PASS, 149 rows.
+- NOT RUN: the whole `npm test`; a build; any stored ride. `src/data/MANIFEST.json`, the stored rides and
+  every source file do not move. Free disk 5046 MB.
+- THE DOOR (O2391): the enemies' builder's YES came at 7:58 AM MT (STATED by him: on the lines as my mail
+  named them, the files not read by him yet; a thing to mend would come as one line and does not hold the
+  hand-in).
+- THE ONE NOT HELD of piece 2 (l.318 of formation.ts) is named to the keeper as a row (7:57 AM MT), by ld8y.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
 
 Written Dec 10, 2026, 7:48 AM MT (clock read). No line of a source file is changed in this piece: each mutant was
