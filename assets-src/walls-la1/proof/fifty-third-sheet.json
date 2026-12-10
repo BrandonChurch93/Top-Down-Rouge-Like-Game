@@ -1,0 +1,721 @@
+{
+ "made": "python3 assets-src/walls-la1/proof53.py",
+ "tree": "680897a8fa7f21bf758972d56847194871d0752f",
+ "the_stills_tree": "680897a8fa7f21bf758972d56847194871d0752f",
+ "main": "817cc4b7e9933ebde92fd85ac76a8306f95982e7",
+ "windows": {
+  "wide": {
+   "replay": "la1-6-all-seed-20261202-wide.json",
+   "replay_sha256": "46ce0aad45af0a33053ebc8cd38fff65a8c0b4b75eccc9883bec3ad00e82004f",
+   "rider": "all",
+   "seed": 20261202,
+   "cap_row": "computer",
+   "data": "1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7",
+   "steps": 42624,
+   "end": {
+    "route": "clear",
+    "tick": 41293,
+    "bankedGold": 1284,
+    "runLevel": 34,
+    "kills": 4453
+   },
+   "the_rides_record_end_hash": "7c2b76e91a07fb21",
+   "px_of_the_fixed_interface": 207333,
+   "stills": {
+    "flight": {
+     "step": 13144,
+     "tick": 12944,
+     "what": "the middle of his first flight (the phase `run`, steps 13020 to 13268)",
+     "px_a_L": 64.0,
+     "the_interface_draws_on_px": 234842,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       3
+      ],
+      "the_views_move_px": [
+       0.0,
+       3.0
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [
+      {
+       "box_px": [
+        1354,
+        279,
+        1411,
+        336
+       ],
+       "px": 3134
+      }
+     ],
+     "STATED_the_fight": {
+      "phase": "run",
+      "the_upper_gate_open": false,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2794,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 208.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       1382.5,
+       244.5
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 4631,
+      "of_them_the_interface_draws_on": 104,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 335
+     },
+     "the_upper_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       960.0,
+       0.9
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 2430,
+      "of_them_the_interface_draws_on": 1507
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       960.0,
+       1152.9
+      ],
+      "its_point": "73 px BELOW the window's foot",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 0,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-first": {
+     "step": 14840,
+     "tick": 14640,
+     "what": "the first step of the phase `gate` (steps 14840 to 15132)",
+     "px_a_L": 64.0,
+     "the_interface_draws_on_px": 245785,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       -2
+      ],
+      "the_views_move_px": [
+       0.0,
+       -2.43
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2324,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 208.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       856.4,
+       1025.6
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 4632,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 276
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       960.0,
+       -73.1
+      ],
+      "its_point": "73 px ABOVE the window's top",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 0,
+      "of_them_the_interface_draws_on": 0
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       960.0,
+       1078.9
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 2367,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-middle": {
+     "step": 14986,
+     "tick": 14786,
+     "what": "the middle step of the phase `gate`",
+     "px_a_L": 64.0,
+     "the_interface_draws_on_px": 245856,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       3
+      ],
+      "the_views_move_px": [
+       0.0,
+       3.04
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2276,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 208.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       904.9,
+       481.6
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 4634,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 276
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       960.0,
+       -121.1
+      ],
+      "its_point": "121 px ABOVE the window's top",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 0,
+      "of_them_the_interface_draws_on": 0
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       960.0,
+       1030.9
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 4641,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-last": {
+     "step": 15132,
+     "tick": 14932,
+     "what": "the last step of the phase `gate`: the step before he is gone",
+     "px_a_L": 64.0,
+     "the_interface_draws_on_px": 245861,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       1
+      ],
+      "the_views_move_px": [
+       0.0,
+       1.18
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2233,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 208.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       959.8,
+       299.7
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 4635,
+      "of_them_the_interface_draws_on": 650,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 276
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       960.0,
+       259.2
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 4637,
+      "of_them_the_interface_draws_on": 3606
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       960.0,
+       1411.2
+      ],
+      "its_point": "331 px BELOW the window's foot",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 0,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gone": {
+     "step": 15133,
+     "tick": 14933,
+     "what": "the step he is gone (the fight's words there: none)",
+     "px_a_L": 64.0,
+     "the_interface_draws_on_px": 213139,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       1
+      ],
+      "the_views_move_px": [
+       0.0,
+       1.27
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": null,
+     "STATED_the_top_strip_ends_at_row_px": 208.0
+    },
+    "after": {
+     "step": 15193,
+     "tick": 14993,
+     "what": "1 s of the rules' clock after the step he is gone",
+     "px_a_L": 75.13,
+     "the_interface_draws_on_px": 215969,
+     "the_floors_shift_from_the_step_before_px": {
+      "a_shake": "NOT READ: the zoom moves between the two steps"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [
+      {
+       "box_px": [
+        823,
+        282,
+        880,
+        339
+       ],
+       "px": 3134
+      }
+     ],
+     "STATED_the_fight": null,
+     "STATED_the_top_strip_ends_at_row_px": 244.2
+    }
+   }
+  },
+  "phoneUpright": {
+   "replay": "la1-6-all-seed-20261202-phone-upright.json",
+   "replay_sha256": "2c3af20dd60a958ff004eb6d24fbd3faccec78aea438be5cd65b7f02d4ababe3",
+   "rider": "all",
+   "seed": 20261202,
+   "cap_row": "phone",
+   "data": "1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7",
+   "steps": 42737,
+   "end": {
+    "route": "clear",
+    "tick": 41448,
+    "bankedGold": 1310,
+    "runLevel": 33,
+    "kills": 4396
+   },
+   "the_rides_record_end_hash": "60bc26420cd8fc79",
+   "px_of_the_fixed_interface": 267678,
+   "stills": {
+    "flight": {
+     "step": 13561,
+     "tick": 12961,
+     "what": "the middle of his first flight (the phase `run`, steps 13440 to 13681)",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 279491,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       -3,
+       -7
+      ],
+      "the_views_move_px": [
+       -2.83,
+       -6.83
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [
+      {
+       "box_px": [
+        47,
+        1976,
+        146,
+        2075
+       ],
+       "px": 9422
+      }
+     ],
+     "STATED_the_fight": {
+      "phase": "run",
+      "the_upper_gate_open": false,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2794,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 600.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       -361.7,
+       2025.3
+      ],
+      "in_the_window": false,
+      "px_of_the_circle_of_his_body_in_the_window": 0,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 2074
+     },
+     "the_upper_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       217.3,
+       590.7
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10523,
+      "of_them_the_interface_draws_on": 0
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       217.3,
+       2326.6
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10526,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-first": {
+     "step": 15240,
+     "tick": 14640,
+     "what": "the first step of the phase `gate` (steps 15240 to 15456)",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 293554,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       -8,
+       0
+      ],
+      "the_views_move_px": [
+       -7.56,
+       0.0
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2159,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 600.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       751.3,
+       1603.1
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 10512,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 623
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       532.8,
+       443.7
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10521,
+      "of_them_the_interface_draws_on": 4856
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       532.8,
+       2179.6
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10527,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-middle": {
+     "step": 15348,
+     "tick": 14748,
+     "what": "the middle step of the phase `gate`",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 293534,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       0,
+       1
+      ],
+      "the_views_move_px": [
+       0.09,
+       0.66
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2121,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 600.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       294.3,
+       1246.2
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 10520,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 503
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       183.9,
+       631.7
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10517,
+      "of_them_the_interface_draws_on": 0
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       183.9,
+       2367.6
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10519,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gate-last": {
+     "step": 15456,
+     "tick": 14856,
+     "what": "the last step of the phase `gate`: the step before he is gone",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 293553,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       7,
+       4
+      ],
+      "the_views_move_px": [
+       6.85,
+       3.85
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": {
+      "phase": "gate",
+      "the_upper_gate_open": true,
+      "the_lower_gate_open": false,
+      "the_runners_health": [
+       2088,
+       2794
+      ]
+     },
+     "STATED_the_top_strip_ends_at_row_px": 600.0,
+     "the_runner": {
+      "STATED_his_middle_px": [
+       554.8,
+       852.6
+      ],
+      "in_the_window": true,
+      "px_of_the_circle_of_his_body_in_the_window": 10525,
+      "of_them_the_interface_draws_on": 0,
+      "the_lowest_row_the_interface_draws_on_in_his_columns_px": 643
+     },
+     "the_upper_gate": {
+      "STATED_open": true,
+      "STATED_its_point_px": [
+       554.3,
+       792.4
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 10527,
+      "of_them_the_interface_draws_on": 0
+     },
+     "the_lower_gate": {
+      "STATED_open": false,
+      "STATED_its_point_px": [
+       554.3,
+       2528.4
+      ],
+      "its_point": "in the window",
+      "px_of_a_circle_of_the_runners_radius_about_it_in_the_window": 8283,
+      "of_them_the_interface_draws_on": 0
+     }
+    },
+    "gone": {
+     "step": 15457,
+     "tick": 14857,
+     "what": "the step he is gone (the fight's words there: none)",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 290388,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       7,
+       4
+      ],
+      "the_views_move_px": [
+       6.85,
+       3.76
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [],
+     "STATED_the_fight": null,
+     "STATED_the_top_strip_ends_at_row_px": 600.0
+    },
+    "after": {
+     "step": 15517,
+     "tick": 14917,
+     "what": "1 s of the rules' clock after the step he is gone",
+     "px_a_L": 96.442,
+     "the_interface_draws_on_px": 299398,
+     "the_floors_shift_from_the_step_before_px": {
+      "read_from_the_picture": [
+       8,
+       -1
+      ],
+      "the_views_move_px": [
+       7.8,
+       -0.99
+      ],
+      "a_shake": "none"
+     },
+     "patches_of_the_interface_apart_from_the_fixed_interface": [
+      {
+       "box_px": [
+        821,
+        627,
+        920,
+        726
+       ],
+       "px": 9418
+      }
+     ],
+     "STATED_the_fight": null,
+     "STATED_the_top_strip_ends_at_row_px": 600.0
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 1 of 9 - 1976x3557.jpg",
+   "bytes": 2754535,
+   "quality": 92,
+   "size": [
+    1976,
+    3557
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 2 of 9 - 1976x2882.jpg",
+   "bytes": 2505890,
+   "quality": 92,
+   "size": [
+    1976,
+    2882
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 3 of 9 - 1976x2900.jpg",
+   "bytes": 2503791,
+   "quality": 92,
+   "size": [
+    1976,
+    2900
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 4 of 9 - 1976x1744.jpg",
+   "bytes": 1321705,
+   "quality": 92,
+   "size": [
+    1976,
+    1744
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 5 of 9 - 2428x3026.jpg",
+   "bytes": 2936066,
+   "quality": 92,
+   "size": [
+    2428,
+    3026
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 6 of 9 - 2428x3026.jpg",
+   "bytes": 2952779,
+   "quality": 92,
+   "size": [
+    2428,
+    3026
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 7 of 9 - 2428x3026.jpg",
+   "bytes": 2833202,
+   "quality": 92,
+   "size": [
+    2428,
+    3026
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 8 of 9 - 2244x2664.jpg",
+   "bytes": 2039976,
+   "quality": 92,
+   "size": [
+    2244,
+    2664
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The Runner's gate with the interface on the riders' ride of LA1.6, the wide window and the upright phone at true size, main 817cc4b7 - fifty-third sheet, page 9 of 9 - 2428x2180.jpg",
+   "bytes": 2015312,
+   "quality": 92,
+   "size": [
+    2428,
+    2180
+   ]
+  }
+ ],
+ "fault": "(1) EMPTY OR UNFINISHED AREA, THE INTERFACE (not the walls'; row O1372 of work/OWED.md, still so on this main): NO EDGE MARK POINTS TO A GATE. In the wide window, at the flight, the upper gate's point lies in the window's top rows under the bar of the experience and the lower gate's below the window's foot; at the first step of the gate the gate that unbarred lies above the window's top: no patch of the interface stands apart from the fixed interface at any of the three stills of the gate (the proof), and nothing on the bar reads as a marker. The only word that a gate has opened is the bar's \">> Escaping >>\". The plan asks an edge marker to the gate (ENEMIES-bosses.md l.542) and both gates' edge marks through the fight (BALANCE-feel.md l.127, l.405).\n(2) PARTS PASS THROUGH EACH OTHER, THE WIDE WINDOW (the interface and the camera, not the walls'): AT THE LAST STEPS OF HIS LEAVING THE RUNNER AND THE OPEN GATE LIE UNDER THE BOSS'S BAR. The camera carries the gate up to the rows of the bar; the two posts stand behind the \"Escaping\" plate and of the Runner only his legs show under it (page 3 and page 8). The leaving, the one moment the gate is for, is not seen. On the upright phone he is seen whole between the posts, under the bar's foot.\n(3) PARTS PASS THROUGH EACH OTHER, THE UPRIGHT PHONE: AT THE FIRST STEP OF THE GATE THE GATE THAT UNBARRED STANDS UNDER THE TOP STRIP: its two posts show between the timer, the counters and the slots of the weapons, the open way behind them; a player reads it only if he knows where to look (page 5 and page 9).\n(4) FLICKER OR POP: the Runner is whole at one step and not drawn at the next (as the fifty-second sheet said; the lead's ruling of fb18: the cure is the scene's, from bossEscaped and ringFell, no new event). With the interface on the bar's plate changes to \"got away.\" at the same step.\n(5) ONE THING READS AS ANOTHER: a damage figure (\"117\" in the wide window, \"238\" on the phone) hangs in or by the open gate at the last step and at the step he is gone and reads as a word about the gate. A small pale drop stands under the gate's little picture at the bar's left tip through the ride for the gate (a status mark, the interface's: row O2172) and reads as part of the gate's picture.\n(6) VISIBLE SEAM OR EDGE: in the wide window the ring's wall runs under the row of the weapons' slots and the bar of the experience at the window's top through the flight; the upper gate's place is under that bar.\n(7) DOES NOT MATCH THE APPROVED PICTURE: nothing here is approved; the wall, the gates and the floor are working pictures under the guard.",
+ "seen": "Each still looked at by me at its own size before the sheet was made, in cuts (the upright phone's shown to me a little reduced by my viewer); the nine pages looked at whole, reduced, and at page px in parts (the legend and the first still of page 1, parts of pages 6, 8 and 9).\n(1) THE FLIGHT, the wide window: the ring fills the window from side to side, stakes and blue banners sharp; the Runner (a fox on a boar with a pack of loot) rides along the wall at the upper right with a pale dust behind him; the plate \"Fox Plunder-Rider\", a full red bar, an ochre bar under it with a small gate at its left tip; a small dark marker with a skull stands just under him. The upper gate's place is at the window's very top under the bar of the experience.\n(2) THE FLIGHT, the upright phone: the upper gate BARRED stands whole just under the weapons' slots, the lower gate barred near the window's foot; the Runner is out of the window to the left and a dark marker with an arrow and a skull stands at the left edge.\n(3) THE FIRST STEP OF THE GATE: the lower bar reads \">> Escaping >>\". The wide window: three red danger rounds at the ring's upper left, partly under the bars; the Runner at the ring's foot; no gate in the window. The upright phone: the knight and the Runner fight above the barred lower gate; the two posts of the open upper gate show under the top strip.\n(4) THE MIDDLE OF THE RIDE FOR THE GATE: the Runner rides up the ring, a damage figure near him; the bars as before.\n(5) THE LAST STEP BEFORE HE IS GONE: the wide window, the two posts and the Runner stand behind the bar's plates, his legs under the \"Escaping\" plate; the upright phone, he stands whole between the two posts under the bar's foot, the knight below him.\n(6) GONE: the plate reads \"Fox Plunder-Rider got away.\" over an empty bar (two lines on the phone); the two posts stand with the open way, purple gems on the ring's line, a damage figure in the gate; he is not drawn.\n(7) A SECOND AFTER: the wall is gone, the gems lie where the ring was, a tall red lane mark with a small marker at its head, the timer runs again; the plate still stands."
+}

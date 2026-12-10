@@ -1,0 +1,30 @@
+(1) EMPTY OR UNFINISHED AREA, THE VIEW (the scene's, not the walls'): with the knight at the ring's middle only the
+upright phone holds the two gates (and it does not hold the ring's sides). The wide window cuts the upper gate at its
+upper edge and holds no px of the lower; the iPad holds the upper gate and no px of the lower; the sideways phone
+holds no px of either gate while the wall stands. The plan unbars the gate FARTHEST from the knight: the gate a player
+is told to reach is the one his window is least likely to hold (pages 3 and 4; each gate's point from the window's
+edges is in the proof). With the knight riding at the open lower gate the wide window and the iPad hold it whole,
+the sideways phone cuts it at its lower edge (page 5).
+(2) FLICKER OR POP, and PARTS PASS THROUGH EACH OTHER: the Runner is gone before he is through the gate. At the upper
+gate he stands whole between the posts at one tick and is not drawn at the next; at the lower gate he stands whole
+ABOVE the wall's band, short of the posts, and is not drawn at the next tick (pages 1, 2 and 5). STATED from the rules'
+state: his middle is then still inside the ring's line, more than half his body's radius short of the gate's point.
+(3) ONE THING READS AS ANOTHER: the Runner rides UP through the upper gate with the boar's head turned down toward the
+ring's inside: he reads as riding in, not out (the bodies', not the walls'; page 1).
+(4) PARTS PASS THROUGH EACH OTHER, the unbarred posts: the iron hinges of the two posts reach into the clear way; the
+way between what is DRAWN is narrower than the look's clear way (measured on page 1; held by a test as drawn). The
+Runner's body is narrower than what is left.
+(5) VISIBLE SEAM OR EDGE: unbarred, the grey band with its pale line (the game's line of the ring) ends square and hard
+at each post, and the posts' feet stand on it without a shadow.
+(6) ONE THING READS AS ANOTHER: unbarred, the gate is two posts with their bars leaning outward; the wall's stakes
+stand close on both sides, and at the wide window's size the opening reads as a gap in the stakes more than as a gate
+swung open. Barred, the lashed cross reads as a gate.
+(7) ONE THING READS AS ANOTHER, NOT THE WALLS': after the fight's end a red-brown band with pale edges and a fuller
+red head at the window's top runs from the window's top to its foot through the knight's place, and so through the
+gate: it reads as a road laid through the gate (pages 1 and 5). STATED: it is the game's own (by its look a danger's
+warning lane); the page names level.weapon.trace as the only stand-in at those stills; I did not measure what lays
+it. In the wide window of ride C the Runner is drawn pale under a hit at his last tick.
+(8) FLICKER OR POP: at the fight's end the gems appear on the ring's line at once, one in the open gate, and the wall
+begins to break (the forty-first sheet's fault, the same here).
+(9) NOT SHOWN, so not judged: the interface (the escape bar, the edge marker that points at the open gate), a device,
+the motion itself (stills only), a Runner killed at the gate, land 2.

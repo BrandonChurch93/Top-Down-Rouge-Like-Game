@@ -17,7 +17,7 @@
 //      own pack (WALL_LOOK.past: broken pillars, stones, a stump, rubble; the manager's word of
 //      work/manager/BUILD-43.md, 7, point 5: "the kept floor under dusk with things of LA1 standing in it,
 //      from pieces in hand"), each past the wall's own picture, the same in every picture (a hash of the
-//      place along the wall); all of it under dusk (WALL_LOOK.beyond): one box darker and cooler than the
+//      place along the wall), and none in the way of the wall's gate (gateMiddle); all of it under dusk (WALL_LOOK.beyond): one box darker and cooler than the
 //      field, and over it a few more, each begun a step farther out from the face, so that the ground falls
 //      into the dusk the farther it lies from the field and its paving and paths are lost there (the lead's
 //      eye of Dec 4, 2026, 2:31 AM MT: "the paving and the worn paths run on under the wall into the dusk,
@@ -60,15 +60,8 @@ export interface WallHand {
   side(item: WorldItem): WallSide | null;
 }
 
-/**
- * A wall's item as the scene fills it under R80: the legal ground on the item. The word is the contract's
- * (src/contracts/world.ts, WorldItem.bounds, the contract agent's rev); it is named here as well so that
- * this file reads the same on a tree whose contract does not hold the word yet.
- */
-export type WallItem = WorldItem & { readonly bounds?: Bounds | null | undefined };
-
-/** The legal ground a wall's item carries, or null. */
-export const groundOf = (item: WorldItem): Bounds | null => (item as WallItem).bounds ?? null;
+/** The legal ground a wall's item carries as the scene fills it under R80 (the contract's word, src/contracts/world.ts, WorldItem.bounds), or null. */
+export const groundOf = (item: WorldItem): Bounds | null => item.bounds ?? null;
 
 /** The contract's class of a walled map's edge (src/sim/contract/types.ts, SolidClass): the look of the scene's wall items. */
 export const MAP_WALL_CLASS: SolidClass = 'wall';
@@ -152,6 +145,26 @@ export const MAP_GATE_CLASS: SolidClass = 'gate';
 
 /** The plan's width of a gate (game-plan/BALANCE-feel.md l.307, "escape_gate_width_L = 2.0 L"). */
 const GATE_WIDTH_SETTING = 'escape_gate_width_L';
+
+/**
+ * THE GATE'S WAY PAST A WALL (the sandbox prober's sheet of Dec 10, 2026, 6:10 AM MT, his d41ebcc4, fault 5,
+ * and the lead's fb21 of 6:19 AM MT: "a stone pillar stands in the line of the upper opening beyond it", "a way
+ * that reads as stopped"). A run holds its gate in its own middle (assets-src/walls-la1/make.py, gate_bay: the
+ * bay about the run's middle, as wide as the plan's gate by name), the run is fitted whole between the legal
+ * ground's two corners, and the things of the land past a wall were stood by a hash of the place along it that
+ * knew no gate. So past a wall nothing stands in the way of its gate: along the wall, within half the plan's
+ * gate width of the middle between the two corners and the thing's own half breadth more.
+ * PICK (the plan names no ground past a gate: game-plan/BALANCE-feel.md l.305 to l.307 has the Courtyard's
+ * gates "centred on its four walls" and `escape_gate_width_L`, l.175 that the player "never sees empty void
+ * beyond the wall"): the way is as wide as the gate itself and no wider, and a thing in it is left out, not
+ * moved, so every other thing stands where it stood. A wall whose ground is open along it has no middle and
+ * keeps every thing. To undo: `gateMiddle` returns null.
+ */
+function gateMiddle(b: Bounds, along: boolean): number | null {
+  const lo = along ? b.x0 : b.y0, hi = along ? b.x1 : b.y1;
+  return lo === null || hi === null ? null : (lo + hi) / 2;
+}
+const gateWayHalf = (): number => settingNumber(GATE_WIDTH_SETTING) / 2;
 
 /**
  * Whether a run of the wall's pictures holds a PAINTED gate where this gate of the rules stands (the scene
@@ -299,6 +312,8 @@ function layer(part: string, hand: WallHand, foot: boolean): WorldPainter {
       const from = along ? left : y0, to = along ? right : y1;
       const outward = side === 'x0' || side === 'y0' ? -1 : 1;
       const far = along ? (outward < 0 ? top : bottom) : outward < 0 ? left : right;
+      const mid = gateMiddle(b, along);
+      const wayHalf = gateWayHalf();
       for (let c = stepsTo(from, 0, p.cellL); c * p.cellL < to; c++) {
         const h = mix32(mix32(c + Math.imul(salt, 0x9e3779b1)) ^ Math.imul(salt, 0x85ebca6b));
         if (share8(h, 0) >= p.share) continue;
@@ -308,6 +323,9 @@ function layer(part: string, hand: WallHand, foot: boolean): WorldPainter {
         const at = (c + share8(h, 8)) * p.cellL;
         const foot = face + outward * (deep + p.gapL + share8(h, 16) * p.reachL);
         if (at < from || at > to || (foot - far) * outward >= 0) continue;
+        // THE GATE'S WAY IS KEPT CLEAR: nothing stands where the thing's own breadth along the wall would reach
+        // into the way (see gateWayHalf).
+        if (mid !== null && Math.abs(at - mid) < wayHalf + (along ? f.wL : f.hL) / 2) continue;
         const sx = (h & 1) === 0 ? f.wL : -f.wL;
         if (along) sink.picture(frame, at, foot + (outward < 0 ? 0 : f.hL), sx, f.hL, 0, WHITE, 1, 0.5, 1);
         else sink.picture(frame, foot + outward * (f.wL / 2), at, sx, f.hL, 0, WHITE, 1, 0.5, 0.5);

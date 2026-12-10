@@ -191,13 +191,18 @@ describe('the map wall\'s working painter', () => {
   it('stands the land\'s things past the wall under the dusk: laid before the first box, each past the run\'s own picture and inside the wall\'s box, none on the legal ground', { timeout: SUMS_MS }, () => {
     // The test's own pack with every thing of WALL_LOOK.past in it, each of the test's own size.
     const THING = { wL: 0.5, hL: 0.75, ax: 0.5, ay: 0.5 };
+    // How much taller the side wall's ground is at each end, in L: the test's own.
+    const TALLER = 6;
     const things = [...new Set<string>(WALL_LOOK.past.frames)].map((f) => `floor-la1/${f}`);
     const pack = { ...PACK, pack: 'walls-test-things', frames: { ...PACK.frames, ...Object.fromEntries(things.map((f) => [f, frame(THING)])) } };
     hold(pack as never);
     try {
       for (const side of ['y0', 'x0'] as const) {
         const laid: Laid[] = [];
-        painter(side)(wall(side), sinkOf(laid));
+        // The side wall on a taller ground of the test's own: on GROUND the one thing of the left wall stood in
+        // the way of its gate, which is kept clear now (the test below).
+        const ground: Bounds = side === 'x0' ? { ...GROUND, y0: GROUND.y0! - TALLER, y1: GROUND.y1! + TALLER } : GROUND;
+        painter(side)(wall(side, ground), sinkOf(laid));
         const stood = laid.filter((p) => things.includes(p.what));
         expect(stood.length, side).toBeGreaterThan(0);
         // under the dusk: every one of them before the first box
@@ -216,12 +221,54 @@ describe('the map wall\'s working painter', () => {
             expect([p.ax, p.ay]).toEqual([0.5, 0.5]);
             expect(p.x + THING.wL / 2).toBeLessThan(GROUND.x0! - RUN_LEFT.wL * RUN_LEFT.ax);
             expect(p.x + THING.wL / 2).toBeGreaterThan(GROUND.x0! - 2 * HALF);
-            expect(p.y).toBeGreaterThanOrEqual(GROUND.y0!);
-            expect(p.y).toBeLessThanOrEqual(GROUND.y1!);
+            expect(p.y).toBeGreaterThanOrEqual(ground.y0!);
+            expect(p.y).toBeLessThanOrEqual(ground.y1!);
           }
         }
       }
     } finally { drop(pack as never); }
+  });
+
+  // THE GATE'S WAY IS KEPT CLEAR (the prober's sheet of Dec 10, 2026, 6:10 AM MT, his d41ebcc4, fault 5, and the
+  // lead's fb21 of 6:19 AM MT: "a stone pillar stands in the line of the upper opening beyond it": "a way that
+  // reads as stopped"). A run holds its gate in its own middle (assets-src/walls-la1/make.py, gate_bay: the bay
+  // about the run's middle, as wide as the plan's gate by name), and the things past a wall were stood by a hash
+  // of the place along it that knew no gate. The grounds below are the test's own: one box moved along each wall
+  // by thirds of the things' cell, so that the middle falls on every part of a cell.
+  it('stands no thing of the land past a wall in the way of its gate: on all four walls the run\'s middle is clear over the plan\'s gate width, wherever the middle falls among the things\' cells', { timeout: SUMS_MS }, () => {
+    const THING = { wL: 0.5, hL: 0.75, ax: 0.5, ay: 0.5 };
+    const things = [...new Set<string>(WALL_LOOK.past.frames)].map((f) => `floor-la1/${f}`);
+    const pack = { ...PACK, pack: 'walls-test-way', frames: { ...PACK.frames, ...Object.fromEntries(things.map((f) => [f, frame(THING)])) } };
+    const gate = settingNumber('escape_gate_width_L' as SettingName);
+    const SWEEP = 60;
+    let stood = 0, beside = 0;
+    const inTheWay: string[] = [];
+    hold(pack as never);
+    try {
+      for (let k = 0; k < SWEEP; k++) {
+        const shift = (k * WALL_LOOK.past.cellL) / 3;
+        for (const side of ['y0', 'y1', 'x0', 'x1'] as const) {
+          const along = side === 'y0' || side === 'y1';
+          const ground: Bounds = along ? { ...GROUND, x0: GROUND.x0! + shift, x1: GROUND.x1! + shift } : { ...GROUND, y0: GROUND.y0! + shift, y1: GROUND.y1! + shift };
+          const mid = along ? (ground.x0! + ground.x1!) / 2 : (ground.y0! + ground.y1!) / 2;
+          const laid: Laid[] = [];
+          painter(side)(wall(side, ground), sinkOf(laid));
+          for (const p of laid.filter((q) => things.includes(q.what))) {
+            stood += 1;
+            // Along the wall a thing reaches half its own breadth to each side of its place.
+            const at = along ? p.x : p.y;
+            const half = (along ? Math.abs(p.sx) : Math.abs(p.sy)) / 2;
+            const clear = Math.abs(at - mid) - half - gate / 2;
+            if (clear < -1e-9) inTheWay.push(`${side}, the ground moved ${shift.toFixed(2)}: ${p.what} at ${at.toFixed(2)}, the gate's middle at ${mid.toFixed(2)}`);
+            else if (clear < WALL_LOOK.past.cellL) beside += 1;
+          }
+        }
+      }
+    } finally { drop(pack as never); }
+    // The things still stand past the walls, and beside the way too: the way alone is clear.
+    expect(stood).toBeGreaterThan(0);
+    expect(beside).toBeGreaterThan(0);
+    expect(inTheWay.slice(0, 8), `${inTheWay.length} things in a gate's way`).toEqual([]);
   });
 
   it('gives the same list for the same wall, whatever was laid before (it keeps nothing between two pictures)', { timeout: SUMS_MS }, () => {

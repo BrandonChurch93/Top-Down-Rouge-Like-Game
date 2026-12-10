@@ -1,0 +1,79 @@
+// THE GAME'S OWN PAGE SERVED FROM THE SOURCE, ITS PACKS FROM A FOLDER OF out/ (row O1311 of work/OWED.md: "the game's
+// own page with the cut in it"; the lead, Dec 10, 2026, 1:08 AM MT). A still of the game's own page needed a built
+// site and the pack of the day under public/assets/; on a seat with little room neither is made. The door of
+// tests/world/floors/dev/source-site.mjs answers the page's asking for a pack from a folder the game's own packer
+// wrote under out/. THE RULE HELD HERE: a pack that folder holds is answered from it ALONE (never mixed with an older
+// pack under public/assets/); a pack it does not hold is left to the page's own folder; nothing outside the folder is
+// ever answered; the door reads no clock and no random number, and writes nothing into public/ nor into dist/.
+import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { packAnswer, PACKS_AT } from './dev/source-site.mjs';
+
+const ROOT = join(__dirname, '..', '..', '..');
+
+function scratch(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'floors-source-site-'));
+  mkdirSync(join(dir, 'la1'));
+  writeFileSync(join(dir, 'la1', 'pack.json'), '{}');
+  writeFileSync(join(dir, 'la1', 'sheet 0.png'), 'x');
+  return dir;
+}
+
+describe('the door of the game\'s own page served from the source (tests/world/floors/dev/source-site.mjs)', () => {
+  it('the page asks for its packs where the game\'s loader says they lie', () => {
+    const load = readFileSync(join(ROOT, 'src', 'world', 'sheets', 'load.ts'), 'utf8');
+    const said = /export const ASSETS = '\.\/(assets\/)';/.exec(load);
+    expect(said, 'src/world/sheets/load.ts names where the packs lie').not.toBeNull();
+    expect(PACKS_AT).toBe(`/${said![1]}`);
+  });
+
+  it('a file of a pack the folder holds is answered from the folder', () => {
+    const dir = scratch();
+    try {
+      expect(packAnswer(`${PACKS_AT}la1/pack.json`, dir)).toEqual({ kind: 'file', file: join(dir, 'la1', 'pack.json') });
+      expect(packAnswer(`${PACKS_AT}la1/pack.json?v=3`, dir), 'a question after the name is not a part of the name').toEqual({ kind: 'file', file: join(dir, 'la1', 'pack.json') });
+      expect(packAnswer(`${PACKS_AT}la1/sheet%200.png`, dir), 'a name is read as the page wrote it').toEqual({ kind: 'file', file: join(dir, 'la1', 'sheet 0.png') });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('a pack the folder holds is never mixed with another: a file it lacks is missing, not left to public/assets/', () => {
+    const dir = scratch();
+    try {
+      expect(packAnswer(`${PACKS_AT}la1/sheet-9.png`, dir)).toEqual({ kind: 'missing' });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('a pack the folder does not hold, and what is no pack at all, is left to the page\'s own folder', () => {
+    const dir = scratch();
+    try {
+      expect(packAnswer(`${PACKS_AT}ui/pack.json`, dir)).toEqual({ kind: 'own' });
+      expect(packAnswer('/src/main.ts', dir)).toEqual({ kind: 'own' });
+      expect(packAnswer('/', dir)).toEqual({ kind: 'own' });
+      expect(packAnswer(PACKS_AT, dir)).toEqual({ kind: 'own' });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('nothing outside the folder is answered', () => {
+    const dir = scratch();
+    try {
+      writeFileSync(join(dir, '..', 'floors-source-site-outside.txt'), 'x');
+      for (const url of [`${PACKS_AT}la1/../../floors-source-site-outside.txt`, `${PACKS_AT}la1/%2e%2e/%2e%2e/floors-source-site-outside.txt`, `${PACKS_AT}../floors-source-site-outside.txt`]) {
+        expect(packAnswer(url, dir).kind, url).not.toBe('file');
+      }
+    } finally { rmSync(dir, { recursive: true, force: true }); rmSync(join(dir, '..', 'floors-source-site-outside.txt'), { force: true }); }
+  });
+
+  it('the door and the still script read no clock of the machine and no unseeded random number, and write nothing into public/ nor dist/', () => {
+    const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /crypto\s*\.\s*getRandomValues/];
+    for (const file of ['source-site.mjs', 'game-still.mjs']) {
+      const code = readFileSync(join(ROOT, 'tests', 'world', 'floors', 'dev', file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, ''));
+      expect(code.filter((line) => forbidden.some((re) => re.test(line))), file).toEqual([]);
+      expect(code.filter((line) => /(writeFileSync|mkdirSync|rmSync|copyFileSync)\s*\([^)]*['"`](public|dist)\b/.test(line)), file).toEqual([]);
+    }
+    const still = readFileSync(join(ROOT, 'tests', 'world', 'floors', 'dev', 'game-still.mjs'), 'utf8');
+    expect(still, 'the still script can be asked for the page from the source').toMatch(/a\.source/);
+    expect(still, 'from the source no site is built').toMatch(/if \(!FROM_SOURCE\) ensureBuilt\(\);/);
+  });
+});

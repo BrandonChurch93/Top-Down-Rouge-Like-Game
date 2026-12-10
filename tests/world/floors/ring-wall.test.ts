@@ -23,6 +23,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldKind, WorldSink } from '../../../src/contracts/world';
+import { planTable } from '../../../src/data/plan-tables';
 import { settingNumber } from '../../../src/data/settings';
 import { proseNumber } from '../../../src/data/views';
 import { blankItem } from '../../../src/scenes/level/kinds';
@@ -134,6 +135,46 @@ describe('the wall of a boss\'s ring, land 1: its pieces', () => {
     const posts = [...pictures(laid, F.openLeft), ...pictures(laid, F.openRight)];
     expect(posts).toHaveLength(2);
     expect(Math.abs(posts[0]!.x - posts[1]!.x)).toBeCloseTo(RING_GATE.widthL, 9);
+  });
+});
+
+/** A Boss's drawn length and hurt radius by the plan's own table (as tests/world/floors/ring-gate.test.ts reads them). */
+function bossOfThePlan(): { drawnL: number; hurtL: number } {
+  for (const table of planTable('BALANCE-feel').tables) {
+    const drawn = table.header.indexOf('Drawn length (L)');
+    const hurt = table.header.indexOf('Hurt radius (L)');
+    if (drawn < 0 || hurt < 0) continue;
+    const row = table.rows.find((r) => r[0] === 'Boss');
+    if (row) return { drawnL: Number(row[drawn]), hurtL: Number(row[hurt]) };
+  }
+  throw new Error('the plan\'s table of drawn lengths holds no Boss');
+}
+
+describe('the wall of a boss\'s ring, land 1: the way between what is DRAWN of an unbarred gate', () => {
+  // The fifty-second sheet (assets-src/walls-la1/proof52.py, row O1225), read from the game's own stills: the
+  // hinges of each unbarred post reach into the pick's clear way (the cut, assets-src/walls-la1/ring.py, sets a
+  // post's inner face at its FOOT, "so that no px of the foot stands in the clear way"; the hinges stand higher
+  // and farther in). The test above holds the way post to post; this one holds the way between the two
+  // PICTURES, by the box of what is drawn: it changes nothing and was green from its first run.
+  it('the two pictures reach into the pick\'s clear way from its two sides by less than a post is wide, and what they leave clear holds a Boss\'s drawn length and its hurt circle whole, by the plan\'s own table', { timeout: SUMS_MS }, () => {
+    const boss = bossOfThePlan();
+    const ring = { x: 3, y: -2 };
+    const post = (frameOf(F.barred).wL - RING_GATE.widthL) / 2;
+    for (const open of ['top', 'bottom'] as const) {
+      const laid = laidFor(wallItem(R_RUNNER, 'fight', 1, true, runnerGates(open)));
+      const left = pictures(laid, F.openLeft), right = pictures(laid, F.openRight);
+      expect([left.length, right.length], open).toEqual([1, 1]);
+      const inner = [boxOf(left[0]!)[2], boxOf(right[0]!)[0]] as const;
+      const reach = [inner[0] - (ring.x - RING_GATE.widthL / 2), ring.x + RING_GATE.widthL / 2 - inner[1]];
+      for (const r of reach) {
+        expect(r, open).toBeGreaterThanOrEqual(-1e-9);
+        expect(r, open).toBeLessThan(post);
+      }
+      const clear = inner[1] - inner[0];
+      expect(clear, open).toBeLessThanOrEqual(RING_GATE.widthL + 1e-9);
+      expect(clear, open).toBeGreaterThan(boss.drawnL);
+      expect(clear, open).toBeGreaterThan(boss.hurtL * 2);
+    }
   });
 });
 
