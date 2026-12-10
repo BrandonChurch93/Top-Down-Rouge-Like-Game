@@ -15,7 +15,7 @@ import {
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
-import type { CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
+import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, PART_FORM, POSE_ALOFT, POSE_UNDER, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
@@ -763,6 +763,8 @@ export class SceneModel {
   /** The casts of this picture's patches, by the cast's number (castsOf), and the patches they are made of. */
   private readonly casts = new Map<number, CastDisc[]>();
   private readonly castMembers: Hazard[] = [];
+  /** The boards of the picture being listed, by cast (kinds.ts, DrawItem.board; boardsOf). */
+  private readonly boards = new Map<number, BoardBox[]>();
   /**
    * The line's switch as this model reads it (kinds.ts, MARK_LINE_LISTED; addendum 029, rule 9): the game
    * never turns it. A dev page and a test do, to set the two pictures side by side (rule 10: "beside the
@@ -3274,7 +3276,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.path = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.path = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -3778,6 +3780,7 @@ export class SceneModel {
     const edged = this.edged;
     edged.length = 0;
     this.castsOf(marks);
+    this.boardsOf(marks);
     this.fenceOf(state);
     for (const h of marks) {
       const from = this.out.length;
@@ -5451,6 +5454,33 @@ export class SceneModel {
   }
 
   /**
+   * The boards of this picture's boxes (kinds.ts, DrawItem.board; src/contracts/world.ts, WorldItem.board):
+   * for each cast (Hazard.group) the boxes of its marks among those this picture lists whose hazard's shape
+   * is a box, told and live alike, in the order of their ids, each as the state holds it. Nothing is made
+   * in a picture with no box of a cast.
+   * PICK (the word says "an item whose hazard's shape is a box ... each as the state holds it"): the shape
+   * that hurts, Hazard.shape, also on a mark that is drawn from a printed footprint. To undo: read
+   * printedOf(h)'s shape first, here and at the item (hazard).
+   */
+  private boardsOf(marks: readonly Hazard[]): void {
+    const boards = this.boards;
+    if (boards.size > 0) boards.clear();
+    const members = this.castMembers;
+    members.length = 0;
+    for (const h of marks) if (h.group !== undefined && h.shape.kind === 'box') members.push(h);
+    if (members.length === 0) return;
+    members.sort((p, q) => p.id - q.id);
+    for (const h of members) {
+      const s = h.shape;
+      if (s.kind !== 'box') continue;
+      const box: BoardBox = { x: s.x, y: s.y, hx: s.hx, hy: s.hy, w: s.w };
+      const boxes = boards.get(h.group!);
+      if (boxes) boxes.push(box);
+      else boards.set(h.group!, [box]);
+    }
+  }
+
+  /**
    * One hazard as an item. On the ground it is drawn from its printed footprint where it carries one
    * (Hazard.mark, H7: "`shape` is what is drawn"), else from the shape that hurts, as before the mark; the
    * item then says the footprint's kind in `mark`. A lane of a run that is live (footprint.ts, CUT_BEHIND) is
@@ -5567,6 +5597,12 @@ export class SceneModel {
       const discs = this.casts.get(h.group);
       // One disc alone is no cast: the patch is drawn as it stands.
       if (discs !== undefined && discs.length > 1) it.cast = discs;
+    }
+    // A box of a board: the boxes of the whole cast, told and live alike (kinds.ts, DrawItem.board; boardsOf).
+    if (!shot && h.group !== undefined && h.shape.kind === 'box') {
+      const boxes = this.boards.get(h.group);
+      // One box alone is no board: the mark is drawn as it stands.
+      if (boxes !== undefined && boxes.length > 1) it.board = boxes;
     }
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
     it.liveAt = h.liveAt;

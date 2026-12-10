@@ -420,6 +420,18 @@ export interface DrawItem {
    */
   cast: readonly CastDisc[] | undefined;
   /**
+   * kinds hazard and warning (src/contracts/world.ts, WorldItem.board, the contract builder's
+   * b124812eeff9a408f5f696062d98d2ece2d6b966; row O2228 of work/OWED.md, the lead's word of Dec 9, 2026,
+   * 3:31 AM MT: "the scene hands the boxes of one cast as one board, as the discs of a cast are handed"):
+   * on a mark whose hazard's shape is a box and that shares its cast (Hazard.group) with at least one other
+   * such mark this picture lists: the boxes of all of them, this one among them, in the order of their ids,
+   * each as the state holds it (a middle, a half vector along its way, a half width; in L, not grown). In
+   * the tell and live alike. The same array on every item of the board, on both listings (`line`); the
+   * scene's own, used again by its next picture. Undefined on a box alone in its cast or with none, on a
+   * mark whose hazard's shape is no box and on every other item.
+   */
+  board: readonly BoardBox[] | undefined;
+  /**
    * kinds arena and arenaWall: the ring's gates as the rules hold them (src/sim/contract/types.ts,
    * BossRing.gates, B6 (b): "each at the angle `dir` from the ring's centre and open or barred"), in the
    * rules' own order, for the floors' painter of the wall (its ask of Dec 5, 2026, 4:39 AM MT). While the
@@ -493,6 +505,15 @@ export interface DrawItem {
 export interface RingGate {
   dir: number;
   open: boolean;
+}
+
+/** One box of a board (DrawItem.board): a mark's box as the state holds it, the rules' BoxShape less its kind, in L. */
+export interface BoardBox {
+  x: number;
+  y: number;
+  hx: number;
+  hy: number;
+  w: number;
 }
 
 /** One disc of a cast (DrawItem.cast): a live patch's printed circle, in L. */
@@ -597,7 +618,7 @@ export function blankItem(): DrawItem {
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, path: undefined,
   };
 }
 
