@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 9:40 AM MT: O2702, THE TURN OF THE MARK IS READY ON A SECOND NAME, ONE COMMIT OVER THIS LINE; THIS LINE STAYS GREEN ALONE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE KNOT: the scene builder's cure (13f722a8, agent/scene-dead) and my test stand on two lines over main 57b00891. With the mark `it.fails` my line is green alone and RED once joined with the cure (an expected fail that passes is a failure); with the mark turned it is RED alone and green once joined. "A red rev is never mailed": so the lent line keeps the mark (3188c519 and this report over it), and the turn is ONE commit over it on a second name of mine, agent/floors_builder-o2702-turn, for the join that holds the cure. MY PICK, said to the lead; to undo: drop the second name.
+- THE TURN (that one commit): tests/world/floors/giant-chest-after-fall.test.ts, ROW A is a plain `it` and its head names the cure; tests/tools/skips.list.ts, my row is out with a LIFTED note (the file's own rule, TO LIFT ONE; the tools builder told in one line).
+- MEASURED, 9:35 to 9:39 AM, each job alone. (1) OVER THE CURE: the cure's sha fetched by its full sha, depth 1 (0 MB by df); the 11 files of src/scenes/level/ that differ between main 57b00891 and 13f722a8 laid on scratch in my tree, the test alone with `GIANT_CHEST=all`: 4 tests, 4 passed, 0 failed; 0 of the 74 steps before the fade have the chest in the picture; the kill, the fade and the end stand on the same steps (21558, 21632, 21646); bed a opens 21 steps and 1 tick of the world after the kill. The scratch taken out again (`git checkout HEAD -- src/scenes/level`, the one new file deleted; status clean of them). (2) ALONE on my line with the turn: 4 tests, 3 passed, 1 FAILED (ROW A), as it must. (3) On the turn's tree: `node tools/skips.mjs --check` PASS (153 places, 153 rows); pre-push PASS (tests/tools 40 files, 751 passed; tests/sim/contract 123 files, 907 passed; the data set EQUAL); tsc 0.
+- NOT MEASURED by me: the scene builder's own test and his whole head; only his 11 files of src under my one test.
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 2,609 MB free.
+
 ## Dec 10, 2026, 9:34 AM MT: O2702, THE SCENE BUILDER'S CURE IS WRITTEN (13f722a8, his mail of 9:29 AM); MY GUARD OF BED (a) WITHDRAWN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
