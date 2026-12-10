@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 9, 2026, 5:28 PM MT: the floors of a tell under the plan's own names (`TellFloor`, `HeavyTellFloor`), values of the prose, and a test that holds every tell of the data's cards at or above its floor. THE DATA SET MOVES: `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b` to `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7`. This is the head I hand in for B2.
+
+**Why.** The first names read of the sweep of the block below. `game-plan/ENEMIES-behaviours.md` l.723: "`TellFloor` is at least 0.60 s regular and 0.70 s elite; `HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards. Boss and lord cards own their own floors." The elites' file says them again (l.23, l.24) and the rosters write the heavy one beside six tells. MEASURED 5:18 PM MT by rg: no file of `src`, `tests`, `bots` or `pipeline` named either, and no name of the data held them. So a line of `pipeline/OVERRIDES.tsv`, or a change of a card, could set a tell under the plan's own floor and nothing would say so.
+
+**What it holds.**
+- Two rows at the end of `pipeline/views.where.tsv` (l.148, l.149). `views.prose.TellFloor` holds two numbers in the order of the plan's words (`values`: a regular's, an elite's; read by `proseNumbers('TellFloor')`), `views.prose.HeavyTellFloor` one (`proseNumber('HeavyTellFloor')`). 200 values of the prose.
+- `tests/data/tell-floors.test.ts` (3 tests): the two are read from the one line, each number by this file's own reading of it; wherever a file of `game-plan/` writes a name with a number it is the data's; every card of the five views of the attacks (`eliteAttacks`, `behaviourAttacks`, `enemyAttacks`, `inheritedAttacks`, `landRuleAttacks`) that holds `tell_s` holds its floor.
+- One paragraph of `pipeline/README.md`. NO SETTING: 1,362 before and after, 0 differ.
+
+**MEASURED.**
+- RED FIRST 5:19:24 to 5:19:28 PM MT: 3 of 3 failed (no such value). Green 5:20:45 PM MT after ONE FAULT OF MY TEST was mended: I had held every card outside the elites' own view to stand in the behaviours' file, and `enemyAttacks` holds cards of the elites' file too ("Heavy Cleave, Ironclad Captain"); an elite's card is now one of the elites' file or one of the behaviours' file headed "..., elite ...".
+- NO TELL STANDS UNDER ITS FLOOR (5:20 PM MT, in the made data): 57 tells asked; 15 a regular's, the lowest 0.6 s, the floor itself; 42 an elite's (10 of them forms of the behaviours' file), the lowest 0.76 s; 17 of a Heavy strike, the lowest 0.84 s. A card that stands in two views is counted in each.
+- PERTURBED: the test, 23 changes, 23 red.
+- `npm run data` 5:20:13 PM MT: 0 settings differ, 306 of 306, data set `1a474400238833f1e5ea1786471bbf928788c09eebbe731d7a65bf08344045d7`.
+- OWN LIST, alone on this machine: 5:22:25 to 5:28:04 PM MT. `npm run data:check` 0, `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit` 0, `npx vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 135 files, 886 passed, 0 failed, 0 skipped (5:22:41 to 5:27:32 PM), `npm run build` 0.
+
+**PICKS.**
+- `TellFloor` is ONE name with two numbers, not two names of my making: the plan gives one name and two words after its numbers, and the reader of the prose keeps several numbers in the order of the words.
+- Which card is an elite's: one of the elites' file, or one of the behaviours' file whose heading reads "..., elite ...". Why: the plan's sentence says "regular" and "elite" and no more. To undo: `ELITE_FORM` and the file's test in `tests/data/tell-floors.test.ts`.
+- The heavy floor is asked of a card whose strike is of the class Heavy (`strikeClass`), over the floor of its kind.
+- Only `tell_s` is asked. NOT ASKED: a card's other tells (`poolTell_s` 0.6 of the Acid Glob, `secondTell_s` 0.75 of the Backlog Brood, the pools of the elites) and the seven cards of these views that hold no `tell_s`; the plan's sentence does not say whether a second tell of a card is "a tell" of the floor.
+
+**NOT DONE.** No file of the game reads the two (none needs to: they are a promise of the plan, held by a test). The other names of the sweep are not read through: for `dive_lead_s`, `dive_lead_cap_L`, `split_child_offset_L`, `ChildGrace`, `LiveAdds`, `CaptainRallyDuration` and `GuardArc` the data holds the value as a measure of its card (MEASURED 5:17 PM MT by a search of the made views), and no marked pick of the game waits for them; the rest are UNKNOWN. The whole `npm test` was not run. No ride was touched.
+
 ## Dec 9, 2026, 5:16 PM MT: the five measures of the Glade's copy under the plan's own names (`GlamourOffset`, `GlamourClearance`, `GlamourAppear`, `GlamourStep`, `GlamourDissolve`), values of the prose. THE DATA SET MOVES: `32b2b4b78cd5bf26c64592d823ca5c45fa2c77d6793aaa39f53c8d555dffe631` to `ac9d1c5b3ac8eafe2bf05c3c028266de7fdadb93f7b92a42ca7e381adc056d6b`. And a second stale place, and a sweep that is my next row.
 
 **Why.** Found by a third search of the game, for "To undo: ... data / view / setting" (MEASURED 5:04 PM MT: 19 files). `src/sim/enemies/glamour.ts`, `glamourMeasures`, a marked pick: "`GlamourOffset`, `GlamourClearance`, `GlamourAppear` and `GlamourStep` are no settings and no named measures: the four are read by place ... To undo: the four places below, when the data names them". The plan names each in code marks with its value: `game-plan/ENEMIES-behaviours.md` l.594 ("Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius plus `GlamourClearance` 0.10 L"), l.595 ("threads in over `GlamourAppear` 0.25 s", "a separate `GlamourStep` 0.22 s"), l.598 ("For `GlamourDissolve` 0.20 s").

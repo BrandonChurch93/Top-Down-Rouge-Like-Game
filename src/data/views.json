@@ -13126,6 +13126,12 @@
       "unit": "",
       "value": 0.5
     },
+    "HeavyTellFloor": {
+      "raw": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.8
+    },
     "HitFlash_lasts_s": {
       "raw": "`HitFlash` lasts 0.05 s; no global freeze",
       "readFromProse": true,
@@ -13149,6 +13155,15 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.25
+    },
+    "TellFloor": {
+      "raw": "`TellFloor` is at least 0.60 s regular and 0.70 s elite",
+      "readFromProse": true,
+      "unit": "s",
+      "values": [
+        0.6,
+        0.7
+      ]
     },
     "WarningBudget": {
       "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",

@@ -18031,6 +18031,12 @@
         "line": 163,
         "words": "reduces eligible direct frontal damage to half (`GuardMultiplier`)"
       },
+      "HeavyTellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards\" (pipeline/views.where.tsv line 149)",
+        "line": 723,
+        "words": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards"
+      },
       "HitFlash_lasts_s": {
         "agreesWith": "HitFlash_s",
         "file": "game-plan/ENEMIES-animation.md",
@@ -18055,6 +18061,12 @@
         "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 113)",
         "line": 38,
         "words": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"
+      },
+      "TellFloor": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`TellFloor` is at least <n> s regular and <n> s elite\" (pipeline/views.where.tsv line 148)",
+        "line": 723,
+        "words": "`TellFloor` is at least 0.60 s regular and 0.70 s elite"
       },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
