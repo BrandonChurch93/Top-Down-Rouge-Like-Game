@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LENT BY THE ENEMIES' BUILDER: LINGERING BILE, "SAME POOL ON TOUGHER ... VERSIONS" (l.557): A HOLD, GREEN ON MAIN (Dec 10, 2026, 11:59 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src. The whole `npm test` was NOT RUN.
+
+THE LEND (the enemies' builder's mail of 11:56 AM MT): "a HOLD on main 57b00891, a new file under tests/sim/enemies/
+alone, no src: ENEMIES-behaviours.md l.557, 'Same pool on tougher ... versions' of Lingering Bile, which floor reader 10
+found under no test ... for each carrier of Lingering Bile on its land ..., one sent plain and one sent tougher, the pool
+each leaves equal in every measure the card names (radius, time, tick, damage class). Keep it clear of health, damage
+numbers and experience ... Green or red, name the sha and the count to me."
+
+THE HEAD: agent/weapons_helper-bile f88cfc942451affaa8ba3b46d886e53cd6f05bbc = main 57b00891 + ONE file,
+tests/sim/enemies/lingering-bile-tougher.test.ts (MEASURED: `git diff --name-only --no-renames 57b00891 HEAD`, one path).
+
+MEASURED: `npx vitest run tests/sim/enemies/lingering-bile-tougher.test.ts`, alone: 1 file passed, 4 passed (4), 0
+failed. `npx tsc --noEmit -p tsconfig.json`: exit 0, before the commit.
+
+WHAT IT RIDES: the enemies' bed (tests/sim/enemies/driver.ts, the real module), a knight who stands. The three carriers
+l.550 names (Marsh Leech, Venom Toad, Bloat Corpse), each asked for plain and asked for tougher (SpawnRequest.tougher
+through enemies.spawn), set where its own parent card starts, stepped to its first pool and on to the pool's end. The
+loops' bound is the bed's level's length in ticks.
+
+WHAT IT HOLDS, the tougher one's pool against the plain one's and both against the card's own measures (read from the
+data): the disc and its radius (l.551), the ticks of its tell (l.551) and of its live window (l.553), its class, once,
+no clock of a second hit and no neutral effect (l.553), its mark (kind, disc, radius, shown from the tick its tell
+begins), its clip, live on its first and on its last live tick, and one pool a sequence.
+NOT HELD, by the lend's word: Hazard.raw, and anything of the body's health, class or experience. Nor where or when the
+pool is laid: the parent card's.
+
+THAT IT BITES, MEASURED by two scratch changes of src, each put back from a copy (`git status --short` showed the test
+file alone after): the pool's live time a second longer on a tougher body (src/sim/enemies/lands/la3.ts, layPool): 2
+failed, 2 passed (the Leech and the Corpse, live 150 against 210); the Toad's pool twice as wide on a tougher body
+(src/sim/enemies/skirmisher.ts, poolsFollow): 1 failed, 3 passed (radius 0.5 against 1).
+
+No PICK. Mailed to the enemies' builder at 11:58 AM MT with the sha and the count.
+
 ## LENT BY THE ENEMIES' BUILDER: THE PACK FLANKER IN PURSUIT CROSSES THE KNIGHT. MEASURED; THE PLAN FORBIDS IT BY NO LINE; NO TEST WRITTEN (Dec 10, 2026, 11:53 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src, no test, no commit but this record. The whole `npm test` was NOT RUN.
