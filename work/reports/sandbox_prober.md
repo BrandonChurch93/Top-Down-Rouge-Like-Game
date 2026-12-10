@@ -2,6 +2,62 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 1:22 AM (clock read) MT: the hand-paint row made again on the merged main 817cc4b7, its three OWED rows made plain (the lead's PR20: "Your offer: YES")
+
+WHAT IT IS. One head over 9ec53a09f (taken for round C by the lead's PR20 of 1:08 AM), branch agent/packs-t62.
+Commits: cac72df87 (main 817cc4b7 merged under my line), the row made again (red first), bfc285050 (the three
+rows plain), this record. Beside the merge: tests/doorways/hand-paint.row.json, hand-paint.test.ts and this
+record alone.
+
+MY PICK, WITH ITS REASON: MAIN 817cc4b7 (round B2 of T62) IS MERGED UNDER MY LINE BEFORE THE ROW IS COUNTED. The
+lead's word: "merge it under your line only where your order says so or your next piece needs it; never rebase".
+The piece needs it: the row is of the tree it is counted on (a ride of the built page to the first hand), and B2
+moves the data set and the stored rides. A row counted on c0a13e39's data would be of a tree that lands no more.
+The merge was clean, no path in conflict; no file of tests/doorways or src/app/doorways came with it;
+pipeline/PICTURE-MEMORY.tsv and PICTURE-MEMORY.page.json came as main holds them (not made by me). Easiest to
+undo: the head stands on 9ec53a09f without the merge, and the row is counted again there.
+
+THE ROW. `node tests/doorways/hand-paint-check.mjs --write`, ALONE, Dec 10, 1:10:02 to 1:11:03 AM, EXIT 0, on the
+whole build of cac72df87 (`npm run build`, 1:09:08 to 1:09:54 AM, exit 0, 1,010 files, 159,803,153 B). MEASURED,
+each window laying its own family, the hand opening at one step in the ride that draws nothing and the ride
+that draws:
+
+| window | first hand at step | textures (line 20) | worked out in script (line 0) | texts written (line 100) | draws (line) | the picture after |
+| --- | --- | --- | --- | --- | --- | --- |
+| wide | 471 | 20 | 0 | 66 | 22 (30) | 0 |
+| ipad | 539 | 18 | 0 | 64 | 26 (42) | 0 |
+| phoneUpright | 474 | 20 | 0 | 64 | 28 (46) | 0 |
+| phoneSideways | 473 | 18 | 0 | 63 | 24 (38) | 0 |
+
+The row before it was of Dec 6 (tree 2ced2aef): 39 to 45 textures, 2 to 4 worked out in script, 186 to 218
+texts written. TWO WINDOWS STAND ON THEIR LINE, with no room: wide and phoneUpright make 20 textures of 20. One
+texture more in a hand's first picture there is red.
+
+RED FIRST. With the row made again, `npx vitest run tests/doorways/hand-paint.test.ts` at 1:11 AM: 3 failed, 11
+passed ("Expect test to fail": the three `it.fails` OWED rows hold today). THE CURE: the three are plain
+tests (no script picture; the textures within their line; the texts written within their line); the file's
+head says when and why. After it: 14 passed.
+
+RUNS ON THIS HEAD (the merged tree, the build of 1:09 AM), each ALONE, MEASURED:
+- `npx tsc --noEmit` exit 0 (1:12 AM); `npx vitest run tests/doorways` 27 files, 193 passed, none expected to
+  fail (1:12:11 to 1:12:36 AM).
+- `node src/app/doorways/picture-memory.mjs --check`: PASS. 388 pictures, peak 297.1 MB of 300 MB (the base
+  79.6 MB; LA1 by its heaviest level 128.9 MB); played: ipad 125.0 MB beside its land, 253.9 MB of the
+  tripwire of 290 MB. THE ROOM UNDER THE 300 LINE IS 2.9 MB on this main.
+- the stand-in check, four windows, 1:12:48 to 1:20:43 AM: EXIT 0, 86 PASS, 0 FAIL. The third ride's fall, its
+  route read from the stored death ride that B2 moved, ends on Defeat in every window.
+- the lost-context check, 1:20:54 to 1:22:17 AM: EXIT 0, 29 PASS, 0 FAIL.
+NOT RUN on this head: the whole test list (the lead names one red on main, tests/world/bodies/ice-phial.test.ts
+l.90, the bodies' builder's: NOT RUN by me), the ride-first measure, the self-pause probe, the picture-memory
+check's played ride, the draw cost, the page check. Free disk 5,694 MB.
+
+NOT DONE, BY THE LEAD'S WORD: pipeline/PICTURE-MEMORY.tsv is made anew "when I name the next trial line, not
+before". The played ride with `--write` waits with it.
+
+THE KEEPER'S MAIL of 12:57 AM (rev 234): O2087 is not closed by him, a9ccbf06 being on no main; answered in one
+line at 1:13 AM (it is handed in, under 9ec53a09f, taken for round C). O1666 waits on the screens' app builder
+by name. O1927 stays on nothing: the page check is NOT RUN by me.
+
 ## Dec 10, 2026, 12:24 AM (clock read) MT: row O1666, the files asked of the net at a ride's first step named, and which of them must come then (none); four rows I called mine are not mine
 
 WHAT IT IS. One head over a9ccbf067 (mailed 12:03 AM), branch agent/packs-t62, on the lead's pr19 of 11:04 PM,
