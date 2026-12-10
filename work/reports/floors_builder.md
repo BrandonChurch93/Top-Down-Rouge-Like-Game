@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:02 AM MT: THE KEEPER'S THREE ROWS OF THE VIEW AND THE CAMERA (O1374, O853, O799) READ ON MAIN; NOTHING WRITTEN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ROWS (the keeper's mail of 7:59 AM MT, rev 245 at 121eac1e9d1ed84c110fa4ff660778a8b74bc159): each another owner's, read on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (under my lent line), one line of each to its owner (the lords' builder, the app's builder), low, no answer asked.
+- MEASURED, 8:00 AM MT, the two files alone, niced: `tests/sim/boss/lords/ipad-lord-camera.test.ts` 7 passed; `tests/ui/hud-top.test.ts` 18 passed; 2 files, 25 passed, 0 failed (about 19 s). No file written, no build, no whole run.
+- O1374 (the lords'), given as MET in all a test holds: l.199 (under the lord's block the ring asks more than the cap, the zoom is the cap), l.230 (the cap on every tick, the real loop), l.234 (the knight's keeping to the edge), l.245 (the markers on); `work/CAMERA.md` l.76 holds the line under ruling 6. LEFT: the still the ruling named (UNKNOWN to me) and the lead's one status to Brandon.
+- O799 (the app's), given as MET: l.111 (the captioned bar's number counts the caption's box and the notches, at every Text size, each window), l.139 (the kind of a fight's bar is the deepest block the fight shows while its boss lives), l.172 and l.193 (the number sent on the real loop). LEFT, not of the row's wait: the two banners that reach below the strip for their seconds, ruled by no line I hold.
+- O853 (the app's), given as PART: l.139 holds that a level's last fight that is no lord's takes the plain bar, so the row's case can stand for a lord's ring alone; no test of main counts the rings against the cap under the captioned bar on the wide window. LEFT: floor reader 7's `tests/app/captioned-bar-ring.test.ts` (4026e1a7 on his line, STATED by the keeper's row, not read by me) to land by the app's builder; I write no second file of it. Whether a lord's fight on the wide window is owed a test of the iPad's kind: UNKNOWN, the lords' builder's word.
+- STILL WAITING: the yes of the lead or the tools' builder for the two rows of tests/tools/skips.list.ts (the block under this one). Main has not moved (57b00891 at 8:01 AM): the count after form A stays owed.
+
 ## Dec 10, 2026, 7:59 AM MT: A RED OF MINE IN THE LISTED HEAD, FOUND BY ME, NOT YET CURED: TWO EXPECTED FAILS HAVE NO ROW IN THE KEPT LIST OF SKIPS; THE CURE WAITS ON THE YES OF THE LIST'S OWNER
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
