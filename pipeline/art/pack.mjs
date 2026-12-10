@@ -105,7 +105,7 @@ export const SHARED_ALWAYS = 'always';
 export function sharedGroupsOf(root = ROOT) {
   const path = join(root, SHARED_GROUPS);
   if (!existsSync(path)) return {};
-  const table = JSON.parse(readFileSync(path, 'utf8'));
+  let table; try { table = JSON.parse(readFileSync(path, 'utf8')); } catch (e) { throw new Error(`${SHARED_GROUPS} is not JSON (${e.message})`); }
   const ids = (w) => Array.isArray(w) && w.length > 0 && w.every((id) => typeof id === 'string' && id.length > 0);
   const ok = table !== null && typeof table === 'object' && !Array.isArray(table) && Object.values(table).every((w) => w === SHARED_ALWAYS || ids(w));
   if (!ok) throw new Error(`${SHARED_GROUPS}: a part's word is "${SHARED_ALWAYS}" or the ids of the weapons that draw it, one at least`);
@@ -132,7 +132,7 @@ export function sharpest(root = ROOT) {
   let best = { name: '', pxPerL: 0 };
   const all = {};
   for (const [name, w] of Object.entries(windows)) {
-    if (!w || typeof w !== 'object' || !(w.width > 0)) continue;
+    if (!w || typeof w !== 'object' || !(w.width > 0) || !(w.height > 0)) continue;
     const ar = w.width / w.height;
     const clamped = Math.min(hi, Math.max(lo, ar));
     let widthL = Math.sqrt(area * clamped);

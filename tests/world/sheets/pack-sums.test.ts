@@ -83,14 +83,14 @@ describe('the pixels of 1 L in each window, and the most of them', () => {
 });
 
 describe('what the closest view asks of the pack', () => {
-  const WINDOWS = { small: { width: 300, height: 300 }, big: { width: 600, height: 600 } };
+  const WINDOWS = { big: { width: 600, height: 600 }, small: { width: 300, height: 300 } };
 
   it('by the data\'s own start: every window\'s pixels for 1 L over the start, and how many times the cut that is', () => {
     const root = tree(WINDOWS);
     const cut = sharpest(root) as Sharp;
     const c = closeView(root) as Close;
     expect([c.start, c.cut]).toEqual([START, cut.pxPerL]);
-    expect(Object.keys(c.windows)).toEqual(['small', 'big']);
+    expect(Object.keys(c.windows)).toEqual(['big', 'small']);
     for (const name of Object.keys(WINDOWS)) {
       expect(c.windows[name]!.pxPerL, name).toBeCloseTo(cut.windows[name]! / START, 9);
       expect(c.windows[name]!.times, name).toBeCloseTo(cut.windows[name]! / START / cut.pxPerL, 9);
@@ -129,7 +129,7 @@ describe('the start of the view a row says, and the cut of a part', () => {
     const none: unknown[] = [
       undefined, null, {}, { kind: 'number', value: 0 }, { kind: 'number', value: -0.5 }, { kind: 'number', value: 1.5 }, { kind: 'number', value: '0.5' },
       { kind: 'number', unit: 'L', value: 0.5 }, { kind: 'list', of: 'number', unit: 'L', value: [0.5] },
-      { kind: 'list', of: 'number', value: [] }, { kind: 'list', of: 'number', value: [0.5, 2] }, { kind: 'list', of: 'number', value: [0.5, 0] }, { kind: 'list', of: 'number', value: 0.5 },
+      { kind: 'list', of: 'number', value: [] }, { kind: 'list', of: 'number', value: [0.5, 2] }, { kind: 'list', of: 'number', value: [0.5, 0] }, { kind: 'list', of: 'number', value: 0.5 }, { kind: 'list', of: 'number', value: null },
       { kind: 'list', of: 'string', value: [0.5] }, { kind: 'list', value: [0.5] }, { kind: 'string', value: 0.5 }, { value: 0.5 },
     ];
     for (const row of none) expect(startOf(row as never), JSON.stringify(row)).toBeNull();
@@ -148,6 +148,7 @@ describe('the start of the view a row says, and the cut of a part', () => {
     // a source that holds less: its own pixels, never more
     expect(cutOf(part(30, 1, 1, 1), TARGET)).toBe(30);
     expect(cutOf(part(120, 1, 2, 4), TARGET)).toBe(120);
+    expect(cutOf(part(240, 2, 2, 4), TARGET)).toBe(120);
   });
 });
 
