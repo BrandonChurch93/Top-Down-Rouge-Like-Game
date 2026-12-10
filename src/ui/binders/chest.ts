@@ -124,7 +124,16 @@ export function mostPlaces(): number {
  * l.31, l.52; LEAD-RULINGS.md l.653 LR494 (2)(g): "A chest of five positions on a phone is one list in one
  * frame, one line for each position"):
  * - `five`: a chest of the most places (chest_war_chest: five cards in a row, the list on a phone); rows that
- *   fall on one item leave four;
+ *   fall on one item leave four; AND EVERY WAR CHEST, of whatever count (the cards and chests builder's row CP1
+ *   of Dec 9, 2026: a war chest of three places, 85 in 100 of them, showed no "War chest: +{amount}", which the
+ *   plan asks of every war chest: game-plan/GAME-PLAN-text.md l.207, "only for a war chest"; LEAD-RULINGS.md
+ *   l.479, LR356 with LR489: the line "stands on a dark pill centred just over the gold block").
+ *   PICK (rule 24 (1); no file composes a war chest of fewer places): the war chest's own file, the one file
+ *   that lays the line and keeps its room in every window at every Text size, with as many of its rows as the
+ *   chest has (the binder shows a file's rows by the rewards, as it does for four of five). Not built: the
+ *   pill laid over the gold of a plain summary, which finds no room over the plate on the upright phone at the
+ *   larger Text sizes (the cards' window), on the sideways phone there (the head's word) and beside COLLECT on
+ *   the iPad at the largest (MEASURED by a probe on the bound pages, Dec 9, 2026; removed).
  * - `overflow`: a smaller chest that pays gold where no rank can be given and offers no Redraw that could be
  *   pressed (chest_overflow: the cards and the note under them);
  * - `plain`: every other chest, on the summaries with and without Redraw.
@@ -133,6 +142,7 @@ export function mostPlaces(): number {
  */
 export function summaryForm(state: State, overlay: ChestOverlay): 'five' | 'overflow' | 'plain' {
   if (overlay.count >= mostPlaces()) return 'five';
+  if (state.field.chests.find((c) => c.id === overlay.chestId)?.source === 'war') return 'five';
   // A chest that gives no rank at all keeps the plain summary: the note stands alone in the cards' place.
   const pays = overlay.places.some((p) => p.kind === 'gold') && overlay.places.some((p) => p.kind !== 'gold');
   if (pays && (!state.meta.start.purchases.chestRedraw || redrawDim(state, overlay) !== null)) return 'overflow';

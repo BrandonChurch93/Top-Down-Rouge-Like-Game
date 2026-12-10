@@ -10,9 +10,10 @@
 // of fewer places took the summary of a plain chest, which holds no such line.
 //
 // THE RULE HELD HERE, on the page as the app composes it, in the four windows at every Text size: a war chest
-// of every count of places the data gives a chest, and one whose places fall on fewer rows, shows the line
-// once, with the war chest's gold as Collect credits it; a chest of another source of the same places shows it
-// nowhere. No number of the game is typed: the counts are the data's (`chest_odds`), the gold the setting's.
+// of every count of places the data gives a chest, whether every place gives a rank, one alone or none (the
+// others pay the overflow's gold, as the chests module lays them), shows the line once, with the war chest's
+// gold as Collect credits it; a chest of another source of the same places shows it nowhere. No number of the
+// game is typed: the counts are the data's (`chest_odds`), the gold the settings'.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -37,7 +38,7 @@ const COUNTS = Object.keys(settings.chest_odds.value as Record<string, number>).
 const PLAIN: ChestSource = 'elite';
 const WAR: ChestSource = 'war';
 
-/** A ride with an open chest of `rows` places that give a rank, of `countOf` places, dropped by the source given, at a Text size. */
+/** A ride with an open chest of `countOf` places, of which `rows` give a rank and the others pay the overflow's gold, dropped by the source given, at a Text size. */
 function withChest(window: string, pct: number, source: ChestSource, rows: number, countOf: number): { core: Core; state: State } {
   const core = makeCore(window);
   core.setTextSize(pct);
@@ -46,7 +47,8 @@ function withChest(window: string, pct: number, source: ChestSource, rows: numbe
   const state = core.state()!;
   const id = state.field.chests.length;
   state.field.chests.push({ id, pos: { ...state.rider.pos }, source, baseGold: settingNumber('war_chest_gold'), opened: false, touched: true });
-  const places = RELICS.slice(0, rows).map((item) => ({ kind: 'rank' as const, item, rank: STEP, gold: 0 }));
+  const paid = settingNumber('chest_overflow_gold');
+  const places: ChestOverlay['places'] = Array.from({ length: countOf }, (_, i) => (i < rows ? { kind: 'rank' as const, item: RELICS[i]!, rank: STEP, gold: 0 } : { kind: 'gold' as const, item: null, rank: 0, gold: paid }));
   const overlay: ChestOverlay = { kind: 'chest', chestId: id, stage: 'summary', count: countOf, choices: [], places, redraws: 0, inputFrom: state.run.gateTick };
   state.run.overlay = overlay;
   return { core, state };
@@ -57,7 +59,7 @@ describe('every war chest tells its own gold', () => {
   it.each(WINDOWS)('%s: a war chest of every count of places, at every Text size, shows the line once; a chest of another source shows it nowhere', (window) => {
     const faults: string[] = [];
     let seen = 0;
-    for (const pct of textScales().map(pctOf)) for (const countOf of COUNTS) for (const rows of new Set([countOf, STEP])) for (const owned of [false, true]) {
+    for (const pct of textScales().map(pctOf)) for (const countOf of COUNTS) for (const rows of new Set([countOf, STEP, 0])) for (const owned of [false, true]) {
       for (const source of [WAR, PLAIN]) {
         const { core, state } = withChest(window, pct, source, rows, countOf);
         state.meta.start.purchases.chestRedraw = owned;
@@ -66,7 +68,7 @@ describe('every war chest tells its own gold', () => {
         const times = texts(core).filter((t) => t === line).length;
         const want = source === WAR ? STEP : 0;
         seen += 1;
-        if (times !== want) faults.push(`${window} Text ${pct}, a chest of ${countOf} places on ${rows} rows by "${source}", Redraw ${owned ? 'owned' : 'not owned'}, on ${core.screen().moment}: "${line}" stands ${times} times, not ${want}`);
+        if (times !== want) faults.push(`${window} Text ${pct}, a chest of ${countOf} places, ${rows} with a rank, by "${source}", Redraw ${owned ? 'owned' : 'not owned'}, on ${core.screen().moment}: "${line}" stands ${times} times, not ${want}`);
       }
     }
     console.log(`the war chest's line, ${window}: ${seen} chests, ${faults.length} faults`);
