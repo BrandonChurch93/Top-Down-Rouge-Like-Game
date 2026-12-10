@@ -28,12 +28,12 @@ import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:f
 import { dirname, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
-import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
+import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pageStorage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
 import {
-  CLIP, CONFIG, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, secondOfStep, stepOfSecond,
+  CLIP, CONFIG, RIDE_ROUTE, clipPictures, configWindows, isCommitted, replayFitsWindow, replayMoments, replayOfView, roadLacks, secondOfStep, stepOfSecond,
   unitViews, viewFile, viewLacks, viewsOf,
 } from './lib/views-read.mjs';
 
@@ -664,6 +664,311 @@ export async function routeWalk(opened, window, view) {
   return { walked, level: null, seed: null };
 }
 
+/**
+ * A ROAD WALKED TO A SCREEN, for a still of the screen as a player meets it (a view's `road`; the mapper's row
+ * O2324, by the lead's line of Dec 9, 2026, 10:17 AM MT: "each screen the film shows is taken as a player meets
+ * it and not as a fixed look"). The page is opened at the route's first screen as the play proof opens it
+ * (tools/playproof.mjs, SEAM.routes: the Title, which the app lays live), then each control of `presses` is
+ * pressed in its order, with one call of the loop after it, in which the app takes the press. Nothing is drawn
+ * but where the page waits for a picture: a screen that names no control yet is drawn once and asked again (the
+ * app lays a screen's controls with its first picture).
+ * Refused, by name: a page that opens on another screen than the route's first; a control the screen does not
+ * show; one that takes no press; a press that begins a ride (a road to a screen's still ends in the menus); a
+ * press after which the same screen and moment stand.
+ * Passed: a press that moves the moment alone (a locked row's line is a screen a player meets).
+ * Gives { first, passed: [{ pressed, from, to }], stands }: the route's first screen, each press with the
+ * screens before and after it as "id/moment", and the screen that stands at its end.
+ * @param {{ route: { screen: string, moment: string }, presses: string[], open: (screen: string, moment: string) => Promise<unknown>, screen: () => Promise<{ id: string, moment: string }>, run: () => Promise<unknown>, controls: () => Promise<{ id: string, enabled: boolean }[]>, draw: () => Promise<unknown>, press: (control: any) => Promise<unknown>, step: () => Promise<unknown> }} ask
+ */
+export async function roadWalk(ask) {
+  const { route, presses } = ask;
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  await ask.open(route.screen, route.moment);
+  const first = await ask.screen();
+  if (first.id !== route.screen || first.moment !== route.moment) throw new Error(`"${said(first)}" stands, not the road's first screen ${route.screen}/${route.moment}`);
+  const passed = [];
+  let stands = first;
+  for (const id of presses) {
+    let controls = await ask.controls();
+    if (controls.length === 0) { await ask.draw(); controls = await ask.controls(); }
+    const control = controls.find((c) => c.id === id) ?? null;
+    if (control === null) throw new Error(`${said(stands)} shows no control ${id} for the road's press ${passed.length + 1}; it shows ${controls.map((c) => c.id).join(', ') || 'none'}`);
+    if (control.enabled !== true) throw new Error(`the control ${id} of ${said(stands)} takes no press: the road's press ${passed.length + 1} is one no player can make`);
+    await ask.press(control);
+    await ask.step();
+    if ((await ask.run()) !== null) throw new Error(`the press of ${id} on ${said(stands)} began a ride: a road to a screen's still ends in the menus`);
+    const now = await ask.screen();
+    if (now.id === stands.id && now.moment === stands.moment) throw new Error(`${said(stands)} still stands after the press of ${id}: the road's press ${passed.length + 1} moves nothing`);
+    passed.push({ pressed: id, from: said(stands), to: said(now) });
+    stands = now;
+  }
+  return { first, passed, stands };
+}
+
+/**
+ * What a still says of its road: where it began and each control pressed with the screen it led to, and of a
+ * road of a save that has ridden, the ride the save was made by; of a screen with no road, that it was opened
+ * from outside (the app lays such a screen as the planning's composed file stands, but for the Title, which it
+ * lays live: src/app/core.ts, openScreen), and where the view says so itself, that it is COMPOSED and why.
+ * @param {{ route: string, first: string, passed: { pressed: string, from: string, to: string }[], ridden?: { ride: string, window: string, seed: number, level: string, steps: number } } | undefined} road
+ * @param {string} [composed] the view's own word of why it is kept composed
+ */
+export function roadWords(road, composed = undefined) {
+  if (road === undefined || road === null) return `, opened from outside at that moment, by no road${typeof composed === 'string' ? `: COMPOSED, a look no player meets (${composed})` : ''}`;
+  const save = road.ridden ? `, on a save that has ridden ${road.ridden.ride} on the page itself (${road.ridden.level}, seed ${road.ridden.seed}, ${road.ridden.steps} steps, in the window ${road.ridden.window})` : '';
+  return `, as a player meets it by the road ${road.route}${save}: ${road.first}${road.passed.map((p) => `, ${p.pressed} pressed: ${p.to}`).join('')}`;
+}
+
+/** The calls of the page a road is pressed on by, beside the views' own (NEEDS). */
+const ROAD_NEEDS = ['controls', 'advanceUntil'];
+
+/**
+ * One press of the mouse at a control's middle: the pointer moved there, the button down and up, a picture
+ * frame after each, as a finger's two events have one (tools/playproof.mjs, fingerPress).
+ * PICK (the windows' devices: the plan gives the wide screen no touch; game-plan names the mouse a device of
+ * the computer): where a window takes no finger a road is pressed by the mouse. To undo: refuse such a window,
+ * as a clip of a route does.
+ * @param {import('playwright-core').Page} page
+ * @param {{ x: number, y: number, width: number, height: number }} control its box in device pixels of the game's window
+ */
+async function mousePress(page, control) {
+  // A point of the canvas, given in device pixels of the game's window, as a point of the page.
+  const point = await page.evaluate(([px, py]) => {
+    const r = document.querySelector('canvas').getBoundingClientRect();
+    const layout = window.showcase.layout();
+    return { x: r.left + (px * r.width) / layout.widthPx, y: r.top + (py * r.height) / layout.heightPx };
+  }, [control.x + control.width / 2, control.y + control.height / 2]);
+  const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await frame();
+  await page.mouse.up();
+  await frame();
+}
+
+/**
+ * The road of a view walked on a page (roadWalk), pressed as the window's player presses: by a finger where
+ * the window takes one, by the mouse where it takes none. Gives roadWalk's record.
+ */
+async function roadOnPage(opened, window, view, picture, saved = false) {
+  const { page } = opened;
+  const lacks = roadLacks(view.road);
+  if (lacks.length) throw new Error(`the view's road lacks ${lacks.join('; ')}`);
+  const route = SEAM.routes[view.road.route];
+  if (!route) throw new Error(`the play proof rides no route "${view.road.route}" (tools/playproof.mjs, SEAM.routes)`);
+  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), ROAD_NEEDS);
+  if (missing.length) throw new Error(`window.showcase lacks ${missing.join(', ')}: a road can not be pressed on`);
+  const cdp = window.touch === true ? await opened.context.newCDPSession(page) : null;
+  return roadWalk({
+    route, presses: view.road.presses,
+    // A page that holds a save is opened nowhere: it must stand on the route's first screen by itself, as a
+    // player's does at a launch (roadWalk refuses any other).
+    open: saved ? async () => undefined : (screen, moment) => call(page, 'openScreen', screen, moment),
+    screen: () => call(page, 'screen'),
+    run: () => call(page, 'run'),
+    controls: () => call(page, 'controls'),
+    draw: () => stillBytes(page, picture),
+    press: (control) => (cdp !== null ? fingerPress(page, cdp, control) : mousePress(page, control)),
+    // One call of the loop, as after every press of the play proof: the app takes the press in it.
+    step: () => call(page, 'advanceUntil', 1),
+  });
+}
+
+/** The calls of the page a save is ridden by, beside the views' own (NEEDS). */
+const RIDE_NEEDS = ['controls', 'seedNextRun', 'advanceUntil', 'gameReplay', 'clock', 'queueInputs'];
+
+/** The most presses a ride may take to begin: a bound of this tool (Ride on the Title of a first launch is one), no number of the game. */
+const RIDE_PRESSES_MOST = 4;
+
+/** The most pictures a ride is waited for after the press that begins it: a bound of this tool (three were met, MEASURED), no number of the game. */
+const RIDE_WAITS_MOST = 40;
+
+/** What two values hold apart, as dotted names: `apart` where both hold a name with other words or `here` lacks one, `beside` where `here` holds a name `file` lacks. The order of an object's names is nothing; a list's order is its own. */
+function heldApart(file, here, name, found = { apart: [], beside: [] }) {
+  const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  if (isObject(file) && isObject(here)) {
+    for (const key of Object.keys(file)) {
+      if (!Object.hasOwn(here, key)) found.apart.push(name ? `${name}.${key}` : key);
+      else heldApart(file[key], here[key], name ? `${name}.${key}` : key, found);
+    }
+    for (const key of Object.keys(here)) if (!Object.hasOwn(file, key)) found.beside.push(name ? `${name}.${key}` : key);
+    return found;
+  }
+  if (Array.isArray(file) && Array.isArray(here) && file.length === here.length) {
+    file.forEach((v, i) => heldApart(v, here[i], `${name}[${i}]`, found));
+    return found;
+  }
+  if (file !== here) found.apart.push(name);
+  return found;
+}
+
+/**
+ * A STORED RIDE RIDDEN ON THE GAME'S OWN PAGE, for the save it leaves (the lead's word of Dec 9, 2026,
+ * 1:51 PM MT: "The five stills are of a save that has ridden, made by riding on the page itself: ... level 1
+ * cleared by the tape of the judged ride, nothing bought"). The page is one that keeps its save and holds none
+ * (openGamePage with an empty `save`): it must stand on the Title of a first launch BY ITSELF. The ride is begun
+ * as a player begins it, by the control that leads on (the play proof's, SEAM.lead), with the ride's seed told
+ * to the page as the play proof tells it. The page's ride must BEGIN AS THE FILE'S: seed, cap row and every
+ * word of the file's start (the page's start may hold words beside, said by name in `beside`). Then the file's
+ * inputs are handed to the page's own run, each taken at its own tick, and the loop is called on until a screen
+ * of an end stands. The ride must END AS THE FILE ENDS, at the file's step, having taken the file's inputs and
+ * no other. Nothing of a state is set from outside: what the page then keeps is what a player's page keeps
+ * after that ride.
+ * Refused, by name: a page that opens on another screen (it holds a save already); a screen with no control
+ * that leads on to a ride; a ride that begins apart from the file's; one that stood past an input's tick before
+ * the inputs were handed; a page that takes no step; no end at the file's step; an end apart from the file's;
+ * a ride that took an input the file does not hold at that tick, or not every input of the file in its order.
+ * Gives { first, pressed, steps, end, stands, beside, twice }: `twice`, the inputs the page's own run made at
+ * the tick where the file holds the same one (see the pick below).
+ * @param {{ replay: any, path: string, first: { screen: string, moment: string }, results: readonly string[], lead: (screen: { id: string, moment: string }) => string | null, screen: () => Promise<{ id: string, moment: string }>, controls: () => Promise<{ id: string, enabled: boolean }[]>, draw: () => Promise<unknown>, press: (control: any) => Promise<unknown>, seed: (seed: number) => Promise<unknown>, clock: () => Promise<{ step: number } | null>, begun: () => Promise<any>, queue: (inputs: unknown[]) => Promise<unknown>, step: (steps: number) => Promise<{ screen: { id: string, moment: string }, clock: { step: number } | null }>, run: () => Promise<any> }} ask
+ */
+export async function rideOnPage(ask) {
+  const { replay, path, first, results } = ask;
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  const opened = await ask.screen();
+  if (opened.id !== first.screen || opened.moment !== first.moment) throw new Error(`"${said(opened)}" stands where the page opened, not ${first.screen}/${first.moment}: the ride that makes a save begins on a page that holds no save`);
+  await ask.seed(replay.seed);
+  const pressed = [];
+  let stands = opened;
+  while ((await ask.clock()) === null) {
+    const id = ask.lead(stands);
+    if (id === null) throw new Error(`${said(stands)} shows no control that leads on to a ride${pressed.length ? ` (pressed so far: ${pressed.join(', ')})` : ''}`);
+    if (pressed.length >= RIDE_PRESSES_MOST) throw new Error(`${pressed.length} presses began no ride (${pressed.join(', ')}); ${said(stands)} stands`);
+    let controls = await ask.controls();
+    if (!controls.some((c) => c.id === id)) { await ask.draw(); controls = await ask.controls(); }
+    const control = controls.find((c) => c.id === id) ?? null;
+    if (control === null) throw new Error(`${said(stands)} shows no control ${id}, the way on to a ride; it shows ${controls.map((c) => c.id).join(', ') || 'none'}`);
+    if (control.enabled !== true) throw new Error(`the control ${id} of ${said(stands)} takes no press: no player can begin the ride there`);
+    await ask.press(control);
+    pressed.push(id);
+    // One call of the loop, as after every press of the play proof: the app takes the press in it. The ride
+    // stands when the page has what the field asks for (MEASURED Dec 9, 2026, MT: after Ride the Title's name
+    // still stands, its controls gone, for some calls): while no run stands and the control pressed is gone, a
+    // picture, for which the page waits for its files, and one call more, RIDE_WAITS_MOST times at most.
+    await ask.step(1);
+    for (let waits = 0; waits < RIDE_WAITS_MOST && (await ask.clock()) === null && !(await ask.controls()).some((c) => c.id === id); waits++) {
+      await ask.draw();
+      await ask.step(1);
+    }
+    stands = await ask.screen();
+    if ((await ask.clock()) === null && !(await ask.controls()).some((c) => ask.lead(stands) === c.id)) throw new Error(`the press of ${id} began no ride: ${said(stands)} stands with ${(await ask.controls()).map((c) => c.id).join(', ') || 'no control'}`);
+  }
+  const begun = await ask.begun();
+  const start = heldApart(replay.start, begun?.start ?? null, 'start');
+  const apart = [...(begun?.seed === replay.seed ? [] : ['seed']), ...(begun?.capRow === replay.capRow ? [] : ['capRow']), ...start.apart];
+  if (apart.length) throw new Error(`the page's ride does not begin as ${path}: apart are ${apart.join(', ')}`);
+  const beside = start.beside.map((name) => name.slice('start.'.length));
+  // An input is taken at the first step from its tick on (src/app/core.ts): one handed late would be taken late.
+  const at = (await ask.clock())?.step ?? 0;
+  const late = replay.inputs.find((input) => input.tick < at) ?? null;
+  if (late !== null) throw new Error(`the page's ride stood at step ${at} before the inputs of ${path} could be handed, and the file holds an input of tick ${late.tick}`);
+  await ask.queue(replay.inputs);
+  let clock = await ask.clock();
+  for (;;) {
+    if (results.includes(stands.id)) break;
+    if (clock === null) throw new Error(`the page's ride is gone at ${said(stands)} with no end's screen`);
+    if (clock.step >= replay.steps) throw new Error(`the page's ride has no end at the file's step ${replay.steps}: ${said(stands)} stands at step ${clock.step}`);
+    const before = clock.step;
+    const now = await ask.step(replay.steps - clock.step);
+    stands = now.screen;
+    clock = now.clock;
+    if (clock !== null && clock.step === before && !results.includes(stands.id)) throw new Error(`the page takes no step: ${said(stands)} stands at step ${before} of ${replay.steps}`);
+  }
+  const run = await ask.run();
+  const ended = heldApart(replay.end, run?.end ?? null, 'end');
+  if (run === null || run.step !== replay.steps || ended.apart.length || ended.beside.length) throw new Error(`the page's ride ends apart from ${path}: the page at step ${run?.step ?? 'none'} with ${JSON.stringify(run?.end ?? null)}, the file at step ${replay.steps} with ${JSON.stringify(replay.end)}`);
+  // The page's run took the file's inputs, each in its place, and none of a device or of the window.
+  // PICK (the lead's word names "the tape of the judged ride"; no line says what the page may add): an input
+  // the page's own run made AT THE TICK WHERE THE FILE HOLDS THE SAME ONE is passed and said by name (`twice`).
+  // A chest's show owes the rules a Skip at its own end (src/app/core.ts, skipOwed), the file holds that Skip
+  // from the ride it was recorded on, and the page that rides makes it again; the rules take the first and a
+  // Skip on a chest's choice or summary does nothing (src/sim/chests/index.ts, exact-rules D7). MEASURED Dec 9,
+  // 2026, MT, on the iPad's judged ride of LA1.1: one such, the Skip of tick 27,185, and the ride ends as the
+  // file. Every other input beside the file's is refused. To undo: refuse `twice` as well.
+  const took = (await ask.begun())?.inputs;
+  const twice = [];
+  if (took !== undefined) {
+    const words = (value) => JSON.stringify(value, (_name, held) => (held !== null && typeof held === 'object' && !Array.isArray(held) ? Object.fromEntries(Object.keys(held).sort().map((k) => [k, held[k]])) : held));
+    const ofTick = new Map();
+    for (const input of replay.inputs) ofTick.set(input.tick, [...(ofTick.get(input.tick) ?? []), words(input)]);
+    let next = 0;
+    for (const input of took) {
+      if (next < replay.inputs.length && words(input) === words(replay.inputs[next])) next += 1;
+      else if ((ofTick.get(input.tick) ?? []).includes(words(input))) twice.push(input);
+      else throw new Error(`the page's ride took other inputs than those of ${path}: ${words(input)} is none of the file's in its place (the file's next is ${next < replay.inputs.length ? words(replay.inputs[next]) : 'none'})`);
+    }
+    if (next < replay.inputs.length) throw new Error(`the page's ride took other inputs than those of ${path}: ${next} of the file's ${replay.inputs.length}, and not ${words(replay.inputs[next])}`);
+  }
+  return { first: said(opened), pressed, steps: run.step, end: run.end, stands, beside, twice };
+}
+
+/** The saves made in this run, each a promise: one ride serves every still that names it. */
+const SAVES = new Map();
+
+/**
+ * THE SAVE A STORED RIDE LEAVES, made once a run for each ride named (by the site, the file and its bytes): a
+ * browser of its own is launched (`own`), the page that keeps its save opened in the window of the config the
+ * ride was recorded in, the ride ridden (rideOnPage), the page's storage read, the browser closed. Gives
+ * { entries, record }: what the storage held, a name to its words, for openGamePage's `save`, and what a still's
+ * record says of the ride. A ride that was refused is refused for every still that names it.
+ * @param {string} baseUrl
+ * @param {string} named the ride as the view names it
+ * @param {{ path: string, replay: any }} found readReplay's
+ * @param {() => Promise<{ browser: any }>} own
+ */
+function riddenSave(baseUrl, named, found, own) {
+  const rideSha256 = fileHash(found.path);
+  const key = [baseUrl, found.path, rideSha256].join('\n');
+  if (!SAVES.has(key)) SAVES.set(key, makeSave(baseUrl, named, found, rideSha256, own));
+  return SAVES.get(key);
+}
+
+async function makeSave(baseUrl, named, found, rideSha256, own) {
+  const { replay } = found;
+  if (replay?.start === null || typeof replay?.start !== 'object' || !Array.isArray(replay.inputs)) throw new Error(`${named} holds no ride (a start and its inputs)`);
+  const window = windowsAsked(null).find((w) => replayFitsWindow(replay, w)) ?? null;
+  if (window === null) throw new Error(`${named} was recorded in no window of the config${replay.start.view ? ` (its field is ${replay.start.view.w} by ${replay.start.view.h})` : ' (it names no field)'}: a ride is ridden in the window it was recorded in`);
+  const first = SEAM.routes[RIDE_ROUTE];
+  if (!first) throw new Error(`the play proof rides no route "${RIDE_ROUTE}" (tools/playproof.mjs, SEAM.routes)`);
+  const startedAt = process.hrtime.bigint();
+  const launched = await own();
+  try {
+    const opened = await openGamePage(launched.browser, baseUrl, window, { needs: [...NEEDS, ...RIDE_NEEDS], save: {} });
+    try {
+      const { page } = opened;
+      const layout = await call(page, 'layout');
+      if (replay.capRow !== layout.capRow) throw new Error(`${named} was recorded on the cap row ${replay.capRow}; the window ${window.name} plays on ${layout.capRow}`);
+      const cdp = window.touch === true ? await opened.context.newCDPSession(page) : null;
+      const rode = await rideOnPage({
+        replay, path: named, first, results: SEAM.screens.results,
+        lead: (screen) => SEAM.lead(screen),
+        screen: () => call(page, 'screen'),
+        controls: () => call(page, 'controls'),
+        draw: () => stillBytes(page, {}),
+        press: (control) => (cdp !== null ? fingerPress(page, cdp, control) : mousePress(page, control)),
+        seed: (seed) => call(page, 'seedNextRun', seed),
+        clock: () => call(page, 'clock'),
+        begun: () => call(page, 'gameReplay'),
+        queue: (inputs) => call(page, 'queueInputs', inputs),
+        step: (steps) => call(page, 'advanceUntil', steps),
+        run: () => call(page, 'run'),
+      });
+      const entries = await pageStorage(page);
+      const names = Object.keys(entries);
+      if (names.length === 0) throw new Error(`the page kept nothing in its storage after it rode ${named}: there is no save to meet`);
+      if (opened.faults.length) throw new Error(`the page that rode ${named} said: ${opened.faults.join('; ')}`);
+      return {
+        entries,
+        record: { ride: named, rideSha256, window: window.name, seed: replay.seed, level: replay.start.level, first: rode.first, pressed: rode.pressed, steps: rode.steps, end: rode.end, stands: `${rode.stands.id}/${rode.stands.moment}`, beside: rode.beside, twice: rode.twice, entries: names.length, seconds: secondsSince(startedAt) },
+      };
+    } finally {
+      await opened.close();
+    }
+  } finally {
+    await launched.browser.close();
+  }
+}
+
 /** The calls of the page a route is pressed on by, for a tool that opens the page itself. */
 export const ROUTE_PAGE_NEEDS = ['openScreen', 'screen', 'run', 'gamePng', ...ROUTE_NEEDS];
 
@@ -691,6 +996,20 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
       continue;
     }
     const fault = (why) => page.map((j) => ({ name: j.entry.name, kind: j.entry.kind, window: window.name, fault: why }));
+    // A road of a save that has ridden: the save is made first, in a browser of its own, once for the ride.
+    let save = null;
+    const road = page[0].entry.view?.road;
+    if (typeof road?.ridden === 'string') {
+      try {
+        const lacks = roadLacks(road);
+        if (lacks.length) throw new Error(`the view's road lacks ${lacks.join('; ')}`);
+        if (own === null) throw new Error('no browser of its own was given to the engine (writeWindow, own)');
+        save = await riddenSave(baseUrl, road.ridden, page[0].ridden ?? readReplay(road.ridden), own);
+      } catch (e) {
+        done.push(...fault(`the save of the view's road was not made: ${String(e.message ?? e).split('\n')[0]}`));
+        continue;
+      }
+    }
     let launched;
     try {
       if (own === null) throw new Error('none was given to the engine (writeWindow, own)');
@@ -700,7 +1019,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
       continue;
     }
     try {
-      done.push(...await writePage(launched.browser, baseUrl, window, page, hz, fps, out, keepFrames, headless));
+      done.push(...await writePage(launched.browser, baseUrl, window, page, hz, fps, out, keepFrames, headless, save));
     } finally {
       await launched.browser.close();
     }
@@ -731,13 +1050,14 @@ export function pagesOf(jobs) {
 }
 
 /** One page of a window's views (pagesOf), opened, its views written in the order given, closed: writeWindow's record of each. */
-async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFrames, headless) {
+async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFrames, headless, save = null) {
   const jobs = order;
   const done = [];
   let opened;
   const openedAt = process.hrtime.bigint();
   try {
-    opened = await openGamePage(browser, baseUrl, window, { needs: NEEDS });
+    // `save`: riddenSave's, for the one view of a road of a save that has ridden: the page keeps the save and meets it.
+    opened = await openGamePage(browser, baseUrl, window, { needs: NEEDS, ...(save === null ? {} : { save: save.entries }) });
   } catch (e) {
     return jobs.map((j) => ({ name: j.entry.name, kind: j.entry.kind, window: window.name, fault: String(e.message ?? e).split('\n')[0] }));
   }
@@ -785,13 +1105,28 @@ async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFram
           loaded = null;
           continue;
         }
+        if (job.replay === null && view.road !== undefined) {
+          // The screen as a player meets it: reached by the road's presses, and no picture kept of a road that
+          // ends elsewhere than the view names.
+          loaded = null;
+          if ((save !== null) !== (typeof view.road.ridden === 'string')) throw new Error(save === null ? `the view's road names the ride ${view.road.ridden} and no save of it was made` : 'the page holds a save and the view\'s road names no ride');
+          const walked = await roadOnPage(opened, window, view, picture, save !== null);
+          const road = { route: view.road.route, ...(save === null ? {} : { ridden: save.record }), first: `${walked.first.id}/${walked.first.moment}`, passed: walked.passed };
+          if (walked.stands.id !== view.screen || (typeof view.moment === 'string' && walked.stands.moment !== view.moment)) throw new Error(`"${walked.stands.id}/${walked.stands.moment}" stands after the road (${road.first}${road.passed.map((p) => `, ${p.pressed} pressed: ${p.to}`).join('')}), not the screen the view names, ${view.screen}${typeof view.moment === 'string' ? `/${view.moment}` : ''}`);
+          const still = await keepStill(opened.page, file, picture);
+          const stands = await call(opened.page, 'screen');
+          if (stands.id !== walked.stands.id || stands.moment !== walked.stands.moment) throw new Error(`"${stands.id}/${stands.moment}" stands after the picture, not the screen the road reached, ${walked.stands.id}/${walked.stands.moment}`);
+          done.push({ ...base, screen: stands, road, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          continue;
+        }
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
           loaded = null;
           const still = await keepStill(opened.page, file, picture);
           const stands = await call(opened.page, 'screen');
           if (stands.id !== view.screen || (typeof view.moment === 'string' && stands.moment !== view.moment)) throw new Error(`"${stands.id}/${stands.moment}" stands, not the screen the view names`);
-          done.push({ ...base, screen: stands, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          // A view kept at its composed look says so itself, and why (`composed`): its record carries the word.
+          done.push({ ...base, screen: stands, ...(typeof view.composed === 'string' ? { composed: view.composed } : {}), bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         const { path, replay } = job.replay;
@@ -941,7 +1276,24 @@ export async function main(a = args()) {
       const lacks = viewLacks(entry, Object.keys(windows));
       if (lacks.length) { results.push({ name: entry.name, kind: entry.kind, window: entry.view?.window ?? null, shows: entry.view?.shows ?? null, notSet: lacks, fault: `not set: it lacks ${lacks.join(', ')}` }); continue; }
       const window = { ...windows[entry.view.window], name: entry.view.window };
-      if (entry.kind === 'still' && typeof entry.view.screen === 'string') { jobs.push({ entry, window, replay: null }); continue; }
+      if (entry.kind === 'still' && typeof entry.view.screen === 'string') {
+        // The ride a road's save is made by, where the road names one: read, refused by name as a view's replay
+        // is, and of a committed file where the view is the config's.
+        if (typeof entry.view.road?.ridden === 'string') {
+          try {
+            const found = readReplay(entry.view.road.ridden);
+            rules.sim.refuseReplay(found.replay, rules.data);
+            const committed = isCommitted(found.path);
+            if (!trial && committed !== true) throw new Error(`${found.path} is not committed${committed === null ? ' as far as git says' : ' (or is changed since)'}: a save is made by a committed replay`);
+            jobs.push({ entry, window, replay: null, ridden: found, riddenCommitted: committed });
+          } catch (e) {
+            results.push({ name: entry.name, kind: entry.kind, window: window.name, shows: entry.view.shows ?? null, fault: isRefusal(e) ? `the ride of its save is refused (${e.name}): ${e.message}` : String(e.message ?? e) });
+          }
+          continue;
+        }
+        jobs.push({ entry, window, replay: null });
+        continue;
+      }
       if (entry.kind === 'clip' && typeof entry.view.route === 'string') {
         // The ride its level is ridden by, where the view names one: read, refused by name as a view's replay
         // is, and of a committed file where the view is the config's.
@@ -998,7 +1350,7 @@ export async function main(a = args()) {
           const written = await writeWindow(launched.browser, site.url, window, toWrite.filter((j) => j.window.name === window.name), hz, fps, out, Boolean(a['keep-frames']), headless, () => launch({ gpu: Boolean(a.gpu) }));
           for (const w of written) {
             const job = toWrite.find((j) => j.entry.name === w.name);
-            results.push(job && job.replay ? { ...w, replayCommitted: job.committed } : w);
+            results.push(job && job.replay ? { ...w, replayCommitted: job.committed } : job && job.ridden && w.road?.ridden ? { ...w, road: { ...w.road, ridden: { ...w.road.ridden, committed: job.riddenCommitted } } } : w);
           }
         }
       } finally {
@@ -1017,7 +1369,7 @@ export async function main(a = args()) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
     else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
     else if (r.route) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second; ${routeWords({ route: r.route, fps: r.fps, walked: r.walked, level: r.levelPart, levelId: r.level, seed: r.seed, ride: r.ride, ridden: r.ridden })}${rideTakenWords(r)}; before its first picture ${r.before.screen.id}/${r.before.screen.moment} was pressed on by ${r.before.pressed}; each menu held ${r.heldSeconds} s; the state of its last step equal to the rules played headless from the run's own replay`);
-    else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}`);
+    else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}${roadWords(r.road, r.composed)}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));
   const notSet = results.filter((r) => r.notSet).length;
