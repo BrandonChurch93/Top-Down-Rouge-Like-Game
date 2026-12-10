@@ -99,6 +99,12 @@ interface Stay {
 }
 interface Seen { stays: Stay[]; came: { at: number; id: number; slot: number }[]; left: { at: number; id: number; body: string }[]; back: { at: number; id: number; body: string; fight: boolean }[] }
 
+/** The place in the arrivals of a body that came back: the place it took when it left. */
+function arrivalSlot(seen: Pick<Seen, 'came' | 'left' | 'back'>, b: Seen['back'][number]): number {
+  const left = seen.left.filter((l) => l.body === b.body && l.at < b.at).at(-1)!;
+  return seen.came.find((c) => c.id === left.id)!.slot;
+}
+
 function ride(level: LevelId): Seen {
   const stays = new Map<number, Stay>();
   const seen: Seen = { stays: [], came: [], left: [], back: [] };
@@ -691,15 +697,27 @@ describe(`Land 5, ${VETERAN}: the two named elites in veteran trim, on the real 
     // the last. A ride on which one alone was withdrawn at each warning holds no such pair (the ride of this
     // head: one at each of its two warnings), and the clause is then held by nothing here.
     const gap = ticksOf(landData.number('elite_return_gap_s'));
-    const slotOf = (b: Seen['back'][number]): number => {
-      const left = seen.left.filter((l) => l.body === b.body && l.at < b.at).at(-1)!;
-      return seen.came.find((c) => c.id === left.id)!.slot;
-    };
+    const slotOf = (b: Seen['back'][number]): number => arrivalSlot(seen, b);
     for (let i = 1; i < seen.back.length; i++) {
       const [a, b] = [seen.back[i - 1]!, seen.back[i]!];
       if (seen.left.some((l) => l.at > a.at && l.at < b.at)) continue;
       expect(b.at - a.at).toBe(gap);
       expect(slotOf(b)).toBeGreaterThan(slotOf(a));
     }
+  });
+});
+
+// MADE DATA, no ride: the ticks, ids and names below are this file's own.
+describe('the place in the arrivals of a body that came back (the watch\'s own reading, on made data)', () => {
+  const came = [{ at: 10, id: 1, slot: 0 }, { at: 20, id: 2, slot: 1 }, { at: 60, id: 5, slot: 2 }];
+  const left = [{ at: 30, id: 2, body: 'b' }, { at: 70, id: 4, body: 'b' }, { at: 70, id: 5, body: 'c' }];
+  const back = [{ at: 40, id: 4, body: 'b', fight: false }, { at: 80, id: 7, body: 'b', fight: false }, { at: 81, id: 8, body: 'c', fight: false }];
+
+  it('a body withdrawn once comes back with the place of its arrival', () => {
+    expect([arrivalSlot({ came, left, back }, back[0]!), arrivalSlot({ came, left, back }, back[2]!)]).toEqual([1, 2]);
+  });
+
+  it('a body withdrawn a second time, after it came back, keeps the place of its first arrival', () => {
+    expect(arrivalSlot({ came, left, back }, back[1]!)).toBe(1);
   });
 });
