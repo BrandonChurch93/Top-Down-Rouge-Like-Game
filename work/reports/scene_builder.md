@@ -4,6 +4,33 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## O407: THE GROWING FILL OF A TELL'S STAND-IN IS COUNTED; THE RED AT THE JOIN 932aadc7 (written Dec 10, 2026, 11:39 AM MT)
+
+Head ae022d5b3b8510a80dc14b925dd23af934a5431c over 98fc7f1048f62ecd8d55ffe4b0eac0f256352252, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
+
+### O407 (floor reader 4's red, the lead's sc174 and sc177)
+- RED fb3444ec7977dd7a255769956099013f2e7b72e7: tests/scenes/level/standin-tell-grow-counted.test.ts as floor reader 4 wrote it in 51fb1b992a54dab839c3d1098b5a76b8ebadb0c2 (blob 96fc00af52be046b751e79d13a10d7e0d09ce79b). MEASURED: 7 failed, 2 passed of 9; tsc 0.
+- CURE ae022d5b: src/scenes/level/table.ts l.691-692 (hazard) and l.753-754 (cutMark). Where the sink counts washes, the grown part of a tell is laid FIRST through `wash` at whole + (1 - whole) * tellGrow, then the faint fill under the same wash number. Six shapes: circle, box, capsule, sector, ring, cut mark. A sink without `wash` is laid as before.
+- PICK 1: O407 before O2716. Reason: a red stood ready from the second seat; O2716 needs builds and probes. Undo: none needed, an order.
+- PICK 2: the road through wash, the grown part first. Reason: src/scenes/level/wash.ts l.8-11, the parts of one mark lay and count once; so two tells that cross count as two, not four. Undo: `counted` false at table.ts l.691 and l.753.
+- PICK 3: src/scenes/level/standin-style.ts l.114, tellGrow 0.35 to 0.25. Reason: MEASURED by the numbers of the file: the grown part alone 0.475, two washes 0.724, a strike 0.75; with 0.35 two washes passed the strike. Undo: 0.35.
+- PICK 4: one control of floor reader 4's file turned, l.181: toBe(1) to toBeGreaterThan(0). Reason: two wash parts lie on a grown place now, one is drawn. Named to him.
+- tests/scenes/level/view.test.ts l.42: expectedParts asks the table by a counting sink, as the view does (view.ts l.441).
+- MEASURED on ae022d5b: the file 9 of 9; tests/scenes/level 267 files, 1454 passed, 3 skipped; tests/world/effects, tests/world/marks, the 18 files of the wide set and 5 more: 211 files passed, 2 skipped; 4379 passed, 5 expected fail, 14 skipped; tsc 0.
+- KNOWN EDGE, STATED: where a Pixi mask holds the stencil the washes are laid uncounted, grown and faint both. No mask stands in src today.
+- WHAT A PLAYER SEES: nothing while the marks' painters are named (tests/scenes/level/fallbacks.test.ts l.166); the stand-in shows only where no painter answers. There two crossing tells stay under the strength of a strike.
+- NOT RUN: npm test whole, the pipeline, the packer, paint (a narrowed seat); no build, no ride, no still on this head.
+
+### The red at the join (the landing builder, 11:24 AM MT; the lead's lb66)
+- be757a529674b3ec62a873fdc66522a03d1f92bf (origin agent/scene-t64-fallbacks), ONLY parent 932aadc73663e2912df2035289db7c95cc6d1c49, one file: tests/scenes/level/fallbacks.test.ts, NOT_YET_SAID gains level.weapon.trace.
+- MEASURED: on main two cases of the id alone stay open with every painter named: shape stormward_snares/fusion, shape frostfire_maelstrom/fusion (src/world/effects/index.ts l.368, WAITS_ON_A_LOOK). At the join: 0 open. On a scratch tree of the join's src: 1 failed, 3 passed of 4 before; 4 of 4 after; tsc 0.
+- PICK 5: the id in the test's own list, not an expected fail. Reason: the test's rule holds; its list was short by one. Undo: the id out of NOT_YET_SAID.
+- WAITS: on the main that holds the join, level.weapon.trace goes into FALLBACKS of src/scenes/level/standins.ts (red first).
+
+### Rows that wait on another head
+- src/scenes/level/kinds.ts l.838 PART_PLANTERS: the data agent's elitePartPlanters (1ba3e4ec46c169a906295bb0a0e3fa60420275c3, not on main).
+- deadFightLastKeyTicks: the giants' bigDeathFadeTicks (7f1e7f3e62276f29d79d0bf53e1e510bb604f0f5) and the field's bossChestWaitTicks (ac42d55884dff1047f1c64286cefb4943deab088), neither on main.
+
 ## SC176: O2706, THE BAND UNDER A DEAD BOSS IS NOT HIS (a holding test, no cure in the scene); O2716 MEASURED (written Dec 10, 2026, 10:51 AM MT)
 
 Over 9d46a69b4387e328f0ecb6679f2a83379b8d812e, on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored.
