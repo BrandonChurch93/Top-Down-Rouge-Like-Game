@@ -20,7 +20,9 @@
 //  4. A kind the land names is not held to the kit's even share of the cap (l.105's "two each" is the rule
 //     for helpers no land card names); the cap holds (l.107), and with no room it is not asked.
 //  5. A kind it names that the land has no body of leaves its mark empty: the kit's rule does not fill it.
-//  6. A signature that answers no `guardAt` rides as the kit alone: the same asks of the frame on the same
+//  6. The marks a land lays by `marksOf` are asked in the order it laid them, so the cap, where it is short,
+//     takes the last of them first.
+//  7. A signature that answers no `guardAt` rides as the kit alone: the same asks of the frame on the same
 //     ticks.
 // Every number of the game is read by its name from the data or the kit; the counts of loops and the words
 // a test answers with are the test's own.
@@ -210,6 +212,33 @@ describe('the Warlord\'s Call to Arms asks a seam who steps out at a mark (LA4-s
     expect(helpersOf(f).map((e) => markOf(marks, e))).toEqual(marks.map((_, i) => i).slice(ONE));
     // The frame was asked for the named word at that mark once, and for no other kind there.
     expect(f.calls.helpers.filter((h) => far(h.mark, marks[NONE]!) === NONE).map((h) => h.behaviour)).toEqual([NOBODY]);
+  });
+
+  it('the marks a land lays by `marksOf` are asked in the order it laid them; where the cap is short the last of them go without', () => {
+    // A land's own marks: the kit's count of them on the ring wall, from the far side round, in the test's own order.
+    let laid: Vec[] = [];
+    const l = listening(() => FLANKER);
+    const f = fixture({
+      ...l.seams,
+      marksOf: (_s, _c, fight) => {
+        const ring = fight.ring!;
+        const all: Vec[] = [{ x: ring.x - ring.r, y: ring.y }, { x: ring.x, y: ring.y - ring.r }, { x: ring.x + ring.r, y: ring.y }, { x: ring.x, y: ring.y + ring.r }];
+        laid = all;
+        return { marks: all, neutral: [], trailS: NONE };
+      },
+    });
+    nextCall(f);
+    expect(laid.length).toBeGreaterThan(NONE);
+    expect(l.asked.map((a) => a.mark)).toEqual(laid);
+    expect(l.asked.map((a) => a.nth)).toEqual(laid.map((_, i) => i));
+    // The next call: the cap leaves room for fewer than the marks, and the first marks are the ones asked.
+    const before = l.asked.length;
+    const room = CAP - helpersOf(f).length;
+    expect(room).toBeGreaterThan(NONE);
+    expect(room).toBeLessThan(laid.length);
+    nextCall(f);
+    expect(l.asked.slice(before).map((a) => a.mark)).toEqual(laid.slice(NONE, room));
+    expect(helpersOf(f)).toHaveLength(CAP);
   });
 
   it('a signature that answers no `guardAt` rides as the kit alone: the same asks of the frame on the same ticks for loops', () => {
