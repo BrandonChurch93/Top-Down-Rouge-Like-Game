@@ -21,22 +21,26 @@
 //   Feeding Reach is first told no sooner than the card's recovery after the end of a Rookery Call's strike,
 //   with no mark of hers between the two, and what she tells next is a Swoop. A call with no Feeding Reach
 //   after it is no fault here (the check may leave it out); how many there were is written in the line.
-// - A DIFFERENCE, D4: THE CALLED MOSQUITOES ATTACK IN THE FEEDING REACH (LA3-blighted-mire.md l.96: "They
-//   never take part in the Feeding Reach beat and may not attack during it"; l.116: "no Plague Mosquito
-//   attack tells or other attacks may overlap it"). The build on main 988badfc: the role holds its helpers
-//   back from nothing (src/sim/boss/skylord.ts writes no Enemy.holdAttackUntil; the signature's file names
-//   the hold as waited for, src/sim/boss/skylord-la3.ts, WAITS), and on this ride the Plague Mosquitoes of
-//   a call begin their Dives' tells while the cone of the Feeding Reach is told.
-//   The cure is the owner's of the Skylord's role (boss_roles_builder: src/sim/boss/skylord.ts, with the
-//   signature's file), in a sha of its own.
-// THE DIFFERENCE IS CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of 3:41 PM MT, Dec 9, 2026: "a land head
-// rides a round only green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan
-// lines; whose cure it is): what it holds"; "the owner of the cure takes mark and row out in the sha of the
-// cure"). The clause asserts what the plan asks and fails today for that reason alone (the first test holds
-// that the ride is the case: a Feeding Reach was told and helpers of a call stood in her fight); it has its
-// row in tests/tools/skips.list.ts.
-// TO FLIP IT: write `it` for `it.fails`, take "EXPECTED FAIL D4 (...): " off its name and its row out of the
-// list; once the cure makes the clause pass, vitest reds its expected fail until that is done.
+// - THE HELPERS KEEP OUT OF THE FEEDING REACH (LA3-blighted-mire.md l.96: "They never take part in the Feeding
+//   Reach beat and may not attack during it"; l.116: "no Plague Mosquito attack tells or other attacks may
+//   overlap it"): no mark of a called helper that can hurt is told or stands on a tick of a Feeding Reach.
+//   THIS WAS THE DIFFERENCE D4 (the keeper's row O2447), carried as an expected fail by the lead's rule R47
+//   from Land 3 r5: on main 988badfc the role held its helpers back from nothing, and on this ride the Plague
+//   Mosquitoes of a call began their Dives' tells while the cone was told. CURED (Dec 10, 2026, the boss
+//   roles' builder, in the sha of the cure): src/sim/boss/skylord.ts, SkylordSeams.quiet and `hush`, answered
+//   by src/sim/boss/skylord-la3.ts from the first tick of her call; on the roles' fixture it is held in
+//   tests/sim/boss/skylord-quiet.test.ts. By the same rule the mark is off the clause and its row is out of
+//   tests/tools/skips.list.ts in that sha.
+//   WHAT THE CURE CHANGED ON THIS RIDE, AND WHY THE FIRST TEST ASKS ANOTHER THING THAN IT DID: before the
+//   cure the first test asked that her helpers made a mark in her fight, so that the clause had marks to
+//   judge. With the cure they make none on this ride: each helper of a call that a Feeding Reach follows is
+//   held back from its arrival to the beat's end, and this knight fells every one of them inside that hold
+//   (the line of the last test says how many lived a tick free of it). A clause that judged no mark would
+//   hold nothing, so the ride is now watched tick by tick (Watches, below): the first test asks that living
+//   helpers stood on ticks a Feeding Reach was told or live, and the last test holds besides that each of
+//   them was held back on each such tick (the contract's Enemy.holdAttackUntil past the clock's tick), which
+//   is the cure itself seen on the real loop. NOT SHOWN ON THIS RIDE: a helper that begins a Dive after the
+//   hold; the roles' fixture holds that (tests/sim/boss/skylord-quiet.test.ts).
 // No number of the game is typed: every one is read by its name from the data. Nothing of
 // src/sim/enemies/landrule.ts is read.
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -45,6 +49,7 @@ import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { kitCard, kitCardDurationS, kitCardNumber, kitNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/index';
 import { helpersHeld } from './level';
+import type { InputBody, State } from '../../../src/sim/contract/index';
 import { KeepsOff, land, landRide, levelAt } from './ride';
 import type { LandRide, SeenHazard } from './ride';
 
@@ -77,15 +82,52 @@ const FIGHT = level.fights.findIndex((f) => f.row.role === ROLE);
 /** How far he keeps off her middle, in L: the shriek's reach (card S3, Strike) and his own body. */
 const OFF = kitCardNumber(CALL_CARD, 'Strike', 'to_L') + BODY_L;
 
+/** A hazard that is over (the contract's word of its phase). */
+const SPENT = 'spent';
+
+/**
+ * The knight who keeps off her, watched: on each asking of her fight he reads the state the loop gives him
+ * (read, never written) and counts the living helpers, those that stood while a Feeding Reach of hers was
+ * told or live, and of those the ones no hold of hers held back (the contract's Enemy.holdAttackUntil:
+ * a body is held from a new card while the clock's tick is under it). His ride is KeepsOff's own.
+ */
+class Watches extends KeepsOff {
+  /** Askings a living helper stood on while a Feeding Reach was told or live, a helper an asking. */
+  under = NONE;
+  /** Of those, each one that no hold held back, in words. */
+  readonly loose: string[] = [];
+  /** The helpers seen living in her fight, and those of them seen on a tick no hold held them back. */
+  readonly lived = new Set<number>();
+  readonly free = new Set<number>();
+
+  override inputs(state: State): InputBody[] {
+    const fight = state.boss;
+    if (fight !== null && fight.fight === FIGHT && fight.stage === 'fight') {
+      const tick = state.clock.tick;
+      const meal = state.hazards.find((h) => h.attack === MEAL && h.ownerId === fight.enemyId && h.phase !== SPENT);
+      for (const e of state.enemies) {
+        if (e.form !== HELPER || e.gone) continue;
+        this.lived.add(e.id);
+        const held = e.holdAttackUntil !== undefined && tick < e.holdAttackUntil;
+        if (!held) this.free.add(e.id);
+        if (meal === undefined) continue;
+        this.under += ONE;
+        if (!held) this.loose.push(`the helper ${e.id} (${e.body}) on tick ${tick}, the ${MEAL} ${meal.phase}, its hold ${e.holdAttackUntil ?? 'none'}`);
+      }
+    }
+    return super.inputs(state);
+  }
+}
+
 describe(`the Mosquito Queen's call on ${level.id}, ridden by a knight who keeps off her: the whole level on the real modules, kept alive, a view of 1`, () => {
   let ride: LandRide;
-  let rider: KeepsOff;
+  let rider: Watches;
   /** Her own marks in her fight, in the order told; the marks her helpers made there that can hurt. */
   let hers: SeenHazard[];
   let theirs: SeenHazard[];
 
   beforeAll(() => {
-    rider = new KeepsOff([FIGHT], OFF);
+    rider = new Watches([FIGHT], OFF);
     ride = landRide(PLACE, rider, 'the knight who keeps off her');
     hers = ride.seen.hazards.filter((h) => h.fight === FIGHT && h.makerForm === BOSS).sort((a, b) => a.tick - b.tick || a.id - b.id);
     theirs = ride.seen.hazards.filter((h) => h.fight === FIGHT && h.makerForm === HELPER && h.effect !== HARMLESS);
@@ -95,7 +137,7 @@ describe(`the Mosquito Queen's call on ${level.id}, ridden by a knight who keeps
     console.log(`  the knight who keeps off her on ${level.id}: ${ride.run.steps} steps of a cap of ${ride.cap}, the end ${ride.run.file.end?.route ?? 'none'}; he kept ${OFF} L off her on ${rider.kept} askings, the nearest ${rider.nearest} L; ${calls.length} of the ${CALL}, ${meals.length} of the ${MEAL}, ${born.length} helpers, ${theirs.length} marks of theirs`);
   }, BED_MS);
 
-  it('the ride is the case: it ends by a Clear before the cap with no fault of the bed\'s guards, her fight was won, and in it a call brought helpers and a Feeding Reach was told', () => {
+  it('the ride is the case: it ends by a Clear before the cap with no fault of the bed\'s guards, her fight was won, and in it a call brought helpers, a Feeding Reach was told and living helpers stood on ticks of it', () => {
     const { run, cap } = ride;
     expect(run.capped, run.faults.join('\n')).toBe(false);
     expect(run.steps).toBeLessThan(cap);
@@ -108,7 +150,7 @@ describe(`the Mosquito Queen's call on ${level.id}, ridden by a knight who keeps
     expect(hers.filter((h) => h.attack === CALL).length, `the ${CALL} told in her fight`).toBeGreaterThan(NONE);
     expect(hers.filter((h) => h.attack === MEAL).length, `the ${MEAL} told in her fight`).toBeGreaterThan(NONE);
     expect(ride.seen.bodies.filter((b) => b.form === HELPER && b.fight === FIGHT).length, 'helpers first seen in her fight').toBeGreaterThan(NONE);
-    expect(theirs.length, 'marks her helpers made in her fight').toBeGreaterThan(NONE);
+    expect(rider.under, `askings a living helper stood on while a ${MEAL} was told or live`).toBeGreaterThan(NONE);
   }, BED_MS);
 
   it('the call\'s helpers: level.ts\'s clause of the helpers of a fight holds on this ride, and each helper of her fight is a Flier, first seen in the strike of a call, no more of them a call than the card\'s count', () => {
@@ -150,7 +192,7 @@ describe(`the Mosquito Queen's call on ${level.id}, ridden by a knight who keeps
     expect(wrong).toEqual([]);
   }, BED_MS);
 
-  it.fails("EXPECTED FAIL D4 (game-plan/boss-cards/LA3-blighted-mire.md l.96, l.116; the cure is boss_roles_builder's, the Skylord's role): no attack of a called helper is told or stands on a tick of a Feeding Reach", () => {
+  it('the helpers keep out of it (LA3-blighted-mire.md l.96, l.116): no attack of a called helper is told or stands on a tick of a Feeding Reach, and each living helper is held back on each such tick', () => {
     const meals = hers.filter((h) => h.attack === MEAL);
     const over: string[] = [];
     for (const m of meals) {
@@ -160,6 +202,8 @@ describe(`the Mosquito Queen's call on ${level.id}, ridden by a knight who keeps
       }
     }
     console.log(`  ${level.id}, the knight who keeps off her: ${over.length} times a mark of a helper stood on a tick of a ${MEAL} (${meals.length} of the ${MEAL}, ${theirs.length} marks of her helpers)`);
+    console.log(`  ${level.id}, the knight who keeps off her: ${rider.under} askings a living helper stood on while a ${MEAL} was told or live, ${rider.loose.length} of them held back by no hold; of ${rider.lived.size} helpers seen living in her fight ${rider.free.size} lived a tick free of the hold`);
     expect(over, `${meals.length} of the ${MEAL}, ${theirs.length} marks of her helpers`).toEqual([]);
+    expect(rider.loose).toEqual([]);
   }, BED_MS);
 });
