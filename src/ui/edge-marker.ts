@@ -57,6 +57,22 @@ export function pinOnBorder(safe: SafeRect, p: { x: number; y: number }): { x: n
 }
 
 type Pinned = { x: number; y: number; side: Side };
+
+/**
+ * The two ends of a side of the rectangle along that side, in the design's units of a marker's own box (pin
+ * top_left), as `place` below lays one: the ground's rectangle as the view fills the window. What is asked by
+ * one who moves a laid marker along its border and must keep it between the border's ends (src/ui/border-danger.ts).
+ */
+export function borderSpan(safe: SafeRect, side: Side, view: State['view'], lay: WindowLayout): { low: number; high: number } {
+  const HALF = 2; // the middle of a rectangle: half its side
+  const design = designBox(lay.family);
+  const k = lay.pxPerUnit;
+  const lying = side === 'top' || side === 'bottom';
+  const at = (ground: number): number => (lying
+    ? design.x + (((ground - (view.x - view.w / HALF)) / view.w) * lay.widthPx - lay.safe.x) / k
+    : design.y + (((ground - (view.y - view.h / HALF)) / view.h) * lay.heightPx - lay.safe.y) / k);
+  return lying ? { low: at(safe.left), high: at(safe.right) } : { low: at(safe.top), high: at(safe.bottom) };
+}
 const SIDES = Object.keys(TURNS).length;
 export const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
 

@@ -10,11 +10,57 @@
 // (src/ui/gate-marks.ts) and the boss's marker (edge-marker.ts, bossMarker). This is the ONE place that lays
 // them together, so that the app's page (src/app/game.ts) asks one thing and a test can hold what it asks
 // (tests/ui/border-danger.test.ts). Pure: no Pixi, no page, no clock.
+import { proseNumber } from '../data/index';
 import type { State } from '../sim/contract/index';
-import { bossMarker, entryChevrons } from './edge-marker';
-import { gateMarks } from './gate-marks';
+import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edge-marker';
+import type { SafeRect, Side } from './edge-marker';
+import { GATE_MARKER, gateMarks } from './gate-marks';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
+
+type Box = [number, number, number, number];
+const SIDES = Object.keys(OPPOSITE) as Side[];
+const HALF = 2; // the middle of a box: half its side
+
+/**
+ * A gate's mark stood clear of the boss's marker (row O1372; the finding is floor reader 6's ridden measure,
+ * tests/app/gate-marks-meet.test.ts: the Runner rides for a gate, so his marker and that gate's mark are pinned
+ * toward one point of the border, and the mark lay hidden under the marker in three of the four windows).
+ * PICK (BALANCE-feel.md l.405: each "pins its marker cleanly along that border", and no line says what two do
+ * that are pinned at one place): THE BOSS'S MARKER HOLDS ITS PLACE, since it says where the one the player
+ * chases is; the gate's mark goes along its own border to stand beside the marker, on the side its own place
+ * lies from the marker's middle (the roomier side where the two middles are one), and on the other side where
+ * that one runs past the border's end. The room between the two is the inset the plan keeps between a marker and
+ * a part of the HUD (`edge_marker_inset_below_top_hud_L`, as clearOfHud keeps it), read by name. A mark nearer
+ * the marker than that room is moved out to it, so it does not jump as the two come together. Nothing else of
+ * the mark is changed: its arrow still points out through its border. To undo: the call in dangerOnBorder.
+ * NOT HELD HERE: two gates' marks on each other, a gate's mark on a chevron (the order below), and a mark the
+ * app's clearOfHud moves onto another after this.
+ */
+function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, lay: WindowLayout, safe: SafeRect): LayoutElement {
+  const side = SIDES.find((s) => gate.name === `${GATE_MARKER}, ${s}`);
+  if (side === undefined || gate.pin !== marker.pin || gate.box === undefined || marker.box === undefined) return gate;
+  const [gx, gy, gw, gh] = gate.box as Box;
+  const [mx, my, mw, mh] = marker.box as Box;
+  // Along the border and across it: a top or a bottom border lies along x.
+  const lying = side === 'top' || side === 'bottom';
+  const [at, size, his, hisSize] = lying ? [gx, gw, mx, mw] : [gy, gh, my, mh];
+  const [across, deep, hisAcross, hisDeep] = lying ? [gy, gh, my, mh] : [gx, gw, mx, mw];
+  if (!(across < hisAcross + hisDeep && hisAcross < across + deep)) return gate;
+  const room = ((proseNumber('edge_marker_inset_below_top_hud_L') / state.view.h) * lay.heightPx) / lay.pxPerUnit;
+  const after = his + hisSize + room;
+  const before = his - room - size;
+  if (at >= after || at <= before) return gate;
+  const { low, high } = borderSpan(safe, side, state.view, lay);
+  const fits = (place: number): boolean => place >= low && place + size <= high;
+  const middle = at + size / HALF;
+  const hisMiddle = his + hisSize / HALF;
+  const first = middle > hisMiddle || (middle === hisMiddle && high - (his + hisSize) >= his - low) ? after : before;
+  const second = first === after ? before : after;
+  const place = fits(first) ? first : fits(second) ? second : null;
+  if (place === null) return gate;
+  return { ...gate, box: lying ? [place, gy, gw, gh] : [gx, place, gw, gh] };
+}
 
 /**
  * The danger marks of the border, the last on top: the attack-entry chevrons, the gates' marks, the boss's marker.
@@ -23,11 +69,14 @@ import type { WindowLayout } from './window-rule';
  * boss's marker stands under his block; in the field the border is laid from the top row's share of the
  * window's height (`row`: src/ui/hud-top.ts, hudRowShare) and no boss's marker is laid, as it stood.
  * PICK (BALANCE-feel.md l.127 names the marks and no order among them): a gate's mark lies under the boss's
- * marker and over a chevron where they meet; the app's `clearOfHud` moves each off the HUD as before, and
- * nothing here moves two danger marks off each other (not measured in a ridden fight). To undo: the order below.
+ * marker and over a chevron where they meet; a gate's mark that would lie over the boss's marker stands beside
+ * it (besideMarker above); the app's `clearOfHud` moves each off the HUD as before. To undo: the order below.
  */
 export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number): LayoutElement[] {
   const share = barShown ? undefined : row;
   const marker = barShown ? bossMarker(form, state, lay) : null;
-  return [...entryChevrons(form, state, lay, share), ...gateMarks(form, state, lay, share), ...(marker === null ? [] : [marker])];
+  const gates = gateMarks(form, state, lay, share);
+  if (marker === null) return [...entryChevrons(form, state, lay, share), ...gates];
+  const safe = bossSafe(state.view, share);
+  return [...entryChevrons(form, state, lay, share), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
 }
