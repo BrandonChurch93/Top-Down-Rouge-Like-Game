@@ -3,6 +3,61 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE NINTH ROW, O2565, THE CARD: a lord's mark that can hurt says its card; over main 57b00891 by one merge; the rides played, branch agent/lords-nine
+
+Written 6:30 AM MT, Dec 10, 2026 (clock read). The lead's ruling (ld5s, 3:00 AM MT): "after the round lands,
+one child of the new main, a failing test first, named to me with the rides it moves; the landing builder
+stores those rides anew in the round after." The round landed as main 57b00891 (the lead's ld5v, 5:43 AM MT).
+
+THE HEADS, in their order (each a child of the one before; never rebased, never forced)
+- 0707b219: the eight rows of the section below, over my Land 5 head 208142ca.
+- 4496762c: ONE MERGE of main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (fetched by its full sha) under my
+  piece; no conflict. MEASURED by git diff: the merged tree differs from main in 11 files, all mine (six of
+  src/sim/boss/lords, three of tests/sim/boss/lords, work/reports/land-5.md and this report).
+  THIS SHA MOVES NO STORED RIDE: PLAYED (below). The lead may take it without the card.
+- e5e6b35e: RED, tests/sim/boss/lords/hazard-card.test.ts alone (the test of my local head of 2:59 AM MT,
+  laid over the merge): 3 failed, 1 passed.
+- f5d088e9: THE CURE. src/sim/boss/lords/frame.ts `lay` writes `card: card.code` on the hazard (the
+  contract's H8, "the code of the card it plays"), beside the own bag's code, as `neutralMark` already said
+  it of an entry mark. So a hand outside the frame (the scene's marks row) reads a lord's mark by its card;
+  the two signs of B5 The Toll Returns among them. 4 of 4 green. No PICK: the contract's own word.
+- the commit of this section: the report alone.
+
+A RULE MOVER OF THE HASH ALONE: a key more on every hurting mark of a lord, so the state's hash of every
+fight in which a lord lays such a mark is another. No hit, no time and no shape moves.
+THE RIDES IT MOVES, PLAYED: ONE. judged/la1-10-all-seed-20261203-ipad.json, the one stored ride of a level
+with a lord: "plays again otherwise than its checkpoints: 181 of 187 checkpoints equal; checkpoint 182 of
+187: recorded livePlay at step 58806 (world tick 57445) hash 0bbfd6dbd184f9c9, played livePlay at step
+58806 (world tick 57445) hash 2a6cf7d081c3fc4d". The other 22 stored rides pass. It is the landing
+builder's to store anew in the round after (the lead's ruling); I make no stored ride anew. No MANIFEST moved.
+
+MEASURED (each run alone; times by the clock)
+- ON THE MERGE 4496762c: tests/sim/boss/lords whole, 5:35:05 to 5:37:41 AM MT: 101 files, 100 passed, 1
+  skipped; 1590 tests, 1571 passed, 19 skipped, 0 failed; 152.39 s. tests/capture/players-ride.test.ts,
+  5:37:47 to 5:57:45 AM MT: 1 file passed; 35 tests, 35 passed, 0 failed; 1194.03 s: NO STORED RIDE MOVES
+  on 4496762c, PLAYED.
+- ON THE CURE f5d088e9: tests/sim/boss/lords whole, 5:58:35 to 6:01:14 AM MT: 102 files, 101 passed, 1
+  skipped; 1594 tests, 1575 passed, 19 skipped, 0 failed; 156.54 s. tests/lands/la5 and
+  tests/tools/skips.test.ts, 6:01:40 to 6:07:50 AM MT: 16 files passed; 394 tests, 392 passed, 2 expected
+  fail, 0 failed; 359.98 s; node tools/skips.mjs --check exit 0. tests/capture/players-ride.test.ts, 6:07:56
+  to 6:29:56 AM MT: 35 tests, 34 passed, 1 FAILED (the one ride above); 1316.69 s.
+NOT RUN on 4496762c: tests/lands/la5 (run on 197cc0d7 before the merge, and on the cure above it); the four
+whole rides by play (run on 197cc0d7, the section below). NOT RUN on any of these heads: the whole npm test;
+the build; plan-values --check; tsc after the merge; tests/world; the rest of tests/sim and tests/lands.
+
+OPEN BESIDE IT, named to the lead
+- TWO HANDS FOR ONE READ. The sample mapper's O375 (agent/lords-o375 ad939708, not on main; read by a raw
+  read of the one file, not fetched) adds src/sim/boss/lords/by-name.ts `byName(heading, name)` for the later
+  lords' four files; my O397 has numbers.ts `keyed(heading, key)` for the early six. Both read
+  `lordNumber` of the data's view. No file of the two heads is the same file. MY PICK: both land as they
+  are; then one small rev of mine makes them one hand (`keyed` gone, `byName` read by all ten files), tests
+  first, and `measure`, `measureCount` and `PLACE` leave numbers.ts with it if no reader is left.
+- O823 (the keeper's rev 241: on nothing now, the lead's run of box-readers being all it waited on): NOT
+  MET. frame.ts `layLane` and geometry.ts `lane` still lay the capsule that stands in; the card's rectangle
+  rides in the mark alone. It is mine next, its own head, red first: a rule mover (a lane's front hurts in
+  the box and no more in the capsule), which moves the same one stored ride.
+DISK: 6,222 MB free at 6:30 AM MT.
+
 ## THE LORDS' NINE ROWS that wait on nothing (the keeper's rev 240; the lead's ld5u of 4:45 AM MT, Dec 10): eight of them, branch agent/lords-nine
 
 Written 5:24 AM MT, Dec 10, 2026 (clock read). Over my Land 5 head 208142ca (a child of the third round's
