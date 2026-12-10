@@ -2,6 +2,30 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 78: the hunt-lane cure over the boss builder's red; the folder tests/lands/la2 whole on both heads; what is listed for the round after (1:31 PM MT, Dec 10, 2026)
+
+HEAD: this record is on my own line agent/elites-o2449 (over 8d66f8d4), not a head of a round. A record of mine on a side head over another owner's head made a conflict at the join (work/reports/land-2.md, f5375427 against 8d66f8d4, found by `git merge-tree` before any join), so records go here.
+
+LISTED FOR THE ROUND AFTER (the lead's el25 to el28), none in main:
+- agent/elites-o2449-names 229bcb388d47bd77e3f449694a689e3a7ccdc293.
+- agent/elites-band-when 8d66f8d457d507da17af7243aebd3993f9ebb4ab, only where the data's 258ee611b993eb3b024f3250253ee457640ff743 rides (el26 (1)).
+- agent/land-2-hunt-lane-box 86f48c7f1ca1fdd194ed85c3c5b654adcfcaa3dd in place of the boss builder's red 8685181da6cd801e07639fd43033541073d81edf, which it holds (el27, el28).
+- d72a3204f7e79f21c8d52de9a251408b3d909647 stays its own head until the app's builder says.
+
+THE HUNT LANE (the lead's el26 (2); the cure mine as the owner of Land 2, the two files outside my folders mine for this cure by the boss builder's word and the lead's): told in full in work/reports/land-2.md, top entry. In short: src/sim/boss/warlord-la2.ts l.114 tells the wolf's lane by `laneTold` of ./lane (the contract's box) in place of a capsule; tests/sim/boss/warlord-la2.test.ts reads the box; my own pin in tests/lands/la2/level-6-kiter.test.ts held the capsule and moved to the box (it was red by the cure, 1 failed of 300 in the one run of 12:54:51 to 1:09:20 PM).
+- MY SLIP, said to the boss builder and here: I told him the box might leave the ring the capsule kept. It does not: the box lies wholly inside the capsule.
+
+MEASURED, tests/lands/la2 whole, each alone and niced:
+- on 8d66f8d4, 12:38:16 to 12:52:44 PM: 23 files, 186 passed, 0 failed, exit 0.
+- on 86f48c7f, 1:16:38 to 1:31:13 PM (after the pin moved; owed by el27): 22 files, 178 passed, 0 failed, 0 skipped, exit 0, 872 s. The one file fewer is tests/lands/la2/burst-sign.test.ts, which is of 229bcb38 and not beneath 86f48c7f (git ls-tree of both).
+- STATED, not mine: floor_reader_3 at 1:12 PM, the folder on main 57b00891, 157 of 157 (rows O2397, O2398).
+
+NOT RUN on any of these heads: the whole npm test, npm run build, the rest of tests/sim/boss beside the four files named in land-2.md, the pipeline's node tests. No join of the three heads was run as a tree: `git merge-tree` of 86f48c7f with 8d66f8d4, 229bcb38 and main 57b00891 writes a tree with 0 conflicts, which is a read of text, not a test.
+
+THE TROLL'S PIN ON LA3.5 has not moved since the lead's el24; the leave to drop the knight's real-loop clause to the bed's test is unused.
+
+MAILS: el40 (12:37 PM), el41 (1:14 PM), el42 (1:16 PM), el43 (1:31 PM).
+
 ## ELITES 77: when an elite's band is his cooldown's alone is the data's word, failing test first; the lead's ruling on the Troll's pin; what holds his first card on LA3.5; five rows read for the keeper (12:35 PM MT, Dec 10, 2026)
 
 HEAD: agent/elites-band-when, over my names' head 229bcb38 with the data's builder's 258ee611b993eb3b024f3250253ee457640ff743 (agent/data-views-carriers) merged under it (13a3471d). It rides a round only where 258ee611 does. src/data/MANIFEST.json moves in it with his head alone, not by me.
