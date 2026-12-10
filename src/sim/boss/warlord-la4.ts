@@ -57,6 +57,16 @@ export const OUTRIDER_FORK_KEY = 'warlord.la4';
 /** The name on the land card (l.156). */
 export const OUTRIDER_FORK = 'Outrider Fork';
 
+/**
+ * The word of the fork's trails among the fight's grounds (the contract's FightGround.kind, "an open word
+ * its owner gives and lists"; l.157 "two paired neutral tan sand-ripple trails race inward from the ring
+ * wall"): one ground a trail while it runs, a line from the wall's point to the arm's entry mark, shown by
+ * the role (warlord.ts, WarlordSeams.marksOf's `ground`; the mapper's row O2238).
+ * PICK (l.157 names the trails and no word of the picture's): 'forkTrail', after the data's name of their
+ * time, `sandkhan.fork_trail_s`.
+ */
+export const FORK_TRAIL_KIND = 'forkTrail';
+
 export type ForkOwn = {
   /** Every guard this signature has seen in the role's bag. */
   seen: number[];

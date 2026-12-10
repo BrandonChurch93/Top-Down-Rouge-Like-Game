@@ -180,8 +180,12 @@ export interface WarlordSeams extends BeatSeams {
    * the card's length is left out, as of the kit's own (l.490, LA4 l.160). Null, or no seam: the kit's marks.
    * A neutral shape is any shape of the contract (HazardShape: a box, a holed shape too), since it is kept
    * for the picture alone and no reader of the sim tests it (the mapper's row O895).
+   * `ground`: the word of the trails' look (the contract's FightGround.kind, "an open word its owner gives
+   * and lists"): where the land gives it, the role shows each trail among the fight's grounds
+   * (BossFight.grounds) while it runs, so that the picture may read it (the mapper's row O2238). Left out:
+   * the trails stay in the bag alone, as before.
    */
-  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: HazardShape[]; trailS: number } | null;
+  marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: HazardShape[]; trailS: number; ground?: string } | null;
   /**
    * Asked whenever the role counts its guards against its cap: how many places of the cap the land's
    * signature keeps for helpers that are no body among the enemies (LA5-frostpeak-pass.md l.132 "Two Rime
