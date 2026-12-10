@@ -271,8 +271,8 @@
       ],
       "parts": 150,
       "by_state": {
-        "built": 24,
-        "stand-in": 126
+        "built": 23,
+        "stand-in": 127
       }
     },
     {
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 315,
-      "stand-in": 1978,
+      "built": 314,
+      "stand-in": 1979,
       "fallback": 11
     }
   },
@@ -880,7 +880,7 @@
     {"id":"victory","kind":"screen","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"defeat","kind":"screen","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"title","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
-    {"id":"main_menu","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"main_menu","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"resume_panel","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"abandon_confirm","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"settings","kind":"screen","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
