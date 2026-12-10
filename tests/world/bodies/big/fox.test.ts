@@ -131,9 +131,12 @@ describe('two layers at the run', () => {
     for (let now = 0; now < 2 * loop; now++) {
       const p = pose(run, now);
       expect(p.over).toEqual({ frame: saddles.ride[Number(p.frame.slice(p.frame.lastIndexOf('-') + 1)) <= keys.move! * HALF ? 0 : 1], dy: saddles.down[p.frame] });
-      // the keys hold the trunk's rise and fall: the code adds no bob; he leans where he goes
+      // the keys hold the trunk's rise and fall: the code adds no bob; he leans by the way he goes, and a
+      // moment that says no way rides upright (O2633; lean-way.test.ts holds the lean way by way)
       expect(p.squash).toBe(0);
-      expect(p.tilt).toBeGreaterThan(0);
+      expect(p.tilt).toBe(0);
+      expect(pose({ ...run, way: Math.PI * HALF }, now).tilt).toBeGreaterThan(0);
+      expect(pose({ ...run, way: -Math.PI * HALF }, now).tilt).toBeLessThan(0);
       expect(p.alpha).toBe(1);
     }
   });
@@ -350,10 +353,13 @@ describe('the Fox Plunder-Rider\'s painter', () => {
     const book: FrameBook = (name) => (held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null);
     // the two layers alone: the loose coins behind them are held by fox-coins.test.ts
     const paint = bigPainter({ ...body, behind: undefined }, book);
+    // he rides down the screen, so that the ride leans and the saddle is moved by a lean that is not nought (O2633)
+    const way = Math.PI * HALF * HALF;
     for (const facing of [1, -1]) for (let now = 0; now < loop; now++) {
       const calls: { name: string; x: number; y: number; w: number; rot: number }[] = [];
-      paint(item({ state: 'run', facing, flags: 0 }), { now, add: () => undefined, picture: (name: string, x: number, y: number, w: number, _h: number, rot: number) => { calls.push({ name, x, y, w, rot }); } } as unknown as WorldSink);
-      const p = pose(at({ state: 'run' }), now);
+      paint(item({ state: 'run', facing, flags: 0, moveAngle: way }), { now, add: () => undefined, picture: (name: string, x: number, y: number, w: number, _h: number, rot: number) => { calls.push({ name, x, y, w, rot }); } } as unknown as WorldSink);
+      const p = pose(at({ state: 'run', way }), now);
+      expect(p.tilt).toBeGreaterThan(0);
       expect(calls.map((c) => c.name)).toEqual([SHADOW_FRAME, `${P}/${p.frame}`, `${P}/edge-${p.frame}`, `${P}/${p.over!.frame}`, `${P}/edge-${p.over!.frame}`]);
       const [, under, , over, rim] = calls;
       expect(over!.x).toBeCloseTo(3 - p.over!.dy * Math.sin(p.tilt) * facing, 12);

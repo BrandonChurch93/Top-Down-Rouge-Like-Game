@@ -37,13 +37,14 @@ import { hitLookOf, reducedHitTint, stepHz } from '../plan';
 // (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
 import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
+import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled, walkKept } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import saddlesJson from './saddles.json';
 import { layShape } from './shape';
+import { leanOf } from './way';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const FOX_PART = 'body-la1-fox-plunder-rider' satisfies PartName;
@@ -174,7 +175,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
    * The boar's key of the gallop at a moment, and the rider's key over it: `over` undefined is the riding clip,
    * a rider key for each half of the boar's loop (the part's `ridePlay`).
    * PICK (the eight keys hold the trunk's rise and fall as painted, FOX 3: the code adds no bob of its own, which
-   * would fight the painted one): no squash; the lean of a body that goes where it looks, as a walk leans.
+   * would fight the painted one): no squash; the lean of a walk (./big.ts, BIG_SHARES.walkLean).
+   * THE LEAN GOES THE WAY HE RIDES (row O2633; ./way.ts; the lead's ruling gp173 of Dec 10, 2026): by the share
+   * of his way that goes down the screen, so that riding up for the upper gate the boar lifts its head and
+   * riding down it dips it; on a level ride and where the item says no way he rides upright. BEFORE he leaned
+   * to the side he faced, whatever he climbed, and rode up the screen with the boar's head turned down it.
    */
   const riding = (at: BigMoment, now: number, clip: string, key: number, t: number, over?: string): BigPose => {
     const c = at.speed !== undefined && at.speed > fast ? sprint : clips.move;
@@ -182,8 +187,12 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     const u = holds(at) ? 0 : phased(now, at.id, c.ticks), under = keyAt(c, u);
     const ride = saddles.ride[clamp(Math.floor((u / c.ticks) * saddles.ride.length), 0, saddles.ride.length - 1)]!;
     const frame = `${mount}-${under + 1}`;
-    return { frame, clip, key, t, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
+    return { frame, clip, key, t, squash: 0, tilt: LEAN * leanOf(at.way), alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
   };
+  /** The most the ride leans: the walk's share of the tilt limit. */
+  const LEAN = m.tiltRad * BIG_SHARES.walkLean;
+  /** A ridden pose with a hit's recoil: thrown back no farther than the ride leans (./big.ts, walkKept). */
+  const thrown = (p: BigPose, at: BigMoment, now: number): BigPose => walkKept(recoiled(clips, p, at, now), LEAN);
 
   /** A ridden pose of a card aimed behind him, in its tell and its strike: laid away from the aim (BEHIND above). */
   const back = (p: BigPose, at: BigMoment): BigPose =>
@@ -208,11 +217,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       if (layered) {
         // the rider's key of the card's clip, by the card's own times; the boar gallops on under it
         const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
-        return recoiled(clips, back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
+        return thrown(back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
       }
       // PICK (Cart Fishtail, R4, is the stronger form's, and the stronger form is not painted): he rides on; the
       // rules' own mark tells the attack. A false tell of another card would be worse than none.
-      return recoiled(clips, back(riding(at, now, 'ride', 0, since), at), at, now);
+      return thrown(back(riding(at, now, 'ride', 0, since), at), at, now);
     }
     // The opening, and its two lead-ins (the head of this file).
     if (word === OPENING || word === GORED || word === SHIED) {
@@ -233,7 +242,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // through. The second key, "the boar's full Sprint", is the gallop itself and is not laid: named in the report.
     if (word === GATE) {
       if (at.stateSince !== undefined && since < times.hold) return recoiled(clips, held('escape-1', 'escape', 0, since), at, now);
-      return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+      return thrown(riding(at, now, 'ride', 0, since), at, now);
     }
     if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);
     // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
@@ -246,7 +255,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
       const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
       const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
-      return recoiled(clips, riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
+      return thrown(riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
     }
     // The flinch's three baked keys (the boar thrown up), only where he STANDS (./big.ts: never over a tell, a
     // strike, a recovery, the opening or the entry). RULED Dec 6, 2026 (the lead, 4:58 AM MT; working, a
@@ -265,10 +274,10 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // The rest while running: the riding key, the glance back, the chest; a hit recoils it.
     if ((word === REST || word === SPILLED) && left !== undefined) {
       const c = clips.rest, t = (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks, key = keyAt(c, t);
-      return recoiled(clips, riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`), at, now);
+      return thrown(riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`), at, now);
     }
     // The run (the bag's `run` and `start`, a beat, and a moment that says no state): the riding clip; a hit recoils it.
-    return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+    return thrown(riding(at, now, 'ride', 0, since), at, now);
   };
 
   const poseAt = (item: BigMoment, now: number): BigPose => {

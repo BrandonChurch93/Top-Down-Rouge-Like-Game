@@ -27,6 +27,8 @@ const clips = body.clips;
 const kit = runnerKit(buildData(), landOf(body.id));
 const T0 = 1000;
 const TURN = 2 * Math.PI;
+/** A way down the screen and to the right, an eighth of a turn: the ride leans by it (O2633; the test's own). */
+const WAY = TURN / 8;
 const dead = settingNumber('enemy_mirror_deadzone_share');
 const flick = attackOf(clips, 'R2')!, caltrop = attackOf(clips, 'R1')!, gore = attackOf(clips, 'R3')!;
 const at = (over: Partial<BigMoment> = {}): BigMoment => ({ id: 0, open: false, speed: kit.runLs, ...over });
@@ -102,16 +104,18 @@ describe('O1840: the big bodies\' painter lays both of his layers, their edges, 
         // not hit (the walk's lean whole), and hit on this very tick (the code's recoil leans the key back)
         for (const facing of aimed(angle) === 0 ? [1, -1] : [aimed(angle)]) for (const hitAt of [undefined, now]) {
           const want = aimed(angle) === 0 ? facing : -aimed(angle);
-          const p = pose({ ...state(word, 'R2', ticks), hitAt }, now);
+          // he rides down the screen, so that the ride leans (O2633: a ride that says no way is upright)
+          const p = pose({ ...state(word, 'R2', ticks), hitAt, way: WAY }, now);
           if (hitAt === undefined) expect(p.tilt).not.toBe(0);
-          const calls = laid(item({ state: word, stateSince: T0, until: T0 + ticks, card: 'R2', angle, facing, hitAt }), now);
+          const calls = laid(item({ state: word, stateSince: T0, until: T0 + ticks, card: 'R2', angle, facing, hitAt, moveAngle: WAY }), now);
           // the shadow; the boar, its edge; the fox, his edge; the two shapes of the hit
           expect(calls.map((c) => c.name)).toEqual([SHADOW_FRAME, `${P}/${p.frame}`, `${P}/edge-${p.frame}`, `${P}/${p.over!.frame}`, `${P}/edge-${p.over!.frame}`, `${P}/${p.frame}`, `${P}/${p.over!.frame}`]);
           for (const c of calls.slice(1)) expect(Math.sign(c.w), `${word} aim ${angle} facing ${facing}: ${c.name}`).toBe(want);
           const [, under, , over] = calls;
           // the lean of the gallop is into the way he rides, and the fox hangs on the boar's feet on that side
           expect(under!.rot).toBeCloseTo(p.tilt * want, 12);
-          expect(over!.x).toBeCloseTo(3 - p.over!.dy * Math.sin(p.tilt) * want, 12);
+          // (the saddle's way down is squashed with the key under it: a hit on a leaning ride lowers both)
+          expect(over!.x).toBeCloseTo(3 - p.over!.dy * (1 + p.squash) * Math.sin(p.tilt) * want, 12);
           seen += 1;
         }
       }
