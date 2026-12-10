@@ -297,6 +297,16 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, floor reader 3, over main 57b00891, by the lead's word by mail fr3j of 10:44 AM MT: the
+// test of O2720 "keeps its green part ... and holds its three reds as expected fails that name the row"): 1
+// place new, the `it.fails` of tests/sound/block-heard-once.test.ts (one place, made three times, once for
+// each arm that blocks): the touch of the body whose blow the shield stopped lands one tick after the block
+// and is heard as a hit taken over the block's cue (base Bulwark 2 of 2 blocks, the Aegis 7 of 8, the Unbroken
+// Charge 3 of 5, MEASURED on main). RULED by the lead (pm191, 11:02 AM MT, as the keeper told it): "a hit that
+// the shield turns into 0 is a landed hit of 0 and starts both rider-wide clocks; ... the cure the rider field
+// builders". The owner is the owner of the cure (rule R47), READ from that ruling and confirmed by no owner
+// yet; he takes the mark and the row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -390,6 +400,7 @@ export const KEPT = [
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'it.runIf', name: 'Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not', owner: 'weapons_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'it.runIf', name: 'OWED: the real enemies note no departure yet, so Pestilence reads no death in the real loop and bursts into nothing', owner: 'weapons_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/weapons/blight_curse.real.test.ts', how: 'describe.runIf', name: 'the Blight Curse and the real enemies\\\' removals (a boss warning, the far removal, a withdrawal, a helper fading)', owner: 'weapons_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sound/block-heard-once.test.ts', how: 'it.fails', name: 'OWED (O2720): while the block\\\'s cue sounds, the blow the shield stopped is not heard as a hit taken', owner: 'rider_field_builder', lifts: 'O2720 (the keeper\'s row; the lead\'s ruling pm191 of Dec 10, 2026, 11:02 AM MT: a hit the shield turns into 0 starts both rider-wide clocks)' },
   { file: 'tests/tools/pre-push-fixture/ride.test.ts', how: 'it.skip', name: 'rides on every host (skipped where the fixture is asked to play an unfit host)', owner: 'tools_builder', lifts: 'none: the fixture of tools/pre-push.mjs, skipped only where tests/tools/pre-push.test.ts asks it to play an unfit host' },
   { file: 'tests/tools/review.test.ts', how: 'it.skipIf', name: 'reads the cut of the repo\'s own kit pieces (needs ${lib.KIT_PARTS}/ in the clone; skipped without it)', owner: 'tools_builder', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
   { file: 'tests/ui/binders/chest-lesson.test.ts', how: 'it.skip', name: 'THE RECORD equals its source: the plates as the planning composed them, by src/ui/carry-first-chest-lesson.mjs --check (skipped where the source is not on hand)', owner: 'screens_helper_2', lifts: 'none: a bound of the host, said in the test\'s own title; it rides where the clone holds what it reads' },
