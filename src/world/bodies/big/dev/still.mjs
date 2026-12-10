@@ -70,6 +70,10 @@
 //                                      closing keys' time, so many ticks alive before it, so many cells a row: closing-before-<window>-1x.png (the
 //                                      dead item as the scene lays it under this tree) and closing-now-<window>-1x.png (as the contract builder's
 //                                      clause has it laid). No rules and no scene: the painter told those words, no claim at play (closing-sheet.py)
+//   --blow tell:pounce:0.5,strike:pounce:0.5   also the body KILLED INSIDE A CARD (dev.ts, blow; big.ts, blowMoment), the blow at that share of
+//                                      the card's tell, strike or recovery: blow-<n>-before-<window>-1x.png (the dead item as the scene lays it
+//                                      under this tree) and blow-<n>-now-<window>-1x.png (as the contract builder's head has it laid), for each
+//                                      death named. No rules and no scene: the painter told those words, no claim at play (blow-sheet.py)
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -196,6 +200,15 @@ const CLOSING = typeof a.closing === 'string' ? (() => {
   if (!(Number(gone) > 0 && Number(gone) < 1)) throw new Error('still: --closing <share of the closing keys\' time past at the blow, between 0 and 1>[:<ticks alive before the blow>[:<cells a row>]]');
   return { gone: Number(gone), lead: Number(lead ?? 3), perRow: Number(row ?? 14) };
 })() : null;
+
+/** --blow <state>:<card>:<share>[,<state>:<card>:<share>...]: the body killed inside a card (dev.ts, blow), the dead item as the scene lays it under this tree and as the contract builder's head has it laid, a strip each at 1x for each death named. */
+const BLOW = typeof a.blow === 'string' ? a.blow.split(',').map((one) => {
+  const [state, card, share] = one.split(':');
+  if (!['tell', 'strike', 'recovery'].includes(state) || !card || !(Number(share) > 0 && Number(share) < 1)) throw new Error('still: --blow <tell|strike|recovery>:<card>:<share of it past at the blow, between 0 and 1>[,...]');
+  return { state, card, share: Number(share) };
+}) : null;
+/** The page's own: the ticks alive before the blow and the cells a row of a strip of --blow. */
+const BLOW_LEAD = 1, BLOW_ROW = 14;
 
 /** --into <attack>:<keys kept>[:<a cell every so many ticks>[:<cells a row>]]: the attack's recovery and the opening the loop plays after it too (dev.ts, into), as built and by the page's two trials, a strip each at 1x. */
 const INTO = typeof a.into === 'string' ? (() => {
@@ -458,6 +471,19 @@ try {
         const sha256 = save(out, s.url);
         facts.push({ file: out, window: name, body: giant.id, closing: way, gone: CLOSING.gone, lead: f.lead, tail: f.tail, left: f.left, opening: f.opening, hitstop: f.hitstop, fallTicks: f.fall, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: CLOSING.perRow, cellW: s.cellW, cellH: s.cellH, labels: f[way].map((m) => m.label), frames: s.frames, sha256 });
         console.log(`big still: ${out}  ${s.width}x${s.height}  killed as the opening closes, ${way}: ${f[way].length} cells (${f.lead} alive, the closing keys ${f.tail} ticks, ${f.left} left at the blow, hitstop ${f.hitstop}, the fall ${f.fall})`);
+      }
+    }
+    // --blow: the body killed inside a card, before and now (dev.ts, blow), a strip each at 1x for each death named
+    if (BLOW) {
+      for (const [k, one] of BLOW.entries()) {
+        const f = await page.evaluate(([st, c, sh, l]) => window.bigDev.blow(st, c, sh, l), [one.state, one.card, one.share, BLOW_LEAD]);
+        for (const way of ['before', 'now']) {
+          const s = await page.evaluate(([m, px, g, n, room]) => window.bigDev.strip(m, px, 1, g, n, 1, room, true), [f[way], pxPerL, GROUND, BLOW_ROW, FALL_ROOM]);
+          const out = `${OUT}/blow-${k}-${way}-${name}-1x.png`;
+          const sha256 = save(out, s.url);
+          facts.push({ file: out, window: name, body: giant.id, blow: way, of: k, state: f.state, card: f.card, share: one.share, ticks: f.ticks, past: f.past, lead: f.lead, hitstop: f.hitstop, fallTicks: f.fall, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: BLOW_ROW, cellW: s.cellW, cellH: s.cellH, labels: f[way].map((m) => m.label), frames: s.frames, sha256 });
+          console.log(`big still: ${out}  ${s.width}x${s.height}  killed in the ${f.state} of ${f.card}, ${way}: ${f[way].length} cells (${f.lead} alive, ${f.past} of ${f.ticks} ticks past at the blow, hitstop ${f.hitstop}, the fall ${f.fall})`);
+        }
       }
     }
     // --into: an attack's recovery and the opening the loop plays after it, as built and by the page's own trials (dev.ts, into), a strip each at 1x
