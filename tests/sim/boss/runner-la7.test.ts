@@ -7,17 +7,19 @@
 // played, and is put on the shadow's head where a test pins it.
 //
 // One number of l.193 had no name in the data until its DV16 (`horsethief.shadow_head_L`, main 4d7e88cd).
-// On a data set that names it, the test of its own value runs; on one that does not, the fixture stands
-// another number of the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
+// The data names it since, so every test here runs on the plan's own number and none on a stand-in (the
+// keeper's row O264). What the signature does on a data set that does not name it is still proved, by the
+// last describe but one, on the data with that one name taken away.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData } from '../../../src/sim/contract/index';
+import type { SimData } from '../../../src/sim/contract/index';
 import type { Hazard } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { PIN_THE_SHADOW_KEY, pinTheShadow, shadowOf, shadowOwn } from '../../../src/sim/boss/runner-la7';
 import { NEAR, at, rideTo, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { bareTells, cueAsks, landFixture, named, saidAt, unnamed, withStandIns } from './signs-b-helpers';
+import { bareTells, cueAsks, landFixture, named, saidAt } from './signs-b-helpers';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
 // 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
@@ -32,13 +34,19 @@ type P = { x: number; y: number };
 const LAND = 7;
 const HEAD = 'horsethief.shadow_head_L';
 const real = buildData();
-/** The stand-in (a stage of the test): the Herald's stilt gap for the length of the shadow's head. */
-const DATA = withStandIns({ [HEAD]: real.number('herald.stilt_gap_L') });
+/** The data with the one name of the head's length taken away (a stage of the test): asked for it, it throws. */
+const NAMELESS: SimData = {
+  ...real,
+  number: (name) => {
+    if (name === HEAD) throw new Error(`the data of this test holds no ${HEAD}`);
+    return real.number(name);
+  },
+};
 
 /** The Horse-Thief: the Runner's role with the Glade's signature. */
-const thief = (strong = false, data = DATA): F => landFixture((frame) => runner(frame, [pinTheShadow()]), LAND, 'Runner', strong, data);
+const thief = (strong = false, data = real): F => landFixture((frame) => runner(frame, [pinTheShadow()]), LAND, 'Runner', strong, data);
 /** The role with no signature handed in. */
-const plain = (strong = false): F => landFixture(runner, LAND, 'Runner', strong, DATA);
+const plain = (strong = false): F => landFixture(runner, LAND, 'Runner', strong, real);
 const own = (f: F) => runnerOwn(f.fight);
 const shadow = (f: F) => shadowOwn(f.fight);
 const n = (f: F, name: string) => f.data.number(name as Parameters<F['data']['number']>[0]);
@@ -158,7 +166,7 @@ describe('Pin the Shadow, Sees (LA7 l.193)', () => {
   });
 
   named(HEAD, 'by the plan\'s own number: the head is the last horsethief.shadow_head_L of the shadow', () => {
-    const f = thief(false, real);
+    const f = thief();
     stretched(f);
     expect(far(head(f).head, head(f).end)).toBeCloseTo(real.number(HEAD as Parameters<typeof real.number>[0]) / 2, 9);
   });
@@ -473,24 +481,19 @@ describe('Pin the Shadow, the stronger form and the role (LA7 l.199)', () => {
   });
 });
 
-// Declared only while the data names no length of the head: a suite with no test in it fails the run.
-if (unnamed(HEAD)) {
-  describe('Pin the Shadow, while the data names no length of the head', () => {
-    it.todo('by the plan\'s own number: horsethief.shadow_head_L (l.193 "its head, the last 1.0 L"), asked of the data agent; the tests above run on it from the data set that names it');
-
-    it('while the data holds no name for the head no shadow stretches and no rest is held: the fight is the role\'s own', () => {
-      const f = thief(false, real);
-      const p = landFixture(runner, LAND, 'Runner', false, real);
-      run(f, () => {
-        expect(shadow(f)).toEqual({ owed: null, stretch: null, pinned: false });
-        expect(own(f)).toEqual(own(p));
-        expect(f.body.pos).toEqual(p.body.pos);
-        step(p);
-        return own(f).loop >= 2;
-      }, 'two loops');
-    });
+describe('Pin the Shadow, on a data set that names no length of the head', () => {
+  it('while the data holds no name for the head no shadow stretches and no rest is held: the fight is the role\'s own', () => {
+    const f = thief(false, NAMELESS);
+    const p = landFixture(runner, LAND, 'Runner', false, NAMELESS);
+    run(f, () => {
+      expect(shadow(f)).toEqual({ owed: null, stretch: null, pinned: false });
+      expect(own(f)).toEqual(own(p));
+      expect(f.body.pos).toEqual(p.body.pos);
+      step(p);
+      return own(f).loop >= 2;
+    }, 'two loops');
   });
-}
+});
 
 describe('Pin the Shadow, its sounds (game-plan/sound/cues.tsv, B333 and B334)', () => {
   /** The signature's name on its card: the name its tell is said under. */
