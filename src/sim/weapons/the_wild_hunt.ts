@@ -35,7 +35,7 @@ interface Arrow extends JsonObject {
   left: number; hits: number; taken: number[];
   /** The foe it homes on. */
   target: number;
-  /** Taken when it is loosed (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  /** Taken when it is loosed (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
   damage: number; step: number; radius: number; turn: number; chill: number; pierces: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its volley. */
   share: number; extra: boolean; shot: number;

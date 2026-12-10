@@ -23,7 +23,7 @@ interface Stone extends JsonObject {
   x: number; y: number; dx: number; dy: number;
   /** The tick its life ends, the bounces it has left, the bodies it has hit. */
   until: Tick; bounces: number; taken: number[];
-  /** Taken at the launch (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  /** Taken at the launch (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
   damage: number; step: number; radius: number; shock: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its cast. */
   share: number; extra: boolean; shot: number;
