@@ -308,13 +308,29 @@ const rgb = (word: string): number => {
 // Until the picks hold the name, or where its word is no colour, the aura wears the cue's off-white: nothing
 // throws (the lead's ruling: "a throw in a painter must never stop the picture").
 export const AURA_INNER_NAME = 'neutral_aura_inner_rgb';
-/** The aura's pale inside as the data's picks hold it under AURA_INNER_NAME (src/data/views.ts, PickValue), else the cue's off-white. */
-export function auraInnerOf(picks: Readonly<Record<string, unknown>>): number {
-  const held = picks[AURA_INNER_NAME] as { value?: unknown } | null | undefined;
+// THE COLOURS OF TWO AURAS THAT SAY WHICH THEY ARE (MARKS 204, Dec 9, 2026; the keeper's row O1738: "The
+// Coven Mire-Witch's Drowned Toll aura is painted as the same off-white broken ring as the Alpha Dire Wolf's
+// howl ring, where the plan names one bone-green and the other warm-ivory"; game-plan/ENEMIES-elites.md
+// l.207 "one broken bone-green aura circle", l.120 "Broken warm-ivory howl ring"). The plan names each colour
+// in words and gives it no value, as it does the aura's own, so each is read as the aura's own is: a word of
+// the data's picks under a name of its own. PICK 86 (a), mine by Rule 24 (1): the two names below. NO VALUE
+// IS LAID YET (the picks are the pipeline builder's; asked of him): until the picks hold a name, or where
+// its word is no colour, that aura wears the aura's own colour above, and nothing throws. The Sun-Priestess's
+// and the Chime Caller's auras are the plan's "bone-gold" (l.273, l.552), the aura's own word.
+export const AURA_HOWL_INNER_NAME = 'neutral_aura_howl_inner_rgb';
+export const AURA_TOLL_INNER_NAME = 'neutral_aura_toll_inner_rgb';
+/**
+ * The aura's pale inside as the data's picks hold it under AURA_INNER_NAME (src/data/views.ts, PickValue), else
+ * the cue's off-white. With a `name` of its own (an aura that says which it is): the picks' word under that
+ * name, else the aura's own as said.
+ */
+export function auraInnerOf(picks: Readonly<Record<string, unknown>>, name: string = AURA_INNER_NAME): number {
+  const held = picks[name] as { value?: unknown } | null | undefined;
   const word = held && typeof held === 'object' ? held.value : undefined;
-  return typeof word === 'string' && /^#[0-9A-Fa-f]{6}$/.test(word) ? rgb(word) : rgb(settingWord('neutral_cue_inner_rgb'));
+  if (typeof word === 'string' && /^#[0-9A-Fa-f]{6}$/.test(word)) return rgb(word);
+  return name === AURA_INNER_NAME ? rgb(settingWord('neutral_cue_inner_rgb')) : auraInnerOf(picks);
 }
-export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), aura: auraInnerOf(views.picks.values), bandWarning: 0x62584d, band: 0x6e644f } as const;
+export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), aura: auraInnerOf(views.picks.values), auraHowl: auraInnerOf(views.picks.values, AURA_HOWL_INNER_NAME), auraToll: auraInnerOf(views.picks.values, AURA_TOLL_INNER_NAME), bandWarning: 0x62584d, band: 0x6e644f } as const;
 
 // The line of a holed mark's hole (R81; game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's edges
 // are drawn with a thin ivory line, never the danger colour").
@@ -977,6 +993,32 @@ export const SPARK = { rays: 8, from: 0.12, long: 0.42, short: 0.28, grown: 1 / 
 // notches between them the rim's ticks; in the tell the rim runs out from `from` of its radius to the whole
 // (the fixture is the whole aura; where it starts is mine), in the strike it is whole.
 export const AURA = { segments: 12, segmentDeg: 17, firstDeg: 5, from: 0.5 } as const;
+// PICK 86 (MARKS 204, Dec 9, 2026; mine by Rule 24 (1), looks inside my files; WORKING PICTURES under the
+// GUARD, none judged before the look sample): THE FOUR AURAS THAT SAY WHICH THEY ARE (the contract's words
+// `aura.howl`, `aura.toll`, `aura.sun`, `aura.chime`, of the aura's family; the keeper's row O1738). Each is
+// the aura's own line and its own run (out from AURA.from of its radius over the tell, whole in the strike,
+// clear of the radius its item tells), in separated pieces, never closed, nothing at its centre, inside its
+// footprint. What differs is what the plan's own line of each names, and no more:
+//   (b) `aura.howl` (game-plan/ENEMIES-elites.md l.120: "Broken warm-ivory howl ring ... pulses outward with
+//       jagged fang-notches"): the aura's twelve segments, and in each bare notch between two of them a FANG:
+//       a pointed tooth, its base on the rim and its point toward the middle, `fang` of the rim's radius long
+//       and `ofNotch` of the notch broad, so that floor stays bare at both its sides.
+//   (c) `aura.toll` (l.207: "one broken bone-green aura circle"): the aura's own form; its colour alone is
+//       its own (AURA_TOLL_INNER_NAME above).
+//   (d) `aura.sun` (l.273: "Broken warm bone-gold sunburst ring ... unfolds radially around her planted staff
+//       point"): no segment along the rim at all: `rays` separate rays on the bearings of a sun, each pointed
+//       at both ends, its outer point on the rim, long and short by turns (`long`, `short` of the rim's
+//       radius), `broad` of the cue's line across at its middle. The first long ray lies on the item's own
+//       bearing 0 (the plan names no bearing).
+//   (e) `aura.chime` (l.552: "Crisp geometric octagonal broken bone-gold aura ... unfolds from Chime Caller's
+//       shadow"): `sides` STRAIGHT dashes, one on the middle of each side of the octagon whose corners lie on
+//       the rim, each `along` of its side long, so that every corner is bare; a side lies square to the
+//       bearing 0.
+// Shares of paint, no number of the game: the radius is the rules'. To undo a look: its row here and its
+// case in paint.ts (brokenMark, the aura's family); the plain aura comes back for that word.
+export const AURA_HOWL = { fang: 0.16, ofNotch: 0.45 } as const;
+export const AURA_SUN = { rays: 24, long: 0.3, short: 0.18, broad: 1.3 } as const;
+export const AURA_CHIME = { sides: 8, along: 0.62 } as const;
 // PICK 23 (ENEMIES-behaviours.md l.367: "Neutral broken spawn circles at child spots, radius 0.35 L ... broken
 // rings rotate toward the centres"; l.378 "turning toward their centres"; the arcs are the fixture FX9-4's,
 // which CUE holds): the spot's three arcs turn by `turn` of a whole turn over the tell while their radius
