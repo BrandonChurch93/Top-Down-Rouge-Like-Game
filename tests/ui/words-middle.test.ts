@@ -7,7 +7,7 @@
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
+import { CUT_SAID, MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
 import { COMMITTED, lay } from '../../src/ui/kit-register';
 import { HAIR_PX, seatIn, type SeatOf } from '../../src/ui/seat';
 import { frameRows } from '../../src/ui/strip-words';
@@ -175,6 +175,51 @@ describe('the verdict of a word on its container', () => {
     const { rows, aside } = rowsOf([piece(PLATE, BOX), word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2), piece(PLATE, BOX)]);
     expect(rows).toEqual([]);
     expect(Object.values(aside).reduce((a, b) => a + b, 0)).toBe(1);
+  }, LIMIT_MS);
+});
+
+// A CONTAINER WHOSE OWN END IS HIDDEN (the keeper's row O2522, found by the second screens helper with this check: on the upright phone the price of the
+// selected row behind a prompt read 5 px low where the prompt's frame lies over the row's foot, and 0 on the look whose prompt ends clear of the row;
+// the same row box, the same ink). A word read by the paint alone, in the room a picture leaves, was read to the thing that hides the face's end.
+describe('the verdict of a word on a container whose head or foot a thing drawn over it hides', () => {
+  /** A picture at the plate's head, over the word; the room it leaves down to the plate's foot; and the word in the middle of that room. */
+  const over = { x: 280, y: BOX.y + 4, width: 40, height: 12 };
+  const room = (over.y + over.height + BOX.y + BOX.height) / 2;
+  /** A thing larger than the plate, drawn after it, whose head lies over the plate's foot, under the word. */
+  const cover = { x: 0, y: BOX.y + BOX.height - 10, width: WINDOW.w, height: BOX.height * 5 };
+  /** The word as the page reads it: `face` is where the paint about it ends ([left, top, right, foot]); with none, the plate's whole face. */
+  const read = (top: number, face?: number[]) => { const w = word('ABC', top, top + BODY); return face === undefined ? w : { ...w, ink: { ...w.ink, face } }; };
+  /** The face as the paint is read under the cover: from the word down no further than the cover's head. */
+  const footHidden = [BOX.x, BOX.y, BOX.x + BOX.width - 1, cover.y - 1];
+  const verdict = (things: Parameters<typeof look>[0]) => { const { rows, aside } = rowsOf(things); return { rows: rows.map((r) => [r.stacked, r.judged, r.off]), aside }; };
+
+  it('the same word with nothing over its plate is judged in the room the picture leaves, and is not off', () => {
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2)])).toEqual({ rows: [[true, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('with the plate\'s foot hidden across the word it is set aside and counted by that reason, not judged on what is left of the face', () => {
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[true, false, false]], aside: { [CUT_SAID]: 1 } });
+  }, LIMIT_MS);
+
+  it('with the plate\'s head hidden across the word, over a picture at the plate\'s foot, it is set aside by the same reason', () => {
+    const under = { x: 280, y: BOX.y + BOX.height - 16, width: 40, height: 12 };
+    const top = { x: 0, y: BOX.y + 10 - BOX.height * 5, width: WINDOW.w, height: BOX.height * 5 };
+    const headHidden = [BOX.x, top.y + top.height, BOX.x + BOX.width - 1, BOX.y + BOX.height - 1];
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, under), read((BOX.y + under.y) / 2 - BODY / 2, headHidden), piece(PLATE, top)])).toEqual({ rows: [[true, false, false]], aside: { [CUT_SAID]: 1 } });
+  }, LIMIT_MS);
+
+  it('a thing over the plate\'s foot beside the word\'s columns hides no end of its room: the word is judged as before', () => {
+    const beside = { ...cover, width: 215 };
+    expect(verdict([piece(PLATE, BOX), piece(PICTURE, over), read(room - BODY / 2), piece(PLATE, beside)])).toEqual({ rows: [[true, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('a word alone on its face keeps the reading by the plate\'s box under such a thing: it is judged, and in the plate\'s middle it is not off', () => {
+    expect(verdict([piece(PLATE, BOX), read(MIDDLE - BODY / 2, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[false, true, false]], aside: {} });
+  }, LIMIT_MS);
+
+  it('a word alone on its face that stands more than the rule allows off the plate\'s middle is off under such a thing too: nothing is set aside that has another reading', () => {
+    const low = MIDDLE - BODY / 2 + OFF + 2;
+    expect(verdict([piece(PLATE, BOX), read(low, footHidden), piece(PLATE, cover)])).toEqual({ rows: [[false, true, true]], aside: {} });
   }, LIMIT_MS);
 });
 

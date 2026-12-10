@@ -25,6 +25,8 @@ const HANGING = ['Q'];
 const HALF = 2;
 /** How far the page's walk and the kit's table may tell a face's end apart and be one: each is told in whole pixels of the window. */
 const ONE_PX = 1;
+/** The reason a word is set aside whose container's own end is hidden: the count's name (row O2522). */
+export const CUT_SAID = 'read by the paint alone on a container whose head or foot a thing drawn over it hides';
 const SMALL_TIMES = 3;
 const ONE_ROW_SHARE = 0.5;
 const PICTURE_SHARE = 0.6;
