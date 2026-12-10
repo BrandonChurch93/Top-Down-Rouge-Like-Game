@@ -24,6 +24,8 @@ const UNDER_THEM: readonly ItemKind[] = ['gem', 'coin', 'pickup', 'chest', 'enem
 const R = riderRadius();
 const STEEL = 'mutation_steel';
 const FROST = 'mutation_frost';
+/** The Blight Curse's name, and so the look of its thread (src/sim/weapons/blight_curse.ts). */
+const CURSE = 'blight_curse';
 /** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). No number of the game. */
 const ORDER_TEST_MS = 60_000;
 
@@ -84,8 +86,8 @@ function held(list: DrawItem[], where: string): void {
 }
 
 describe('the pulse\'s circle and the breath\'s sector are listed under the knight (R124)', () => {
-  it('names the two looks of the row with their shapes, and with them the beams of the Lance and of the Charge (the lead\'s order of Dec 5, 2026, 10:01 PM MT) and the Frost Horn\'s cone (its ruling of 11:55 PM MT) alone (aim-way.test.ts)', () => {
-    expect(SHAPES_UNDER_THE_KNIGHT.map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${FROST} sector`, `${STEEL} circle`, `${LANCE_LOOK} capsule`, `${CHARGE_LOOK} capsule`, `${HORN_LOOK} sector`].sort());
+  it('names the two looks of the row with their shapes, and with them the beams of the Lance and of the Charge (the lead\'s order of Dec 5, 2026, 10:01 PM MT) and the Frost Horn\'s cone (its ruling of 11:55 PM MT) and the Blight Curse\'s thread (the effects\' painter\'s ask of Dec 10, 2026, 2:28 AM MT; curse-thread-under.test.ts) alone (aim-way.test.ts)', () => {
+    expect(SHAPES_UNDER_THE_KNIGHT.map(([look, shape]) => `${look} ${shape}`).sort()).toEqual([`${FROST} sector`, `${STEEL} circle`, `${LANCE_LOOK} capsule`, `${CHARGE_LOOK} capsule`, `${HORN_LOOK} sector`, `${CURSE} capsule`].sort());
     expect(isShapeUnderTheKnight(STEEL, 'circle')).toBe(true);
     expect(isShapeUnderTheKnight(FROST, 'sector')).toBe(true);
     // The pulse's capsule is not of the row (the lead's ruling of 5:34 PM MT, point 2); nor any other look.
