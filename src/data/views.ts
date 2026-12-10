@@ -776,6 +776,16 @@ export type LordNumberName =
   | "windupKeys"
   | "within_L";
 export interface LordNumbers { heading: LordNumberCard; file: string; numbers: Partial<Record<LordNumberName, number>>; strikeClass: string | null }
+/** A lord's card that holds a word the view reads by a key of pipeline/lord-words.where.tsv. */
+export type LordWordCard =
+  | "A5. Ember Litany, The Ashen Monarch"
+  | "D6. The Two Sand Glasses, Pharaoh of Dust"
+  | "G7. Silver Footfall, The Gloaming Queen"
+  | "R8. A Terrace Apart, The Dawn Archon";
+/** The keys of the lords' words: each the code of another card of the same lord, as the card writes it. */
+export type LordWordName =
+  | "followUp";
+export interface LordWords { heading: LordWordCard; file: string; words: Partial<Record<LordWordName, string>> }
 /** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
 export type CueNumberCue =
   | "B007"
@@ -1080,6 +1090,7 @@ export interface Views {
   landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
   landRuleWords: { order: LandRuleWordCard[]; names: LandRuleWordName[]; cards: Record<LandRuleWordCard, LandRuleWords> };
   lordNumbers: { order: LordNumberCard[]; names: LordNumberName[]; cards: Record<LordNumberCard, LordNumbers> };
+  lordWords: { order: LordWordCard[]; names: LordWordName[]; cards: Record<LordWordCard, LordWords> };
   cueNumbers: { order: CueNumberCue[]; names: CueNumberName[]; cues: Record<CueNumberCue, CueNumbers> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
@@ -1449,6 +1460,14 @@ export function lordNumberHas(card: LordNumberCard, name: LordNumberName): boole
 export function lordNumber(card: LordNumberCard, name: LordNumberName): number {
   const v = views.lordNumbers.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the lord's card holds this word. */
+export function lordWordHas(card: LordWordCard, name: LordWordName): boolean { return views.lordWords.cards[card].words[name] !== undefined; }
+/** One word of a lord's card by its key: the code of another card of the same lord as the card writes it (views.lordWords). Throws when the card holds none. */
+export function lordWord(card: LordWordCard, name: LordWordName): string {
+  const v = views.lordWords.cards[card].words[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no word ' + name);
   return v;
 }
 /** True when the cue's row of the plan's sound list names this number. */

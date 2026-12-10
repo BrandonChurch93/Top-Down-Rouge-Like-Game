@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 7:08 AM MT: the attack that may follow a lord's card is a named word of the data (views.lordWords, `followUp`), built for the builder of the lords of lands 5 to 8 (the map's rows O2543 and O2544). This line holds the list's upkeep (488c76d8) and the body that comes in files (463a1da1) under it. THE DATA SET MOVES: `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477` to `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871`.
+
+**Why.** STATED (the land rules' builder, 6:54 AM MT): "the follow-up's word comes as a named word of the data ... for each of the three cards the follow-up's code under one name, read by a reader that stops by name where the row is not there". MEASURED: FOUR cards of game-plan/ENEMIES-lords.md say "if followed by" (l.356 D6, l.523 A5, l.633 G7, l.744 R8), and four files read it by a pattern of their own (src/sim/boss/lords/pharaoh.ts l.372, monarch.ts l.262, queen.ts l.376, archon.ts l.544).
+
+**What.** `pipeline/lord-words.where.tsv` (card, key, read `Field/pattern/`): four rows, the key `followUp`. The reader `readLordWords` (`pipeline/lib/lordwords.mjs`) stops by name where the card is gone or is no lord's card, the field is gone, the words no longer read so, or the code found is not the code of ONE OTHER card of the SAME lord. The view `views.lordWords`; the code asks `lordWord(card, 'followUp')` and `lordWordHas(card, name)` (src/data/views.ts, by src/data/index.ts). PICK: the key `followUp` is the name the lords' files give the word; the plan gives it none. To undo: rename the rows. No code of a card is typed: the pattern holds the plan's words about the code. Two rows more in `pipeline/data-unread.read.tsv` (`views.landRuleWords`, `views.lordWords`: read today by patterns of the owners' files).
+
+**MEASURED.** Red first (6a7968c72): `node --test pipeline/tests/lordwords.test.mjs` no module; `npx tsc` 3 errors in tests/data/lord-words.test.ts. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 316 of 316; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 141 files, 905 passed; `node pipeline/data-unread.mjs`: no offer without a reading, no reading that no longer stands. The values: D6 gives D4, A5 gives A4, G7 gives G1, R8 gives R7, each equal to what the owner's pattern reads today (tests/data/lord-words.test.ts, THE EQUALITY).
+
+**NOT DONE.** The swap in the four files is their owners' (the lords of lands 5 to 8: his new small head; the Pharaoh's: the lords' builder's). The whole `npm test` and the stored rides not run: no file of the game's code moved.
+
 ## Dec 10, 2026, 6:51 AM MT: the list of what the data offers and no file takes, made true on main 57b00891 (my own list, `pipeline/data-unread.read.tsv`; a list and no gate). THE DATA SET DOES NOT MOVE.
 
 **Why.** MEASURED on main 57b00891 (`node pipeline/data-unread.mjs`): 4 readings no longer stood at their lines, 1 offer had no reading, 2 readings were of offers a file of the game now takes.
