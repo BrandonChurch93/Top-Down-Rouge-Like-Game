@@ -32,6 +32,7 @@ import type { Clip } from '../clip';
 import { keyAt } from '../clip';
 import { hitLookOf, reducedHitTint, stepHz } from '../plan';
 import type { FrameBook } from '../regular';
+import { SHADOW_FRAME } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
 import { BIG_SHARES, bigMomentOf, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
 import { cardAttack, need } from './cards';
@@ -312,7 +313,8 @@ const WHITE = 0xffffff;
  *   A HIT: each coin wears its own shape in the body's colour of the hit, at the body's strength of it, as the
  *   coins did when they were paint of the key (./painter.ts, the hit); under the player's `flashing` reduced the
  *   bodies' tint for the tint's own time, under off nothing.
- *   A KEY THAT KEEPS ITS PAINTED SPRAY names no place and hangs none; the last key of the death names none.
+ *   A KEY THAT KEEPS ITS PAINTED SPRAY names no place and hangs none; the last key of the death names none and
+ *   lays the ring of his death (layRing below).
  *   A PACK THAT HOLDS NO COIN (the game's until the sheets' builder packs the part anew) hangs none: nothing else
  *   of the body's picture moves.
  * PICKS, mine by RULE 24 (no line of the plan says how a coin of the layer moves; the card asks "coins bouncing"
@@ -322,9 +324,10 @@ const WHITE = 0xffffff;
  * changes key to key, so a coin appears or goes at a key's change, as the painted coins did; the one coin is
  * smaller than the coins the baked keys had painted. To undo: `bigPainter` in place of `foxPainter` in ./index.ts.
  */
-function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const name = `${part}/${coins.frame}`, f = frames(name);
   if (!f) return;
+  if (item.deadAt !== undefined && pose.frame === last) { layRing(part, coins.frame, frames, item, sink, pose, scale, alpha); return; }
   const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
   const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
   const tint = reducedHitTint(), now = sink.now ?? 0;
@@ -346,11 +349,42 @@ function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, frames: 
   hang(pose.over?.frame ?? pose.frame, pose.over?.dy ?? 0, pose.squash, pose.tilt, ease && under ? alpha * ease.grown : alpha);
 }
 
+/**
+ * THE RING OF COINS OF HIS DEATH'S LAST KEY (O2607 of work/OWED.md; the card, l.165: "Death: ... 3, the chest
+ * bursts open; 4, a short spray and a ring of coins, fading"). The last key is painted as the still wreck alone
+ * (the part's keys/index.json: its loose paint taken out), so the ring is laid here of the one coin: `coins` of
+ * them evenly round the turn, on an oval about the wreck's middle on the ground, one coin's width clear of the
+ * wreck's sides (the key's own box, as the book answers it) and as flat as the bodies' shadow lies (the shared
+ * shadow's own frame: the game's picture of a round patch of ground), each nearer or farther by a share of
+ * `sway` so that no ruler shows. Behind the wreck: the far coins lie hidden by it. Each at the wreck's own
+ * strength, so the ring fades with the key (./big.ts, deathStrength).
+ * PICKS, mine by RULE 24 where the plan is silent, the code's own and no number of the game: the count; the
+ * sway; the oval's size by the wreck's box. STILL: no coin moves, so the ring is the same under Reduce Motion.
+ * NOT LAID HERE: the card's "short spray" of the same key; whose it is, this layer's or the effects painter's,
+ * is not ruled (the keeper's row). A LOOK NOT YET SEEN BY BRANDON: working, and named so in the report.
+ * To undo: the ring's line off layCoins; the last key then lays none.
+ */
+export const FOX_RING = { coins: 8, sway: 1 / 4 } as const;
+function layRing(part: PartName, coin: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const f = frames(`${part}/${coin}`), wreck = frames(`${part}/${pose.frame}`), shadow = frames(SHADOW_FRAME);
+  if (!f || !wreck || !shadow || !(shadow.wL > 0) || !(alpha > 0)) return;
+  const edgeName = `${part}/edge-${coin}`, edge = frames(edgeName);
+  const w = wreck.wL * scale, cx = item.x + (1 / 2 - wreck.ax) * w * item.facing;
+  const rx = w / 2 + f.wL * scale, ry = (rx * shadow.hL) / shadow.wL;
+  for (let k = 0; k < FOX_RING.coins; k++) {
+    const turn = (TURN * (k + 1 / 2)) / FOX_RING.coins, far = 1 + FOX_RING.sway * (((k * APART_SHARE) % 1) - 1 / 2);
+    const x = cx + rx * far * Math.cos(turn) * item.facing, y = item.y + ry * far * Math.sin(turn);
+    sink.picture(`${part}/${coin}`, x, y, f.wL * scale * item.facing, f.hL * scale, 0, WHITE, alpha, f.ax, f.ay);
+    if (edge) sink.picture(edgeName, x, y, edge.wL * scale * item.facing, edge.hL * scale, 0, WHITE, alpha, edge.ax, edge.ay);
+  }
+}
+
 /** The Fox's painter: the big bodies' own, with his loose coins hung behind his body where his key names them. */
 export function foxPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const part = body.part as PartName, coins = saddlesOf(part as SaddledPart).coins;
   if (coins === undefined) return bigPainter(body, frames, moment);
-  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCoins(part, coins, frames, item, sink, pose, scale, alpha));
+  const last = `death-${body.clips.deathKeys}`;
+  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCoins(part, coins, last, frames, item, sink, pose, scale, alpha));
 }
 
 /**

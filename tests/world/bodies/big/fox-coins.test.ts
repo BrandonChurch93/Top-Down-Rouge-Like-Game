@@ -3,7 +3,7 @@
 // one coin, `coin-1`, with its edge, and each key's places in the part's keys/index.json); the big bodies' painter
 // hangs the one coin at each place of the key it shows (src/world/bodies/big/fox.ts, foxPainter), behind the body,
 // with the layer the key is of, on the side the body is drawn to. The keys that keep their painted spray hang
-// none, and the last key of the death hangs none.
+// none; the last key of the death, the still wreck, lays a ring of them on the ground (O2607).
 // Every place and every length here is read from the part or from the made file; no number of the game is typed.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -16,7 +16,7 @@ import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { attackOf } from '../../../../src/world/bodies/big/big';
 import type { BigMoment, BigPose } from '../../../../src/world/bodies/big/big';
-import { FOX_PART, foxBody, foxPainter, saddlesOf } from '../../../../src/world/bodies/big/fox';
+import { FOX_PART, FOX_RING, foxBody, foxPainter, saddlesOf } from '../../../../src/world/bodies/big/fox';
 import { BODIES, TOPS } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { codeMotionOfBig, landOf } from '../../../../src/world/bodies/big/plan';
@@ -47,11 +47,12 @@ const perPx = part.size.L / part.size.px;
 const COIN = `${P}/${index.coins.frame}`, EDGE = `${P}/${index.coins.edge}`;
 
 /** A book that holds every frame of the part, each of its own size and anchor; the coin smaller, hung by its middle. */
-const BODY_FRAME = { wL: 4, hL: 3, ax: 0.5, ay: 0.9 };
+const BODY_FRAME = { wL: 4, hL: 3, ax: 0.4, ay: 0.9 };
+const SHADOW = { wL: 3, hL: 1, ax: 0.5, ay: 0.5 };
 const COIN_FRAME = { wL: 0.1, hL: 0.09, ax: 0.5, ay: 0.5 };
 const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
 held.add(SHADOW_FRAME);
-const book: FrameBook = (name) => (!held.has(name) ? null : name === COIN || name === EDGE ? COIN_FRAME : BODY_FRAME);
+const book: FrameBook = (name) => (!held.has(name) ? null : name === COIN || name === EDGE ? COIN_FRAME : name === SHADOW_FRAME ? SHADOW : BODY_FRAME);
 /** The game's pack of today: every frame but the coin and its edge. */
 const old: FrameBook = (name) => (name === COIN || name === EDGE ? null : book(name));
 
@@ -72,6 +73,8 @@ const coinsIn = (all: readonly Lay[]): Lay[] => all.filter((l) => l.call === 'pi
 const keyOf = (p: BigPose): string => p.over?.frame ?? p.frame;
 const placesOf = (key: string): readonly (readonly [number, number])[] => index.keys[key]?.coins ?? [];
 
+/** The last key of the death. */
+const LAST = `death-${clips.deathKeys}`;
 const caltrop = attackOf(clips, 'R1')!, flick = attackOf(clips, 'R2')!, gore = attackOf(clips, 'R3')!;
 const open = ticksOf(kit.openingS);
 /** Every state the rules say and the three asked for, each with its card and its length. */
@@ -129,7 +132,8 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
     // every key that names coins is shown in some state above or in the fall below
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) {
       const it = item({ deadAt: 0 }), p = pose(it, now);
-      expect(coinsIn(lays(paint, it, now)), `dead at ${now}: ${keyOf(p)}`).toHaveLength(placesOf(keyOf(p)).length);
+      // the death's last key names no place: it lays the ring (below)
+      expect(coinsIn(lays(paint, it, now)), `dead at ${now}: ${keyOf(p)}`).toHaveLength(p.frame === LAST ? FOX_RING.coins : placesOf(keyOf(p)).length);
       if (placesOf(keyOf(p)).length > 0) seen.add(keyOf(p));
     }
     const hung = Object.keys(saddles.coins!.at);
@@ -211,22 +215,62 @@ describe('the Fox Plunder-Rider\'s painter hangs his loose coins', () => {
     for (const c of coinsIn(back)) { expect(c.x).toBeGreaterThan(X); expect(c.w).toBeLessThan(0); }
   });
 
-  it('hangs nothing over a key that keeps its painted spray, and nothing on the last key of the death', () => {
-    const fall = (_now: number) => item({ deadAt: 0 }), last = `death-${clips.deathKeys}`;
+  it('hangs nothing over a key that keeps its painted spray', () => {
+    const fall = item({ deadAt: 0 });
     const shown = new Set<string>();
     for (let now = times.deathHitstop; now < times.deathHitstop + times.deathFall; now++) {
-      const p = pose(fall(now), now);
+      const p = pose(fall, now);
       shown.add(p.frame);
-      if (index.coins.keptPainted.includes(p.frame) || p.frame === last) expect(coinsIn(lays(paint, fall(now), now)), p.frame).toEqual([]);
+      if (index.coins.keptPainted.includes(p.frame)) expect(coinsIn(lays(paint, fall, now)), p.frame).toEqual([]);
     }
-    expect(shown.has(last)).toBe(true);
+    expect(shown.has(LAST)).toBe(true);
     for (const k of index.coins.keptPainted.filter((name) => name.startsWith('death-'))) expect(shown.has(k), k).toBe(true);
-    expect(placesOf(last)).toEqual([]);
     // the entry's first key keeps its spray
     const entry = stateItem('entry', undefined, Math.ceil(clips.entry.ticks), false);
     expect(pose(entry, T0).frame).toBe('entry-1');
     expect(index.coins.keptPainted).toContain('entry-1');
     expect(coinsIn(lays(paint, entry, T0))).toEqual([]);
+  });
+
+  // O2607 of work/OWED.md: the card's death, key 4, "a short spray and a ring of coins, fading" (game-plan/
+  // boss-cards/LA1-borderland-keep.md l.165); the last key is painted as the still wreck alone.
+  it('lays on the last key of the death a ring of coins on the ground round the wreck, still, fading with it', () => {
+    expect(placesOf(LAST)).toEqual([]);
+    for (const facing of [1, -1] as const) {
+      const fall = item({ deadAt: 0, facing });
+      const flat = SHADOW.hL / SHADOW.wL, w = BODY_FRAME.wL;
+      const cx = X + (1 / 2 - BODY_FRAME.ax) * w * facing, rx = w / 2 + COIN_FRAME.wL;
+      let first: Lay[] | undefined, was = 1, faded = 0;
+      for (let now = times.deathHitstop; now < times.deathHitstop + times.deathFall; now++) {
+        const p = pose(fall, now);
+        if (p.frame !== LAST) continue;
+        const all = lays(paint, fall, now), coins = coinsIn(all), key = all.find((l) => l.name === `${P}/${LAST}`)!;
+        expect(coins).toHaveLength(FOX_RING.coins);
+        expect(all.filter((l) => l.name === EDGE)).toHaveLength(FOX_RING.coins);
+        // behind the wreck, at the wreck's own strength
+        expect(all.indexOf(coins[coins.length - 1]!)).toBeLessThan(all.indexOf(key));
+        for (const c of coins) expect([c.alpha, c.rot, c.h, Math.abs(c.w)]).toEqual([key.alpha, 0, COIN_FRAME.hL, COIN_FRAME.wL]);
+        if (key.alpha < was) faded += 1;
+        was = key.alpha;
+        // no coin moves from one tick to the next
+        first ??= coins;
+        expect(coins.map((c) => [c.x, c.y])).toEqual(first.map((c) => [c.x, c.y]));
+        // round the wreck's middle on the ground: evenly round the turn, each within the ring's sway of an oval
+        // one coin clear of the wreck's sides and as flat as the shadow
+        const turns = coins.map((c) => Math.atan2((c.y - Y) / flat, (c.x - cx) * facing)).sort((a, b) => a - b);
+        for (let k = 1; k < turns.length; k++) expect(turns[k]! - turns[k - 1]!).toBeCloseTo((2 * Math.PI) / FOX_RING.coins, 9);
+        for (const c of coins) {
+          const r = Math.hypot(c.x - cx, (c.y - Y) / flat) / rx;
+          expect(r).toBeGreaterThanOrEqual(1 - FOX_RING.sway / 2 - EPS);
+          expect(r).toBeLessThanOrEqual(1 + FOX_RING.sway / 2 + EPS);
+        }
+      }
+      expect(first).toBeDefined();
+      expect(faded).toBeGreaterThan(0);
+    }
+    // a pack that holds no coin lays none
+    const fall = item({ deadAt: 0 }), plain = bigPainter(body, old), mine = foxPainter(body, old);
+    for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lays(mine, fall, now)).toEqual(lays(plain, fall, now));
   });
 
   it('pales the coins with the falling body, and holds them through the freeze of the blow as the key holds', () => {
