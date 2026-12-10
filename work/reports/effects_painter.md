@@ -1,5 +1,52 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 9:46 AM MT: THE BIG BODY'S SPRAY ON THE GAME'S OWN PAGE IN THE OTHER THREE WINDOWS (three leaves, no take; the sheet's script made to take any window)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): working looks; nothing here is called finished or judged.
+
+READ since 9:12 AM: no mail reached me.
+SENT: fx59 to the lead, 9:15 AM (ed1d71da in the place of f1598b0d; the wide leaf); a line to the giants painter (his one line `import { bigDeathSpray } from '../../effects/big';`) and one to the keeper, 9:15 AM.
+
+THE ROW I TOOK (rule 24 (6)) AND THE ORDER, a pick with its reason: my NOT DONE list of fx59 had the Fireball on the iPad and the sideways phone first and the big spray's other three windows after it. I TURNED THE TWO ABOUT. Reason, MEASURED on main 57b00891: `SHAPES_UNDER_THE_KNIGHT` (src/scenes/level/kinds.ts l.2128) holds five pairs and the Fireball's circle is not among them; the scene builder's head 927a63be (his mail of 8:24 AM) is not landed. A Fireball picture made now would show an order of the layers that is about to change, and would have to be made again. The big spray waits on nothing: its pages are my own trials.
+
+WHAT WAS MADE (no code of the game moved; `assets-src/fx-steel` alone):
+- `big_game_sheet.py`: the window read from the pages' own records and named on the leaf (l.50); `--cell WxH`, `--every N`, `--first`; the record of another window is `proof/big-game-<window>.measures.json`. The wide leaf of fx59 was not made again.
+- `big-game-looks.json`: what a fresh eye would fault and where the Boar dies, a window an entry, written by me after the look. The script stops where a window has no entry, unless `--first` (a first leaf into scratch that says on its face it is not yet looked at).
+- three leaves and three records under `assets-src/fx-steel/proof/` (the RECIPE's newest section names them).
+
+PICKS (mine by rule 24, each with its reason):
+1. The order of the rows, as above.
+2. The faults are words in a file, not in the script (`big-game-looks.json`): the wide leaf's fault line said "the knight and his horse stand in the wreck", which is true of the wide ride alone; a script that printed it on every leaf would have claimed a thing nobody saw.
+3. iPad: `--cell 360x320 --every 3`. What differs there is 236 by 232 px and does not fit the wide leaf's cell; the script's own proof (the box inside the cell) stopped it, as it should.
+4. Sideways phone: `--cell 240x260` (what differs is 222 px high). Upright phone: the picks as they stand.
+5. A ride a window, by the giants painter's tool, not one ride shown in four windows. MEASURED: the tool's rides differ by the window (other counts of steps, another step and another place of the Boar's death); why they differ I have not read (UNKNOWN). A ride of one window played in another would not be the tool's ride of that window.
+6. The late dust that lies to one side on the sideways phone is NOT cured now. STATED from the code (src/world/effects/steel.ts l.473 to l.479): a puff stands under its own spurt, the place across the body drawn from the body's id, and the puffs come one after another; at the end only the late puffs are left, wherever their places fell. A cure would be new places for the puffs: a look of the dust, which goes with the new dust and spurt pieces after the look sample (fx58: fault (ii) after the look sample).
+
+MEASURED (the script's own proofs, 23 stills of each page a window; BEFORE 985f7ed5, AFTER d1424f29, both recorded not dirty):
+- iPad (2048x1536): ride 48,215 steps, sha256 04d09b64...; the Boar id 590 killed at step 26,670, tick 26,490; pages differ on 15 steps 26,742 to 26,756 (ticks 26,542 to 26,556), one run; equal on 4 before and 4 after; box 236 by 232 px at 886,475; most at step 26,753: 13,101 px by more than 12 of 255.
+- upright phone (1179x2556): ride 47,148 steps, sha256 d7669304...; id 572 killed at step 26,357, tick 26,177; differ on 15 steps 26,470 to 26,484 (ticks 26,229 to 26,243); equal on 4 and 4; box 214 by 156 px at 629,1338; most at step 26,481: 11,174 px.
+- sideways phone (2556x1179): ride 48,699 steps, sha256 9ef137e7...; id 538 killed at step 26,644, tick 26,464; differ on 15 steps 26,737 to 26,751 (ticks 26,516 to 26,530); equal on 4 and 4; box 175 by 222 px at 1271,318; most at step 26,748: 9,110 px.
+- in each: step for step the same ride, the same tick and the same hash of the rules' state on both pages; the run is as long as `boss_death_key_s` by `sim_step_hz` gives (15 ticks).
+- Step less tick at the spray: wide 201, iPad 200, upright phone 241, sideways phone 221. It is read from the ride each time.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; my own looks at the leaves and at their cells at full size):
+- WHAT THE CURE GIVES, seen in all three: in the AFTER row the blood reads before the dust, and the wreck is seen through its fade; in the BEFORE row the dust hides most of the wreck by the middle (the giants painter's finding of 7:56 AM).
+- one thing reads as another: once the body has faded the spurts stand alone in the air over bare grass and read as two dark tufts (iPad), a swarm of flies (upright phone) or dry thorn twigs (sideways phone), not as blood. On the sideways phone the late dust lies at the right foot of the body and behind the chest reads as the chest's trail. On the upright phone the Censer's pale curls drift across the wreck and the dust is one pale smudge more.
+- flat or plastic material: the spurts are dark and matt, no wet light on them.
+- parts pass through each other: the chest shows through the fading body (the rules', not the paint's). On the wide ride alone the knight stands in the wreck.
+- empty or unfinished: at the whole window's size the spray is small in every window.
+- flicker or pop, stutter or float: UNKNOWN on stills. The whole spray lives 15 ticks in the game (the giants painter's rule).
+
+SLIPS OF MINE, said plainly:
+- a glob of mine (`rm` of `*the upright phone*.jpg` in proof/, meant for my own first leaf) also removed the tracked proof "Effects in the level at the upright phone beside FX7-1 - 2430x2678.jpg" from the worktree. The stills job's own check (TREE NOT CLEAN) stopped at once; the file was put back from the index by `git restore`, and no commit was made without it (MEASURED below by the list of what moves).
+- my script for the rides looked for the ride's file under the window's own word; the tool writes `phone-upright`. The probe failed once for it and was run again by hand.
+
+NOT DONE (my order): the Fireball on the iPad and the sideways phone and its plain form's blast (after the scene builder's head lands); the Sunderlance and the Crimson Oath on the iPad on level 3; the other windows of the Bell's picture; the shatters in the other three windows; after the look sample: the ice ring's even hoop, the shatter's hoop, the Stormward strike's hard rim, new dust and spurt pieces and the puffs' places (a take wants a line to the lead). Fault (iii) of fx54, which stored ride meets a shatter: UNKNOWN to me still.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 10, 2026, 9:12 AM MT: THE BUILT GAME DID NOT OPEN WITH THE BIG BODIES' CALL OF THE SPRAY (a fault of the first ten minutes on a head not landed; cured in my folder, failing test first), AND THE SPRAY ON THE GAME'S OWN PAGE (one sheet, no take)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
