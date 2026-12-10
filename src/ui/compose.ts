@@ -898,6 +898,8 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
+/** The two sides of an edge a stroked border lies on, half its width on each: the inside of the box and the outside (src/ui/paint.ts `shape`). */
+const BORDER_SIDES = 2;
 /**
  * THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (the lead's word of Dec 6, 2026, 10:44 AM MT, by the mail of the builder
  * of Victory and Defeat): the ending of the name of a band laid over a window's cut edge. An element named
@@ -1004,7 +1006,18 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
       if (lost(r, top, bottom, left, right)) {
         const seen = sight(item.clip ?? r, box, y, x);
         if (seen === null) continue;
-        item.clip = seen;
+        // THE BORDER'S OUTER HALF (what was left of O876; floor reader 7's red 5193ecc4): the painter strokes a
+        // plain plate's border across its box's edge, half of it outside the box, so a part in sight that ends
+        // on the box's own edge hid that half on every side the window did not cut, and a cut plate stood with
+        // a thinner border there than the same plate whole beside it. On a side where the window leaves the box
+        // whole the part in sight reaches as far as the border is drawn; on a side it cuts, the window's edge.
+        // Asked of a plate this window cuts first: one cut before carries its sides as they were set then.
+        const out = item.clip === undefined && item.piece === undefined && item.stroke !== null && item.strokeW > 0 ? item.strokeW / BORDER_SIDES : 0;
+        if (out > 0) {
+          const before = top - r.y <= HAIR ? out : 0, after = r.y + r.height - bottom <= HAIR ? out : 0;
+          const near = left - r.x <= HAIR ? out : 0, far = r.x + r.width - right <= HAIR ? out : 0;
+          item.clip = { x: seen.x - near, y: seen.y - before, width: seen.width + near + far, height: seen.height + before + after };
+        } else item.clip = seen;
       }
       kept.push(item);
       continue;
