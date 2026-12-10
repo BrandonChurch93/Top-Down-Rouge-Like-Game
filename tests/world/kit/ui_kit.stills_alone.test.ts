@@ -17,13 +17,13 @@
 // The tool draws the two in one run, then the second alone; the two stills of the second are the same picture, byte
 // for byte, and the controls stand where they stood.
 //
-// A BROWSER STANDS BEHIND THIS FILE (the stills tool with --source rides the page). Where none is found
-// (tools/browser.mjs `findBrowser`) the test is SKIPPED by name, as in ui_kit.lay.test.ts.
+// A BROWSER STANDS BEHIND THIS FILE (the stills tool with --source rides the page). Where none is found the tool
+// ends in a fault and this test is RED with the tool's own words: it is not skipped (a skip is a row of
+// tests/tools/skips.list.ts, and a still nobody drew holds nothing).
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { findBrowser } from '../../../tools/browser.mjs';
 import { ROOT } from './lay_measure.mjs';
 
 /** The limit of a test that rides the page in a browser (the lead's rule: "at least 240,000 for a test that rides
@@ -34,7 +34,6 @@ const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 /** Where the stills are drawn: under out/work (git ignores it), a folder of this file's own, gone after. */
 const OUT = join('out', 'work', 'tests', 'stills-alone');
 
-const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
 const read = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
 type Window = { width: number; height: number };
 const windows = (read('config/showcase.json') as { windows: Record<string, Window | string> }).windows;
@@ -86,7 +85,7 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
 describe('the stills tool draws a moment the same, whatever was drawn before it', { timeout: RIDES_MS }, () => {
   afterAll(() => { rmSync(join(ROOT, OUT), { recursive: true, force: true }); });
 
-  it.skipIf(browser === null)('a moment asked after another of its screen is the same still as that moment asked alone', async () => {
+  it('a moment asked after another of its screen is the same still as that moment asked alone', async () => {
     const p = pair();
     expect(p, 'no two moments of one screen move one place by different amounts: this test says nothing').toBeDefined();
     const { screen, window, first, second } = p!;
