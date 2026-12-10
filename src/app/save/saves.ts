@@ -906,15 +906,41 @@ export function createSaves(options: SavesOptions): Saves {
     wrote = false;
     const saved = (await commitAccount()) && (await commitRun()) && (await commitDevice());
     if (saved && wrote && status === 'cannotSave') status = 'saved';
-    if (rereadDue) {
-      // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
-      // settings"), and its ride is paused by whoever hears.
-      rereadDue = false;
-      await readStore();
-      onlyBeyondStore();
-      for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
-    }
+    // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
+    // settings"), and its ride is paused by whoever hears.
+    if (rereadDue) await showStore();
     return { saved: saved && status === 'saved' };
+  }
+
+  /** The store is read over memory, a code that says no more than it is dropped, and whoever hears is told the profile is not this page's. */
+  async function showStore(): Promise<void> {
+    rereadDue = false;
+    await readStore();
+    onlyBeyondStore();
+    for (const listener of listeners) void Promise.resolve().then(() => listener('lost')).catch(() => undefined);
+  }
+
+  /**
+   * A Retry found the stored profile changed while this page could not save: until the return to it (`load`)
+   * every Retry of this page answers `moved`.
+   */
+  let movedAway = false;
+  /**
+   * RETRY SAVE FOUND THE STORED PROFILE CHANGED WHILE THIS PAGE COULD NOT SAVE (RULED A FAULT by the lead, Dec
+   * 10, 2026, 2:39 PM MT, 3a of the tools builder's five: "changed while blocked: nothing offers the return to
+   * the existing saved profile and nothing says the progress changed"; exact-rules l.131, H7: "do not overwrite
+   * it automatically; offer export of temporary progress or return to the existing saved profile"). The page
+   * stood on under the banner with a Retry save that could never save. It is now what O1131's page is
+   * (`lose`): it reads only and shows the stored profile, what it held beyond the store is kept as the code of
+   * `temporaryExport`, and whoever hears is told once. The offers are the ones a page that reads only has: Take
+   * over is the return, the Settings' Export hands the code. Nothing is written.
+   * NOT DONE, the words' owner's: the notice such a page shows is the other tab's ("open in another tab"),
+   * true only while that page lives; no line of src/data/text.json says that the progress changed.
+   */
+  async function standAside(): Promise<void> {
+    movedAway = true;
+    lose();
+    await showStore();
   }
 
   /** The store answers a write and a read (H7: "Test storage on launch"). */
@@ -970,6 +996,7 @@ export function createSaves(options: SavesOptions): Saves {
   async function load(got = false): Promise<Opened> {
     // The return to the saved profile (H7): what a page held beyond the store goes with it.
     temporaryCode = null;
+    movedAway = false;
     await stand(got);
     await readStore();
     if (!held) await commitAll();
@@ -1401,12 +1428,16 @@ export function createSaves(options: SavesOptions): Saves {
     retry() {
       return queued(async (): Promise<Retried> => {
         const not = (why: RetryWhy): Retried => ({ saved: false, why });
-        if (refuses()) return not('held');
+        // A page that a Retry made read only says why it is (`standAside`), each time it is asked.
+        if (refuses()) return not(movedAway && !halted ? 'moved' : 'held');
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
-          // overwritten by the ride in memory (H7): the caller offers the export or opens the stored profile again.
+          // overwritten by the ride in memory (H7): the page shows it and reads only, where the browser gives
+          // the claim a Take over needs for the return (`standAside`); with no claim to take, and over a record
+          // that does not read whole, the banner stays as it was and a launch is the return.
           try {
             const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
+            if (found.kept !== null && tabs !== undefined) await standAside();
             if (found.kept !== null || found.torn) return not('moved');
           } catch {
             return not('shut');
@@ -1426,12 +1457,9 @@ export function createSaves(options: SavesOptions): Saves {
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
-              // memory and its export stay under the banner, and a launch returns to the stored profile.
-              // PICK (exact-rules l.131, H7: "offer export of temporary progress or return to the existing
-              // saved profile"): the answer is the one of a store still shut, saved false; the offers are
-              // the banner's own, and `open()` is the return.
+              // the page reads only on the stored profile, with what it held kept as a code (`standAside`).
               if (await movedSince()) {
-                tabs.claim.release();
+                await standAside();
                 return not('moved');
               }
               const taken = await seize();

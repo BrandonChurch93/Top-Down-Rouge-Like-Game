@@ -850,6 +850,9 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.saves.previewCode(code)).toMatchObject({ ok: true, preview: { gold: 22 } });
     expect(web.holder()).toBe(0);
     expect(whole(store.kept)).toEqual(after);
+    // A page whose loop has stopped has nothing a Retry could do: held, whatever stood before.
+    b.saves.halt();
+    expect(await b.saves.retry()).toEqual({ saved: false, why: 'held' });
   });
 
   it('a page whose store took no write at launch takes the claim before it commits again; with the claim another page\'s it writes nothing and keeps its memory', async () => {
@@ -966,7 +969,13 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
       expect(b.saves.account().gold).toBe(22);
       expect(b.saves.temporaryExport()).toBeNull();
       expect((await b.saves.changeAccount((draft) => { draft.gold = 23; })).saved).toBe(true);
-      expect((await openPage(store.door(), web.tab())).saves.account().gold).toBe(23);
+      // After the return the page is as any other: where another page then takes the profile, a Retry of
+      // this one says the profile is held, and no longer that it moved.
+      const d = await openPage(store.door(), web.tab());
+      expect(d.saves.account().gold).toBe(23);
+      expect((await within(d.saves.takeOver())).status).toBe('saved');
+      expect(b.saves.status()).toBe('elsewhere');
+      expect(await b.saves.retry()).toEqual({ saved: false, why: 'held' });
     }
   }, LONG);
 

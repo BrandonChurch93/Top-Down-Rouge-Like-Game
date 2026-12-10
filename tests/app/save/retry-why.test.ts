@@ -69,6 +69,11 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     const stored = whole(store.kept);
     expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
     expect(whole(store.kept)).toEqual(stored);
+    // With no claim of the browser's there is no Take over to return by: the page stays as it was, under the
+    // banner with what it holds, and a launch is the return (src/app/save/saves.ts, `retry`).
+    expect(saves.status()).toBe('cannotSave');
+    expect(saves.account().gold).toBe(1);
+    expect(saves.temporaryExport()).toBeNull();
   });
 
   it('moved: another page had the profile while this one was blocked, changed the wallet and is gone', async () => {

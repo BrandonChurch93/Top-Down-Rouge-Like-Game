@@ -485,6 +485,13 @@ const PAUSED = 'pause';
  */
 const KEPT_RIDE = { resume: 'resume', abandon: 'abandon', discard: 'discard_run' } as const;
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
+/** Retry save's answer where the stored profile changed while the page could not save (src/app/save/saves.ts, RetryWhy). */
+const MOVED = 'moved';
+/**
+ * Pause's controls that take a ride on or begin one anew: Resume, Restart and Restart's confirm. On a page that
+ * reads only they are drawn dead and take no press (`rideHeld`).
+ */
+const RIDES_ON: readonly string[] = ['run.pause.resume', 'run.pause.restart', 'run.pause.restart_btn'];
 /** What holds the wave clock while a boss's fight is on hand, its warning with it (src/sim/contract/types.ts, ClockHold). */
 const BOSS_ON_HAND: readonly string[] = ['warning', 'fight'];
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
@@ -858,6 +865,23 @@ export function createCore(options: CoreOptions): Core {
   /** The page reads only: another page writes the profile (exact-rules l.129, H6). */
   const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
   /**
+   * THE RIDE OF A PAGE THAT READS ONLY GOES NO FURTHER (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 1b:
+   * "the old tab after Take over is told nothing ... RESUME rides on, Victory says the gold is already in the
+   * purse with nothing written"; exact-rules l.129, H6: "starting, resuming, buying, importing, exporting new
+   * progress or deleting is disabled there"; "Losing the claim pauses the run and prevents any later change to
+   * its shared profile, including a second settlement"). True while a ride of the profile stands on a page
+   * whose profile is another page's: its Pause stands, Resume and Restart are dead (`RIDES_ON`), no resume
+   * reaches the rules by any way (`stepRules`), and Leave is its one way out, to Main, with nothing written.
+   * So no ride of such a page reaches a result by play, and none says its gold is in the purse.
+   * `cutOff`: the ride on hand stood while its profile was another page's. It is not the profile's ride any
+   * more, whatever the page's standing later (H6: "After release or takeover reread storage before offering
+   * Resume, and never merge two runs"): where the profile comes back to this page (a Take over) the ride of
+   * memory is dropped at the next step, with nothing settled and nothing written, and the page stands on Main,
+   * where Resume is offered by what the store holds.
+   */
+  let cutOff = false;
+  const rideHeld = (): boolean => sim !== null && ours && !playback && sim.state.run.end === null && (cutOff || readsOnly());
+  /**
    * The code the Settings' Export hands the page, or null where it hands none. The page that saves, or cannot
    * save: the account as it holds it (exact-rules l.131, H7). A page that reads only: nothing (l.129, H6,
    * "exporting new progress ... is disabled"), save where it holds progress the store lacks. PICK (H7, "offer
@@ -915,6 +939,7 @@ export function createCore(options: CoreOptions): Core {
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
     sinceEnd = null;
+    cutOff = false;
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
@@ -1430,7 +1455,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function offered(deed: Deed): boolean {
     if (saves === null) return false;
-    if (deed.type === NOTICE_DEED.retry) { void saves.retry(); return true; }
+    if (deed.type === NOTICE_DEED.retry) {
+      // A Retry that finds the stored profile changed makes the page read only on that profile (fault 3a;
+      // src/app/save/saves.ts, `retry`): its settings and keys are then the store's, as after a Take over.
+      void saves.retry().then((got) => { if (!got.saved && got.why === MOVED) profileRead(); });
+      return true;
+    }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
       void saves.takeOver().then(() => { profileRead(); });
@@ -1718,6 +1748,8 @@ export function createCore(options: CoreOptions): Core {
     }
     if (run.pause !== null) {
       const stage = run.pause.stage;
+      // A page that reads only rides no further and begins no ride (`rideHeld`).
+      if (RIDES_ON.includes(control) && rideHeld()) return 'none';
       if (stage === 'menu') {
         switch (control) {
           case 'run.pause.resume': sounds.app('resume'); return send({ type: 'resume' });
@@ -2029,7 +2061,9 @@ export function createCore(options: CoreOptions): Core {
   const GROOVE_ENDS = [0, 1] as const;
   /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
   function shut(control: string): boolean {
-    if (fixed !== null || wanted !== null || (sim !== null && !aside)) return false;
+    if (fixed !== null || wanted !== null) return false;
+    // Over a ride: Resume and Restart on a page that reads only (`rideHeld`), and nothing else.
+    if (sim !== null && !aside) return RIDES_ON.includes(control) && rideHeld();
     if (menu.id === SETTINGS) {
       if (control === SETTINGS_EXPORT) return exportOf() === null;
       if (!readsOnly()) return false;
@@ -2143,6 +2177,17 @@ export function createCore(options: CoreOptions): Core {
     ui.resultsRise = dim >= 1 && panel >= 1 ? null : { dim, panel, moves: !calm };
   }
 
+  /**
+   * The body that pauses a ride with no press of the player's (the profile gone to another page). A Pause; but
+   * in the choice of a hand the moment's player drops a Pause as a press (kit/addenda/037, rule 12: "no other
+   * press is taken meanwhile"; src/app/hand-moment/index.ts) and the ride would go on unpaused, so there it is
+   * the rules' other pause that no press makes, which that player lets through with the pick before it (its
+   * PICK P3: "the pick first and the Pause after").
+   * PICK (exact-rules l.129, H6, "Losing the claim pauses the run", names no input): the rules hold two inputs
+   * that pause, and `background` is the one that is no press; the save's stand-in page sends it for this too
+   * (tests/app/save/web.ts).
+   */
+  const pauseUnpressed = (): InputBody => ({ type: handPlayer.part === 'choice' ? BACKGROUND : 'pause' });
   /** True in the one step of a page going out of sight or giving its profile away: it passes a lost controller's freeze. */
   let passes = false;
   function stepThrough(): void {
@@ -2173,6 +2218,11 @@ export function createCore(options: CoreOptions): Core {
       if (saved) { ours = false; leaveRun(); return false; }
     }
     const state = sim.state;
+    // The ride of a page that reads only is marked, and dropped when the profile is this page's again (`cutOff`).
+    if (ours && !playback && state.run.end === null) {
+      if (readsOnly()) cutOff = true;
+      else if (cutOff) { ours = false; leaveRun(); return false; }
+    }
     // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
     // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
     if (state.run.end !== null) {
@@ -2224,6 +2274,12 @@ export function createCore(options: CoreOptions): Core {
     // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
     // (barOwedNow), the one a ride under Node calls too.
     if (!playback && barOwedNow(bar, state, data) !== null) held.push(viewInput());
+    // A page that reads only rides no further (`rideHeld`): no resume reaches the rules, by a control, a key or
+    // the page's own word, and a ride found unpaused there is paused at this step.
+    if (rideHeld()) {
+      held = held.filter((body) => body.type !== 'resume');
+      if (state.run.pause === null) held.push(pauseUnpressed());
+    }
     bodies.push(...held);
     held = [];
     // The player's options (the manager's ruling of Dec 2, point 13): a change while the run stands goes to the
@@ -2637,14 +2693,14 @@ export function createCore(options: CoreOptions): Core {
    * The profile goes to another page (exact-rules l.129, H6: "A deliberate Take over asks the old tab to
    * checkpoint and release"; "Losing the claim pauses the run"). `asked`: the ride of the profile is paused by
    * one step of the rules and its checkpoint is given to the save, which lets the profile go when this
-   * listener has answered. `lost`: the ride is paused. Under a hand or a chest the rules take no Pause: the
-   * save keeps their last checkpoint.
+   * listener has answered. `lost`: the ride is paused. Under a hand or a chest the rules take the Pause as on
+   * the field; in the choice of a card the pick goes first (`pauseUnpressed`).
    */
   saves?.onClaim(async (event) => {
     // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
     if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
-    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); stepThrough(); }
+    if (sim.state.run.pause === null && !playback) { held.push(pauseUnpressed()); stepThrough(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
 
