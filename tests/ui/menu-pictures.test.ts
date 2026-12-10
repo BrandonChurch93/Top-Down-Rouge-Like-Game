@@ -61,7 +61,12 @@ const WHOLE = 'contain';
 const PLINTH = 'preview rider, mount and weapon';
 const MARKER = 'knight marker';
 const TILE = 'tile ';
-const placed = (name: string): boolean => name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE);
+/** The Stable's large well (`mount art <id>`): a place on the Stable alone, known by the screen (src/ui/menu-pictures.ts `WELL`). */
+const WELL = 'mount art ';
+const STABLE = 'stable';
+const placed = (name: string, screen: string): boolean => name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE) || (screen === STABLE && name.startsWith(WELL));
+/** A picture that fills its box (research/round7/compose/SCHEMA.md l.95) is held by tests/ui/menu-pictures-fill.test.ts, not here. */
+const FILLS = 'cover';
 
 interface Sheet { file: string; name: string; width: number; height: number }
 interface Row { file?: string; awaited_by?: string[]; status?: string }
@@ -82,12 +87,12 @@ const MENU_ADDRESSES = new Map<string, string>([
 
 /** A place as a layout lays it: its row's name, the address of the row's file, and whether a pane may hide it. */
 interface Laid { el: LayoutElement; row: string; address: string | undefined; paned: boolean }
-function laidIn(elements: readonly LayoutElement[], paned = false, out: Laid[] = []): Laid[] {
+function laidIn(elements: readonly LayoutElement[], screen: string, paned = false, out: Laid[] = []): Laid[] {
   for (const el of elements) {
     if (el.hidden === true) continue;
-    const id = el.picture !== undefined && el.part === undefined && el.fit === WHOLE && el.crop === undefined && placed(el.name) ? PICTURED.exec(el.picture)?.[1] : undefined;
+    const id = el.picture !== undefined && el.part === undefined && el.fit === WHOLE && el.crop === undefined && placed(el.name, screen) ? PICTURED.exec(el.picture)?.[1] : undefined;
     if (id !== undefined) out.push({ el, row: WHOLE_ROW + id, address: rowAddress(WHOLE_ROW + id), paned });
-    laidIn(el.children ?? [], paned || el.clip !== undefined, out);
+    laidIn(el.children ?? [], screen, paned || el.clip !== undefined, out);
   }
   return out;
 }
@@ -102,15 +107,15 @@ function composedOf(file: LayoutFile, over: boolean): Item[] {
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   return compose(file, layoutWindow(win), { overScene: over, words, nameOf, deviceScale: win.deviceScale }).items;
 }
-/** The pictures of the menus the painter is told of a file, in their order. */
+/** The pictures of the menus the painter is told of a file to lay whole, in their order (one that fills its box is not counted here). */
 const toldOf = (items: readonly Item[]): { address: string; item: Item }[] =>
-  items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined && MENU_ADDRESSES.has(item.art.address) ? [{ address: item.art.address, item }] : []));
+  items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined && (item.art as { fit?: string }).fit !== FILLS && MENU_ADDRESSES.has(item.art.address) ? [{ address: item.art.address, item }] : []));
 
 /** Every carried file, read and composed once each way: what it lays of the places, and what the painter is told outside a ride (`told`) and over one (`over`). */
 interface Walked { held: Held; laid: Laid[]; told: { address: string; item: Item }[]; over: { address: string; item: Item }[] }
 let walked: Walked[] | null = null;
 function walk(): Walked[] {
-  walked ??= screenFolders().flatMap(layoutsOf).map((held) => ({ held, laid: laidIn(held.file.elements), told: toldOf(composedOf(held.file, false)), over: toldOf(composedOf(held.file, true)) }));
+  walked ??= screenFolders().flatMap(layoutsOf).map((held) => ({ held, laid: laidIn(held.file.elements, held.screen), told: toldOf(composedOf(held.file, false)), over: toldOf(composedOf(held.file, true)) }));
   return walked;
 }
 /** The files of a screen, with the count of them. */
