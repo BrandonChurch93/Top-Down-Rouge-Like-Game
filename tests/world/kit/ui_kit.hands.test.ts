@@ -40,7 +40,6 @@ const going = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { scr
 const READS_MS = 60_000;
 /** The limit of the test that runs the hands' four scripts, each of which makes its picture again. */
 const MAKES_MS = 240_000;
-const KEPT = 'panel.frame';
 const ARM = 'divider.arm';
 /** The row whose picture is swapped (R56); the three others are rows new to the kit. */
 const SWAPPED = 'panel.frame';
