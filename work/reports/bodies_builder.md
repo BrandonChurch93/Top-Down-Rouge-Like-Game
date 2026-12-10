@@ -8,6 +8,52 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 12:21 PM MT, ROW O1534: THE ELITE OGRE-KNIGHT, TWO SHEETS AND THE ARMOUR'S MEASURE. Over 27d1494b. Working minutes 10236. Takes none (his: 6 made, 4 kept).
+
+THE ROW, MY PICK (rule 24 (6)): O1534, it waits on no take. Owed: a sheet at the iPad and the sideways phone; the armour's mean colour in EN1-3, EN11-1 and the built walk key, "a measure and no cure" (the lead, Dec 5, 5:32 AM MT, (d)).
+
+FILES, all in assets-src/body-la1-ogre-knight-elite/: walk-proof.py (edited), armour-colour.py, armour-colour.json (new), proof/ 3 sheets, 2 records.
+
+SHEETS (JPEG 92, each under 3,000,000 B, legend on the picture, land 1's painted floor, main 57b00891):
+- the walk, iPad at 100 and 300 percent, 3723x3282, 2,912,670 B.
+- the walk, sideways phone at 100 and 300 percent, 3645x3242, 2,859,226 B.
+- the armour's mean colour, 1744x940, 602,887 B (the sheet's own grey, not the game's floor: said on it).
+
+MEASURED (proof/walk-measures-ipad-phoneSideways.json):
+- iPad, 131.38 px a L, zoom 0.75: the regular's 6 keys 138, 137, 135, 137, 137, 137 px (plan 137.9); the elite's 180, 180, 177, 180, 179, 179 px with rim (177.4 without).
+- sideways phone, 128.59 px a L: regular 134, 134, 132, 134, 134, 134 (135.0); elite 176, 176, 173, 175, 175, 175 (173.6).
+
+MEASURED (proof/armour-colour-measures.json), mean red, green, blue of a box on a plate of the near shoulder:
+- upper plate: EN1-3 [181.7, 142.5, 116.3]; EN11-1 [207.6, 164.9, 132.5]; built [173.3, 137.1, 112.5].
+- lower plate: EN1-3 [179.8, 145.1, 128.9]; EN11-1 [197.3, 165.0, 146.1]; built [161.6, 126.8, 105.5].
+- the built key's luminance: 96 and 88 percent of EN1-3's; 83 and 78 percent of EN11-1's.
+- every opaque pixel: EN1-3 luminance 76.3, EN11-1 84.1, built 68.3 (the built key carries its baked dark edge).
+- STATED, not measured: a box's mean moves with its place in the plate. Nothing is regraded.
+
+PICKS (rule 24 (1)):
+1. The armour is measured on the two plates of the near shoulder, by boxes laid by eye (armour-colour.json). Reason: the largest plates, the same two in all three pictures.
+2. walk-proof.py: `--windows a,b` makes one sheet a window; `--kept` lays the sheets again from out/work/bodies/play-walk-<kind>/PLAY.json. Reason: both windows on one sheet were 5,002,088 B, over 3,000,000 B.
+3. walk-proof.py, a cure: each body's feet line is its own cell's (`feet[kind]`). Before, the approved figure's feet were cut off in the regular's smaller cell.
+4. armour-colour.py: opaque is alpha 128 or more. Reason: a cut's alpha inside a plate is 252 or 253.
+
+A FRESH EYE WOULD FAULT (kit/FAULTS.md):
+- does not match the approved picture: the built armour is darker than EN11-1 by 17 to 22 percent on the two plates.
+- blurry where it should be sharp: zoom 0.75 softens the face and tusks.
+- visible seam or edge: the thick smooth dark edge; the gold rim is weak on the ochre sand.
+NOT LOOKED AT: every 300 percent cell of the walk sheets; motion.
+
+A WORKING LOOK, not called finished (the lead's b5, 1:51 PM Dec 9). MANIFEST and dev/rides: not touched.
+
+## Dec 10, 2026, 12:18 PM MT, ROUND T64: THE OUTLINE JUDGE'S RECORD AND THE FOX'S CLAUSE. Branch agent/world-bodies-t64-judge: 02401b9c843666d26d747c75b0e7698e74373e10 over 932aadc7, ecc18e338c6afaa1c6b61d69cc637d0202486b4c over it.
+
+- 02401b9c: assets-src/body-common/proof/outline-judge.json made anew on 932aadc7 (11:25 to 11:55 AM, each step exit 0); tests/world/bodies/outline-judge.test.ts, 3 lines of its named lists.
+- MEASURED by the judge: 28 bodies; pale line 224 numbers, lowest 2.26; whole floor 112 numbers, 1 under the gate 2: the Carrion Crow-Swarm, computer, 1.97 at (901, 901); against a solid the same 11; the Fox Plunder-Rider lowest 2.18.
+- PICK: the Crow-Swarm's pair entered in NAMED_WHOLE (l.78). RULED by the lead 12:15 PM: the round goes with it named; the cure leads the round after; the keeper's row O2763.
+- MY ERROR, said to the lead 12:19 PM (bod181): the record kept before was made on 6ac7b89c, not on main 57b00891; there the place stood at 2.28. src/world/floors/frames.json moved between 6ac7b89c and 57b00891. Whether 57b00891 held the gate there: UNKNOWN. The comment of l.72 to l.77 is wrong in that; mended in the round after.
+- ecc18e33, by the lead's order of 12:15 PM (two files lent): the Fox's clause of tests/world/bodies/big/tops-every-part.test.ts is it.fails (O2764); its row in tests/tools/skips.list.ts l.476. MEASURED: 3 files, 71 passed, 1 expected fail; skips --check exit 0, 152 rows; tsc 0.
+- THE CURE of src/world/bodies/big/tops.json: by its tool on the round after's joined tree, with the giants' painter's yes of 12:10 PM and his terms of 12:19 PM. My cut efef0a80 is not pushed and goes in no round.
+- O789: the data builder's test 9be17e29 (tests/world/bodies/page-rows-all-tools.test.ts) is taken under my next head.
+
 ## Dec 10, 2026, 10:41 AM MT, ROW O1535: THE ELITE BRIGAND CROSSBOWMAN'S HEAD ON ITS OWN LAYER. Head 8446c3c1307fd141e7cf05296cf38e4d6b3f6ec4 over 2c91d462 (540c99cd red, 83daacbd red, 8446c3c1 the cut). Working minutes 10137. Takes none (his: 7 made, 6 kept). Disk 8,200 MB free.
 
 THE ROW, MY PICK (rule 24 (6), the lead's bod174 of 8:55 AM): O1535, because it waits on no take and no one's word. game-plan/ENEMIES-animation.md l.32, l.49.
