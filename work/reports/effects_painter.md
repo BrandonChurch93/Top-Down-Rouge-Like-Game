@@ -1,5 +1,51 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 1:59 PM MT: THE SPRAY OF A DEATH FALLS, TICK BY TICK (the strip the lead's fx63 says is owed for the look); d55c1dd2 LISTED by fx63; no game file, no take
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ since my last entry: the giants' painter (his mail dated 1:58 PM; READ by him, not run: no test of his reads a spurt's height or strength by a figure, his `tests/world/bodies/big/death-spray.test.ts` of 7f1e7f3e follows d55c1dd2 with no change; ONE FACT: the item his painter hands `bigDeathSpray` is the middle of the lying key, not the body's feet); the lead's fx63 (1:57 PM: "(1) YES: d55c1dd2693c00eb91e7a3b68d25f683223a9eda takes the place of ee8354f3 for the round after as a working look under the guard"; my nine picks stand as mine; "(2) RULED YES, your pick: the spray of a foes fall is drawn UNDER the knight; its order against the other bodies stays as it is; the scene builders to build (sc180), a failing test first; the row is with the keeper. The strip in motion stays owed by you for the look. No answer owed.").
+
+SENT since my last entry: 1:51 PM the giants' painter (the big spray's look changes, nothing of his changes), the keeper (the spurts built; the new row for the scene builder), the lead (fx67, the hand-in of d55c1dd2 with its two leaves). 1:58 PM, by fx63: the landing builder (d55c1dd2 LISTED in place of ee8354f3, its measures, MANIFEST not moved), the keeper (the listed head; the ruling on the spray under the knight; the correction below; two rows of mine for after the look sample), the sheets builder (the listed head; for his pack nothing changes: MEASURED, `git diff --stat ee8354f3 d55c1dd2 -- assets-src/fx-trail ASSETS.md src/world/sheets public/assets` gives no line).
+
+HELD FROM BEFORE (not yet in the record): d55c1dd2 pushed and read back by ls-remote; MEASURED on it, ended 1:50 PM: tsc exit 0; vitest of my folder with the quick list and tests/tools/parts: 75 files, 1,197 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0; MANIFEST not moved.
+
+A SLIP OF WORDING, mine: to the keeper at 1:51 PM I wrote the spray over the knight was "MEASURED on a still"; it was SEEN by me on the still, a look and no count. Said rightly to the lead in fx67; corrected to the keeper at 1:58 PM.
+
+WHAT IS BUILT (two commits over d55c1dd2, no game file):
+- abaa14c90aafafaba97c74596015bc2818d29bde: `src/world/effects/dev/still.mjs --moments` (the strips at a sheet's own moments in place of the page's eight; refuses a moment under 0 or of 1 and over); `assets-src/fx-steel/spray_fall_sheet.py ticks` and `ticksheet`. The ticks are made of `steel_blood_fade_s`, `sim_step_hz` and the regular Death row of game-plan/ENEMIES-behaviours.md; none typed.
+- 08447650c161dd8b6f813e4170827765003030eb: the leaf, its record, the recipe.
+
+THE LEAF: `assets-src/fx-steel/proof/Dusk Knight - The spray of a death falls, tick by tick, a regular death on the dev page, the page of abaa14c9 - main 57b00891 - 4812x1007.png` (212,231 B). ONE state (the other leaf sets before and after side by side), a cell a tick, ticks 16 to 29 of the 30 a burst lives, blood on and blood off; the body is gone from tick 18. Read by me in two halves: no text clipped, nothing overlaps.
+
+MEASURED ON THE STRIP ITSELF (`proof/spray-fall-ticks.measures.json`), in the cells where the page laid the spray alone, the spray's middle being the mean place of every pixel off the flat ground weighed by how far it stands off it:
+- it stands LOWER THAN THE TICK BEFORE AT EVERY TICK from 19 to 29: blood on by 2.5, 3.37, 3.17, 3.13, 4.13, 3.45, 3.9, 4.65, 4.1, 4.72, 5.14 px; blood off by 2.77, 3.0, 3.22, 3.4, 3.53, 3.98, 3.9, 4.25, 4.72, 4.39, 4.85 px (each pixel of the page drawn twice its size);
+- the last step is larger than the first in both rows; the steps do NOT grow at every tick: from one tick to the next the step changes by -0.68 to 1 px (blood on) and -0.33 to 0.47 px (blood off);
+- the offset across from tick to tick is at most 0.62 px (blood on) and 0.87 px (blood off), 0 wanted.
+
+A PICK ON THE MEASURE, with its reason, and what I did NOT do: the sheet's first run stopped at tick 19 on an offset across of -0.62 px, over the 0.5 px the before-and-after leaf holds. I did not hide it. The painter's own places are held to 0 across by its test (`tests/world/effects/spray-fall.test.ts`, "it falls straight down"), so the wander is of the picture measured, not of the rule: a pale picture drawn anew at another part of a pixel each tick, its weighed middle moving by parts of a pixel and coming back (mostly the same way with blood on and off at the same ticks). I set the tick sheet's own bound at under one pixel of the still (`TICK_ACROSS_PX`), wrote the reason beside it, and the leaf and the record say the most that was measured. The before-and-after leaf's 0.5 px is untouched. Whether a player sees that wander as a shimmer is UNKNOWN.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number):
+- one thing reads as another: from the tick the body is gone the fan stands alone over bare ground to the end of the burst; it stands lower at every tick, yet for the first of them it is a fan of specks in the air;
+- motion that stutters or floats: the steps are measured, the look in motion is not; the step wavers by up to a pixel from tick to tick as measured; a shimmer in motion is UNKNOWN (no film is made or committed);
+- the fan comes down as one picture; its drops neither spread nor land (the plan's l.63: no drop lands);
+- flat ground of a dev page, not the keep's floor.
+
+PICKS (rule 24 (1)):
+1. The strip tick by tick is made on the dev page, not in the game. Reason: the game's leaf of d55c1dd2 shows the spray pale on the paving and the lead saw the gain there slight; a step of 2.5 to 5 px is only measurable where the spray stands alone on flat ground.
+2. The big spray's fall to "the foot" stays reckoned from the item the giants' painter hands it, the middle of the lying key (assets-src/fx-steel/RECIPE.md). Reason: the spurts end where the dust of the same burst lies, which is what the look claims; a true foot would be a further word of his contract for no gain a player would see. No word asked of him.
+3. The two new commits ride with my next head; d55c1dd2 stays the listed head until the lead says otherwise (they hold no game file).
+
+MEASURED on 08447650 (ended 1:57 PM): tsc exit 0; vitest of my folder with the quick list and tests/tools/parts: 75 files, 1,197 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. src/data/MANIFEST.json not moved; `node tools/marks.mjs` not owed (ASSETS.md and no original moved); no stored ride moves; I store none.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new. Working minutes: 10,767 at 1:59 PM. Disk: 1,798 MB free. Scratch held: out/work/trail (for the comparison with the sheets builder's pack), out/work/sprayfall.
+
+NOT DONE: the look in motion (no film); the game's spray leaf in the other three windows; the Giant Boar's new spray on the game's page with the giants' head; in-game stills of the trail from the real pack (waits on the sheets builder's pack sha).
+
+NEXT (my rows, my own order, all working looks under the guard): O2766 (the turn's white line that bends at a joint; the trail's straight sides), the ice ring's even hoop, the shatter's hoop, O2590, O2735, O2741 to O2746, the widest band's squeeze, the hairline at a shallow turn.
+
 ## Dec 10, 2026, 1:49 PM MT: THE SPRAY OF A DEATH FALLS (the spurts that hang in the air once the body has faded; the lead's fx62 "the spurts first"): a working look, no take; ONE head over the listed ee8354f3
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
