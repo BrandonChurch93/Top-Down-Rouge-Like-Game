@@ -19,7 +19,7 @@ The sheet, top to bottom:
   EVERY SWITCH OF A KEY in the fall, a row a way: the tick before the switch, the ticks of the ease and the one after
   it; the first switch at 300 percent of the wide window, each later one at 200 percent (each pixel so many times, no
   pixel made here; a cell is cut to the box of all that is drawn in any cell of any way, the same box for all);
-  THE WHOLE FALL, every tick, at 100 percent, a block a way.
+  THE WHOLE FALL, every tick, at 100 percent, a block a way (the cells cut to the same box).
 MEASURED and said on the sheet, for each way, tick by tick round the first switch, over the pixels where the key
 before AND the key after are both solid body (no ground shows through either as built):
   WARM  the share of those pixels with red over blue by more than WARM of 255 (attacks-sheet.py's measure of a warm
@@ -50,7 +50,7 @@ WAYS = [('built', 'A  AS BUILT', "the game's painter: the key is switched whole 
 FIRST, LATER = 3, 2               # each pixel of the window so many times (nearest) at the first switch and at a later one: this sheet's
 AFTER = 1                         # the ticks shown after an ease: this sheet's (with two the sheet is over the proof rule's most bytes)
 TIMES = {2: '200', 3: '300'}
-LABEL, SIDE, BACK, LINE, WORDS, DIM = 62, 430, (14, 14, 14), (60, 60, 60), (236, 236, 236), (170, 170, 170)
+LABEL, SIDE, BACK, LINE, WORDS, DIM = 56, 380, (14, 14, 14), (60, 60, 60), (236, 236, 236), (170, 170, 170)
 WARM = 40                         # of 255, red over blue: attacks-sheet.py's measure of a warm pixel
 SEEN, MARGIN = 6, 8                # a pixel that parts from the ground by more than SEEN of 255 is drawn; px of ground left round the box of all that is drawn: this sheet's
 NEAR = 8                          # of 255: a tint so near white is not laid as a row of its own at that switch: this sheet's
@@ -122,7 +122,7 @@ def main():
         if got is None or '%06x' % got != want:
             sys.exit(f'STOPPED, no sheet written: the tint of {keys[t]} over {keys[t - 1]} is {want} by the keys, the strips were laid with {got}')
 
-    font, small = ImageFont.load_default(size=26), ImageFont.load_default(size=21)
+    font, small = ImageFont.load_default(size=24), ImageFont.load_default(size=19)
     # an enlarged cell is cut to the box of all that is drawn in any cell of any way (what parts from the ground), and a margin: the same box for every cell
     x0, y0, x1, y1 = round(f0['cellW']), round(f0['cellH']), 0, 0
     for way, _, _ in WAYS:
@@ -159,7 +159,7 @@ def main():
             draw = ImageDraw.Draw(row)
             draw.text((12, 14), name, font=font, fill=WORDS)
             for i, line in enumerate(S.wrap(draw, what, small, SIDE - 24)):
-                draw.text((12, 56 + i * 27), line, font=small, fill=DIM)
+                draw.text((12, 52 + i * 25), line, font=small, fill=DIM)
             for i, c in enumerate(cols):
                 x = SIDE + i * cw * zoom
                 row.paste(cell(strips[(way, False)], by[(way, False)], c, zoom, box), (x, 0))
@@ -167,19 +167,21 @@ def main():
                 m = KEY.match(labels[way][c])
                 draw.text((x + 8, ch * zoom + 5), f'tick {c}: {m.group(2)}', font=small, fill=WORDS)
                 if m.group(3):
-                    draw.text((x + 8, ch * zoom + 31), m.group(3), font=small, fill=DIM)
+                    draw.text((x + 8, ch * zoom + 29), m.group(3), font=small, fill=DIM)
             blocks.append(row)
 
     # the whole fall at the window's own size, a block a way
-    blocks.append(head(f'THE WHOLE FALL, every tick (ticks 0 to {ticks - 1}, left to right and row after row), at 100 percent of the {WINDOW}', SIDE + f0['width']))
+    # the cells cut to the same box, as many a row as the first switch's row is wide
+    per = len(shown[0][1]) * FIRST
+    blocks.append(head(f'THE WHOLE FALL, every tick (ticks 0 to {ticks - 1}, left to right and row after row, {per} a row), at 100 percent of the {WINDOW}', SIDE + per * cw))
     for way, name, what in WAYS:
-        im = strips[(way, False)]
-        row = Image.new('RGB', (SIDE + im.width, im.height + 6), BACK)
+        row = Image.new('RGB', (SIDE + per * cw, -(-ticks // per) * ch + 6), BACK)
         draw = ImageDraw.Draw(row)
         draw.text((12, 14), name, font=font, fill=WORDS)
         for i, line in enumerate(S.wrap(draw, what, small, SIDE - 24)):
-            draw.text((12, 56 + i * 27), line, font=small, fill=DIM)
-        row.paste(im, (SIDE, 0))
+            draw.text((12, 52 + i * 25), line, font=small, fill=DIM)
+        for t in range(ticks):
+            row.paste(cell(strips[(way, False)], by[(way, False)], t, 1, box), (SIDE + (t % per) * cw, (t // per) * ch))
         blocks.append(row)
 
     width = max(b.width for b in blocks)
