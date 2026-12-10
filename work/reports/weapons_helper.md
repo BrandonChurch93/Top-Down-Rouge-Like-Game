@@ -2,6 +2,44 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE KEEPER'S LOTS 3 TO 6 UNDER wh16 (Dec 10, 2026, 8:35 AM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. No file of src is touched by any head below. The whole `npm test` was
+NOT RUN: single files alone. This section is a later commit over 937bc913 that touches this file alone.
+
+THE REDS, each a NEW test file alone over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, each named by its full sha to
+the row's owner and to the keeper:
+- O2617 (the second screens' helper's), NOT MET: tests/ui/binders/title-resume.test.ts at
+  00ae70e5cb74001862ed4e156bb7766b0fa4021d. MEASURED alone: 10 failed, 3 passed of 13; tsc exit 0. ONE PICK, marked:
+  the control's id is the text key `menu.title.resume`. The owner's YES at 8:25 AM: he merges that sha under his cure.
+- O355 (the app builder's), the Import: tests/app/import-road.test.ts at 2eb47381f35a4a3709c7c40ba082c1bcc74ec062
+  (take that one: 3668c633 under it was pushed with two unused names, tsc red; cured by a commit over it). MEASURED
+  alone: 5 failed, 2 passed of 7; tsc exit 0. ONE PICK, marked: the core's door for the words of the box, named
+  `pasted(words)`. The owner's word at 8:31 AM: the row is IN HAND before mine on floor reader 7's red d1299406; mine
+  is kept as a second witness out of his head. The Export half is MET on main (tests/app/no-dead-control.test.ts
+  l.201, STATED).
+- O2688 (the scaffold builder's), NOT MET: tests/app/codex-own-account.test.ts at
+  a561f27d1c235f1e6115f7a2cd0beb41c1762516 (agent/weapons_helper-o2688: main plus that file alone; the same file is
+  at 7af198dd82098938d2cc26e37047fb28b6e9c260 on agent/weapons_helper-rows). MEASURED alone: 20 failed, 1 passed of
+  21; tsc exit 0. The fault MEASURED through the core in the four windows (a probe, `npx vite-node`): an account
+  whose Main shows its own purse shows Save A's 1,997 on the Armoury, the Bestiary and the Achievements. No PICK.
+  Not held: the Bestiary's entries (the account handed to the core keeps no word of the bodies met). The owner's
+  word at 8:31 AM: no red and no cure in hand, write the red; the cure in src/app/roads.ts is his.
+
+ROWS READ, nothing written (each test file named was run alone, exit 0, MEASURED, unless marked STATED):
+- O2358 MET (giants-lands 22, giants.ridges 4, shards.giant 9, tests/lands/la4/giants-ridges 2 passed).
+- O856 MET (tests/capture/judged-ride.test.ts 13 passed, 171 s).
+- O72 MET for the tap (tests/ui/binders/g2-turn.test.ts 8 passed; tests/app/loadout-road.test.ts 12 passed; a probe
+  through the core: the turn goes 0, 45, 0 on Loadout, Outfitter and the five Store tabs). The keys and the triggers
+  are in hand on floor reader 9's 8c2ba1a0 (STATED).
+- O542 MET (death-moment 6, reveal 8, skip 3, since-end 6 passed). O572 MET (compose-well 2, paint-code 16,
+  paint-well 10, paint-rims 27 passed).
+- O2418 NOT on main; floor reader 7's red 690020eb exists (STATED). O2628 NOT MET, the owner's own file, no red.
+- O2631 IN HAND on the app builder's f5df2a4cefd7109f0649e68a5f7a953826ea6cdd (STATED, read by the API).
+- O2531 NONE: the save's `temporaryExport` is called by no file of src/app; H6 against H7 is the plan's question, which
+  the app builder puts to the lead. No red.
+- O2687 IN HAND on the third screens' helper's line (his word at 8:30 AM, STATED: red and cure on 75ca8501).
+
 ## THE ROWS SORTED UNDER THE LEAD'S wh16, AND THE PACK CURE (Dec 10, 2026, 8:16 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED by anything below. No file of src is touched. This section is a later
