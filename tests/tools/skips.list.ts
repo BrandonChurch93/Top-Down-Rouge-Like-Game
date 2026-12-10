@@ -307,6 +307,14 @@
 // game-plan/SCREENS-run.md l.993; the cure is the app builder's with the scene builder's, by the lead's fb24 of
 // 7:54 AM MT). The owner of the cure takes the mark and the row out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, the floors' builder, on agent/floors_builder-lent over main 57b00891, by the rule above, TO
+// ADD A SKIP, with the tools builder's yes of 8:20 AM MT and in the sha of its test): 1 place new, an `it.fails`
+// of tests/world/floors/ipad-lord-ring-plan.test.ts (the keeper's row O1374: under the block the app tells the
+// rules for a lord's fight on the iPad the whole outer ring does not fit at the zoom of the plan's row,
+// game-plan/BALANCE-feel.md l.144 and l.176, work/CAMERA.md l.76). It measures and changes no value. The cure
+// is the lords' builder's; WHICH lever is Brandon's to pick, asked by the lead, so THIS MARK HAS NO DATE. The
+// owner of the cure takes the mark and the row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -439,6 +447,7 @@ export const KEPT = [
   { file: 'tests/world/effects/hatchets.test.ts', how: 'it.fails', name: 'EXPECTED FAIL until Brandon picks a start under field_zoom_start: is never drawn larger than the frame the pack makes of it at the least of field_zoom_start_choices in the sharpest window, with the Area a knight starts with', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/mutations.test.ts', how: 'it.fails', name: 'THE CONTROL: with every stamp laid whole the same reading at the same place is over the cap, and the same assertion is red', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/strays-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL UNTIL THE SCENE HANDS IT (kit/REQUESTS.md, the burst look coin_stray): while a Camp Looter sprints in his burst a list of the scene holds a stray coin', owner: 'effects_painter', lifts: 'UNKNOWN' },
+  { file: 'tests/world/floors/ipad-lord-ring-plan.test.ts', how: 'it.fails', name: 'O1374, the plan (BALANCE-feel.md l.144, the iPad\\\'s lord: 1.21x, fits, no markers; l.176): under the block the app tells the rules for a lord\\\'s fight on the iPad the whole outer ring fits, at the zoom of the plan\\\'s row, and no marker is owed', owner: 'lords_builder', lifts: 'O1374' },
   { file: 'tests/world/floors/runner-gate-under-bar.test.ts', how: 'it.fails', name: 'O2652, the plan (SCREENS-run.md l.993, "never covers ... arena floor"): on no tick of his ride for the gate does a piece of the boss\\\'s block lie over the Runner\\\'s body or over the open gate\\\'s point, in any window', owner: 'screens_app_builder', lifts: 'O2652' },
   { file: 'tests/world/kit/ui_kit.bare.test.ts', how: 'it.skipIf', name: 'the kit\\\'s own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.hands.test.ts', how: 'it.skipIf', name: 'each hand\\\'s own script that reads the kit\\\'s files alone finds his picture what it makes now, where python3 with Pillow answers', owner: 'kit_builder', lifts: 'UNKNOWN' },

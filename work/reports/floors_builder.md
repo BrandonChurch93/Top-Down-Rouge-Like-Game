@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:23 AM MT: O1374, THE EXPECTED FAIL AND ITS ROW, ON THE TOOLS BUILDER'S YES (8:20 AM) AND THE LEAD'S fb26 (8:21 AM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- NEW: tests/world/floors/ipad-lord-ring-plan.test.ts (the lead's fb25: "measure and write the failing test if one fits, change no value"). It reads the plan's row from the plan's own tables and the built values by name, types none, and changes none. Two tests: one passes (the measure holds together: the ring that fits under the plan's share is the plan's zoom), one is an `it.fails` (under the block the app tells the rules for a lord's fight on the iPad the whole outer ring does not fit at the zoom of the plan's row).
+- MEASURED by that file (`IPAD_LORD=all`), each STATED until the cure's test holds it: the iPad 20.785 by 15.588 L; the outer ring 16.800 L; the lord's block 4.191 L (26.89%), clear height 11.397 L; the ring asks 1.474, the cap is 1.25, 2.554 L not held at the cap; the boss's plain block 3.207 L (20.57%); the plan's share 1.715 L (11.00%) gives 1.211 (the plan: 1.21). TWO LEVERS, neither picked by me: the cap at 1.474 or more; or the block at 2.148 L (13.78%) or less.
+- THE ROW in tests/tools/skips.list.ts (the tools builder's file, his yes by mail of 8:20 AM MT, the lead's of 8:21 AM): the line `node tools/skips.mjs --rows` printed, its quoting untouched, laid in its place by file, owner `lords_builder`, lifts `O1374`, with its ADDED note. THIS MARK HAS NO DATE: which lever is Brandon's to pick, asked by the lead (work/CAMERA.md l.76); the owner of the cure takes the mark and the row out in the sha of the cure.
+- MEASURED on the tree of this commit, 8:20 to 8:22 AM, each job alone: `node tools/skips.mjs --check` PASS (152 places, 152 rows); `node tools/pre-push.mjs tests/tools tests/sim/contract`: tests/tools 40 files, 751 passed, 0 failed; tests/sim/contract 123 files, 907 passed, 0 failed; the data set EQUAL (13368c2d699c, 23 stored rides); PASS; the two files alone (the new test and tests/tools/skips.test.ts): 2 files, 15 passed, 1 expected fail; tsc 0. No build, no whole list.
+- src/data/MANIFEST.json does not move; no stored ride moves.
+
 ## Dec 10, 2026, 8:20 AM MT: THE KEEPER'S ROWS OF 8:17 AND 8:19 AM (O1628, O1735, O1736, O2668; O202, O512, O1222), READ, NOTHING WRITTEN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
