@@ -11,7 +11,7 @@ ANSWERED, 10:35 AM: YES, LENT BY NAME, those two words alone, riding in his one 
 
 PUSHED before this entry, 10:28 AM: 172a49639f59729a358c758283f146eb0a4a7967 (which stored ride meets a shatter). MEASURED on it: tsc exit 0; vitest (the four lists as before) 73 files, 1,139 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0; trailer check 0 of 81.
 
-THE FINDING (my own proofs, said at once in my record; the leaves were mailed with fx52 and after): my entry of 10:03 AM cured the moments' script (a whole turn is never a way) and left UNKNOWN whether a whole turn stood under a way's name on the leaves made before. MEASURED now from the moments those leaves were made of (kept in my scratch; written to `assets-src/fx-curse/proof/rooted-whole-turns-found.json`): of the Crimson Oath's 16 cells of a way on them, FOUR are whole turns:
+THE FINDING (my own proofs, said at once in my record; the leaves are those of my entries of 5:34 and 6:16 AM, mailed to the lead then): my entry of 10:03 AM cured the moments' script (a whole turn is never a way) and left UNKNOWN whether a whole turn stood under a way's name on the leaves made before. MEASURED now from the moments those leaves were made of (kept in my scratch; written to `assets-src/fx-curse/proof/rooted-whole-turns-found.json`): of the Crimson Oath's 16 cells of a way on them, FOUR are whole turns:
 - the iPad, level 1, TO THE LEFT, step 36,876 (the leaf of 6:16 AM);
 - the upright phone, level 1, TO THE LEFT, step 38,012 (the leaf of 5:34 AM);
 - the upright phone, level 3, DOWN THE SCREEN, step 27,944 (5:34 AM);
