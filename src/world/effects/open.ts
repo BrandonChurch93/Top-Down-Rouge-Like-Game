@@ -194,9 +194,15 @@ export function bulwarkWave(book: FrameBook, settings: SettingsOf, radiusL: numb
 
 // PICKS of the Thunder Bell's look: shares.
 export const BELL = {
-  /** The bolt stands whole until this share of the strike's life and is gone at `boltGone`; at `flip` it is laid mirrored: one piece flickers as two. */
-  boltUntil: 0.3,
-  boltGone: 0.55,
+  /**
+   * The bolt stands whole until this share of the strike's life and is gone at `boltGone`; at `flip` it is laid mirrored: one piece flickers as two.
+   * CHANGED Dec 10, 2026 (the keeper's row O2743; tests/world/effects/bell-reads.test.ts) from 0.3 and 0.55: the strike's life is the
+   * span the bolt can hit (`w_bell_hit_s`; game-plan/BALANCE-weapons.md l.1197), and under the old shares its later half showed the
+   * strike on the ground alone, which read as a hit spark. Now the bolt is laid on every tick of the span, whole past its half, and
+   * is gone just before the strike on the ground is. The Storm Eagles' lightning keeps the old two as its own (falcons.ts, FALCONS).
+   */
+  boltUntil: 0.6,
+  boltGone: 0.95,
   flip: 0.2,
   /** The strike on the ground is this share of its radius on the first tick and `to` of it on the last; it thins from `fadeFrom` of the life to nothing. */
   from: 0.7,
