@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:45 PM MT, Dec 9: THE LIST, rev 222: its store made, its page in the making; main moved, so rev 223 is a landing rev
+
+- THE STORE OF REV 222 (MEASURED by its script at 5:32 PM MT): 1,279 open of 2,439; nine new rows (O2431 to O2439), two closed (O1582, O2411), fourteen under another wait; nothing 503, the lead 379, another owner 200, Brandon 83, not owed 81, UNKNOWN 31, the data 2. The mark of the first ten minutes stands on 47 open rows, one newly by my reading (O2417).
+- ITS PAGE is being made as this block is written; it is handed in by its full sha by mail, and no whole run is made for it (the lead's word: no whole run for a rev of the list alone). The whole npm test, tsc and the build: NOT RUN.
+- MAIN MOVED at 5:42 PM MT, by the lead's mail of 5:44 PM MT (his k205, STATED): round A of T62 landed. Rev 222 is not remade for it: its scope closed at 5:17 PM MT and its page says main as read at 5:13 PM MT. PICK: rev 223 is a landing rev, with a fetch and a merge, and lays the lead's k205 and the mails kept since 5:17 PM MT, fourteen as this block is written. Reason: the rule I keep, a scope firm once.
+- PICK, read and not laid as a fault: the capture's builder names a ride left midway AT RISK, Save and leave taking no press on main. MEASURED by me at 5:36 PM MT: `src/app/core.ts` l.1281 on main 988badfc says it shows dim in Phase 1 by the manager's ruling. A ruling and no fault of the first ten minutes; it is laid on row O2409 in rev 223.
+- NUMBERS RESERVED for rev 223: O2440, O2441 (Land 4), O2442, O2443 (the marks' painter), O2444 (Land 3), O2445 (the bodies' builder's sums), O2446 (Land 7's question on a held mark).
+- FREE DISK: 1,266 MB at 5:42 PM MT (MEASURED by `df`).
+
 ## 5:27 PM MT, Dec 9: THE LIST, rev 222 in the making: its scope, its picks, the numbers given ahead
 
 - REV 221 IS TAKEN: by the lead's mail of 5:14 PM MT (his k204), form checked, taken for B2 in the place of rev 220, the seven picks standing (STATED by his mail). His R59 answers my question on the three rides: the capture's builder makes and stores them in his one recording pass on the joined tree of round B.
