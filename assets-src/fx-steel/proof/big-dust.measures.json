@@ -1,0 +1,646 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": "020a31fed0dce73fa5a336d2fb273dd10533bc03",
+ "picks": {
+  "TIMES": 2,
+  "SEEN": 12,
+  "NEAR": 8.0
+ },
+ "leaf": {
+  "file": "Dusk Knight - The dust of a big bodys death before and after, the Giant Boar Raider and the Fox Plunder-Rider, on the dev page, the page of 020a31fe - main 57b00891 - 4096x3487.png",
+  "bytes": 2621657,
+  "quality": null,
+  "size": [
+   4096,
+   3487
+  ]
+ },
+ "bodies": {
+  "boar": {
+   "under": "body-la1-giant-boar-raider/death-3",
+   "pxPerL": 106.66666666666667,
+   "radiusL": 0.6,
+   "wordsBefore": {
+    "each": 1.35,
+    "fewest": 2,
+    "most": 5,
+    "spread": 1.1,
+    "stagger": 0.45,
+    "lift": [
+     0.1,
+     0.45
+    ],
+    "spurt": 0.9,
+    "puff": 1,
+    "puffDrop": 0.15,
+    "lean": 0.11,
+    "puffAfter": 0,
+    "puffRise": 0,
+    "puffAlpha": 1
+   },
+   "wordsAfter": {
+    "each": 2,
+    "fewest": 2,
+    "most": 6,
+    "spread": 1.1,
+    "stagger": 0.45,
+    "lift": [
+     0.1,
+     0.45
+    ],
+    "spurt": 1.1,
+    "puff": 0.6,
+    "puffDrop": 0.6,
+    "lean": 0.11,
+    "puffAfter": 0.35,
+    "puffRise": 0.25,
+    "puffAlpha": 0.8
+   },
+   "cells": [
+    {
+     "share": 0,
+     "before": {
+      "dustPx": 2133,
+      "bloodPx": 114,
+      "wreckMovedShare": 0.1472,
+      "dustOverTheWreckOf255": 6.21,
+      "wreckOverTheGroundOf255": 73.75,
+      "dustBox": [
+       136,
+       96,
+       215,
+       145
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 167,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 73.75,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.1,
+     "before": {
+      "dustPx": 2836,
+      "bloodPx": 154,
+      "wreckMovedShare": 0.1779,
+      "dustOverTheWreckOf255": 7.55,
+      "wreckOverTheGroundOf255": 72.02,
+      "dustBox": [
+       130,
+       94,
+       220,
+       147
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 406,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 72.02,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.2,
+     "before": {
+      "dustPx": 6149,
+      "bloodPx": 374,
+      "wreckMovedShare": 0.3811,
+      "dustOverTheWreckOf255": 16.11,
+      "wreckOverTheGroundOf255": 67.68,
+      "dustBox": [
+       46,
+       92,
+       225,
+       151
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 769,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 67.68,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.35,
+     "before": {
+      "dustPx": 8702,
+      "bloodPx": 495,
+      "wreckMovedShare": 0.516,
+      "dustOverTheWreckOf255": 24.18,
+      "wreckOverTheGroundOf255": 55.53,
+      "dustBox": [
+       39,
+       88,
+       232,
+       154
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 913,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 55.53,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.5,
+     "before": {
+      "dustPx": 10807,
+      "bloodPx": 535,
+      "wreckMovedShare": 0.6093,
+      "dustOverTheWreckOf255": 30.76,
+      "wreckOverTheGroundOf255": 36.73,
+      "dustBox": [
+       32,
+       85,
+       237,
+       156
+      ]
+     },
+     "after": {
+      "dustPx": 1893,
+      "bloodPx": 1386,
+      "wreckMovedShare": 0.0665,
+      "dustOverTheWreckOf255": 2.23,
+      "wreckOverTheGroundOf255": 36.73,
+      "dustBox": [
+       64,
+       134,
+       206,
+       168
+      ]
+     }
+    },
+    {
+     "share": 0.65,
+     "before": {
+      "dustPx": 12407,
+      "bloodPx": 595,
+      "wreckMovedShare": 0.6765,
+      "dustOverTheWreckOf255": 33.11,
+      "wreckOverTheGroundOf255": 17.93,
+      "dustBox": [
+       28,
+       82,
+       239,
+       158
+      ]
+     },
+     "after": {
+      "dustPx": 4507,
+      "bloodPx": 1340,
+      "wreckMovedShare": 0.1924,
+      "dustOverTheWreckOf255": 7.03,
+      "wreckOverTheGroundOf255": 17.93,
+      "dustBox": [
+       56,
+       129,
+       212,
+       172
+      ]
+     }
+    },
+    {
+     "share": 0.8,
+     "before": {
+      "dustPx": 11752,
+      "bloodPx": 643,
+      "wreckMovedShare": 0.6397,
+      "dustOverTheWreckOf255": 26.08,
+      "wreckOverTheGroundOf255": 5.77,
+      "dustBox": [
+       29,
+       81,
+       239,
+       160
+      ]
+     },
+     "after": {
+      "dustPx": 6086,
+      "bloodPx": 1440,
+      "wreckMovedShare": 0.2614,
+      "dustOverTheWreckOf255": 10.56,
+      "wreckOverTheGroundOf255": 5.77,
+      "dustBox": [
+       53,
+       126,
+       219,
+       175
+      ]
+     }
+    },
+    {
+     "share": 0.95,
+     "before": {
+      "dustPx": 4427,
+      "bloodPx": 255,
+      "wreckMovedShare": 0.2733,
+      "dustOverTheWreckOf255": 7.94,
+      "wreckOverTheGroundOf255": 0.04,
+      "dustBox": [
+       105,
+       92,
+       225,
+       152
+      ]
+     },
+     "after": {
+      "dustPx": 3343,
+      "bloodPx": 573,
+      "wreckMovedShare": 0.1379,
+      "dustOverTheWreckOf255": 3.82,
+      "wreckOverTheGroundOf255": 0.04,
+      "dustBox": [
+       62,
+       132,
+       214,
+       170
+      ]
+     }
+    }
+   ],
+   "proofs": {
+    "afterEqualsThePickedOffer": {
+     "offer": "foot",
+     "equal": true,
+     "words": {
+      "each": 2,
+      "fewest": 2,
+      "most": 7,
+      "spread": 1.1,
+      "stagger": 0.45,
+      "lift": [
+       0.1,
+       0.45
+      ],
+      "spurt": 1.1,
+      "puff": 0.6,
+      "puffDrop": 0.6,
+      "lean": 0.11,
+      "puffAfter": 0.35,
+      "puffRise": 0.25,
+      "puffAlpha": 0.8
+     }
+    },
+    "beforeEqualsThePageOfTheWordsBefore": {
+     "strip": "today",
+     "equal": true
+    },
+    "bloodFirst": {
+     "afterBloodFrom": 0,
+     "afterDustFrom": 0.5,
+     "beforeDustFrom": 0
+    },
+    "place": {
+     "before": {
+      "share": 0.65,
+      "underTheWrecksMiddlePx": 6.0,
+      "wantedPx": 9.6,
+      "offsetPx": -3.6,
+      "dustBoxWidePx": 211,
+      "wreckBoxWidePx": 173,
+      "wreckBoxHighPx": 112
+     },
+     "after": {
+      "share": 0.8,
+      "underTheWrecksMiddlePx": 36.5,
+      "wantedPx": 38.4,
+      "offsetPx": -1.9,
+      "dustBoxWidePx": 166,
+      "wreckBoxWidePx": 173,
+      "wreckBoxHighPx": 112
+     }
+    }
+   },
+   "strips": {
+    "before": "0ad4fd63631d84ddf60ccd2747cf5af08c41949cd5fba4d93f508d9abd8cb6a3",
+    "after": "fa2210ae9020d60f374b4c723259d955a525785adcbb22f6b78042b575bff5b9"
+   }
+  },
+  "fox": {
+   "under": "body-la1-fox-plunder-rider/death-4",
+   "pxPerL": 106.66666666666667,
+   "radiusL": 0.6,
+   "wordsBefore": {
+    "each": 1.35,
+    "fewest": 2,
+    "most": 5,
+    "spread": 1.1,
+    "stagger": 0.45,
+    "lift": [
+     0.1,
+     0.45
+    ],
+    "spurt": 0.9,
+    "puff": 1,
+    "puffDrop": 0.15,
+    "lean": 0.11,
+    "puffAfter": 0,
+    "puffRise": 0,
+    "puffAlpha": 1
+   },
+   "wordsAfter": {
+    "each": 2,
+    "fewest": 2,
+    "most": 6,
+    "spread": 1.1,
+    "stagger": 0.45,
+    "lift": [
+     0.1,
+     0.45
+    ],
+    "spurt": 1.1,
+    "puff": 0.6,
+    "puffDrop": 0.6,
+    "lean": 0.11,
+    "puffAfter": 0.35,
+    "puffRise": 0.25,
+    "puffAlpha": 0.8
+   },
+   "cells": [
+    {
+     "share": 0,
+     "before": {
+      "dustPx": 2245,
+      "bloodPx": 118,
+      "wreckMovedShare": 0.1213,
+      "dustOverTheWreckOf255": 4.35,
+      "wreckOverTheGroundOf255": 74.24,
+      "dustBox": [
+       136,
+       84,
+       215,
+       129
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 187,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 74.24,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.1,
+     "before": {
+      "dustPx": 2962,
+      "bloodPx": 165,
+      "wreckMovedShare": 0.1514,
+      "dustOverTheWreckOf255": 5.64,
+      "wreckOverTheGroundOf255": 72.5,
+      "dustBox": [
+       130,
+       80,
+       220,
+       133
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 393,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 72.5,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.2,
+     "before": {
+      "dustPx": 6557,
+      "bloodPx": 379,
+      "wreckMovedShare": 0.3639,
+      "dustOverTheWreckOf255": 14.47,
+      "wreckOverTheGroundOf255": 68.13,
+      "dustBox": [
+       46,
+       77,
+       225,
+       136
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 761,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 68.13,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.35,
+     "before": {
+      "dustPx": 9129,
+      "bloodPx": 494,
+      "wreckMovedShare": 0.485,
+      "dustOverTheWreckOf255": 22.41,
+      "wreckOverTheGroundOf255": 55.9,
+      "dustBox": [
+       37,
+       72,
+       232,
+       140
+      ]
+     },
+     "after": {
+      "dustPx": 0,
+      "bloodPx": 914,
+      "wreckMovedShare": 0.0,
+      "dustOverTheWreckOf255": 0.0,
+      "wreckOverTheGroundOf255": 55.9,
+      "dustBox": null
+     }
+    },
+    {
+     "share": 0.5,
+     "before": {
+      "dustPx": 11198,
+      "bloodPx": 551,
+      "wreckMovedShare": 0.5659,
+      "dustOverTheWreckOf255": 28.34,
+      "wreckOverTheGroundOf255": 36.97,
+      "dustBox": [
+       31,
+       69,
+       237,
+       143
+      ]
+     },
+     "after": {
+      "dustPx": 2171,
+      "bloodPx": 1414,
+      "wreckMovedShare": 0.1386,
+      "dustOverTheWreckOf255": 4.41,
+      "wreckOverTheGroundOf255": 36.97,
+      "dustBox": [
+       64,
+       120,
+       207,
+       152
+      ]
+     }
+    },
+    {
+     "share": 0.65,
+     "before": {
+      "dustPx": 12656,
+      "bloodPx": 593,
+      "wreckMovedShare": 0.6193,
+      "dustOverTheWreckOf255": 30.06,
+      "wreckOverTheGroundOf255": 18.05,
+      "dustBox": [
+       27,
+       66,
+       239,
+       143
+      ]
+     },
+     "after": {
+      "dustPx": 4529,
+      "bloodPx": 1343,
+      "wreckMovedShare": 0.2736,
+      "dustOverTheWreckOf255": 11.61,
+      "wreckOverTheGroundOf255": 18.05,
+      "dustBox": [
+       56,
+       115,
+       212,
+       157
+      ]
+     }
+    },
+    {
+     "share": 0.8,
+     "before": {
+      "dustPx": 11833,
+      "bloodPx": 645,
+      "wreckMovedShare": 0.5865,
+      "dustOverTheWreckOf255": 23.42,
+      "wreckOverTheGroundOf255": 5.82,
+      "dustBox": [
+       29,
+       65,
+       239,
+       144
+      ]
+     },
+     "after": {
+      "dustPx": 6090,
+      "bloodPx": 1445,
+      "wreckMovedShare": 0.3552,
+      "dustOverTheWreckOf255": 15.44,
+      "wreckOverTheGroundOf255": 5.82,
+      "dustBox": [
+       53,
+       111,
+       219,
+       159
+      ]
+     }
+    },
+    {
+     "share": 0.95,
+     "before": {
+      "dustPx": 4431,
+      "bloodPx": 258,
+      "wreckMovedShare": 0.2376,
+      "dustOverTheWreckOf255": 7.09,
+      "wreckOverTheGroundOf255": 0.03,
+      "dustBox": [
+       104,
+       78,
+       225,
+       136
+      ]
+     },
+     "after": {
+      "dustPx": 3330,
+      "bloodPx": 581,
+      "wreckMovedShare": 0.2023,
+      "dustOverTheWreckOf255": 5.46,
+      "wreckOverTheGroundOf255": 0.03,
+      "dustBox": [
+       62,
+       116,
+       214,
+       155
+      ]
+     }
+    }
+   ],
+   "proofs": {
+    "afterEqualsThePickedOffer": {
+     "offer": "foot",
+     "equal": true,
+     "words": {
+      "each": 2,
+      "fewest": 2,
+      "most": 7,
+      "spread": 1.1,
+      "stagger": 0.45,
+      "lift": [
+       0.1,
+       0.45
+      ],
+      "spurt": 1.1,
+      "puff": 0.6,
+      "puffDrop": 0.6,
+      "lean": 0.11,
+      "puffAfter": 0.35,
+      "puffRise": 0.25,
+      "puffAlpha": 0.8
+     }
+    },
+    "beforeEqualsThePageOfTheWordsBefore": {
+     "strip": "today",
+     "equal": true
+    },
+    "bloodFirst": {
+     "afterBloodFrom": 0,
+     "afterDustFrom": 0.5,
+     "beforeDustFrom": 0
+    },
+    "place": {
+     "before": {
+      "share": 0.65,
+      "underTheWrecksMiddlePx": 5.5,
+      "wantedPx": 9.6,
+      "offsetPx": -4.1,
+      "dustBoxWidePx": 212,
+      "wreckBoxWidePx": 199,
+      "wreckBoxHighPx": 142
+     },
+     "after": {
+      "share": 0.8,
+      "underTheWrecksMiddlePx": 36.0,
+      "wantedPx": 38.4,
+      "offsetPx": -2.4,
+      "dustBoxWidePx": 166,
+      "wreckBoxWidePx": 199,
+      "wreckBoxHighPx": 142
+     }
+    }
+   },
+   "strips": {
+    "before": "ec15eb10dc077da1a397075295b2d8b824122b9a96774ee8f1ecf7adb6288fb1",
+    "after": "ab97acf4db4a48ab405b28ff1e09b68c33777010e8025b1a2af5a7b1424aefd6"
+   }
+  }
+ }
+}

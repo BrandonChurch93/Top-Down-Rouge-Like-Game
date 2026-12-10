@@ -21,7 +21,7 @@ import type { RiderName } from './plan';
 import { playRun } from './play';
 import type { SimLike } from './play';
 import { RIDES_WITH, makeMind } from './policy';
-import { riderStart } from './riders';
+import { riderStartOfLand } from './riders';
 
 /** One line of the README: a committed replay, what run it is and what it is kept for. */
 export interface ReplayLine {
@@ -193,7 +193,9 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
       // The view the app tells (bots/bar-view.ts): the strip of the level's first bar at the start, the next kind's as the app's step() tells it.
       const barView = barViewOf(strip.bar, data, want.level, viewOfKind);
       const tell = barView.teller();
-      const ridersStart = riderStart(want.rider, { level: want.level, view: barView.start, modelWay: false, data });
+      // The rider expected starts with the gold his level's land is come to with (bots/riders.ts, riderStartOfLand; row O2419 of
+      // work/OWED.md); every other rider's start reads no file and is as it was.
+      const ridersStart = riderStartOfLand(want.rider, { level: want.level, view: barView.start, modelWay: false, data }, io.read);
       // "The Revive bought": the single purchase alone is added to the rider's start (the contract's RunStart.purchases.revive).
       const start = want.revive ? { ...ridersStart, purchases: { ...ridersStart.purchases, revive: true } } : ridersStart;
       if ((want.letGo || want.promptS !== null) && !want.revive) throw new Error(`the line asks "${want.letGo ? LET_GO_WORDS : PROMPT_WORDS}" and not "${REVIVE_WORDS}": without the Revive there is no rise`);

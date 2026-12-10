@@ -34,6 +34,24 @@ const OPEN_FALL: ReadonlyMap<PartName, number> = new Map([
   [GIANT_KNIGHT_PART, 2],
 ]);
 
+/**
+ * THE RECOVERY INTO THE OPENING (./big.ts, BigClips.openInto): the bodies of this file whose added attack's recovery
+ * brings them up before the opening lays them low again, and how many keys of that recovery each lays BEFORE its
+ * opening; the keys left out show as the opening closes. The counts are my pick from each body's own rows of the
+ * sheets of Dec 10, 2026 (assets-src/body-la1-giant-boar-raider/proof/, INTO-WAYS-1-4.json, INTO-WAYS-7-8.json).
+ * RULED by the lead on Dec 10, 2026, 1:08 AM MT on those sheets: "RULED: ROAD C FOR EVERY GIANT, WITH YOUR OWN COUNTS:
+ * keeping two: Boar Raider, Battering Rammer, Sandstone Golem, Snow Stalker, Glacial Ram, Hellhound, Blackthorn
+ * Knight, Marble Acolyte, Dawn Lancer; keeping one: Frost Draugr, Ash Thrall, Iron Juggernaut, Gloam Hound; as built:
+ * Gargoyle Hound, Sand Skitterer, Jackal Raider, Redcap Cutthroat, Brazen Eye Wheel. The giants of lands 2 and 3 are
+ * not drawn now (held by pipeline/art/held.json): YES. A working look under the guard, not called finished."
+ * On no sheet: the two of lands 2 and 3 (pipeline/art/held.json passes them by).
+ * To undo a body: its line here.
+ */
+const INTO_OPENING: ReadonlyMap<PartName, number> = new Map([
+  [GIANT_GOLEM_PART, 2],
+  [GIANT_KNIGHT_PART, 2],
+]);
+
 /** The names the boss module gives a giant Heavy's two attacks (src/sim/boss/index.ts, AttackName). */
 const SHOVE = 'shove';
 const BULWARK = 'bulwark';
@@ -56,6 +74,7 @@ export function heavyGiantBody(part: PartName = GIANT_TREANT_PART): BigBody {
     openKeys: n('open'),
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
+    openInto: INTO_OPENING.get(part),
     attacks: [cardAttack(SHOVE, 'shove', g.shove, n, times), cardAttack(BULWARK, 'slam', g.bulwark, n, times)],
     times,
     motion: codeMotionOfBig(),

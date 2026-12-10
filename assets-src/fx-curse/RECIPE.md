@@ -61,3 +61,75 @@ Lower piece, the strike where the curse lands: a perfectly round splash of brigh
 
 Only blight colours: yellow-green, acid green, dark green. No purple, no orange, no blue, no red, no brown. Each piece glows against the black and its light falls off softly to pure black.
 ```
+
+## The thread laid through the knight, Dec 10, 2026, 2:27 AM MT: one leaf of the game's own stills (a fault's row, no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working picture under the guard (fx20). No take was made. `thread_look.py` makes the leaf under proof/ from three stills of the game's own built page; its head says how (the ride by assets-src/fx-falcon/falcon_ride.mjs with `--weapon blight_curse --name curse`, the stills by assets-src/fx-pyre/pyre_views.mjs at each moment's step + 3, then the script with `--moments 2846,3391,8776`). The script breaks unless the stills are of the head named with a clean tree, each moment is a step on which the rules list ONE thread from the knight's own place, and that thread runs up the screen. It measures nothing on the picture and the leaf says so: the lines over the cells are the rules' own (the scan).
+
+PICKS: AFTER 3 steps (the vine has grown out, the strike is laid); CELL 640 by 480 of the window's own pixels about the thread's middle; three moments of the first two and a half minutes of the ride, each a thread longer than 1.8 L within 25 degrees of straight up.
+
+## The sweep of every shape rooted at the knight, Dec 10, 2026, 3:45 AM MT (the lead's fx50; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+How it is made again, one job at a time:
+1. `node assets-src/fx-curse/rooted_ride.mjs --weapon <id> --level LA1.1 --window wide --out <dir> [--until N] [--set evolved]`: a ride of the real rules with that weapon as the starter, seed 20261202, and a scan of every shape listed. `--set evolved` sets the form for the list alone and writes the scan only.
+2. `python3 assets-src/fx-curse/rooted_moments.py <scan> [--jumps] [--balls] [--after N]`: the kinds rooted at him and, for each, the step it runs to the right, down, to the left and up. `--jumps` for the Blight Curse, `--balls` for the two flails, `--after 0` for the Cathedral.
+3. One build of the head (`node tools/build.mjs`), the tree clean.
+4. `python3 assets-src/fx-curse/rooted_stills.py <moments> --replay <ride.json> --out <cells>`: one still a step of the built page, cut about the knight.
+5. Look at every cell; write `rooted_verdicts.json` (through him yes or no, and what a fresh eye would fault).
+6. `python3 assets-src/fx-curse/rooted_sheet.py --cells <cells> --lists <dir> --verdicts assets-src/fx-curse/rooted_verdicts.json --main <sha> --head <sha> --out assets-src/fx-curse/proof`: proves no two cells equal, every cell of the head clean and as large as its cut, then writes the leaves and `proof/rooted-sweep.measures.json`.
+
+PICKS: NEAR 15 and WIDE 35 degrees, AFTER 3 steps (rooted_moments.py l.39 to 40); CELL 320, JUMP 480 px, LIFT 0.4 L (rooted_stills.py l.26 to 28); LABEL 600, CAP 40, LEAF 2500 px (rooted_sheet.py l.49 to 53). The root rule reads `rider_body_radius_L` of src/data/settings.json by name.
+
+## The same steps before and after the scene's listing, Dec 10, 2026, 4:27 AM MT (the lead's fx51; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The cells BEFORE: steps 1 to 4 of the sweep above, on the effects' line. For the Comet's blast: `rooted_moments.py <scan> --balls --blasts`.
+2. The cells AFTER: the same moments and rides on a built page of a tree that holds the scene's listing (here a local trial branch, his head merged under this line; pushed nowhere), into a second folder.
+3. Look at every pair; write `under_verdicts.json`.
+4. `python3 assets-src/fx-curse/under_pairs.py --before <cells> --after <cells after> --main <sha> --verdicts assets-src/fx-curse/under_verdicts.json --out assets-src/fx-curse/proof`: proves each pair of one step and cut and not equal, names the equal steps, writes the leaves and `proof/under-pairs.measures.json`. Without `--verdicts` it writes working leaves for the look and no record.
+
+PICKS: BLAST_OFF 0.3 L (rooted_moments.py l.40); LABEL 520, CAP 40, LEAF 2500 px (under_pairs.py l.41 to 44).
+
+## The evolved forms on a page, Dec 10, 2026, 5:34 AM MT (the lead's fx52; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. A ride that REACHES the form: `rooted_ride.mjs --weapon <id> --level LA1.3 --window <window> --out <dir>`. The scan now holds the chests' and the recipes' events (`chests`) and the build at the end (`build`), so a ride that did not reach the form says why (src/sim/weapons/recipes.ts: the weapon at its cap, its relic held, a chest opened after).
+2. `rooted_moments.py <scan> --form evolved --turns`: the moments of that form alone; `--turns` adds the earliest cut that is a whole turn about him (a sector whose half angle is the half turn), asked as `turn`.
+3. The stills as before (`rooted_stills.py`); a `turn` is cut in the larger cell.
+4. Look at every cell; write `rooted_after_verdicts.json`.
+5. `rooted_sheet.py --cells <cells> --verdicts assets-src/fx-curse/rooted_after_verdicts.json --main <sha> --head <the page's sha> --windows wide,phoneUpright --no-list --tag "the evolved forms" --page "<what page>" --record rooted-evolved.measures.json --out assets-src/fx-curse/proof`: the same proofs as the sweep's, the list left out; a turn stands in a row of its own, one cell a window. `--kinds-of <sha>` reads the pairs from that commit's kinds.ts where another tree is checked out.
+
+PICKS: none new (CELL 320, JUMP 480 for a turn, rooted_stills.py l.26 to 27; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py l.56 to 60).
+
+## The iPad and the sideways phone, the Fireball's own blast, and the Thunder Bell's strike over him, Dec 10, 2026, 6:16 AM MT (the lead's fx52 and fx54; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The rides as before, `--window ipad` and `--window phoneSideways`; the Fireball as the starter on `wide` and `phoneUpright`, the WHOLE ride (the first 6,000 steps give no blast across him).
+2. `rooted_moments.py <scan> [--jumps] [--balls] [--blasts] [--form F] [--turns] [--after N]`: `--blasts` for the Comet Flail and the Fireball (a blast whose circle holds the knight: late in its tell and on its second live step, one below him and one above).
+3. The stills as before (`rooted_stills.py`), one job at a time.
+4. Look at every cell at true size; write `rooted_ipad_verdicts.json` (a row a weapon, a level, a form and a kind; `blast` is a kind).
+5. `rooted_sheet.py --cells <cells>[,<cells>] --windows ipad,phoneSideways --no-list --tag "the iPad and the sideways phone" --page "<what page>" --record rooted-ipad-sideways.measures.json --main <sha> --head <the page's sha> --kinds-of <the page's sha> --verdicts assets-src/fx-curse/rooted_ipad_verdicts.json --out assets-src/fx-curse/proof`. The Fireball's leaf: the same with `--cells <a folder of the Fireball's books and cells alone> --windows wide,phoneUpright --tag "the Fireballs own blast, the computer and the upright phone" --record rooted-fireball-blast.measures.json`. A row of the kind `blast` is laid as a jump's row, its words under each cell.
+6. `bell_stills.py --cells <cells> --main <sha> --head <the page's sha> --page "<what page>" --out assets-src/fx-curse/proof`: the cells named in its CELLS (found by the eye) side by side at their own size; it breaks where two are equal, where a cell is not as large as its cut, or where a cell is not of the page named, clean.
+
+PICKS: GAP 6, EDGE 16 (bell_stills.py l.28 to 29); the others as before (CELL 320, JUMP 480, rooted_stills.py l.26 to 27; BLAST_OFF 0.3, rooted_moments.py l.40; LABEL 600, CAP 40, LEAF 2500, rooted_sheet.py).
+
+## The Thunder Bell's strike under the knight, before and after (O2656), and what else lies over him, Dec 10, 2026 (no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+1. The ride: `node assets-src/fx-curse/rooted_ride.mjs --weapon thunder_bell --level LA1.1 --window ipad --until 6000 --out out/work/rooted/bell`.
+2. The Bell's moments: `python3 assets-src/fx-curse/bell_moments.py out/work/rooted/bell/thunder_bell-la1-1-ipad.scan.json > out/work/rooted/bell/thunder_bell-la1-1-ipad.moments.json` (kept: proof/bell-under.moments.json).
+3. The cells, once on the tree before the cure and once on the tree after it (each checked out and clean; the page is rebuilt from the tree checked out): `python3 assets-src/fx-curse/rooted_stills.py <moments> --replay out/work/rooted/bell/thunder_bell-la1-1-ipad.json --out out/work/rooted/bell/before` (and `.../after`).
+4. `python3 assets-src/fx-curse/bell_under_sheet.py --before <dir> --after <dir> --before-head <sha> --after-head <sha> --main <sha> --page "<the two pages>" --over "<what the list still says>" --out assets-src/fx-curse/proof`.
+5. What the scene lists over him on a step: `node assets-src/fx-curse/over_him.mjs --weapon thunder_bell --window ipad --steps 684,768,2068`.
+6. The storm line: `node assets-src/fx-curse/storm_moments.mjs --weapon thunder_bell --window ipad --until 6000 --out out/work/rooted/bell/mutation_storm-la1-1-ipad.moments.json` (kept: proof/storm-over.moments.json), its cells by rooted_stills.py as in 3 (`--out out/work/rooted/bell/storm-before`), then `python3 assets-src/fx-curse/storm_stills.py --cells <dir> --main <sha> --head <sha> --page "<the page>" --listed "<what the list says>" --out assets-src/fx-curse/proof`.
+
+PICKS: bell_moments.py l.25 to 27; bell_under_sheet.py l.32 to 35; storm_stills.py l.26 to 28; storm_moments.mjs l.52; over_him.mjs l.17.
+

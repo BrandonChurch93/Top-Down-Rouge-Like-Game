@@ -91,6 +91,19 @@ export interface BreakerSeams {
    */
   earned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /**
+   * Asked on the tick a stand in which the kit alone held the Breaker open ends and nothing open follows it:
+   * a Wall Stun that is not at the loop's last place, and the loop's own opening (after `looped`, so that
+   * what is answered is the new loop's). An answer keeps the Breaker open for so many seconds more, from
+   * that tick, as `earned` does: ONE stretch of open with the stand that ended, and the loop goes on from
+   * the opening's end as it would have from the stand's: the next place's tell after a Wall Stun, the new
+   * loop's first tell after the loop's opening. No tell is moved but by those seconds, and none is cut.
+   * An open recovery needs no asking here: the rest that follows it asks `earned` on its first tick.
+   * (The lead's ruling bb26 of Dec 10, 2026, 4:10 AM MT, on LA5 l.29 and l.31: "a hold that comes whole
+   * while the Ettin already stands open (an open recovery, a Wall Stun, an Opening) pays at the step that
+   * open state ends, its 1.8 s on top of it, and NOT at a later rest".) Null: the loop goes on.
+   */
+  owing?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
    * Asked on every tick of the kit's loop that is not a strike's, a tick held by a Freeze included, after the
    * tick's own turn of the loop and before the body moves; and once on the tick a strike ends, where a
    * further run would be told on it. An answer is a stun (ENEMIES-bosses.md l.161 "if the boss is stunned
