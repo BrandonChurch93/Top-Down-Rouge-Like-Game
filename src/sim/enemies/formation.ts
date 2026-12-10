@@ -7,8 +7,8 @@
 // stand on the field (its march, its release, its bracket); the rule's count of all three.
 // NOT BUILT HERE: the sending of a file (l.605, "the waves' rostered column budget"): the director's, which
 // writes the file's word in each body's bag at its birth (FILE_KEY below; src/sim/director/file.ts). The
-// word is the sender's: the rule reads it and never writes it; what the rule knows of a body and its
-// file stands in the rule's own note.
+// word is the sender's: the rule reads it and never writes it, but for the files a giant calls (below),
+// where the rule is the sender; what the rule knows of a body and its file stands in the rule's own note.
 // A FILE A FIGHT CALLS (l.517: "arena helpers keep the plain attack unless the fight explicitly calls for
 // the land variant"; game-plan/boss-cards/LA8-dawnreach-terrace.md l.117, the Smoke-Chain Bearer: "the kit
 // calls up to 3 Marble Acolytes each loop. On this fight they use the land rule, Geometric Formation,
@@ -16,6 +16,13 @@
 // helpers it calls (src/sim/boss/bombardier-la8.ts), and that word is the fight's explicit call: a helper
 // of the Acolyte's body that carries it is a body of a file (gridPart), marched, bracketed, counted and let
 // go as a file of the waves is, but for its cue (`cued`, below). A helper with no word is as it ever was.
+// THE FILES A GIANT CALLS (the keeper's row O2391; LA8-dawnreach-terrace.md l.219, the Giant Marble
+// Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does: the six arrive
+// in files of up to three, 0.80 L apart; in a file they cannot attack"; l.220): the giant's kit bears its
+// helpers on its entry marks and writes no word; the boss tells the rule of the call once, after the last
+// birth (the contract's seam EnemiesModule.landRuleCalled, handed on by the module's door), and the rule
+// sorts those born into files and writes the word itself (`called`, below). From there they are files a
+// fight called, as the Bearer's.
 // The parent attack is the hand's own from its tell to its recovery (l.606 to l.609: its warning, its hit,
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
@@ -60,6 +67,8 @@ const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
  * arrival): the rule has no say at the giant's Giant Hook, and a giant marches in no file. NOT BUILT: a
  * file of one giant at its entrance; it would be the boss's own entrance and a call the seam does not hold.
  * To undo: a part for it in `gridPart` and the call that asks it.
+ * What the giant does carry of the file is its call: the Acolytes its Warcry Rally calls come in files
+ * (`called`, below; LA8-dawnreach-terrace.md l.219).
  */
 export const FORMATION_GIANTS = { file: 'Giant Marble Acolyte', ram: 'Giant Dawn Lancer' } as const;
 /** The land first: on a level of another land no call of the rule asks anything of a body. */
@@ -754,10 +763,100 @@ function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
 }
 
 /**
+ * The floor's axis that leads in through the ring wall at a place: of the four (GRID_AXES), the one that
+ * goes most toward the ring's middle.
+ * PICK (LA8-dawnreach-terrace.md l.219 and ENEMIES-behaviours.md l.605, "along the grid bearing", name no
+ * bearing for a file a giant calls): the Bearer's reading for the files of its call (src/sim/boss/
+ * bombardier-la8.ts, wayIn), so that the two fights of the land that call Acolytes lay their files alike.
+ * Of two axes as near, the first of GRID_AXES: a fixed order, no draw. To undo: this function.
+ */
+function wayThrough(ring: { x: number; y: number }, at: Vec): Vec {
+  let best = GRID_AXES[0]!;
+  let most = Number.NEGATIVE_INFINITY;
+  for (const a of GRID_AXES) {
+    const toward = (ring.x - at.x) * a.x + (ring.y - at.y) * a.y;
+    if (toward > most) {
+      best = a;
+      most = toward;
+    }
+  }
+  return best;
+}
+
+/**
+ * A giant called helpers (LandRule.called; the keeper's row O2391; LA8-dawnreach-terrace.md l.219, the
+ * Giant Marble Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does:
+ * the six arrive in files of up to three, 0.80 L apart; in a file they cannot attack"). Answered for the
+ * Giant Marble Acolyte alone, on the rule's land, in a fight with a ring, and for the helpers of the
+ * Acolyte's body among those born: they are sorted, in the order born, into files of up to the card's
+ * count, and each file's bodies are given the file's word (FILE_KEY), the fight's explicit call (l.517).
+ * From the next move they are the rule's as any file a fight calls (`tick`, `march`, `cued`): taken under
+ * the rule's cap or let go to their plain chase. Nothing is kept here, and nothing of the director's is
+ * read or written: a called file is no file of the waves' budget.
+ * THE FILE: its first body stays where the boss put it; each next body born is set the card's spacing
+ * behind it, against the bearing, which is the axis that leads in through the wall there (wayThrough).
+ * PICK (l.219 names "six dashed grey entry marks" and "the six arrive in files of up to three, 0.80 L
+ * apart": six marks evenly round the wall hold no file of three 0.80 L apart): the first of a file enters
+ * on its mark and the others leave theirs for their places behind it, outside the wall, as the bodies of
+ * the Bearer's files stand (bombardier-la8.ts, fileMarks); the word `enemySpawned` of each keeps the
+ * place of its mark. To undo: the lines that set `pos` and `prev`.
+ * PICK (ENEMIES-behaviours.md l.608 gives a file its march and its releases; the rule lets a file go at
+ * once whose march can bring it no nearer the knight, the PICK of 'past' in `tick`): a helper heads a file
+ * only where its march leads toward the knight; one that cannot is left a plain helper on its mark, and
+ * the next born is tried. To undo: the test of `toward` below.
+ * PICK (ENEMIES-bosses.md l.108: "Helpers enter at least 2 L from the rider", `boss_helper_clearance_L`;
+ * the boss holds each mark to it at the birth): no helper is set nearer the knight than that, nor where
+ * the field gives no free place for its body; the file ends before such a place, and the helper left over
+ * is tried as the first of the next file, on its own mark. To undo: the two `break`s below.
+ * THE FILE'S NUMBER is the machine's greatest whole number less the id of the file's first body, as the
+ * Bearer's files are numbered (bombardier-la8.ts, fileWord): one number a file, since no two bodies share
+ * an id, never the Bearer's for another file, and never the number of a file of the waves, which the
+ * director counts from one upward on each level (src/sim/director/file-budget.ts reads the rule's answers
+ * by those numbers alone). No number of the game.
+ */
+function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly Enemy[]): void {
+  if (!onLand(state, ctx) || !isGiant(body) || giantName(ctx, body) !== FORMATION_GIANTS.file) return;
+  const ring = state.boss?.ring;
+  if (!ring) return;
+  const mine = born.filter((e) => !e.gone && e.owner === 'enemies' && e.form === 'helper' && fileWord(e) === null
+    && rosterBody(ctx.data, e.body).name === FORMATION_CARRIERS.file);
+  if (mine.length === 0) return;
+  const gap = landRuleAttackNumber(CARD, 'fileGap_L');
+  const most = landRuleAttackNumber(CARD, 'fileMost');
+  const clear = ctx.data.number('boss_helper_clearance_L');
+  const rider = state.rider.pos;
+  let at = 0;
+  while (at < mine.length) {
+    const head = mine[at]!;
+    at += 1;
+    const way = wayThrough(ring, head.pos);
+    const toward = (rider.x - head.pos.x) * way.x + (rider.y - head.pos.y) * way.y;
+    if (toward <= 0) continue;
+    const word = { id: Number.MAX_SAFE_INTEGER - head.id, x: way.x, y: way.y };
+    head.ai[FILE_KEY] = { ...word };
+    for (let k = 1; k < most && at < mine.length; k++) {
+      const e = mine[at]!;
+      // `+ 0`: no negative zero in a place.
+      const place = { x: head.pos.x - way.x * gap * k + 0, y: head.pos.y - way.y * gap * k + 0 };
+      if (hypot(rider.x - place.x, rider.y - place.y) < clear) break;
+      const free = ctx.modules.field.freePlace?.(state, ctx, place, e.radius);
+      if (free !== undefined && (free.x !== place.x || free.y !== place.y)) break;
+      e.pos.x = place.x;
+      e.pos.y = place.y;
+      e.prev.x = place.x;
+      e.prev.y = place.y;
+      e.ai[FILE_KEY] = { ...word };
+      at += 1;
+    }
+  }
+}
+
+/**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
  * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file; `tick` and
- * `ended`: a giant's lane (LANE_STAGES). Each call is the frame's, placed by its owner.
+ * `ended`: a giant's lane (LANE_STAGES); `called`: the files a giant calls. Each call is the frame's,
+ * placed by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
   rule: FORMATION_RULE,
@@ -765,6 +864,7 @@ export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: 
   tick,
   march,
   ended,
+  called,
   died,
   spent,
 };
