@@ -364,8 +364,16 @@ export function shapeFacts(): ShapeFacts {
  * would lay nothing and the scene's stand-in would be gone with it. And the ice ring's two frames
  * (`fx-horn/front-a`, `front-b`) stand in no pack before the sheets builder's next packing. It leaves in one
  * sha with its test and a sheet of the game's own rings (tests/world/effects/maelstrom.test.ts holds the wait).
+ * THE STORMWARD SNARES HAVE LEFT IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md; the
+ * keeper's row O2557): both things it waited on stand on main since the landing of round B2 (817cc4b7, merged
+ * under this tree): the rules write `bolt` on the bolt's circle (src/sim/weapons/stormward_snares.ts) and the
+ * scene hands the word on the item and lays a snare that says none on the ground while it waits, over the
+ * bodies once sprung (src/scenes/level/kinds.ts, GROUND_LOOKS_WHERE_NO_WORD, SNARES_SPRUNG_OVER_THE_BODIES).
+ * Every picture it lays, the trap's and the Thunder Bell's, stands in the common pack
+ * (tests/world/effects/stormward.test.ts holds the three). The Maelstrom's words `ice` and `fire` stand on main
+ * with it; its ice ring's two frames do not, so it stays. A working look, as the others.
  */
-export const WAITS_ON_A_LOOK: readonly string[] = ['stormward_snares', 'frostfire_maelstrom'];
+export const WAITS_ON_A_LOOK: readonly string[] = ['frostfire_maelstrom'];
 /**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
