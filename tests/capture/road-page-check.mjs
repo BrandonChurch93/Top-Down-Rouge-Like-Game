@@ -62,6 +62,9 @@ const STALL = 600;
 const WAITS_MOST = 40;
 /** The most passes down the list of Upgrades: a bound of this check, more than any purse of the road buys. */
 const BUY_PASSES_MOST = 12;
+/** The moves of a finger's drag of a list, and the most drags or turns of the wheel that bring one row into sight: bounds of this check. */
+const DRAG_MOVES = 4;
+const LIST_MOVES_MOST = 40;
 
 const NEEDS = ['advance', 'advanceUntil', 'controls', 'screen', 'clock', 'run', 'gameState', 'gameReplay', 'renderGame', 'gamePng', 'layout'];
 
@@ -138,12 +141,44 @@ async function mousePress(page, control) {
   await frame();
 }
 
-/** The hands of a player at a computer: the mouse presses, the keys W A S D steer. */
+/** A control's middle and its height as the page has them: a point of the page and a length in its own pixels. */
+const onPage = (page, control) => page.evaluate(([px, py, h]) => {
+  const r = document.querySelector('canvas').getBoundingClientRect();
+  const layout = window.showcase.layout();
+  return { x: r.left + (px * r.width) / layout.widthPx, y: r.top + (py * r.height) / layout.heightPx, height: (h * r.height) / layout.heightPx };
+}, [control.x + control.width / 2, control.y + control.height / 2, control.height]);
+const pictureFrame = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+
+/**
+ * A finger's drag of a list by one row: down on a row in sight, moved by the row's height in DRAG_MOVES moves,
+ * lifted (src/app/game.ts: a finger on a control inside a list that scrolls is held until it lifts or drags,
+ * and a drag moves the list). `way` 1 brings the rows below into sight, -1 the rows above.
+ */
+async function fingerDrag(page, cdp, row, way) {
+  const at = await onPage(page, row);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y, id: 1 }] });
+  await pictureFrame(page);
+  for (let move = 1; move <= DRAG_MOVES; move++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at.x, y: at.y - (way * at.height * move) / DRAG_MOVES, id: 1 }] });
+    await pictureFrame(page);
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await pictureFrame(page);
+}
+
+/** The hands of a player at a computer: the mouse presses, its wheel turns a list, the keys W A S D steer. */
 function keysAndMouse(page) {
   let held = [];
   return {
     name: 'keys and mouse',
     async press(control) { await mousePress(page, control); return true; },
+    /** The wheel turned over a row in sight, by one row's height (src/app/game.ts, onWheel: the list under the pointer). */
+    async list(row, way) {
+      const at = await onPage(page, row);
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.wheel(0, way * at.height);
+      await pictureFrame(page);
+    },
     async steer(x, y) {
       const want = keysOf(x, y);
       for (const code of held.filter((k) => !want.includes(k))) await page.keyboard.up(code);
@@ -172,7 +207,7 @@ try {
   const opened = await openGamePage(launched.browser, site.url, window, { needs: NEEDS, save: {} });
   const { page } = opened;
   const cdp = window.touch === true ? await opened.context.newCDPSession(page) : null;
-  const device = cdp !== null ? { name: 'a finger', ...fingerDevice({ page, cdp }, sim.STEER_GRID, await stickRules(rules)) } : keysAndMouse(page);
+  const device = cdp !== null ? { name: 'a finger', ...fingerDevice({ page, cdp }, sim.STEER_GRID, await stickRules(rules)), list: (row, way) => fingerDrag(page, cdp, row, way) } : keysAndMouse(page);
   record.device = device.name;
   await page.addScriptTag({ path: rider.script });
 
@@ -287,6 +322,30 @@ try {
     const ids = [...upgrades.KINDS.map((k) => k.id), ...upgrades.SINGLES];
     return (await controlsNow()).map((c) => ({ control: c.id, id: ids.find((id) => upgrades.rowControl(id) === c.id) ?? null })).filter((r) => r.id !== null);
   };
+  let listMoves = 0;
+  /**
+   * A row of the Upgrades as a player reaches it: where it stands in the list's box it is given as it is; where
+   * the list holds it out of sight (the page gives it as a control that takes no press, src/app/game.ts,
+   * controls: `enabled && !unseen`), the list is moved a row at a time by the device, a finger's drag or the
+   * mouse's wheel on a row in sight, until it takes a press. Null where no move brings it.
+   */
+  const rowInSight = async (id) => {
+    const rowIds = (await forgeRows()).map((r) => r.control);
+    for (let moves = 0; moves <= LIST_MOVES_MOST; moves++) {
+      const rows = (await controlsNow()).filter((c) => rowIds.includes(c.id));
+      const at = rows.findIndex((c) => c.id === id);
+      if (at < 0) return null;
+      if (rows[at].enabled) return rows[at];
+      const seen = rows.map((c, i) => ({ c, i })).filter((r) => r.c.enabled);
+      if (seen.length === 0) return null;
+      const below = at > seen[seen.length - 1].i;
+      // A finger drags from the row nearest the wanted one, away from it; the wheel turns over the same row.
+      await device.list(below ? seen[seen.length - 1].c : seen[0].c, below ? 1 : -1);
+      await call(page, 'advance', 1);
+      listMoves += 1;
+    }
+    return null;
+  };
   let cancelled = false;
   /**
    * The player's purchases on the Upgrades that stand: down the list, BUY where it is lit, until a pass lights
@@ -294,13 +353,14 @@ try {
    * road is answered with Cancel once, which must buy nothing and return, and then with the yes.
    * Gives what was bought, each with the price the app's own binder names for it on the view before the press.
    */
+  const unreached = new Set();
   const buys = async () => {
     const bought = [];
     for (let pass = 0; pass < BUY_PASSES_MOST; pass++) {
       let lit = 0;
       for (const row of await forgeRows()) {
-        const control = (await controlsNow()).find((c) => c.id === row.control && c.enabled);
-        if (!control) continue;
+        const control = await rowInSight(row.control);
+        if (control === null) { unreached.add(row.id); continue; }
         await device.press(control);
         await call(page, 'advance', 1);
         const buy = (await controlsNow()).find((c) => c.id === upgrades.BUY) ?? null;
@@ -388,6 +448,11 @@ try {
       const got = record.buys ? await buys() : [];
       const after = await forge();
       if (got.length) await keep(`${name}-upgrades-bought`);
+      if (record.buys) {
+        // The player has bought all the purse pays for: no row of the list is left that it pays (the app's own binder asked of the page's view).
+        const left = [...upgrades.KINDS.map((k) => k.id), ...upgrades.SINGLES].filter((id) => upgrades.pays({ ...after, selected: id }, upgrades.priceOf({ ...after, selected: id }, id)));
+        say(left.length === 0 && unreached.size === 0, `${window.name}: after the buys the purse of ${after.gold} pays for ${left.length ? left.join(', ') : 'no row more'}${unreached.size ? `; rows ${device.name} never brought into sight: ${[...unreached].join(', ')}` : ''} (the list moved ${listMoves} times by ${device.name} so far)`);
+      }
       record.bought.push({ after: name, screen: said(forgeAt), bought: got, goldBefore: before.gold, goldAfter: after.gold, ranks: after.ranks, singles: after.singles });
       note(`${window.name}: after ride ${n}: bought ${got.length ? got.map((g) => `${g.id} (${g.price})`).join(', ') : 'nothing'}; the purse then ${after.gold}`);
       purse = after.gold;
